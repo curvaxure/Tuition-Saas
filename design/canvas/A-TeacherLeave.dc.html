@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Teacher leave</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="A-LeaveRequests.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Teacher leave</h1></div></header>
+<main class="scroll">
+<div class="seg rise"><button class="on">Waiting · 1</button><button>Decided</button></div>
+<div class="card rise" style="--i:1"><div class="hstack"><div class="avatar sm">AF</div><div class="grow"><b>Anita Fernandes</b><div class="cap">English · asked 2 hours ago</div></div><span class="st warn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Waiting</span></div>
+<div><b>Wed 18 to Thu 19 Dec</b><div class="small">Wedding in the family · 3 lectures</div></div></div>
+<div class="eyebrow">Pick a substitute for each lecture</div>
+<sc-for list="{{ lec }}" as="l" hint-placeholder-count="3"><div class="card rise" style="--i:{{ l.i }};gap:10px"><div class="hstack"><div class="subj" style="background:#C2410C;width:36px;height:36px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg></div><div class="grow"><b>{{ l.when }}</b><div class="cap">{{ l.batch }}</div></div></div>
+<div class="hstack" style="flex-wrap:wrap"><sc-for list="{{ l.subs }}" as="x" hint-placeholder-count="3"><button class="fchip {{ x.cls }}" onClick="{{ x.pick }}">{{ x.l }}</button></sc-for></div></div></sc-for>
+</main>
+<div class="sticky"><button class="btn o" onClick="{{ rej }}">Reject</button><button class="btn p" style="flex:1" onClick="{{ ok }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Approve, {{ picked }} of 3 covered</button></div><sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ toast }}</div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { p: { 0: 'Ms Joshi' }, toast: '' };
+  showToast(msg) { this.setState({ toast: msg, tk: (this.state.tk || 0) + 1 }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  renderVals() { const s = this.state;
+    const L = [['Wed 18 Dec, 2:30 PM','8B · Room 1'],['Wed 18 Dec, 5:15 PM','10A · Room 3'],['Thu 19 Dec, 4:00 PM','9B · Room 1']];
+    return { toast: s.toast, picked: Object.keys(s.p).length,
+      lec: L.map(([when, batch], i) => ({ i: i + 2, when, batch,
+        subs: ['Ms Joshi','Mr Desai','Cancel lecture'].map((l) => ({ l, cls: s.p[i] === l ? 'on' : '', pick: () => this.setState({ p: { ...s.p, [i]: l } }) })) })),
+      ok: () => this.showToast('Approved. Substitutes and students are told.'), rej: () => this.showToast('Rejected. Anita is told.') }; }
+}
+</script>
+</body>
+</html>

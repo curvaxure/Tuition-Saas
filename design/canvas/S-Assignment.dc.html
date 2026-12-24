@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assignment</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="S-Subject.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Assignment</h1></div></header>
+<main class="scroll">
+<div class="rise"><div class="hstack"><div class="subj" style="background:#4338CA;width:36px;height:36px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/></svg></div><span class="cap">Physics · Mr Khan</span></div>
+<div class="display" style="margin-top:10px">Worksheet 4: Motion</div>
+<div class="hstack" style="margin-top:6px;gap:14px"><span class="small"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Due Fri, 20 Dec, 9 PM</span><span class="small">Out of 20</span></div></div>
+<div class="card rise" style="--i:1"><div class="h2">Instructions</div><div style="color:#45413A">Answer questions 1 to 10. Show your working. A clear photo of your notebook is fine.</div>
+<div class="card flat"><div class="row "><div class="ico y"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></div><div class="grow"><div class="t">Worksheet 4.pdf</div><div class="s">PDF · 640 KB</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></div></div></div>
+<sc-if value="{{ before }}" hint-placeholder-val="{{ true }}"><div class="card rise" style="--i:2;border-style:dashed;border-width:1.5px;align-items:center;text-align:center;padding:24px"><div class="float" style="color:#2F4FD8"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div><div class="h2">Upload your answer</div><div class="small">Camera, gallery or a file</div></div></sc-if>
+<sc-if value="{{ uploading }}" hint-placeholder-val="{{ false }}"><div class="card rise"><div class="between"><div class="hstack"><div class="ico p"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg></div><div><div style="font-weight:600">IMG_2041.jpg</div><div class="small">Shrinking and uploading…</div></div></div><span class="cap tnum">{{ pct }}%</span></div><div class="bar y"><i style="width:{{ pct }}%;animation:none;transition:width .3s"></i></div></div></sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><div class="card rise" style="background:#E7F6EE;border-color:#E7F6EE;flex-direction:row;align-items:center;gap:12px"><span class="pop" style="width:44px;height:44px;border-radius:50%;background:#1B7F45;color:#fff;display:grid;place-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><div style="font-weight:700">Submitted</div><div class="small" style="color:#45413A">Mon, 16 Dec, 3:20 PM · 1 photo</div></div></div><div class="card rise" style="--i:1"><div class="between"><div class="h2">Teacher's reply</div><span class="st warn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Not graded yet</span></div><div class="small">Mr Khan will grade this after the due date.</div></div></sc-if>
+</main>
+<sc-if value="{{ before }}" hint-placeholder-val="{{ true }}"><div class="sticky"><button class="btn o" aria-label="Take photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></button><button class="btn p" style="flex:1" onClick="{{ upload }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg> Upload answer</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { phase: 'before', pct: 0 };
+  renderVals() {
+    const s = this.state;
+    return { before: s.phase === 'before', uploading: s.phase === 'up', done: s.phase === 'done', pct: s.pct,
+      upload: () => { this.setState({ phase: 'up', pct: 0 }); let p = 0; const t = setInterval(() => { p += 9; if (p >= 100) { clearInterval(t); this.setState({ phase: 'done', pct: 100 }); } else this.setState({ pct: p }); }, 120); } };
+  }
+}
+</script>
+</body>
+</html>

@@ -16,6 +16,6 @@ module.exports = defineConfig([
   },
   {
     // Edge Functions run on Deno (npm: imports); checked by typecheck:functions.
-    ignores: ['dist/*', '.expo/*', 'node_modules/*', 'supabase/functions/**'],
+    ignores: ['dist/*', '.expo/*', 'node_modules/*', 'supabase/functions/**', 'design/**'],
   },
 ]);

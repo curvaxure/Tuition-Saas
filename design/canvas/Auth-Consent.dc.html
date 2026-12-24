@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Consent</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone">
+<main class="scroll" style="padding:28px 20px 24px;gap:14px">
+<div class="rise"><div class="cap">Version 2.1 · 1 Dec 2026</div><div class="display" style="margin-top:4px">Before we start</div>
+<div class="small" style="font-size:15px;margin-top:6px">A parent or guardian must read this and agree before the app can be used.</div></div>
+<div class="card flat rise" style="--i:1"><div class="row" style="flex-direction:column;align-items:stretch;gap:6px;cursor:default">
+<button class="between" style="border:0;background:none;font:inherit;padding:0;cursor:pointer;text-align:left" onClick="{{ toggle0 }}">
+<span style="font-weight:600">What we collect</span><span style="transition:transform .35s var(--spring);transform:rotate({{ rot0 }}deg);display:grid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+<sc-if value="{{ open0 }}" hint-placeholder-val="{{ true }}"><div class="small rise" style="font-size:14px">Name, class, parent phone and email, attendance, marks and fee records.</div></sc-if></div><div class="row" style="flex-direction:column;align-items:stretch;gap:6px;cursor:default">
+<button class="between" style="border:0;background:none;font:inherit;padding:0;cursor:pointer;text-align:left" onClick="{{ toggle1 }}">
+<span style="font-weight:600">Why we collect it</span><span style="transition:transform .35s var(--spring);transform:rotate({{ rot1 }}deg);display:grid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+<sc-if value="{{ open1 }}" hint-placeholder-val="{{ false }}"><div class="small rise" style="font-size:14px">To run classes, tell you about changes, and keep fee and mark records.</div></sc-if></div><div class="row" style="flex-direction:column;align-items:stretch;gap:6px;cursor:default">
+<button class="between" style="border:0;background:none;font:inherit;padding:0;cursor:pointer;text-align:left" onClick="{{ toggle2 }}">
+<span style="font-weight:600">Who can see it</span><span style="transition:transform .35s var(--spring);transform:rotate({{ rot2 }}deg);display:grid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+<sc-if value="{{ open2 }}" hint-placeholder-val="{{ false }}"><div class="small rise" style="font-size:14px">Only your branch staff and teachers. Never sold or shared for ads.</div></sc-if></div><div class="row" style="flex-direction:column;align-items:stretch;gap:6px;cursor:default">
+<button class="between" style="border:0;background:none;font:inherit;padding:0;cursor:pointer;text-align:left" onClick="{{ toggle3 }}">
+<span style="font-weight:600">Your choices</span><span style="transition:transform .35s var(--spring);transform:rotate({{ rot3 }}deg);display:grid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+<sc-if value="{{ open3 }}" hint-placeholder-val="{{ false }}"><div class="small rise" style="font-size:14px">Ask for a copy, ask to delete the account, or withdraw consent from Me → My data.</div></sc-if></div></div>
+<div class="field rise" style="--i:2"><label for="pn">Parent / guardian name</label><div class="input"><input id="pn" placeholder="Full name"></div></div>
+<div class="rise" style="--i:3"><div class="cap" style="font-size:14px;font-weight:600;color:#45413A;margin-bottom:8px">Relation</div>
+<div class="hstack" style="gap:8px"><sc-for list="{{ rel }}" as="r" hint-placeholder-count="3">
+<button class="fchip {{ r.cls }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for></div></div>
+<button class="card rise" style="--i:4;flex-direction:row;align-items:center;gap:12px;cursor:pointer;font:inherit;text-align:left;background:{{ agreeBg }}" onClick="{{ agree }}">
+<span class="check {{ agreeCls }}"><sc-if value="{{ agreed }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
+<span style="font-weight:600">I am the parent or guardian and I agree</span></button>
+<a class="link rise" style="--i:5;align-self:center" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Contact the centre</a>
+</main>
+<div class="sticky" style="flex-direction:column;gap:6px"><a class="btn p full lg" href="S-Home.dc.html" aria-disabled="{{ notReady }}" style="opacity:{{ op }};pointer-events:{{ pe }}">I agree</a>
+<a class="btn g full sm" href="Auth-SignIn.dc.html">Sign out</a></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { open: 0, rel: '', agreed: false };
+  renderVals() {
+    const s = this.state, v = {};
+    [0,1,2,3].forEach((n) => { v['open'+n] = s.open === n; v['rot'+n] = s.open === n ? 180 : 0; v['toggle'+n] = () => this.setState({ open: s.open === n ? -1 : n }); });
+    const ready = s.agreed && s.rel;
+    return { ...v,
+      rel: ['Mother','Father','Guardian'].map((label) => ({ label, cls: s.rel === label ? 'on' : '', pick: () => this.setState({ rel: label }) })),
+      agreed: s.agreed, agreeCls: s.agreed ? 'on' : '', agreeBg: s.agreed ? '#FFF8D6' : '#fff',
+      agree: () => this.setState({ agreed: !s.agreed }),
+      notReady: ready ? 'false' : 'true', op: ready ? 1 : .45, pe: ready ? 'auto' : 'none' };
+  }
+}
+</script>
+</body>
+</html>

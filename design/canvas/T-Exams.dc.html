@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Enter marks</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="T-Me.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Unit test 3 · Maths</h1><div class="sub">9A · out of 50</div></div></header>
+<main class="scroll" style="gap:10px">
+<div class="card rise" style="gap:8px"><div class="between"><span class="small">{{ done }} of 8 entered</span><span class="cap">Average <b class="tnum" style="color:#1C1A17">{{ avg }}</b></span></div><div class="bar y"><i style="width:{{ pct }}%;animation:none;transition:width .4s var(--out)"></i></div></div>
+<div class="card flat rise" style="--i:1"><sc-for list="{{ kids }}" as="k" hint-placeholder-count="8"><div class="row" style="cursor:default"><span class="tnum cap" style="width:20px">{{ k.roll }}</span><div class="grow"><div class="t">{{ k.name }}</div></div><div class="input" style="width:84px;height:44px;padding:0 10px"><input class="tnum" style="text-align:right;font-weight:700" inputmode="numeric" placeholder="–" value="{{ k.v }}" onInput="{{ k.set }}" aria-label="Marks for {{ k.name }}"/></div></div></sc-for></div>
+</main><div class="sticky"><button class="btn o">Save draft</button><button class="btn p" style="flex:1">Send to office</button></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { v: { 0: '46', 1: '41', 2: '44', 3: '38' } };
+  renderVals() {
+    const N = ['Aarav Shah','Ananya Iyer','Diya Patel','Ishaan Mehta','Kabir Rao','Meera Nair','Rohan Gupta','Sara Khan'];
+    const v = this.state.v; const nums = Object.values(v).filter((x) => x !== '' && !isNaN(+x)).map(Number);
+    return { done: nums.length, pct: nums.length / N.length * 100, avg: nums.length ? (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1) : '–',
+      kids: N.map((name, i) => ({ name, roll: String(i + 1).padStart(2, '0'), v: v[i] || '', set: (e) => this.setState({ v: { ...v, [i]: e.target.value } }) })) };
+  }
+}
+</script>
+</body>
+</html>

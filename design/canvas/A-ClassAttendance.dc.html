@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Class attendance</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="A-Attendance.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>9A · Maths</h1><div class="sub">Room 2 · 4:00 to 5:15 PM</div></div></header>
+<main class="scroll">
+<div class="card flat rise" style="--i:0;gap:12px"><div class="hstack" style="gap:10px"><div class="avatar sm">R</div><div class="grow"><div style="font-weight:700">Mr Rao</div><div class="small">Teacher</div></div></div><div class="hstack" style="gap:10px;align-items:stretch"><div style="flex:1;min-width:0;padding:12px;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:6px"><span class="cap">Login</span><sc-if value="{{ hasLogin }}" hint-placeholder-val="{{ true }}"><b class="tnum" style="font-size:20px">{{ login }}</b></sc-if><sc-if value="{{ noLogin }}" hint-placeholder-val="{{ false }}"><button class="btn s sm" onClick="{{ markLogin }}">Mark login</button></sc-if></div><div style="flex:1;min-width:0;padding:12px;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:6px"><span class="cap">Logout</span><sc-if value="{{ hasLogout }}" hint-placeholder-val="{{ true }}"><b class="tnum" style="font-size:20px">{{ logout }}</b></sc-if><sc-if value="{{ noLogout }}" hint-placeholder-val="{{ false }}"><button class="btn s sm" onClick="{{ markLogout }}" disabled="{{ cantLogout }}">Mark logout</button></sc-if></div></div></div>
+<div class="card flat rise" style="--i:1;padding:0;gap:0;overflow:hidden"><div class="between" style="padding:12px 14px 6px"><b>Students</b><button class="btn s sm" onClick="{{ allP }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> All present</button></div><div style="padding:0 14px 10px"><div class="hstack" style="gap:6px;flex-wrap:wrap"><span class="st ok">{{ present }} P</span><span class="st bad">{{ absent }} A</span><span class="st warn">{{ late }} Late</span><span class="st info">{{ leave }} leave</span></div></div><sc-for list="{{ kids }}" as="k" hint-placeholder-count="8"><div class="row "><div class="avatar sm">{{ k.ini }}</div><div class="grow"><div class="t">{{ k.n }}</div></div><sc-if value="{{ k.onLeave }}" hint-placeholder-val="{{ false }}"><span class="st info">On leave</span></sc-if><sc-if value="{{ k.notLeave }}" hint-placeholder-val="{{ true }}"><div class="hstack" style="gap:6px"><button class="fchip {{ k.pc }}" onClick="{{ k.p }}" style="height:32px;min-width:38px;padding:0 10px;justify-content:center">P</button><button class="fchip {{ k.ac }}" onClick="{{ k.a }}" style="height:32px;min-width:38px;padding:0 10px;justify-content:center">A</button><button class="fchip {{ k.lc }}" onClick="{{ k.l }}" style="height:32px;min-width:38px;padding:0 10px;justify-content:center">Late</button></div></sc-if></div></sc-for></div>
+<button class="btn p full lg" onClick="{{ save }}">{{ saveLbl }}</button>
+</main><nav class="tabs" aria-label="Main"><a class="tab" href="A-Dashboard.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg></span><span>Dashboard</span></a><a class="tab on" href="A-Attendance.dc.html" aria-current="page"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><span>Attendance</span></a><a class="tab" href="A-Timetable.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span><span>Timetable</span></a><a class="tab" href="A-Chats.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></span><span>Chat</span></a><a class="tab" href="A-More.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></span><span>More</span></a></nav>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ toast }}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { marks: { 0: 'P', 1: 'P', 2: 'L', 3: 'P', 4: 'P' }, login: '3:52 PM', logout: '', saved: false, toast: '' };
+  showToast(msg) { this.setState({ toast: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3000); }
+  renderVals() {
+    const s = this.state;
+    const ini = (n) => n.split(' ').map((w) => w[0]).join('');
+    const KIDS = ['Aarav Shah', 'Ananya Iyer', 'Diya Patel', 'Ishaan Mehta', 'Kabir Rao', 'Meera Nair', 'Rohan Gupta', 'Sara Khan']; const LEAVE = { 7: true };
+    const mk = (i) => LEAVE[i] ? 'O' : (s.marks[i] || '');
+    const ms = KIDS.map((n, i) => mk(i)); const cnt = (v) => ms.filter((m) => m === v).length;
+    const set = (i, v) => this.setState({ marks: { ...s.marks, [i]: v }, saved: false });
+    return { toast: s.toast,
+      login: s.login || '--', logout: s.logout || '--', noLogin: !s.login, noLogout: !s.logout, cantLogout: !s.login, hasLogin: !!s.login, hasLogout: !!s.logout,
+      markLogin: () => { this.setState({ login: '4:06 PM' }); this.showToast('Login marked at 4:06 PM'); },
+      markLogout: () => { this.setState({ logout: '5:17 PM' }); this.showToast('Logout marked at 5:17 PM'); },
+      present: cnt('P'), absent: cnt('A'), late: cnt('L'), leave: cnt('O'),
+      saveLbl: s.saved ? 'Saved' : 'Save attendance',
+      allP: () => { const m = { ...s.marks }; KIDS.forEach((n, i) => { if (!LEAVE[i]) m[i] = 'P'; }); this.setState({ marks: m, saved: false }); },
+      save: () => { this.setState({ saved: true }); this.showToast('9A attendance saved'); },
+      kids: KIDS.map((n, i) => { const m = ms[i]; return { n, ini: ini(n), onLeave: m === 'O', notLeave: m !== 'O',
+        pc: m === 'P' ? 'on' : '', ac: m === 'A' ? 'on' : '', lc: m === 'L' ? 'on' : '',
+        p: () => set(i, 'P'), a: () => set(i, 'A'), l: () => set(i, 'L') }; }) };
+  }
+}
+</script>
+</body>
+</html>

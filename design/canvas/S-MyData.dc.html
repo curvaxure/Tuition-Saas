@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My data</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="S-Me.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>My data</h1></div></header>
+<main class="scroll">
+<div class="card rise" style="flex-direction:row;gap:12px;align-items:flex-start"><div class="ico g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><div><div style="font-weight:700">Consent</div><div class="small">Given by Meera Shah (Mother) on 2 Jun 2026, policy version 2.1.</div></div></div>
+<div class="eyebrow">Ask the office</div>
+<sc-for list="{{ asks }}" as="a" hint-placeholder-count="3"><button class="card rise" onClick="{{ a.pick }}" style="--i:{{ a.i }};flex-direction:row;gap:12px;align-items:center;cursor:pointer;font:inherit;text-align:left;border-color:{{ a.bc }};background:{{ a.bg }}"><span class="radio {{ a.cls }}"></span><div style="flex:1"><div style="font-weight:700">{{ a.t }}</div><div class="small">{{ a.d }}</div></div></button></sc-for>
+<div class="field rise" style="--i:5"><label for="pn">Parent’s name</label><div class="input"><input id="pn" placeholder="Full name"/></div></div>
+<button class="btn {{ btn }} full rise" style="--i:6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Send request</button>
+<div class="small" style="text-align:center">A parent or guardian should send these requests.</div>
+</main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { a: 0 };
+  renderVals() {
+    const A = [['Ask for a copy of the data','The office prepares a copy of everything stored about the student and gives it to you.'],
+      ['Ask to delete the account','It can be restored for 30 days by asking the office; then personal details are removed. Fee and mark records stay, as the law requires.'],
+      ['Ask to withdraw consent','Withdrawing consent closes the account: the student can no longer use the app.']];
+    return { btn: this.state.a === 0 ? 'p' : 'd',
+      asks: A.map(([t, d], k) => ({ t, d, i: k + 1, cls: this.state.a === k ? 'on' : '', bc: this.state.a === k ? '#1C1A17' : '#EFECE6', bg: this.state.a === k ? '#FFF8D6' : '#fff', pick: () => this.setState({ a: k }) })) };
+  }
+}
+</script>
+</body>
+</html>

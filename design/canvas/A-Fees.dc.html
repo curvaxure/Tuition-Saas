@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fees</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="A-More.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Fees</h1></div></header>
+<main class="scroll">
+<div class="grid2"><div class="card pop" style="background:#F1EBFF;border-color:#F1EBFF;gap:2px"><div class="cap" style="color:#6B3FD1;font-weight:700">Collected in Dec</div><div class="tnum" style="font-size:22px;font-weight:800">₹3,40,000</div></div>
+<div class="card pop" style="--i:1;background:#FFF1DE;border-color:#FFF1DE;gap:2px"><div class="cap" style="color:#A15C00;font-weight:700">Overdue</div><div class="tnum" style="font-size:22px;font-weight:800">₹1,12,500</div></div></div>
+<div class="hstack rise"><div class="seg" style="flex:1"><button class="on">Dues</button><button>Payments</button><button>Batches</button></div><button class="icon-btn" style="background:#F5F3EF" aria-label="Filter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg></button></div>
+<div class="card flat"><button class="row rise" style="--i:2" onClick="{{ pay0 }}"><div class="avatar sm soft">DP</div><div class="grow"><div class="t">Diya Patel</div><div class="s">9 Morning · due 15 Dec</div></div><div style="text-align:right"><div class="tnum" style="font-weight:700">₹24,000</div><span class="st bad"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Overdue</span></div></button><button class="row rise" style="--i:3" onClick="{{ pay1 }}"><div class="avatar sm soft">RG</div><div class="grow"><div class="t">Rohan Gupta</div><div class="s">8 Morning · due 1 Dec</div></div><div style="text-align:right"><div class="tnum" style="font-weight:700">₹18,500</div><span class="st bad"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Overdue</span></div></button><button class="row rise" style="--i:4" onClick="{{ pay2 }}"><div class="avatar sm soft">NS</div><div class="grow"><div class="t">Neha Singh</div><div class="s">10 Evening · due 10 Dec</div></div><div style="text-align:right"><div class="tnum" style="font-weight:700">₹22,000</div><span class="st bad"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Overdue</span></div></button><button class="row rise" style="--i:5" onClick="{{ pay3 }}"><div class="avatar sm soft">AR</div><div class="grow"><div class="t">Aditya Rane</div><div class="s">9 Evening · due 5 Dec</div></div><div style="text-align:right"><div class="tnum" style="font-weight:700">₹24,000</div><span class="st bad"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Overdue</span></div></button><button class="row rise" style="--i:6" onClick="{{ pay4 }}"><div class="avatar sm soft">PD</div><div class="grow"><div class="t">Pooja Das</div><div class="s">8 Morning · due 1 Dec</div></div><div style="text-align:right"><div class="tnum" style="font-weight:700">₹24,000</div><span class="st bad"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Overdue</span></div></button></div>
+<div class="hstack rise" style="justify-content:center;gap:18px"><a class="link" href="A-StudentFees.dc.html">Open Diya's fee history</a><a class="link" href="A-FeeReminder.dc.html">Send fee reminder</a></div>
+</main>
+<sc-if value="{{ sheet }}" hint-placeholder-val="{{ false }}"><div class="scrim" onClick="{{ close }}"></div><div class="sheet" role="dialog" aria-label="Record payment"><div class="grab"></div>
+<div class="between"><div class="h2" style="font-size:20px">Record payment</div><span class="cap">{{ who }}</span></div>
+<div class="field"><label>Amount</label><div class="input" style="height:60px;font-size:24px;font-weight:800">₹<input class="tnum" value="{{ amt }}" style="font-size:24px;font-weight:800"/></div></div>
+<div class="field"><label>Mode</label><div class="hstack"><sc-for list="{{ modes }}" as="m" hint-placeholder-count="4"><button class="fchip {{ m.cls }}" onClick="{{ m.pick }}">{{ m.l }}</button></sc-for></div></div>
+<div class="field"><label>Reference (UPI or cheque no)</label><div class="input"><input placeholder="Optional"/></div></div>
+<button class="btn p full lg" onClick="{{ save }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Save and make receipt</button></div></sc-if><sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ toast }}</div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { open: -1, mode: 'UPI', toast: '' };
+  showToast(msg) { this.setState({ toast: msg, tk: (this.state.tk || 0) + 1 }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  renderVals() {
+    const N = [['Diya Patel','24,000'],['Rohan Gupta','18,500'],['Neha Singh','22,000'],['Aditya Rane','24,000'],['Pooja Das','24,000']];
+    const s = this.state; const v = {};
+    N.forEach((_, i) => v['pay' + i] = () => this.setState({ open: i }));
+    return { ...v, sheet: s.open >= 0, who: s.open >= 0 ? N[s.open][0] : '', amt: s.open >= 0 ? N[s.open][1] : '', toast: s.toast,
+      close: () => this.setState({ open: -1 }),
+      save: () => { const w = N[s.open][0]; this.setState({ open: -1 }); this.showToast('Receipt RCPT-0912 made for ' + w); },
+      modes: ['Cash','UPI','Bank','Cheque'].map((l) => ({ l, cls: s.mode === l ? 'on' : '', pick: () => this.setState({ mode: l }) })) };
+  }
+}
+</script>
+</body>
+</html>

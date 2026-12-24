@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="S-Me.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a><div style="flex:1;min-width:0"><h1>Settings</h1></div></header>
+<main class="scroll">
+<div class="card rise" style="flex-direction:row;align-items:center;gap:14px"><div class="avatar lg">AS</div>
+<div><div class="h2">Aarav Shah</div><div class="small">Class 9 · Morning batch · Andheri</div><a class="link" href="S-Profile.dc.html">View profile</a></div></div>
+<div class="eyebrow">Look</div>
+<div class="seg rise" style="--i:1"><sc-for list="{{ themes }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div>
+<div class="eyebrow">Notifications</div>
+<div class="card flat rise" style="--i:2"><sc-for list="{{ sw }}" as="s" hint-placeholder-count="4">
+<div class="row" style="cursor:default"><div class="grow"><div class="t">{{ s.label }}</div><div class="s">{{ s.hint }}</div></div>
+<button class="sw {{ s.cls }}" role="switch" aria-checked="{{ s.on }}" aria-label="{{ s.label }}" onClick="{{ s.flip }}"></button></div></sc-for></div>
+<div class="eyebrow">Help</div>
+<div class="card flat rise" style="--i:3"><a class="row " href="X-ReportProblem.dc.html"><div class="ico b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"></path></svg></div><div class="grow"><div class="t">Report a problem</div><div class="s">Something broken or confusing?</div></div><span style="color:var(--muted)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></a><div class="row "><div class="ico p"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"></path></svg></div><div class="grow"><div class="t">Language</div><div class="s">English</div></div><span style="color:var(--muted)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></div></div>
+<a class="btn d full rise" style="--i:4" href="Auth-SignIn.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg> Sign out</a>
+<div class="cap" style="text-align:center">Demo Tuition · version 1.0</div>
+</main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { theme: 'System', sw: { c: true, u: true, m: true, r: false } };
+  renderVals() {
+    const s = this.state;
+    const L = [['c','Class changes','Cancelled, moved or new lectures'],['u','Updates','Announcements from the centre'],['m','Marks and grades','When a teacher grades your work'],['r','Reminders','Assignments due tomorrow']];
+    return {
+      themes: ['System','Light','Dark'].map((label) => ({ label, cls: s.theme === label ? 'on' : '', pick: () => this.setState({ theme: label }) })),
+      sw: L.map(([k, label, hint]) => ({ label, hint, on: String(s.sw[k]), cls: s.sw[k] ? 'on' : '', flip: () => this.setState({ sw: { ...s.sw, [k]: !s.sw[k] } }) })),
+    };
+  }
+}
+</script>
+</body>
+</html>

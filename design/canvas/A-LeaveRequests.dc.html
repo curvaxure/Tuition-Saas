@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leave requests</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="A-More.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Leave requests</h1></div></header>
+<main class="scroll">
+<div class="seg rise"><button class="on">Waiting · {{ n }}</button><button>Decided</button></div>
+<a class="card ys rise" href="A-TeacherLeave.dc.html" style="flex-direction:row;gap:10px;align-items:center;padding:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><b style="flex:1;font-size:14px">1 teacher leave to decide</b><span style="color:var(--muted)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a>
+<sc-for list="{{ reqs }}" as="r" hint-placeholder-count="3"><div class="card rise" style="--i:{{ r.i }};gap:10px">
+<div class="hstack"><div class="avatar sm soft">{{ r.ini }}</div><div style="flex:1"><div style="font-weight:700">{{ r.name }}</div><div class="cap">{{ r.batch }} · asked {{ r.when }}</div></div></div>
+<div><b>{{ r.days }}</b><div class="small">{{ r.lec }} · {{ r.why }}</div></div>
+<div class="hstack" style="background:#F5F3EF;border-radius:12px;padding:8px 10px"><span style="flex:1" class="small">Parent: {{ r.parent }}</span><span class="btn s sm" style="height:34px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call</span></div>
+<sc-if value="{{ r.open }}" hint-placeholder-val="{{ true }}"><div class="grid2"><button class="btn d" onClick="{{ r.no }}">Reject</button><button class="btn p" onClick="{{ r.yes }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Approve</button></div></sc-if>
+<sc-if value="{{ r.approved }}" hint-placeholder-val="{{ false }}"><div class="pop"><span class="st ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Approved. The student has been told.</span></div></sc-if>
+<sc-if value="{{ r.rejected }}" hint-placeholder-val="{{ false }}"><div class="pop"><span class="st bad"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Rejected. The student has been told.</span></div></sc-if></div></sc-for>
+</main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { d: {} };
+  renderVals() {
+    const R = [['Diya Patel','9 Morning','1 day ago','Fri, 20 Dec','2 lectures','Family function','Meera Patel'],
+      ['Rohan Gupta','8 Morning','3 hours ago','Mon 23 to Tue 24 Dec','4 lectures','School trip','Sunil Gupta'],
+      ['Sara Khan','9 Evening','1 hour ago','Tue, 17 Dec','1 lecture','Not well','Ayesha Khan']];
+    const d = this.state.d;
+    return { n: R.filter((_, i) => !d[i]).length,
+      reqs: R.map(([name, batch, when, days, lec, why, parent], i) => ({ i: i + 1, name, batch, when, days, lec, why, parent, ini: name.split(' ').map((x) => x[0]).join(''),
+        open: !d[i], approved: d[i] === 'y', rejected: d[i] === 'n',
+        yes: () => this.setState({ d: { ...d, [i]: 'y' } }), no: () => this.setState({ d: { ...d, [i]: 'n' } }) })) };
+  }
+}
+</script>
+</body>
+</html>

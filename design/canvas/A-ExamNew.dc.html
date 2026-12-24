@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New exam</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="A-Exams.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>New exam</h1></div></header>
+<main class="scroll">
+<div class="field rise" style="--i:0"><label>Exam name</label><div class="input">Unit test 3</div></div>
+<div class="seg rise" style="--i:1"><sc-for list="{{ g_type }}" as="c" hint-placeholder-count="3"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.l }}</button></sc-for></div>
+<div class="field rise" style="--i:2"><label>Classes</label><div class="hstack" style="flex-wrap:wrap"><sc-for list="{{ g_cls }}" as="c" hint-placeholder-count="4"><button class="fchip {{ c.cls }}" onClick="{{ c.pick }}">{{ c.l }}</button></sc-for></div></div>
+<div class="eyebrow">Papers</div>
+<div class="card flat rise" style="--i:3"><div class="row" style="cursor:default"><div class="subj" style="background:#1D4ED8;width:36px;height:36px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/></svg></div><div class="grow"><div class="t">Maths</div><div class="s">Mon 6 Jan · out of 50</div></div><span style="color:var(--muted)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span></div><div class="row" style="cursor:default"><div class="subj" style="background:#0F766E;width:36px;height:36px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2M8.5 2h7M7 16h10"/></svg></div><div class="grow"><div class="t">Science</div><div class="s">Tue 7 Jan · out of 50</div></div><span style="color:var(--muted)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span></div><div class="row" style="cursor:default"><div class="subj" style="background:#C2410C;width:36px;height:36px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg></div><div class="grow"><div class="t">English</div><div class="s">Wed 8 Jan · out of 40</div></div><span style="color:var(--muted)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span></div><div class="row" style="cursor:default"><div class="subj" style="background:#B45309;width:36px;height:36px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></div><div class="grow"><div class="t">Hindi</div><div class="s">Thu 9 Jan · out of 40</div></div><span style="color:var(--muted)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span></div>
+<button class="row"><div class="ico n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></div><div class="grow"><div class="t">Add paper</div></div></button></div>
+<div class="card flat rise" style="--i:4"><sc-for list="{{ g_opt }}" as="c" hint-placeholder-count="2"><div class="row" style="cursor:default"><div class="grow"><div class="t">{{ c.l }}</div><div class="s">{{ c.h }}</div></div><button class="sw {{ c.cls }}" role="switch" aria-checked="{{ c.on }}" aria-label="{{ c.l }}" onClick="{{ c.pick }}"></button></div></sc-for></div>
+</main>
+<div class="sticky"><button class="btn o" onClick="{{ draft }}">Save draft</button><button class="btn p" style="flex:1" onClick="{{ save }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Create exam</button></div><sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ toast }}</div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { g: {"type": [0], "cls": [0, 1, 2], "opt": [0, 1]}, sh: '', toast: '' };
+  showToast(msg) { this.setState({ toast: msg, tk: (this.state.tk || 0) + 1 }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  renderVals() { const s = this.state; const G = {"type": [["Unit test", "Term", "Prelim"], false, []], "cls": [["Class 8", "Class 9", "Class 10"], true, []], "opt": [["Teachers enter marks", "Show on timetable"], true, ["Each teacher sees only their own batches", "Students see paper dates in Timetable"]]}; const A = {"save": "Unit test 3 created. Teachers can enter marks after each paper.", "draft": "Draft saved."}; const SH = [];
+    const out = { toast: s.toast, close: () => this.setState({ sh: '' }) };
+    Object.keys(G).forEach((k) => { const [opts, multi, hints] = G[k]; const cur = s.g[k];
+      out['g_' + k] = opts.map((l, i) => ({ l, h: hints[i] || '', on: cur.includes(i) ? 'true' : 'false', onb: cur.includes(i), cls: cur.includes(i) ? 'on' : '',
+        pick: () => { const n = multi ? (cur.includes(i) ? cur.filter((x) => x !== i) : cur.concat([i])) : [i]; this.setState({ g: { ...this.state.g, [k]: n } }); } }));
+      out['n_' + k] = cur.length; out['sel_' + k] = cur.map((i) => opts[i]).join(', ');
+      opts.forEach((_, i) => { out['is_' + k + '_' + i] = cur.includes(i); }); });
+    SH.forEach((n) => { out['sh_' + n] = s.sh === n; out['open_' + n] = () => this.setState({ sh: n }); });
+    Object.keys(A).forEach((a) => { out[a] = () => { this.setState({ sh: '' }); this.showToast(A[a]); }; });
+    
+    return out; }
+}
+</script>
+</body>
+</html>

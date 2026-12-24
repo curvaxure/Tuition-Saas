@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Consent, web</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+.desk{height:860px;overflow:hidden}
+.side{overflow-y:auto;scrollbar-width:none}.side::-webkit-scrollbar{display:none}
+.side .grp{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);padding:14px 12px 4px}
+.main{overflow-y:auto;height:860px;max-width:1032px}
+.wtop{display:flex;align-items:center;gap:10px;animation:fadeIn .5s var(--out) both}
+.wtop h1{margin:0;font-size:24px;line-height:30px;letter-spacing:-.3px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.md{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+.md2{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 8px}
+.tbl tr.sel td{background:var(--y-soft)}
+.tbl td{white-space:nowrap}
+.tbl tbody tr{cursor:pointer}
+.wk{display:grid;grid-template-columns:64px repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.wk>div{border-left:1px solid var(--line);border-top:1px solid var(--line);min-height:76px;padding:6px;position:relative}
+.wk .hd{min-height:0;padding:10px 8px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;border-top:0;background:var(--subtle)}
+.wk .tm{font-size:12px;color:var(--muted);font-weight:600;border-left:0}
+.wk .ev{border-radius:12px;padding:8px 10px;color:#fff;font-size:13px;line-height:17px;animation:pop .5s var(--spring) both;height:100%}
+.wk .ev b{display:block;font-size:13px}
+.wk .ev.off{background:#F5F3EF!important;color:var(--muted);text-decoration:line-through}
+.wk .add{display:grid;place-items:center;height:100%;color:var(--line2);border-radius:12px;transition:all .2s;cursor:pointer}
+.wk .add:hover{background:var(--y-soft);color:var(--y-text)}
+.dlg-bg{position:absolute;inset:0;background:rgba(28,26,23,.38);animation:fadeIn .3s both;z-index:20}
+.dlg{position:absolute;left:50%;top:50%;width:520px;transform:translate(-50%,-50%);background:#fff;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px;z-index:21;box-shadow:0 30px 80px rgba(28,26,23,.3);animation:dlgIn .45s var(--spring) both}
+@keyframes dlgIn{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%)}}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.kb .col{background:var(--subtle);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.reading{max-width:720px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.desk{position:relative}
+.ctr{text-align:center}
+
+</style>
+</helmet>
+<div class="desk" style="justify-content:center;align-items:center;background:#F5F3EF">
+<div class="card pop" style="width:640px;padding:32px;gap:16px;border:0;box-shadow:0 20px 60px rgba(28,26,23,.1)">
+<div class="hstack"><div class="ico y" style="width:52px;height:52px;border-radius:16px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></div><div><div class="display" style="font-size:24px">Before we start</div><div class="small">Step 2 of 2 · a parent should read this with Aarav</div></div></div>
+<div class="small" style="font-size:15px;color:#45413A">Demo Tuition keeps Aarav's name, class, attendance, marks and fee records to run classes. We never sell data or show ads. You can ask for a copy, a fix or deletion any time from Me, My data.</div>
+<div class="card flat"><sc-for list="{{ items }}" as="c" hint-placeholder-count="3"><button class="row" onClick="{{ c.flip }}"><span class="check {{ c.cls }}"><sc-if value="{{ c.on }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span><div class="grow"><div class="t">{{ c.l }}</div></div></button></sc-for></div>
+<div class="field"><label>Parent's name</label><div class="input">Meera Shah</div></div>
+<div class="hstack"><button class="btn o">Read full notice</button><button class="btn p lg" style="flex:1" disabled="{{ notAll }}">I agree, continue</button></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 860}}'>
+class Component extends DCLogic {
+  state = { c: { 0: true } };
+  renderVals() { const c = this.state.c; const L = ['I am Aarav\'s parent or guardian', 'I agree to the centre keeping this data', 'Send notices to the parent\'s email'];
+    return { notAll: !(c[0] && c[1]), items: L.map((l, i) => ({ l, on: !!c[i], cls: c[i] ? 'on' : '', flip: () => this.setState({ c: { ...c, [i]: !c[i] } }) })) }; }
+}
+</script>
+</body>
+</html>

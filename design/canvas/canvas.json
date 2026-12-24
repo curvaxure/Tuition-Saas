@@ -1,0 +1,2726 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "A-AddTeacher.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Add teacher",
+   "w": 390,
+   "x": 1410,
+   "y": 2892
+  },
+  "A-Admit.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Admit student",
+   "w": 390,
+   "x": 1410,
+   "y": 0
+  },
+  "A-Announcements.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Announcements: view, edit, delete",
+   "w": 390,
+   "x": 1880,
+   "y": 964
+  },
+  "A-Attendance.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Live attendance",
+   "w": 390,
+   "x": 0,
+   "y": 964
+  },
+  "A-AuditLog.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Audit log",
+   "w": 390,
+   "x": 0,
+   "y": 1928
+  },
+  "A-Compose.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Announcement composer",
+   "w": 390,
+   "x": 1410,
+   "y": 3856
+  },
+  "A-Content.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Content",
+   "w": 390,
+   "x": 1410,
+   "y": 964
+  },
+  "A-Dashboard.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Admin dashboard",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "A-Deleted.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Recently deleted, restore",
+   "w": 390,
+   "x": 940,
+   "y": 5784
+  },
+  "A-EditStudent.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Edit student and fee plan",
+   "w": 390,
+   "x": 2350,
+   "y": 3856
+  },
+  "A-EditTeacher.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Edit teacher and assign batches",
+   "w": 390,
+   "x": 940,
+   "y": 4820
+  },
+  "A-Enquiries.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Enquiries",
+   "w": 390,
+   "x": 470,
+   "y": 1928
+  },
+  "A-EnquiryDetail.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Enquiry: add, follow up, convert",
+   "w": 390,
+   "x": 0,
+   "y": 5784
+  },
+  "A-ExamNew.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "New exam and papers",
+   "w": 390,
+   "x": 2350,
+   "y": 4820
+  },
+  "A-Exams.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Exams: view, edit, delete",
+   "w": 390,
+   "x": 940,
+   "y": 1928
+  },
+  "A-FeeReminder.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Send fee reminder",
+   "w": 390,
+   "x": 470,
+   "y": 4820
+  },
+  "A-Fees.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Fees",
+   "w": 390,
+   "x": 940,
+   "y": 964
+  },
+  "A-LeaveRequests.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Leave requests",
+   "w": 390,
+   "x": 470,
+   "y": 964
+  },
+  "A-LectureAttendance.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "One lecture's attendance",
+   "w": 390,
+   "x": 0,
+   "y": 3856
+  },
+  "A-LectureEdit.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Edit, cancel or remove a lecture",
+   "w": 390,
+   "x": 1410,
+   "y": 4820
+  },
+  "A-More.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "More",
+   "w": 390,
+   "x": 470,
+   "y": 2892
+  },
+  "A-PayoutDetail.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Teacher pay: month detail and payout",
+   "w": 390,
+   "x": 470,
+   "y": 5784
+  },
+  "A-Problems.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Problem reports",
+   "w": 390,
+   "x": 0,
+   "y": 2892
+  },
+  "A-Promotion.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Promotion",
+   "w": 390,
+   "x": 1880,
+   "y": 1928
+  },
+  "A-Receipt.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Receipt and reversal",
+   "w": 390,
+   "x": 0,
+   "y": 4820
+  },
+  "A-Reports.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Reports",
+   "w": 390,
+   "x": 2350,
+   "y": 1928
+  },
+  "A-Results.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Results and report cards",
+   "w": 390,
+   "x": 1880,
+   "y": 3856
+  },
+  "A-Setup.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Setup: classes and their subjects",
+   "w": 390,
+   "x": 2350,
+   "y": 964
+  },
+  "A-SetupMore.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Setup: branding and web address",
+   "w": 390,
+   "x": 470,
+   "y": 3856
+  },
+  "A-StudentFees.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Student fees, fine and refund",
+   "w": 390,
+   "x": 940,
+   "y": 3856
+  },
+  "A-StudentProfile.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Student profile",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "A-Students.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Students",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "A-TeacherLeave.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Teacher leave and substitutes",
+   "w": 390,
+   "x": 1880,
+   "y": 2892
+  },
+  "A-TeacherPay.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Teacher pay",
+   "w": 390,
+   "x": 1410,
+   "y": 1928
+  },
+  "A-TeacherPerf.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Teacher performance",
+   "w": 390,
+   "x": 2350,
+   "y": 2892
+  },
+  "A-TeacherProfile.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Teacher profile",
+   "w": 390,
+   "x": 940,
+   "y": 2892
+  },
+  "A-Teachers.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Teachers",
+   "w": 390,
+   "x": 1880,
+   "y": 0
+  },
+  "A-Timetable.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Timetable editor",
+   "w": 390,
+   "x": 2350,
+   "y": 0
+  },
+  "Auth-AddChild.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "auth",
+   "title": "Add another child",
+   "w": 390,
+   "x": 940,
+   "y": 964
+  },
+  "Auth-ChangePassword.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "auth",
+   "title": "Change password",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "Auth-Consent.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "auth",
+   "title": "Consent",
+   "w": 390,
+   "x": 1410,
+   "y": 0
+  },
+  "Auth-Forgot.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "auth",
+   "title": "Forgot password",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "Auth-Reset.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "auth",
+   "title": "Reset password (email link)",
+   "w": 390,
+   "x": 470,
+   "y": 964
+  },
+  "Auth-SignIn.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "auth",
+   "title": "Sign in",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "S-Assignment.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Assignment",
+   "w": 390,
+   "x": 2350,
+   "y": 0
+  },
+  "S-Attendance.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "My attendance",
+   "w": 390,
+   "x": 1880,
+   "y": 964
+  },
+  "S-Classroom.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Classroom",
+   "w": 390,
+   "x": 1410,
+   "y": 0
+  },
+  "S-Doubt.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Doubt thread",
+   "w": 390,
+   "x": 470,
+   "y": 964
+  },
+  "S-DoubtNew.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Ask a doubt",
+   "w": 390,
+   "x": 0,
+   "y": 2892
+  },
+  "S-Exams.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Exams and results",
+   "w": 390,
+   "x": 470,
+   "y": 1928
+  },
+  "S-Fees.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "My fees",
+   "w": 390,
+   "x": 940,
+   "y": 1928
+  },
+  "S-Home.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Student home",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "S-Leave.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Leave",
+   "w": 390,
+   "x": 2350,
+   "y": 964
+  },
+  "S-LeaveNew.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "New leave request",
+   "w": 390,
+   "x": 0,
+   "y": 1928
+  },
+  "S-Lecture.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Lecture detail",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "S-Me.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Me",
+   "w": 390,
+   "x": 1410,
+   "y": 964
+  },
+  "S-MyData.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "My data",
+   "w": 390,
+   "x": 1880,
+   "y": 1928
+  },
+  "S-Profile.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "My profile",
+   "w": 390,
+   "x": 1410,
+   "y": 1928
+  },
+  "S-Quiz.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Quiz",
+   "w": 390,
+   "x": 0,
+   "y": 964
+  },
+  "S-Receipt.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Receipt",
+   "w": 390,
+   "x": 470,
+   "y": 2892
+  },
+  "S-Subject.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Subject",
+   "w": 390,
+   "x": 1880,
+   "y": 0
+  },
+  "S-SwitchChild.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Switch child",
+   "w": 390,
+   "x": 2350,
+   "y": 1928
+  },
+  "S-Timetable.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Student timetable",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "S-Updates.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Updates",
+   "w": 390,
+   "x": 940,
+   "y": 964
+  },
+  "SA-AddAdmin.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "super",
+   "title": "Add admin with a preset",
+   "w": 390,
+   "x": 940,
+   "y": 964
+  },
+  "SA-Admins.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "super",
+   "title": "Admin switches",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "SA-Boards.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "super",
+   "title": "Boards and mediums",
+   "w": 390,
+   "x": 2350,
+   "y": 0
+  },
+  "SA-Branches.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "super",
+   "title": "Branches: add, view, edit, delete",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "SA-Consent.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "super",
+   "title": "Consent and data requests",
+   "w": 390,
+   "x": 0,
+   "y": 964
+  },
+  "SA-Features.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "super",
+   "title": "Features, rules and consent policy",
+   "w": 390,
+   "x": 1880,
+   "y": 964
+  },
+  "SA-People.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "super",
+   "title": "People",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "SA-Transfers.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "super",
+   "title": "Transfers",
+   "w": 390,
+   "x": 1410,
+   "y": 0
+  },
+  "SA-YearNew.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "super",
+   "title": "Start a new academic year",
+   "w": 390,
+   "x": 1410,
+   "y": 964
+  },
+  "SA-Years.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "super",
+   "title": "Academic years",
+   "w": 390,
+   "x": 1880,
+   "y": 0
+  },
+  "T-Announcements.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Teacher announcements",
+   "w": 390,
+   "x": 1410,
+   "y": 964
+  },
+  "T-AssignmentNew.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "New assignment",
+   "w": 390,
+   "x": 940,
+   "y": 1928
+  },
+  "T-Classes.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Classes",
+   "w": 390,
+   "x": 1880,
+   "y": 0
+  },
+  "T-ContentItem.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Edit, hide or delete a note",
+   "w": 390,
+   "x": 0,
+   "y": 2892
+  },
+  "T-Doubts.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Doubts",
+   "w": 390,
+   "x": 470,
+   "y": 964
+  },
+  "T-Exams.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Enter marks",
+   "w": 390,
+   "x": 2350,
+   "y": 964
+  },
+  "T-Grade.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Grade an answer",
+   "w": 390,
+   "x": 0,
+   "y": 964
+  },
+  "T-Leave.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Teacher leave",
+   "w": 390,
+   "x": 1880,
+   "y": 964
+  },
+  "T-LeaveNew.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Ask for leave",
+   "w": 390,
+   "x": 1880,
+   "y": 1928
+  },
+  "T-Lecture.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Lecture detail",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "T-Me.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Teacher me",
+   "w": 390,
+   "x": 940,
+   "y": 964
+  },
+  "T-Pay.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "My pay",
+   "w": 390,
+   "x": 0,
+   "y": 1928
+  },
+  "T-QuizNew.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Build a quiz",
+   "w": 390,
+   "x": 470,
+   "y": 1928
+  },
+  "T-QuizResults.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Quiz results and actions",
+   "w": 390,
+   "x": 2350,
+   "y": 1928
+  },
+  "T-Subject.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Class content",
+   "w": 390,
+   "x": 2350,
+   "y": 0
+  },
+  "T-Submissions.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Assignment answers and actions",
+   "w": 390,
+   "x": 1410,
+   "y": 1928
+  },
+  "T-Timetable.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Teacher timetable",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "T-Today.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Teacher today",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "W-A-AddTeacher.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Add teacher",
+   "w": 1280,
+   "x": 1400,
+   "y": 7000
+  },
+  "W-A-Admit.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Admit student",
+   "w": 1280,
+   "x": 2800,
+   "y": 0
+  },
+  "W-A-Announce.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Announcements: add, view, edit, delete, web",
+   "w": 1280,
+   "x": 0,
+   "y": 3000
+  },
+  "W-A-Attendance.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Admin attendance",
+   "w": 1280,
+   "x": 2800,
+   "y": 1000
+  },
+  "W-A-Audit.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Audit log",
+   "w": 1280,
+   "x": 1400,
+   "y": 5000
+  },
+  "W-A-Content.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Admin content",
+   "w": 1280,
+   "x": 2800,
+   "y": 2000
+  },
+  "W-A-Dashboard.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Admin dashboard",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "W-A-Deleted.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Recently deleted, restore",
+   "w": 1280,
+   "x": 1400,
+   "y": 11000
+  },
+  "W-A-EditStudent.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Edit student and fee plan",
+   "w": 1280,
+   "x": 0,
+   "y": 6000
+  },
+  "W-A-EditTeacher.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Edit teacher and assign batches",
+   "w": 1280,
+   "x": 2800,
+   "y": 7000
+  },
+  "W-A-Enquiries.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Admin enquiries",
+   "w": 1280,
+   "x": 2800,
+   "y": 3000
+  },
+  "W-A-EnquiryDetail.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Enquiry: add, follow up, convert",
+   "w": 1280,
+   "x": 2800,
+   "y": 10000
+  },
+  "W-A-ExamNew.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "New exam and papers",
+   "w": 1280,
+   "x": 0,
+   "y": 10000
+  },
+  "W-A-Exams.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Exams: view, edit, delete, web",
+   "w": 1280,
+   "x": 1400,
+   "y": 3000
+  },
+  "W-A-FeeReminder.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Send fee reminder",
+   "w": 1280,
+   "x": 2800,
+   "y": 6000
+  },
+  "W-A-Fees.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Admin fees",
+   "w": 1280,
+   "x": 1400,
+   "y": 2000
+  },
+  "W-A-Leave.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Admin leave requests",
+   "w": 1280,
+   "x": 0,
+   "y": 2000
+  },
+  "W-A-LectureAttendance.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "One lecture's attendance",
+   "w": 1280,
+   "x": 0,
+   "y": 9000
+  },
+  "W-A-LectureEdit.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Edit, cancel or remove a lecture",
+   "w": 1280,
+   "x": 2800,
+   "y": 8000
+  },
+  "W-A-PayoutDetail.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Teacher pay: month detail and payout",
+   "w": 1280,
+   "x": 0,
+   "y": 11000
+  },
+  "W-A-Problems.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Problem reports",
+   "w": 1280,
+   "x": 2800,
+   "y": 5000
+  },
+  "W-A-Promotion.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Admin promotion",
+   "w": 1280,
+   "x": 1400,
+   "y": 4000
+  },
+  "W-A-Reports.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Reports",
+   "w": 1280,
+   "x": 2800,
+   "y": 4000
+  },
+  "W-A-Results.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Results and report cards",
+   "w": 1280,
+   "x": 1400,
+   "y": 10000
+  },
+  "W-A-Setup.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Setup: classes and their subjects, web",
+   "w": 1280,
+   "x": 0,
+   "y": 5000
+  },
+  "W-A-SetupMore.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Setup: branding and web address, web",
+   "w": 1280,
+   "x": 2800,
+   "y": 9000
+  },
+  "W-A-StudentFees.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Student fees, receipt, reversal",
+   "w": 1280,
+   "x": 1400,
+   "y": 6000
+  },
+  "W-A-Students.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Admin students",
+   "w": 1280,
+   "x": 1400,
+   "y": 0
+  },
+  "W-A-TeacherLeave.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Teacher leave and substitutes",
+   "w": 1280,
+   "x": 0,
+   "y": 8000
+  },
+  "W-A-TeacherPay.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Admin teacher pay",
+   "w": 1280,
+   "x": 0,
+   "y": 4000
+  },
+  "W-A-TeacherPerf.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Teacher performance",
+   "w": 1280,
+   "x": 1400,
+   "y": 8000
+  },
+  "W-A-TeacherProfile.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Teacher profile",
+   "w": 1280,
+   "x": 0,
+   "y": 7000
+  },
+  "W-A-Teachers.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Admin teachers",
+   "w": 1280,
+   "x": 0,
+   "y": 1000
+  },
+  "W-A-Timetable.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Timetable editor",
+   "w": 1280,
+   "x": 1400,
+   "y": 1000
+  },
+  "W-Consent.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_shared",
+   "title": "Consent gate",
+   "w": 1280,
+   "x": 1400,
+   "y": 0
+  },
+  "W-Notifications.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_shared",
+   "title": "Notifications",
+   "w": 1280,
+   "x": 2800,
+   "y": 0
+  },
+  "W-S-Classroom.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_student",
+   "title": "Student classroom",
+   "w": 1280,
+   "x": 2800,
+   "y": 0
+  },
+  "W-S-DoubtNew.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_student",
+   "title": "Ask a doubt",
+   "w": 1280,
+   "x": 1400,
+   "y": 2000
+  },
+  "W-S-Doubts.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_student",
+   "title": "Student doubts",
+   "w": 1280,
+   "x": 2800,
+   "y": 1000
+  },
+  "W-S-Exams.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_student",
+   "title": "Student exams",
+   "w": 1280,
+   "x": 1400,
+   "y": 1000
+  },
+  "W-S-Home.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_student",
+   "title": "Student home",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "W-S-Me.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_student",
+   "title": "Student me",
+   "w": 1280,
+   "x": 0,
+   "y": 2000
+  },
+  "W-S-Receipt.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_student",
+   "title": "Receipt",
+   "w": 1280,
+   "x": 2800,
+   "y": 2000
+  },
+  "W-S-Timetable.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_student",
+   "title": "Student timetable",
+   "w": 1280,
+   "x": 1400,
+   "y": 0
+  },
+  "W-S-Updates.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_student",
+   "title": "Student updates",
+   "w": 1280,
+   "x": 0,
+   "y": 1000
+  },
+  "W-SA-AddAdmin.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_super",
+   "title": "Add admin with a preset",
+   "w": 1280,
+   "x": 0,
+   "y": 3000
+  },
+  "W-SA-Admins.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_super",
+   "title": "SuperAdmin admins",
+   "w": 1280,
+   "x": 0,
+   "y": 1000
+  },
+  "W-SA-Boards.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_super",
+   "title": "Boards and mediums, web",
+   "w": 1280,
+   "x": 0,
+   "y": 2000
+  },
+  "W-SA-Branches.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_super",
+   "title": "Branches: add, view, edit, delete, web",
+   "w": 1280,
+   "x": 1400,
+   "y": 0
+  },
+  "W-SA-Consent.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_super",
+   "title": "Consent and data requests",
+   "w": 1280,
+   "x": 1400,
+   "y": 2000
+  },
+  "W-SA-Dashboard.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_super",
+   "title": "SuperAdmin dashboard",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "W-SA-Features.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_super",
+   "title": "Features, rules and consent policy",
+   "w": 1280,
+   "x": 2800,
+   "y": 3000
+  },
+  "W-SA-People.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_super",
+   "title": "SuperAdmin people",
+   "w": 1280,
+   "x": 2800,
+   "y": 0
+  },
+  "W-SA-Transfers.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_super",
+   "title": "SuperAdmin transfers",
+   "w": 1280,
+   "x": 1400,
+   "y": 1000
+  },
+  "W-SA-YearNew.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_super",
+   "title": "Start a new academic year",
+   "w": 1280,
+   "x": 1400,
+   "y": 3000
+  },
+  "W-SA-Years.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_super",
+   "title": "Academic years, web",
+   "w": 1280,
+   "x": 2800,
+   "y": 1000
+  },
+  "W-Settings.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_shared",
+   "title": "Settings",
+   "w": 1280,
+   "x": 0,
+   "y": 1000
+  },
+  "W-SignIn.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_shared",
+   "title": "Sign in",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "W-T-Announce.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_teacher",
+   "title": "Teacher announcements",
+   "w": 1280,
+   "x": 1400,
+   "y": 2000
+  },
+  "W-T-AssignmentNew.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_teacher",
+   "title": "New assignment",
+   "w": 1280,
+   "x": 0,
+   "y": 4000
+  },
+  "W-T-Classes.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_teacher",
+   "title": "Teacher classes",
+   "w": 1280,
+   "x": 0,
+   "y": 1000
+  },
+  "W-T-ContentItem.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_teacher",
+   "title": "Edit, hide or delete a note",
+   "w": 1280,
+   "x": 2800,
+   "y": 4000
+  },
+  "W-T-Doubts.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_teacher",
+   "title": "Teacher doubts",
+   "w": 1280,
+   "x": 2800,
+   "y": 1000
+  },
+  "W-T-Grade.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_teacher",
+   "title": "Teacher grading",
+   "w": 1280,
+   "x": 1400,
+   "y": 1000
+  },
+  "W-T-Leave.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_teacher",
+   "title": "Teacher leave",
+   "w": 1280,
+   "x": 2800,
+   "y": 2000
+  },
+  "W-T-Marks.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_teacher",
+   "title": "Teacher enter marks",
+   "w": 1280,
+   "x": 0,
+   "y": 2000
+  },
+  "W-T-Pay.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_teacher",
+   "title": "Teacher pay",
+   "w": 1280,
+   "x": 0,
+   "y": 3000
+  },
+  "W-T-QuizNew.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_teacher",
+   "title": "Build a quiz",
+   "w": 1280,
+   "x": 1400,
+   "y": 3000
+  },
+  "W-T-QuizResults.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_teacher",
+   "title": "Quiz results and actions",
+   "w": 1280,
+   "x": 2800,
+   "y": 3000
+  },
+  "W-T-Submissions.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_teacher",
+   "title": "Assignment answers and actions",
+   "w": 1280,
+   "x": 1400,
+   "y": 4000
+  },
+  "W-T-Timetable.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_teacher",
+   "title": "Teacher timetable",
+   "w": 1280,
+   "x": 1400,
+   "y": 0
+  },
+  "W-T-Today.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_teacher",
+   "title": "Teacher today",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "X-Notifications.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "auth",
+   "title": "Notifications",
+   "w": 390,
+   "x": 1880,
+   "y": 0
+  },
+  "X-ReportProblem.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "auth",
+   "title": "Report a problem",
+   "w": 390,
+   "x": 0,
+   "y": 964
+  },
+  "X-Settings.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "auth",
+   "title": "Settings",
+   "w": 390,
+   "x": 2350,
+   "y": 0
+  },
+  "X-States.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "auth",
+   "title": "Empty, loading, offline, error",
+   "w": 390,
+   "x": 1410,
+   "y": 964
+  },
+  "ChatApp.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "chat",
+   "title": "Chat list",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "Chat-Group.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "chat",
+   "title": "Group chat",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "Chat-GroupInfo.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "chat",
+   "title": "Group info",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "Chat-Contact.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "chat",
+   "title": "One-to-one chat, menu open",
+   "w": 390,
+   "x": 1410,
+   "y": 0
+  },
+  "Chat-ContactInfo.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "chat",
+   "title": "Contact info",
+   "w": 390,
+   "x": 1880,
+   "y": 0
+  },
+  "Chat-Media.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "chat",
+   "title": "Media, links and docs",
+   "w": 390,
+   "x": 2350,
+   "y": 0
+  },
+  "Chat-TeacherNew.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "chat",
+   "title": "Teacher: new group",
+   "w": 390,
+   "x": 0,
+   "y": 964
+  },
+  "Chat-TeacherWait.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "chat",
+   "title": "Teacher: waiting for approval",
+   "w": 390,
+   "x": 470,
+   "y": 964
+  },
+  "Chat-Approve.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "chat",
+   "title": "Admin: approve group requests",
+   "w": 390,
+   "x": 940,
+   "y": 964
+  },
+  "Chat-StudentNew.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "chat",
+   "title": "Student: new group",
+   "w": 390,
+   "x": 1410,
+   "y": 964
+  },
+  "S-Chats.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Chats",
+   "w": 390,
+   "x": 2860,
+   "y": 0
+  },
+  "T-Chats.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Chats",
+   "w": 390,
+   "x": 2860,
+   "y": 0
+  },
+  "A-Chats.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Chats",
+   "w": 390,
+   "x": 2860,
+   "y": 0
+  },
+  "SA-Chats.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "super",
+   "title": "Chats",
+   "w": 390,
+   "x": 2860,
+   "y": 0
+  },
+  "S-Chapter.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "student",
+   "title": "Chapter",
+   "w": 390,
+   "x": 940,
+   "y": 2892
+  },
+  "A-Subject.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Content library",
+   "w": 390,
+   "x": 1410,
+   "y": 5784
+  },
+  "T-Chapter.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "teacher",
+   "title": "Chapter (teacher)",
+   "w": 390,
+   "x": 1410,
+   "y": 0
+  },
+  "A-Chapter.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Chapter (admin)",
+   "w": 390,
+   "x": 1880,
+   "y": 5784
+  },
+  "A-ClassAttendance.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Class attendance",
+   "w": 390,
+   "x": 2350,
+   "y": 5784
+  },
+  "W-A-ClassAttendance.dc.html": {
+   "h": 860,
+   "is_interactive": true,
+   "page": "w_admin",
+   "title": "Class attendance",
+   "w": 1280,
+   "x": 2800,
+   "y": 11000
+  },
+  "W-Site-Home.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 4300,
+   "page": "site",
+   "title": "Landing page",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "W-Site-Features.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 2300,
+   "page": "site",
+   "title": "Features",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "W-Site-Pricing.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 2800,
+   "page": "site",
+   "title": "Plans and pricing",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "W-Site-Demo.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 1450,
+   "page": "site",
+   "title": "Book a demo",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "W-Site-Contact.dc.html": {
+   "x": 4080,
+   "y": 1570,
+   "w": 1280,
+   "h": 1200,
+   "page": "site",
+   "title": "Contact",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "W-Site-Legal.dc.html": {
+   "x": 4080,
+   "y": 2890,
+   "w": 1280,
+   "h": 1250,
+   "page": "site",
+   "title": "Terms, privacy and refund",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Signup.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "signup",
+   "title": "Sign up and start free trial",
+   "is_interactive": true
+  },
+  "Onboard.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "signup",
+   "title": "Setup wizard",
+   "is_interactive": true
+  },
+  "W-Signup.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 1280,
+   "h": 860,
+   "page": "signup",
+   "title": "Sign up and start free trial, web",
+   "is_interactive": true
+  },
+  "W-Onboard.dc.html": {
+   "x": 1360,
+   "y": 964,
+   "w": 1280,
+   "h": 860,
+   "page": "signup",
+   "title": "Setup wizard, web",
+   "is_interactive": true
+  },
+  "Billing.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "billing",
+   "title": "Plan and billing",
+   "is_interactive": true
+  },
+  "Billing-Plans.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "billing",
+   "title": "Change plan",
+   "is_interactive": true
+  },
+  "X-PlanStates.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "billing",
+   "title": "Trial ending, locked, limit, paused",
+   "is_interactive": true
+  },
+  "W-Billing.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 1280,
+   "h": 860,
+   "page": "billing",
+   "title": "Plan and billing, web",
+   "is_interactive": true
+  },
+  "W-Billing-Plans.dc.html": {
+   "x": 1360,
+   "y": 964,
+   "w": 1280,
+   "h": 860,
+   "page": "billing",
+   "title": "Change plan, web",
+   "is_interactive": true
+  },
+  "W-Billing-Invoice.dc.html": {
+   "x": 2720,
+   "y": 964,
+   "w": 1280,
+   "h": 860,
+   "page": "billing",
+   "title": "GST invoice, web"
+  },
+  "W-PlanStates.dc.html": {
+   "x": 0,
+   "y": 1944,
+   "w": 1280,
+   "h": 860,
+   "page": "billing",
+   "title": "Trial ending, locked, limit, paused, web",
+   "is_interactive": true
+  },
+  "W-P-Dashboard.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 860,
+   "page": "platform",
+   "title": "Overview",
+   "is_interactive": true
+  },
+  "W-P-Institutes.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 860,
+   "page": "platform",
+   "title": "All institutes",
+   "is_interactive": true
+  },
+  "W-P-Institute.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 860,
+   "page": "platform",
+   "title": "One institute: extend trial, change plan, pause, delete",
+   "is_interactive": true
+  },
+  "W-P-Revenue.dc.html": {
+   "x": 0,
+   "y": 980,
+   "w": 1280,
+   "h": 860,
+   "page": "platform",
+   "title": "Revenue and renewals",
+   "is_interactive": true
+  },
+  "W-P-Plans.dc.html": {
+   "x": 1360,
+   "y": 980,
+   "w": 1280,
+   "h": 860,
+   "page": "platform",
+   "title": "Plans, prices and feature switches",
+   "is_interactive": true
+  },
+  "W-P-Coupons.dc.html": {
+   "x": 2720,
+   "y": 980,
+   "w": 1280,
+   "h": 860,
+   "page": "platform",
+   "title": "Coupons",
+   "is_interactive": true
+  },
+  "W-P-Tickets.dc.html": {
+   "x": 0,
+   "y": 1960,
+   "w": 1280,
+   "h": 860,
+   "page": "platform",
+   "title": "Support tickets",
+   "is_interactive": true
+  },
+  "W-P-Support.dc.html": {
+   "x": 1360,
+   "y": 1960,
+   "w": 1280,
+   "h": 860,
+   "page": "platform",
+   "title": "Sign in as an institute",
+   "is_interactive": true
+  },
+  "A-Setup-Subjects.dc.html": {
+   "x": 0,
+   "y": 7000,
+   "w": 390,
+   "h": 844,
+   "page": "admin",
+   "title": "Setup: subjects",
+   "is_interactive": true
+  },
+  "A-Setup-Chapters.dc.html": {
+   "x": 470,
+   "y": 7000,
+   "w": 390,
+   "h": 844,
+   "page": "admin",
+   "title": "Setup: chapters and topics",
+   "is_interactive": true
+  },
+  "A-Setup-Batches.dc.html": {
+   "x": 940,
+   "y": 7000,
+   "w": 390,
+   "h": 844,
+   "page": "admin",
+   "title": "Setup: batches",
+   "is_interactive": true
+  },
+  "A-Setup-Rooms.dc.html": {
+   "x": 1410,
+   "y": 7000,
+   "w": 390,
+   "h": 844,
+   "page": "admin",
+   "title": "Setup: rooms",
+   "is_interactive": true
+  },
+  "A-Setup-Holidays.dc.html": {
+   "x": 1880,
+   "y": 7000,
+   "w": 390,
+   "h": 844,
+   "page": "admin",
+   "title": "Setup: holidays",
+   "is_interactive": true
+  },
+  "A-Setup-Fees.dc.html": {
+   "x": 2350,
+   "y": 7000,
+   "w": 390,
+   "h": 844,
+   "page": "admin",
+   "title": "Setup: fee plans",
+   "is_interactive": true
+  },
+  "W-A-Setup-Subjects.dc.html": {
+   "x": 0,
+   "y": 12230,
+   "w": 1280,
+   "h": 860,
+   "page": "w_admin",
+   "title": "Setup: subjects, web",
+   "is_interactive": true
+  },
+  "W-A-Setup-Chapters.dc.html": {
+   "x": 1360,
+   "y": 12230,
+   "w": 1280,
+   "h": 860,
+   "page": "w_admin",
+   "title": "Setup: chapters and topics, web",
+   "is_interactive": true
+  },
+  "W-A-Setup-Batches.dc.html": {
+   "x": 2720,
+   "y": 12230,
+   "w": 1280,
+   "h": 860,
+   "page": "w_admin",
+   "title": "Setup: batches, web",
+   "is_interactive": true
+  },
+  "W-A-Setup-Rooms.dc.html": {
+   "x": 0,
+   "y": 13210,
+   "w": 1280,
+   "h": 860,
+   "page": "w_admin",
+   "title": "Setup: rooms, web",
+   "is_interactive": true
+  },
+  "W-A-Setup-Holidays.dc.html": {
+   "x": 1360,
+   "y": 13210,
+   "w": 1280,
+   "h": 860,
+   "page": "w_admin",
+   "title": "Setup: holidays, web",
+   "is_interactive": true
+  },
+  "W-A-Setup-Fees.dc.html": {
+   "x": 2720,
+   "y": 13210,
+   "w": 1280,
+   "h": 860,
+   "page": "w_admin",
+   "title": "Setup: fee plans, web",
+   "is_interactive": true
+  },
+  "T-Assignments.dc.html": {
+   "x": 0,
+   "y": 4120,
+   "w": 390,
+   "h": 844,
+   "page": "teacher",
+   "title": "Assignments: add, view, edit, delete",
+   "is_interactive": true
+  },
+  "T-Quizzes.dc.html": {
+   "x": 470,
+   "y": 4120,
+   "w": 390,
+   "h": 844,
+   "page": "teacher",
+   "title": "Quizzes: add, view, edit, delete",
+   "is_interactive": true
+  },
+  "W-T-Assignments.dc.html": {
+   "x": 0,
+   "y": 5230,
+   "w": 1280,
+   "h": 860,
+   "page": "w_teacher",
+   "title": "Assignments, web",
+   "is_interactive": true
+  },
+  "W-T-Quizzes.dc.html": {
+   "x": 1360,
+   "y": 5230,
+   "w": 1280,
+   "h": 860,
+   "page": "w_teacher",
+   "title": "Quizzes, web",
+   "is_interactive": true
+  }
+ },
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-19T14:40:00Z"
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas",
+  "page": "site"
+ },
+ "noteOrder": [
+  "title_auth",
+  "title_student",
+  "title_teacher",
+  "title_admin",
+  "title_super",
+  "howto",
+  "title_w_shared",
+  "title_w_student",
+  "title_w_teacher",
+  "title_w_admin",
+  "title_w_super",
+  "web",
+  "note-a7ieub",
+  "shape-9p3b3b",
+  "note-mof4d5",
+  "note-piy8o4",
+  "note-zpybi4",
+  "note-8ws7f5",
+  "note-w2ytma",
+  "shape-r3ar1z",
+  "shape-wzo7aa",
+  "shape-7jzoqy",
+  "note-ue1v01",
+  "title_chat",
+  "chat_howto",
+  "title_site",
+  "title_signup",
+  "title_billing",
+  "title_platform",
+  "decisions",
+  "platform_note",
+  "title_admin_setup",
+  "title_wadmin_setup",
+  "title_teacher_crud",
+  "title_wteacher_crud",
+  "crud_note"
+ ],
+ "notes": {
+  "howto": {
+   "fill": "orange",
+   "page": "auth",
+   "text": "Press Play on any screen to try it. Tabs, buttons, chips, switches and sheets work, and screens link to each other.\n\nMotion: cards rise in one after another, buttons and tabs press with a spring, sheets slide up, toasts pop in, bars and rings fill.\n\nRules kept: white background, one yellow (#FFDA08), dark text, Inter, status as icon + coloured word, no fee alerts on student Home.",
+   "w": 380,
+   "x": 2860,
+   "y": 0
+  },
+  "note-8ws7f5": {
+   "page": "student",
+   "size": 48,
+   "text": "SuperAdmin -> All",
+   "w": 595,
+   "x": 4390,
+   "y": -879
+  },
+  "note-a7ieub": {
+   "page": "student",
+   "size": 28,
+   "text": "Add chapterwise section for each subject",
+   "w": 276,
+   "x": 1726,
+   "y": -238
+  },
+  "note-mof4d5": {
+   "fill": "green",
+   "page": "student",
+   "size": 48,
+   "text": "Student -> Admin\nStudent -> Teacher\nStudent -> Student",
+   "w": 595,
+   "x": 4390,
+   "y": -122
+  },
+  "note-piy8o4": {
+   "fill": "blue",
+   "page": "student",
+   "size": 48,
+   "text": "Admin -> SuperAdmin\nAdmin -> Another Admin\nAdmin -> Teacher\nAdmin -> Student",
+   "w": 595,
+   "x": 4390,
+   "y": -746
+  },
+  "note-ue1v01": {
+   "bold": false,
+   "kind": "title1",
+   "page": "student",
+   "size": 16,
+   "text": "Take Approval from admin before creating grp",
+   "w": 240,
+   "x": 4028,
+   "y": -434
+  },
+  "note-w2ytma": {
+   "page": "student",
+   "size": 48,
+   "text": "Permission to create groups",
+   "w": 762,
+   "x": 3326,
+   "y": -567
+  },
+  "note-zpybi4": {
+   "fill": "purple",
+   "page": "student",
+   "size": 48,
+   "text": "Teacher -> SuperAdmin\nTeacher -> Admin\nTeacher -> Student\nTeacher -> Teacher",
+   "w": 595,
+   "x": 4390,
+   "y": -434
+  },
+  "shape-7jzoqy": {
+   "kind": "arrow",
+   "page": "student",
+   "x": 4088,
+   "x2": 4390,
+   "y": -509,
+   "y2": -309
+  },
+  "shape-9p3b3b": {
+   "kind": "arrow",
+   "page": "student",
+   "x": 1841,
+   "x2": 1837,
+   "y": -99,
+   "y2": 85
+  },
+  "shape-r3ar1z": {
+   "kind": "arrow",
+   "page": "student",
+   "x": 4088,
+   "x2": 4390,
+   "y": -509,
+   "y2": -612
+  },
+  "shape-wzo7aa": {
+   "kind": "arrow",
+   "page": "student",
+   "x": 4088,
+   "x2": 4390,
+   "y": -509,
+   "y2": -835
+  },
+  "title_admin": {
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "admin",
+   "text": "Admin",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "title_auth": {
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "auth",
+   "text": "Sign in and shared",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "title_student": {
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "student",
+   "text": "Student",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "title_super": {
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "super",
+   "text": "SuperAdmin",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "title_teacher": {
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "teacher",
+   "text": "Teacher",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "title_w_admin": {
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "w_admin",
+   "text": "Web: Admin",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "title_w_shared": {
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "w_shared",
+   "text": "Web: sign in and shared",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "title_w_student": {
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "w_student",
+   "text": "Web: Student",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "title_w_super": {
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "w_super",
+   "text": "Web: SuperAdmin",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "title_w_teacher": {
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "w_teacher",
+   "text": "Web: Teacher",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "web": {
+   "page": "w_shared",
+   "text": "Web layout (768 px and wider): side nav with every item listed, top bar with search, bell and account; staff also get branch and year pickers. Lists become tables, people and leave requests are list + detail side by side, sheets become centred dialogs, and the timetable is a week grid.",
+   "w": 380,
+   "x": 4220,
+   "y": 0
+  },
+  "title_chat": {
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "chat",
+   "text": "Chat",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "chat_howto": {
+   "fill": "orange",
+   "page": "chat",
+   "text": "Press Play on Chat list and tap around. Every screen here is the same working app, opened at a different step.\n\nSwitch role from the pill at the top right of Chats (SuperAdmin, Admin, Teacher, Student). What you change carries over, so a group a Teacher sends for approval shows up for the Admin.\n\nWho can add whom to a group: SuperAdmin, Admin and Teacher can add anyone. Students can add Admins, Teachers and Students, not a SuperAdmin. A Teacher's group waits for an Admin or SuperAdmin to approve it.\n\nNo voice or video call buttons anywhere. Names are sample people.",
+   "w": 380,
+   "x": 1880,
+   "y": 964
+  },
+  "title_site": {
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "site",
+   "w": 240,
+   "x": 0,
+   "y": -260,
+   "text": "Website"
+  },
+  "title_signup": {
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "signup",
+   "w": 240,
+   "x": 0,
+   "y": -260,
+   "text": "Sign up and onboarding"
+  },
+  "title_billing": {
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "billing",
+   "w": 240,
+   "x": 0,
+   "y": -260,
+   "text": "Plan and billing (institute owner)"
+  },
+  "title_platform": {
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "platform",
+   "w": 240,
+   "x": 0,
+   "y": -260,
+   "text": "Platform owner console (you)"
+  },
+  "decisions": {
+   "page": "site",
+   "fill": "orange",
+   "w": 420,
+   "x": -560,
+   "y": 0,
+   "text": "SaaS decisions (from your answers, Dec 19)\n\nWho buys: solo tutors, coaching institutes with branches, and schools.\n\nPricing: tiered plans sized by number of students, monthly or yearly billing. Prices are [YOUR PRICE] placeholders; student limits are suggestions to edit.\n\nTrial: 14-day free trial, no card needed.\n\nWhite-label: one shared app; each institute gets its own logo, brand colour and web address (subdomain).\n\nNew role above SuperAdmin: Platform owner (you)."
+  },
+  "platform_note": {
+   "page": "platform",
+   "fill": "blue",
+   "w": 380,
+   "x": -520,
+   "y": 0,
+   "text": "This is you: the platform owner, a new role above SuperAdmin. Each institute owner (today\u2019s SuperAdmin) is your customer.\n\nCounts and revenue on these screens are sample data. Prices stay [YOUR PRICE] until you set them in Plans and features."
+  },
+  "title_admin_setup": {
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "admin",
+   "w": 240,
+   "x": 0,
+   "y": 6760,
+   "text": "Setup: add, view, edit, delete"
+  },
+  "title_wadmin_setup": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "w_admin",
+   "w": 240,
+   "x": 0,
+   "y": 11990,
+   "text": "Setup: add, view, edit, delete"
+  },
+  "title_teacher_crud": {
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "teacher",
+   "w": 240,
+   "x": 0,
+   "y": 3880,
+   "text": "Assignments and quizzes"
+  },
+  "title_wteacher_crud": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "w_teacher",
+   "w": 240,
+   "x": 0,
+   "y": 4990,
+   "text": "Assignments and quizzes"
+  },
+  "crud_note": {
+   "page": "admin",
+   "fill": "orange",
+   "w": 380,
+   "x": 2900,
+   "y": 7000,
+   "text": "Setup now lives here, inside the Admin app. Open Setup from More: the chips switch between Classes, Subjects, Chapters, Batches, Rooms, Holidays, Fee plans and Branding.\n\nEvery item has add, view, edit and delete. Classes hold their subjects, subjects hold chapters, chapters hold topics. Delete always says what else is affected and can be undone."
+  }
+ },
+ "order": [
+  "Auth-SignIn.dc.html",
+  "Auth-Forgot.dc.html",
+  "Auth-ChangePassword.dc.html",
+  "Auth-Consent.dc.html",
+  "X-Notifications.dc.html",
+  "X-Settings.dc.html",
+  "X-ReportProblem.dc.html",
+  "Auth-Reset.dc.html",
+  "Auth-AddChild.dc.html",
+  "X-States.dc.html",
+  "T-Today.dc.html",
+  "T-Timetable.dc.html",
+  "T-Lecture.dc.html",
+  "T-Classes.dc.html",
+  "T-Subject.dc.html",
+  "T-Chapter.dc.html",
+  "T-Grade.dc.html",
+  "T-Doubts.dc.html",
+  "T-Me.dc.html",
+  "T-Announcements.dc.html",
+  "T-Leave.dc.html",
+  "T-Exams.dc.html",
+  "T-Pay.dc.html",
+  "T-QuizNew.dc.html",
+  "A-Dashboard.dc.html",
+  "A-Students.dc.html",
+  "A-StudentProfile.dc.html",
+  "A-Admit.dc.html",
+  "A-Teachers.dc.html",
+  "A-Timetable.dc.html",
+  "A-Attendance.dc.html",
+  "A-ClassAttendance.dc.html",
+  "A-LeaveRequests.dc.html",
+  "A-Fees.dc.html",
+  "A-Content.dc.html",
+  "A-Subject.dc.html",
+  "A-Chapter.dc.html",
+  "A-Announcements.dc.html",
+  "A-Setup.dc.html",
+  "A-AuditLog.dc.html",
+  "A-Enquiries.dc.html",
+  "A-Exams.dc.html",
+  "A-TeacherPay.dc.html",
+  "A-Promotion.dc.html",
+  "A-Reports.dc.html",
+  "A-Problems.dc.html",
+  "A-More.dc.html",
+  "A-TeacherProfile.dc.html",
+  "A-AddTeacher.dc.html",
+  "A-TeacherLeave.dc.html",
+  "A-TeacherPerf.dc.html",
+  "A-LectureAttendance.dc.html",
+  "A-SetupMore.dc.html",
+  "A-StudentFees.dc.html",
+  "A-Compose.dc.html",
+  "A-Results.dc.html",
+  "SA-Branches.dc.html",
+  "SA-People.dc.html",
+  "SA-Admins.dc.html",
+  "SA-Transfers.dc.html",
+  "SA-Years.dc.html",
+  "SA-Boards.dc.html",
+  "SA-Consent.dc.html",
+  "W-SignIn.dc.html",
+  "W-Consent.dc.html",
+  "W-Notifications.dc.html",
+  "W-Settings.dc.html",
+  "W-S-Home.dc.html",
+  "W-S-Timetable.dc.html",
+  "W-S-Classroom.dc.html",
+  "W-S-Updates.dc.html",
+  "W-S-Exams.dc.html",
+  "W-S-Doubts.dc.html",
+  "W-S-Me.dc.html",
+  "W-T-Today.dc.html",
+  "W-T-Timetable.dc.html",
+  "W-T-Classes.dc.html",
+  "W-T-Grade.dc.html",
+  "W-T-Doubts.dc.html",
+  "W-T-Marks.dc.html",
+  "W-T-Announce.dc.html",
+  "W-T-Leave.dc.html",
+  "W-T-Pay.dc.html",
+  "W-A-Dashboard.dc.html",
+  "W-A-Students.dc.html",
+  "W-A-Admit.dc.html",
+  "W-A-Teachers.dc.html",
+  "W-A-Timetable.dc.html",
+  "W-A-Attendance.dc.html",
+  "W-A-ClassAttendance.dc.html",
+  "W-A-Leave.dc.html",
+  "W-A-Fees.dc.html",
+  "W-A-Content.dc.html",
+  "W-A-Announce.dc.html",
+  "W-A-Exams.dc.html",
+  "W-A-Enquiries.dc.html",
+  "W-A-TeacherPay.dc.html",
+  "W-A-Promotion.dc.html",
+  "W-A-Reports.dc.html",
+  "W-A-Setup.dc.html",
+  "W-A-Audit.dc.html",
+  "W-A-Problems.dc.html",
+  "W-SA-Dashboard.dc.html",
+  "W-SA-Branches.dc.html",
+  "W-SA-People.dc.html",
+  "W-SA-Admins.dc.html",
+  "W-SA-Transfers.dc.html",
+  "W-SA-Years.dc.html",
+  "W-SA-Boards.dc.html",
+  "W-SA-Consent.dc.html",
+  "T-AssignmentNew.dc.html",
+  "T-Submissions.dc.html",
+  "T-LeaveNew.dc.html",
+  "T-QuizResults.dc.html",
+  "T-ContentItem.dc.html",
+  "A-EditStudent.dc.html",
+  "A-Receipt.dc.html",
+  "A-FeeReminder.dc.html",
+  "A-EditTeacher.dc.html",
+  "A-LectureEdit.dc.html",
+  "A-ExamNew.dc.html",
+  "A-EnquiryDetail.dc.html",
+  "A-PayoutDetail.dc.html",
+  "A-Deleted.dc.html",
+  "SA-AddAdmin.dc.html",
+  "SA-YearNew.dc.html",
+  "SA-Features.dc.html",
+  "W-S-DoubtNew.dc.html",
+  "W-S-Receipt.dc.html",
+  "W-T-QuizNew.dc.html",
+  "W-T-QuizResults.dc.html",
+  "W-T-AssignmentNew.dc.html",
+  "W-T-Submissions.dc.html",
+  "W-T-ContentItem.dc.html",
+  "W-A-EditStudent.dc.html",
+  "W-A-StudentFees.dc.html",
+  "W-A-FeeReminder.dc.html",
+  "W-A-TeacherProfile.dc.html",
+  "W-A-AddTeacher.dc.html",
+  "W-A-EditTeacher.dc.html",
+  "W-A-TeacherLeave.dc.html",
+  "W-A-TeacherPerf.dc.html",
+  "W-A-LectureEdit.dc.html",
+  "W-A-LectureAttendance.dc.html",
+  "W-A-SetupMore.dc.html",
+  "W-A-ExamNew.dc.html",
+  "W-A-Results.dc.html",
+  "W-A-EnquiryDetail.dc.html",
+  "W-A-PayoutDetail.dc.html",
+  "W-A-Deleted.dc.html",
+  "W-SA-AddAdmin.dc.html",
+  "W-SA-YearNew.dc.html",
+  "W-SA-Features.dc.html",
+  "S-Home.dc.html",
+  "S-Timetable.dc.html",
+  "S-Lecture.dc.html",
+  "S-Classroom.dc.html",
+  "S-Subject.dc.html",
+  "S-Chapter.dc.html",
+  "S-Assignment.dc.html",
+  "S-Quiz.dc.html",
+  "S-Doubt.dc.html",
+  "S-Updates.dc.html",
+  "S-Me.dc.html",
+  "S-Attendance.dc.html",
+  "S-Leave.dc.html",
+  "S-LeaveNew.dc.html",
+  "S-Exams.dc.html",
+  "S-Fees.dc.html",
+  "S-Profile.dc.html",
+  "S-MyData.dc.html",
+  "S-SwitchChild.dc.html",
+  "S-DoubtNew.dc.html",
+  "S-Receipt.dc.html",
+  "ChatApp.dc.html",
+  "Chat-Group.dc.html",
+  "Chat-GroupInfo.dc.html",
+  "Chat-Contact.dc.html",
+  "Chat-ContactInfo.dc.html",
+  "Chat-Media.dc.html",
+  "Chat-TeacherNew.dc.html",
+  "Chat-TeacherWait.dc.html",
+  "Chat-Approve.dc.html",
+  "Chat-StudentNew.dc.html",
+  "S-Chats.dc.html",
+  "T-Chats.dc.html",
+  "A-Chats.dc.html",
+  "SA-Chats.dc.html",
+  "W-Site-Home.dc.html",
+  "W-Site-Features.dc.html",
+  "W-Site-Pricing.dc.html",
+  "W-Site-Demo.dc.html",
+  "W-Site-Contact.dc.html",
+  "W-Site-Legal.dc.html",
+  "Signup.dc.html",
+  "Onboard.dc.html",
+  "W-Signup.dc.html",
+  "W-Onboard.dc.html",
+  "Billing.dc.html",
+  "Billing-Plans.dc.html",
+  "X-PlanStates.dc.html",
+  "W-Billing.dc.html",
+  "W-Billing-Plans.dc.html",
+  "W-Billing-Invoice.dc.html",
+  "W-PlanStates.dc.html",
+  "W-P-Dashboard.dc.html",
+  "W-P-Institutes.dc.html",
+  "W-P-Institute.dc.html",
+  "W-P-Revenue.dc.html",
+  "W-P-Plans.dc.html",
+  "W-P-Coupons.dc.html",
+  "W-P-Tickets.dc.html",
+  "W-P-Support.dc.html",
+  "A-Setup-Subjects.dc.html",
+  "A-Setup-Chapters.dc.html",
+  "A-Setup-Batches.dc.html",
+  "A-Setup-Rooms.dc.html",
+  "A-Setup-Holidays.dc.html",
+  "A-Setup-Fees.dc.html",
+  "W-A-Setup-Subjects.dc.html",
+  "W-A-Setup-Chapters.dc.html",
+  "W-A-Setup-Batches.dc.html",
+  "W-A-Setup-Rooms.dc.html",
+  "W-A-Setup-Holidays.dc.html",
+  "W-A-Setup-Fees.dc.html",
+  "T-Assignments.dc.html",
+  "T-Quizzes.dc.html",
+  "W-T-Assignments.dc.html",
+  "W-T-Quizzes.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "site",
+   "name": "Website"
+  },
+  {
+   "id": "signup",
+   "name": "Sign up and onboarding"
+  },
+  {
+   "id": "billing",
+   "name": "Plan and billing"
+  },
+  {
+   "id": "platform",
+   "name": "Platform owner console"
+  },
+  {
+   "id": "auth",
+   "name": "Sign in and shared"
+  },
+  {
+   "id": "student",
+   "name": "Student"
+  },
+  {
+   "id": "teacher",
+   "name": "Teacher"
+  },
+  {
+   "id": "admin",
+   "name": "Admin"
+  },
+  {
+   "id": "super",
+   "name": "SuperAdmin"
+  },
+  {
+   "id": "w_shared",
+   "name": "Web: sign in and shared"
+  },
+  {
+   "id": "w_student",
+   "name": "Web: Student"
+  },
+  {
+   "id": "w_teacher",
+   "name": "Web: Teacher"
+  },
+  {
+   "id": "w_admin",
+   "name": "Web: Admin"
+  },
+  {
+   "id": "w_super",
+   "name": "Web: SuperAdmin"
+  },
+  {
+   "id": "chat",
+   "name": "Chat"
+  }
+ ],
+ "title": "Tuition SaaS product design"
+}

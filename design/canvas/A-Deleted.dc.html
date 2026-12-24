@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recently deleted</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="A-More.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Recently deleted</h1><div class="sub">Andheri · kept for 30 days</div></div></header>
+<main class="scroll">
+<div class="card ys rise" style="--i:0;flex-direction:row;gap:10px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><div class="small" style="color:#45413A">After 30 days, a person's name, phone and email are removed. Fee and marks records stay, without the name.</div></div>
+<sc-for list="{{ items }}" as="d" hint-placeholder-count="4"><div class="card rise" style="--i:{{ d.i }};flex-direction:row;gap:12px;align-items:center"><div class="ico n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg></div><div class="grow"><b>{{ d.t }}</b><div class="cap">{{ d.s }}</div><div class="cap" style="color:#A15C00">{{ d.left }}</div></div>
+<sc-if value="{{ d.gone }}" hint-placeholder-val="{{ false }}"><span class="st ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Restored</span></sc-if><sc-if value="{{ d.here }}" hint-placeholder-val="{{ true }}"><button class="btn o sm" onClick="{{ d.undo }}">Restore</button></sc-if></div></sc-for>
+</main><sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ toast }}</div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { r: {}, toast: '' };
+  showToast(msg) { this.setState({ toast: msg, tk: (this.state.tk || 0) + 1 }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  renderVals() { const s = this.state; const IT = [["Om Kulkarni", "Student \u00b7 9 Morning \u00b7 deleted 2 Dec by Priya K", "grad", 16], ["Chapter 2 notes (old)", "Note \u00b7 9A Maths \u00b7 deleted 10 Dec by Mr Rao", "filetext", 24], ["Fatima Ali", "Enquiry \u00b7 deleted 12 Dec by Priya K", "phone", 26], ["Room 5", "Room \u00b7 archived 14 Dec by Priya K", "door", 28]]; 
+    return { toast: s.toast, items: IT.map(([t, sub, icon, days], i) => ({ t, s: sub, i: i + 1, left: days + ' days left to restore', gone: !!s.r[i], here: !s.r[i],
+      undo: () => { this.setState({ r: { ...s.r, [i]: true } }); this.showToast(t + ' restored.'); } })) }; }
+}
+</script>
+</body>
+</html>

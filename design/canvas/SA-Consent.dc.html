@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Consent and data requests</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="A-More.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Consent and data requests</h1></div></header>
+<main class="scroll">
+<div class="seg rise"><button class="on">Waiting · {{ n }}</button><button>Done</button></div>
+<sc-for list="{{ reqs }}" as="r" hint-placeholder-count="3"><div class="card rise" style="--i:{{ r.i }}"><div class="between"><b>{{ r.kind }}</b><sc-if value="{{ r.open }}" hint-placeholder-val="{{ true }}"><span class="st warn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Waiting</span></sc-if><sc-if value="{{ r.done }}" hint-placeholder-val="{{ false }}"><span class="st ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Done</span></sc-if></div>
+<div class="small">{{ r.who }} · asked by {{ r.by }} · {{ r.when }}</div><div class="small" style="color:#45413A">{{ r.note }}</div>
+<sc-if value="{{ r.open }}" hint-placeholder-val="{{ true }}"><div class="hstack"><button class="btn p sm" onClick="{{ r.go }}">{{ r.cta }}</button><button class="btn g sm">Reply</button></div></sc-if></div></sc-for>
+</main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { d: {} };
+  renderVals() {
+    const R = [['Copy of data','Riya Jain, Vashi','Kavita Jain (Mother)','2 days ago','Wants it by email.','Make export'],
+      ['Delete account','Om Kulkarni, Thane','Sanjay Kulkarni (Father)','5 days ago','Moving to another city.','Delete (30-day undo)'],
+      ['Withdraw consent','Jay Shah, Borivali','Nita Shah (Mother)','1 week ago','','Close account']];
+    const d = this.state.d;
+    return { n: R.filter((_, i) => !d[i]).length,
+      reqs: R.map(([kind, who, by, when, note, cta], i) => ({ i: i + 1, kind, who, by, when, note: note || 'No note.', cta, open: !d[i], done: !!d[i], go: () => this.setState({ d: { ...d, [i]: true } }) })) };
+  }
+}
+</script>
+</body>
+</html>

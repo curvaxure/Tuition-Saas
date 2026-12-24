@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add teacher</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="A-Teachers.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Add teacher</h1></div></header>
+<main class="scroll">
+<div class="field rise" style="--i:0"><label>Full name</label><div class="input">Kavya Menon</div></div>
+<div class="field rise" style="--i:1"><label>Username</label><div class="input">kavya.menon<span style="margin-left:auto" class="st ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Available</span></div></div>
+<div class="field rise" style="--i:2"><label>Phone</label><div class="input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 98765 43210</div></div>
+<div class="field rise" style="--i:3"><label>Subjects</label><div class="hstack" style="flex-wrap:wrap"><sc-for list="{{ subs }}" as="s" hint-placeholder-count="5"><button class="fchip {{ s.cls }}" onClick="{{ s.pick }}">{{ s.l }}</button></sc-for></div></div>
+<div class="field rise" style="--i:4"><label>Branches</label><div class="hstack" style="flex-wrap:wrap"><span class="fchip on">Andheri</span><span class="fchip">Borivali</span><span class="fchip">Thane</span></div></div>
+<div class="field rise" style="--i:5"><label>Pay model</label><div class="card flat"><sc-for list="{{ pm }}" as="p" hint-placeholder-count="3"><button class="row" onClick="{{ p.pick }}"><span class="radio {{ p.cls }}"></span><div class="grow"><div class="t">{{ p.l }}</div><div class="s">{{ p.h }}</div></div></button></sc-for></div></div>
+<div class="field rise" style="--i:6"><label>Rate</label><div class="input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3M9 13c6.667 0 6.667-10 0-10"/></svg>₹1,100 an hour</div></div>
+</main>
+<div class="sticky"><button class="btn p full lg" onClick="{{ save }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg> Create account</button></div><sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ toast }}</div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { subs: { Chemistry: true }, pm: 0, toast: '' };
+  showToast(msg) { this.setState({ toast: msg, tk: (this.state.tk || 0) + 1 }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  renderVals() { const s = this.state;
+    return { toast: s.toast,
+      subs: ['Maths','Physics','Chemistry','Biology','English'].map((l) => ({ l, cls: s.subs[l] ? 'on' : '', pick: () => this.setState({ subs: { ...s.subs, [l]: !s.subs[l] } }) })),
+      pm: [['Per hour','Lectures actually taken × rate'],['Per lecture','Fixed amount per lecture'],['Monthly fixed','Same amount every month']].map(([l, h], i) => ({ l, h, cls: s.pm === i ? 'on' : '', pick: () => this.setState({ pm: i }) })),
+      save: () => this.showToast('Account made. One-time password: 4821-KM') }; }
+}
+</script>
+</body>
+</html>

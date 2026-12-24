@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add admin</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="SA-Admins.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Add admin</h1></div></header>
+<main class="scroll">
+<div class="field rise" style="--i:0"><label>Full name</label><div class="input">Kunal Shetty</div></div>
+<div class="field rise" style="--i:1"><label>Username</label><div class="input">kunal.s<span style="margin-left:auto" class="st ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Available</span></div></div>
+<div class="field rise" style="--i:2"><label>Phone</label><div class="input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 98190 77881</div></div><div class="field rise" style="--i:2"><label>Email</label><div class="input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>kunal@example.com</div></div>
+<div class="field rise" style="--i:3"><label>Branch</label><div class="hstack" style="flex-wrap:wrap"><sc-for list="{{ g_br }}" as="c" hint-placeholder-count="4"><button class="fchip {{ c.cls }}" onClick="{{ c.pick }}">{{ c.l }}</button></sc-for></div></div>
+<div class="field rise" style="--i:4"><label>Start from a preset</label><div class="hstack" style="flex-wrap:wrap"><sc-for list="{{ g_pre }}" as="c" hint-placeholder-count="4"><button class="fchip {{ c.cls }}" onClick="{{ c.pick }}">{{ c.l }}</button></sc-for></div></div>
+<div class="eyebrow">What Kunal can do</div>
+<div class="card flat rise" style="--i:5"><sc-for list="{{ g_perm }}" as="c" hint-placeholder-count="7"><div class="row" style="cursor:default"><div class="grow"><div class="t">{{ c.l }}</div><div class="s">{{ c.h }}</div></div><button class="sw {{ c.cls }}" role="switch" aria-checked="{{ c.on }}" aria-label="{{ c.l }}" onClick="{{ c.pick }}"></button></div></sc-for></div>
+</main>
+<div class="sticky"><button class="btn p full lg" onClick="{{ save }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg> Create admin</button></div><sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ toast }}</div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { g: {"br": [1], "pre": [0], "perm": [0, 3, 4, 6]}, sh: '', toast: '' };
+  showToast(msg) { this.setState({ toast: msg, tk: (this.state.tk || 0) + 1 }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  renderVals() { const s = this.state; const G = {"br": [["Andheri", "Borivali", "Thane", "Vashi"], false, []], "pre": [["Front desk", "Accounts", "Full admin"], false, []], "perm": [["Accounts", "Fees", "Teacher pay", "Academics", "Enquiries", "Reports", "Announcements"], true, ["Admit, edit and delete students and teachers", "Record payments, receipts, reminders", "See and pay teacher pay", "Timetable, exams, content", "Enquiry list", "Reports and export", "Send and approve announcements"]]}; const A = {"save": "Admin made. One-time password: 7302-KS"}; const SH = [];
+    const out = { toast: s.toast, close: () => this.setState({ sh: '' }) };
+    Object.keys(G).forEach((k) => { const [opts, multi, hints] = G[k]; const cur = s.g[k];
+      out['g_' + k] = opts.map((l, i) => ({ l, h: hints[i] || '', on: cur.includes(i) ? 'true' : 'false', onb: cur.includes(i), cls: cur.includes(i) ? 'on' : '',
+        pick: () => { if (k === 'pre') { const P = [[0,3,4,6],[1,2,5],[0,1,2,3,4,5,6]]; this.setState({ g: { ...this.state.g, pre: [i], perm: P[i] } }); return; } const n = multi ? (cur.includes(i) ? cur.filter((x) => x !== i) : cur.concat([i])) : [i]; this.setState({ g: { ...this.state.g, [k]: n } }); } }));
+      out['n_' + k] = cur.length; out['sel_' + k] = cur.map((i) => opts[i]).join(', ');
+      opts.forEach((_, i) => { out['is_' + k + '_' + i] = cur.includes(i); }); });
+    SH.forEach((n) => { out['sh_' + n] = s.sh === n; out['open_' + n] = () => this.setState({ sh: n }); });
+    Object.keys(A).forEach((a) => { out[a] = () => { this.setState({ sh: '' }); this.showToast(A[a]); }; });
+    
+    return out; }
+}
+</script>
+</body>
+</html>

@@ -7,3 +7,4 @@ context
 src/types/database.types.ts
 supabase/.temp
 supabase/config.jsonc
+design

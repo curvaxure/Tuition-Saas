@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Terms, privacy and refund</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+.site{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:26px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.snav{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:16px 0}
+.snav .l{color:var(--ink2);text-decoration:none;font-weight:600;font-size:15px}.snav .l:hover{color:var(--ink)}.snav .l.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--y)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo i{width:36px;height:36px;border-radius:10px;background:var(--ink);color:var(--y);display:grid;place-items:center}
+.big{font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-1.2px;margin:0;font-weight:800}
+.h2s{font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.6px;margin:0;font-weight:800}
+.lead{font-size:18px;line-height:28px;color:var(--ink2);margin:0}
+.band{padding:72px 0}.band.alt{background:var(--subtle)}.band.ink{background:var(--ink);color:#fff}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:32px;align-items:center}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--y-text)}
+.foot{padding:48px 0 32px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.foot a{color:var(--ink2);text-decoration:none;display:block;line-height:30px}
+.tick{display:flex;gap:10px;align-items:flex-start}.tick svg{color:var(--ok);flex:none;margin-top:3px}
+@media (max-width:700px){.snav .l{display:none}.band{padding:48px 0}}
+
+</style>
+</helmet>
+<div class="site"><header class="wrap snav"><a class="logo" href="W-Site-Home.dc.html"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i>[Your brand]</a><a class="l" href="W-Site-Features.dc.html">Features</a><a class="l" href="W-Site-Pricing.dc.html">Pricing</a><a class="l" href="W-Site-Demo.dc.html">Book a demo</a><a class="l" href="W-Site-Contact.dc.html">Contact</a><a class="l" href="W-SignIn.dc.html">Sign in</a><a class="btn p sm" href="W-Signup.dc.html">Start free trial</a></header>
+<section class="wrap" style="padding:48px 24px 72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px;align-items:start;max-width:1060px">
+<nav class="fcard" aria-label="Legal pages" style="gap:6px;padding:12px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button class="nav {{ t.cls }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}" style="border:0;font:inherit;font-weight:600;cursor:pointer;text-align:left">{{ t.l }}</button></sc-for></nav>
+<div style="grid-column:span 2;min-width:0"><sc-if value="{{ isTerms }}" hint-placeholder-val="{{ true }}"><div class="vstack" style="gap:22px"><h2 class="h2s">Terms of service</h2><span class="small">Last updated [DATE]. Have a lawyer review this before you go live.</span><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">Who we are</h3><p style="margin:0;color:var(--ink2)">[Your company name], registered at [YOUR ADDRESS], runs [Your brand]. These terms are between us and the institute that signs up.</p></div><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">Your account</h3><p style="margin:0;color:var(--ink2)">The person who signs up is the owner of the institute account and is responsible for the staff, students and parents they invite.</p></div><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">Free trial and plans</h3><p style="margin:0;color:var(--ink2)">Each new institute gets a 14-day free trial. After that, a paid plan is needed to keep using the app. Plans renew monthly or yearly until cancelled.</p></div><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">Your data</h3><p style="margin:0;color:var(--ink2)">You own the data you add. We use it only to run the service for you. You can export it at any time on Pro and above, or ask us for a copy.</p></div><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">Fair use</h3><p style="margin:0;color:var(--ink2)">Don’t use the app to send spam, share unlawful content or try to reach other institutes’ data.</p></div><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">Ending the service</h3><p style="margin:0;color:var(--ink2)">You can cancel at any time from Plan and billing. We may pause accounts with unpaid invoices after [X] days’ notice.</p></div></div></sc-if><sc-if value="{{ isPrivacy }}" hint-placeholder-val="{{ false }}"><div class="vstack" style="gap:22px"><h2 class="h2s">Privacy policy</h2><span class="small">Last updated [DATE]. Have a lawyer review this before you go live.</span><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">What we collect</h3><p style="margin:0;color:var(--ink2)">Names, phone numbers and the school records your institute adds, such as attendance, marks and fees. For staff and parents, how they use the app.</p></div><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">Children’s data</h3><p style="margin:0;color:var(--ink2)">Students under 18 are added by their institute. We collect consent from a parent before a child’s account is used, and parents can ask for the data to be deleted.</p></div><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">How we use it</h3><p style="margin:0;color:var(--ink2)">To run the app for your institute, send notifications you turn on, and keep accounts secure. We never sell personal data or use it for ads.</p></div><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">Who we share it with</h3><p style="margin:0;color:var(--ink2)">Only the providers we need to run the service, such as hosting, SMS and payments, under contract.</p></div><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">Where it is stored</h3><p style="margin:0;color:var(--ink2)">On servers in India. [CONFIRM HOSTING REGION]</p></div><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">Your rights</h3><p style="margin:0;color:var(--ink2)">Ask to see, correct or delete your data from Settings, or write to [YOUR EMAIL].</p></div></div></sc-if><sc-if value="{{ isRefund }}" hint-placeholder-val="{{ false }}"><div class="vstack" style="gap:22px"><h2 class="h2s">Refund policy</h2><span class="small">Last updated [DATE]. Have a lawyer review this before you go live.</span><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">Free trial</h3><p style="margin:0;color:var(--ink2)">You are not charged during the 14-day trial.</p></div><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">Monthly plans</h3><p style="margin:0;color:var(--ink2)">Cancel any time. You keep access until the end of the month you paid for. We don’t refund part months.</p></div><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">Yearly plans</h3><p style="margin:0;color:var(--ink2)">Cancel within [X] days of paying for a full refund. After that, we refund the unused months minus [X]%.</p></div><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">Upgrades and downgrades</h3><p style="margin:0;color:var(--ink2)">When you upgrade, you pay only the difference for the rest of your period. A downgrade starts at your next renewal.</p></div><div class="vstack" style="gap:6px"><h3 style="margin:0;font-size:19px">How refunds are paid</h3><p style="margin:0;color:var(--ink2)">To the card or account you paid with, within [X] working days.</p></div></div></sc-if></div></section><footer class="foot"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px">
+<div style="display:flex;flex-direction:column;gap:10px"><a class="logo" href="W-Site-Home.dc.html" style="display:flex"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i>[Your brand]</a><div>One app for tutors, coaching institutes and schools.</div></div>
+<div><b style="color:var(--ink)">Product</b><a href="W-Site-Features.dc.html">Features</a><a href="W-Site-Pricing.dc.html">Pricing</a><a href="W-Signup.dc.html">Start free trial</a><a href="W-SignIn.dc.html">Sign in</a></div>
+<div><b style="color:var(--ink)">Company</b><a href="W-Site-Demo.dc.html">Book a demo</a><a href="W-Site-Contact.dc.html">Contact</a></div>
+<div><b style="color:var(--ink)">Legal</b><a href="W-Site-Legal.dc.html">Terms of service</a><a href="W-Site-Legal.dc.html">Privacy policy</a><a href="W-Site-Legal.dc.html">Refund policy</a></div>
+</div><div class="wrap" style="margin-top:28px">© 2027 [Your company name]. GSTIN [YOUR GSTIN].</div></footer></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 1250}}'>
+class Component extends DCLogic {
+  state = { t: 'Terms' };
+  renderVals() { const t = this.state.t;
+    return { isTerms: t === 'Terms', isPrivacy: t === 'Privacy', isRefund: t === 'Refund',
+      tabs: [['Terms', 'Terms of service'], ['Privacy', 'Privacy policy'], ['Refund', 'Refund policy']].map(([k, l]) => ({ l, cls: t === k ? 'on' : '', pressed: t === k ? 'true' : 'false', pick: () => this.setState({ t: k }) })) }; }
+}
+</script>
+</body>
+</html>

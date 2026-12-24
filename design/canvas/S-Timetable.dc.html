@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student timetable</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+.tabs.t6{padding-left:4px;padding-right:4px}.tabs.t6 .tab{font-size:11px;min-width:0;white-space:nowrap}.tabs.t6 .tab .pill{width:48px}
+</style>
+</helmet>
+<div class="phone"><header class="top"><div style="flex:1;min-width:0"><h1>Timetable</h1><div class="sub">December 2026</div></div><a class="icon-btn" href="X-Notifications.dc.html" aria-label="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot">3</span></a><a class="avatar sm" href="X-Settings.dc.html" aria-label="Account menu">AS</a></header>
+<main class="scroll">
+<div class="hstack rise" style="justify-content:space-between"><sc-for list="{{ days }}" as="d" hint-placeholder-count="6"><button onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" style="width:50px;height:70px;border-radius:16px;border:0;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:{{ d.bg }};color:#1C1A17;transition:background .3s,transform .3s var(--spring);transform:scale({{ d.sc }})"><span style="font-size:12px;font-weight:600">{{ d.w }}</span><span style="font-size:19px;font-weight:800">{{ d.n }}</span><span style="width:5px;height:5px;border-radius:50%;background:{{ d.dot }}"></span></button></sc-for></div>
+<div class="between"><div class="eyebrow" style="margin:0">{{ label }}</div><span class="cap">{{ count }}</span></div>
+<sc-for list="{{ lecs }}" as="l" hint-placeholder-count="3"><a class="card rise" href="S-Lecture.dc.html" style="--i:{{ l.i }};flex-direction:row;gap:12px;align-items:center">
+<div class="time tnum" style="width:54px;font-size:13px;font-weight:700">{{ l.t }}<span style="display:block;font-weight:500;color:#6B665C">{{ l.e }}</span></div>
+<div class="subj" style="background:{{ l.c }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></div>
+<div style="flex:1;min-width:0"><div style="font-weight:700">{{ l.s }}</div><div class="small">{{ l.m }}</div></div><span style="color:var(--muted)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></sc-for>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><div class="card rise" style="align-items:center;text-align:center;padding:36px 16px;border-style:dashed"><div class="pop" style="color:#806A00"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></div><div class="h2">No classes</div><div class="small">Enjoy your Sunday.</div></div></sc-if>
+</main><nav class="tabs" aria-label="Main"><a class="tab" href="S-Home.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Home</a><a class="tab on" href="S-Timetable.dc.html" aria-current="page"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>Timetable</a><a class="tab" href="S-Classroom.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>Classroom</a><a class="tab" href="S-Chats.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></span><span>Chat</span></a><a class="tab" href="S-Me.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>Me</a></nav></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { day: 0 };
+  renderVals() {
+    const C = { Maths: '#1D4ED8', Science: '#0F766E', English: '#C2410C', Hindi: '#B45309', Physics: '#4338CA', Social: '#9A3412' };
+    const D = [['Mon',16,[['4:00 PM','5:00','Maths','Mr Rao · Room 2'],['5:15 PM','6:15','Science','Ms Iyer · Room 3'],['6:30 PM','7:30','English','Online · Ms Fernandes']]],
+      ['Tue',17,[['4:00 PM','5:00','Hindi','Mrs Joshi · Room 1'],['5:15 PM','6:15','Maths','Mr Rao · Room 2']]],
+      ['Wed',18,[['4:00 PM','5:00','Physics','Mr Khan · Lab'],['5:15 PM','6:15','Science','Ms Iyer · Room 3'],['6:30 PM','7:30','Social','Mr Desai · Room 4']]],
+      ['Thu',19,[['4:00 PM','5:00','Maths','Mr Rao · Room 2'],['5:15 PM','6:15','English','Ms Fernandes · Room 1']]],
+      ['Fri',20,[['4:00 PM','5:00','Physics','Mr Khan · Lab']]],
+      ['Sun',22,[]]];
+    const d = this.state.day;
+    return {
+      days: D.map(([w, n, l], k) => ({ w, n, on: String(k === d), bg: k === d ? '#FFDA08' : '#F5F3EF', sc: k === d ? 1.06 : 1, dot: l.length ? (k === d ? '#1C1A17' : '#DDD8CE') : 'transparent', pick: () => this.setState({ day: k }) })),
+      label: D[d][0] + ', ' + D[d][1] + ' Dec', count: D[d][2].length + ' lectures', none: D[d][2].length === 0,
+      lecs: D[d][2].map(([t, e, s, m], k) => ({ t, e, s: s === 'Social' ? 'Social studies' : s, m, c: C[s], i: k + 1 })),
+    };
+  }
+}
+</script>
+</body>
+</html>

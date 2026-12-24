@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quiz</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="S-Subject.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Quick quiz</h1><div class="sub">Quadratics · 10 min</div></div></header>
+<main class="scroll">
+<div class="rise"><div class="between"><span class="cap">Question {{ qn }} of 5</span><span class="cap tnum"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 08:42</span></div>
+<div class="bar y" style="margin-top:8px"><i style="width:{{ prog }}%;animation:none;transition:width .5s var(--out)"></i></div></div>
+<div class="card ys rise" style="--i:1"><div class="h2" style="font-size:19px;line-height:26px">What are the roots of x² − 5x + 6 = 0?</div></div>
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button class="card rise" onClick="{{ o.pick }}" style="--i:{{ o.i }};flex-direction:row;align-items:center;gap:12px;cursor:pointer;font:inherit;text-align:left;border-width:2px;border-color:{{ o.bc }};background:{{ o.bg }}"><span style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:{{ o.kb }};transition:all .3s var(--spring)">{{ o.k }}</span><span style="font-weight:600;font-size:16px">{{ o.t }}</span></button></sc-for>
+<sc-if value="{{ checked }}" hint-placeholder-val="{{ false }}"><div class="card rise" style="background:#E7F6EE;border-color:#E7F6EE;flex-direction:row;gap:10px;align-items:center"><span class="pop" style="color:#1B7F45"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><div style="font-weight:700;color:#1B7F45">Right!</div><div class="small" style="color:#45413A">(x − 2)(x − 3) = 0, so x = 2 or 3.</div></div></div></sc-if>
+</main><div class="sticky"><button class="btn o">Skip</button><button class="btn p" style="flex:1" disabled="{{ noPick }}" onClick="{{ check }}">{{ cta }}</button></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { pick: -1, checked: false };
+  renderVals() {
+    const s = this.state;
+    const O = ['x = 1 or 6', 'x = 2 or 3', 'x = −2 or −3', 'x = 5 or 1'];
+    return { qn: 2, prog: s.checked ? 40 : 20, checked: s.checked, noPick: s.pick < 0, cta: s.checked ? 'Next question' : 'Check answer',
+      check: () => this.setState({ checked: true }),
+      opts: O.map((t, i) => { const on = s.pick === i; const right = s.checked && i === 1;
+        return { t, i: i + 2, k: 'ABCD'[i], pick: () => !s.checked && this.setState({ pick: i }),
+          bc: right ? '#1B7F45' : on ? '#1C1A17' : '#EFECE6', bg: right ? '#E7F6EE' : on ? '#FFF8D6' : '#fff', kb: on || right ? '#FFDA08' : '#F5F3EF' }; }) };
+  }
+}
+</script>
+</body>
+</html>

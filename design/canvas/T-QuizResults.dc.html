@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quiz results</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="T-Subject.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Quadratics quick check</h1><div class="sub">Quiz · 9A · closes today 9 PM</div></div></header>
+<main class="scroll">
+<div class="grid3"><div class="card pop" style="--i:0;padding:12px;gap:2px"><b class="tnum" style="font-size:22px">26</b><span class="cap">Took it</span></div><div class="card pop" style="--i:1;padding:12px;gap:2px"><b class="tnum" style="font-size:22px">7.4</b><span class="cap">Average</span></div><div class="card pop" style="--i:2;padding:12px;gap:2px"><b class="tnum" style="font-size:22px">3</b><span class="cap">To mark</span></div></div>
+<a class="card rise" href="T-Grade.dc.html" style="--i:3;flex-direction:row;gap:12px;align-items:center;background:#FFF8D6;border-color:#FFF8D6;text-decoration:none;color:inherit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><div class="grow"><b>3 written answers to mark</b><div class="cap">Q2 · out of 4</div></div><span style="color:var(--muted)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a>
+<div class="eyebrow">Hardest question</div>
+<div class="card rise" style="--i:4;gap:8px"><b>Q1. Roots of x² − 5x + 6 = 0</b><div class="cap">54% right · most picked "−2 and −3"</div><div class="bar"><i style="width:54%"></i></div></div>
+<div class="eyebrow">Scores</div>
+<div class="card flat rise" style="--i:5"><div class="row "><div class="avatar sm">AS</div><div class="grow"><div class="t">Aarav Shah</div></div><span class="st ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>9 / 10</span></div><div class="row "><div class="avatar sm">AI</div><div class="grow"><div class="t">Ananya Iyer</div></div><span class="st ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>8 / 10</span></div><div class="row "><div class="avatar sm">DP</div><div class="grow"><div class="t">Diya Patel</div></div><span class="st warn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>6 + ? / 10</span></div><div class="row "><div class="avatar sm">IM</div><div class="grow"><div class="t">Ishaan Mehta</div></div><span class="st ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>5 / 10</span></div><div class="row "><div class="avatar sm">KR</div><div class="grow"><div class="t">Kabir Rao</div></div><span class="st mut"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 4.2A2 2 0 0 0 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.82-1.18"/><path d="M21 15.5V6a2 2 0 0 0-2-2H9.5M16 2v4M3 10h7M21 10h-5.5M2 2l20 20"/></svg>Not taken</span></div></div>
+<div class="card flat rise" style="--i:6"><button class="row" onClick="{{ edit }}"><div class="ico n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><div class="grow"><div class="t">Edit quiz</div><div class="s">Only before anyone starts</div></div><span style="color:var(--muted)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button><button class="row" onClick="{{ closeQ }}"><div class="ico a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div class="grow"><div class="t">Close now</div><div class="s">Students can no longer start it</div></div><span style="color:var(--muted)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button><button class="row" onClick="{{ open_del }}"><div class="ico r"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><div class="grow"><div class="t">Delete quiz</div><div class="s">Scores go too</div></div><span style="color:var(--muted)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button></div>
+</main>
+<sc-if value="{{ sh_del }}" hint-placeholder-val="{{ false }}"><div class="scrim" onClick="{{ close }}"></div><div class="sheet" role="dialog" aria-label="Delete this quiz?"><div class="grab"></div><div class="h2" style="font-size:20px">Delete this quiz?</div><div class="small">26 scores are removed. You can restore it for 30 days.</div><div class="grid2"><button class="btn o" onClick="{{ close }}">Keep</button><button class="btn p" style="background:#C62828;color:#fff" onClick="{{ doDel }}">Delete</button></div></div></sc-if>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ toast }}</div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { g: {}, sh: '', toast: '' };
+  showToast(msg) { this.setState({ toast: msg, tk: (this.state.tk || 0) + 1 }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  renderVals() { const s = this.state; const G = {}; const A = {"edit": "26 students have started, so you can't edit it now.", "closeQ": "Closed. Scores are final.", "doDel": "Deleted. Restore within 30 days."}; const SH = ["del"];
+    const out = { toast: s.toast, close: () => this.setState({ sh: '' }) };
+    Object.keys(G).forEach((k) => { const [opts, multi, hints] = G[k]; const cur = s.g[k];
+      out['g_' + k] = opts.map((l, i) => ({ l, h: hints[i] || '', on: cur.includes(i) ? 'true' : 'false', onb: cur.includes(i), cls: cur.includes(i) ? 'on' : '',
+        pick: () => { const n = multi ? (cur.includes(i) ? cur.filter((x) => x !== i) : cur.concat([i])) : [i]; this.setState({ g: { ...this.state.g, [k]: n } }); } }));
+      out['n_' + k] = cur.length; out['sel_' + k] = cur.map((i) => opts[i]).join(', ');
+      opts.forEach((_, i) => { out['is_' + k + '_' + i] = cur.includes(i); }); });
+    SH.forEach((n) => { out['sh_' + n] = s.sh === n; out['open_' + n] = () => this.setState({ sh: n }); });
+    Object.keys(A).forEach((a) => { out[a] = () => { this.setState({ sh: '' }); this.showToast(A[a]); }; });
+    
+    return out; }
+}
+</script>
+</body>
+</html>

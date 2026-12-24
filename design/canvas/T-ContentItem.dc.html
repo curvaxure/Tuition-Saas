@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit note</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="T-Subject.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Quadratic equations, part 2</h1><div class="sub">Note · 9A Maths</div></div></header>
+<main class="scroll">
+<div class="card rise" style="height:200px;background:#F5F3EF;border-color:#F5F3EF;align-items:center;justify-content:center;gap:8px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8M16 17H8M10 9H8"/></svg><span class="cap">PDF · 6 pages · 1.4 MB</span></div>
+<div class="field rise" style="--i:1"><label>Title</label><div class="input">Quadratic equations, part 2</div></div>
+<div class="field rise" style="--i:2"><label>Shared with</label><div class="hstack" style="flex-wrap:wrap"><sc-for list="{{ g_to }}" as="c" hint-placeholder-count="4"><button class="fchip {{ c.cls }}" onClick="{{ c.pick }}">{{ c.l }}</button></sc-for></div></div>
+<div class="card flat rise" style="--i:3"><div class="row "><div class="ico g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg></div><div class="grow"><div class="t">Seen by 28 of 32</div><div class="s">4 not opened yet: Kabir, Rohan, Sara, Om</div></div></div></div>
+<div class="card flat rise" style="--i:4"><button class="row" onClick="{{ repl }}"><div class="ico n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div><div class="grow"><div class="t">Replace file</div><div class="s">Students see the new one</div></div><span style="color:var(--muted)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button><div class="row" style="cursor:default"><div class="ico a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61M2 2l20 20"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/></svg></div><div class="grow"><div class="t">Hide from students</div><div class="s">Keep it, but out of sight</div></div><button class="sw {{ hid }}" role="switch" aria-checked="false" aria-label="Hide from students" onClick="{{ hide }}"></button></div><button class="row" onClick="{{ open_del }}"><div class="ico r"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><div class="grow"><div class="t">Delete note</div><div class="s">Restore within 30 days</div></div><span style="color:var(--muted)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button></div>
+</main>
+<sc-if value="{{ sh_del }}" hint-placeholder-val="{{ false }}"><div class="scrim" onClick="{{ close }}"></div><div class="sheet" role="dialog" aria-label="Delete this note?"><div class="grab"></div><div class="h2" style="font-size:20px">Delete this note?</div><div class="small">It disappears for 9A and 9B now. You can restore it for 30 days.</div><div class="grid2"><button class="btn o" onClick="{{ close }}">Keep</button><button class="btn p" style="background:#C62828;color:#fff" onClick="{{ doDel }}">Delete</button></div></div></sc-if>
+<div class="sticky"><button class="btn p" style="flex:1" onClick="{{ save }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Save</button></div><sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ toast }}</div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { g: {"to": [0, 1]}, sh: '', toast: '', h: false };
+  showToast(msg) { this.setState({ toast: msg, tk: (this.state.tk || 0) + 1 }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  renderVals() { const s = this.state; const G = {"to": [["9A Maths", "9B Maths", "10B Maths"], true, []]}; const A = {"save": "Saved.", "repl": "Pick a file to replace it.", "doDel": "Deleted. Restore within 30 days."}; const SH = ["del"];
+    const out = { toast: s.toast, close: () => this.setState({ sh: '' }) };
+    Object.keys(G).forEach((k) => { const [opts, multi, hints] = G[k]; const cur = s.g[k];
+      out['g_' + k] = opts.map((l, i) => ({ l, h: hints[i] || '', on: cur.includes(i) ? 'true' : 'false', onb: cur.includes(i), cls: cur.includes(i) ? 'on' : '',
+        pick: () => { const n = multi ? (cur.includes(i) ? cur.filter((x) => x !== i) : cur.concat([i])) : [i]; this.setState({ g: { ...this.state.g, [k]: n } }); } }));
+      out['n_' + k] = cur.length; out['sel_' + k] = cur.map((i) => opts[i]).join(', ');
+      opts.forEach((_, i) => { out['is_' + k + '_' + i] = cur.includes(i); }); });
+    SH.forEach((n) => { out['sh_' + n] = s.sh === n; out['open_' + n] = () => this.setState({ sh: n }); });
+    Object.keys(A).forEach((a) => { out[a] = () => { this.setState({ sh: '' }); this.showToast(A[a]); }; });
+    out.hid = s.h ? 'on' : ''; out.hide = () => { this.setState({ h: !s.h }); this.showToast(s.h ? 'Visible to students again.' : 'Hidden from students.'); };
+    return out; }
+}
+</script>
+</body>
+</html>

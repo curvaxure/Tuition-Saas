@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notifications</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="S-Home.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a><div style="flex:1;min-width:0"><h1>Notifications</h1><div class="sub">{{ count }}</div></div><button class="btn g sm" onClick="{{ readAll }}">Mark all read</button></header>
+<main class="scroll" style="padding:4px 0 24px;gap:0">
+<div class="chip-row rise" style="padding:4px 16px 12px"><button class="fchip on">All</button><button class="fchip">Classes</button><button class="fchip">Updates</button><button class="fchip">Marks</button></div>
+<div class="eyebrow" style="margin:4px 16px 6px">This week</div><a class="row rise" href="S-Home.dc.html" style="--i:1;align-items:flex-start;padding:14px 16px"><div class="ico y"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg></div>
+<div class="grow"><div class="between"><div class="t">Holiday on 25 Dec</div><span class="cap">2h</span></div><div class="s" style="font-size:14px;line-height:20px;white-space:normal">The centre is closed for Christmas. Classes resume 26 Dec.</div></div>
+<sc-if value="{{ unread0 }}" hint-placeholder-val="{{ true }}"><span class="pop" style="width:10px;height:10px;border-radius:50%;background:#FFDA08;box-shadow:0 0 0 2px #1C1A17;margin-top:6px;flex:none"></span></sc-if></a><a class="row rise" href="S-Home.dc.html" style="--i:2;align-items:flex-start;padding:14px 16px"><div class="ico r"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 4.2A2 2 0 0 0 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.82-1.18"></path><path d="M21 15.5V6a2 2 0 0 0-2-2H9.5M16 2v4M3 10h7M21 10h-5.5M2 2l20 20"></path></svg></div>
+<div class="grow"><div class="between"><div class="t">Maths class cancelled</div><span class="cap">5h</span></div><div class="s" style="font-size:14px;line-height:20px;white-space:normal">Mon 16 Dec, 4:00 PM · Mr Rao is unwell. Notes will be shared.</div></div>
+<sc-if value="{{ unread1 }}" hint-placeholder-val="{{ true }}"><span class="pop" style="width:10px;height:10px;border-radius:50%;background:#FFDA08;box-shadow:0 0 0 2px #1C1A17;margin-top:6px;flex:none"></span></sc-if></a><a class="row rise" href="S-Home.dc.html" style="--i:3;align-items:flex-start;padding:14px 16px"><div class="ico g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m9 15 2 2 4-4"></path></svg></div>
+<div class="grow"><div class="between"><div class="t">Physics worksheet graded</div><span class="cap">Yesterday</span></div><div class="s" style="font-size:14px;line-height:20px;white-space:normal">You got 18 / 20. "Neat work on question 4."</div></div>
+<sc-if value="{{ unread2 }}" hint-placeholder-val="{{ true }}"><span class="pop" style="width:10px;height:10px;border-radius:50%;background:#FFDA08;box-shadow:0 0 0 2px #1C1A17;margin-top:6px;flex:none"></span></sc-if></a><a class="row rise" href="S-Home.dc.html" style="--i:4;align-items:flex-start;padding:14px 16px"><div class="ico b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></div>
+<div class="grow"><div class="between"><div class="t">New notes in Chemistry</div><span class="cap">Yesterday</span></div><div class="s" style="font-size:14px;line-height:20px;white-space:normal">Chapter 4: Carbon and its compounds (PDF, 2.1 MB)</div></div>
+<sc-if value="{{ unread3 }}" hint-placeholder-val="{{ true }}"><span class="pop" style="width:10px;height:10px;border-radius:50%;background:#FFDA08;box-shadow:0 0 0 2px #1C1A17;margin-top:6px;flex:none"></span></sc-if></a><a class="row rise" href="S-Home.dc.html" style="--i:5;align-items:flex-start;padding:14px 16px"><div class="ico p"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"></path><path d="M16 2v4M8 2v4M3 10h5"></path><circle cx="16" cy="16" r="6"></circle><path d="M16 14v2l1 1"></path></svg></div>
+<div class="grow"><div class="between"><div class="t">Science moved to Room 3</div><span class="cap">2 days</span></div><div class="s" style="font-size:14px;line-height:20px;white-space:normal">Wed 18 Dec, 5:15 PM</div></div>
+<sc-if value="{{ unread4 }}" hint-placeholder-val="{{ true }}"><span class="pop" style="width:10px;height:10px;border-radius:50%;background:#FFDA08;box-shadow:0 0 0 2px #1C1A17;margin-top:6px;flex:none"></span></sc-if></a><a class="row rise" href="S-Home.dc.html" style="--i:6;align-items:flex-start;padding:14px 16px"><div class="ico g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></div>
+<div class="grow"><div class="between"><div class="t">Leave approved</div><span class="cap">3 days</span></div><div class="s" style="font-size:14px;line-height:20px;white-space:normal">Fri 20 Dec · the centre spoke to your parent.</div></div>
+<sc-if value="{{ unread5 }}" hint-placeholder-val="{{ true }}"><span class="pop" style="width:10px;height:10px;border-radius:50%;background:#FFDA08;box-shadow:0 0 0 2px #1C1A17;margin-top:6px;flex:none"></span></sc-if></a></main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { read: false };
+  renderVals() {
+    const v = {}; for (let n = 0; n < 6; n++) v['unread'+n] = !this.state.read && n < 3;
+    return { ...v, count: this.state.read ? 'All caught up' : '3 unread', readAll: () => this.setState({ read: true }) };
+  }
+}
+</script>
+</body>
+</html>
