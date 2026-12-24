@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Change plan</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="Billing.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Change plan</h1><div class="sub">142 students · 2 branches today</div></div></header>
+<main class="scroll"><div class="seg" role="group" aria-label="Billing period"><sc-for list="{{ periods }}" as="p" hint-placeholder-count="2"><button class="{{ p.cls }}" aria-pressed="{{ p.pressed }}" onClick="{{ p.pick }}">{{ p.l }}</button></sc-for></div><sc-for list="{{ plans }}" as="p" hint-placeholder-count="4"><button class="card" aria-pressed="{{ p.pressed }}" onClick="{{ p.choose }}" style="{{ p.style }};text-align:left;font:inherit;cursor:pointer;gap:8px"><div class="between"><b style="font-size:18px">{{ p.name }}</b><sc-if value="{{ p.cur }}" hint-placeholder-val="{{ false }}"><span class="st info" style="font-size:13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your plan</span></sc-if></div><span class="small">{{ p.who }}</span><div class="hstack" style="align-items:baseline;gap:6px"><b style="font-size:20px">{{ p.price }}</b><span class="small">{{ p.per }}</span></div><span class="small" style="color:var(--ink2)">{{ p.lim }}</span><sc-if value="{{ p.tooSmall }}" hint-placeholder-val="{{ false }}"><span class="st warn" style="font-size:13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg>Too small for you now</span></sc-if></button></sc-for><div class="card" style="gap:12px"><b class="h2">Change to {{ pickName }}</b>
+<sc-if value="{{ blocked }}" hint-placeholder-val="{{ false }}"><div class="card ys" style="flex-direction:row;gap:10px;padding:12px"><span style="color:var(--warn)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg></span><div class="small" style="color:var(--ink2)">{{ problem }}</div></div></sc-if>
+<sc-if value="{{ school }}" hint-placeholder-val="{{ false }}"><div class="small">School plans are priced for you. We call you within one working day.</div><a class="btn ink full" href="W-Site-Demo.dc.html">Talk to us</a></sc-if>
+<sc-if value="{{ canPay }}" hint-placeholder-val="{{ true }}"><div class="small">{{ summary }}</div><div class="between"><span>Due today</span><b>{{ dueToday }}</b></div><div class="between"><span class="small">Then</span><span class="small">{{ then }}</span></div><div class="small">Prices are plus 18% GST. A GST invoice is emailed and saved in Invoices.</div><button class="btn p full" onClick="{{ pay }}">{{ payLabel }}</button></sc-if>
+<sc-if value="{{ same }}" hint-placeholder-val="{{ false }}"><div class="small">This is your plan now. Pick another plan, or switch to yearly.</div></sc-if>
+<sc-if value="{{ paid }}" hint-placeholder-val="{{ false }}"><div class="vstack" style="gap:8px;align-items:center;text-align:center"><span class="ico g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><b>You are on {{ pickName }} now</b><div class="small">New limits apply straight away. Your invoice is in Plan and billing.</div><a class="btn o" href="W-Billing.dc.html">Back to billing</a></div></sc-if></div></main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+const P = [['Solo', 50, 1, 'For solo tutors', 'Up to 50 students · 1 branch'], ['Institute', 300, 3, 'For coaching institutes', 'Up to 300 students · 3 branches'], ['Pro', 1000, 99, 'For large institutes', 'Up to 1,000 students · unlimited branches'], ['School', 99999, 99, 'For schools', 'Custom limits']];
+const CUR = 'Institute', STUDENTS = 142, BRANCHES = 2;
+class Component extends DCLogic {
+  state = { yearly: false, pick: 'Pro', paid: false };
+  renderVals() { const s = this.state; const ci = P.findIndex((p) => p[0] === CUR); const pi = P.findIndex((p) => p[0] === s.pick); const target = P[pi];
+    const fits = STUDENTS <= target[1] && BRANCHES <= target[2]; const up = pi > ci; const same = s.pick === CUR && !s.yearly; const school = s.pick === 'School';
+    return {
+      periods: [['Monthly', false], ['Yearly, save [X]%', true]].map(([l, v]) => ({ l, cls: s.yearly === v ? 'on' : '', pressed: s.yearly === v ? 'true' : 'false', pick: () => this.setState({ yearly: v }) })),
+      plans: P.map((p, i) => ({ name: p[0], who: p[3], lim: p[4], cur: p[0] === CUR, notCur: p[0] !== CUR, price: p[0] === 'School' ? 'Talk to us' : '[YOUR PRICE]', per: p[0] === 'School' ? 'custom price' : (s.yearly ? 'a year' : 'a month'),
+        style: p[0] === s.pick ? 'border:2px solid var(--ink)' : '', pressed: p[0] === s.pick ? 'true' : 'false', choose: () => this.setState({ pick: p[0], paid: false }), tooSmall: STUDENTS > p[1] || BRANCHES > p[2] })),
+      pickName: s.pick, same, school, fits, blocked: !fits, canPay: fits && !same && !school && !s.paid, paid: s.paid,
+      summary: same ? 'This is your plan now.' : (s.pick === CUR ? 'You switch to yearly billing today. Days left in this month are taken off the first year.' : up ? 'Upgrade starts today. You pay the difference for the days left in this period.' : 'The change starts at your next renewal on 19 Jan 2027. Nothing to pay today.'),
+      dueToday: up || (s.yearly && s.pick === CUR) ? '[YOUR PRICE]' : '\u20b90', then: '[YOUR PRICE] ' + (s.yearly ? 'a year' : 'a month') + ' from 19 Jan 2027',
+      problem: 'You have ' + STUDENTS + ' students and ' + BRANCHES + ' branches. ' + s.pick + ' allows ' + (target[1] >= 99999 ? 'any number' : target[1]) + ' students and ' + (target[2] >= 99 ? 'any number of' : target[2]) + ' branch' + (target[2] === 1 ? '' : 'es') + '. Remove some first, or pick a bigger plan.',
+      payLabel: up || s.yearly ? 'Pay and switch' : 'Switch at renewal', pay: () => this.setState({ paid: true }) }; }
+}
+</script>
+</body>
+</html>

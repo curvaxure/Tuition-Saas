@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parent switch child</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1b8408facc04872ef892148ec073ca8b">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone">
+<header class="top" style="padding-top:18px"><div style="flex:1"><div class="cap">Mon, 16 Dec</div><h1 style="font-size:24px;line-height:30px">Hi, Meera</h1></div><span class="avatar sm">MS</span></header>
+<main class="scroll"><div class="grid2"><div class="card y" style="height:120px"></div><div class="card" style="height:120px"></div></div><div class="card" style="height:90px"></div><div class="card" style="height:90px"></div></main>
+<a class="scrim" href="P-Home.dc.html" aria-label="Close"></a>
+<div class="sheet" role="dialog" aria-label="Switch child"><div class="grab"></div><div class="h2" style="font-size:20px">Switch child</div>
+<div class="card flat">
+<button class="row" onClick="{{ pickA }}"><div class="avatar">AS</div><div class="grow"><div class="t">Aarav</div><div class="s">Class 11 JEE · Andheri</div></div><sc-if value="{{ a }}" hint-placeholder-val="{{ true }}"><span class="pop" style="color:#1C1A17"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></sc-if></button>
+<button class="row" onClick="{{ pickD }}"><div class="avatar soft">DS</div><div class="grow"><div class="t">Diya</div><div class="s">Class 6 · Andheri</div></div><sc-if value="{{ d }}" hint-placeholder-val="{{ false }}"><span class="pop" style="color:#1C1A17"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></sc-if><sc-if value="{{ a }}" hint-placeholder-val="{{ true }}"><span style="min-width:22px;height:22px;border-radius:11px;background:#1C1A17;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center">2</span></sc-if></button></div>
+<a class="btn o full" href="Auth-AddChild.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg> Add another child</a>
+<a class="btn g full sm" href="Auth-SignIn.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Sign out</a></div>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ toast }}</div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { c: 'a', toast: '' };
+  showToast(msg) { this.setState({ toast: msg, tk: (this.state.tk || 0) + 1 }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  renderVals() {
+    const s = this.state;
+    return { a: s.c === 'a', d: s.c === 'd', toast: s.toast,
+      pickA: () => { this.setState({ c: 'a' }); this.showToast('Now viewing Aarav'); },
+      pickD: () => { this.setState({ c: 'd' }); this.showToast('Now viewing Diya'); } };
+  }
+}
+</script>
+</body>
+</html>

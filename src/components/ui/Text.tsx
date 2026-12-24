@@ -1,0 +1,79 @@
+import { Text as RNText, type TextProps as RNTextProps } from 'react-native';
+
+import { cn } from '@/lib/cn';
+
+export type TextVariant =
+  'display' | 'title' | 'heading' | 'body' | 'bodyStrong' | 'small' | 'caption';
+
+export type TextTone =
+  | 'primary'
+  | 'secondary'
+  | 'muted'
+  | 'accent'
+  | 'onAccent'
+  | 'accent2'
+  | 'onAccent2'
+  | 'accent3'
+  | 'info'
+  | 'error'
+  | 'success'
+  | 'warning';
+
+const variantClass: Record<TextVariant, string> = {
+  display: 'text-display font-bold',
+  title: 'text-title font-semibold',
+  heading: 'text-heading font-semibold',
+  body: 'text-body font-sans',
+  bodyStrong: 'text-body font-semibold',
+  small: 'text-small font-sans',
+  caption: 'text-caption font-medium',
+};
+
+const toneClass: Record<TextTone, string> = {
+  primary: 'text-primary',
+  secondary: 'text-secondary',
+  muted: 'text-muted',
+  accent: 'text-accent',
+  onAccent: 'text-on-accent',
+  accent2: 'text-accent2',
+  onAccent2: 'text-on-accent2',
+  accent3: 'text-accent3',
+  info: 'text-info',
+  error: 'text-error',
+  success: 'text-success',
+  warning: 'text-warning',
+};
+
+export interface TextProps extends RNTextProps {
+  variant?: TextVariant;
+  tone?: TextTone;
+  /** Tabular figures for money and numbers in tables. */
+  numeric?: boolean;
+  /** JetBrains Mono for ids such as admission and receipt numbers. */
+  mono?: boolean;
+  className?: string;
+}
+
+export function Text({
+  variant = 'body',
+  tone = 'primary',
+  numeric = false,
+  mono = false,
+  className,
+  style,
+  ...rest
+}: TextProps) {
+  return (
+    <RNText
+      className={cn(variantClass[variant], toneClass[tone], mono && 'font-mono', className)}
+      style={[numeric ? { fontVariant: ['tabular-nums'] } : null, style]}
+      // Phones set to large text still grow it, but not past what the layouts hold.
+      maxFontSizeMultiplier={1.2}
+      {...rest}
+    />
+  );
+}
+
+export function Heading({ variant = 'title', ...rest }: TextProps) {
+  return <Text accessibilityRole="header" variant={variant} {...rest} />;
+}

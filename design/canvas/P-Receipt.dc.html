@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parent receipt</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1b8408facc04872ef892148ec073ca8b">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="P-Fees.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Receipt</h1></div></header>
+<main class="scroll">
+<div class="card rise" style="--i:0;gap:12px;border:1.5px dashed var(--line2)">
+<div class="between"><div class="hstack"><div style="width:40px;height:40px;border-radius:12px;background:#1C1A17;color:#FFDA08;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></div><div><b>Demo Tuition Classes</b><div class="cap">Andheri · +91 22 4000 1234</div></div></div></div>
+<div class="between"><span class="cap">Receipt</span><b class="mono">AND/2026-27/0142</b></div>
+<div class="between"><span class="cap">Date</span><span>Thu 12 Dec 2026</span></div>
+<div class="between"><span class="cap">Student</span><span>Aarav Shah · ADM-2026-0142</span></div>
+<div class="between"><span class="cap">For</span><span>December 2026 fee</span></div>
+<div class="between"><span class="cap">Mode</span><span>UPI · ref 4471 9023</span></div>
+<div class="between"><span class="cap">Received by</span><span>Priya K</span></div>
+<div style="height:1px;background:var(--line)"></div>
+<div class="between"><b>Amount</b><b class="tnum" style="font-size:24px">₹4,000</b></div></div>
+<div class="grid2 rise" style="--i:2"><button class="btn p" onClick="{{ dl }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Save PDF</button><button class="btn o" onClick="{{ share }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Share</button></div>
+<div class="small" style="text-align:center">A copy was emailed to you</div>
+</main><sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ toast }}</div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { g: {}, sh: '', toast: '' };
+  showToast(msg) { this.setState({ toast: msg, tk: (this.state.tk || 0) + 1 }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  renderVals() { const s = this.state; const G = {}; const A = {"dl": "Saved to Downloads.", "share": "Opens the share sheet."}; const SH = [];
+    const out = { toast: s.toast, close: () => this.setState({ sh: '' }) };
+    Object.keys(G).forEach((k) => { const [opts, multi, hints] = G[k]; const cur = s.g[k];
+      out['g_' + k] = opts.map((l, i) => ({ l, h: hints[i] || '', on: cur.includes(i) ? 'true' : 'false', onb: cur.includes(i), cls: cur.includes(i) ? 'on' : '',
+        pick: () => { const n = multi ? (cur.includes(i) ? cur.filter((x) => x !== i) : cur.concat([i])) : [i]; this.setState({ g: { ...this.state.g, [k]: n } }); } }));
+      out['n_' + k] = cur.length; out['sel_' + k] = cur.map((i) => opts[i]).join(', ');
+      opts.forEach((_, i) => { out['is_' + k + '_' + i] = cur.includes(i); }); });
+    SH.forEach((n) => { out['sh_' + n] = s.sh === n; out['open_' + n] = () => this.setState({ sh: n }); });
+    Object.keys(A).forEach((a) => { out[a] = () => { this.setState({ sh: '' }); this.showToast(A[a]); }; });
+    
+    return out; }
+}
+</script>
+</body>
+</html>

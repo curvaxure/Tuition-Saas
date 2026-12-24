@@ -1,0 +1,114 @@
+import { ADMIN_PERMISSIONS } from '@/services/api';
+
+import { activeItem, navItemsFor, overflowItems, phoneTabsFor } from '../navConfig';
+
+jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
+let mockFeatures: Record<string, boolean> = { teacherPay: true };
+jest.mock('@/lib/clientConfig', () => ({
+  isFeatureEnabled: (name: string) => mockFeatures[name] === true,
+}));
+
+const labels = (items: { label: string }[]) => items.map((entry) => entry.label);
+
+describe('navItemsFor', () => {
+  it('gives students their five tabs and no fees in the menu', () => {
+    const items = navItemsFor('student', []);
+    expect(labels(phoneTabsFor('student', items))).toEqual([
+      'home',
+      'timetable',
+      'classroom',
+      'updates',
+      'me',
+    ]);
+    expect(labels(items)).not.toContain('fees');
+  });
+
+  it('puts teacher announcements, leave, exams and pay outside the phone tabs', () => {
+    const items = navItemsFor('teacher', []);
+    expect(labels(phoneTabsFor('teacher', items))).toEqual(['today', 'timetable', 'classes', 'me']);
+    expect(labels(overflowItems('teacher', items))).toEqual([
+      'announcements',
+      'leave',
+      'exams',
+      'myPay',
+    ]);
+  });
+
+  it('hides items of a feature this client has switched off', () => {
+    mockFeatures = { teacherPay: false };
+    expect(labels(navItemsFor('teacher', []))).not.toContain('myPay');
+    expect(labels(navItemsFor('admin', ['teacher_pay']))).not.toContain('teacherPay');
+    mockFeatures = { teacherPay: true };
+    expect(labels(navItemsFor('admin', ['teacher_pay']))).toContain('teacherPay');
+    expect(labels(navItemsFor('admin', ['fees']))).not.toContain('teacherPay');
+  });
+
+  it('keeps Leave requests with student leave off only while asked to', () => {
+    mockFeatures = { teacherPay: true, selfAbsence: false };
+    expect(labels(navItemsFor('admin', []))).not.toContain('leaveRequests');
+    expect(labels(navItemsFor('admin', [], ['leave-requests']))).toContain('leaveRequests');
+    mockFeatures = { teacherPay: true, selfAbsence: true };
+    expect(labels(navItemsFor('admin', []))).toContain('leaveRequests');
+    mockFeatures = { teacherPay: true };
+  });
+
+  it('removes Admin items whose switch is off', () => {
+    const frontDesk = labels(navItemsFor('admin', ['enquiries', 'accounts']));
+    expect(frontDesk).not.toContain('fees');
+    expect(frontDesk).not.toContain('setup');
+    expect(frontDesk).not.toContain('announcements');
+    expect(frontDesk).toContain('attendance');
+
+    const manager = labels(navItemsFor('admin', [...ADMIN_PERMISSIONS]));
+    expect(manager).toEqual(expect.arrayContaining(['fees', 'setup', 'announcements']));
+  });
+
+  it('never shows SuperAdmin items to an Admin', () => {
+    const items = labels(navItemsFor('admin', [...ADMIN_PERMISSIONS]));
+    expect(items).not.toContain('branches');
+    expect(items).not.toContain('admins');
+  });
+
+  it('gives Admin and SuperAdmin phones their tabs plus More', () => {
+    const admin = navItemsFor('admin', []);
+    expect(labels(phoneTabsFor('admin', admin))).toEqual([
+      'dashboard',
+      'students',
+      'teachers',
+      'timetable',
+      'more',
+    ]);
+    const owner = navItemsFor('super_admin', [...ADMIN_PERMISSIONS]);
+    expect(labels(phoneTabsFor('super_admin', owner))).toEqual([
+      'dashboard',
+      'branches',
+      'people',
+      'reports',
+      'more',
+    ]);
+    expect(labels(overflowItems('super_admin', owner))).toEqual(
+      expect.arrayContaining(['timetable', 'fees', 'admins', 'years']),
+    );
+  });
+});
+
+describe('Reports', () => {
+  it('is a phone tab for the SuperAdmin and under More for an Admin with the switch', () => {
+    const admin = navItemsFor('admin', ['reports']);
+    expect(labels(admin)).toContain('reports');
+    expect(labels(phoneTabsFor('admin', admin))).not.toContain('reports');
+    expect(labels(overflowItems('admin', admin))).toContain('reports');
+    expect(labels(navItemsFor('admin', ['fees']))).not.toContain('reports');
+  });
+});
+
+describe('activeItem', () => {
+  const items = navItemsFor('super_admin', [...ADMIN_PERMISSIONS]);
+
+  it('matches the longest href, so the dashboard does not win everywhere', () => {
+    expect(activeItem('/staff', items)?.label).toBe('dashboard');
+    expect(activeItem('/staff/fees', items)?.label).toBe('fees');
+    expect(activeItem('/staff/super/years', items)?.label).toBe('years');
+    expect(activeItem('/staff/fees/receipt/1', items)?.label).toBe('fees');
+  });
+});

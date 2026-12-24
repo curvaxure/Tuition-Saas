@@ -1,0 +1,42 @@
+import {
+  addDays,
+  formatDayShort,
+  formatMonth,
+  formatIstTime,
+  istClock,
+  istDate,
+  istInstant,
+  isoWeekday,
+  mondayOf,
+  recentMonths,
+  weekdayName,
+} from '../dates';
+
+describe('IST dates', () => {
+  it('reads IST date and clock from a moment, whatever the device zone', () => {
+    // 20:00 UTC on 13 Dec is 01:30 IST on 14 Dec.
+    expect(istDate('2026-12-13T20:00:00Z')).toBe('2026-12-14');
+    expect(istClock('2026-12-13T20:00:00Z')).toBe('01:30');
+    expect(formatIstTime('2026-12-14T03:30:00Z')).toMatch(/^9:00\s?am$/i);
+  });
+
+  it('turns an IST date and time into a moment', () => {
+    expect(istInstant('2026-12-14', '09:30')).toBe('2026-12-14T04:00:00.000Z');
+  });
+
+  it('finds weekdays and Mondays', () => {
+    expect(isoWeekday('2026-12-14')).toBe(1);
+    expect(isoWeekday('2026-12-20')).toBe(7);
+    expect(mondayOf('2026-12-20')).toBe('2026-12-14');
+    expect(mondayOf('2026-12-14')).toBe('2026-12-14');
+    expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
+    expect(formatDayShort('2026-12-14')).toMatch(/Mon.*14 Dec/);
+    expect(weekdayName(1)).toBe('Monday');
+    expect(weekdayName(7)).toBe('Sunday');
+  });
+
+  it('names months and lists recent ones', () => {
+    expect(formatMonth('2026-11-01')).toBe('November 2026');
+    expect(recentMonths(3, '2026-01-20')).toEqual(['2026-01-01', '2025-12-01', '2025-11-01']);
+  });
+});

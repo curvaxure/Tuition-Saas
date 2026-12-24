@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Build a quiz</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="T-Subject.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>New quiz</h1><div class="sub">9A · Maths</div></div></header>
+<main class="scroll">
+<div class="field rise" style="--i:0"><label>Title</label><div class="input">Quadratic equations: quick check</div></div>
+<div class="grid2"><div class="field rise" style="--i:1"><label>Opens</label><div class="input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Mon 16 Dec, 5 PM</div></div><div class="field rise" style="--i:1"><label>Time limit</label><div class="input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>15 min</div></div></div>
+<div class="eyebrow">Questions · {{ n }}</div>
+<sc-for list="{{ qs }}" as="q" hint-placeholder-count="2"><div class="card rise" style="--i:{{ q.i }}"><div class="between"><span class="cap">Q{{ q.i }} · {{ q.kind }} · {{ q.marks }} marks</span><span style="color:var(--muted)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span></div>
+<div style="font-weight:700">{{ q.t }}</div>
+<sc-if value="{{ q.mcq }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{ q.opts }}" as="o" hint-placeholder-count="4"><div class="hstack small" style="color:#45413A"><span class="radio {{ o.cls }}"></span>{{ o.l }}</div></sc-for></div></sc-if></div></sc-for>
+<div class="grid2 rise" style="--i:5"><button class="btn o" onClick="{{ addMcq }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg> Multiple choice</button><button class="btn o" onClick="{{ addW }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg> Written</button></div>
+<div class="small">Multiple choice is marked for you. You mark written answers from Grade.</div>
+</main>
+<div class="sticky"><button class="btn o">Save draft</button><button class="btn p" style="flex:1" onClick="{{ pub }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Publish to 9A</button></div><sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ toast }}</div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { extra: 0, toast: '' };
+  showToast(msg) { this.setState({ toast: msg, tk: (this.state.tk || 0) + 1 }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  renderVals() {
+    const base = [{ t: 'Roots of x² − 5x + 6 = 0 are', kind: 'Multiple choice', marks: 2, mcq: true, opts: ['2 and 3', '−2 and −3', '1 and 6', '−1 and 6'] },
+                  { t: 'Show that the roots of x² + x + 1 = 0 are not real.', kind: 'Written', marks: 4, mcq: false, opts: [] }];
+    const more = Array.from({ length: this.state.extra }, () => ({ t: 'New question', kind: 'Multiple choice', marks: 1, mcq: true, opts: ['Option A', 'Option B'] }));
+    const qs = base.concat(more).map((q, n) => ({ ...q, i: n + 1, opts: q.opts.map((l, k) => ({ l, cls: k === 0 && n === 0 ? 'on' : '' })) }));
+    return { qs, n: qs.length, toast: this.state.toast,
+      addMcq: () => this.setState({ extra: this.state.extra + 1 }), addW: () => this.setState({ extra: this.state.extra + 1 }),
+      pub: () => this.showToast('Quiz published. 28 students notified.') };
+  }
+}
+</script>
+</body>
+</html>

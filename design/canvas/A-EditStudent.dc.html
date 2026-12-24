@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit student</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="A-StudentProfile.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Edit student</h1><div class="sub">Aarav Shah · ADM-2026-0142</div></div></header>
+<main class="scroll">
+<div class="eyebrow">Student</div>
+<div class="field rise" style="--i:0"><label>Full name</label><div class="input">Aarav Shah</div></div>
+<div class="grid2"><div class="field rise" style="--i:1"><label>Date of birth</label><div class="input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>12 Mar 2012</div></div><div class="field rise" style="--i:1"><label>School</label><div class="input">St Xavier's</div></div></div>
+<div class="eyebrow">Parent or guardian</div>
+<div class="field rise" style="--i:2"><label>Name</label><div class="input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Meera Shah (Mother)</div></div><div class="field rise" style="--i:2"><label>Phone</label><div class="input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 98200 12345</div></div><div class="field rise" style="--i:3"><label>Email</label><div class="input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>m.shah@example.com</div></div>
+<div class="eyebrow">Batch</div>
+<div class="field rise" style="--i:3"><div class="hstack" style="flex-wrap:wrap"><sc-for list="{{ g_batch }}" as="c" hint-placeholder-count="4"><button class="fchip {{ c.cls }}" onClick="{{ c.pick }}">{{ c.l }}</button></sc-for></div></div>
+<sc-if value="{{ chg }}" hint-placeholder-val="{{ false }}"><div class="card ys rise" style="--i:4;flex-direction:row;gap:10px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><div class="small" style="color:#45413A">Moving to 9 Evening from Mon 23 Dec. Past attendance and marks stay with Aarav.</div></div></sc-if>
+<div class="eyebrow">Monthly fee</div>
+<div class="grid2"><div class="field rise" style="--i:4"><label>Fee a month</label><div class="input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3M9 13c6.667 0 6.667-10 0-10"/></svg>₹4,000</div></div><div class="field rise" style="--i:4"><label>Due day</label><div class="input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>10th of each month</div></div></div>
+<div class="field rise" style="--i:5"><label>Discount</label><div class="hstack" style="flex-wrap:wrap"><sc-for list="{{ g_disc }}" as="c" hint-placeholder-count="4"><button class="fchip {{ c.cls }}" onClick="{{ c.pick }}">{{ c.l }}</button></sc-for></div></div>
+<div class="field rise" style="--i:6"><label>Scholarship</label><div class="input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>₹0 a month</div></div>
+<div class="card rise" style="--i:7;gap:2px;background:#FFF8D6;border-color:#FFF8D6"><span class="cap">From January the parent pays</span><b class="tnum" style="font-size:24px">₹{{ fee }} a month</b><span class="cap">Months already paid are not changed.</span></div>
+</main>
+<div class="sticky"><button class="btn o" onClick="{{ cancel }}">Cancel</button><button class="btn p" style="flex:1" onClick="{{ save }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Save changes</button></div><sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ toast }}</div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { g: {"batch": [0], "disc": [1]}, sh: '', toast: '' };
+  showToast(msg) { this.setState({ toast: msg, tk: (this.state.tk || 0) + 1 }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  renderVals() { const s = this.state; const G = {"batch": [["9 Morning", "9 Evening"], false, []], "disc": [["None", "Sibling 10%", "Staff child 25%", "Custom"], false, []]}; const A = {"save": "Saved. The change is in the audit log.", "cancel": "Nothing changed."}; const SH = [];
+    const out = { toast: s.toast, close: () => this.setState({ sh: '' }) };
+    Object.keys(G).forEach((k) => { const [opts, multi, hints] = G[k]; const cur = s.g[k];
+      out['g_' + k] = opts.map((l, i) => ({ l, h: hints[i] || '', on: cur.includes(i) ? 'true' : 'false', onb: cur.includes(i), cls: cur.includes(i) ? 'on' : '',
+        pick: () => { const n = multi ? (cur.includes(i) ? cur.filter((x) => x !== i) : cur.concat([i])) : [i]; this.setState({ g: { ...this.state.g, [k]: n } }); } }));
+      out['n_' + k] = cur.length; out['sel_' + k] = cur.map((i) => opts[i]).join(', ');
+      opts.forEach((_, i) => { out['is_' + k + '_' + i] = cur.includes(i); }); });
+    SH.forEach((n) => { out['sh_' + n] = s.sh === n; out['open_' + n] = () => this.setState({ sh: n }); });
+    Object.keys(A).forEach((a) => { out[a] = () => { this.setState({ sh: '' }); this.showToast(A[a]); }; });
+    out.chg = s.g.batch[0] === 1; out.fee = ['4,000','3,600','3,000','3,800'][s.g.disc[0]];
+    return out; }
+}
+</script>
+</body>
+</html>

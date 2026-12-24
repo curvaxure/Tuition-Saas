@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New announcement</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="A-Announcements.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>New announcement</h1></div></header>
+<main class="scroll">
+<div class="field rise" style="--i:0"><label>Title</label><div class="input">Holiday on 25 Dec</div></div>
+<div class="field rise" style="--i:1"><label for="m">Message</label><textarea id="m" class="input" style="min-height:110px">The centre is closed for Christmas. Classes resume 26 Dec.</textarea></div>
+<div class="field rise" style="--i:2"><label>Who gets it</label><div class="hstack" style="flex-wrap:wrap"><sc-for list="{{ aud }}" as="a" hint-placeholder-count="4"><button class="fchip {{ a.cls }}" onClick="{{ a.pick }}">{{ a.l }}</button></sc-for></div></div>
+<div class="field rise" style="--i:3"><label>When</label><div class="seg"><sc-for list="{{ when }}" as="w" hint-placeholder-count="2"><button class="{{ w.cls }}" onClick="{{ w.pick }}">{{ w.l }}</button></sc-for></div></div>
+<sc-if value="{{ later }}" hint-placeholder-val="{{ false }}"><div class="field rise" style="--i:4"><label>Send at</label><div class="input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Tue 24 Dec, 6:00 PM</div></div></sc-if>
+<div class="card ys rise" style="--i:5;flex-direction:row;gap:10px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><div class="small" style="color:#45413A">Goes as a push notification and in Updates. {{ reach }} people.</div></div>
+</main>
+<div class="sticky"><button class="btn p full lg" onClick="{{ send }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> {{ cta }}</button></div><sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ toast }}</div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { a: { 'All students': true, 'All teachers': true }, later: false, toast: '' };
+  showToast(msg) { this.setState({ toast: msg, tk: (this.state.tk || 0) + 1 }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  renderVals() { const s = this.state; const n = { 'All students': 212, 'All teachers': 14, '9 Morning': 24, '10 Evening': 28 };
+    const reach = Object.keys(s.a).filter((k) => s.a[k]).reduce((t, k) => t + n[k], 0);
+    return { later: s.later, reach, toast: s.toast, cta: s.later ? 'Schedule' : 'Send now',
+      aud: Object.keys(n).map((l) => ({ l, cls: s.a[l] ? 'on' : '', pick: () => this.setState({ a: { ...s.a, [l]: !s.a[l] } }) })),
+      when: [['Now', false], ['Later', true]].map(([l, v]) => ({ l, cls: s.later === v ? 'on' : '', pick: () => this.setState({ later: v }) })),
+      send: () => this.showToast(s.later ? 'Scheduled for Tue 24 Dec, 6 PM.' : 'Sent to ' + reach + ' people.') }; }
+}
+</script>
+</body>
+</html>

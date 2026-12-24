@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plan states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><div class="chip-row" role="group" aria-label="Plan state" style="padding:8px 16px 0"><sc-for list="{{ tabs }}" as="k" hint-placeholder-count="4"><button class="fchip {{ k.cls }}" aria-pressed="{{ k.pressed }}" onClick="{{ k.pick }}">{{ k.l }}</button></sc-for></div>
+<sc-if value="{{ trial }}" hint-placeholder-val="{{ true }}"><header class="top"><div style="flex:1"><div class="sub">Good morning</div><h1>Demo Tuition</h1></div></header><main class="scroll">
+<div class="card ys rise" style="gap:8px"><div class="hstack"><span style="color:var(--warn)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><b>Your free trial ends in 3 days</b></div><div class="small" style="color:var(--ink2)">Pick a plan by Fri 2 Jan to keep your staff, students and parents signed in. Nothing you added is lost.</div><div class="hstack"><a class="btn p sm" href="Billing-Plans.dc.html">Pick a plan</a><a class="btn g sm" href="W-Site-Contact.dc.html">Ask a question</a></div></div>
+<div class="grid2"><div class="card"><span class="cap">Present today</span><b style="font-size:24px">92%</b></div><div class="card"><span class="cap">Fees this month</span><b style="font-size:24px">₹46,000</b></div></div>
+<div class="small">Only the owner sees the trial reminder. Staff and students see nothing until the trial ends.</div></main></sc-if>
+<sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}"><header class="top"><a class="back" href="A-More.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><h1>Exams</h1></header><main class="scroll" style="align-items:center;text-align:center;justify-content:center;gap:14px">
+<div class="ico y pop" style="width:72px;height:72px;border-radius:24px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><b class="display">Exams and report cards</b><div class="small" style="font-size:15px;line-height:22px">Plan papers, enter marks and print report cards. This is part of the Institute plan and above. You are on Solo.</div>
+<div class="card" style="width:100%;text-align:left;gap:8px"><div class="tick" style="display:flex;gap:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Exam papers for each class</span></div><div class="tick" style="display:flex;gap:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Marks entry by teachers</span></div><div class="tick" style="display:flex;gap:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Report cards with your logo</span></div></div>
+<a class="btn p full" href="Billing-Plans.dc.html">Upgrade to Institute</a><a class="btn g full" href="W-Site-Pricing.dc.html">Compare plans</a><div class="small">Admins and teachers see this too, with “Ask the owner to upgrade” in place of the button.</div></main></sc-if>
+<sc-if value="{{ limit }}" hint-placeholder-val="{{ false }}"><header class="top"><a class="back" href="A-Students.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><h1>Add student</h1></header><main class="scroll">
+<div class="card rise" style="gap:10px"><div class="hstack"><span class="ico a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><b style="flex:1">You have reached 300 students</b></div><div class="bar"><i style="width:100%;background:var(--warn)"></i></div><div class="small" style="color:var(--ink2)">The Institute plan allows 300 students. To add Rohan Das, make room or add more students.</div></div>
+<a class="card" href="Billing-Plans.dc.html" style="gap:4px"><b>Add 50 more students</b><span class="small">[YOUR PRICE] a month on top of your plan</span></a>
+<a class="card" href="Billing-Plans.dc.html" style="gap:4px"><b>Move up to Pro</b><span class="small">Up to 1,000 students and unlimited branches</span></a>
+<a class="card" href="A-Students.dc.html" style="gap:4px"><b>Mark old students as left</b><span class="small">Students who left don’t count towards your limit</span></a></main></sc-if>
+<sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}"><main class="scroll" style="align-items:center;text-align:center;justify-content:center;gap:14px;padding:24px">
+<div class="ico n" style="width:72px;height:72px;border-radius:24px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></div><b class="display">Your account is paused</b><div class="small" style="font-size:15px;line-height:22px">The free trial ended on 2 Jan. Staff, students and parents can’t sign in until you pick a plan. Your data is safe until 3 Feb 2027.</div>
+<a class="btn p full" href="Billing-Plans.dc.html">Pick a plan and continue</a><a class="btn o full" href="W-Site-Contact.dc.html">Talk to us</a>
+<div class="card" style="width:100%;text-align:left;gap:6px;margin-top:8px"><span class="cap">What a student or teacher sees</span><b style="font-size:14px">Demo Tuition Classes is not available right now</b><span class="small">Please contact your institute.</span></div></main></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { t: 'Trial ending' };
+  renderVals() { const t = this.state.t;
+    return { tabs: ['Trial ending', 'Locked feature', 'Limit reached', 'Paused'].map((l) => ({ l, cls: l === t ? 'on' : '', pressed: l === t ? 'true' : 'false', pick: () => this.setState({ t: l }) })),
+      trial: t === 'Trial ending', locked: t === 'Locked feature', limit: t === 'Limit reached', paused: t === 'Paused' }; }
+}
+</script>
+</body>
+</html>

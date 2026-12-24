@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Send fee reminder</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="A-Fees.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Send fee reminder</h1></div></header>
+<main class="scroll">
+<div class="card ys rise" style="--i:0;flex-direction:row;gap:10px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><div class="small" style="color:#45413A">Reminders go only when you send them. Students never see a due alert on Home.</div></div>
+<div class="eyebrow">Parents to remind · {{ n_who }}</div>
+<div class="card flat rise" style="--i:1"><sc-for list="{{ g_who }}" as="c" hint-placeholder-count="5"><button class="row" onClick="{{ c.pick }}"><span class="check {{ c.cls }}"><sc-if value="{{ c.onb }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></sc-if></span><div class="grow"><div class="t">{{ c.l }}</div><div class="s">{{ c.h }}</div></div></button></sc-for></div>
+<div class="eyebrow">Message</div>
+<div class="card rise" style="--i:2;background:#F5F3EF;border-color:#F5F3EF"><div class="small" style="color:#1C1A17;font-size:15px;line-height:22px">Dear parent, this is a gentle note that the December fee for Diya is still open. You can pay at the front desk any day from 9 AM to 7 PM. Thank you.<br/><span class="cap">Demo Tuition, Andheri</span></div></div>
+<div class="field rise" style="--i:3"><label>Send by</label><div class="hstack" style="flex-wrap:wrap"><sc-for list="{{ g_via }}" as="c" hint-placeholder-count="4"><button class="fchip {{ c.cls }}" onClick="{{ c.pick }}">{{ c.l }}</button></sc-for></div></div>
+<div class="small rise" style="--i:4">Last reminder: 1 Dec, to 7 parents.</div>
+</main>
+<div class="sticky"><button class="btn p full lg" onClick="{{ send }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Send to {{ n_who }} parents</button></div><sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ toast }}</div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { g: {"who": [0, 1, 2, 3, 4], "via": [0, 1]}, sh: '', toast: '' };
+  showToast(msg) { this.setState({ toast: msg, tk: (this.state.tk || 0) + 1 }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  renderVals() { const s = this.state; const G = {"who": [["Diya Patel", "Rohan Gupta", "Neha Singh", "Aditya Rane", "Pooja Das"], true, ["9 Morning \u00b7 \u20b94,000 \u00b7 December", "8 Morning \u00b7 \u20b98,000 \u00b7 Nov and Dec", "10 Evening \u00b7 \u20b94,000 \u00b7 December", "9 Evening \u00b7 \u20b94,000 \u00b7 December", "8 Morning \u00b7 \u20b94,000 \u00b7 December"]], "via": [["Push", "Email"], true, []]}; const A = {"send": "Reminder sent. It shows in each parent's notifications."}; const SH = [];
+    const out = { toast: s.toast, close: () => this.setState({ sh: '' }) };
+    Object.keys(G).forEach((k) => { const [opts, multi, hints] = G[k]; const cur = s.g[k];
+      out['g_' + k] = opts.map((l, i) => ({ l, h: hints[i] || '', on: cur.includes(i) ? 'true' : 'false', onb: cur.includes(i), cls: cur.includes(i) ? 'on' : '',
+        pick: () => { const n = multi ? (cur.includes(i) ? cur.filter((x) => x !== i) : cur.concat([i])) : [i]; this.setState({ g: { ...this.state.g, [k]: n } }); } }));
+      out['n_' + k] = cur.length; out['sel_' + k] = cur.map((i) => opts[i]).join(', ');
+      opts.forEach((_, i) => { out['is_' + k + '_' + i] = cur.includes(i); }); });
+    SH.forEach((n) => { out['sh_' + n] = s.sh === n; out['open_' + n] = () => this.setState({ sh: n }); });
+    Object.keys(A).forEach((a) => { out[a] = () => { this.setState({ sh: '' }); this.showToast(A[a]); }; });
+    
+    return out; }
+}
+</script>
+</body>
+</html>

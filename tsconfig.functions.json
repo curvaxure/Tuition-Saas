@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM"],
+    "types": [],
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "npm:zod@4": ["./node_modules/zod"],
+      "npm:@supabase/supabase-js@2": ["./node_modules/@supabase/supabase-js"],
+      "npm:pdf-lib@1.17.1": ["./node_modules/pdf-lib"]
+    }
+  },
+  "include": ["supabase/functions/**/*.ts", "scripts/deno-shim.d.ts"]
+}

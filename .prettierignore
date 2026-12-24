@@ -1,0 +1,10 @@
+node_modules
+dist
+.expo
+package-lock.json
+context
+# generated or tool-owned
+src/types/database.types.ts
+supabase/.temp
+supabase/config.jsonc
+design

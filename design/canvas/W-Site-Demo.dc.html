@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book a demo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+.site{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:26px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.snav{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:16px 0}
+.snav .l{color:var(--ink2);text-decoration:none;font-weight:600;font-size:15px}.snav .l:hover{color:var(--ink)}.snav .l.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--y)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo i{width:36px;height:36px;border-radius:10px;background:var(--ink);color:var(--y);display:grid;place-items:center}
+.big{font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-1.2px;margin:0;font-weight:800}
+.h2s{font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.6px;margin:0;font-weight:800}
+.lead{font-size:18px;line-height:28px;color:var(--ink2);margin:0}
+.band{padding:72px 0}.band.alt{background:var(--subtle)}.band.ink{background:var(--ink);color:#fff}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:32px;align-items:center}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--y-text)}
+.foot{padding:48px 0 32px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.foot a{color:var(--ink2);text-decoration:none;display:block;line-height:30px}
+.tick{display:flex;gap:10px;align-items:flex-start}.tick svg{color:var(--ok);flex:none;margin-top:3px}
+@media (max-width:700px){.snav .l{display:none}.band{padding:48px 0}}
+.input{height:52px}textarea.input{height:110px}.ok-card{align-items:center;text-align:center;padding:40px 24px}
+</style>
+</helmet>
+<div class="site"><header class="wrap snav"><a class="logo" href="W-Site-Home.dc.html"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i>[Your brand]</a><a class="l" href="W-Site-Features.dc.html">Features</a><a class="l" href="W-Site-Pricing.dc.html">Pricing</a><a class="l on" href="W-Site-Demo.dc.html" aria-current="page">Book a demo</a><a class="l" href="W-Site-Contact.dc.html">Contact</a><a class="l" href="W-SignIn.dc.html">Sign in</a><a class="btn p sm" href="W-Signup.dc.html">Start free trial</a></header>
+<section class="wrap cols2" style="padding:48px 24px 72px;align-items:start"><div style="display:flex;flex-direction:column;gap:16px"><span class="kicker">Book a demo</span><h1 class="big">See it with your own classes</h1><p class="lead">In 30 minutes on a video call, we set up a sample of your institute and show you how your staff, students and parents will use it.</p>
+<div class="tick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>We bring your board, classes and fee structure</span></div><div class="tick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ask anything about moving your data</span></div><div class="tick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Hindi, Marathi or English, as you like</span></div></div>
+<div class="fcard" style="gap:16px;padding:28px">
+<sc-if value="{{ form }}" hint-placeholder-val="{{ true }}">
+<div class="field"><label for="dn">Your name</label><input class="input" id="dn" autoComplete="name"></div>
+<div class="field"><label for="dp">Phone number</label><input class="input" id="dp" inputMode="tel" autoComplete="tel" placeholder="+91"></div>
+<div class="field"><label for="di">Institute or school name</label><input class="input" id="di" autoComplete="organization"></div>
+<div class="field"><label>You are a</label><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ kinds }}" as="k" hint-placeholder-count="3"><button class="fchip {{ k.cls }}" aria-pressed="{{ k.pressed }}" onClick="{{ k.pick }}">{{ k.l }}</button></sc-for></div></div>
+<div class="field"><label>How many students?</label><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ sizes }}" as="k" hint-placeholder-count="4"><button class="fchip {{ k.cls }}" aria-pressed="{{ k.pressed }}" onClick="{{ k.pick }}">{{ k.l }}</button></sc-for></div></div>
+<div class="field"><label>Best time to call</label><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ slots }}" as="k" hint-placeholder-count="3"><button class="fchip {{ k.cls }}" aria-pressed="{{ k.pressed }}" onClick="{{ k.pick }}">{{ k.l }}</button></sc-for></div></div>
+<button class="btn p lg full" onClick="{{ send }}">Book my demo</button><span class="small">We call you within one working day to fix the time.</span></sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><div class="vstack ok-card" style="gap:12px"><div class="ico g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><b style="font-size:22px">Thanks, your request is in</b><p style="margin:0;color:var(--ink2)">We will call you {{ slotText }} to fix a time for your demo.</p><a class="btn o" href="W-Site-Home.dc.html">Back to home</a></div></sc-if>
+</div></section><footer class="foot"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px">
+<div style="display:flex;flex-direction:column;gap:10px"><a class="logo" href="W-Site-Home.dc.html" style="display:flex"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i>[Your brand]</a><div>One app for tutors, coaching institutes and schools.</div></div>
+<div><b style="color:var(--ink)">Product</b><a href="W-Site-Features.dc.html">Features</a><a href="W-Site-Pricing.dc.html">Pricing</a><a href="W-Signup.dc.html">Start free trial</a><a href="W-SignIn.dc.html">Sign in</a></div>
+<div><b style="color:var(--ink)">Company</b><a href="W-Site-Demo.dc.html">Book a demo</a><a href="W-Site-Contact.dc.html">Contact</a></div>
+<div><b style="color:var(--ink)">Legal</b><a href="W-Site-Legal.dc.html">Terms of service</a><a href="W-Site-Legal.dc.html">Privacy policy</a><a href="W-Site-Legal.dc.html">Refund policy</a></div>
+</div><div class="wrap" style="margin-top:28px">© 2027 [Your company name]. GSTIN [YOUR GSTIN].</div></footer></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 1450}}'>
+class Component extends DCLogic {
+  state = { kind: 'Coaching institute', size: '50 to 300', slot: 'Morning', done: false };
+  pick(key, list) { return list.map((l) => ({ l, cls: this.state[key] === l ? 'on' : '', pressed: this.state[key] === l ? 'true' : 'false', pick: () => this.setState({ [key]: l }) })); }
+  renderVals() { const s = this.state;
+    return { form: !s.done, done: s.done, send: () => this.setState({ done: true }), slotText: 'in the ' + s.slot.toLowerCase(),
+      kinds: this.pick('kind', ['Solo tutor', 'Coaching institute', 'School']), sizes: this.pick('size', ['Under 50', '50 to 300', '300 to 1,000', 'Over 1,000']), slots: this.pick('slot', ['Morning', 'Afternoon', 'Evening']) }; }
+}
+</script>
+</body>
+</html>

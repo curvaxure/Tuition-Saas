@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Teacher announcements</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="T-Me.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Announcements</h1></div></header>
+<main class="scroll">
+<div class="card rise" style="gap:12px"><div class="h2">New announcement</div>
+<div class="field"><label>Title</label><div class="input"><input placeholder="Extra class on Saturday"/></div></div>
+<textarea class="input" placeholder="Message to students"></textarea>
+<div class="hstack" style="flex-wrap:wrap"><button class="fchip on">9A Maths</button><button class="fchip">10B Maths</button><button class="fchip">9B Physics</button></div>
+<div class="hstack"><button class="btn o" aria-label="Attach file"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></button><button class="btn p" style="flex:1" onClick="{{ send }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Send for approval</button></div></div>
+<div class="eyebrow">Your posts</div>
+<sc-for list="{{ mine }}" as="m" hint-placeholder-count="0"><div class="card pop"><div class="between"><b>{{ m }}</b><span class="st warn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Waiting for approval</span></div><div class="small">9A Maths · just now</div></div></sc-for>
+<div class="card rise" style="--i:2"><div class="between"><b>Extra Maths class on Saturday</b><span class="st ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Published</span></div><div class="small">9A Maths · 13 Dec</div></div>
+<div class="card rise" style="--i:3"><div class="between"><b>Bring graph paper</b><span class="st warn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Waiting</span></div><div class="small">10B Maths · today</div></div>
+<div class="card rise" style="--i:4"><div class="between"><b>Test moved</b><span class="st bad"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Rejected</span></div><div class="small">9B Physics · 10 Dec</div><div class="small" style="color:#45413A">Admin: "Test dates come from the office. Please ask us first."</div></div>
+</main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { mine: [] };
+  renderVals() { return { mine: this.state.mine, send: () => this.setState({ mine: ['Extra class on Saturday', ...this.state.mine] }) }; }
+}
+</script>
+</body>
+</html>

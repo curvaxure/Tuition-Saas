@@ -1,0 +1,59 @@
+import { Check } from 'lucide-react-native';
+import { Pressable, View } from 'react-native';
+
+import { cn } from '@/lib/cn';
+
+import { Icon } from './Icon';
+import { Text } from './Text';
+
+export interface CheckboxProps {
+  label: string;
+  /** Read by screen readers instead of the label, when rows repeat it (e.g. "Absent, Diya Shah"). */
+  accessibilityLabel?: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  error?: string;
+  disabled?: boolean;
+  className?: string;
+}
+
+/** A square box and its label; the whole row is the touch target (48 px high). */
+export function Checkbox({
+  label,
+  accessibilityLabel,
+  checked,
+  onChange,
+  error,
+  disabled = false,
+  className,
+}: CheckboxProps) {
+  return (
+    <View className={cn('gap-1', className)}>
+      <Pressable
+        accessibilityRole="checkbox"
+        accessibilityLabel={accessibilityLabel ?? label}
+        aria-checked={checked}
+        aria-disabled={disabled}
+        disabled={disabled}
+        onPress={() => onChange(!checked)}
+        className={cn('min-h-12 flex-row items-center gap-3', disabled && 'opacity-50')}
+      >
+        <View
+          className={cn(
+            'h-6 w-6 items-center justify-center rounded-md border-2',
+            error ? 'border-error' : 'border-strong',
+            checked ? 'bg-accent' : 'bg-surface',
+          )}
+        >
+          {checked ? <Icon icon={Check} size={16} tone="onAccent" /> : null}
+        </View>
+        <Text className="flex-1">{label}</Text>
+      </Pressable>
+      {error ? (
+        <Text variant="caption" tone="error" accessibilityRole="alert">
+          {error}
+        </Text>
+      ) : null}
+    </View>
+  );
+}

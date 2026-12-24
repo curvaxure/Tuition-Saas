@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign up and free trial, web</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+.desk{height:860px;overflow:hidden;position:relative}
+.side{overflow-y:auto;scrollbar-width:none}.side::-webkit-scrollbar{display:none}
+.side .grp{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);padding:14px 12px 4px}
+.main{overflow-y:auto;height:860px}
+.wtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wtop h1{margin:0;font-size:24px;line-height:30px;letter-spacing:-.3px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.md{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+.tbl tr.sel td{background:var(--y-soft)}
+.dlg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:440px;background:#fff;border-radius:22px;padding:24px;z-index:21;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(28,26,23,.25)}
+.ibtn{width:36px;height:36px;border-radius:10px;border:0;background:transparent;display:inline-grid;place-items:center;color:var(--ink2);cursor:pointer}
+.ibtn:hover{background:var(--subtle)}.ibtn.d{color:var(--bad)}
+</style>
+</helmet>
+<div class="desk"><div style="width:520px;flex:none;background:var(--ink);color:#fff;padding:48px;display:flex;flex-direction:column;gap:24px"><a href="W-Site-Home.dc.html" style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff;text-decoration:none"><span class="avatar" style="border-radius:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>[Your brand]</a>
+<h1 style="margin:40px 0 0;font-size:40px;line-height:46px;letter-spacing:-.8px">Run your classes from one simple app</h1><p style="margin:0;color:#DDD8CE;font-size:17px;line-height:26px">For solo tutors, coaching institutes with branches, and schools.</p><div class="vstack" style="gap:12px"><div class="tick" style="display:flex;gap:10px;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>14 days with every feature, no card</span></div><div class="tick" style="display:flex;gap:10px;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Set up in about 15 minutes</span></div><div class="tick" style="display:flex;gap:10px;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Your logo, colour and web address</span></div><div class="tick" style="display:flex;gap:10px;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Import students from Excel</span></div></div></div>
+<div class="main" style="align-items:center"><div class="vstack" style="width:440px;gap:16px;margin:auto 0"><div class="bar y" aria-hidden="true" style="flex:none"><i style="{{ pct }};animation:none;transition:width .4s var(--out)"></i></div>
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}"><div class="vstack" style="gap:16px"><span class="cap">Step 1 of 3</span><h2 class="display" style="margin:0">Start your 14-day free trial</h2><p class="small" style="margin:0;font-size:15px;line-height:22px">For tutors, coaching institutes and schools. No card needed.</p>
+<div class="field"><label for="ph">Mobile number</label><div class="input"><span style="font-weight:600">+91</span><input id="ph" inputMode="tel" autoComplete="tel-national" placeholder="10-digit number" value="{{ phone }}" onChange="{{ setPhone }}"></div>
+<sc-if value="{{ phoneErr }}" hint-placeholder-val="{{ false }}"><div class="st bad" role="alert"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg>Enter a 10-digit mobile number.</div></sc-if><div class="small">We send a one-time code by SMS. This number becomes the owner login.</div></div>
+<button class="btn p lg full" onClick="{{ sendOtp }}">Send code</button><div class="small" style="text-align:center">Already have an account? <a href="W-SignIn.dc.html">Sign in</a></div>
+<div class="small" style="text-align:center">By continuing you agree to the <a href="W-Site-Legal.dc.html">Terms</a> and <a href="W-Site-Legal.dc.html">Privacy policy</a>.</div></div></sc-if>
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}"><div class="vstack" style="gap:16px"><span class="cap">Step 2 of 3</span><h2 class="display" style="margin:0">Enter the code</h2><p class="small" style="margin:0;font-size:15px;line-height:22px">We sent a 6-digit code to {{ shown }}.</p>
+<div class="field"><label for="otp">6-digit code</label><input class="input mono" id="otp" inputMode="numeric" autoComplete="one-time-code" maxLength="6" placeholder="000000" value="{{ otp }}" onChange="{{ setOtp }}" style="font-size:24px;letter-spacing:10px;text-align:center"><sc-if value="{{ otpErr }}" hint-placeholder-val="{{ false }}"><div class="st bad" role="alert"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg>Enter all 6 digits.</div></sc-if></div>
+<button class="btn p lg full" onClick="{{ verify }}">Verify</button><div class="between"><button class="btn g sm" onClick="{{ back }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg> Change number</button><span class="small">Resend in 0:24</span></div></div></sc-if>
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}"><div class="vstack" style="gap:16px"><span class="cap">Step 3 of 3</span><h2 class="display" style="margin:0">About your institute</h2>
+<div class="field"><label for="yn">Your name</label><input class="input" id="yn" autoComplete="name" placeholder="Full name"></div>
+<div class="field"><label for="in">Institute or school name</label><input class="input" id="in" autoComplete="organization" placeholder="For example, Demo Tuition Classes"></div>
+<div class="field"><label>You are a</label><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ kinds }}" as="k" hint-placeholder-count="3"><button class="fchip {{ k.cls }}" aria-pressed="{{ k.pressed }}" onClick="{{ k.pick }}">{{ k.l }}</button></sc-for></div></div>
+<div class="field"><label>How many students?</label><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ sizes }}" as="k" hint-placeholder-count="4"><button class="fchip {{ k.cls }}" aria-pressed="{{ k.pressed }}" onClick="{{ k.pick }}">{{ k.l }}</button></sc-for></div><div class="small">We use this to suggest a plan. You can change it later.</div></div>
+<div class="field"><label for="ct">City</label><input class="input" id="ct" autoComplete="address-level2" placeholder="City"></div>
+<button class="btn p lg full" onClick="{{ create }}">Create my institute</button></div></sc-if>
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}"><div class="vstack" style="gap:16px;align-items:center;text-align:center;padding-top:24px"><div class="ico g pop" style="width:72px;height:72px;border-radius:24px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><h2 class="display" style="margin:0">Your free trial has started</h2><p class="small" style="margin:0;font-size:15px;line-height:22px">You have 14 days with every feature. We remind you 3 days before it ends.</p>
+<div class="card ys" style="width:100%;text-align:left;gap:6px"><div class="between"><b>Trial ends</b><span>Fri 2 Jan 2027</span></div><div class="between"><b>Your web address</b><span class="mono">demotuition.yourapp.in</span></div></div>
+<a class="btn p lg full" href="W-Onboard.dc.html">Set up my institute</a><a class="btn g full" href="W-SA-Dashboard.dc.html">Skip for now</a></div></sc-if></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 860}}'>
+class Component extends DCLogic {
+  state = { step: 1, phone: '', otp: '', kind: 'Coaching institute', size: '50 to 300', tried: false };
+  renderVals() { const s = this.state;
+    const pick = (key, list) => list.map((l) => ({ l, cls: s[key] === l ? 'on' : '', pressed: s[key] === l ? 'true' : 'false', pick: () => this.setState({ [key]: l }) }));
+    const phoneOk = s.phone.replace(/\D/g, '').length === 10; const otpOk = s.otp.replace(/\D/g, '').length === 6;
+    return { s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, pct: 'width:' + (s.step * 25) + '%', stepText: 'Step ' + Math.min(s.step, 3) + ' of 3',
+      phone: s.phone, setPhone: (e) => this.setState({ phone: e.target.value }), otp: s.otp, setOtp: (e) => this.setState({ otp: e.target.value }),
+      phoneErr: s.tried && s.step === 1 && !phoneOk, otpErr: s.tried && s.step === 2 && !otpOk, shown: '+91 ' + (s.phone || '90000 00000'),
+      sendOtp: () => phoneOk ? this.setState({ step: 2, tried: false }) : this.setState({ tried: true }),
+      verify: () => otpOk ? this.setState({ step: 3, tried: false }) : this.setState({ tried: true }),
+      back: () => this.setState({ step: Math.max(1, s.step - 1), tried: false }), create: () => this.setState({ step: 4 }),
+      kinds: pick('kind', ['Solo tutor', 'Coaching institute', 'School']), sizes: pick('size', ['Under 50', '50 to 300', '300 to 1,000', 'Over 1,000']) }; }
+}
+</script>
+</body>
+</html>

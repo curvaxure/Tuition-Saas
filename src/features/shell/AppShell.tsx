@@ -1,0 +1,93 @@
+import { Redirect, usePathname } from 'expo-router';
+import { TabList, TabSlot, TabTrigger, Tabs } from 'expo-router/ui';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import { Banner } from '@/components/ui';
+import type { RoleSection } from '@/features/auth/roleHome';
+import { useSession } from '@/features/auth/SessionProvider';
+import { useBreakpoint } from '@/lib/useBreakpoint';
+
+import { BottomTabBar } from './BottomTabBar';
+import {
+  activeItem,
+  MORE_ITEM,
+  navItemsFor,
+  phoneTabsFor,
+  PROFILE_ITEMS,
+  SECTION_ROUTES,
+} from './navConfig';
+import { ScopePickers } from './ScopePickers';
+import { SideNav } from './SideNav';
+import { TopBar } from './TopBar';
+import { useActiveYear } from './useActiveYear';
+import { useNavKeep } from './useNavKeep';
+
+/**
+ * The frame around every role screen (ui-context.md "Layout Patterns"):
+ * phone = top bar + content + bottom tabs; tablet and desktop = side nav
+ * + top bar + content (max 1200 px). One tab navigator holds every route
+ * of the section; the menus show only what this person may open.
+ * Used inside RequireSection, so the user is signed in and past the gates.
+ */
+export function AppShell({ section }: { section: RoleSection }) {
+  const { t } = useTranslation();
+  const pathname = usePathname();
+  const breakpoint = useBreakpoint();
+  const { state } = useSession();
+  const profile = state.status === 'signedIn' ? state.user.profile : null;
+  const staff = section === 'staff';
+  const { isPastYear } = useActiveYear();
+  const keep = useNavKeep(profile?.role ?? null);
+
+  if (!profile) return null;
+
+  const items = navItemsFor(profile.role, profile.permissions, keep);
+  const allowed = [...items, PROFILE_ITEMS[section], ...(staff ? [MORE_ITEM] : [])];
+  const active = activeItem(pathname, allowed);
+  // A route this person may not open (switch off, SuperAdmin only): go home.
+  const blocked = SECTION_ROUTES[section].some(
+    (route) =>
+      !allowed.includes(route) && activeItem(pathname, [route]) === route && route.name !== 'index',
+  );
+  if (blocked) return <Redirect href={`/${section}`} />;
+
+  const wide = breakpoint !== 'phone';
+  const title = active ? t(`nav.${active.label}`) : '';
+  // Branch and year do not apply to your own profile.
+  // Pages about the whole organisation have no branch or year picker.
+  const scoped =
+    staff && !['profile', 'transfers', 'consentRequests'].includes(active?.label ?? '');
+
+  return (
+    <Tabs style={{ flex: 1, flexDirection: wide ? 'row' : 'column' }}>
+      <TabList style={{ display: 'none' }}>
+        {SECTION_ROUTES[section].map((route) => (
+          <TabTrigger key={route.name} name={route.name} href={route.href as never} />
+        ))}
+      </TabList>
+      {wide ? <SideNav items={items} active={active} /> : null}
+      <View className="flex-1">
+        <TopBar
+          title={title}
+          insetTop
+          right={wide && scoped ? <ScopePickers role={profile.role} className="mr-2" /> : null}
+        />
+        {!wide && scoped ? (
+          <View className="border-b border-default bg-surface px-4 py-2">
+            <ScopePickers role={profile.role} />
+          </View>
+        ) : null}
+        {scoped && isPastYear ? <Banner tone="warning" message={t('shell.pastYear')} /> : null}
+        {/* Full width, so the scrollbar sits at the window edge; each screen
+            centres its own content (max 1200 px). */}
+        <View className="w-full flex-1">
+          {/* TabSlot grows to its content by default (flexShrink 0), which
+              stops screens from scrolling on web; keep it to the space left. */}
+          <TabSlot style={{ flex: 1, minHeight: 0 }} />
+        </View>
+        {wide ? null : <BottomTabBar tabs={phoneTabsFor(profile.role, items)} active={active} />}
+      </View>
+    </Tabs>
+  );
+}

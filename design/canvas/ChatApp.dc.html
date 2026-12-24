@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chats</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+button{font:inherit;color:inherit}
+.avatar.av-sa{background:var(--purple-soft);color:var(--purple)}
+.avatar.av-ad{background:var(--blue-soft);color:var(--blue)}
+.avatar.av-te{background:var(--y-soft);color:var(--y-text)}
+.avatar.av-st{background:var(--ok-soft);color:var(--ok)}
+.avatar.av-gp{background:var(--subtle);color:var(--ink2)}
+.tx-sa{color:var(--purple)}.tx-ad{color:var(--blue)}.tx-te{color:var(--y-text)}.tx-st{color:var(--ok)}
+.rt{font-size:11px;line-height:16px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;flex:none}
+.pane{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;display:flex;flex-direction:column}
+.pane::-webkit-scrollbar{display:none}
+.pane>*{flex-shrink:0}
+.vas{height:38px;padding:0 10px 0 4px;border-radius:19px;border:1px solid var(--line2);background:#fff;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;cursor:pointer;flex:none;transition:transform .25s var(--spring)}
+.vas:active{transform:scale(.95)}
+.vas .avatar{width:28px;height:28px;font-size:11px}
+.cl{display:flex;align-items:center;gap:12px;padding:10px 16px;border:0;background:none;width:100%;text-align:left;cursor:pointer;transition:background .2s}
+.cl:hover{background:var(--subtle)}
+.cl .avatar{width:50px;height:50px;font-size:17px}
+.cl .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cl .l1,.cl .l2{display:flex;align-items:center;gap:6px;min-width:0}
+.cl .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cl .tm{margin-left:auto;font-size:12px;color:var(--muted);flex:none;font-weight:500}
+.cl .tm.hot{color:var(--y-text);font-weight:700}
+.cl .pv{font-size:14px;line-height:20px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.cl .mk{color:var(--muted);flex:none;display:grid;place-items:center}
+.ub{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--y);color:var(--ink);font-size:12px;font-weight:700;line-height:22px;text-align:center;flex:none}
+.ub.mut{background:var(--line2)}
+.ch{display:flex;align-items:center;gap:4px;padding:10px 6px 10px 6px;border-bottom:1px solid var(--line);background:#fff;flex:none;animation:fadeIn .4s both}
+.ch .who{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;cursor:pointer;padding:4px 6px;border-radius:12px}
+.ch .who:hover{background:var(--subtle)}
+.ch .wn{font-weight:700;font-size:16px;line-height:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch .ws{font-size:12px;line-height:16px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msgs{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 12px 16px;display:flex;flex-direction:column;gap:6px;scrollbar-width:none;background:#FBFAF7}
+.msgs::-webkit-scrollbar{display:none}
+.msgs>*{flex-shrink:0}
+.m{display:flex;gap:8px;align-items:flex-end;animation:rise .5s var(--out) both}
+.m.me{flex-direction:row-reverse}
+.bb{max-width:276px;border-radius:18px;border-bottom-left-radius:6px;padding:7px 12px 5px;background:#fff;box-shadow:0 1px 0 var(--line)}
+.m.me .bb{background:var(--y);border-bottom-left-radius:18px;border-bottom-right-radius:6px;box-shadow:none}
+.bn{font-size:12px;line-height:16px;font-weight:700}
+.bt{font-size:15px;line-height:21px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bm{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:11px;line-height:14px;color:var(--muted);margin-top:2px}
+.m.me .bm{color:var(--ink2)}
+.tk{color:var(--ink2)}.tk.rd{color:var(--blue)}
+.sys{align-self:center;background:var(--y-soft);color:var(--y-text);font-size:12px;line-height:16px;font-weight:600;padding:5px 12px;border-radius:10px;text-align:center;margin:4px 0}
+.day{align-self:center;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:12px;line-height:16px;font-weight:600;padding:3px 10px;border-radius:8px;margin:4px 0}
+.doc{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.65);border:1px solid rgba(28,26,23,.06);border-radius:12px;padding:8px 10px;margin:3px 0 2px;min-width:214px}
+.m .bb .doc{background:var(--subtle)}
+.m.me .bb .doc{background:rgba(255,255,255,.55)}
+.doc .di{width:36px;height:40px;border-radius:8px;background:var(--bad-soft);color:var(--bad);display:grid;place-items:center;flex:none}
+.doc .dn{font-size:14px;line-height:18px;font-weight:600}
+.doc .ds{font-size:12px;line-height:16px;color:var(--muted)}
+.pic{width:228px;height:152px;border-radius:12px;background:linear-gradient(135deg,#EAE4D6,#F7F3EA);display:grid;place-items:center;color:var(--muted);margin:3px 0 2px}
+.lnk{border-left:3px solid var(--ink);background:rgba(28,26,23,.04);border-radius:8px;padding:6px 10px;margin:3px 0 4px;display:flex;flex-direction:column}
+.lnk .lt{font-size:14px;line-height:18px;font-weight:600}
+.lnk .ld{font-size:13px;line-height:18px;color:var(--blue);text-decoration:underline;overflow-wrap:anywhere}
+.comp{display:flex;gap:8px;align-items:center;padding:10px 12px 18px;border-top:1px solid var(--line);background:#fff;flex:none;animation:slideUp .5s var(--out) both}
+.cin{flex:1;min-width:0;height:46px;border-radius:23px;background:var(--subtle);display:flex;align-items:center;padding:0 16px;gap:6px}
+.cin input{border:0;outline:0;background:transparent;font:inherit;flex:1;min-width:0;color:var(--ink)}
+.rb{width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .25s var(--spring)}
+.rb:active{transform:scale(.9)}
+.rb.p{background:var(--y);color:var(--ink)}.rb.g{background:transparent;color:var(--ink2)}
+.cbar{padding:14px 16px 20px;border-top:1px solid var(--line);background:#fff;flex:none;text-align:center;font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:10px}
+.menu-bg{position:absolute;inset:0;z-index:24}
+.menu{position:absolute;top:58px;right:10px;width:240px;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(28,26,23,.18);border:1px solid var(--line);padding:6px;z-index:25;animation:menuIn .28s var(--out) both;transform-origin:top right}
+@keyframes menuIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.mi{display:block;width:100%;text-align:left;border:0;background:none;font-size:15px;line-height:20px;padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--ink)}
+.mi:hover{background:var(--subtle)}
+.mi.div{margin-top:7px;position:relative}
+.mi.div::before{content:"";position:absolute;left:8px;right:8px;top:-4px;border-top:1px solid var(--line)}
+.hero{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;text-align:center}
+.avatar.xl{width:96px;height:96px;font-size:34px;margin-bottom:8px}
+.tile{aspect-ratio:1/1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;line-height:15px;font-weight:600;padding:8px;text-align:center}
+.tile.t0{background:var(--y-soft);color:var(--y-text)}.tile.t1{background:var(--blue-soft);color:var(--blue)}.tile.t2{background:var(--purple-soft);color:var(--purple)}.tile.t3{background:var(--ok-soft);color:var(--ok)}
+.thumbs{display:flex;gap:6px}
+.thumbs .tile{width:64px;height:64px;aspect-ratio:auto;padding:4px}
+.row.dn{color:var(--bad)}
+.row.dn .t{color:var(--bad)}
+.adm{font-size:12px;font-weight:700;color:var(--y-text);background:var(--y-soft);padding:2px 8px;border-radius:8px;flex:none}
+.pick.dis{opacity:.55;cursor:not-allowed}
+.pick.dis:hover{background:none}
+.lockc{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:var(--muted);flex:none}
+.selrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.selrow::-webkit-scrollbar{display:none}
+.selc{display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;flex:none;font-size:12px;line-height:15px;font-weight:600;text-align:center;animation:pop .45s var(--spring) both}
+.empty{padding:40px 24px;text-align:center;color:var(--muted);font-size:14px;line-height:20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sheet .list{max-height:520px;overflow-y:auto;scrollbar-width:none;margin:0 -20px}
+.sheet .list::-webkit-scrollbar{display:none}
+.sheet .list .row{padding-left:20px;padding-right:20px}
+.tabs.t6{padding-left:4px;padding-right:4px}.tabs.t6 .tab{font-size:11px;min-width:0;white-space:nowrap}.tabs.t6 .tab .pill{width:48px}
+</style>
+</helmet>
+<div class="phone">
+
+<!-- CHAT LIST -->
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+<header class="top"><div style="flex:1;min-width:0"><h1>Chats</h1><div class="sub">{{ meName }} · {{ role }}</div></div>
+<sc-if value="{{ showSwitch }}" hint-placeholder-val="{{ true }}"><button class="vas" onClick="{{ openRole }}" aria-label="Change role"><span class="{{ meAv }}">{{ meIni }}</span>{{ role }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></sc-if></header>
+<div style="padding:4px 16px 10px;display:flex;flex-direction:column;gap:10px;flex:none">
+<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input placeholder="Search chats" value="{{ q }}" onInput="{{ typeQ }}" style="border:0;outline:0;background:transparent;font:inherit;flex:1;min-width:0;color:var(--ink)"/></label>
+<div class="chip-row"><sc-for list="{{ chips }}" as="f" hint-placeholder-count="4"><button class="{{ f.cls }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for></div>
+</div>
+<div class="pane" style="padding-bottom:96px">
+<sc-if value="{{ showReqBanner }}" hint-placeholder-val="{{ false }}"><div style="padding:0 16px 8px"><button class="card ys hov rise" onClick="{{ openReqs }}" style="flex-direction:row;align-items:center;gap:12px;padding:12px 14px;width:100%;text-align:left;cursor:pointer"><span class="ico y" style="background:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span style="flex:1;min-width:0"><span style="display:block;font-weight:700">{{ reqTitle }}</span><span class="small" style="display:block;color:var(--ink2)">Teachers are waiting for your approval</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></sc-if>
+<sc-for list="{{ myReqs }}" as="r" hint-placeholder-count="0"><div style="padding:0 16px 8px"><div class="card rise" style="flex-direction:row;align-items:center;gap:12px;padding:12px 14px">
+<sc-if value="{{ r.pending }}" hint-placeholder-val="{{ true }}"><span class="ico a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span></sc-if>
+<sc-if value="{{ r.rejected }}" hint-placeholder-val="{{ false }}"><span class="ico r"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span></sc-if>
+<span style="flex:1;min-width:0"><span style="display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span>
+<sc-if value="{{ r.pending }}" hint-placeholder-val="{{ true }}"><span class="st warn" style="font-size:13px">Waiting for admin approval</span></sc-if>
+<sc-if value="{{ r.rejected }}" hint-placeholder-val="{{ false }}"><span class="st bad" style="font-size:13px">Rejected by {{ r.decName }}</span></sc-if>
+<span class="small" style="display:block">{{ r.meta }}</span></span></div></div></sc-for>
+<sc-for list="{{ rows }}" as="c" hint-placeholder-count="6"><button class="cl" onClick="{{ c.open }}">
+<sc-if value="{{ c.isGroup }}" hint-placeholder-val="{{ false }}"><span class="avatar av-gp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></sc-if>
+<sc-if value="{{ c.isDm }}" hint-placeholder-val="{{ true }}"><span class="{{ c.av }}">{{ c.ini }}</span></sc-if>
+<span class="mid"><span class="l1"><span class="nm">{{ c.title }}</span><sc-if value="{{ c.isDm }}" hint-placeholder-val="{{ true }}"><span class="{{ c.rt }}">{{ c.role }}</span></sc-if><span class="{{ c.tmc }}">{{ c.time }}</span></span>
+<span class="l2"><span class="pv">{{ c.preview }}</span>
+<sc-if value="{{ c.fav }}" hint-placeholder-val="{{ false }}"><span class="mk" title="Favourite"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span></sc-if>
+<sc-if value="{{ c.mute }}" hint-placeholder-val="{{ false }}"><span class="mk" title="Muted"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="m2 2 20 20"/></svg></span></sc-if>
+<sc-if value="{{ c.pin }}" hint-placeholder-val="{{ false }}"><span class="mk" title="Pinned"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></span></sc-if>
+<sc-if value="{{ c.hasUnread }}" hint-placeholder-val="{{ false }}"><span class="{{ c.ubc }}">{{ c.unread }}</span></sc-if>
+</span></span></button></sc-for>
+<sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><div class="empty"><span class="ico n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>{{ emptyText }}</div></sc-if>
+</div>
+<sc-if value="{{ showSwitch }}" hint-placeholder-val="{{ true }}"><button class="fab" style="bottom:24px" onClick="{{ openNew }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v6"/><path d="M9 10h6"/></svg>New chat</button></sc-if><sc-if value="{{ hasTabs }}" hint-placeholder-val="{{ false }}"><button class="fab" style="bottom:92px" onClick="{{ openNew }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v6"/><path d="M9 10h6"/></svg>New chat</button></sc-if>
+<sc-if value="{{ tabsStudent }}" hint-placeholder-val="{{ false }}"><nav class="tabs" aria-label="Main"><a class="tab" href="S-Home.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Home</a><a class="tab" href="S-Timetable.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>Timetable</a><a class="tab" href="S-Classroom.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>Classroom</a><a class="tab on" href="S-Chats.dc.html" aria-current="page"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></span><span>Chat</span></a><a class="tab" href="S-Me.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>Me</a></nav></sc-if>
+<sc-if value="{{ tabsTeacher }}" hint-placeholder-val="{{ false }}"><nav class="tabs t6" aria-label="Main"><a class="tab" href="T-Today.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>Today</a><a class="tab" href="T-Timetable.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>Timetable</a><a class="tab" href="T-Classes.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>Classes</a><a class="tab" href="T-Doubts.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>Doubts</a><a class="tab on" href="T-Chats.dc.html" aria-current="page"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></span><span>Chat</span></a><a class="tab" href="T-Me.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>Me</a></nav></sc-if>
+<sc-if value="{{ tabsAdmin }}" hint-placeholder-val="{{ false }}"><nav class="tabs" aria-label="Main"><a class="tab" href="A-Dashboard.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg></span><span>Dashboard</span></a><a class="tab" href="A-Attendance.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><span>Attendance</span></a><a class="tab" href="A-Timetable.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span><span>Timetable</span></a><a class="tab on" href="A-Chats.dc.html" aria-current="page"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></span><span>Chat</span></a><a class="tab" href="A-More.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></span><span>More</span></a></nav></sc-if>
+<sc-if value="{{ tabsSuperAdmin }}" hint-placeholder-val="{{ false }}"><nav class="tabs t6" aria-label="Main"><a class="tab" href="A-Dashboard.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>Dashboard</a><a class="tab" href="SA-Branches.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg></span>Branches</a><a class="tab" href="SA-People.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>People</a><a class="tab" href="A-Reports.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span>Reports</a><a class="tab on" href="SA-Chats.dc.html" aria-current="page"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></span><span>Chat</span></a><a class="tab" href="A-More.dc.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>More</a></nav></sc-if>
+</sc-if>
+
+<!-- CONVERSATION -->
+<sc-if value="{{ isChat }}" hint-placeholder-val="{{ false }}">
+<header class="ch"><button class="back" style="margin-left:0;border:0;background:none;cursor:pointer" onClick="{{ toList }}" aria-label="Back to chats"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<button class="who" onClick="{{ toInfo }}" aria-label="Open chat info">
+<sc-if value="{{ cur.isGroup }}" hint-placeholder-val="{{ false }}"><span class="avatar av-gp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></sc-if>
+<sc-if value="{{ cur.isDm }}" hint-placeholder-val="{{ true }}"><span class="{{ cur.av }}">{{ cur.ini }}</span></sc-if>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column"><span class="wn">{{ cur.title }}</span><span class="ws">{{ cur.sub }}</span></span></button>
+<button class="icon-btn" onClick="{{ openMenu }}" aria-label="More options"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></header>
+<div class="msgs">
+<sc-for list="{{ msgs }}" as="m" hint-placeholder-count="5">
+<sc-if value="{{ m.isDay }}" hint-placeholder-val="{{ false }}"><div class="day">{{ m.text }}</div></sc-if>
+<sc-if value="{{ m.sys }}" hint-placeholder-val="{{ false }}"><div class="sys">{{ m.text }}</div></sc-if>
+<sc-if value="{{ m.msg }}" hint-placeholder-val="{{ true }}"><div class="{{ m.cls }}">
+<sc-if value="{{ m.showAv }}" hint-placeholder-val="{{ false }}"><span class="{{ m.av }}">{{ m.ini }}</span></sc-if>
+<div class="bb">
+<sc-if value="{{ m.showName }}" hint-placeholder-val="{{ false }}"><div class="bn"><span class="{{ m.tx }}">{{ m.name }}</span><span style="color:var(--muted);font-weight:500"> · {{ m.role }}</span></div></sc-if>
+<sc-if value="{{ m.isDoc }}" hint-placeholder-val="{{ false }}"><div class="doc"><span class="di"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span style="min-width:0"><span class="dn" style="display:block">{{ m.text }}</span><span class="ds" style="display:block">{{ m.sz }}</span></span></div></sc-if>
+<sc-if value="{{ m.isImg }}" hint-placeholder-val="{{ false }}"><div class="pic"><span style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>Photo</span></div><div class="bt">{{ m.text }}</div></sc-if>
+<sc-if value="{{ m.isLink }}" hint-placeholder-val="{{ false }}"><div class="lnk"><span class="lt">{{ m.text }}</span><span class="ld">{{ m.dom }}</span></div></sc-if>
+<sc-if value="{{ m.isText }}" hint-placeholder-val="{{ true }}"><div class="bt">{{ m.text }}</div></sc-if>
+<div class="bm">{{ m.at }}<sc-if value="{{ m.mine }}" hint-placeholder-val="{{ false }}"><svg class="{{ m.tk }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></sc-if></div>
+</div></div></sc-if>
+</sc-for>
+<sc-if value="{{ noMsgs }}" hint-placeholder-val="{{ false }}"><div class="empty" style="margin-top:auto;margin-bottom:auto">No messages here yet.</div></sc-if>
+</div>
+<sc-if value="{{ canType }}" hint-placeholder-val="{{ true }}"><div class="comp"><button class="rb g" onClick="{{ openAttach }}" aria-label="Attach"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+<label class="cin"><input placeholder="Message" value="{{ draft }}" onInput="{{ typeDraft }}"/></label>
+<button class="rb p" onClick="{{ send }}" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button></div></sc-if>
+<sc-if value="{{ isBlocked }}" hint-placeholder-val="{{ false }}"><div class="cbar">You blocked {{ cur.title }}.<button class="btn s sm" onClick="{{ unblock }}">Unblock</button></div></sc-if>
+<sc-if value="{{ hasLeft }}" hint-placeholder-val="{{ false }}"><div class="cbar">You left this group, so you can't send messages.</div></sc-if>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><div class="menu-bg" onClick="{{ closeMenu }}"></div><div class="menu" role="menu"><sc-for list="{{ menuItems }}" as="it" hint-placeholder-count="8"><button class="{{ it.cls }}" onClick="{{ it.go }}">{{ it.l }}</button></sc-for></div></sc-if>
+</sc-if>
+
+<!-- INFO -->
+<sc-if value="{{ isInfo }}" hint-placeholder-val="{{ false }}">
+<header class="top"><button class="back" style="border:0;background:none;cursor:pointer" onClick="{{ toChat }}" aria-label="Back to chat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><h1>{{ infoTitle }}</h1></header>
+<main class="scroll" style="gap:14px">
+<div class="hero rise">
+<sc-if value="{{ cur.isGroup }}" hint-placeholder-val="{{ false }}"><span class="avatar xl av-gp"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></sc-if>
+<sc-if value="{{ cur.isDm }}" hint-placeholder-val="{{ true }}"><span class="{{ cur.avXl }}">{{ cur.ini }}</span></sc-if>
+<div class="h2" style="font-size:20px;line-height:26px">{{ cur.title }}</div>
+<div class="small">{{ cur.heroSub }}</div>
+<sc-if value="{{ cur.isDm }}" hint-placeholder-val="{{ true }}"><span class="{{ cur.rt }}" style="margin-top:4px">{{ cur.role }}</span></sc-if>
+</div>
+<button class="card flat rise hov" style="--i:1;cursor:pointer;text-align:left;width:100%" onClick="{{ toMedia }}"><span class="row" style="border:0"><span class="ico y"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><span class="grow"><span class="t" style="display:block">Media, links and docs</span><span class="s" style="display:block">{{ mediaSummary }}</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+<sc-if value="{{ hasThumbs }}" hint-placeholder-val="{{ true }}"><span class="thumbs" style="padding:0 16px 14px"><sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="3"><span class="{{ t.cls }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span></sc-for></span></sc-if>
+</button>
+<div class="card flat rise" style="--i:2">
+<div class="row" style="cursor:default"><span class="ico y"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><span class="grow"><span class="t" style="display:block">Add to favourites</span><span class="s" style="display:block">Shows under the Favourites filter</span></span><button class="{{ swFav }}" onClick="{{ togFav }}" aria-label="Add to favourites"></button></div>
+<div class="row" style="cursor:default"><span class="ico n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></span><span class="grow"><span class="t" style="display:block">Pin chat</span><span class="s" style="display:block">Keeps it at the top of your chats</span></span><button class="{{ swPin }}" onClick="{{ togPin }}" aria-label="Pin chat"></button></div>
+<div class="row" style="cursor:default"><span class="ico n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="m2 2 20 20"/></svg></span><span class="grow"><span class="t" style="display:block">Mute notifications</span><span class="s" style="display:block">No sound or alerts for new messages</span></span><button class="{{ swMute }}" onClick="{{ togMute }}" aria-label="Mute notifications"></button></div>
+</div>
+<sc-if value="{{ cur.isGroup }}" hint-placeholder-val="{{ false }}">
+<div class="sec rise" style="--i:3"><span class="eyebrow" style="margin:0">{{ memberCount }}</span><span class="cap">Group admins can edit the group</span></div>
+<div class="card flat rise" style="--i:3"><sc-for list="{{ members }}" as="p" hint-placeholder-count="5"><div class="row" style="cursor:default"><span class="{{ p.av }}">{{ p.ini }}</span><span class="grow"><span class="t" style="display:block">{{ p.name }}</span><span class="{{ p.rt }}" style="display:block">{{ p.role }}</span></span><sc-if value="{{ p.isAdm }}" hint-placeholder-val="{{ false }}"><span class="adm">Group admin</span></sc-if></div></sc-for></div>
+</sc-if>
+<sc-if value="{{ cur.isDm }}" hint-placeholder-val="{{ true }}">
+<div class="eyebrow rise" style="--i:3">{{ commonTitle }}</div>
+<div class="card flat rise" style="--i:3"><sc-for list="{{ common }}" as="g" hint-placeholder-count="2"><button class="row" onClick="{{ g.open }}"><span class="avatar av-gp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="grow"><span class="t" style="display:block">{{ g.name }}</span><span class="s" style="display:block">{{ g.sub }}</span></span></button></sc-for><sc-if value="{{ noCommon }}" hint-placeholder-val="{{ false }}"><div class="row" style="cursor:default;color:var(--muted)">No groups in common</div></sc-if></div>
+</sc-if>
+<div class="card flat rise" style="--i:4"><sc-for list="{{ dangerItems }}" as="d" hint-placeholder-count="5"><button class="{{ d.cls }}" onClick="{{ d.go }}">
+<sc-if value="{{ d.iExport }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></sc-if>
+<sc-if value="{{ d.iClear }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg></sc-if>
+<sc-if value="{{ d.iBlock }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg></sc-if>
+<sc-if value="{{ d.iExit }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></sc-if>
+<sc-if value="{{ d.iReport }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></sc-if>
+<sc-if value="{{ d.iDelete }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></sc-if>
+<span class="t">{{ d.l }}</span></button></sc-for></div>
+</main>
+</sc-if>
+
+<!-- MEDIA, LINKS, DOCS -->
+<sc-if value="{{ isMedia }}" hint-placeholder-val="{{ false }}">
+<header class="top"><button class="back" style="border:0;background:none;cursor:pointer" onClick="{{ toInfo }}" aria-label="Back to info"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div style="flex:1;min-width:0"><h1 style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ cur.title }}</h1><div class="sub">Media, links and docs</div></div></header>
+<div style="padding:4px 16px 8px;flex:none"><div class="seg"><sc-for list="{{ mtabs }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div></div>
+<main class="scroll">
+<sc-if value="{{ tabMedia }}" hint-placeholder-val="{{ true }}"><div class="grid3" style="gap:8px"><sc-for list="{{ mediaList }}" as="t" hint-placeholder-count="6"><div class="{{ t.cls }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>{{ t.label }}</div></sc-for></div></sc-if>
+<sc-if value="{{ tabLinks }}" hint-placeholder-val="{{ false }}"><div class="card flat"><sc-for list="{{ linkList }}" as="l" hint-placeholder-count="2"><div class="row" style="cursor:default"><span class="ico b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="grow"><span class="t" style="display:block">{{ l.label }}</span><span class="s" style="display:block;color:var(--blue)">{{ l.dom }}</span><span class="cap" style="display:block">{{ l.meta }}</span></span></div></sc-for></div></sc-if>
+<sc-if value="{{ tabDocs }}" hint-placeholder-val="{{ false }}"><div class="card flat"><sc-for list="{{ docList }}" as="d" hint-placeholder-count="2"><div class="row" style="cursor:default"><span class="ico r"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="grow"><span class="t" style="display:block">{{ d.label }}</span><span class="s" style="display:block">{{ d.sz }}</span><span class="cap" style="display:block">{{ d.meta }}</span></span></div></sc-for></div></sc-if>
+<sc-if value="{{ tabEmpty }}" hint-placeholder-val="{{ false }}"><div class="empty">{{ tabEmptyText }}</div></sc-if>
+</main>
+</sc-if>
+
+<!-- NEW GROUP: PICK MEMBERS -->
+<sc-if value="{{ isPick }}" hint-placeholder-val="{{ false }}">
+<header class="top"><button class="back" style="border:0;background:none;cursor:pointer" onClick="{{ toList }}" aria-label="Back to chats"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div style="flex:1;min-width:0"><h1>New group</h1><div class="sub">{{ selCount }}</div></div></header>
+<main class="scroll">
+<div class="card ys rise" style="flex-direction:row;gap:12px;align-items:flex-start;padding:12px 14px"><span class="ico y" style="background:#fff;width:36px;height:36px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span style="flex:1;min-width:0"><span style="display:block;font-weight:700;font-size:14px">{{ permTitle }}</span><span class="small" style="display:block;color:var(--ink2)">{{ permText }}</span></span></div>
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}"><div class="selrow"><sc-for list="{{ selPeople }}" as="p" hint-placeholder-count="2"><button class="selc" style="border:0;background:none;cursor:pointer" onClick="{{ p.toggle }}" aria-label="Remove"><span class="{{ p.av }}">{{ p.ini }}</span>{{ p.first }}</button></sc-for></div></sc-if>
+<sc-for list="{{ pickGroups }}" as="grp" hint-placeholder-count="3">
+<div class="eyebrow">{{ grp.label }}</div>
+<div class="card flat"><sc-for list="{{ grp.people }}" as="p" hint-placeholder-count="2"><button class="{{ p.cls }}" onClick="{{ p.toggle }}"><span class="{{ p.av }}">{{ p.ini }}</span><span class="grow"><span class="t" style="display:block">{{ p.name }}</span><span class="s" style="display:block">{{ p.sub }}</span></span>
+<sc-if value="{{ p.dis }}" hint-placeholder-val="{{ false }}"><span class="lockc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></sc-if>
+<sc-if value="{{ p.ok }}" hint-placeholder-val="{{ true }}"><span class="{{ p.chk }}"><sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></sc-if></span></sc-if>
+</button></sc-for></div>
+</sc-for>
+</main>
+<div class="sticky"><button class="btn p full" disabled="{{ noSel }}" onClick="{{ toName }}">Next</button></div>
+</sc-if>
+
+<!-- NEW GROUP: NAME -->
+<sc-if value="{{ isName }}" hint-placeholder-val="{{ false }}">
+<header class="top"><button class="back" style="border:0;background:none;cursor:pointer" onClick="{{ toPick }}" aria-label="Back to members"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div style="flex:1;min-width:0"><h1>Name the group</h1><div class="sub">{{ selCount }}</div></div></header>
+<main class="scroll" style="gap:16px">
+<div class="field rise"><label>Group name</label><div class="input"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--muted)"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><input placeholder="For example, Class 9 Maths revision" value="{{ ngname }}" onInput="{{ typeName }}"/></div></div>
+<div class="eyebrow rise" style="--i:1">Members</div>
+<div class="card flat rise" style="--i:1"><div class="row" style="cursor:default"><span class="{{ meAvRow }}">{{ meIni }}</span><span class="grow"><span class="t" style="display:block">You</span><span class="s" style="display:block">Group admin</span></span></div><sc-for list="{{ selPeople }}" as="p" hint-placeholder-count="3"><div class="row" style="cursor:default"><span class="{{ p.av }}">{{ p.ini }}</span><span class="grow"><span class="t" style="display:block">{{ p.name }}</span><span class="{{ p.rt }}" style="display:block">{{ p.role }}</span></span></div></sc-for></div>
+<sc-if value="{{ needsApproval }}" hint-placeholder-val="{{ false }}"><div class="card rise" style="--i:2;flex-direction:row;gap:12px;align-items:flex-start;background:var(--warn-soft);border-color:var(--warn-soft)"><span class="st warn" style="padding-top:2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span style="flex:1;min-width:0"><span style="display:block;font-weight:700;font-size:14px">An admin approves this group first</span><span class="small" style="display:block;color:var(--ink2)">Teachers need admin approval before a group opens. Members get added once it is approved.</span></span></div></sc-if>
+</main>
+<div class="sticky"><button class="btn p full" disabled="{{ noName }}" onClick="{{ create }}">{{ createLabel }}</button></div>
+</sc-if>
+
+<!-- SHEETS -->
+<sc-if value="{{ sheetOn }}" hint-placeholder-val="{{ false }}"><div class="scrim" onClick="{{ closeSheet }}"></div></sc-if>
+
+<sc-if value="{{ sheetRole }}" hint-placeholder-val="{{ false }}"><div class="sheet"><div class="grab"></div><div><div class="h2">View chats as</div><div class="small">Switch role to see what each person can do. Sample people, not real accounts.</div></div>
+<div class="card flat"><sc-for list="{{ roleRows }}" as="r" hint-placeholder-count="4"><button class="row" onClick="{{ r.pick }}"><span class="{{ r.av }}">{{ r.ini }}</span><span class="grow"><span class="t" style="display:block">{{ r.r }} · {{ r.person }}</span><span class="s" style="display:block">{{ r.desc }}</span></span><span class="{{ r.radio }}"></span></button></sc-for></div></div></sc-if>
+
+<sc-if value="{{ sheetReqs }}" hint-placeholder-val="{{ false }}"><div class="sheet" style="max-height:760px"><div class="grab"></div><div class="between"><div><div class="h2">Group requests</div><div class="small">Teachers need your approval before a group opens</div></div></div>
+<div class="list" style="padding:0 20px;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ pendingReqs }}" as="r" hint-placeholder-count="2"><div class="card rise"><div class="hstack" style="gap:12px;align-items:flex-start"><span class="avatar av-te">{{ r.ini }}</span><span style="flex:1;min-width:0"><span class="h2" style="display:block;font-size:16px">{{ r.name }}</span><span class="small" style="display:block">{{ r.by }} · Teacher · {{ r.at }}</span></span></div>
+<div class="small" style="color:var(--ink2)">{{ r.summary }}</div><div class="cap">{{ r.names }}</div>
+<div class="hstack"><button class="btn o sm" style="flex:1" onClick="{{ r.reject }}">Reject</button><button class="btn p sm" style="flex:1" onClick="{{ r.approve }}">Approve</button></div></div></sc-for>
+<sc-if value="{{ noPending }}" hint-placeholder-val="{{ false }}"><div class="empty" style="padding:20px"><span class="st ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>All caught up</span>No group requests are waiting.</div></sc-if>
+<sc-if value="{{ hasDecided }}" hint-placeholder-val="{{ false }}"><div class="eyebrow" style="margin-top:0">Decided</div><div class="card flat"><sc-for list="{{ decidedReqs }}" as="r" hint-placeholder-count="1"><div class="row" style="cursor:default"><span class="grow"><span class="t" style="display:block">{{ r.name }}</span><span class="s" style="display:block">{{ r.by }} · Teacher</span></span><sc-if value="{{ r.ok }}" hint-placeholder-val="{{ true }}"><span class="st ok" style="font-size:13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Approved</span></sc-if><sc-if value="{{ r.bad }}" hint-placeholder-val="{{ false }}"><span class="st bad" style="font-size:13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>Rejected</span></sc-if></div></sc-for></div></sc-if>
+</div></div></sc-if>
+
+<sc-if value="{{ sheetNew }}" hint-placeholder-val="{{ false }}"><div class="sheet"><div class="grab"></div><div class="h2">New chat</div>
+<div class="list">
+<button class="row" style="border:0" onClick="{{ startGroup }}"><span class="avatar" style="background:var(--y)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg></span><span class="grow"><span class="t" style="display:block">New group</span><span class="s" style="display:block">{{ groupHint }}</span></span></button>
+<div class="eyebrow" style="padding:6px 20px 4px;margin:0">Start a chat</div>
+<sc-for list="{{ dmPeople }}" as="p" hint-placeholder-count="5"><button class="{{ p.cls }}" onClick="{{ p.start }}"><span class="{{ p.av }}">{{ p.ini }}</span><span class="grow"><span class="t" style="display:block">{{ p.name }}</span><span class="s" style="display:block">{{ p.sub }}</span></span><span class="{{ p.rt }}">{{ p.role }}</span><sc-if value="{{ p.dis }}" hint-placeholder-val="{{ false }}"><span class="lockc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></sc-if></button></sc-for>
+</div></div></sc-if>
+
+<sc-if value="{{ sheetAttach }}" hint-placeholder-val="{{ false }}"><div class="sheet"><div class="grab"></div><div class="h2">Share</div>
+<div class="grid3">
+<button class="card hov" style="align-items:center;gap:8px;padding:14px 8px;cursor:pointer" onClick="{{ attachDoc }}"><span class="ico r"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span style="font-size:14px;font-weight:600">Document</span></button>
+<button class="card hov" style="align-items:center;gap:8px;padding:14px 8px;cursor:pointer" onClick="{{ attachImg }}"><span class="ico p"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><span style="font-size:14px;font-weight:600">Photo</span></button>
+<button class="card hov" style="align-items:center;gap:8px;padding:14px 8px;cursor:pointer" onClick="{{ attachLink }}"><span class="ico b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span style="font-size:14px;font-weight:600">Link</span></button>
+</div></div></sc-if>
+
+<sc-if value="{{ sheetConfirm }}" hint-placeholder-val="{{ false }}"><div class="sheet"><div class="grab"></div><div><div class="h2">{{ cf.title }}</div><div class="small" style="margin-top:4px">{{ cf.body }}</div></div>
+<button class="{{ cf.cls }}" onClick="{{ doConfirm }}">{{ cf.btn }}</button><button class="btn g full" onClick="{{ closeSheet }}">Cancel</button></div></sc-if>
+
+<sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}"><div class="toast"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFDA08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>{{ toastText }}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844},"tabs":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["SuperAdmin","Admin","Teacher","Student"],"default":"Admin"},"screen":{"editor":"enum","options":["list","chat","info","media","newgroup"],"default":"list"},"chat":{"editor":null},"sheet":{"editor":null},"menu":{"editor":null},"mtab":{"editor":null},"ngstep":{"editor":null},"ngsel":{"editor":null},"ngname":{"editor":null}}'>
+var P = {
+  sa: { n: 'Anand Joshi', r: 'SuperAdmin', i: 'AJ', b: 'All branches' },
+  pk: { n: 'Priya Kulkarni', r: 'Admin', i: 'PK', b: 'Andheri branch' },
+  rs: { n: 'Rahul Sawant', r: 'Admin', i: 'RS', b: 'Borivali branch' },
+  mr: { n: 'Mahesh Rao', r: 'Teacher', i: 'MR', b: 'Maths and Physics · Andheri' },
+  li: { n: 'Lakshmi Iyer', r: 'Teacher', i: 'LI', b: 'Science · Andheri' },
+  ik: { n: 'Imran Khan', r: 'Teacher', i: 'IK', b: 'Physics · Thane' },
+  as: { n: 'Aarav Shah', r: 'Student', i: 'AS', b: 'Class 9 · Andheri' },
+  dp: { n: 'Diya Patel', r: 'Student', i: 'DP', b: 'Class 9 · Andheri' },
+  ns: { n: 'Neha Singh', r: 'Student', i: 'NS', b: 'Class 9 · Andheri' },
+  ok: { n: 'Om Kulkarni', r: 'Student', i: 'OK', b: 'Class 9 · Andheri' },
+  rj: { n: 'Riya Jain', r: 'Student', i: 'RJ', b: 'Class 10 · Thane' }
+};
+var ROLES = ['SuperAdmin', 'Admin', 'Teacher', 'Student'];
+var ME = { SuperAdmin: 'sa', Admin: 'pk', Teacher: 'mr', Student: 'as' };
+/* Who each role may add to a group (from the permissions diagram) */
+var CAN = {
+  SuperAdmin: ['SuperAdmin', 'Admin', 'Teacher', 'Student'],
+  Admin: ['SuperAdmin', 'Admin', 'Teacher', 'Student'],
+  Teacher: ['SuperAdmin', 'Admin', 'Teacher', 'Student'],
+  Student: ['Admin', 'Teacher', 'Student']
+};
+var NEEDS_APPROVAL = { Teacher: true };
+var RK = { SuperAdmin: 'sa', Admin: 'ad', Teacher: 'te', Student: 'st' };
+var CHATS = [
+  { id: 'g1', g: 1, name: 'Class 9 Maths · Andheri', m: ['mr', 'as', 'dp', 'ns', 'ok', 'pk'], adm: ['mr'], by: 'mr', day: 'Today', o: 17,
+    pin: ['mr', 'as'], fav: ['as'], unread: { as: 2, dp: 2, ns: 4, ok: 4, pk: 6 }, mute: ['pk'],
+    media: ['Board work', 'Graph sketch', 'Test timetable', 'Worksheet page 2'],
+    links: [{ t: 'Quadratics revision notes', dom: 'demotuition.in/notes/quadratics', by: 'mr', at: 'Mon' }],
+    docs: [{ t: 'Chapter 4 summary.pdf', sz: '6 pages · 1.1 MB', by: 'mr', at: 'Last week' }],
+    msgs: [
+      { f: 'mr', t: 'Good morning! The quadratics test is this Friday at 10 AM.', at: '9:02 AM' },
+      { f: 'mr', k: 'doc', t: 'Quadratics practice set.pdf', sz: '2 pages · 340 KB', at: '9:03 AM' },
+      { f: 'dp', t: 'Will a question like Q7 from the worksheet come?', at: '9:15 AM' },
+      { f: 'mr', t: 'Yes, similar ones. Revise from the corrected sheet in Notes.', at: '9:18 AM' },
+      { f: 'as', k: 'img', t: 'My working for Q4, is this right?', at: '9:40 AM' },
+      { f: 'mr', t: 'Correct. Well done, Aarav.', at: '9:44 AM' }
+    ] },
+  { id: 'g2', g: 1, name: 'Andheri staff', m: ['pk', 'sa', 'mr', 'li', 'ik', 'rs'], adm: ['pk', 'sa'], by: 'pk', day: 'Today', o: 18,
+    pin: ['pk'], fav: [], unread: { sa: 2, mr: 1, li: 1, ik: 3 }, mute: [],
+    media: ['Room 2 projector', 'Lab bench set-up', 'Notice board'],
+    links: [{ t: 'December timetable', dom: 'demotuition.in/timetable/dec', by: 'pk', at: 'Mon' }],
+    docs: [{ t: 'Staff meeting notes.pdf', sz: '3 pages · 210 KB', by: 'pk', at: 'Last week' }],
+    msgs: [
+      { f: 'sa', t: 'The branch review moves to Saturday, 11 AM.', at: '8:15 AM' },
+      { f: 'pk', t: 'Noted. I will share the attendance summary before that.', at: '8:22 AM' },
+      { f: 'li', k: 'doc', t: 'Science lab schedule, December.pdf', sz: '1 page · 96 KB', at: '9:30 AM' },
+      { f: 'mr', k: 'img', t: 'The projector in room 2 keeps switching off.', at: '10:20 AM' },
+      { f: 'pk', t: 'I raised it with maintenance. It will be fixed by Thursday.', at: '10:31 AM' }
+    ] },
+  { id: 'g3', g: 1, name: 'Physics doubts · Class 9', m: ['ik', 'as', 'dp', 'ns'], adm: ['ik'], by: 'ik', day: 'Mon', o: 9,
+    pin: [], fav: [], unread: { as: 1, dp: 1 }, mute: ['as'],
+    msgs: [
+      { f: 'ik', t: 'Post your doubts here with the question number.', at: '4:00 PM' },
+      { f: 'ns', t: 'Chapter 2, Q3: why is the acceleration negative?', at: '5:12 PM' },
+      { f: 'ik', k: 'link', t: 'Motion explained in 6 minutes', dom: 'demotuition.in/videos/motion', at: '5:20 PM' },
+      { f: 'ik', t: 'Watch this first, then try Q3 again.', at: '5:21 PM' }
+    ] },
+  { id: 'g4', g: 1, name: 'Branch heads', m: ['sa', 'pk', 'rs'], adm: ['sa'], by: 'sa', day: 'Today', o: 16,
+    pin: ['sa'], fav: ['sa', 'pk'], unread: { pk: 2 }, mute: [],
+    msgs: [
+      { f: 'sa', t: 'Please send the December admission numbers by Friday.', at: '8:30 AM' },
+      { f: 'rs', t: 'Borivali is done, sharing it now.', at: '8:47 AM' },
+      { f: 'rs', k: 'doc', t: 'Borivali admissions, December.xlsx', sz: '1 sheet · 48 KB', at: '8:48 AM' }
+    ] },
+  { id: 'd1', g: 0, m: ['pk', 'mr'], day: 'Today', o: 19, pin: [], fav: ['pk'], unread: { pk: 1 }, mute: [],
+    msgs: [
+      { f: 'pk', t: 'Hi Mahesh, can you take the 9A Maths class on Saturday too?', at: '11:05 AM' },
+      { f: 'mr', t: 'Yes, 4 to 5 PM works for me.', at: '11:12 AM' },
+      { f: 'pk', t: 'Thanks! I will update the timetable.', at: '11:13 AM' },
+      { f: 'mr', k: 'doc', t: 'Saturday lesson plan.pdf', sz: '2 pages · 180 KB', at: '11:20 AM' }
+    ] },
+  { id: 'd2', g: 0, m: ['mr', 'as'], day: 'Yesterday', o: 12, pin: [], fav: [], unread: {}, mute: [],
+    msgs: [
+      { f: 'as', t: 'Sir, I missed Tuesday’s class. Which pages should I read?', at: '7:40 PM' },
+      { f: 'mr', t: 'Pages 42 to 48, then try exercise 3B.', at: '7:52 PM' },
+      { f: 'as', t: 'Thank you, sir.', at: '7:53 PM' }
+    ] },
+  { id: 'd3', g: 0, m: ['sa', 'pk'], day: 'Mon', o: 8, pin: [], fav: [], unread: {}, mute: [],
+    msgs: [
+      { f: 'sa', t: 'Priya, great work on the Andheri results.', at: '6:10 PM' },
+      { f: 'pk', t: 'Thank you! The teachers did most of it.', at: '6:14 PM' }
+    ] },
+  { id: 'd4', g: 0, m: ['as', 'dp'], day: 'Yesterday', o: 11, pin: [], fav: [], unread: { as: 1 }, mute: [],
+    msgs: [
+      { f: 'dp', t: 'Did you finish exercise 3B?', at: '8:10 PM' },
+      { f: 'as', t: 'Halfway. Q5 is tricky.', at: '8:14 PM' },
+      { f: 'dp', k: 'link', t: 'Exercise 3B hints', dom: 'demotuition.in/notes/3b-hints', at: '8:16 PM' }
+    ] },
+  { id: 'd5', g: 0, m: ['pk', 'as'], day: 'Today', o: 20, pin: [], fav: [], unread: {}, mute: [],
+    msgs: [
+      { f: 'pk', t: 'Hi Aarav, your Saturday Maths class moves to 4 PM this week.', at: '11:20 AM' },
+      { f: 'as', t: 'Okay ma’am, thanks for telling me.', at: '11:26 AM' }
+    ] },
+  { id: 'd6', g: 0, m: ['sa', 'mr'], day: 'Sat', o: 6, pin: [], fav: [], unread: { mr: 1 }, mute: [],
+    msgs: [
+      { f: 'sa', t: 'Mahesh, could you mentor the two new Maths teachers in January?', at: '2:40 PM' },
+      { f: 'mr', t: 'Sure. Shall we talk about the plan on Monday?', at: '3:05 PM' }
+    ] }
+];
+var SEED_REQS = [
+  { id: 'r1', name: 'Class 10 Science revision', by: 'li', m: ['li', 'rj', 'ns', 'dp'], status: 'pending', at: 'Today, 8:50 AM' },
+  { id: 'r2', name: 'Algebra extra class · 9A', by: 'mr', m: ['mr', 'as', 'dp', 'ok'], status: 'pending', at: 'Today, 10:05 AM' }
+];
+function first(id) { return P[id].n.split(' ')[0]; }
+function plural(r, n) { var w = r === 'SuperAdmin' ? 'SuperAdmin' : r; return n + ' ' + w + (n === 1 ? '' : 's'); }
+
+class Component extends DCLogic {
+  state = {};
+  g(k, d) {
+    var v = this.state[k];
+    if (v !== undefined) return v;
+    var p = this.props[k];
+    return (p !== undefined && p !== null && p !== '') ? p : d;
+  }
+  role() { var r = this.g('role', 'Admin'); return CAN[r] ? r : 'Admin'; }
+  reqs() { return this.state.reqs || SEED_REQS; }
+  sel() {
+    if (this.state.ngsel !== undefined) return this.state.ngsel;
+    var p = this.props.ngsel;
+    return p ? String(p).split(',').filter(function (x) { return P[x]; }) : [];
+  }
+  all() { return CHATS.concat(this.state.made || []); }
+  sentOf(id) { return (this.state.sent || {})[id] || []; }
+  flag(c, me) {
+    var o = (this.state.fl || {})[c.id + ':' + me] || {};
+    var d = { pin: (c.pin || []).indexOf(me) >= 0, fav: (c.fav || []).indexOf(me) >= 0, mute: (c.mute || []).indexOf(me) >= 0,
+      unread: (c.unread || {})[me] || 0, clr: 0, blocked: false, left: false, del: false };
+    return Object.assign(d, o);
+  }
+  flPatch(cid, me, patch) {
+    var fl = Object.assign({}, this.state.fl || {});
+    var k = cid + ':' + me;
+    fl[k] = Object.assign({}, fl[k] || {}, patch);
+    return fl;
+  }
+  toast(t) {
+    clearTimeout(this._tt);
+    this.setState({ toast: t, tk: Date.now() });
+    this._tt = setTimeout(() => this.setState({ toast: null }), 3200);
+  }
+  componentWillUnmount() { clearTimeout(this._tt); }
+  sysText(m, me) {
+    var who = m.by === me ? 'You' : P[m.by].n;
+    if (m.sys === 'created') return who + ' created this group';
+    if (m.sys === 'approved') return who + ' approved this group';
+    if (m.sys === 'left') return who + ' left';
+    return '';
+  }
+  view(c, me) {
+    var f = this.flag(c, me);
+    var allMsgs = c.msgs.concat(this.sentOf(c.id));
+    var msgs = allMsgs.slice(f.clr);
+    var isGroup = !!c.g;
+    var other = isGroup ? null : c.m.filter(function (x) { return x !== me; })[0];
+    var last = msgs[msgs.length - 1];
+    var sent = this.sentOf(c.id);
+    var lastTs = sent.length ? sent[sent.length - 1].ts : 0;
+    var key = Math.max(lastTs, c.o);
+    var day = lastTs && msgs.length ? 'Today' : c.day;
+    return { c: c, f: f, isGroup: isGroup, other: other, msgs: msgs, all: allMsgs, last: last, key: key, day: day,
+      title: isGroup ? c.name : P[other].n };
+  }
+  preview(v, me) {
+    var m = v.last;
+    if (!m) return 'No messages yet';
+    if (m.sys) return this.sysText(m, me);
+    var pre = m.f === me ? 'You: ' : (v.isGroup ? first(m.f) + ': ' : '');
+    var body = m.k === 'doc' ? 'Document · ' + m.t : m.k === 'img' ? 'Photo · ' + m.t : m.k === 'link' ? 'Link · ' + m.t : m.t;
+    return pre + body;
+  }
+  open(cid, me) {
+    this.setState({ fl: this.flPatch(cid, me, { unread: 0, del: false }), screen: 'chat', chat: cid, menu: false, sheet: null, draft: '' });
+  }
+  addMsg(cid, msg) {
+    var sent = Object.assign({}, this.state.sent || {});
+    sent[cid] = (sent[cid] || []).concat([Object.assign({ at: 'Now', ts: Date.now() }, msg)]);
+    return sent;
+  }
+  peopleRow(id, extra) {
+    var p = P[id];
+    return Object.assign({ id: id, name: p.n, first: first(id), ini: p.i, role: p.r, sub: p.b,
+      av: 'avatar av-' + RK[p.r], rt: 'rt tx-' + RK[p.r] }, extra || {});
+  }
+
+  renderVals() {
+    var self = this;
+    var role = this.role();
+    var me = ME[role];
+    var screen = this.g('screen', 'list');
+    var sheet = this.g('sheet', null);
+    var all = this.all();
+    var reqs = this.reqs();
+    var isApprover = role === 'Admin' || role === 'SuperAdmin';
+
+    var cid = this.g('chat', null);
+    var curChat = null;
+    for (var i = 0; i < all.length; i++) if (all[i].id === cid && all[i].m.indexOf(me) >= 0) curChat = all[i];
+    if ((screen === 'chat' || screen === 'info' || screen === 'media') && !curChat) screen = 'list';
+    var ngstep = this.g('ngstep', 'pick');
+
+    var out = {
+      role: role, meName: P[me].n, meIni: P[me].i, meAv: 'avatar av-' + RK[role], meAvRow: 'avatar av-' + RK[role],
+      isList: screen === 'list', isChat: screen === 'chat', isInfo: screen === 'info', isMedia: screen === 'media',
+      isPick: screen === 'newgroup' && ngstep !== 'name', isName: screen === 'newgroup' && ngstep === 'name',
+      toList: function () { self.setState({ screen: 'list', menu: false, sheet: null }); },
+      toChat: function () { self.setState({ screen: 'chat', menu: false }); },
+      toInfo: function () { self.setState({ screen: 'info', menu: false }); },
+      toMedia: function () { self.setState({ screen: 'media' }); },
+      closeSheet: function () { self.setState({ sheet: null, confirm: null }); },
+      openRole: function () { self.setState({ sheet: 'role' }); },
+      openReqs: function () { self.setState({ sheet: 'requests' }); },
+      openNew: function () { self.setState({ sheet: 'new' }); },
+      openAttach: function () { self.setState({ sheet: 'attach' }); },
+      toastOn: !!this.state.toast, toastText: this.state.toast || ''
+    };
+
+    /* ----- chat list ----- */
+    var filter = this.g('filter', 'all');
+    var q = (this.state.q || '').trim().toLowerCase();
+    var mineChats = all.filter(function (c) { return c.m.indexOf(me) >= 0; })
+      .map(function (c) { return self.view(c, me); })
+      .filter(function (v) { return !v.f.del; });
+    var unreadCount = mineChats.filter(function (v) { return v.f.unread > 0; }).length;
+    var shown = mineChats.filter(function (v) {
+      if (filter === 'unread' && !(v.f.unread > 0)) return false;
+      if (filter === 'fav' && !v.f.fav) return false;
+      if (filter === 'groups' && !v.isGroup) return false;
+      if (q && v.title.toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    }).sort(function (a, b) { return (b.f.pin - a.f.pin) || (b.key - a.key); });
+    out.q = this.state.q || '';
+    out.typeQ = function (e) { self.setState({ q: e.target.value }); };
+    out.chips = [['all', 'All'], ['unread', unreadCount ? 'Unread ' + unreadCount : 'Unread'], ['fav', 'Favourites'], ['groups', 'Groups']].map(function (x) {
+      return { label: x[1], cls: 'fchip' + (filter === x[0] ? ' on' : ''), pick: function () { self.setState({ filter: x[0] }); } };
+    });
+    out.rows = shown.map(function (v) {
+      var o = v.other ? P[v.other] : null;
+      var hot = v.f.unread > 0;
+      return { title: v.title, isGroup: v.isGroup, isDm: !v.isGroup, ini: o ? o.i : '', av: o ? 'avatar av-' + RK[o.r] : '',
+        role: o ? o.r : '', rt: o ? 'rt tx-' + RK[o.r] : '',
+        time: v.day === 'Today' ? (v.last ? v.last.at : '') : v.day, tmc: 'tm' + (hot ? ' hot' : ''),
+        preview: self.preview(v, me), pin: v.f.pin, mute: v.f.mute, fav: v.f.fav,
+        hasUnread: hot, unread: v.f.unread, ubc: 'ub' + (v.f.mute ? ' mut' : ''),
+        open: function () { self.open(v.c.id, me); } };
+    });
+    out.noRows = shown.length === 0;
+    out.emptyText = q ? 'No chats match “' + this.state.q + '”.' : filter === 'unread' ? 'You are all caught up. No unread chats.' :
+      filter === 'fav' ? 'No favourites yet. Open a chat’s info and switch on Add to favourites.' : filter === 'groups' ? 'No groups yet.' : 'No chats yet.';
+    var pending = reqs.filter(function (r) { return r.status === 'pending'; });
+    out.showReqBanner = isApprover && pending.length > 0;
+    out.reqTitle = pending.length === 1 ? '1 group request' : pending.length + ' group requests';
+    out.myReqs = role === 'Teacher' ? reqs.filter(function (r) { return r.by === me && r.status !== 'approved'; }).map(function (r) {
+      return { name: r.name, pending: r.status === 'pending', rejected: r.status === 'rejected', decName: r.dec ? P[r.dec].n : 'an admin',
+        meta: 'Sent ' + r.at + ' · ' + r.m.length + ' members' };
+    }) : [];
+
+    /* ----- conversation ----- */
+    var draft = this.state.draft || '';
+    out.draft = draft;
+    out.typeDraft = function (e) { self.setState({ draft: e.target.value }); };
+    out.msgs = []; out.menuItems = []; out.dangerItems = []; out.members = []; out.common = [];
+    out.cur = { title: '', sub: '', ini: '', av: '', avXl: '', isGroup: false, isDm: true, heroSub: '', role: '', rt: '' };
+    out.canType = false; out.isBlocked = false; out.hasLeft = false; out.menuOpen = false; out.noMsgs = false;
+    out.mediaList = []; out.linkList = []; out.docList = []; out.thumbs = [];
+    if (curChat) {
+      var v = this.view(curChat, me);
+      var c = curChat;
+      var o = v.other ? P[v.other] : null;
+      var memberNames = c.m.map(function (x) { return x === me ? 'You' : first(x); });
+      out.cur = { title: v.title, isGroup: v.isGroup, isDm: !v.isGroup, ini: o ? o.i : '',
+        av: o ? 'avatar av-' + RK[o.r] : '', avXl: o ? 'avatar xl av-' + RK[o.r] : '',
+        sub: v.isGroup ? memberNames.join(', ') : o.r + ' · ' + o.b,
+        heroSub: v.isGroup ? 'Group · ' + c.m.length + ' members · created by ' + (c.by === me ? 'you' : P[c.by].n) : o.b,
+        role: o ? o.r : '', rt: o ? 'rt tx-' + RK[o.r] : '' };
+      var list = [];
+      var sentStart = v.all.length - this.sentOf(c.id).length;
+      if (v.msgs.length) list.push({ isDay: true, text: v.f.clr < sentStart ? c.day : 'Today' });
+      v.msgs.forEach(function (m, idx) {
+        var absolute = idx + v.f.clr;
+        if (absolute === sentStart && c.day !== 'Today' && absolute > v.f.clr) list.push({ isDay: true, text: 'Today' });
+        if (m.sys) { list.push({ sys: true, text: self.sysText(m, me) }); return; }
+        var p = P[m.f]; var mine = m.f === me;
+        list.push({ msg: true, mine: mine, cls: 'm ' + (mine ? 'me' : 'them'), showName: v.isGroup && !mine, showAv: v.isGroup && !mine,
+          name: p.n, role: p.r, tx: 'tx-' + RK[p.r], ini: p.i, av: 'avatar sm av-' + RK[p.r],
+          text: m.t, at: m.at, sz: m.sz || '', dom: m.dom || '',
+          isDoc: m.k === 'doc', isImg: m.k === 'img', isLink: m.k === 'link', isText: !m.k, tk: m.ts ? 'tk' : 'tk rd' });
+      });
+      out.msgs = list;
+      out.noMsgs = v.msgs.length === 0;
+      out.isBlocked = !v.isGroup && v.f.blocked;
+      out.hasLeft = v.isGroup && v.f.left;
+      out.canType = !out.isBlocked && !out.hasLeft;
+      out.send = function () {
+        var t = (self.state.draft || '').trim();
+        if (!t) return;
+        self.setState({ sent: self.addMsg(c.id, { f: me, t: t }), draft: '' });
+      };
+      var addKind = function (k, t, extra) {
+        self.setState({ sent: self.addMsg(c.id, Object.assign({ f: me, k: k, t: t }, extra)), sheet: null });
+      };
+      out.attachDoc = function () { addKind('doc', 'Chapter 5 worksheet.pdf', { sz: '3 pages · 420 KB' }); };
+      out.attachImg = function () { addKind('img', 'Today’s board work'); };
+      out.attachLink = function () { addKind('link', 'Revision notes', { dom: 'demotuition.in/notes/revision' }); };
+      out.unblock = function () { self.setState({ fl: self.flPatch(c.id, me, { blocked: false }) }); self.toast(P[v.other].n + ' unblocked'); };
+
+      var tog = function (k, onT, offT) {
+        return function () {
+          var cur = self.flag(c, me)[k];
+          var patch = {}; patch[k] = !cur;
+          self.setState({ fl: self.flPatch(c.id, me, patch), menu: false });
+          self.toast(!cur ? onT : offT);
+        };
+      };
+      var togFav = tog('fav', 'Added to favourites', 'Removed from favourites');
+      var togPin = tog('pin', 'Chat pinned', 'Chat unpinned');
+      var togMute = tog('mute', 'Notifications muted', 'Notifications on');
+      out.togFav = togFav; out.togPin = togPin; out.togMute = togMute;
+      out.swFav = 'sw' + (v.f.fav ? ' on' : ''); out.swPin = 'sw' + (v.f.pin ? ' on' : ''); out.swMute = 'sw' + (v.f.mute ? ' on' : '');
+      var ask = function (k) { return function () { self.setState({ sheet: 'confirm', confirm: k, menu: false }); }; };
+      var nm = v.isGroup ? 'group' : P[v.other].n;
+      var danger = [{ k: 'export', l: 'Export chat' }, { k: 'clear', l: 'Clear chat' }];
+      if (v.isGroup) { if (!v.f.left) danger.push({ k: 'exit', l: 'Exit group' }); }
+      else danger.push(v.f.blocked ? { k: 'unblock', l: 'Unblock ' + nm } : { k: 'block', l: 'Block ' + nm });
+      danger.push({ k: 'report', l: v.isGroup ? 'Report group' : 'Report ' + nm });
+      danger.push({ k: 'delete', l: 'Delete chat' });
+      var goFor = function (d) { return d.k === 'unblock' ? function () { self.setState({ menu: false }); out.unblock(); } : ask(d.k); };
+      out.menuItems = [
+        { l: v.isGroup ? 'Group info' : 'Contact info', cls: 'mi', go: function () { self.setState({ screen: 'info', menu: false }); } },
+        { l: 'Media, links and docs', cls: 'mi', go: function () { self.setState({ screen: 'media', menu: false }); } },
+        { l: v.f.fav ? 'Remove from favourites' : 'Add to favourites', cls: 'mi div', go: togFav },
+        { l: v.f.pin ? 'Unpin chat' : 'Pin chat', cls: 'mi', go: togPin },
+        { l: v.f.mute ? 'Unmute notifications' : 'Mute notifications', cls: 'mi', go: togMute }
+      ].concat(danger.map(function (d, i) { return { l: d.l, cls: 'mi' + (i === 0 ? ' div' : ''), go: goFor(d) }; }));
+      out.dangerItems = danger.map(function (d) {
+        return { l: d.l, cls: 'row' + (d.k === 'export' ? '' : ' dn'), go: goFor(d),
+          iExport: d.k === 'export', iClear: d.k === 'clear', iBlock: d.k === 'block' || d.k === 'unblock', iExit: d.k === 'exit', iReport: d.k === 'report', iDelete: d.k === 'delete' };
+      });
+      out.menuOpen = !!this.g('menu', false) && screen === 'chat';
+      out.openMenu = function () { self.setState({ menu: true }); };
+      out.closeMenu = function () { self.setState({ menu: false }); };
+
+      /* info */
+      out.infoTitle = v.isGroup ? 'Group info' : 'Contact info';
+      out.memberCount = c.m.length + ' members';
+      var ms = c.m.slice().sort(function (a, b) { return (b === me) - (a === me) || ((c.adm || []).indexOf(b) >= 0) - ((c.adm || []).indexOf(a) >= 0); });
+      out.members = ms.map(function (id) { return self.peopleRow(id, { name: id === me ? 'You' : P[id].n, isAdm: (c.adm || []).indexOf(id) >= 0 }); });
+      if (!v.isGroup) {
+        var common = all.filter(function (x) { return x.g && x.m.indexOf(me) >= 0 && x.m.indexOf(v.other) >= 0 && !self.flag(x, me).del; });
+        out.common = common.map(function (x) { return { name: x.name, sub: x.m.length + ' members', open: function () { self.open(x.id, me); } }; });
+        out.noCommon = common.length === 0;
+        out.commonTitle = common.length === 1 ? '1 group in common' : common.length + ' groups in common';
+      }
+      /* media */
+      var media = [], links = [], docs = [];
+      var who = function (id) { return id === me ? 'You' : P[id].n; };
+      v.msgs.forEach(function (m) {
+        if (m.k === 'img') media.push(m.t);
+        if (m.k === 'link') links.push({ label: m.t, dom: m.dom, meta: who(m.f) + ' · ' + m.at });
+        if (m.k === 'doc') docs.push({ label: m.t, sz: m.sz, meta: who(m.f) + ' · ' + m.at });
+      });
+      if (!v.f.clr) {
+        (c.media || []).forEach(function (t) { media.push(t); });
+        (c.links || []).forEach(function (l) { links.push({ label: l.t, dom: l.dom, meta: who(l.by) + ' · ' + l.at }); });
+        (c.docs || []).forEach(function (d) { docs.push({ label: d.t, sz: d.sz, meta: who(d.by) + ' · ' + d.at }); });
+      }
+      out.mediaList = media.map(function (t, i) { return { label: t, cls: 'tile t' + (i % 4) }; });
+      out.linkList = links; out.docList = docs;
+      out.thumbs = media.slice(0, 4).map(function (t, i) { return { cls: 'tile t' + (i % 4) }; });
+      out.hasThumbs = out.thumbs.length > 0;
+      var tot = media.length + links.length + docs.length;
+      out.mediaSummary = tot ? media.length + ' photos · ' + links.length + ' links · ' + docs.length + ' docs' : 'Nothing shared yet';
+      var mtab = this.g('mtab', 'media');
+      out.mtabs = [['media', 'Media', media.length], ['links', 'Links', links.length], ['docs', 'Docs', docs.length]].map(function (x) {
+        return { label: x[1] + ' ' + x[2], cls: mtab === x[0] ? 'on' : '', pick: function () { self.setState({ mtab: x[0] }); } };
+      });
+      out.tabMedia = mtab === 'media'; out.tabLinks = mtab === 'links'; out.tabDocs = mtab === 'docs';
+      var cnt = mtab === 'media' ? media.length : mtab === 'links' ? links.length : docs.length;
+      out.tabEmpty = cnt === 0;
+      out.tabEmptyText = mtab === 'media' ? 'No photos shared in this chat.' : mtab === 'links' ? 'No links shared in this chat.' : 'No documents shared in this chat.';
+
+      /* confirm */
+      var ck = this.state.confirm;
+      var fn = v.isGroup ? '' : first(v.other);
+      var CF = {
+        export: { title: 'Export this chat?', body: 'You get a text file of the messages to save or share. Photos and documents are left out.', btn: 'Export chat', cls: 'btn p full' },
+        clear: { title: 'Clear this chat?', body: 'All messages disappear for you. Everyone else in the chat still sees them.', btn: 'Clear chat', cls: 'btn d full' },
+        block: { title: 'Block ' + nm + '?', body: fn + ' can’t message you and won’t see your updates. You can unblock any time from this chat.', btn: 'Block', cls: 'btn d full' },
+        report: { title: v.isGroup ? 'Report this group?' : 'Report ' + nm + '?', body: 'The last 5 messages go to the institute’s admin team for review. Nobody in the chat is told.', btn: 'Report', cls: 'btn d full' },
+        delete: { title: 'Delete this chat?', body: 'The chat leaves your list. Others in it keep their copy.', btn: 'Delete chat', cls: 'btn d full' },
+        exit: { title: 'Exit this group?', body: 'You stop getting its messages. The group admins can see that you left.', btn: 'Exit group', cls: 'btn d full' }
+      };
+      out.cf = CF[ck] || CF.export;
+      out.doConfirm = function () {
+        var base = { sheet: null, confirm: null };
+        if (ck === 'export') { self.setState(base); self.toast('Chat exported as a text file'); }
+        if (ck === 'clear') { self.setState(Object.assign(base, { fl: self.flPatch(c.id, me, { clr: v.all.length }) })); self.toast('Chat cleared'); }
+        if (ck === 'block') { self.setState(Object.assign(base, { fl: self.flPatch(c.id, me, { blocked: true }) })); self.toast(nm + ' blocked'); }
+        if (ck === 'report') { self.setState(base); self.toast('Reported to the admin team'); }
+        if (ck === 'delete') { self.setState(Object.assign(base, { fl: self.flPatch(c.id, me, { del: true, clr: v.all.length, pin: false, fav: false }), screen: 'list' })); self.toast('Chat deleted'); }
+        if (ck === 'exit') {
+          self.setState(Object.assign(base, { fl: self.flPatch(c.id, me, { left: true }), sent: self.addMsg(c.id, { sys: 'left', by: me }) }));
+          self.toast('You left the group');
+        }
+      };
+    }
+
+    /* ----- new group ----- */
+    var sel = this.sel();
+    var can = CAN[role];
+    out.permTitle = role === 'Student' ? 'You can add admins, teachers and students' : 'You can add anyone';
+    out.permText = role === 'Student' ? 'Students can’t add a SuperAdmin to a group.' :
+      role === 'Teacher' ? 'An admin approves your group before it opens.' :
+      role === 'Admin' ? 'Including SuperAdmins and other admins. Your group opens straight away.' : 'Your group opens straight away.';
+    var toggle = function (id) { return function () {
+      var s = self.sel(); var i = s.indexOf(id);
+      self.setState({ ngsel: i >= 0 ? s.filter(function (x) { return x !== id; }) : s.concat([id]) });
+    }; };
+    out.pickGroups = ROLES.map(function (r) {
+      var ids = Object.keys(P).filter(function (id) { return id !== me && P[id].r === r; });
+      var allowed = can.indexOf(r) >= 0;
+      return { label: r === 'SuperAdmin' ? 'SuperAdmins' : r + 's', people: ids.map(function (id) {
+        var on = sel.indexOf(id) >= 0;
+        return self.peopleRow(id, { on: on, dis: !allowed, ok: allowed, chk: 'check' + (on ? ' on' : ''),
+          cls: 'row pick' + (allowed ? '' : ' dis'), sub: allowed ? P[id].b : 'Students can’t add a SuperAdmin',
+          toggle: allowed ? toggle(id) : function () { self.toast('Students can’t add a SuperAdmin'); } });
+      }) };
+    }).filter(function (g) { return g.people.length; });
+    out.selPeople = sel.map(function (id) { return self.peopleRow(id, { toggle: toggle(id) }); });
+    out.hasSel = sel.length > 0; out.noSel = sel.length === 0;
+    out.selCount = sel.length === 0 ? 'Add members' : sel.length === 1 ? '1 member selected' : sel.length + ' members selected';
+    out.toName = function () { if (self.sel().length) self.setState({ ngstep: 'name' }); };
+    out.toPick = function () { self.setState({ ngstep: 'pick' }); };
+    var ngname = this.g('ngname', '');
+    out.ngname = ngname;
+    out.typeName = function (e) { self.setState({ ngname: e.target.value }); };
+    out.noName = !ngname.trim();
+    out.needsApproval = !!NEEDS_APPROVAL[role];
+    out.createLabel = NEEDS_APPROVAL[role] ? 'Send for approval' : 'Create group';
+    out.create = function () {
+      var name = (self.g('ngname', '') || '').trim(); var s = self.sel();
+      if (!name || !s.length) return;
+      if (NEEDS_APPROVAL[role]) {
+        var r = { id: 'r' + Date.now(), name: name, by: me, m: [me].concat(s), status: 'pending', at: 'Just now' };
+        self.setState({ reqs: self.reqs().concat([r]), screen: 'list', ngsel: [], ngname: '', ngstep: 'pick' });
+        self.toast('Sent to the admins for approval');
+      } else {
+        var id = 'n' + Date.now();
+        var chat = { id: id, g: 1, name: name, m: [me].concat(s), adm: [me], by: me, day: 'Today', o: Date.now(), msgs: [{ sys: 'created', by: me }] };
+        self.setState({ made: (self.state.made || []).concat([chat]), screen: 'chat', chat: id, ngsel: [], ngname: '', ngstep: 'pick' });
+        self.toast('Group created');
+      }
+    };
+    out.startGroup = function () { self.setState({ screen: 'newgroup', ngstep: 'pick', ngsel: [], ngname: '', sheet: null }); };
+    out.groupHint = NEEDS_APPROVAL[role] ? 'Needs admin approval before it opens' : role === 'Student' ? 'Add admins, teachers and students' : 'Add anyone';
+
+    /* ----- new 1:1 chat ----- */
+    out.dmPeople = Object.keys(P).filter(function (id) { return id !== me; })
+      .sort(function (a, b) { return ROLES.indexOf(P[a].r) - ROLES.indexOf(P[b].r); })
+      .map(function (id) {
+        var allowed = can.indexOf(P[id].r) >= 0;
+        return self.peopleRow(id, { dis: !allowed, cls: 'row' + (allowed ? '' : ' pick dis'), sub: allowed ? P[id].b : 'Students can’t message a SuperAdmin',
+          start: function () {
+            if (!allowed) { self.toast('Students can’t message a SuperAdmin'); return; }
+            var ex = self.all().filter(function (c) { return !c.g && c.m.length === 2 && c.m.indexOf(me) >= 0 && c.m.indexOf(id) >= 0; })[0];
+            if (ex) { self.open(ex.id, me); return; }
+            var nid = 'd' + Date.now();
+            self.setState({ made: (self.state.made || []).concat([{ id: nid, g: 0, m: [me, id], day: 'Today', o: Date.now(), msgs: [] }]),
+              screen: 'chat', chat: nid, sheet: null, menu: false, draft: '' });
+          } });
+      });
+
+    /* ----- requests (Admin and SuperAdmin approve) ----- */
+    var decide = function (r, status) { return function () {
+      var next = self.reqs().map(function (x) { return x.id === r.id ? Object.assign({}, x, { status: status, dec: me }) : x; });
+      var st = { reqs: next };
+      if (status === 'approved') {
+        st.made = (self.state.made || []).concat([{ id: 'c' + r.id, g: 1, name: r.name, m: r.m, adm: [r.by], by: r.by, day: 'Today', o: Date.now(),
+          msgs: [{ sys: 'created', by: r.by }, { sys: 'approved', by: me }] }]);
+      }
+      self.setState(st);
+      self.toast(status === 'approved' ? 'Approved. ' + P[r.by].n + '’s group is open.' : 'Request rejected. ' + first(r.by) + ' will be told.');
+    }; };
+    var summary = function (r) {
+      var counts = {};
+      r.m.forEach(function (id) { counts[P[id].r] = (counts[P[id].r] || 0) + 1; });
+      return r.m.length + ' members: ' + ROLES.filter(function (x) { return counts[x]; }).map(function (x) { return plural(x, counts[x]); }).join(', ');
+    };
+    out.pendingReqs = isApprover ? pending.map(function (r) {
+      return { name: r.name, by: P[r.by].n, ini: P[r.by].i, at: r.at, summary: summary(r),
+        names: r.m.map(function (id) { return P[id].n; }).join(', '),
+        approve: decide(r, 'approved'), reject: decide(r, 'rejected') };
+    }) : [];
+    out.noPending = out.pendingReqs.length === 0;
+    var decided = reqs.filter(function (r) { return r.status !== 'pending'; });
+    out.decidedReqs = decided.map(function (r) { return { name: r.name, by: P[r.by].n, ok: r.status === 'approved', bad: r.status === 'rejected' }; });
+    out.hasDecided = isApprover && decided.length > 0;
+
+    /* ----- role sheet ----- */
+    var DESC = { SuperAdmin: 'Can add anyone to a group, approves requests', Admin: 'Can add anyone, approves teacher groups',
+      Teacher: 'Can add anyone, needs admin approval', Student: 'Can add admins, teachers and students' };
+    out.roleRows = ROLES.map(function (r) {
+      return { r: r, person: P[ME[r]].n, ini: P[ME[r]].i, av: 'avatar av-' + RK[r], desc: DESC[r], radio: 'radio' + (r === role ? ' on' : ''),
+        pick: function () { self.setState({ role: r, screen: 'list', sheet: null, menu: false, chat: null, filter: 'all', q: '' }); } };
+    });
+
+    /* sheets */
+    out.sheetRole = sheet === 'role';
+    var tb = this.g('tabs', false); out.hasTabs = !!tb && tb !== 'false' && tb !== '0';
+    out.showSwitch = !out.hasTabs;
+    out.tabsStudent = out.hasTabs && role === 'Student'; out.tabsTeacher = out.hasTabs && role === 'Teacher';
+    out.tabsAdmin = out.hasTabs && role === 'Admin'; out.tabsSuperAdmin = out.hasTabs && role === 'SuperAdmin';
+    out.sheetReqs = sheet === 'requests' && isApprover;
+    out.sheetNew = sheet === 'new';
+    out.sheetAttach = sheet === 'attach' && !!curChat;
+    out.sheetConfirm = sheet === 'confirm' && !!curChat;
+    out.sheetOn = out.sheetRole || out.sheetReqs || out.sheetNew || out.sheetAttach || out.sheetConfirm;
+    if (!out.cf) out.cf = { title: '', body: '', btn: '', cls: 'btn p full' };
+    if (!out.send) { out.send = function () {}; out.attachDoc = out.attachImg = out.attachLink = out.unblock = out.doConfirm = out.send;
+      out.togFav = out.togPin = out.togMute = out.openMenu = out.closeMenu = out.send; }
+    return out;
+  }
+}
+</script>
+</body>
+</html>

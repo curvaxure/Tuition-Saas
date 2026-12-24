@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in, web</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+.desk{height:860px;overflow:hidden}
+.side{overflow-y:auto;scrollbar-width:none}.side::-webkit-scrollbar{display:none}
+.side .grp{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);padding:14px 12px 4px}
+.main{overflow-y:auto;height:860px;max-width:1032px}
+.wtop{display:flex;align-items:center;gap:10px;animation:fadeIn .5s var(--out) both}
+.wtop h1{margin:0;font-size:24px;line-height:30px;letter-spacing:-.3px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.md{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+.md2{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 8px}
+.tbl tr.sel td{background:var(--y-soft)}
+.tbl td{white-space:nowrap}
+.tbl tbody tr{cursor:pointer}
+.wk{display:grid;grid-template-columns:64px repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.wk>div{border-left:1px solid var(--line);border-top:1px solid var(--line);min-height:76px;padding:6px;position:relative}
+.wk .hd{min-height:0;padding:10px 8px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;border-top:0;background:var(--subtle)}
+.wk .tm{font-size:12px;color:var(--muted);font-weight:600;border-left:0}
+.wk .ev{border-radius:12px;padding:8px 10px;color:#fff;font-size:13px;line-height:17px;animation:pop .5s var(--spring) both;height:100%}
+.wk .ev b{display:block;font-size:13px}
+.wk .ev.off{background:#F5F3EF!important;color:var(--muted);text-decoration:line-through}
+.wk .add{display:grid;place-items:center;height:100%;color:var(--line2);border-radius:12px;transition:all .2s;cursor:pointer}
+.wk .add:hover{background:var(--y-soft);color:var(--y-text)}
+.dlg-bg{position:absolute;inset:0;background:rgba(28,26,23,.38);animation:fadeIn .3s both;z-index:20}
+.dlg{position:absolute;left:50%;top:50%;width:520px;transform:translate(-50%,-50%);background:#fff;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px;z-index:21;box-shadow:0 30px 80px rgba(28,26,23,.3);animation:dlgIn .45s var(--spring) both}
+@keyframes dlgIn{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%)}}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.kb .col{background:var(--subtle);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.reading{max-width:720px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.desk{position:relative}
+.ctr{text-align:center}
+
+</style>
+</helmet>
+<div class="desk" style="display:grid;grid-template-columns:1fr 1fr">
+<div style="position:relative;overflow:hidden;background:#FFDA08;display:flex;flex-direction:column;justify-content:flex-end;padding:56px">
+<div style="position:absolute;width:520px;height:520px;right:-140px;top:-120px;background:#FFE55C;animation:blob 14s ease-in-out infinite"></div>
+<div class="float" style="position:absolute;left:80px;top:120px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></div><div class="float" style="position:absolute;left:300px;top:220px;animation-delay:-2s"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></div>
+<div class="float" style="position:absolute;left:180px;top:330px;animation-delay:-3.4s"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.13 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z"></path></svg></div>
+<div class="rise" style="position:relative"><div style="width:72px;height:72px;border-radius:22px;background:#1C1A17;color:#FFDA08;display:grid;place-items:center;margin-bottom:22px"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg></div>
+<div style="font-size:40px;line-height:46px;font-weight:800;letter-spacing:-1px">Demo Tuition</div><div style="font-size:17px;margin-top:8px;color:#45413A">Classes, notes, attendance and results in one place.</div></div></div>
+<form style="display:flex;flex-direction:column;justify-content:center;gap:18px;padding:0 120px" onSubmit="{{ submit }}">
+<div class="rise"><div class="display">Welcome back</div><div class="small" style="font-size:15px;margin-top:6px">Sign in with the username your centre gave you.</div></div>
+<div class="field rise" style="--i:1"><label for="u">Username</label><div class="input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg><input id="u" value="priya.k"></div></div>
+<div class="field rise" style="--i:2"><label for="p">Password</label><div class="input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><input id="p" type="password" value="........"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"></path><circle cx="12" cy="12" r="3"></circle></svg></div></div>
+<button class="btn p full lg rise" style="--i:3" type="submit"><sc-if value="{{ idle }}" hint-placeholder-val="{{ true }}">Sign in</sc-if><sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span class="spin"></span> Signing in</sc-if><sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> Welcome, Priya</sc-if></button>
+<div class="between rise" style="--i:4"><a class="link" href="Auth-Forgot.dc.html">Forgot password?</a><span class="small">No account? Your centre creates it.</span></div></form></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 860}}'>
+class Component extends DCLogic {
+  state = { ph: 'idle' };
+  renderVals() { const p = this.state.ph; return { idle: p === 'idle', busy: p === 'busy', done: p === 'done',
+    submit: (e) => { e.preventDefault(); this.setState({ ph: 'busy' }); setTimeout(() => this.setState({ ph: 'done' }), 1100); } }; }
+}
+</script>
+</body>
+</html>

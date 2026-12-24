@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admit student</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7c6fd9ea364df70e3d3291a62a9fd819">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#806A00}a:hover{color:#5c4c00}
+
+</style>
+</helmet>
+<div class="phone"><header class="top"><a class="back" href="A-Students.dc.html" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="flex:1;min-width:0"><h1>Admit student</h1></div></header>
+<main class="scroll">
+<div class="rise"><div class="hstack" style="gap:6px"><sc-for list="{{ dots }}" as="d" hint-placeholder-count="5"><span style="height:6px;border-radius:3px;flex:1;background:{{ d.c }};transition:background .4s"></span></sc-for></div>
+<div class="between" style="margin-top:10px"><div class="h2">{{ title }}</div><span class="cap">Step {{ n }} of 5</span></div></div>
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}"><div class="rise" style="display:flex;flex-direction:column;gap:14px"><div class="field"><label>Username</label><div class="input"><input value="aarav.shah"/><span class="st ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Available</span></div></div><div class="field"><label>Student name</label><div class="input"><input value="Aarav Shah"/></div></div><div class="grid2"><div class="field"><label>Date of birth</label><div class="input"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>12 Mar 2012</div></div><div class="field"><label>Class</label><div class="input">Class 9 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div><div class="field"><label>Parent name</label><div class="input"><input value="Meera Shah"/></div></div><div class="field"><label>Parent phone</label><div class="input"><input value="+91 98200 12345"/></div></div></div></sc-if><sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}"><div class="rise" style="display:flex;flex-direction:column;gap:14px"><button class="card" style="flex-direction:row;align-items:center;gap:12px;font:inherit;text-align:left;border-width:2px;border-color:#1C1A17;background:#FFF8D6"><span class="radio on"></span><div style="flex:1"><div style="font-weight:700">9 Morning</div><div class="small">Mon to Sat · 7 to 9 AM</div><div class="bar" style="margin-top:6px"><i style="width:80%"></i></div></div><span class="cap tnum">24 of 30 seats</span></button><button class="card" style="flex-direction:row;align-items:center;gap:12px;font:inherit;text-align:left;border-width:2px;border-color:#EFECE6;background:#fff"><span class="radio "></span><div style="flex:1"><div style="font-weight:700">9 Evening</div><div class="small">Mon to Sat · 4 to 7 PM</div><div class="bar" style="margin-top:6px"><i style="width:97%"></i></div></div><span class="cap tnum">29 of 30 seats</span></button></div></sc-if><sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}"><div class="rise" style="display:flex;flex-direction:column;gap:14px"><div class="card" style="flex-direction:row;gap:12px;align-items:center"><span class="check on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><b>Paper consent received</b></div><div class="field"><label>Form number</label><div class="input"><input value="0142"/></div></div></div></sc-if><sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}"><div class="rise" style="display:flex;flex-direction:column;gap:14px"><div class="card flat"><div class="row "><div class="grow"><div class="t">Installment 1</div><div class="s">Due 15 Jun</div></div><b class="tnum">₹24,000</b></div><div class="row "><div class="grow"><div class="t">Installment 2</div><div class="s">Due 15 Jan</div></div><b class="tnum">₹24,000</b></div><div class="row "><div class="grow"><div class="t">Scholarship</div><div class="s">Sibling discount</div></div><b class="tnum" style="color:#1B7F45">− ₹2,000</b></div></div><div class="card y between" style="flex-direction:row"><b>Total for the year</b><b class="tnum" style="font-size:20px">₹46,000</b></div></div></sc-if><sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}"><div class="rise" style="display:flex;flex-direction:column;gap:14px"><div class="card" style="align-items:center;text-align:center;gap:8px;padding:24px"><div class="avatar lg pop">AS</div><div class="h2">Aarav Shah</div><div class="small">9 Morning · ₹46,000 for the year</div><div class="mono">aarav.shah</div><div class="small">Login details will be emailed to the parent.</div></div></div></sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;padding-top:40px"><div class="pop" style="width:96px;height:96px;border-radius:50%;background:#E7F6EE;color:#1B7F45;display:grid;place-items:center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><div class="display">Aarav is admitted</div><div class="small">Login details were emailed to meera.shah@example.com.</div><a class="btn p full" href="A-Fees.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3M9 13c6.667 0 6.667-10 0-10"/></svg> Record first payment</a><a class="btn o full" href="A-Students.dc.html">Back to students</a></div></sc-if>
+</main>
+<sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}"><div class="sticky"><button class="btn o" onClick="{{ back }}" disabled="{{ first }}">Back</button><button class="btn p" style="flex:1" onClick="{{ next }}">{{ cta }}</button></div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  state = { s: 0 };
+  renderVals() {
+    const s = this.state.s; const T = ['Student and parent','Batch','Consent','Fee','Review and create'];
+    const v = { done: s === 5, notDone: s < 5, first: s === 0, n: Math.min(s + 1, 5), title: T[Math.min(s, 4)], cta: s === 4 ? 'Create account' : 'Next',
+      next: () => this.setState({ s: s + 1 }), back: () => this.setState({ s: Math.max(0, s - 1) }),
+      dots: [0,1,2,3,4].map((k) => ({ c: k <= s ? '#1C1A17' : '#EFECE6' })) };
+    [0,1,2,3,4].forEach((k) => v['s' + k] = s === k);
+    return v;
+  }
+}
+</script>
+</body>
+</html>
