@@ -575,7 +575,7 @@ begin
     left(case new.status when 'approved' then 'Leave approved: ' else 'Leave not approved: ' end
          || v_name, 120),
     left(public.leave_days(new.from_date, new.to_date) || '. ' || coalesce(new.call_note, ''), 1000),
-    jsonb_build_object('screen', '/parent/leave'), new.branch_id, true)
+    jsonb_build_object('screen', '/parent/me/leave'), new.branch_id, true)
   from public.parent_links l
   where l.student_id = new.student_id;
   return null;

@@ -8,11 +8,12 @@ import { useCentre } from '@/stores/centre';
 import * as vault from './accountVault';
 import { getMyProfile, type MyProfile } from './api';
 import { invokeFunction } from './functions';
+import * as parentPin from './parentPin';
 import { supabase } from './supabaseClient';
 
 import type { Session } from '@supabase/supabase-js';
 
-export { MAX_CHILDREN } from './accountVault';
+export { MAX_CHILDREN, MAX_PARENTS } from './accountVault';
 
 export interface SignedInUser {
   userId: string;
@@ -114,19 +115,28 @@ async function whileSwapping<T>(work: () => Promise<T>): Promise<T> {
   }
 }
 
-/** A child signed in on this device who is not the one shown now. */
+/** A login saved on this device that is not the one shown now: a child or (M3) a parent. */
 export interface OtherAccount {
   userId: string;
   username: string;
   fullName: string;
+  role: vault.SavedRole;
 }
 
 export async function listOtherAccounts(): Promise<OtherAccount[]> {
-  return (await vault.listSaved()).map(({ userId, username, fullName }) => ({
-    userId,
-    username,
-    fullName,
+  return (await vault.listSaved()).map((account) => ({
+    userId: account.userId,
+    username: account.username,
+    fullName: account.fullName,
+    role: vault.roleOf(account),
   }));
+}
+
+/** The signed-in parent's children (ids), read with the active session. */
+async function myChildIds(): Promise<string[]> {
+  const { data, error } = await supabase.rpc('my_children');
+  if (error) throw toAppError(error);
+  return data.map((row) => row.student_id);
 }
 
 async function activeSession(): Promise<Session> {
@@ -143,6 +153,7 @@ function toSaved(user: SignedInUser, session: Session): vault.SavedAccount {
     fullName: user.profile.fullName,
     accessToken: session.access_token,
     refreshToken: session.refresh_token,
+    role: user.profile.role === 'parent' ? 'parent' : 'student',
   };
 }
 
@@ -199,15 +210,31 @@ async function restore(userId: string): Promise<void> {
 }
 
 /**
- * Shows another child signed in on this device. The current child is
- * saved first, so a failed switch puts them back.
+ * Shows another login saved on this device. The current one is saved
+ * first, so a failed switch puts them back. From a child to the parent
+ * (M3) the parent's PIN is needed: a wrong one counts a try, the fifth
+ * signs the parent out of this phone (AppError pin_locked); a parent with
+ * no PIN on this phone must sign in again (pin_required).
  */
 export async function switchAccount(
   current: SignedInUser,
   targetUserId: string,
+  pin?: string,
 ): Promise<SignedInUser> {
   const target = (await vault.listSaved()).find((a) => a.userId === targetUserId);
   if (!target) throw new AppError('not_found');
+  if (vault.roleOf(target) === 'parent' && current.profile.role !== 'parent') {
+    const check = await parentPin.checkPin(target.userId, pin ?? '');
+    if (check === 'none') {
+      await vault.removeSaved(target.userId);
+      throw new AppError('pin_required');
+    }
+    if (check === 'locked') {
+      await vault.removeSaved(target.userId);
+      throw new AppError('pin_locked');
+    }
+    if (check === 'wrong') throw new AppError('wrong_pin');
+  }
   return whileSwapping(async () => {
     await vault.putSaved(toSaved(current, await activeSession()));
     try {
@@ -220,21 +247,36 @@ export async function switchAccount(
 }
 
 /**
- * "Add another child": signs in a second student while the current one
- * stays saved on this device. Staff accounts sign in alone.
+ * "Add another child" (Unit 06b) and, with the parent role (M3), the
+ * parent's login on a child's phone or a child's login on the parent's:
+ * signs in another login while the current one stays saved on this
+ * device. A parent may add only their own children, and a child only
+ * their own parent. At most MAX_CHILDREN children and MAX_PARENTS parent
+ * per device. Staff accounts sign in alone.
  */
 export async function addAccount(
   current: SignedInUser,
   username: string,
   password: string,
+  expect: vault.SavedRole = 'student',
 ): Promise<SignedInUser> {
-  if (current.profile.role !== 'student') throw new AppError('students_only');
-  if ((await vault.listSaved()).length + 1 >= vault.MAX_CHILDREN) {
+  const currentRole = current.profile.role;
+  if (currentRole !== 'student' && currentRole !== 'parent') throw new AppError('students_only');
+  if (currentRole === 'parent' && expect === 'parent') throw new AppError('students_only');
+  const saved = await vault.listSaved();
+  const children =
+    saved.filter((a) => vault.roleOf(a) === 'student').length + (currentRole === 'student' ? 1 : 0);
+  const parents =
+    saved.filter((a) => vault.roleOf(a) === 'parent').length + (currentRole === 'parent' ? 1 : 0);
+  if (expect === 'student' && children >= vault.MAX_CHILDREN) {
     throw new AppError('too_many_accounts');
   }
+  if (expect === 'parent' && parents >= vault.MAX_PARENTS) throw new AppError('too_many_accounts');
+  // A parent may add only a linked child: read the links while still signed in as the parent.
+  const allowed = currentRole === 'parent' ? await myChildIds() : null;
   const email = loginAddress(username);
   return whileSwapping(async () => {
-    // A sign-in replaces the stored session, so the current child is saved first.
+    // A sign-in replaces the stored session, so the current login is saved first.
     await vault.putSaved(toSaved(current, await activeSession()));
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
@@ -250,13 +292,18 @@ export async function addAccount(
     let profile: MyProfile;
     try {
       profile = await getMyProfile(userId);
-      if (profile.role !== 'student') throw new AppError('students_only');
+      if (profile.role !== expect) throw new AppError('students_only');
+      if (allowed && !allowed.includes(userId)) throw new AppError('not_your_child');
+      // A child adds only their own parent: read the parent's links as the parent.
+      if (expect === 'parent' && !(await myChildIds()).includes(current.userId)) {
+        throw new AppError('not_your_child');
+      }
     } catch (profileError) {
       await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined);
       await restore(current.userId);
       throw toAppError(profileError);
     }
-    // An older saved session of the same child is replaced by this one.
+    // An older saved session of the same person is replaced by this one.
     await vault.removeSaved(userId);
     return { userId, profile };
   });
@@ -269,10 +316,23 @@ export async function addAccount(
  */
 export async function signOut(): Promise<SignedInUser | null> {
   return whileSwapping(async () => {
+    // A parent leaving this phone takes their PIN with them (M3).
+    const { data: before } = await supabase.auth.getSession();
+    const leaving = before.session?.user.id;
     const { error } = await supabase.auth.signOut({ scope: 'local' });
+    if (!error && leaving) await parentPin.clearPin(leaving).catch(() => undefined);
     if (error) throw toAppError(error);
     return activateNext();
   });
+}
+
+/**
+ * Drops a saved login from this device without showing it (M3: a parent
+ * who forgot their PIN signs in again with their password). Its PIN goes too.
+ */
+export async function forgetAccount(userId: string): Promise<void> {
+  await vault.removeSaved(userId);
+  await parentPin.clearPin(userId);
 }
 
 /** The user restored from storage, or null when signed out. */

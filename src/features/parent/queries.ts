@@ -102,7 +102,8 @@ export function useRequestChildLeave() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (input: parentApi.ChildLeaveInput) => parentApi.requestChildLeave(input),
-    onSuccess: (_id, input) => client.invalidateQueries({ queryKey: parentKeys.leave(input.studentId) }),
+    onSuccess: (_id, input) =>
+      client.invalidateQueries({ queryKey: parentKeys.leave(input.studentId) }),
   });
 }
 
@@ -125,8 +126,11 @@ export function useChildDataRequests(studentId: string | null) {
 export function useAskChildDataRequest() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (input: { studentId: string; kind: parentApi.ChildDataRequest['kind']; note: string }) =>
-      parentApi.askChildDataRequest(input),
+    mutationFn: (input: {
+      studentId: string;
+      kind: parentApi.ChildDataRequest['kind'];
+      note: string;
+    }) => parentApi.askChildDataRequest(input),
     onSuccess: (_v, input) =>
       client.invalidateQueries({ queryKey: parentKeys.dataRequests(input.studentId) }),
   });

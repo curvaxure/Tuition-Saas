@@ -56,6 +56,7 @@ export type AppErrorCode =
   | 'not_your_child'
   | 'wrong_pin'
   | 'pin_locked'
+  | 'pin_required'
   | 'request_handled'
   | 'transfer_no_batch'
   | 'transfer_same_branch'
@@ -164,6 +165,7 @@ const MESSAGE_KEYS = {
   not_your_child: 'errors.notYourChild',
   wrong_pin: 'errors.wrongPin',
   pin_locked: 'errors.pinLocked',
+  pin_required: 'errors.pinRequired',
   request_handled: 'errors.requestHandled',
   transfer_no_batch: 'errors.transferNoBatch',
   transfer_same_branch: 'errors.transferSameBranch',

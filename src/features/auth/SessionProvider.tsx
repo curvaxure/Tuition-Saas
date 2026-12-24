@@ -24,10 +24,16 @@ interface SessionContextValue {
   /** Signs out the shown child; another saved child becomes active, if any. */
   signOut: () => Promise<void>;
   /** "Add another child": the current child stays signed in. */
-  addAccount: (username: string, password: string) => Promise<authService.SignedInUser>;
-  switchAccount: (userId: string) => Promise<authService.SignedInUser>;
+  addAccount: (
+    username: string,
+    password: string,
+    expect?: 'student' | 'parent',
+  ) => Promise<authService.SignedInUser>;
+  switchAccount: (userId: string, pin?: string) => Promise<authService.SignedInUser>;
   /** Reloads the profile and gate, e.g. after a password change or consent. */
   refresh: () => Promise<void>;
+  /** Signs a saved (not shown) login out of this device, e.g. a parent who forgot their PIN. */
+  forgetAccount: (userId: string) => Promise<void>;
   retry: () => void;
 }
 
@@ -103,10 +109,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const current = state.status === 'signedIn' ? state.user : null;
 
   const addAccount = useCallback(
-    async (username: string, password: string) => {
+    async (username: string, password: string, expect: 'student' | 'parent' = 'student') => {
       if (!current) throw new AppError('session_expired');
       try {
-        const user = await authService.addAccount(current, username, password);
+        const user = await authService.addAccount(current, username, password, expect);
         await show(user);
         return user;
       } catch (error) {
@@ -119,19 +125,27 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   );
 
   const switchAccount = useCallback(
-    async (userId: string) => {
+    async (userId: string, pin?: string) => {
       if (!current) throw new AppError('session_expired');
       try {
-        const user = await authService.switchAccount(current, userId);
+        const user = await authService.switchAccount(current, userId, pin);
         await show(user);
         return user;
       } catch (error) {
+        // A wrong PIN changes nothing; a locked or missing one dropped the parent.
+        const code = toAppError(error).code;
+        if (code === 'wrong_pin') throw error;
         await resync();
         throw error;
       }
     },
     [current, show, resync],
   );
+
+  const forgetAccount = useCallback(async (userId: string) => {
+    await authService.forgetAccount(userId);
+    setOtherAccounts(await authService.listOtherAccounts());
+  }, []);
 
   // Same person, newer profile: the cache stays.
   const refresh = useCallback(async () => {
@@ -145,8 +159,28 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ state, otherAccounts, signIn, signOut, addAccount, switchAccount, refresh, retry }),
-    [state, otherAccounts, signIn, signOut, addAccount, switchAccount, refresh, retry],
+    () => ({
+      state,
+      otherAccounts,
+      signIn,
+      signOut,
+      addAccount,
+      switchAccount,
+      refresh,
+      forgetAccount,
+      retry,
+    }),
+    [
+      state,
+      otherAccounts,
+      signIn,
+      signOut,
+      addAccount,
+      switchAccount,
+      refresh,
+      forgetAccount,
+      retry,
+    ],
   );
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
