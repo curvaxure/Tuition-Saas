@@ -243,3 +243,5 @@ review sessions).
 - M1, M3 and M4 reference no M2 or M5 objects in SQL except M4's guarded
   `centre_policy()` and the base's `has_perm`, so the lead may merge
   them (M1, M4, M3) before M2 and M5.
+
+- M3 sign-off moved to 46ea361 (inline sizes replaced by stat-sm, label, badge tokens).
