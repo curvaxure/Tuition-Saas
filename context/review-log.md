@@ -167,3 +167,23 @@ review sessions).
   rename. M2 also has about 66 arbitrary values; M3 has 5 inline font sizes.
 - M2, M3, M5: no pushes since 18:45 UTC; version and support-layer fixes
   not applied yet.
+
+### 2026-12-24 23:40 UTC: M4 signed off; M1 and M3 re-checks
+
+- **M4 chat: SIGNED OFF at 7d4069a** (sent to the lead). Since bf347ef:
+  staff Chat reports list and detail (`/staff/chat-reports`, Centre head
+  all, office staff their branches, `chat_can_review`, notification
+  `screen` opens it, Mark handled / Reopen); shared `on-ink` /
+  `on-ink-muted` text tokens and `onInk` / `onInkMuted` tones as in the
+  token contract. `npm run check` at f9c8777: 81 suites / 435 tests,
+  web export; 7d4069a: typecheck, lint, format, chat tests.
+- **M3 parent 2df6829:** migration `20261224160100_parent_role.sql`,
+  test `80_parent_role`; `chat_parent_children` reads `parent_links`
+  (definer, revoked from clients, same as M4's grants). Open: hashed
+  PIN, M3 spec and docs, 5 inline font sizes.
+- **M1 website 44f7f51:** versions `1401xx`, tests 70/71, pricing reads
+  `public_plans()` with a fallback, base merged. Still open: plan keys
+  starter/growth do not match M2's codes (`find(p => p.code ===
+  plan.key)` would miss two plans); 126 arbitrary values; token names
+  (`inverse`, `on-inverse`, `inverseOutline`).
+- Base fees date tests fixed by the lead (189e721).
