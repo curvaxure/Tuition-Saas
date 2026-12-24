@@ -6,16 +6,7 @@ import { View } from 'react-native';
 
 import { PageBody, QueryView, SectionHeader } from '@/components/editor';
 import { useSaveError } from '@/components/formFields';
-import {
-  Button,
-  Card,
-  Icon,
-  ListItem,
-  StatusLabel,
-  Text,
-  TextField,
-  useToast,
-} from '@/components/ui';
+import { Button, Card, Icon, ListItem, Text, TextField, useToast } from '@/components/ui';
 import { formatMoment } from '@/lib/dates';
 
 import { useEndSupportAccess, useGrantSupportAccess, useSupportAccess } from './queries';
@@ -37,8 +28,8 @@ export function SupportAccessScreen() {
   const [granting, setGranting] = useState(false);
   const endError = useSaveError(end.error);
 
-  const onEnd = () =>
-    end.mutate(undefined, { onSuccess: () => toast.show(t('policies.support.ended')) });
+  const onEnd = (grantId: string) =>
+    end.mutate(grantId, { onSuccess: () => toast.show(t('policies.support.ended')) });
 
   return (
     <PageBody>
@@ -76,7 +67,7 @@ export function SupportAccessScreen() {
                     label={t('policies.support.end')}
                     variant="danger"
                     loading={end.isPending}
-                    onPress={onEnd}
+                    onPress={() => onEnd(access.data?.grant?.id ?? '')}
                     align="start"
                   />
                 </Card>
@@ -110,15 +101,10 @@ export function SupportAccessScreen() {
                 <Card padded={false}>
                   {access.data.visits.map((visit, index) => (
                     <View
-                      key={visit.id}
+                      key={`${visit.startedAt}-${index}`}
                       className={`gap-1 px-4 py-3 ${index > 0 ? 'border-t border-default' : ''}`}
                     >
-                      <View className="flex-row flex-wrap items-center justify-between gap-2">
-                        <Text variant="bodyStrong">{visit.staffName}</Text>
-                        {visit.isOpen ? (
-                          <StatusLabel status="pending" label={t('policies.support.inProgress')} />
-                        ) : null}
-                      </View>
+                      <Text variant="bodyStrong">{visit.staffName}</Text>
                       <Text variant="small" tone="secondary">
                         {t('policies.support.visitTime', {
                           from: formatMoment(visit.startedAt),

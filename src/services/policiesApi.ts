@@ -198,24 +198,23 @@ export async function withdrawLectureChange(id: string): Promise<void> {
 }
 
 // ---------------------------------------------------------------------
-// Support access (Centre head)
+// Support access (Centre head) and Contact support, on the billing and
+// console module's tables (M2: support_access_grants, support_sessions,
+// support_tickets, ticket_messages).
 // ---------------------------------------------------------------------
 
 export interface SupportGrant {
   id: string;
-  startsAt: string;
   endsAt: string;
   note: string | null;
-  grantedBy: string;
 }
 
 export interface SupportVisit {
-  id: string;
+  /** Who from the support team, by name. */
   staffName: string;
   reason: string;
   startedAt: string;
   endedAt: string;
-  isOpen: boolean;
 }
 
 export interface SupportAccess {
@@ -224,68 +223,42 @@ export interface SupportAccess {
 }
 
 interface AccessJson {
-  grant: {
-    id: string;
-    starts_at: string;
-    ends_at: string;
-    note: string | null;
-    granted_by: string;
-  } | null;
-  visits: {
-    id: string;
-    staff_name: string;
-    reason: string;
-    started_at: string;
-    ended_at: string;
-    is_open: boolean;
-  }[];
+  grant: { id: string; ends_at: string; note: string | null } | null;
+  visits: { started_at: string; ended_at: string; reason: string; by: string | null }[];
 }
 
 export async function getSupportAccess(): Promise<SupportAccess> {
-  const { data, error } = await supabase.rpc('support_access');
+  const { data, error } = await supabase.rpc('support_access_status');
   if (error) throw toAppError(error);
   const value = data as AccessJson | null;
   if (!value) throw new AppError('not_allowed');
   return {
     grant: value.grant
-      ? {
-          id: value.grant.id,
-          startsAt: value.grant.starts_at,
-          endsAt: value.grant.ends_at,
-          note: value.grant.note,
-          grantedBy: value.grant.granted_by,
-        }
+      ? { id: value.grant.id, endsAt: value.grant.ends_at, note: value.grant.note }
       : null,
-    visits: value.visits.map((v) => ({
-      id: v.id,
-      staffName: v.staff_name,
+    visits: (value.visits ?? []).map((v) => ({
+      staffName: v.by ?? '',
       reason: v.reason,
       startedAt: v.started_at,
       endedAt: v.ended_at,
-      isOpen: v.is_open,
     })),
   };
 }
 
 export async function grantSupportAccess(input: { hours: number; note: string }): Promise<void> {
   const { error } = await supabase.rpc('grant_support_access', {
-    p_hours: input.hours,
+    p_minutes: input.hours * 60,
     p_note: input.note,
   });
   if (error) throw toAppError(error);
 }
 
-export async function endSupportAccess(): Promise<void> {
-  const { error } = await supabase.rpc('end_support_access');
+export async function endSupportAccess(grantId: string): Promise<void> {
+  const { error } = await supabase.rpc('revoke_support_access', { p_id: grantId });
   if (error) throw toAppError(error);
 }
 
-// ---------------------------------------------------------------------
-// Contact support (Centre head and office staff)
-// ---------------------------------------------------------------------
-
-export type TicketCategory = 'question' | 'problem' | 'billing' | 'feature';
-export type TicketStatus = 'open' | 'answered' | 'closed';
+export type TicketStatus = 'open' | 'waiting' | 'solved';
 
 export interface TicketMessage {
   id: string;
@@ -298,7 +271,6 @@ export interface TicketMessage {
 export interface SupportTicket {
   id: string;
   subject: string;
-  category: TicketCategory;
   status: TicketStatus;
   createdAt: string;
   updatedAt: string;
@@ -308,14 +280,13 @@ export interface SupportTicket {
 interface TicketRow {
   id: string;
   subject: string;
-  category: TicketCategory;
   status: TicketStatus;
   created_at: string;
   updated_at: string;
-  support_ticket_messages: {
+  ticket_messages: {
     id: string;
     author_name: string;
-    from_platform: boolean;
+    from_centre: boolean;
     body: string;
     created_at: string;
   }[];
@@ -325,53 +296,42 @@ export async function listTickets(): Promise<SupportTicket[]> {
   const { data, error } = await supabase
     .from('support_tickets')
     .select(
-      'id, subject, category, status, created_at, updated_at, support_ticket_messages (id, author_name, from_platform, body, created_at)',
+      'id, subject, status, created_at, updated_at, ticket_messages (id, author_name, from_centre, body, created_at)',
     )
     .order('updated_at', { ascending: false })
     .limit(100);
   if (error) throw toAppError(error);
-  return (data as TicketRow[]).map((row) => ({
+  return (data as unknown as TicketRow[]).map((row) => ({
     id: row.id,
     subject: row.subject,
-    category: row.category,
     status: row.status,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
-    messages: [...row.support_ticket_messages]
+    messages: [...row.ticket_messages]
       .sort((a, b) => a.created_at.localeCompare(b.created_at))
       .map((m) => ({
         id: m.id,
         authorName: m.author_name,
-        fromPlatform: m.from_platform,
+        fromPlatform: !m.from_centre,
         body: m.body,
         createdAt: m.created_at,
       })),
   }));
 }
 
-export async function openTicket(input: {
-  subject: string;
-  body: string;
-  category: TicketCategory;
-}): Promise<void> {
-  const { error } = await supabase.rpc('open_support_ticket', {
+export async function openTicket(input: { subject: string; body: string }): Promise<void> {
+  const { error } = await supabase.rpc('raise_ticket', {
     p_subject: input.subject,
     p_body: input.body,
-    p_category: input.category,
   });
   if (error) throw toAppError(error);
 }
 
 export async function replyTicket(input: { id: string; body: string }): Promise<void> {
-  const { error } = await supabase.rpc('reply_support_ticket', {
+  const { error } = await supabase.rpc('reply_my_ticket', {
     p_ticket: input.id,
     p_body: input.body,
   });
-  if (error) throw toAppError(error);
-}
-
-export async function closeTicket(id: string): Promise<void> {
-  const { error } = await supabase.rpc('close_support_ticket', { p_ticket: id });
   if (error) throw toAppError(error);
 }
 

@@ -59,14 +59,11 @@
     "enquiries": "Enquiries",
     "promotion": "Promotion",
     "profile": "My profile",
-<<<<<<< HEAD
     "policies": "Centre policies",
     "supportAccess": "Support access",
     "contactSupport": "Contact support",
-    "closeCentre": "Close centre"
-=======
+    "closeCentre": "Close centre",
     "billing": "Plan and billing"
->>>>>>> origin/feat/saas-billing-console
   },
   "shell": {
     "back": "Back",
@@ -393,14 +390,11 @@
     "transferDate": "Pick a date from when the student joined their batch, up to today.",
     "requestOpen": "You have already asked for this. The office will reply.",
     "requestHandled": "This request was already handled.",
-<<<<<<< HEAD
     "ownPermissions": "Nobody can change their own permissions. Ask another Centre head.",
     "feesAdjustNeeded": "Refunds, cancelled payments and waived fines need the refunds permission.",
     "lectureRequestsOff": "Your centre does not take lecture change requests.",
     "centreCode": "Type the centre code exactly as shown.",
     "lastCentreHead": "You are the only Centre head. Close the centre instead.",
-    "centreRequired": "Pick your centre first."
-=======
     "centreRequired": "Pick your centre first.",
     "planLimit": "You have reached your plan's limit. Move up a plan or make room first.",
     "planFeature": "This is not part of your plan.",
@@ -412,7 +406,6 @@
     "notOnTrial": "Only an institute on the free trial can have it extended.",
     "confirmText": "Type the web address exactly to confirm.",
     "reasonRequired": "A reason is needed."
->>>>>>> origin/feat/saas-billing-console
   },
   "files": {
     "uploading": "Uploading {{name}}",
@@ -2397,7 +2390,6 @@
       "ownerEmail": "Centre head? Sign in with your email"
     }
   },
-<<<<<<< HEAD
   "policies": {
     "levels": {
       "0": "None",
@@ -2576,7 +2568,6 @@
       "visits": "Visit log",
       "noVisits": "No visits yet.",
       "visitTime": "{{from}} to {{to}}",
-      "inProgress": "In progress",
       "contact": "Contact support",
       "contactHint": "Ask a question or report a problem to our team."
     },
@@ -2584,26 +2575,17 @@
       "title": "Contact support",
       "new": "New message",
       "subject": "Subject",
-      "category": "Topic",
-      "categories": {
-        "question": "Question",
-        "problem": "Problem",
-        "billing": "Plan and billing",
-        "feature": "Idea"
-      },
       "body": "Message",
       "send": "Send",
       "sent": "Sent. Our team replies here and by email.",
       "none": "No messages yet. Write to us if something isn't working.",
       "status": {
         "open": "Waiting for support",
-        "answered": "Answered",
-        "closed": "Closed"
+        "waiting": "Waiting for your reply",
+        "solved": "Solved"
       },
       "reply": "Reply",
       "replyPlaceholder": "Write a reply",
-      "close": "Close conversation",
-      "closed": "Conversation closed.",
       "support": "Support team",
       "subjectRequired": "Write a subject of at least 3 letters.",
       "bodyRequired": "Write your message."
@@ -2632,7 +2614,8 @@
       "reason": "Reason (optional)",
       "confirm": "Delete account",
       "requested": "Request sent to your centre."
-=======
+    }
+  },
   "billing": {
     "title": "Plan and billing",
     "ownerOnly": "Only the owner sees this",
@@ -2915,7 +2898,6 @@
       "body": "Tell us more",
       "send": "Send",
       "sent": "Sent. We reply by email and here in the app."
->>>>>>> origin/feat/saas-billing-console
     }
   }
 }

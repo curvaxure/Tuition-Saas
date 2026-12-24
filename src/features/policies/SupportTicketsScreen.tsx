@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { ChoiceChips, PageBody, QueryView, SectionHeader } from '@/components/editor';
+import { PageBody, QueryView, SectionHeader } from '@/components/editor';
 import { useSaveError } from '@/components/formFields';
 import {
   Button,
@@ -16,12 +16,11 @@ import {
   useToast,
 } from '@/components/ui';
 import { formatMoment } from '@/lib/dates';
-import type { SupportTicket, TicketCategory } from '@/services/policiesApi';
+import type { SupportTicket } from '@/services/policiesApi';
 
-import { useCloseTicket, useOpenTicket, useReplyTicket, useTickets } from './queries';
+import { useOpenTicket, useReplyTicket, useTickets } from './queries';
 
-const STATUS = { open: 'pending', answered: 'approved', closed: 'cancelled' } as const;
-const CATEGORIES: readonly TicketCategory[] = ['question', 'problem', 'billing', 'feature'];
+const STATUS = { open: 'pending', waiting: 'upcoming', solved: 'approved' } as const;
 
 /**
  * Centre head and office staff write to the platform team (canvas
@@ -67,7 +66,7 @@ export function SupportTicketsScreen() {
                   <ListItem
                     key={ticket.id}
                     title={ticket.subject}
-                    subtitle={`${t(`policies.tickets.categories.${ticket.category}`)} · ${formatMoment(ticket.updatedAt)}`}
+                    subtitle={formatMoment(ticket.updatedAt)}
                     onPress={() => setOpenId(ticket.id)}
                     right={
                       <StatusLabel
@@ -94,7 +93,6 @@ function NewTicket({ onDone }: { onDone: () => void }) {
   const error = useSaveError(openTicket.error);
   const [subject, setSubject] = useState('');
   const [body, setBody] = useState('');
-  const [category, setCategory] = useState<TicketCategory>('question');
   const [checked, setChecked] = useState(false);
   const subjectError =
     checked && subject.trim().length < 3 ? t('policies.tickets.subjectRequired') : undefined;
@@ -104,7 +102,7 @@ function NewTicket({ onDone }: { onDone: () => void }) {
     setChecked(true);
     if (subject.trim().length < 3 || !body.trim()) return;
     openTicket.mutate(
-      { subject: subject.trim(), body: body.trim(), category },
+      { subject: subject.trim(), body: body.trim() },
       {
         onSuccess: () => {
           toast.show(t('policies.tickets.sent'));
@@ -117,15 +115,6 @@ function NewTicket({ onDone }: { onDone: () => void }) {
   return (
     <Card className="gap-3">
       <Text variant="heading">{t('policies.tickets.new')}</Text>
-      <ChoiceChips<TicketCategory>
-        label={t('policies.tickets.category')}
-        value={category}
-        onChange={setCategory}
-        options={CATEGORIES.map((c) => ({
-          value: c,
-          label: t(`policies.tickets.categories.${c}`),
-        }))}
-      />
       <TextField
         label={t('policies.tickets.subject')}
         value={subject}
@@ -161,11 +150,8 @@ function NewTicket({ onDone }: { onDone: () => void }) {
 function TicketThread({ ticket, onBack }: { ticket: SupportTicket; onBack: () => void }) {
   const { t } = useTranslation();
   const reply = useReplyTicket();
-  const close = useCloseTicket();
-  const toast = useToast();
-  const error = useSaveError(reply.error ?? close.error);
+  const error = useSaveError(reply.error);
   const [body, setBody] = useState('');
-  const closed = ticket.status === 'closed';
 
   return (
     <View className="gap-3">
@@ -191,7 +177,7 @@ function TicketThread({ ticket, onBack }: { ticket: SupportTicket; onBack: () =>
           <Text>{message.body}</Text>
         </Card>
       ))}
-      {closed ? null : (
+      {
         <Card className="gap-3">
           <TextField
             label={t('policies.tickets.reply')}
@@ -215,19 +201,9 @@ function TicketThread({ ticket, onBack }: { ticket: SupportTicket; onBack: () =>
                 reply.mutate({ id: ticket.id, body: body.trim() }, { onSuccess: () => setBody('') })
               }
             />
-            <Button
-              label={t('policies.tickets.close')}
-              variant="outline"
-              loading={close.isPending}
-              onPress={() =>
-                close.mutate(ticket.id, {
-                  onSuccess: () => toast.show(t('policies.tickets.closed')),
-                })
-              }
-            />
           </View>
         </Card>
-      )}
+      }
     </View>
   );
 }

@@ -118,11 +118,6 @@ export function useReplyTicket() {
   return useMutation({ mutationFn: api.replyTicket, onSuccess: refresh });
 }
 
-export function useCloseTicket() {
-  const refresh = useRefreshTickets();
-  return useMutation({ mutationFn: api.closeTicket, onSuccess: refresh });
-}
-
 export function useCentreCode() {
   return useQuery({ queryKey: policyKeys.centreCode(), queryFn: api.getMyCentreCode });
 }
