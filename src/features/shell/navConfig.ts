@@ -241,13 +241,19 @@ export const PLATFORM: NavItem[] = [
     group: 'platform',
     platformRoles: ['support'],
   }),
-  item('platform', 'team', { label: 'team', icon: UsersRound, group: 'platform', platformRoles: [] }),
+  item('platform', 'team', {
+    label: 'team',
+    icon: UsersRound,
+    group: 'platform',
+    platformRoles: [],
+  }),
 ];
 
 /** Console items a company role may open (owner: all; team: owner only). */
 export function platformItemsFor(role: PlatformRole): NavItem[] {
   return PLATFORM.filter(
-    (entry) => role === 'owner' || entry.platformRoles === undefined || entry.platformRoles.includes(role),
+    (entry) =>
+      role === 'owner' || entry.platformRoles === undefined || entry.platformRoles.includes(role),
   );
 }
 

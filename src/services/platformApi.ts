@@ -418,15 +418,13 @@ export async function startSupport(
   reason: string,
   minutes: 15 | 30 | 60,
 ): Promise<{ id: string; ends_at: string }> {
-  return z
-    .object({ id: z.string(), ends_at: z.string() })
-    .parse(
-      await rpc('platform_start_support', {
-        p_centre: centreId,
-        p_reason: reason,
-        p_minutes: minutes,
-      }),
-    );
+  return z.object({ id: z.string(), ends_at: z.string() }).parse(
+    await rpc('platform_start_support', {
+      p_centre: centreId,
+      p_reason: reason,
+      p_minutes: minutes,
+    }),
+  );
 }
 
 export async function endSupport(sessionId: string): Promise<void> {
