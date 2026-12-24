@@ -52,14 +52,14 @@ function PeriodSwitch({ yearly, onChange }: { yearly: boolean; onChange: (v: boo
             aria-pressed={on}
             onPress={() => onChange(option.value)}
             className={cn(
-              'h-[38px] flex-1 items-center justify-center rounded-[10px] px-1.5',
+              'h-9 flex-1 items-center justify-center rounded-lg px-1.5',
               on && 'bg-surface shadow-sm',
             )}
           >
             <Text
               tone={on ? 'primary' : 'muted'}
               numberOfLines={1}
-              className="font-semibold text-[14px] leading-[18px]"
+              className="font-semibold text-label"
             >
               {option.label}
             </Text>
@@ -86,7 +86,7 @@ function PlanCard({ plan, row, yearly }: { plan: Plan; row?: PublicPlan; yearly:
       {plan.popular ? (
         <View className="flex-row items-center gap-1.5">
           <Icon icon={Star} size={16} tone="accent" />
-          <Text tone="accent" className="font-semibold text-[14px] leading-[18px]">
+          <Text tone="accent" className="font-semibold text-label">
             {t('site.pricing.popular')}
           </Text>
         </View>
@@ -101,7 +101,9 @@ function PlanCard({ plan, row, yearly }: { plan: Plan; row?: PublicPlan; yearly:
       </View>
       {facts.custom ? (
         <View className="gap-0.5">
-          <Text className="font-bold text-[28px] leading-[34px]">{t('site.pricing.talk')}</Text>
+          <Text variant="display" className="font-bold">
+            {t('site.pricing.talk')}
+          </Text>
           <Text variant="small" tone="muted">
             {t('site.pricing.talkNote')}
           </Text>
@@ -185,7 +187,7 @@ function CompareTable({ rows }: { rows: (PublicPlan | undefined)[] }) {
                 <Text
                   accessibilityRole="columnheader"
                   tone="muted"
-                  className="font-bold text-[12px] uppercase leading-[16px] tracking-eyebrow"
+                  className="font-bold text-caption uppercase tracking-eyebrow"
                 >
                   {head}
                 </Text>
@@ -221,10 +223,10 @@ export function PricingScreen() {
   const rows = PLANS.map((plan) => publicPlans.find((p) => p.code === plan.key));
   return (
     <SitePage page="pricing">
-      <Wrap className="items-center gap-[18px] pb-6 pt-12">
+      <Wrap className="items-center gap-5 pb-6 pt-12">
         <Kicker>{t('site.pricing.kicker')}</Kicker>
         <PageTitle center>{t('site.pricing.title')}</PageTitle>
-        <View className="max-w-[640px]">
+        <View className="max-w-site-copy">
           <Lead center>{t('site.pricing.lead')}</Lead>
         </View>
         <PeriodSwitch yearly={yearly} onChange={setYearly} />

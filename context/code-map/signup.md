@@ -29,7 +29,7 @@
 
 ### src/features/signup/SignupScreen.tsx
 
-[src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) · 250 lines
+[src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) · 247 lines
 
 **Imports**
 
@@ -64,7 +64,7 @@
 - **Returns:** `string`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `SignupScreen` — component · [line 72](../../src/features/signup/SignupScreen.tsx#L72)
+#### `SignupScreen` — component · [line 69](../../src/features/signup/SignupScreen.tsx#L69)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -73,7 +73,7 @@
 
 ### src/features/signup/SignupSteps.tsx
 
-[src/features/signup/SignupSteps.tsx](../../src/features/signup/SignupSteps.tsx) · 323 lines
+[src/features/signup/SignupSteps.tsx](../../src/features/signup/SignupSteps.tsx) · 324 lines
 
 **Imports**
 
@@ -115,7 +115,7 @@ Canvas .st.bad: a red line under a field.
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [167](../../src/features/signup/SignupScreen.tsx#L167)
+  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [164](../../src/features/signup/SignupScreen.tsx#L164)
 
 #### `CodeStep` — component · [line 117](../../src/features/signup/SignupSteps.tsx#L117)
 
@@ -133,7 +133,7 @@ Canvas .st.bad: a red line under a field.
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [177](../../src/features/signup/SignupScreen.tsx#L177)
+  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [174](../../src/features/signup/SignupScreen.tsx#L174)
 
 #### `CentreDetails` — interface · [line 201](../../src/features/signup/SignupSteps.tsx#L201)
 
@@ -146,7 +146,7 @@ Canvas .st.bad: a red line under a field.
 | `city` | `string` | yes |  |
 
 - **Used in** 1 file, 1 place:
-  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [84](../../src/features/signup/SignupScreen.tsx#L84)
+  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [81](../../src/features/signup/SignupScreen.tsx#L81)
 
 #### `CentreStep` — component · [line 209](../../src/features/signup/SignupSteps.tsx#L209)
 
@@ -161,7 +161,7 @@ Canvas .st.bad: a red line under a field.
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [197](../../src/features/signup/SignupScreen.tsx#L197)
+  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [194](../../src/features/signup/SignupScreen.tsx#L194)
 
 #### `DoneStep` — component · [line 276](../../src/features/signup/SignupSteps.tsx#L276)
 
@@ -175,5 +175,5 @@ Canvas .st.bad: a red line under a field.
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [207](../../src/features/signup/SignupScreen.tsx#L207)
+  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [204](../../src/features/signup/SignupScreen.tsx#L204)
 

@@ -27,7 +27,7 @@ export function LegalScreen({ tab }: { tab: LegalTab }) {
 
   return (
     <SitePage page="legal">
-      <Wrap className={cn('max-w-site-legal', phone ? 'pb-12 pt-8' : 'pb-[72px] pt-12')}>
+      <Wrap className={cn('max-w-site-legal', phone ? 'pb-12 pt-8' : 'pb-18 pt-12')}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 40, alignItems: 'flex-start' }}>
           <View style={{ flexGrow: 1, flexBasis: 240, minWidth: 0 }}>
             <SiteCard className="gap-1.5 p-3">
@@ -51,7 +51,7 @@ export function LegalScreen({ tab }: { tab: LegalTab }) {
                     >
                       <Text
                         tone={on ? 'onAccent' : 'secondary'}
-                        className="font-semibold text-[14px] leading-[20px]"
+                        className="font-semibold text-site-small"
                       >
                         {titles[key]}
                       </Text>
@@ -61,7 +61,7 @@ export function LegalScreen({ tab }: { tab: LegalTab }) {
               </View>
             </SiteCard>
           </View>
-          <View style={{ flexGrow: 2, flexBasis: 480, minWidth: 0 }} className="gap-[22px]">
+          <View style={{ flexGrow: 2, flexBasis: 480, minWidth: 0 }} className="gap-6">
             <SectionTitle>{t(`site.legal.${tab}.title`)}</SectionTitle>
             <Text variant="small" tone="muted">
               {t('site.legal.updated')}
@@ -71,7 +71,7 @@ export function LegalScreen({ tab }: { tab: LegalTab }) {
                 <Text
                   accessibilityRole="header"
                   aria-level={3}
-                  className="font-bold text-[19px] leading-[26px]"
+                  className="font-bold text-site-legal-h"
                 >
                   {t(`site.legal.${tab}.s${n}` as 'site.legal.terms.s1')}
                 </Text>

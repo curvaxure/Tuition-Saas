@@ -31,16 +31,17 @@ export function DoneStep({ setup }: { setup: CentreSetup }) {
 
   return (
     <View className="items-center gap-3">
-      <View className="h-[72px] w-[72px] items-center justify-center rounded-sheet bg-success-soft">
+      <View className="h-18 w-18 items-center justify-center rounded-sheet bg-success-soft">
         <Check size={32} color={colors['--state-success']} strokeWidth={2} />
       </View>
       <Text
+        variant="display"
         accessibilityRole="header"
-        className="text-center font-bold text-display tracking-display"
+        className="text-center font-bold tracking-display"
       >
         {t('onboarding.done.title')}
       </Text>
-      <Text tone="muted" className="text-center text-[15px] leading-[22px]">
+      <Text tone="muted" className="text-center text-body">
         {t('onboarding.done.lead', { count: days })}
       </Text>
       <View className="w-full overflow-hidden rounded-card border border-default bg-surface">

@@ -104,7 +104,7 @@
 
 ### src/features/site/HeroMock.tsx
 
-[src/features/site/HeroMock.tsx](../../src/features/site/HeroMock.tsx) · 127 lines
+[src/features/site/HeroMock.tsx](../../src/features/site/HeroMock.tsx) · 124 lines
 
 **Imports**
 
@@ -117,7 +117,7 @@
 
 **Exports**
 
-#### `HeroMock` — component · [line 47](../../src/features/site/HeroMock.tsx#L47)
+#### `HeroMock` — component · [line 44](../../src/features/site/HeroMock.tsx#L44)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -126,7 +126,7 @@
 
 ### src/features/site/LandingScreen.tsx
 
-[src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) · 321 lines
+[src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) · 319 lines
 
 **Imports**
 
@@ -147,7 +147,7 @@
 
 **Exports**
 
-#### `LandingScreen` — component · [line 307](../../src/features/site/LandingScreen.tsx#L307)
+#### `LandingScreen` — component · [line 305](../../src/features/site/LandingScreen.tsx#L305)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -293,7 +293,7 @@
 
 ### src/features/site/parts.tsx
 
-[src/features/site/parts.tsx](../../src/features/site/parts.tsx) · 278 lines
+[src/features/site/parts.tsx](../../src/features/site/parts.tsx) · 281 lines
 
 **Imports**
 
@@ -322,10 +322,10 @@ Canvas .wrap: 1180 wide at most, 24 side padding, centred.
 - **Used in** 6 files, 36 places:
   - [src/features/site/DemoContactScreens.tsx](../../src/features/site/DemoContactScreens.tsx) lines [16](../../src/features/site/DemoContactScreens.tsx#L16), [21](../../src/features/site/DemoContactScreens.tsx#L21)
   - [src/features/site/FeaturesScreen.tsx](../../src/features/site/FeaturesScreen.tsx) lines [60](../../src/features/site/FeaturesScreen.tsx#L60), [72](../../src/features/site/FeaturesScreen.tsx#L72), [75](../../src/features/site/FeaturesScreen.tsx#L75), [90](../../src/features/site/FeaturesScreen.tsx#L90)
-  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [58](../../src/features/site/LandingScreen.tsx#L58), [82](../../src/features/site/LandingScreen.tsx#L82), [95](../../src/features/site/LandingScreen.tsx#L95), [117](../../src/features/site/LandingScreen.tsx#L117), [136](../../src/features/site/LandingScreen.tsx#L136), [156](../../src/features/site/LandingScreen.tsx#L156), [166](../../src/features/site/LandingScreen.tsx#L166), [187](../../src/features/site/LandingScreen.tsx#L187), [199](../../src/features/site/LandingScreen.tsx#L199), [245](../../src/features/site/LandingScreen.tsx#L245), [254](../../src/features/site/LandingScreen.tsx#L254), [263](../../src/features/site/LandingScreen.tsx#L263), [273](../../src/features/site/LandingScreen.tsx#L273), [278](../../src/features/site/LandingScreen.tsx#L278), [287](../../src/features/site/LandingScreen.tsx#L287), [302](../../src/features/site/LandingScreen.tsx#L302)
+  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [58](../../src/features/site/LandingScreen.tsx#L58), [82](../../src/features/site/LandingScreen.tsx#L82), [95](../../src/features/site/LandingScreen.tsx#L95), [117](../../src/features/site/LandingScreen.tsx#L117), [136](../../src/features/site/LandingScreen.tsx#L136), [156](../../src/features/site/LandingScreen.tsx#L156), [166](../../src/features/site/LandingScreen.tsx#L166), [185](../../src/features/site/LandingScreen.tsx#L185), [197](../../src/features/site/LandingScreen.tsx#L197), [243](../../src/features/site/LandingScreen.tsx#L243), [252](../../src/features/site/LandingScreen.tsx#L252), [261](../../src/features/site/LandingScreen.tsx#L261), [271](../../src/features/site/LandingScreen.tsx#L271), [276](../../src/features/site/LandingScreen.tsx#L276), [285](../../src/features/site/LandingScreen.tsx#L285), [300](../../src/features/site/LandingScreen.tsx#L300)
   - [src/features/site/LegalScreen.tsx](../../src/features/site/LegalScreen.tsx) lines [30](../../src/features/site/LegalScreen.tsx#L30), [85](../../src/features/site/LegalScreen.tsx#L85)
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [224](../../src/features/site/PricingScreen.tsx#L224), [234](../../src/features/site/PricingScreen.tsx#L234), [235](../../src/features/site/PricingScreen.tsx#L235), [243](../../src/features/site/PricingScreen.tsx#L243), [245](../../src/features/site/PricingScreen.tsx#L245), [260](../../src/features/site/PricingScreen.tsx#L260), [263](../../src/features/site/PricingScreen.tsx#L263), [272](../../src/features/site/PricingScreen.tsx#L272)
-  - [src/features/site/SiteChrome.tsx](../../src/features/site/SiteChrome.tsx) lines [65](../../src/features/site/SiteChrome.tsx#L65), [102](../../src/features/site/SiteChrome.tsx#L102), [127](../../src/features/site/SiteChrome.tsx#L127), [154](../../src/features/site/SiteChrome.tsx#L154)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [226](../../src/features/site/PricingScreen.tsx#L226), [236](../../src/features/site/PricingScreen.tsx#L236), [237](../../src/features/site/PricingScreen.tsx#L237), [245](../../src/features/site/PricingScreen.tsx#L245), [247](../../src/features/site/PricingScreen.tsx#L247), [262](../../src/features/site/PricingScreen.tsx#L262), [265](../../src/features/site/PricingScreen.tsx#L265), [274](../../src/features/site/PricingScreen.tsx#L274)
+  - [src/features/site/SiteChrome.tsx](../../src/features/site/SiteChrome.tsx) lines [62](../../src/features/site/SiteChrome.tsx#L62), [99](../../src/features/site/SiteChrome.tsx#L99), [124](../../src/features/site/SiteChrome.tsx#L124), [151](../../src/features/site/SiteChrome.tsx#L151)
 
 #### `Band` — component · [line 18](../../src/features/site/parts.tsx#L18)
 
@@ -339,8 +339,8 @@ Canvas .band: a full-width section, 72 above and below (48 on phones).
 - **Returns:** `JSX.Element`
 - **Used in** 3 files, 20 places:
   - [src/features/site/FeaturesScreen.tsx](../../src/features/site/FeaturesScreen.tsx) lines [74](../../src/features/site/FeaturesScreen.tsx#L74), [91](../../src/features/site/FeaturesScreen.tsx#L91)
-  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [94](../../src/features/site/LandingScreen.tsx#L94), [118](../../src/features/site/LandingScreen.tsx#L118), [135](../../src/features/site/LandingScreen.tsx#L135), [157](../../src/features/site/LandingScreen.tsx#L157), [165](../../src/features/site/LandingScreen.tsx#L165), [188](../../src/features/site/LandingScreen.tsx#L188), [198](../../src/features/site/LandingScreen.tsx#L198), [246](../../src/features/site/LandingScreen.tsx#L246), [253](../../src/features/site/LandingScreen.tsx#L253), [264](../../src/features/site/LandingScreen.tsx#L264), [272](../../src/features/site/LandingScreen.tsx#L272), [279](../../src/features/site/LandingScreen.tsx#L279), [286](../../src/features/site/LandingScreen.tsx#L286), [303](../../src/features/site/LandingScreen.tsx#L303)
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [244](../../src/features/site/PricingScreen.tsx#L244), [261](../../src/features/site/PricingScreen.tsx#L261), [262](../../src/features/site/PricingScreen.tsx#L262), [273](../../src/features/site/PricingScreen.tsx#L273)
+  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [94](../../src/features/site/LandingScreen.tsx#L94), [118](../../src/features/site/LandingScreen.tsx#L118), [135](../../src/features/site/LandingScreen.tsx#L135), [157](../../src/features/site/LandingScreen.tsx#L157), [165](../../src/features/site/LandingScreen.tsx#L165), [186](../../src/features/site/LandingScreen.tsx#L186), [196](../../src/features/site/LandingScreen.tsx#L196), [244](../../src/features/site/LandingScreen.tsx#L244), [251](../../src/features/site/LandingScreen.tsx#L251), [262](../../src/features/site/LandingScreen.tsx#L262), [270](../../src/features/site/LandingScreen.tsx#L270), [277](../../src/features/site/LandingScreen.tsx#L277), [284](../../src/features/site/LandingScreen.tsx#L284), [301](../../src/features/site/LandingScreen.tsx#L301)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [246](../../src/features/site/PricingScreen.tsx#L246), [263](../../src/features/site/PricingScreen.tsx#L263), [264](../../src/features/site/PricingScreen.tsx#L264), [275](../../src/features/site/PricingScreen.tsx#L275)
 
 #### `Kicker` — component · [line 40](../../src/features/site/parts.tsx#L40)
 
@@ -354,8 +354,8 @@ Canvas .kicker: small yellow-brown capitals above a heading.
 - **Used in** 4 files, 8 places:
   - [src/features/site/DemoContactScreens.tsx](../../src/features/site/DemoContactScreens.tsx) lines [32](../../src/features/site/DemoContactScreens.tsx#L32), [77](../../src/features/site/DemoContactScreens.tsx#L77)
   - [src/features/site/FeaturesScreen.tsx](../../src/features/site/FeaturesScreen.tsx) lines [61](../../src/features/site/FeaturesScreen.tsx#L61)
-  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [47](../../src/features/site/LandingScreen.tsx#L47), [62](../../src/features/site/LandingScreen.tsx#L62), [203](../../src/features/site/LandingScreen.tsx#L203), [255](../../src/features/site/LandingScreen.tsx#L255)
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [225](../../src/features/site/PricingScreen.tsx#L225)
+  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [47](../../src/features/site/LandingScreen.tsx#L47), [62](../../src/features/site/LandingScreen.tsx#L62), [201](../../src/features/site/LandingScreen.tsx#L201), [253](../../src/features/site/LandingScreen.tsx#L253)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [227](../../src/features/site/PricingScreen.tsx#L227)
 
 #### `PageTitle` — component · [line 49](../../src/features/site/parts.tsx#L49)
 
@@ -371,7 +371,7 @@ Canvas .big: the page's main heading.
   - [src/features/site/DemoContactScreens.tsx](../../src/features/site/DemoContactScreens.tsx) lines [33](../../src/features/site/DemoContactScreens.tsx#L33), [78](../../src/features/site/DemoContactScreens.tsx#L78)
   - [src/features/site/FeaturesScreen.tsx](../../src/features/site/FeaturesScreen.tsx) lines [62](../../src/features/site/FeaturesScreen.tsx#L62)
   - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [63](../../src/features/site/LandingScreen.tsx#L63)
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [226](../../src/features/site/PricingScreen.tsx#L226)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [228](../../src/features/site/PricingScreen.tsx#L228)
 
 #### `SectionTitle` — component · [line 67](../../src/features/site/parts.tsx#L67)
 
@@ -381,14 +381,14 @@ Canvas .h2s: a section heading.
 |---|---|---|---|
 | `children` | `string` | yes |  |
 | `center` | `boolean \| undefined` | no |  |
-| `inverse` | `boolean \| undefined` | no |  |
+| `onInk` | `boolean \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
 - **Used in** 4 files, 10 places:
   - [src/features/site/FeaturesScreen.tsx](../../src/features/site/FeaturesScreen.tsx) lines [78](../../src/features/site/FeaturesScreen.tsx#L78)
-  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [48](../../src/features/site/LandingScreen.tsx#L48), [204](../../src/features/site/LandingScreen.tsx#L204), [256](../../src/features/site/LandingScreen.tsx#L256), [274](../../src/features/site/LandingScreen.tsx#L274), [288](../../src/features/site/LandingScreen.tsx#L288), [290](../../src/features/site/LandingScreen.tsx#L290)
+  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [48](../../src/features/site/LandingScreen.tsx#L48), [202](../../src/features/site/LandingScreen.tsx#L202), [254](../../src/features/site/LandingScreen.tsx#L254), [272](../../src/features/site/LandingScreen.tsx#L272), [286](../../src/features/site/LandingScreen.tsx#L286), [288](../../src/features/site/LandingScreen.tsx#L288)
   - [src/features/site/LegalScreen.tsx](../../src/features/site/LegalScreen.tsx) lines [65](../../src/features/site/LegalScreen.tsx#L65)
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [246](../../src/features/site/PricingScreen.tsx#L246), [264](../../src/features/site/PricingScreen.tsx#L264)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [248](../../src/features/site/PricingScreen.tsx#L248), [266](../../src/features/site/PricingScreen.tsx#L266)
 
 #### `Lead` — component · [line 94](../../src/features/site/parts.tsx#L94)
 
@@ -398,14 +398,14 @@ Canvas .lead: the larger paragraph under a heading.
 |---|---|---|---|
 | `children` | `string` | yes |  |
 | `center` | `boolean \| undefined` | no |  |
-| `inverse` | `boolean \| undefined` | no |  |
+| `onInk` | `boolean \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
 - **Used in** 4 files, 10 places:
   - [src/features/site/DemoContactScreens.tsx](../../src/features/site/DemoContactScreens.tsx) lines [34](../../src/features/site/DemoContactScreens.tsx#L34), [79](../../src/features/site/DemoContactScreens.tsx#L79)
   - [src/features/site/FeaturesScreen.tsx](../../src/features/site/FeaturesScreen.tsx) lines [63](../../src/features/site/FeaturesScreen.tsx#L63)
-  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [49](../../src/features/site/LandingScreen.tsx#L49), [64](../../src/features/site/LandingScreen.tsx#L64), [205](../../src/features/site/LandingScreen.tsx#L205), [258](../../src/features/site/LandingScreen.tsx#L258), [291](../../src/features/site/LandingScreen.tsx#L291), [293](../../src/features/site/LandingScreen.tsx#L293)
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [228](../../src/features/site/PricingScreen.tsx#L228)
+  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [49](../../src/features/site/LandingScreen.tsx#L49), [64](../../src/features/site/LandingScreen.tsx#L64), [203](../../src/features/site/LandingScreen.tsx#L203), [256](../../src/features/site/LandingScreen.tsx#L256), [289](../../src/features/site/LandingScreen.tsx#L289), [291](../../src/features/site/LandingScreen.tsx#L291)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [230](../../src/features/site/PricingScreen.tsx#L230)
 
 #### `SiteCard` — component · [line 114](../../src/features/site/parts.tsx#L114)
 
@@ -422,10 +422,10 @@ Canvas .fcard: white card, radius 20, 22 padding.
 - **Used in** 6 files, 22 places:
   - [src/features/site/DemoContactScreens.tsx](../../src/features/site/DemoContactScreens.tsx) lines [80](../../src/features/site/DemoContactScreens.tsx#L80), [99](../../src/features/site/DemoContactScreens.tsx#L99)
   - [src/features/site/FeaturesScreen.tsx](../../src/features/site/FeaturesScreen.tsx) lines [83](../../src/features/site/FeaturesScreen.tsx#L83), [86](../../src/features/site/FeaturesScreen.tsx#L86)
-  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [100](../../src/features/site/LandingScreen.tsx#L100), [113](../../src/features/site/LandingScreen.tsx#L113), [171](../../src/features/site/LandingScreen.tsx#L171), [183](../../src/features/site/LandingScreen.tsx#L183), [213](../../src/features/site/LandingScreen.tsx#L213), [241](../../src/features/site/LandingScreen.tsx#L241)
+  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [100](../../src/features/site/LandingScreen.tsx#L100), [113](../../src/features/site/LandingScreen.tsx#L113), [171](../../src/features/site/LandingScreen.tsx#L171), [181](../../src/features/site/LandingScreen.tsx#L181), [211](../../src/features/site/LandingScreen.tsx#L211), [239](../../src/features/site/LandingScreen.tsx#L239)
   - [src/features/site/LeadForms.tsx](../../src/features/site/LeadForms.tsx) lines [120](../../src/features/site/LeadForms.tsx#L120), [204](../../src/features/site/LeadForms.tsx#L204), [230](../../src/features/site/LeadForms.tsx#L230), [301](../../src/features/site/LeadForms.tsx#L301)
   - [src/features/site/LegalScreen.tsx](../../src/features/site/LegalScreen.tsx) lines [33](../../src/features/site/LegalScreen.tsx#L33), [62](../../src/features/site/LegalScreen.tsx#L62)
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [85](../../src/features/site/PricingScreen.tsx#L85), [146](../../src/features/site/PricingScreen.tsx#L146), [179](../../src/features/site/PricingScreen.tsx#L179), [213](../../src/features/site/PricingScreen.tsx#L213), [248](../../src/features/site/PricingScreen.tsx#L248), [259](../../src/features/site/PricingScreen.tsx#L259)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [85](../../src/features/site/PricingScreen.tsx#L85), [148](../../src/features/site/PricingScreen.tsx#L148), [181](../../src/features/site/PricingScreen.tsx#L181), [215](../../src/features/site/PricingScreen.tsx#L215), [250](../../src/features/site/PricingScreen.tsx#L250), [261](../../src/features/site/PricingScreen.tsx#L261)
 
 #### `Columns` — component · [line 146](../../src/features/site/parts.tsx#L146)
 
@@ -442,8 +442,8 @@ Canvas .cols / .cols2: repeat(auto-fit, minmax(N, 1fr)) as wrapping columns that
 - **Used in** 4 files, 16 places:
   - [src/features/site/DemoContactScreens.tsx](../../src/features/site/DemoContactScreens.tsx) lines [17](../../src/features/site/DemoContactScreens.tsx#L17), [20](../../src/features/site/DemoContactScreens.tsx#L20)
   - [src/features/site/FeaturesScreen.tsx](../../src/features/site/FeaturesScreen.tsx) lines [80](../../src/features/site/FeaturesScreen.tsx#L80), [89](../../src/features/site/FeaturesScreen.tsx#L89)
-  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [59](../../src/features/site/LandingScreen.tsx#L59), [81](../../src/features/site/LandingScreen.tsx#L81), [97](../../src/features/site/LandingScreen.tsx#L97), [116](../../src/features/site/LandingScreen.tsx#L116), [142](../../src/features/site/LandingScreen.tsx#L142), [152](../../src/features/site/LandingScreen.tsx#L152), [168](../../src/features/site/LandingScreen.tsx#L168), [186](../../src/features/site/LandingScreen.tsx#L186), [200](../../src/features/site/LandingScreen.tsx#L200), [244](../../src/features/site/LandingScreen.tsx#L244)
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [236](../../src/features/site/PricingScreen.tsx#L236), [242](../../src/features/site/PricingScreen.tsx#L242)
+  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [59](../../src/features/site/LandingScreen.tsx#L59), [81](../../src/features/site/LandingScreen.tsx#L81), [97](../../src/features/site/LandingScreen.tsx#L97), [116](../../src/features/site/LandingScreen.tsx#L116), [142](../../src/features/site/LandingScreen.tsx#L142), [152](../../src/features/site/LandingScreen.tsx#L152), [168](../../src/features/site/LandingScreen.tsx#L168), [184](../../src/features/site/LandingScreen.tsx#L184), [198](../../src/features/site/LandingScreen.tsx#L198), [242](../../src/features/site/LandingScreen.tsx#L242)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [238](../../src/features/site/PricingScreen.tsx#L238), [244](../../src/features/site/PricingScreen.tsx#L244)
 
 #### `Column` — component · [line 172](../../src/features/site/parts.tsx#L172)
 
@@ -458,8 +458,8 @@ One column inside `Columns`.
 - **Used in** 4 files, 20 places:
   - [src/features/site/DemoContactScreens.tsx](../../src/features/site/DemoContactScreens.tsx) lines [18](../../src/features/site/DemoContactScreens.tsx#L18), [19](../../src/features/site/DemoContactScreens.tsx#L19)
   - [src/features/site/FeaturesScreen.tsx](../../src/features/site/FeaturesScreen.tsx) lines [82](../../src/features/site/FeaturesScreen.tsx#L82), [87](../../src/features/site/FeaturesScreen.tsx#L87)
-  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [60](../../src/features/site/LandingScreen.tsx#L60), [77](../../src/features/site/LandingScreen.tsx#L77), [78](../../src/features/site/LandingScreen.tsx#L78), [80](../../src/features/site/LandingScreen.tsx#L80), [99](../../src/features/site/LandingScreen.tsx#L99), [114](../../src/features/site/LandingScreen.tsx#L114), [144](../../src/features/site/LandingScreen.tsx#L144), [150](../../src/features/site/LandingScreen.tsx#L150), [170](../../src/features/site/LandingScreen.tsx#L170), [184](../../src/features/site/LandingScreen.tsx#L184), [201](../../src/features/site/LandingScreen.tsx#L201), [210](../../src/features/site/LandingScreen.tsx#L210), [211](../../src/features/site/LandingScreen.tsx#L211), [243](../../src/features/site/LandingScreen.tsx#L243)
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [238](../../src/features/site/PricingScreen.tsx#L238), [240](../../src/features/site/PricingScreen.tsx#L240)
+  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [60](../../src/features/site/LandingScreen.tsx#L60), [77](../../src/features/site/LandingScreen.tsx#L77), [78](../../src/features/site/LandingScreen.tsx#L78), [80](../../src/features/site/LandingScreen.tsx#L80), [99](../../src/features/site/LandingScreen.tsx#L99), [114](../../src/features/site/LandingScreen.tsx#L114), [144](../../src/features/site/LandingScreen.tsx#L144), [150](../../src/features/site/LandingScreen.tsx#L150), [170](../../src/features/site/LandingScreen.tsx#L170), [182](../../src/features/site/LandingScreen.tsx#L182), [199](../../src/features/site/LandingScreen.tsx#L199), [208](../../src/features/site/LandingScreen.tsx#L208), [209](../../src/features/site/LandingScreen.tsx#L209), [241](../../src/features/site/LandingScreen.tsx#L241)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [240](../../src/features/site/PricingScreen.tsx#L240), [242](../../src/features/site/PricingScreen.tsx#L242)
 
 #### `IconTile` — component · [line 195](../../src/features/site/parts.tsx#L195)
 
@@ -476,7 +476,7 @@ Canvas .ico: a 40 px tinted tile with an icon.
   - [src/features/site/FeaturesScreen.tsx](../../src/features/site/FeaturesScreen.tsx) lines [77](../../src/features/site/FeaturesScreen.tsx#L77)
   - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [102](../../src/features/site/LandingScreen.tsx#L102)
   - [src/features/site/LeadForms.tsx](../../src/features/site/LeadForms.tsx) lines [80](../../src/features/site/LeadForms.tsx#L80)
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [249](../../src/features/site/PricingScreen.tsx#L249)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [251](../../src/features/site/PricingScreen.tsx#L251)
 
 #### `Tick` — component · [line 210](../../src/features/site/parts.tsx#L210)
 
@@ -485,13 +485,13 @@ Canvas .tick: a green check and a line of text.
 | Prop | Type | Required | Notes |
 |---|---|---|---|
 | `children` | `string` | yes |  |
-| `inverse` | `boolean \| undefined` | no |  |
+| `onInk` | `boolean \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
 - **Used in** 3 files, 7 places:
   - [src/features/site/DemoContactScreens.tsx](../../src/features/site/DemoContactScreens.tsx) lines [35](../../src/features/site/DemoContactScreens.tsx#L35), [36](../../src/features/site/DemoContactScreens.tsx#L36), [37](../../src/features/site/DemoContactScreens.tsx#L37)
-  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [206](../../src/features/site/LandingScreen.tsx#L206), [207](../../src/features/site/LandingScreen.tsx#L207), [208](../../src/features/site/LandingScreen.tsx#L208)
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [143](../../src/features/site/PricingScreen.tsx#L143)
+  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [204](../../src/features/site/LandingScreen.tsx#L204), [205](../../src/features/site/LandingScreen.tsx#L205), [206](../../src/features/site/LandingScreen.tsx#L206)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [145](../../src/features/site/PricingScreen.tsx#L145)
 
 #### `FaqItem` — component · [line 224](../../src/features/site/parts.tsx#L224)
 
@@ -504,8 +504,8 @@ Canvas <details class="fcard">: a question that opens to its answer.
 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
-  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [276](../../src/features/site/LandingScreen.tsx#L276)
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [266](../../src/features/site/PricingScreen.tsx#L266)
+  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [274](../../src/features/site/LandingScreen.tsx#L274)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [268](../../src/features/site/PricingScreen.tsx#L268)
 
 #### `FeatureCard` — component · [line 249](../../src/features/site/parts.tsx#L249)
 
@@ -577,7 +577,7 @@ A compare-table cell for the limit rows, from the plan row; the placeholder cell
 
 - **Returns:** `CompareCell`
 - **Used in** 1 file, 1 place:
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [206](../../src/features/site/PricingScreen.tsx#L206)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [208](../../src/features/site/PricingScreen.tsx#L208)
 
 ### src/features/site/plans.ts
 
@@ -612,7 +612,7 @@ A compare-table cell for the limit rows, from the plan row; the placeholder cell
 
 - **Type:** `Plan[]`
 - **Used in** 1 file, 4 places:
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [176](../../src/features/site/PricingScreen.tsx#L176), [206](../../src/features/site/PricingScreen.tsx#L206), [221](../../src/features/site/PricingScreen.tsx#L221), [237](../../src/features/site/PricingScreen.tsx#L237)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [178](../../src/features/site/PricingScreen.tsx#L178), [208](../../src/features/site/PricingScreen.tsx#L208), [223](../../src/features/site/PricingScreen.tsx#L223), [239](../../src/features/site/PricingScreen.tsx#L239)
 
 #### `CompareCell` — type · [line 66](../../src/features/site/plans.ts#L66)
 
@@ -623,7 +623,7 @@ A cell of the compare table: a word key, plain text, or included / not.
 | `kind` | `"text" \| "no" \| "word" \| "yes"` | yes |  |
 
 - **Used in** 2 files, 3 places:
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [150](../../src/features/site/PricingScreen.tsx#L150)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [152](../../src/features/site/PricingScreen.tsx#L152)
   - [src/features/site/planFacts.ts](../../src/features/site/planFacts.ts) lines [64](../../src/features/site/planFacts.ts#L64), [67](../../src/features/site/planFacts.ts#L67)
 
 #### `CompareRowKey` — type · [line 89](../../src/features/site/plans.ts#L89)
@@ -638,11 +638,11 @@ Rows of the compare table, in plan order (starter, growth, pro, enterprise).
 
 - **Type:** `{ key: CompareRowKey; cells: [CompareCell, CompareCell, CompareCell, CompareCell]; }[]`
 - **Used in** 1 file, 1 place:
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [195](../../src/features/site/PricingScreen.tsx#L195)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [197](../../src/features/site/PricingScreen.tsx#L197)
 
 ### src/features/site/PricingScreen.tsx
 
-[src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) · 277 lines
+[src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) · 279 lines
 
 **Imports**
 
@@ -665,7 +665,7 @@ Rows of the compare table, in plan order (starter, growth, pro, enterprise).
 
 **Exports**
 
-#### `PricingScreen` — component · [line 217](../../src/features/site/PricingScreen.tsx#L217)
+#### `PricingScreen` — component · [line 219](../../src/features/site/PricingScreen.tsx#L219)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -683,17 +683,17 @@ Rows of the compare table, in plan order (starter, growth, pro, enterprise).
 - **Type:** `{ readonly home: "/"; readonly features: "/features"; readonly pricing: "/pricing"; readonly demo: "/demo"; readonly contact: "/contact"; readonly terms: "/ter…`
 - **Used in** 6 files, 29 places:
   - [src/features/site/FeaturesScreen.tsx](../../src/features/site/FeaturesScreen.tsx) lines [65](../../src/features/site/FeaturesScreen.tsx#L65), [68](../../src/features/site/FeaturesScreen.tsx#L68)
-  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [66](../../src/features/site/LandingScreen.tsx#L66), [69](../../src/features/site/LandingScreen.tsx#L69), [153](../../src/features/site/LandingScreen.tsx#L153), [260](../../src/features/site/LandingScreen.tsx#L260), [295](../../src/features/site/LandingScreen.tsx#L295), [298](../../src/features/site/LandingScreen.tsx#L298)
+  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [66](../../src/features/site/LandingScreen.tsx#L66), [69](../../src/features/site/LandingScreen.tsx#L69), [153](../../src/features/site/LandingScreen.tsx#L153), [258](../../src/features/site/LandingScreen.tsx#L258), [293](../../src/features/site/LandingScreen.tsx#L293), [296](../../src/features/site/LandingScreen.tsx#L296)
   - [src/features/site/LeadForms.tsx](../../src/features/site/LeadForms.tsx) lines [86](../../src/features/site/LeadForms.tsx#L86)
   - [src/features/site/LegalScreen.tsx](../../src/features/site/LegalScreen.tsx) lines [46](../../src/features/site/LegalScreen.tsx#L46)
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [129](../../src/features/site/PricingScreen.tsx#L129), [133](../../src/features/site/PricingScreen.tsx#L133), [256](../../src/features/site/PricingScreen.tsx#L256)
-  - [src/features/site/SiteChrome.tsx](../../src/features/site/SiteChrome.tsx) lines [20](../../src/features/site/SiteChrome.tsx#L20), [80](../../src/features/site/SiteChrome.tsx#L80), [85](../../src/features/site/SiteChrome.tsx#L85), [89](../../src/features/site/SiteChrome.tsx#L89), [91](../../src/features/site/SiteChrome.tsx#L91), [95](../../src/features/site/SiteChrome.tsx#L95), [98](../../src/features/site/SiteChrome.tsx#L98), [136](../../src/features/site/SiteChrome.tsx#L136), [137](../../src/features/site/SiteChrome.tsx#L137), [138](../../src/features/site/SiteChrome.tsx#L138), [139](../../src/features/site/SiteChrome.tsx#L139), [142](../../src/features/site/SiteChrome.tsx#L142), [143](../../src/features/site/SiteChrome.tsx#L143), [146](../../src/features/site/SiteChrome.tsx#L146), [147](../../src/features/site/SiteChrome.tsx#L147), [148](../../src/features/site/SiteChrome.tsx#L148)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [131](../../src/features/site/PricingScreen.tsx#L131), [135](../../src/features/site/PricingScreen.tsx#L135), [258](../../src/features/site/PricingScreen.tsx#L258)
+  - [src/features/site/SiteChrome.tsx](../../src/features/site/SiteChrome.tsx) lines [20](../../src/features/site/SiteChrome.tsx#L20), [77](../../src/features/site/SiteChrome.tsx#L77), [82](../../src/features/site/SiteChrome.tsx#L82), [86](../../src/features/site/SiteChrome.tsx#L86), [88](../../src/features/site/SiteChrome.tsx#L88), [92](../../src/features/site/SiteChrome.tsx#L92), [95](../../src/features/site/SiteChrome.tsx#L95), [133](../../src/features/site/SiteChrome.tsx#L133), [134](../../src/features/site/SiteChrome.tsx#L134), [135](../../src/features/site/SiteChrome.tsx#L135), [136](../../src/features/site/SiteChrome.tsx#L136), [139](../../src/features/site/SiteChrome.tsx#L139), [140](../../src/features/site/SiteChrome.tsx#L140), [143](../../src/features/site/SiteChrome.tsx#L143), [144](../../src/features/site/SiteChrome.tsx#L144), [145](../../src/features/site/SiteChrome.tsx#L145)
 
 #### `SitePage` — type · [line 16](../../src/features/site/routes.ts#L16)
 
 - **Type:** `SitePage`
 - **Used in** 2 files, 2 places:
-  - [src/features/site/SiteChrome.tsx](../../src/features/site/SiteChrome.tsx) lines [61](../../src/features/site/SiteChrome.tsx#L61)
+  - [src/features/site/SiteChrome.tsx](../../src/features/site/SiteChrome.tsx) lines [58](../../src/features/site/SiteChrome.tsx#L58)
   - [src/features/site/SitePage.tsx](../../src/features/site/SitePage.tsx) lines [8](../../src/features/site/SitePage.tsx#L8)
 
 #### `LegalTab` — type · [line 18](../../src/features/site/routes.ts#L18)
@@ -741,7 +741,7 @@ On the web the product's own address shows the website; a centre's own address (
 
 ### src/features/site/SiteChrome.tsx
 
-[src/features/site/SiteChrome.tsx](../../src/features/site/SiteChrome.tsx) · 158 lines
+[src/features/site/SiteChrome.tsx](../../src/features/site/SiteChrome.tsx) · 155 lines
 
 **Imports**
 
@@ -766,12 +766,12 @@ Canvas .logo: ink tile with a yellow cap, brand name in 800.
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
-| `inverse` | `boolean \| undefined` | no |  |
+| `onInk` | `boolean \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `SiteHeader` — component · [line 61](../../src/features/site/SiteChrome.tsx#L61)
+#### `SiteHeader` — component · [line 58](../../src/features/site/SiteChrome.tsx#L58)
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
@@ -781,7 +781,7 @@ Canvas .logo: ink tile with a yellow cap, brand name in 800.
 - **Used in** 1 file, 1 place:
   - [src/features/site/SitePage.tsx](../../src/features/site/SitePage.tsx) lines [11](../../src/features/site/SitePage.tsx#L11)
 
-#### `SiteFooter` — component · [line 123](../../src/features/site/SiteChrome.tsx#L123)
+#### `SiteFooter` — component · [line 120](../../src/features/site/SiteChrome.tsx#L120)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -816,7 +816,7 @@ A website page: header, the page's sections, footer, all scrolling.
 - **Used in** 5 files, 12 places:
   - [src/features/site/DemoContactScreens.tsx](../../src/features/site/DemoContactScreens.tsx) lines [28](../../src/features/site/DemoContactScreens.tsx#L28), [42](../../src/features/site/DemoContactScreens.tsx#L42), [73](../../src/features/site/DemoContactScreens.tsx#L73), [107](../../src/features/site/DemoContactScreens.tsx#L107)
   - [src/features/site/FeaturesScreen.tsx](../../src/features/site/FeaturesScreen.tsx) lines [59](../../src/features/site/FeaturesScreen.tsx#L59), [93](../../src/features/site/FeaturesScreen.tsx#L93)
-  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [309](../../src/features/site/LandingScreen.tsx#L309), [318](../../src/features/site/LandingScreen.tsx#L318)
+  - [src/features/site/LandingScreen.tsx](../../src/features/site/LandingScreen.tsx) lines [307](../../src/features/site/LandingScreen.tsx#L307), [316](../../src/features/site/LandingScreen.tsx#L316)
   - [src/features/site/LegalScreen.tsx](../../src/features/site/LegalScreen.tsx) lines [29](../../src/features/site/LegalScreen.tsx#L29), [86](../../src/features/site/LegalScreen.tsx#L86)
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [223](../../src/features/site/PricingScreen.tsx#L223), [274](../../src/features/site/PricingScreen.tsx#L274)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [225](../../src/features/site/PricingScreen.tsx#L225), [276](../../src/features/site/PricingScreen.tsx#L276)
 

@@ -124,7 +124,7 @@ export function StaffStep({ setup }: { setup: CentreSetup }) {
 
   return (
     <View className="gap-3">
-      <Text tone="muted" className="text-[15px] leading-[22px]">
+      <Text tone="muted" className="text-body">
         {t('onboarding.staff.intro')}
       </Text>
       {added.length > 0 ? (
@@ -151,7 +151,7 @@ export function StaffStep({ setup }: { setup: CentreSetup }) {
                 </View>
               </View>
               <View className="gap-1 rounded-lg bg-accent-soft p-3">
-                <Text className="font-bold text-[14px] leading-[18px]">
+                <Text className="font-bold text-label">
                   {t('onboarding.staff.credentials', { name: person.name })}
                 </Text>
                 <Text mono>

@@ -27,14 +27,11 @@ export function Chip({
       className={cn(
         'h-9 flex-row items-center rounded-full border px-3.5',
         selected
-          ? 'border-ink bg-inverse'
+          ? 'border-ink bg-ink'
           : 'border-strong bg-surface hover:bg-subtle active:bg-subtle',
       )}
     >
-      <Text
-        tone={selected ? 'onInverse' : 'secondary'}
-        className="font-semibold text-[14px] leading-[18px]"
-      >
+      <Text tone={selected ? 'onInk' : 'secondary'} className="font-semibold text-label">
         {label}
       </Text>
     </Pressable>
@@ -58,7 +55,7 @@ export function ChipGroup<T extends string>({
   const picked = (v: T) => (Array.isArray(value) ? value.includes(v) : value === v);
   return (
     <View className="gap-1.5" accessibilityRole="radiogroup" accessibilityLabel={label}>
-      <Text tone="secondary" className="font-semibold text-[14px] leading-[18px]">
+      <Text tone="secondary" className="font-semibold text-label">
         {label}
       </Text>
       <View className="flex-row flex-wrap gap-2">

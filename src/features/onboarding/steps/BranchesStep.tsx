@@ -81,7 +81,7 @@ function BranchList({ setup, initial }: { setup: CentreSetup; initial: Row[] }) 
 
   return (
     <View className="gap-3">
-      <Text tone="muted" className="text-[15px] leading-[22px]">
+      <Text tone="muted" className="text-body">
         {t('onboarding.branches.intro')}
       </Text>
       <View className="overflow-hidden rounded-card border border-default bg-surface">

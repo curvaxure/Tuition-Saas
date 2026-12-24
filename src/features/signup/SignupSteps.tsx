@@ -23,11 +23,11 @@ function StepHead({ n, title, lead }: { n?: number; title: string; lead?: string
           {t('signup.step', { n })}
         </Text>
       ) : null}
-      <Text accessibilityRole="header" className="font-bold text-display tracking-display">
+      <Text variant="display" accessibilityRole="header" className="font-bold tracking-display">
         {title}
       </Text>
       {lead ? (
-        <Text tone="muted" className="text-[15px] leading-[22px]">
+        <Text tone="muted" className="text-body">
           {lead}
         </Text>
       ) : null}
@@ -40,7 +40,7 @@ export function FieldProblem({ children }: { children: string }) {
   return (
     <View accessibilityRole="alert" className="flex-row items-center gap-1.5">
       <Icon icon={TriangleAlert} size={16} tone="error" />
-      <Text tone="error" className="font-semibold text-[14px] leading-[18px]">
+      <Text tone="error" className="font-semibold text-label">
         {children}
       </Text>
     </View>
@@ -148,7 +148,7 @@ export function CodeStep({
     <View className="gap-4">
       <StepHead n={2} title={t('signup.codeTitle')} lead={t('signup.codeLead', { email })} />
       <View className="gap-1.5">
-        <Text tone="secondary" className="font-semibold text-[14px] leading-[18px]">
+        <Text tone="secondary" className="font-semibold text-label">
           {t('signup.code')}
         </Text>
         <TextInput
@@ -291,16 +291,17 @@ export function DoneStep({
   const address = `${code}.${getClientConfig().appDomain}`;
   return (
     <View className="items-center gap-4 pt-6" accessibilityLiveRegion="polite">
-      <View className="h-[72px] w-[72px] items-center justify-center rounded-sheet bg-success-soft">
+      <View className="h-18 w-18 items-center justify-center rounded-sheet bg-success-soft">
         <Check size={32} strokeWidth={2} color={colors['--state-success']} />
       </View>
       <Text
+        variant="display"
         accessibilityRole="header"
-        className="text-center font-bold text-display tracking-display"
+        className="text-center font-bold tracking-display"
       >
         {t('signup.doneTitle')}
       </Text>
-      <Text tone="muted" className="text-center text-[15px] leading-[22px]">
+      <Text tone="muted" className="text-center text-body">
         {t('signup.doneLead')}
       </Text>
       <View className="w-full gap-1.5 rounded-card bg-accent-soft p-4">

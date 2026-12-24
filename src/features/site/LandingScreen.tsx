@@ -55,7 +55,7 @@ function Hero() {
   const { t } = useTranslation();
   const phone = useBreakpoint() === 'phone';
   return (
-    <Wrap className={phone ? 'pb-12 pt-8' : 'pb-[72px] pt-12'}>
+    <Wrap className={phone ? 'pb-12 pt-8' : 'pb-18 pt-12'}>
       <Columns min={340} gap={32} align="center">
         <Column min={340}>
           <View className="gap-5">
@@ -101,7 +101,7 @@ function WhoItIsFor() {
                 <View className="self-start">
                   <IconTile icon={card.icon} tone="y" />
                 </View>
-                <Text className="font-bold text-[20px] leading-[26px]">
+                <Text variant="title" className="font-bold">
                   {t(`site.home.who.${card.title}`)}
                 </Text>
                 <Text tone="secondary" className="text-site-body">
@@ -150,7 +150,7 @@ function Everything() {
             </Column>
           ))}
         </Columns>
-        <Link href={SITE_ROUTES.features} className="font-semibold text-[14px] text-accent">
+        <Link href={SITE_ROUTES.features} className="font-semibold text-label text-accent">
           {t('site.home.everything.seeAll')}
         </Link>
       </Wrap>
@@ -170,13 +170,11 @@ function HowItWorks() {
             <Column key={step}>
               <SiteCard className="h-full">
                 <View className="h-10 w-10 items-center justify-center rounded-full bg-accent">
-                  <Text tone="onAccent" className="font-bold text-[18px] leading-[24px]">
+                  <Text tone="onAccent" className="font-bold text-site-title">
                     {String(i + 1)}
                   </Text>
                 </View>
-                <Text className="font-bold text-[18px] leading-[24px]">
-                  {t(`site.home.how.${step}`)}
-                </Text>
+                <Text className="font-bold text-site-title">{t(`site.home.how.${step}`)}</Text>
                 <Text tone="secondary" className="text-site-body">
                   {t(`site.home.how.${step}Text`)}
                 </Text>
@@ -254,7 +252,7 @@ function PricingTeaser() {
       <Wrap className="items-center gap-5">
         <Kicker>{t('site.home.pricing.kicker')}</Kicker>
         <SectionTitle center>{t('site.home.pricing.title')}</SectionTitle>
-        <View className="max-w-[640px]">
+        <View className="max-w-site-copy">
           <Lead center>{t('site.home.pricing.lead')}</Lead>
         </View>
         <Link href={SITE_ROUTES.pricing} asChild>
@@ -284,11 +282,11 @@ function FinalCta() {
   const { t } = useTranslation();
   return (
     <Band tone="ink">
-      <Wrap className="items-center gap-[18px]">
-        <SectionTitle center inverse>
+      <Wrap className="items-center gap-5">
+        <SectionTitle center onInk>
           {t('site.home.final.title')}
         </SectionTitle>
-        <Lead center inverse>
+        <Lead center onInk>
           {t('site.home.final.lead')}
         </Lead>
         <View className="flex-row flex-wrap justify-center gap-2">
@@ -296,7 +294,7 @@ function FinalCta() {
             <Button label={t('site.home.final.trial')} size="lg" />
           </Link>
           <Link href={SITE_ROUTES.demo} asChild>
-            <Button label={t('site.home.final.demo')} size="lg" variant="inverseOutline" />
+            <Button label={t('site.home.final.demo')} size="lg" variant="inkOutline" />
           </Link>
         </View>
       </Wrap>

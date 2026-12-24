@@ -13,7 +13,7 @@ import { SitePage } from './SitePage';
 function TwoColumns({ left, right }: { left: React.ReactNode; right: React.ReactNode }) {
   const phone = useBreakpoint() === 'phone';
   return (
-    <Wrap className={phone ? 'pb-12 pt-8' : 'pb-[72px] pt-12'}>
+    <Wrap className={phone ? 'pb-12 pt-8' : 'pb-18 pt-12'}>
       <Columns min={340} gap={32} align="start">
         <Column min={340}>{left}</Column>
         <Column min={340}>{right}</Column>
@@ -73,7 +73,7 @@ export function ContactScreen() {
     <SitePage page="contact">
       <TwoColumns
         left={
-          <View className="gap-[18px]">
+          <View className="gap-5">
             <Kicker>{t('site.contact.kicker')}</Kicker>
             <PageTitle>{t('site.contact.title')}</PageTitle>
             <Lead>{t('site.contact.lead')}</Lead>

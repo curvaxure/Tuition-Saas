@@ -741,7 +741,7 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [37](../../src/features/shell/AppShell.tsx#L37)
   - [src/features/shell/MoreScreen.tsx](../../src/features/shell/MoreScreen.tsx) lines [26](../../src/features/shell/MoreScreen.tsx#L26), [44](../../src/features/shell/MoreScreen.tsx#L44)
   - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [48](../../src/features/shell/TopBar.tsx#L48)
-  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [77](../../src/features/signup/SignupScreen.tsx#L77)
+  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [74](../../src/features/signup/SignupScreen.tsx#L74)
   - [src/features/timetable/LectureDetailScreen.tsx](../../src/features/timetable/LectureDetailScreen.tsx) lines [33](../../src/features/timetable/LectureDetailScreen.tsx#L33)
   - [src/features/timetable/MyTimetableScreen.tsx](../../src/features/timetable/MyTimetableScreen.tsx) lines [13](../../src/features/timetable/MyTimetableScreen.tsx#L13)
   - [src/features/timetable/StaffTimetableScreen.tsx](../../src/features/timetable/StaffTimetableScreen.tsx) lines [25](../../src/features/timetable/StaffTimetableScreen.tsx#L25)

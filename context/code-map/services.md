@@ -1989,7 +1989,7 @@ Step 3 of sign up: makes the centre for the signed-in (email-verified) owner.
 
 - **Returns:** `Promise<{ centre_id: string; code: string; }>`
 - **Used in** 1 file, 1 place:
-  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [138](../../src/features/signup/SignupScreen.tsx#L138)
+  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [135](../../src/features/signup/SignupScreen.tsx#L135)
 
 ### src/services/contentApi.ts
 
@@ -4329,7 +4329,7 @@ Saves the choice for the signed-in person. Update first, insert when there is no
 | `firstBranchId` | `string \| null` | yes |  |
 
 - **Used in** 10 files, 13 places:
-  - [src/features/onboarding/OnboardingScreen.tsx](../../src/features/onboarding/OnboardingScreen.tsx) lines [30](../../src/features/onboarding/OnboardingScreen.tsx#L30), [60](../../src/features/onboarding/OnboardingScreen.tsx#L60), [243](../../src/features/onboarding/OnboardingScreen.tsx#L243)
+  - [src/features/onboarding/OnboardingScreen.tsx](../../src/features/onboarding/OnboardingScreen.tsx) lines [30](../../src/features/onboarding/OnboardingScreen.tsx#L30), [60](../../src/features/onboarding/OnboardingScreen.tsx#L60), [244](../../src/features/onboarding/OnboardingScreen.tsx#L244)
   - [src/features/onboarding/progress.ts](../../src/features/onboarding/progress.ts) lines [14](../../src/features/onboarding/progress.ts#L14)
   - [src/features/onboarding/steps/AcademicsStep.tsx](../../src/features/onboarding/steps/AcademicsStep.tsx) lines [23](../../src/features/onboarding/steps/AcademicsStep.tsx#L23)
   - [src/features/onboarding/steps/BatchStep.tsx](../../src/features/onboarding/steps/BatchStep.tsx) lines [25](../../src/features/onboarding/steps/BatchStep.tsx#L25)
@@ -6028,7 +6028,7 @@ Makes (or finds) the login for this email and emails it a 6-digit code.
 
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 1 place:
-  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [123](../../src/features/signup/SignupScreen.tsx#L123)
+  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [120](../../src/features/signup/SignupScreen.tsx#L120)
 
 #### `sendSignupCode` — function · [line 17](../../src/services/signupApi.ts#L17)
 
@@ -6040,7 +6040,7 @@ Emails another code ("Resend").
 
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 1 place:
-  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [188](../../src/features/signup/SignupScreen.tsx#L188)
+  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [185](../../src/features/signup/SignupScreen.tsx#L185)
 
 #### `verifySignupCode` — function · [line 26](../../src/services/signupApi.ts#L26)
 
@@ -6053,7 +6053,7 @@ Checks the code; on success the owner is signed in (no centre yet).
 
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 1 place:
-  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [130](../../src/features/signup/SignupScreen.tsx#L130)
+  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [127](../../src/features/signup/SignupScreen.tsx#L127)
 
 #### `suggestCentreCode` — function · [line 32](../../src/services/signupApi.ts#L32)
 
@@ -6065,7 +6065,7 @@ The first free web address made from the centre's name.
 
 - **Returns:** `Promise<string>`
 - **Used in** 1 file, 1 place:
-  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [137](../../src/features/signup/SignupScreen.tsx#L137)
+  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [134](../../src/features/signup/SignupScreen.tsx#L134)
 
 #### `skipOnboarding` — function · [line 39](../../src/services/signupApi.ts#L39)
 
@@ -6074,7 +6074,7 @@ The first free web address made from the centre's name.
 - **Parameters:** none
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 1 place:
-  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [153](../../src/features/signup/SignupScreen.tsx#L153)
+  - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [150](../../src/features/signup/SignupScreen.tsx#L150)
 
 ### src/services/siteApi.ts
 
@@ -6160,7 +6160,7 @@ The first free web address made from the centre's name.
 | `is_custom` | `boolean` | yes |  |
 
 - **Used in** 2 files, 4 places:
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [81](../../src/features/site/PricingScreen.tsx#L81), [172](../../src/features/site/PricingScreen.tsx#L172)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [81](../../src/features/site/PricingScreen.tsx#L81), [174](../../src/features/site/PricingScreen.tsx#L174)
   - [src/features/site/planFacts.ts](../../src/features/site/planFacts.ts) lines [38](../../src/features/site/planFacts.ts#L38), [66](../../src/features/site/planFacts.ts#L66)
 
 #### `getPublicPlans` — function · [line 74](../../src/services/siteApi.ts#L74)

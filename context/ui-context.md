@@ -312,16 +312,24 @@ Composite components (`src/components/` and feature folders):
   `ConsentScreen`, `PermissionSwitches`, `ClashWarning`, `PersonHeader`
 
 - SaaS website, sign up and wizard (M1, 2026-12-24): `Chip` and
-  `ChipGroup` (canvas `fchip`, one or many values); `Button` size `sm` and
-  kinds `ink` (dark fill) and `inverseOutline` (on dark bands); `Text` and
-  `Icon` tones `onInverse`, `onInverseMuted`. Tokens: `bg-inverse`,
-  `text-on-inverse(-muted)`, `border-muted`; font sizes `site-hero(-sm)`,
-  `site-h2(-sm)`, `site-lead`, `site-body`, `site-panel`, `plan`, `price`;
-  widths `max-w-site` 1180, `site-intro` 860, `site-narrow` 820,
-  `site-text` 680, `site-legal` 1060, `signup` 440, `wizard` 640,
-  `w-seg` 320, `w-signup-panel` 520, `w-wizard` 248. Website parts in
-  `src/features/site/parts.tsx` (Wrap, Band, Kicker, PageTitle,
-  SectionTitle, Lead, SiteCard, Columns, FeatureCard, FaqItem).
+  `ChipGroup` (canvas `fchip`, one or many values). Shared names
+  (`/mnt/project-files/.task-notes/shared/contracts-ui-tokens.md`):
+  `bg-ink`, `text-on-ink`, `text-on-ink-muted`, `border-on-ink-muted`;
+  `Text`/`Icon` tones `onInk`, `onInkMuted`; `Button` size `sm` and kinds
+  `ink` and `inkOutline`; font sizes `label` 14/18 and `body-tight` 15/20.
+  M1 module tokens: font sizes `site-hero(-sm)`, `site-h2(-sm)`,
+  `site-lead`, `site-body`, `site-panel`, `site-panel-lead`, `site-small`,
+  `site-link`, `site-foot`, `site-title`, `site-legal-h`, `plan`, `price`,
+  `micro`; tracking `hero`, `h2`, `display`, `kicker`, `eyebrow`, `panel`,
+  `tight`; spacing `7` (28) and `18` (72); widths `max-w-site` 1180,
+  `site-intro` 860, `site-narrow` 820, `site-text` 680, `site-legal` 1060,
+  `site-copy` 640, `signup` 440, `wizard` 640, `w-seg` 320,
+  `w-signup-panel` 520, `w-wizard` 248, `w-18`/`h-18` 72. No arbitrary
+  values. A font size that comes before `body` in the scale (title,
+  display) is set with the `Text` variant, not a class, so the variant's
+  own size can't win. Website parts in `src/features/site/parts.tsx`
+  (Wrap, Band, Kicker, PageTitle, SectionTitle, Lead, SiteCard, Columns,
+  FeatureCard, FaqItem).
 
 ## Layout Patterns
 

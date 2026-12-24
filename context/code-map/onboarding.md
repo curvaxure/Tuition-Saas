@@ -63,7 +63,7 @@
 
 ### src/features/onboarding/OnboardingScreen.tsx
 
-[src/features/onboarding/OnboardingScreen.tsx](../../src/features/onboarding/OnboardingScreen.tsx) · 316 lines
+[src/features/onboarding/OnboardingScreen.tsx](../../src/features/onboarding/OnboardingScreen.tsx) · 314 lines
 
 **Imports**
 
@@ -119,7 +119,7 @@
 
 - **Type:** `readonly ["institute", "brand", "branches", "academics", "batch", "staff", "students", "done"]`
 - **Used in** 1 file, 5 places:
-  - [src/features/onboarding/OnboardingScreen.tsx](../../src/features/onboarding/OnboardingScreen.tsx) lines [67](../../src/features/onboarding/OnboardingScreen.tsx#L67), [96](../../src/features/onboarding/OnboardingScreen.tsx#L96), [104](../../src/features/onboarding/OnboardingScreen.tsx#L104), [198](../../src/features/onboarding/OnboardingScreen.tsx#L198), [271](../../src/features/onboarding/OnboardingScreen.tsx#L271)
+  - [src/features/onboarding/OnboardingScreen.tsx](../../src/features/onboarding/OnboardingScreen.tsx) lines [67](../../src/features/onboarding/OnboardingScreen.tsx#L67), [96](../../src/features/onboarding/OnboardingScreen.tsx#L96), [104](../../src/features/onboarding/OnboardingScreen.tsx#L104), [199](../../src/features/onboarding/OnboardingScreen.tsx#L199), [272](../../src/features/onboarding/OnboardingScreen.tsx#L272)
 
 #### `StepKey` — type · [line 4](../../src/features/onboarding/progress.ts#L4)
 
@@ -131,7 +131,7 @@
 
 - **Type:** `number`
 - **Used in** 1 file, 4 places:
-  - [src/features/onboarding/OnboardingScreen.tsx](../../src/features/onboarding/OnboardingScreen.tsx) lines [70](../../src/features/onboarding/OnboardingScreen.tsx#L70), [117](../../src/features/onboarding/OnboardingScreen.tsx#L117), [139](../../src/features/onboarding/OnboardingScreen.tsx#L139), [207](../../src/features/onboarding/OnboardingScreen.tsx#L207)
+  - [src/features/onboarding/OnboardingScreen.tsx](../../src/features/onboarding/OnboardingScreen.tsx) lines [70](../../src/features/onboarding/OnboardingScreen.tsx#L70), [118](../../src/features/onboarding/OnboardingScreen.tsx#L118), [140](../../src/features/onboarding/OnboardingScreen.tsx#L140), [208](../../src/features/onboarding/OnboardingScreen.tsx#L208)
 
 #### `trialDaysLeft` — function · [line 8](../../src/features/onboarding/progress.ts#L8)
 
@@ -424,7 +424,7 @@ Dark text on the yellow, white on the rest (contrast, ui-context.md).
 
 ### src/features/onboarding/steps/DoneStep.tsx
 
-[src/features/onboarding/steps/DoneStep.tsx](../../src/features/onboarding/steps/DoneStep.tsx) · 86 lines
+[src/features/onboarding/steps/DoneStep.tsx](../../src/features/onboarding/steps/DoneStep.tsx) · 87 lines
 
 **Imports**
 

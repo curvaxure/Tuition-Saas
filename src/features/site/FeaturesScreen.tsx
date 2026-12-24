@@ -72,7 +72,7 @@ export function FeaturesScreen() {
       </Wrap>
       {GROUPS.map((group) => (
         <Band key={group.key} tone={group.band}>
-          <Wrap className="gap-[22px]">
+          <Wrap className="gap-6">
             <View className="flex-row items-center gap-3.5">
               <IconTile icon={group.icon} tone={group.tone} />
               <SectionTitle>{text(group.key)}</SectionTitle>

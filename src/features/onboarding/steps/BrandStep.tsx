@@ -63,7 +63,7 @@ export function BrandStep({ setup }: { setup: CentreSetup }) {
   return (
     <View className="gap-4">
       <View className="gap-1.5">
-        <Text tone="secondary" className="font-semibold text-[14px] leading-[18px]">
+        <Text tone="secondary" className="font-semibold text-label">
           {t('onboarding.brand.colour')}
         </Text>
         <View className="gap-2.5 flex-row flex-wrap">
@@ -89,7 +89,7 @@ export function BrandStep({ setup }: { setup: CentreSetup }) {
       </View>
 
       <View className="gap-1.5">
-        <Text tone="secondary" className="font-semibold text-[14px] leading-[18px]">
+        <Text tone="secondary" className="font-semibold text-label">
           {t('onboarding.brand.address')}
         </Text>
         <View
@@ -134,7 +134,7 @@ export function BrandStep({ setup }: { setup: CentreSetup }) {
           {t('onboarding.brand.preview')}
         </Text>
         <View className="flex-row items-center gap-2">
-          <View className="h-10 w-10 items-center justify-center rounded-lg bg-inverse">
+          <View className="h-10 w-10 items-center justify-center rounded-lg bg-ink">
             <GraduationCap size={20} color={colors['--accent-primary']} strokeWidth={2} />
           </View>
           <View className="min-w-0 flex-1">
@@ -164,7 +164,7 @@ function Status({ ok, text }: { ok: boolean; text: string }) {
   return (
     <View accessibilityRole={ok ? undefined : 'alert'} className="flex-row items-center gap-1.5">
       <Icon icon={ok ? Check : TriangleAlert} size={16} tone={ok ? 'success' : 'error'} />
-      <Text tone={ok ? 'success' : 'error'} className="font-semibold text-[14px] leading-[18px]">
+      <Text tone={ok ? 'success' : 'error'} className="font-semibold text-label">
         {text}
       </Text>
     </View>

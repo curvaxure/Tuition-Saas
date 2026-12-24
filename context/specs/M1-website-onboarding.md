@@ -279,3 +279,7 @@ be brought in from an Excel sheet, during setup or later from Students.
   `202612241401xx` and tests to 70-71 (the first versions clashed with
   M2, M3 and M5); pricing reads M2's `public_plans()`; `gstin` made safe
   to run after M2's migration (checked by adding M2's column first).
+  Shared token names from `contracts-ui-tokens.md` (`ink`, `on-ink`,
+  `onInk`, `inkOutline`, `label`, `body-tight`), and no arbitrary values:
+  canvas sizes outside the scale are named module tokens, and gaps of 18
+  and 22 (not on the 4-point scale) became 20 and 24, radius 10 became 12.

@@ -13,7 +13,7 @@ import { Wrap } from './parts';
 import { SITE_ROUTES, type SitePage } from './routes';
 
 /** Canvas .logo: ink tile with a yellow cap, brand name in 800. */
-export function SiteLogo({ inverse }: { inverse?: boolean }) {
+export function SiteLogo({ onInk }: { onInk?: boolean }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   return (
@@ -22,20 +22,17 @@ export function SiteLogo({ inverse }: { inverse?: boolean }) {
         <View
           aria-hidden
           className={cn(
-            'h-9 w-9 items-center justify-center rounded-[10px]',
-            inverse ? 'bg-accent' : 'bg-inverse',
+            'h-9 w-9 items-center justify-center rounded-lg',
+            onInk ? 'bg-accent' : 'bg-ink',
           )}
         >
           <GraduationCap
             size={20}
             strokeWidth={2}
-            color={inverse ? colors['--text-on-accent'] : colors['--accent-primary']}
+            color={onInk ? colors['--text-on-accent'] : colors['--accent-primary']}
           />
         </View>
-        <Text
-          tone={inverse ? 'onInverse' : 'primary'}
-          className="font-extrabold text-[18px] leading-[24px]"
-        >
+        <Text tone={onInk ? 'onInk' : 'primary'} className="font-extrabold text-site-title">
           {t('site.brandName')}
         </Text>
       </View>
@@ -49,7 +46,7 @@ function NavLink({ href, label, current }: { href: Href; label: string; current:
       href={href}
       aria-current={current ? 'page' : undefined}
       className={cn(
-        'py-1 font-semibold text-[15px] leading-[22px]',
+        'py-1 font-semibold text-body',
         current ? 'border-b-2 border-accent text-primary' : 'text-secondary hover:text-primary',
       )}
     >
@@ -105,7 +102,7 @@ export function SiteHeader({ page }: { page?: SitePage }) {
 
 function FooterLink({ href, label }: { href: Href; label: string }) {
   return (
-    <Link href={href} className="text-[14px] leading-[30px] text-secondary hover:text-primary">
+    <Link href={href} className="text-site-foot text-secondary hover:text-primary">
       {label}
     </Link>
   );
@@ -114,7 +111,7 @@ function FooterLink({ href, label }: { href: Href; label: string }) {
 function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <View style={{ flexGrow: 1, flexBasis: 180, minWidth: 0 }}>
-      <Text className="font-bold text-[14px] leading-[30px]">{title}</Text>
+      <Text className="font-bold text-site-foot">{title}</Text>
       {children}
     </View>
   );
@@ -128,7 +125,7 @@ export function SiteFooter() {
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 24 }}>
           <View style={{ flexGrow: 1, flexBasis: 180, minWidth: 0 }} className="gap-2.5">
             <SiteLogo />
-            <Text tone="muted" className="text-[14px] leading-[22px]">
+            <Text tone="muted" className="text-site-link">
               {t('site.brandLine')}
             </Text>
           </View>
@@ -148,7 +145,7 @@ export function SiteFooter() {
             <FooterLink href={SITE_ROUTES.refund} label={t('site.footer.refund')} />
           </FooterColumn>
         </View>
-        <Text tone="muted" className="mt-7 text-[14px] leading-[22px]">
+        <Text tone="muted" className="mt-7 text-site-link">
           {t('site.copyright')}
         </Text>
       </Wrap>

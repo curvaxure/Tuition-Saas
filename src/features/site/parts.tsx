@@ -26,9 +26,9 @@ export function Band({
   return (
     <View
       className={cn(
-        phone ? 'py-12' : 'py-[72px]',
+        phone ? 'py-12' : 'py-18',
         tone === 'alt' && 'bg-subtle',
-        tone === 'ink' && 'bg-inverse',
+        tone === 'ink' && 'bg-ink',
       )}
     >
       {children}
@@ -39,7 +39,7 @@ export function Band({
 /** Canvas .kicker: small yellow-brown capitals above a heading. */
 export function Kicker({ children }: { children: string }) {
   return (
-    <Text tone="accent" className="font-bold text-[13px] uppercase leading-[18px] tracking-kicker">
+    <Text tone="accent" className="font-bold text-small uppercase tracking-kicker">
       {children}
     </Text>
   );
@@ -67,18 +67,18 @@ export function PageTitle({ children, center }: { children: string; center?: boo
 export function SectionTitle({
   children,
   center,
-  inverse,
+  onInk,
 }: {
   children: string;
   center?: boolean;
-  inverse?: boolean;
+  onInk?: boolean;
 }) {
   const phone = useBreakpoint() === 'phone';
   return (
     <Text
       accessibilityRole="header"
       aria-level={2}
-      tone={inverse ? 'onInverse' : 'primary'}
+      tone={onInk ? 'onInk' : 'primary'}
       className={cn(
         'font-extrabold tracking-h2',
         phone ? 'text-site-h2-sm' : 'text-site-h2',
@@ -94,15 +94,15 @@ export function SectionTitle({
 export function Lead({
   children,
   center,
-  inverse,
+  onInk,
 }: {
   children: string;
   center?: boolean;
-  inverse?: boolean;
+  onInk?: boolean;
 }) {
   return (
     <Text
-      tone={inverse ? 'onInverseMuted' : 'secondary'}
+      tone={onInk ? 'onInkMuted' : 'secondary'}
       className={cn('font-sans text-site-lead', center && 'text-center')}
     >
       {children}
@@ -128,8 +128,8 @@ export function SiteCard({
       className={cn(
         'gap-2.5 rounded-3xl bg-surface',
         emphasis ? 'border-2 border-ink' : 'border border-default',
-        padded === 'normal' && 'p-[22px]',
-        padded === 'large' && 'p-[28px]',
+        padded === 'normal' && 'p-6',
+        padded === 'large' && 'p-7',
         padded === 'none' && 'overflow-hidden',
         className,
       )}
@@ -207,13 +207,13 @@ export function IconTile({
 }
 
 /** Canvas .tick: a green check and a line of text. */
-export function Tick({ children, inverse }: { children: string; inverse?: boolean }) {
+export function Tick({ children, onInk }: { children: string; onInk?: boolean }) {
   return (
     <View className="gap-2.5 flex-row items-start">
-      <View className="mt-[3px]">
-        <Icon icon={Check} size={16} tone={inverse ? 'onInverse' : 'success'} />
+      <View className="mt-0.5">
+        <Icon icon={Check} size={16} tone={onInk ? 'onInk' : 'success'} />
       </View>
-      <Text tone={inverse ? 'onInverse' : 'primary'} className="flex-1 text-site-body">
+      <Text tone={onInk ? 'onInk' : 'primary'} className="flex-1 text-site-body">
         {children}
       </Text>
     </View>
@@ -263,12 +263,15 @@ export function FeatureCard({
   return (
     <SiteCard className={large ? 'gap-2.5 h-full' : 'h-full gap-1.5'}>
       {icon ? <IconTile icon={icon} tone={tone} /> : null}
-      <Text className={cn('font-bold', large ? 'text-[20px] leading-[26px]' : 'text-site-body')}>
+      <Text
+        variant={large ? 'title' : 'body'}
+        className={cn('font-bold', !large && 'text-site-body')}
+      >
         {title}
       </Text>
       <Text
         tone={large ? 'secondary' : 'muted'}
-        className={large ? 'text-site-body' : 'text-[14px] leading-[20px]'}
+        className={large ? 'text-site-body' : 'text-site-small'}
       >
         {text}
       </Text>

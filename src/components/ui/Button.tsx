@@ -12,11 +12,11 @@ import { Text, type TextTone } from './Text';
  * primary: the main action (yellow, filled). secondary: other actions (blue
  * tint). outline: neutral (Cancel, Back). ghost: minor, text only. danger:
  * delete, sign out, refund. ink: dark filled (canvas .btn.ink, website "Talk
- * to sales" and "See plans and prices"). inverseOutline: outline on the dark
+ * to sales" and "See plans and prices"). inkOutline: outline on the dark
  * website band.
  */
 export type ButtonVariant =
-  'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'ink' | 'inverseOutline';
+  'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'ink' | 'inkOutline';
 /** sm: canvas .btn.sm, 40 high (website header, inline actions). */
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
@@ -26,8 +26,8 @@ const containerClass: Record<ButtonVariant, string> = {
   outline: 'border border-strong bg-surface hover:bg-subtle active:bg-subtle',
   ghost: 'bg-transparent hover:bg-subtle active:bg-subtle',
   danger: 'border border-strong bg-surface hover:bg-error-soft active:bg-error-soft',
-  ink: 'bg-inverse hover:opacity-90 active:opacity-90',
-  inverseOutline: 'border border-muted bg-transparent hover:opacity-90 active:opacity-90',
+  ink: 'bg-ink hover:opacity-90 active:opacity-90',
+  inkOutline: 'border border-on-ink-muted bg-transparent hover:opacity-90 active:opacity-90',
 };
 
 const labelTone: Record<ButtonVariant, TextTone & IconTone> = {
@@ -36,8 +36,8 @@ const labelTone: Record<ButtonVariant, TextTone & IconTone> = {
   outline: 'primary',
   ghost: 'accent',
   danger: 'error',
-  ink: 'onInverse',
-  inverseOutline: 'onInverse',
+  ink: 'onInk',
+  inkOutline: 'onInk',
 };
 
 const spinnerToken: Record<ButtonVariant, TokenName> = {
@@ -47,7 +47,7 @@ const spinnerToken: Record<ButtonVariant, TokenName> = {
   ghost: '--accent-primary-text',
   danger: '--state-error',
   ink: '--bg-base',
-  inverseOutline: '--bg-base',
+  inkOutline: '--bg-base',
 };
 
 export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
@@ -107,11 +107,7 @@ export function Button({
       <Text
         variant="bodyStrong"
         tone={labelTone[variant]}
-        className={cn(
-          'font-bold',
-          size === 'lg' && 'text-[16px]',
-          size === 'sm' && 'text-[14px] leading-[18px]',
-        )}
+        className={cn('font-bold', size === 'lg' && 'text-[16px]', size === 'sm' && 'text-label')}
       >
         {label}
       </Text>

@@ -100,15 +100,16 @@ function Wizard({ setup }: { setup: CentreSetup }) {
       <View className="flex-1 flex-row bg-base">
         <Sidebar setup={setup} index={index} onPick={goTo} daysLeft={daysLeft} />
         <ScrollView className="flex-1" contentContainerClassName="items-center px-8 pb-10 pt-6">
-          <View className="w-full max-w-wizard gap-[18px]">
+          <View className="w-full max-w-wizard gap-5">
             <ProgressBar value={(index + 1) / STEP_KEYS.length} label={stepNo} />
             <View>
               <Text variant="caption" tone="muted">
                 {stepNo}
               </Text>
               <Text
+                variant="display"
                 accessibilityRole="header"
-                className="mt-0.5 font-bold text-display tracking-display"
+                className="mt-0.5 font-bold tracking-display"
               >
                 {title}
               </Text>
@@ -186,7 +187,7 @@ function PhoneFrame({
           <Text variant="small" tone="muted" className="font-medium">
             {stepNo}
           </Text>
-          <Text accessibilityRole="header" className="font-bold text-title tracking-[-0.2px]">
+          <Text variant="title" accessibilityRole="header" className="font-bold tracking-tight">
             {title}
           </Text>
         </View>
@@ -250,11 +251,11 @@ function Sidebar({
   return (
     <View className="w-wizard gap-1 border-r border-default px-3.5 py-5">
       <View className="gap-2.5 flex-row items-center px-1.5 pb-3.5">
-        <View aria-hidden className="h-10 w-10 items-center justify-center rounded-lg bg-inverse">
+        <View aria-hidden className="h-10 w-10 items-center justify-center rounded-lg bg-ink">
           <GraduationCap size={20} color={colors['--accent-primary']} strokeWidth={2} />
         </View>
         <View className="min-w-0 flex-1">
-          <Text numberOfLines={1} className="font-bold text-[15px] leading-[20px]">
+          <Text numberOfLines={1} className="font-bold text-body-tight">
             {setup.name}
           </Text>
           <Text variant="caption" tone="muted">
@@ -264,7 +265,7 @@ function Sidebar({
       </View>
       <Text
         tone="muted"
-        className="px-3 pb-1 pt-3.5 font-bold text-[11px] uppercase leading-[14px] tracking-eyebrow"
+        className="px-3 pb-1 pt-3.5 font-bold text-micro uppercase tracking-eyebrow"
       >
         {t('onboarding.stepsGroup')}
       </Text>
@@ -286,20 +287,17 @@ function Sidebar({
               {saved && !on ? (
                 <Icon icon={Check} size={16} tone="success" />
               ) : (
-                <Text className="font-bold text-[12px] leading-[16px]">{String(i + 1)}</Text>
+                <Text className="font-bold text-caption">{String(i + 1)}</Text>
               )}
             </View>
-            <Text
-              tone={on ? 'onAccent' : 'secondary'}
-              className="flex-1 font-semibold text-[14px] leading-[18px]"
-            >
+            <Text tone={on ? 'onAccent' : 'secondary'} className="flex-1 font-semibold text-label">
               {t(`onboarding.steps.${key}`)}
             </Text>
           </Pressable>
         );
       })}
       <View className="mt-auto gap-1 rounded-card bg-accent-soft p-3">
-        <Text className="font-bold text-[14px] leading-[18px]">
+        <Text className="font-bold text-label">
           {t('onboarding.trialCard', { count: daysLeft })}
         </Text>
         {setup.trialEndsAt ? (

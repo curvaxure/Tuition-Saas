@@ -149,7 +149,7 @@ export function StudentImport({
         ) : null}
         {failed.length + phase.skipped.length > 0 ? (
           <View className="gap-1.5 rounded-card bg-accent-soft p-3">
-            <Text className="font-bold text-[14px] leading-[18px]">
+            <Text className="font-bold text-label">
               {t('studentImport.failed', { count: failed.length + phase.skipped.length })}
             </Text>
             {[
@@ -204,7 +204,7 @@ export function StudentImport({
           </View>
           <View className="flex-row items-center gap-1.5">
             <Icon icon={Check} size={16} tone="success" />
-            <Text tone="success" className="font-semibold text-[14px] leading-[18px]">
+            <Text tone="success" className="font-semibold text-label">
               {t('studentImport.rowsRead', { count: phase.rows.length })}
             </Text>
           </View>
@@ -213,7 +213,7 @@ export function StudentImport({
           <View className="gap-1.5 rounded-card bg-accent-soft p-3">
             <View className="flex-row items-center gap-1.5">
               <Icon icon={TriangleAlert} size={16} tone="warning" />
-              <Text className="font-bold text-[14px] leading-[18px]">
+              <Text className="font-bold text-label">
                 {t('studentImport.needLook', { count: bad.length })}
               </Text>
             </View>
@@ -284,7 +284,7 @@ export function StudentImport({
           check.mutate();
         }}
         style={{ borderWidth: 1.5, borderStyle: 'dashed' }}
-        className="gap-2.5 items-center rounded-card border-strong bg-surface p-[28px] hover:bg-subtle"
+        className="gap-2.5 items-center rounded-card border-strong bg-surface p-7 hover:bg-subtle"
       >
         <View className="h-10 w-10 items-center justify-center rounded-lg bg-accent-soft">
           <Icon icon={Upload} size={20} tone="accent" />

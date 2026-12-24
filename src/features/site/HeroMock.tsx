@@ -19,7 +19,7 @@ function Stat({ label, value, soft }: { label: string; value: string; soft?: boo
       <Text variant="caption" tone="muted">
         {label}
       </Text>
-      <Text className="font-bold text-[22px] leading-[28px]">{value}</Text>
+      <Text className="font-bold text-plan">{value}</Text>
     </View>
   );
 }
@@ -29,14 +29,11 @@ function Row({ name, ok, status }: { name: string; ok: boolean; status: string }
     <View className="py-2.5 flex-row items-center justify-between border-t border-default">
       <View className="flex-row items-center gap-2">
         <Avatar name={name} />
-        <Text className="font-semibold text-[14px] leading-[20px]">{name}</Text>
+        <Text className="font-semibold text-site-small">{name}</Text>
       </View>
       <View className="flex-row items-center gap-1.5">
         <Icon icon={ok ? Check : TriangleAlert} size={16} tone={ok ? 'success' : 'warning'} />
-        <Text
-          tone={ok ? 'success' : 'warning'}
-          className="font-semibold text-[13px] leading-[18px]"
-        >
+        <Text tone={ok ? 'success' : 'warning'} className="font-semibold text-small">
           {status}
         </Text>
       </View>
@@ -60,7 +57,7 @@ export function HeroMock() {
           shadowRadius: 30,
           shadowOffset: { width: 0, height: 30 },
         }}
-        className="gap-3.5 rounded-3xl border border-default bg-surface p-[22px]"
+        className="gap-3.5 rounded-3xl border border-default bg-surface p-6"
       >
         <View className="flex-row items-center justify-between">
           <Text className="font-bold">{m('today')}</Text>
@@ -95,12 +92,12 @@ export function HeroMock() {
         }}
         className="gap-2.5 border-ink bg-surface p-3.5"
       >
-        <Text className="font-bold text-[14px] leading-[20px]">{m('hi')}</Text>
+        <Text className="font-bold text-site-small">{m('hi')}</Text>
         <View className="p-2.5 gap-0.5 rounded-card bg-accent">
           <Text variant="caption" tone="onAccent">
             {m('next')}
           </Text>
-          <Text tone="onAccent" className="font-bold text-[14px] leading-[20px]">
+          <Text tone="onAccent" className="font-bold text-site-small">
             {m('nextLecture')}
           </Text>
           <Text variant="caption" tone="onAccent">
@@ -111,14 +108,14 @@ export function HeroMock() {
           <Text variant="caption" tone="muted">
             {m('homework')}
           </Text>
-          <Text className="font-bold text-[13px] leading-[18px]">{m('homeworkTitle')}</Text>
+          <Text className="font-bold text-small">{m('homeworkTitle')}</Text>
           <ProgressBar value={0.6} label={m('homework')} />
         </View>
         <View className="p-2.5 gap-1 rounded-card border border-default bg-surface">
           <Text variant="caption" tone="muted">
             {m('attendance')}
           </Text>
-          <Text className="font-bold text-[13px] leading-[18px]">{m('attendanceValue')}</Text>
+          <Text className="font-bold text-small">{m('attendanceValue')}</Text>
         </View>
       </View>
     </View>

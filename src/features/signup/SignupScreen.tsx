@@ -39,29 +39,26 @@ function Panel() {
   const { colors } = useTheme();
   const ticks = ['panelTick1', 'panelTick2', 'panelTick3', 'panelTick4'] as const;
   return (
-    <View className="w-signup-panel shrink-0 gap-6 bg-inverse p-12">
+    <View className="w-signup-panel shrink-0 gap-6 bg-ink p-12">
       <View className="gap-2.5 flex-row items-center">
-        <View
-          className="h-10 w-10 items-center justify-center rounded-[10px] bg-accent"
-          aria-hidden
-        >
+        <View className="h-10 w-10 items-center justify-center rounded-lg bg-accent" aria-hidden>
           <GraduationCap size={20} color={colors['--text-on-accent']} strokeWidth={2} />
         </View>
-        <Text tone="onInverse" className="font-extrabold text-[18px] leading-[24px]">
+        <Text tone="onInk" className="font-extrabold text-site-title">
           {t('site.brandName')}
         </Text>
       </View>
-      <Text tone="onInverse" className="mt-10 font-bold text-site-panel tracking-[-0.8px]">
+      <Text tone="onInk" className="mt-10 font-bold text-site-panel tracking-panel">
         {t('signup.panelTitle')}
       </Text>
-      <Text tone="onInverseMuted" className="text-[17px] leading-[26px]">
+      <Text tone="onInkMuted" className="text-site-panel-lead">
         {t('signup.panelLead')}
       </Text>
       <View className="gap-3">
         {ticks.map((key) => (
           <View key={key} className="gap-2.5 flex-row items-center">
-            <Icon icon={Check} size={16} tone="onInverse" />
-            <Text tone="onInverse">{t(`signup.${key}`)}</Text>
+            <Icon icon={Check} size={16} tone="onInk" />
+            <Text tone="onInk">{t(`signup.${key}`)}</Text>
           </View>
         ))}
       </View>
