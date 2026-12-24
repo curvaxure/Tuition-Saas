@@ -15,9 +15,9 @@ import { AppError } from '@/lib/errors';
 import { useFeature } from '@/lib/useFeature';
 import type { BoardRow } from '@/services/attendanceApi';
 
-import { useBoard, useDismissFailed, useOfflineQueue } from './queries';
+import { useAttendanceWindow } from '@/features/policies/useTeacherPolicies';
 
-const CLOSES_AFTER_MS = 48 * 60 * 60 * 1000;
+import { useBoard, useDismissFailed, useOfflineQueue } from './queries';
 
 const openSheet = (lectureId: string) =>
   router.push({ pathname: '/teacher/timetable/attendance/[id]', params: { id: lectureId } });
@@ -26,8 +26,8 @@ const openDetail = (lectureId: string) =>
 
 /**
  * A teacher's day: today's lectures with "Mark attendance", and lectures
- * of the last two days that still have no attendance (it closes 48 hours
- * after a lecture).
+ * of the last two days that still have no attendance, when the centre's
+ * attendance policy lets teachers mark (and within its window).
  */
 export function TeacherTodayScreen() {
   const { t } = useTranslation();
@@ -48,6 +48,7 @@ export function TeacherTodayScreen() {
   const grading = (toGrade.data ?? []).reduce((sum, row) => sum + row.waiting, 0);
   const waiting = new Set(queue.data?.pending.map((sheet) => sheet.lectureId));
   const failed = queue.data?.failed ?? [];
+  const window = useAttendanceWindow();
 
   const toMark = [...(dayBefore.data ?? []), ...(yesterday.data ?? [])].filter(
     (row) =>
@@ -56,7 +57,8 @@ export function TeacherTodayScreen() {
       !row.marked &&
       !waiting.has(row.lectureId) &&
       row.students > 0 &&
-      Date.parse(row.endsAt) + CLOSES_AFTER_MS > now,
+      window.allowed &&
+      Date.parse(row.endsAt) + window.closesAfterMs > now,
   );
 
   return (
@@ -136,12 +138,14 @@ function TodayCard({
   waiting?: boolean;
 }) {
   const { t } = useTranslation();
+  const window = useAttendanceWindow();
   const started = Date.parse(row.startsAt) <= now;
   const open =
     row.status === 'scheduled' &&
     !row.onHoliday &&
     started &&
-    Date.parse(row.endsAt) + CLOSES_AFTER_MS > now &&
+    window.allowed &&
+    Date.parse(row.endsAt) + window.closesAfterMs > now &&
     row.students > 0;
   const time = `${formatIstTime(row.startsAt)} – ${formatIstTime(row.endsAt)}`;
 

@@ -11,7 +11,7 @@ import type { Lecture } from '@/services/timetableApi';
 import { LectureDetailScreen } from '../LectureDetailScreen';
 
 const mockGet = jest.fn<Promise<Lecture>, [string]>();
-const mockCanChange = jest.fn<Promise<boolean>, []>();
+const mockCanChange = jest.fn<Promise<'off' | 'approval' | 'allowed'>, []>();
 const mockCancel = jest.fn();
 const mockRestore = jest.fn();
 const mockMove = jest.fn();
@@ -21,16 +21,27 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ id: 'l1' }),
 }));
 jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
+jest.mock('@/services/policiesApi', () => ({
+  ...jest.requireActual('@/services/policiesApi'),
+  getCentrePolicies: async () => ({
+    ...jest.requireActual('@/services/policiesApi').POLICY_DEFAULTS,
+    attendance_marking: 'teacher_window',
+    attendance_window_hours: 48,
+    teacher_lecture_changes: await mockCanChange(),
+  }),
+  listLectureRequests: () => Promise.resolve([]),
+}));
 jest.mock('@/services/timetableApi', () => ({
   getLecture: (id: string) => mockGet(id),
-  teachersCanChangeLectures: () => mockCanChange(),
   cancelLecture: (...args: unknown[]) => mockCancel(...args),
   restoreLecture: (...args: unknown[]) => mockRestore(...args),
   rescheduleLecture: (...args: unknown[]) => mockMove(...args),
   branchOfBatch: () => Promise.resolve('br1'),
 }));
 jest.mock('@/features/auth/SessionProvider', () => ({
-  useSession: () => ({ state: { status: 'signedIn', user: { userId: 't1' } } }),
+  useSession: () => ({
+    state: { status: 'signedIn', user: { userId: 't1', profile: { role: 'teacher' } } },
+  }),
 }));
 jest.mock('@/features/setup/queries', () => ({
   useRooms: () => ({
@@ -114,7 +125,7 @@ const upcoming: Lecture = {
 
 describe('LectureDetailScreen: changing a lecture (Unit 15)', () => {
   beforeEach(() => {
-    mockCanChange.mockResolvedValue(true);
+    mockCanChange.mockResolvedValue('allowed');
     mockCancel.mockReset().mockResolvedValue(undefined);
     mockRestore.mockReset().mockResolvedValue(undefined);
     mockMove.mockReset().mockResolvedValue(undefined);
@@ -179,7 +190,7 @@ describe('LectureDetailScreen: changing a lecture (Unit 15)', () => {
 
   it('offers no changes when teachers may not change lectures', async () => {
     mockGet.mockResolvedValue(upcoming);
-    mockCanChange.mockResolvedValue(false);
+    mockCanChange.mockResolvedValue('off');
     await wrap(<LectureDetailScreen section="teacher" />);
     expect(await screen.findByText('Mathematics')).toBeTruthy();
     await waitFor(() => expect(mockCanChange).toHaveBeenCalled());

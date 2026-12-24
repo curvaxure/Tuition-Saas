@@ -119,14 +119,6 @@ export function useRescheduleLecture() {
   });
 }
 
-export function useTeachersCanChangeLectures(enabled: boolean) {
-  return useQuery({
-    queryKey: [...timetableKeys.all, 'teachersCanChange'],
-    queryFn: timetableApi.teachersCanChangeLectures,
-    enabled,
-  });
-}
-
 export function useBranchOfBatch(batchId: string | null) {
   return useQuery({
     queryKey: [...timetableKeys.all, 'branchOf', batchId ?? ''],

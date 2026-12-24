@@ -1,6 +1,8 @@
 // Office staff permission levels (roles doc "Office staff presets"; SQL
 // staff_permission_levels / set_staff_levels). Pure helpers, no I/O.
-import type { AdminPermission } from '@/services/api';
+// Old switch names (kept as plain strings so this file has no service imports).
+type AdminPermission =
+  'fees' | 'teacher_pay' | 'accounts' | 'academics' | 'enquiries' | 'reports' | 'announcements';
 
 export const STAFF_PERMISSIONS = [
   'enquiries',
@@ -144,4 +146,20 @@ export function legacySwitches(levels: StaffLevels): AdminPermission[] {
 /** How many permissions are above None (for list subtitles). */
 export function grantedCount(levels: StaffLevels): number {
   return STAFF_PERMISSIONS.filter((p) => levels[p] > 0).length;
+}
+
+/** What the old switches gave, as levels (SQL staff_legacy_covers: Full). */
+export function levelsFromSwitches(switches: readonly AdminPermission[]): StaffLevels {
+  const covers: Record<AdminPermission, StaffPermission[]> = {
+    fees: ['fees_record', 'fees_adjust'],
+    teacher_pay: ['teacher_pay'],
+    accounts: ['students', 'teachers'],
+    academics: ['attendance', 'timetable', 'content', 'leave', 'setup'],
+    enquiries: ['enquiries'],
+    reports: ['reports'],
+    announcements: ['announcements'],
+  };
+  const out = noLevels();
+  for (const s of switches) for (const p of covers[s]) out[p] = 3;
+  return out;
 }

@@ -1,6 +1,13 @@
 // Typed reads and writes. Every Supabase error leaves this file as an
 // AppError. Table helpers are added by the units that need them.
 import { AppError, toAppError } from '@/lib/errors';
+import {
+  fullLevels,
+  levelsFromSwitches,
+  noLevels,
+  parseLevels,
+  type StaffLevels,
+} from '@/lib/staffLevels';
 
 import { supabase } from './supabaseClient';
 
@@ -20,6 +27,22 @@ export interface MyProfile {
   gate: Gate;
   /** Admin switches that are on. A SuperAdmin has every switch; other roles none. */
   permissions: AdminPermission[];
+  /**
+   * Office staff permission levels (0 none - 3 full); every level Full for a
+   * SuperAdmin, None for other roles. The server applies the same rules.
+   */
+  levels: StaffLevels;
+}
+
+/** Levels from the server, or worked out from the old switches if that read fails. */
+async function loadLevels(switches: AdminPermission[]): Promise<StaffLevels> {
+  try {
+    const { data, error } = await supabase.rpc('staff_levels');
+    if (!error && data && typeof data === 'object') return parseLevels(data);
+  } catch {
+    // fall through
+  }
+  return levelsFromSwitches(switches);
 }
 
 export const ADMIN_PERMISSIONS = [
@@ -65,18 +88,25 @@ export async function getMyProfile(userId: string): Promise<MyProfile> {
   if (!profile.data || gate.data === null) throw new AppError('account_inactive');
   if (!isRole(profile.data.role) || !isGate(gate.data)) throw new AppError('unknown');
   const role = profile.data.role;
+  const permissions =
+    role === 'super_admin'
+      ? [...ADMIN_PERMISSIONS]
+      : role === 'admin'
+        ? switches.data.map((row) => row.permission).filter(isAdminPermission)
+        : [];
   return {
     id: profile.data.id,
     role,
     username: profile.data.username,
     fullName: profile.data.full_name,
     gate: gate.data,
-    permissions:
+    permissions,
+    levels:
       role === 'super_admin'
-        ? [...ADMIN_PERMISSIONS]
+        ? fullLevels()
         : role === 'admin'
-          ? switches.data.map((row) => row.permission).filter(isAdminPermission)
-          : [],
+          ? await loadLevels(permissions)
+          : noLevels(),
   };
 }
 

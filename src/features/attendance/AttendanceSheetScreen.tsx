@@ -24,6 +24,8 @@ import { useFeature } from '@/lib/useFeature';
 import type { MarkStatus, SheetRow } from '@/services/attendanceApi';
 import type { Lecture } from '@/services/timetableApi';
 
+import { useAttendanceWindow } from '@/features/policies/useTeacherPolicies';
+
 import { useSaveSheet, useSheet } from './queries';
 import { markStyle } from './status';
 
@@ -32,8 +34,6 @@ const NEXT: Record<MarkStatus, MarkStatus> = {
   absent: 'late',
   late: 'present',
 };
-
-const CLOSES_AFTER_MS = 48 * 60 * 60 * 1000;
 
 /**
  * The attendance sheet of one lecture: everyone starts present (or as
@@ -115,6 +115,7 @@ function SheetForm({
   );
   const [search, setSearch] = useState('');
   const [openedAt] = useState(() => Date.now());
+  const window = useAttendanceWindow();
 
   const wasMarked = rows.some((row) => row.status !== null && row.status !== 'on_leave');
   const blocked = !canEdit
@@ -125,7 +126,8 @@ function SheetForm({
         ? t('errors.attendanceHoliday')
         : Date.parse(lecture.startsAt) > openedAt
           ? t('attendance.opensAt', { time: formatIstTime(lecture.startsAt) })
-          : teacher && Date.parse(lecture.endsAt) + CLOSES_AFTER_MS < openedAt
+          : teacher &&
+              (!window.allowed || Date.parse(lecture.endsAt) + window.closesAfterMs < openedAt)
             ? t('errors.attendanceClosed')
             : null;
 
