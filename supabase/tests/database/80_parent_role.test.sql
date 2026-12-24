@@ -2,7 +2,7 @@
 -- children only, and the office's parent logins.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(40);
+select plan(46);
 
 -- fixtures (same block in every test file)
 insert into auth.users (id, aud, role, email) values
@@ -112,6 +112,27 @@ alter table public.lectures enable trigger user;
 alter table public.exams enable trigger user;
 alter table public.exam_subjects enable trigger user;
 alter table public.exam_marks enable trigger user;
+-- Another family in this centre: parent 23 is linked to student 8. And
+-- another centre (Gamma) with its own student 31 and parent 32.
+insert into auth.users (id, aud, role, email, created_at) values
+  ('10000000-0000-4000-8000-000000000023', 'authenticated', 'authenticated', 't-other@login.tuition.test', now()),
+  ('10000000-0000-4000-8000-000000000031', 'authenticated', 'authenticated', 'stu@gamma.login.tuition.test', now()),
+  ('10000000-0000-4000-8000-000000000032', 'authenticated', 'authenticated', 'mum@gamma.login.tuition.test', now());
+insert into public.profiles (id, role, username, full_name, is_active, must_change_password) values
+  ('10000000-0000-4000-8000-000000000023', 'parent', 't-other', 'Other Parent', true, false);
+insert into public.parent_links (parent_id, student_id, relation) values
+  ('10000000-0000-4000-8000-000000000023', '10000000-0000-4000-8000-000000000008', 'father');
+insert into public.centres (id, code, name) values
+  ('c0000000-0000-4000-8000-00000000000c', 'gamma-tuition', 'Gamma Tuition');
+insert into public.branches (id, centre_id, code, name) values
+  ('2c000000-0000-4000-8000-00000000000c', 'c0000000-0000-4000-8000-00000000000c', 'MAIN', 'Gamma Main');
+insert into public.profiles (id, centre_id, role, username, full_name, is_active, must_change_password) values
+  ('10000000-0000-4000-8000-000000000031', 'c0000000-0000-4000-8000-00000000000c', 'student', 'GAM001', 'Gamma Student', true, false),
+  ('10000000-0000-4000-8000-000000000032', 'c0000000-0000-4000-8000-00000000000c', 'parent', 'gamma-mum', 'Gamma Parent', true, false);
+insert into public.students (id, centre_id, branch_id, admission_no, parent_name) values
+  ('10000000-0000-4000-8000-000000000031', 'c0000000-0000-4000-8000-00000000000c', '2c000000-0000-4000-8000-00000000000c', 'GAMA00001', 'Gamma Parent');
+insert into public.parent_links (centre_id, parent_id, student_id, relation) values
+  ('c0000000-0000-4000-8000-00000000000c', '10000000-0000-4000-8000-000000000032', '10000000-0000-4000-8000-000000000031', 'mother');
 -- end M3 fixtures
 
 select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000021","role":"authenticated"}', true);
@@ -124,6 +145,10 @@ select is((select full_name from public.my_children()), 'Test Student', 'the lin
 select ok(public.is_parent_of('10000000-0000-4000-8000-000000000005'), 'parent of the linked child');
 select ok(not public.is_parent_of('10000000-0000-4000-8000-000000000008'), 'not parent of another student');
 select is((select count(*)::int from public.parent_links), 1, 'the parent sees only their own link');
+select is((select count(*)::int from public.parent_links where parent_id = '10000000-0000-4000-8000-000000000023'), 0, 'not another family''s link');
+select is((select count(*)::int from public.parent_links where centre_id = 'c0000000-0000-4000-8000-00000000000c'), 0, 'not another centre''s links');
+select ok(not public.is_parent_of('10000000-0000-4000-8000-000000000031'), 'not parent of another centre''s student');
+select throws_ok($$ select * from public.student_attendance('10000000-0000-4000-8000-000000000031', '2026-06-01', '2026-12-01') $$, '42501', null, 'not another centre''s attendance');
 select is((select count(*)::int from public.students), 0, 'student records stay hidden from parents');
 select is((select count(*)::int from public.profiles where id <> '10000000-0000-4000-8000-000000000021'), 0, 'other profiles stay hidden');
 
@@ -176,6 +201,10 @@ set local role authenticated;
 select throws_ok($$ select * from public.find_parents('t-meera') $$, '42501', null, 'a teacher cannot search parents');
 select is((select count(*)::int from public.parent_links), 0, 'a teacher sees no links');
 reset role;
+
+-- Chat (M4) reads a parent's children through chat_parent_children().
+select is(public.chat_parent_children('10000000-0000-4000-8000-000000000021'), array['10000000-0000-4000-8000-000000000005'::uuid], 'chat sees the parent''s child');
+select is(public.chat_parent_children('10000000-0000-4000-8000-000000000008'), '{}'::uuid[], 'a student has no children');
 
 -- A deactivated child disappears from the parent's view
 update public.profiles set is_active = false where id = '10000000-0000-4000-8000-000000000005';

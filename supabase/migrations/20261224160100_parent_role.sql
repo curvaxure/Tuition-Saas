@@ -804,4 +804,27 @@ $$;
 revoke execute on function public.unlink_parent(uuid, uuid) from public, anon;
 grant execute on function public.unlink_parent(uuid, uuid) to authenticated;
 
+-- ---------------------------------------------------------------------
+-- 7. Chat (M4): a parent's children, for who a parent may message
+-- ---------------------------------------------------------------------
+
+-- Replaces chat's stub (same signature): the parent's linked children whose
+-- accounts are in use. An internal helper of the chat functions.
+create or replace function public.chat_parent_children(p_parent uuid)
+returns uuid[]
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce(array_agg(l.student_id order by l.created_at), '{}'::uuid[])
+  from public.parent_links l
+  join public.profiles sp on sp.id = l.student_id
+  where l.parent_id = p_parent
+    and sp.is_active and sp.deleted_at is null;
+$$;
+
+revoke execute on function public.chat_parent_children(uuid) from public, anon, authenticated;
+grant execute on function public.chat_parent_children(uuid) to app_definer;
+
 select public.adopt_definer_functions();
