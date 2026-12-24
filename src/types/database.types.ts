@@ -3542,8 +3542,34 @@ isOneToOne: false
               "id": string,"object_key": string
             }[]
                            },
+"billing_centre_of":
+{ Args: { "p_subscription": string }; Returns: string
+                           },
+"billing_checkout_context":
+{ Args: { "p_centre": string,"p_cycle": string,"p_plan": string }; Returns: Json
+                           },
+"billing_log_event":
+{ Args: { "p_centre": string,"p_event": string,"p_event_id": string,"p_payload": Json }; Returns: boolean
+                           },
+"billing_plan_of":
+{ Args: { "p_razorpay_plan": string }; Returns: {
+              "code": string,"cycle": string
+            }[]
+                           },
 "billing_quote":
 { Args: { "p_cycle": string,"p_plan": string }; Returns: Json
+                           },
+"billing_redeem_coupon":
+{ Args: { "p_centre": string,"p_coupon": string,"p_plan": string }; Returns: undefined
+                           },
+"billing_set_cancel":
+{ Args: { "p_cancel_at": string,"p_centre": string }; Returns: undefined
+                           },
+"billing_set_subscription":
+{ Args: { "p_centre": string,"p_pending_cycle"?: string,"p_pending_plan"?: string,"p_subscription": string }; Returns: undefined
+                           },
+"billing_subscription_event":
+{ Args: { "p_centre": string,"p_event": string,"p_period_end"?: string,"p_reason"?: string }; Returns: undefined
                            },
 "billing_tick":
 { Args: Record<PropertyKey, never>; Returns: number
@@ -3890,6 +3916,9 @@ isOneToOne: false
                            },
 "in_audience":
 { Args: { "p_batch": string,"p_branch": string,"p_class": string,"p_role": string,"p_user": string }; Returns: boolean
+                           },
+"invoice_for_pdf":
+{ Args: { "p_invoice": string }; Returns: Json
                            },
 "is_backend":
 { Args: Record<PropertyKey, never>; Returns: boolean
