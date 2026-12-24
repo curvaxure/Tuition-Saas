@@ -227,3 +227,5 @@ review sessions).
 - Blocking merge: tone/colour `inverse` still used (chat and M1, both
   signed off, use `on-ink` / `onInk`); 131 arbitrary values. Contract
   note's plan codes to be corrected (starter/growth).
+
+- M1 sign-off moved to 3e91afb (otp size/tracking and border 1.5 tokens; no inline sizes left).
