@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Token values live in src/theme/tokens.ts; ThemeProvider sets them as CSS variables
+   on the app root for the active scheme (light or dark) and the client's accent. */
+
+/* PasswordField has its own show/hide button; hide the one Edge adds to
+   password inputs so there are not two eye icons. */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+/* Thin scrollbars in the theme's border colour (ThemeProvider sets
+   --scroll-thumb and color-scheme on <html>). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb, #ddd8ce) transparent;
+}

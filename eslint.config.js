@@ -1,0 +1,21 @@
+// https://docs.expo.dev/guides/using-eslint/
+const { defineConfig } = require('eslint/config');
+const expoConfig = require('eslint-config-expo/flat');
+const prettierConfig = require('eslint-config-prettier');
+
+module.exports = defineConfig([
+  expoConfig,
+  prettierConfig,
+  {
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'error',
+      'import/no-default-export': 'off',
+      // `@client/*` is resolved by metro.config.js to the current client's assets.
+      'import/no-unresolved': ['error', { ignore: ['^@client/'] }],
+    },
+  },
+  {
+    // Edge Functions run on Deno (npm: imports); checked by typecheck:functions.
+    ignores: ['dist/*', '.expo/*', 'node_modules/*', 'supabase/functions/**'],
+  },
+]);

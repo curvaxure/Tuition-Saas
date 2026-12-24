@@ -1,0 +1,137 @@
+// Design tokens from context/ui-context.md. Components use these names only:
+// no hex values or arbitrary values in class names. Token values live in
+// src/theme/tokens.ts; ThemeProvider sets them as CSS variables for the active theme.
+const v = (name) => `var(--${name})`;
+
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ['./app/**/*.{ts,tsx}', './src/**/*.{ts,tsx}'],
+  presets: [require('nativewind/preset')],
+  darkMode: 'class',
+  theme: {
+    colors: {
+      transparent: 'transparent',
+      current: 'currentColor',
+    },
+    backgroundColor: {
+      transparent: 'transparent',
+      base: v('bg-base'),
+      surface: v('bg-surface'),
+      subtle: v('bg-subtle'),
+      accent: v('accent-primary'),
+      'accent-strong': v('accent-primary-strong'),
+      'accent-soft': v('accent-primary-soft'),
+      accent2: v('accent-secondary'),
+      'accent2-strong': v('accent-secondary-strong'),
+      'accent2-soft': v('accent-secondary-soft'),
+      'accent3-soft': v('accent-tertiary-soft'),
+      'info-soft': v('state-info-soft'),
+      error: v('state-error'),
+      'error-soft': v('state-error-soft'),
+      success: v('state-success'),
+      'success-soft': v('state-success-soft'),
+      'warning-soft': v('state-warning-soft'),
+      overlay: v('overlay'),
+    },
+    textColor: {
+      primary: v('text-primary'),
+      secondary: v('text-secondary'),
+      muted: v('text-muted'),
+      'on-accent': v('text-on-accent'),
+      accent: v('accent-primary-text'),
+      accent2: v('accent-secondary-text'),
+      'on-accent2': v('text-on-secondary'),
+      accent3: v('accent-tertiary-text'),
+      info: v('state-info'),
+      error: v('state-error'),
+      success: v('state-success'),
+      warning: v('state-warning'),
+    },
+    borderColor: {
+      transparent: 'transparent',
+      default: v('border-default'),
+      error: v('state-error'),
+      strong: v('border-strong'),
+      focus: v('focus-ring'),
+      accent: v('accent-primary'),
+      accent2: v('accent-secondary'),
+      surface: v('bg-surface'),
+    },
+    ringColor: {
+      focus: v('focus-ring'),
+    },
+    // Type scale: size / line height, weight set per variant in the Text component.
+    fontSize: {
+      display: ['24px', '30px'],
+      title: ['20px', '26px'],
+      heading: ['17px', '22px'],
+      body: ['15px', '22px'],
+      small: ['13px', '18px'],
+      caption: ['12px', '16px'],
+    },
+    // Custom fonts need one family per weight on native, so weight utilities are
+    // replaced by family names: font-sans / font-medium / font-semibold / font-bold.
+    fontFamily: {
+      sans: ['Inter_400Regular'],
+      medium: ['Inter_500Medium'],
+      semibold: ['Inter_600SemiBold'],
+      bold: ['Inter_700Bold'],
+      mono: ['JetBrainsMono_400Regular'],
+    },
+    fontWeight: {},
+    // 4-point spacing scale: 4, 8, 12, 16, 20, 24, 32, 40, 48; 56 only for row heights
+    // and large buttons (ui-context.md).
+    spacing: {
+      0: '0px',
+      px: '1px',
+      0.5: '2px',
+      1: '4px',
+      2: '8px',
+      3: '12px',
+      4: '16px',
+      5: '20px',
+      6: '24px',
+      8: '32px',
+      10: '40px',
+      12: '48px',
+      14: '56px',
+    },
+    borderRadius: {
+      none: '0px',
+      md: '8px',
+      '2xl': '16px',
+      '3xl': '20px',
+      full: '9999px',
+    },
+    extend: {
+      screens: {
+        tablet: '768px',
+        desktop: '1200px',
+      },
+      // Content widths from ui-context.md (e.g. the sign-in card).
+      maxWidth: {
+        form: '400px',
+        // Lists people read top to bottom, e.g. the notification inbox.
+        reading: '720px',
+        content: '1200px',
+      },
+      // Component sizes outside the spacing scale: avatars, image previews
+      // (Unit 09: a logo thumbnail and a file preview), menus and columns.
+      // A size not listed here silently does nothing.
+      width: {
+        9: '36px',
+        24: '96px',
+        28: '112px',
+        36: '144px',
+        64: '256px',
+        72: '288px',
+        thumb: '96px',
+        preview: '160px',
+      },
+      height: { 9: '36px', 24: '96px', thumb: '96px', preview: '160px' },
+      minWidth: { 36: '144px', 48: '192px' },
+      minHeight: { 24: '96px' },
+    },
+  },
+  plugins: [],
+};
