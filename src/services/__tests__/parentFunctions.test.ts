@@ -55,6 +55,11 @@ describe('parent PIN on this device', () => {
     await expect(parentPin.setPin('p', '123')).rejects.toThrow();
     expect(await parentPin.checkPin('p', '1234')).toBe('none');
     await parentPin.setPin('p', '2468');
+    const raw = mockVault.get('tuition.parentPin.p') ?? null;
+    expect(raw).not.toContain('2468');
+    const saved = JSON.parse(raw ?? '{}') as { salt: string; hash: string };
+    expect(saved.hash).toBe(parentPin.hashPin('p', saved.salt, '2468'));
+    expect(parentPin.hashPin('q', saved.salt, '2468')).not.toBe(saved.hash);
     expect(await parentPin.checkPin('p', '2468')).toBe('ok');
     for (let i = 0; i < parentPin.MAX_PIN_TRIES - 1; i += 1) {
       expect(await parentPin.checkPin('p', '0000')).toBe('wrong');
