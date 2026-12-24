@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { isValidUsername, normaliseUsername } from '@/lib/username';
+import { isEmailLogin, isValidUsername, normaliseUsername } from '@/lib/username';
 
 /** Messages are i18n keys; the screen translates them. */
 export type SignInMessageKey =
@@ -13,7 +13,8 @@ export const signInSchema = z.object({
     .string()
     .trim()
     .min(1, message('auth.usernameRequired'))
-    .refine(isValidUsername, message('auth.usernameInvalid'))
+    // A Centre head or platform staff types their email instead (SaaS).
+    .refine((v) => isValidUsername(v) || isEmailLogin(v), message('auth.usernameInvalid'))
     .transform(normaliseUsername),
   password: z.string().min(1, message('auth.passwordRequired')),
 });

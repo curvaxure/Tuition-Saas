@@ -7,7 +7,7 @@ import {
   createAccountArgs,
   createAccountInput,
   type CreateAccountInput,
-  domainOf,
+  centreLoginDomain,
   loginEmail,
   temporaryPassword,
 } from '../_shared/accounts.ts';
@@ -47,7 +47,7 @@ Deno.serve(
     const parsed = createAccountInput.safeParse(await readJson(req));
     if (!parsed.success) throw new FunctionError('validation');
     const input = parsed.data;
-    const { asCaller, admin, callerEmail } = await clientsFor(req);
+    const { asCaller, admin } = await clientsFor(req);
 
     // Also the first permission check: only Admins with the Accounts
     // switch and the SuperAdmin may call it.
@@ -55,9 +55,15 @@ Deno.serve(
     if (available.error) throw new FunctionError(fromDbError(available.error));
     if (!available.data) throw new FunctionError('username_taken');
 
+    // The login lives at the caller's centre: {username}@{code}.login.{app domain}.
+    const centre = await asCaller.rpc('my_centre_code');
+    if (centre.error || typeof centre.data !== 'string') throw new FunctionError('not_allowed');
+    const appDomain = Deno.env.get('APP_DOMAIN');
+    if (!appDomain) throw new Error('APP_DOMAIN is not set');
+
     const password = temporaryPassword();
     const created = await admin.auth.admin.createUser({
-      email: loginEmail(input.username, domainOf(callerEmail)),
+      email: loginEmail(input.username, centreLoginDomain(centre.data, appDomain)),
       password,
       email_confirm: true,
     });

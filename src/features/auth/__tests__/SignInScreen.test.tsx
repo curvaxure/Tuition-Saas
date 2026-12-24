@@ -1,11 +1,14 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import { AppError } from '@/lib/errors';
+import { useCentre } from '@/stores/centre';
 
 import { SignInScreen } from '../SignInScreen';
 
 const mockSignIn = jest.fn();
 
+jest.mock('@/lib/clientConfig', () => ({ getClientConfig: () => ({ appDomain: 'yourapp.in' }) }));
+jest.mock('@/services/centreApi', () => ({ lookupCentre: jest.fn() }));
 jest.mock('../SessionProvider', () => ({
   useSession: () => ({ state: { status: 'signedOut' }, signIn: mockSignIn }),
 }));
@@ -16,13 +19,43 @@ async function fillAndSubmit(username: string, password: string) {
   await fireEvent.press(screen.getByRole('button', { name: 'Sign in' }));
 }
 
-describe('SignInScreen', () => {
-  beforeEach(() => mockSignIn.mockReset());
+const DEMO = {
+  code: 'demo',
+  name: 'Demo Tuition',
+  brandPrimary: null,
+  brandAccent: null,
+  status: 'active',
+};
 
-  it('shows the client name and no sign-up link', async () => {
+describe('SignInScreen', () => {
+  beforeEach(() => {
+    mockSignIn.mockReset();
+    useCentre.getState().setCentre(DEMO);
+  });
+
+  it("shows the centre's name and no sign-up link", async () => {
     await render(<SignInScreen />);
     expect(screen.queryByText(/sign up/i)).toBeNull();
     expect(screen.getByRole('header')).toBeTruthy();
+    expect(screen.getByText('Demo Tuition')).toBeTruthy();
+  });
+
+  it('asks for the centre first on a new device', async () => {
+    useCentre.getState().clearCentre();
+    await render(<SignInScreen />);
+    expect(screen.getByText('Find your centre')).toBeTruthy();
+    expect(screen.queryByLabelText('Password')).toBeNull();
+  });
+
+  it('lets a Centre head sign in with their email without a centre', async () => {
+    useCentre.getState().clearCentre();
+    mockSignIn.mockResolvedValueOnce(undefined);
+    await render(<SignInScreen />);
+    await fireEvent.press(screen.getByText('Centre head? Sign in with your email'));
+    await fireEvent.changeText(screen.getByLabelText('Email'), 'Asha@Example.com');
+    await fireEvent.changeText(screen.getByLabelText('Password'), 'secret');
+    await fireEvent.press(screen.getByRole('button', { name: 'Sign in' }));
+    await waitFor(() => expect(mockSignIn).toHaveBeenCalledWith('asha@example.com', 'secret'));
   });
 
   it('asks for both fields before calling the server', async () => {

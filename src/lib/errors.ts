@@ -18,6 +18,7 @@ export type AppErrorCode =
   | 'students_only'
   | 'too_many_accounts'
   | 'username_taken'
+  | 'centre_required'
   | 'file_type'
   | 'file_too_large'
   | 'room_clash'
@@ -121,6 +122,7 @@ const MESSAGE_KEYS = {
   students_only: 'errors.studentsOnly',
   too_many_accounts: 'errors.tooManyAccounts',
   username_taken: 'errors.usernameTaken',
+  centre_required: 'errors.centreRequired',
   file_type: 'errors.fileType',
   file_too_large: 'errors.fileTooLarge',
   room_clash: 'errors.roomClash',

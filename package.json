@@ -90,7 +90,8 @@
     "db:types": "supabase gen types --lang typescript --remote --schema public > src/types/database.types.ts",
     "typecheck:functions": "tsc -p tsconfig.functions.json",
     "functions:deploy": "supabase functions deploy create-account reset-password change-username sign-file-url request-reset dispatch-notifications record-payment reverse-payment send-fee-reminder make-report-card export-report export-student-data --use-api --no-verify-jwt",
-    "code-map": "node scripts/code-map.mjs"
+    "code-map": "node scripts/code-map.mjs",
+    "db:types:local": "supabase gen types typescript --local --schema public > src/types/database.types.ts && prettier --write src/types/database.types.ts"
   },
   "private": true,
   "jest": {

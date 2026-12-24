@@ -100,7 +100,12 @@ jest.mock('../sessionStorage', () => ({
 }));
 jest.mock('@/lib/clientConfig', () => ({ getClientConfig: () => ({ appDomain: 'demo.test' }) }));
 jest.mock('@/lib/username', () => ({
-  loginEmail: (username: string, domain: string) => `${username}@${domain}`,
+  isEmailLogin: (input: string) => input.includes('@'),
+  loginEmail: (username: string, centre: string, domain: string) =>
+    `${username}@${centre}.login.${domain}`,
+}));
+jest.mock('@/stores/centre', () => ({
+  useCentre: { getState: () => ({ centre: { code: 'demo', name: 'Demo' } }) },
 }));
 jest.mock('../api', () => ({
   getMyProfile: (userId: string) => {

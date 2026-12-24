@@ -1,4 +1,4 @@
-import { isValidUsername, loginEmail, normaliseUsername } from '../username';
+import { isEmailLogin, isValidUsername, loginEmail, normaliseUsername } from '../username';
 
 describe('usernames', () => {
   it('trims and lower-cases', () => {
@@ -16,7 +16,13 @@ describe('usernames', () => {
     expect(isValidUsername(name)).toBe(false);
   });
 
-  it('builds the internal login address from the client domain', () => {
-    expect(loginEmail(' PUN0001', 'tuition.test')).toBe('pun0001@login.tuition.test');
+  it('builds the internal login address from the centre and the app domain', () => {
+    expect(loginEmail(' PUN0001', 'Demo', 'tuition.test')).toBe('pun0001@demo.login.tuition.test');
+  });
+
+  it('uses an email as typed (Centre heads, platform staff)', () => {
+    expect(loginEmail(' Asha@Example.com ', 'demo', 'tuition.test')).toBe('asha@example.com');
+    expect(isEmailLogin('asha@example.com')).toBe(true);
+    expect(isEmailLogin('asha.patil')).toBe(false);
   });
 });

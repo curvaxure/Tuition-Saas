@@ -13,10 +13,18 @@ export function isValidUsername(input: string): boolean {
   return USERNAME_PATTERN.test(normaliseUsername(input));
 }
 
+/** True when what was typed is an email address (Centre heads and platform staff). */
+export function isEmailLogin(input: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.trim());
+}
+
 /**
- * Supabase Auth needs an email, so each login has an internal address
- * that never receives mail: {username}@login.{appDomain}.
+ * Supabase Auth needs an email, so each username login has an internal
+ * address that never receives mail: {username}@{centre code}.login.{appDomain}
+ * (SaaS: usernames are unique within a centre). An email typed instead is
+ * used as it is (a Centre head who signed up, platform staff).
  */
-export function loginEmail(username: string, appDomain: string): string {
-  return `${normaliseUsername(username)}@login.${appDomain}`;
+export function loginEmail(username: string, centreCode: string, appDomain: string): string {
+  if (isEmailLogin(username)) return username.trim().toLowerCase();
+  return `${normaliseUsername(username)}@${centreCode.trim().toLowerCase()}.login.${appDomain}`;
 }

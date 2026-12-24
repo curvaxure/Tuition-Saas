@@ -12,6 +12,8 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style' | 'placehol
   error?: string;
   /** Content inside the field on the right, e.g. the show-password button. */
   right?: ReactNode;
+  /** An icon inside the field on the left (canvas sign-in fields). */
+  left?: ReactNode;
   disabled?: boolean;
   className?: string;
   ref?: Ref<ComponentRef<typeof TextInput>>;
@@ -22,6 +24,7 @@ export function TextField({
   hint,
   error,
   right,
+  left,
   disabled = false,
   className,
   onFocus,
@@ -33,18 +36,25 @@ export function TextField({
   const [focused, setFocused] = useState(false);
 
   return (
-    <View className={cn('gap-1', className)}>
-      <Text variant="small" tone="secondary" className="font-semibold">
+    <View className={cn('gap-1.5', className)}>
+      <Text tone="secondary" className="font-semibold text-[14px] leading-[18px]">
         {label}
       </Text>
       <View
+        style={{ borderWidth: 1.5 }}
         className={cn(
-          'min-h-12 flex-row items-center rounded-md border bg-surface pl-3',
-          right ? 'pr-0' : 'pr-3',
-          error ? 'border-error' : focused ? 'border-focus' : 'border-strong',
+          'min-h-13 flex-row items-center gap-2 rounded-xl bg-surface pl-3.5',
+          right ? 'pr-0' : 'pr-3.5',
+          error ? 'border-error' : focused ? 'border-ink' : 'border-strong',
+          focused && !error && 'web:shadow-[0_0_0_4px_var(--accent-primary-soft)]',
           disabled && 'bg-subtle opacity-50',
         )}
       >
+        {left ? (
+          <View importantForAccessibility="no" aria-hidden>
+            {left}
+          </View>
+        ) : null}
         <TextInput
           ref={ref}
           accessibilityLabel={label}

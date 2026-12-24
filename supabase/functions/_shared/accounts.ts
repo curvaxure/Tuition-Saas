@@ -104,6 +104,23 @@ export function createAccountArgs(input: CreateAccountInput, userId: string) {
   };
 }
 
+/**
+ * A centre's login domain: {centre code}.login.{app domain}. Every staff and
+ * student login of the centre is {username}@ this domain (SaaS, unit S03).
+ */
+export function centreLoginDomain(centreCode: string, appDomain: string): string {
+  const code = centreCode.trim().toLowerCase();
+  const domain = appDomain.trim().toLowerCase();
+  if (!/^[a-z0-9][a-z0-9-]{2,29}$/.test(code)) throw new Error('Not a centre code');
+  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(domain)) throw new Error('Not an app domain');
+  return `${code}.login.${domain}`;
+}
+
+/** True for an internal login address (made from a username), false for a real email. */
+export function isUsernameLogin(address: string): boolean {
+  return /^[^@]+@[a-z0-9-]+\.login\./.test(address.toLowerCase());
+}
+
 /** The internal login address: lower-cased username at the client's login domain. */
 export function loginEmail(name: string, domain: string): string {
   return `${name.trim().toLowerCase()}@${domain}`;

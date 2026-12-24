@@ -384,7 +384,8 @@
     "transferOtherYear": "Pick a batch of the same academic year.",
     "transferDate": "Pick a date from when the student joined their batch, up to today.",
     "requestOpen": "You have already asked for this. The office will reply.",
-    "requestHandled": "This request was already handled."
+    "requestHandled": "This request was already handled.",
+    "centreRequired": "Pick your centre first."
   },
   "files": {
     "uploading": "Uploading {{name}}",
@@ -2370,5 +2371,31 @@
     "requests": "Your requests",
     "noRequests": "No requests yet.",
     "onlyParent": "A parent or guardian should send these requests."
+  },
+  "saas": {
+    "brandName": "[Your brand]",
+    "signIn": {
+      "welcome": "Welcome back",
+      "help": "Sign in with the username the centre gave you.",
+      "emailHelp": "Centre heads and our team sign in with their email.",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "usernamePlaceholder": "aarav.shah",
+      "passwordPlaceholder": "Your password",
+      "noAccount": "No account? Your centre creates it for you.",
+      "notYourCentre": "Not {{name}}? Change centre",
+      "tagline": "Classes, notes, attendance and results in one place."
+    },
+    "findCentre": {
+      "title": "Find your centre",
+      "help": "Type your centre's code or web address. You only do this once on this device.",
+      "label": "Centre code or web address",
+      "placeholder": "democlasses.{{domain}}",
+      "hint": "Your centre can tell you this. It is on your welcome message.",
+      "next": "Continue",
+      "notFound": "We could not find that centre. Check the spelling with your centre.",
+      "startTrial": "Run a centre? Start a free trial",
+      "ownerEmail": "Centre head? Sign in with your email"
+    }
   }
 }

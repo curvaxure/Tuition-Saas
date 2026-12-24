@@ -105,7 +105,10 @@ describe('reset', () => {
   });
 
   it('needs a username', () => {
-    expect(requestResetInput.safeParse({ username: ' priya.k ' }).success).toBe(true);
-    expect(requestResetInput.safeParse({ username: 'ab' }).success).toBe(false);
+    expect(requestResetInput.safeParse({ username: ' priya.k ', centre: 'Demo' }).success).toBe(
+      true,
+    );
+    expect(requestResetInput.safeParse({ username: 'ab', centre: 'demo' }).success).toBe(false);
+    expect(requestResetInput.safeParse({ username: 'priya.k' }).success).toBe(false);
   });
 });

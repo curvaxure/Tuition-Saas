@@ -52,6 +52,8 @@ module.exports = {
       default: v('border-default'),
       error: v('state-error'),
       strong: v('border-strong'),
+      // Canvas: a focused field takes the ink colour.
+      ink: v('text-primary'),
       focus: v('focus-ring'),
       accent: v('accent-primary'),
       accent2: v('accent-secondary'),
@@ -62,7 +64,10 @@ module.exports = {
     },
     // Type scale: size / line height, weight set per variant in the Text component.
     fontSize: {
-      display: ['24px', '30px'],
+      // Canvas type scale (design/canvas/shared.css): .display 28/34, auth
+      // and onboarding headlines 26/32, section titles 17/22.
+      hero: ['26px', '32px'],
+      display: ['28px', '34px'],
       title: ['20px', '26px'],
       heading: ['17px', '22px'],
       body: ['15px', '22px'],
@@ -76,6 +81,7 @@ module.exports = {
       medium: ['Inter_500Medium'],
       semibold: ['Inter_600SemiBold'],
       bold: ['Inter_700Bold'],
+      extrabold: ['Inter_800ExtraBold'],
       mono: ['JetBrainsMono_400Regular'],
     },
     fontWeight: {},
@@ -85,9 +91,11 @@ module.exports = {
       0: '0px',
       px: '1px',
       0.5: '2px',
+      1.5: '6px',
       1: '4px',
       2: '8px',
       3: '12px',
+      3.5: '14px',
       4: '16px',
       5: '20px',
       6: '24px',
@@ -96,9 +104,15 @@ module.exports = {
       12: '48px',
       14: '56px',
     },
+    // Canvas radii: fields and buttons 14, small buttons and icon tiles 12,
+    // cards 18, sheets 24 (design/canvas/shared.css).
     borderRadius: {
       none: '0px',
       md: '8px',
+      lg: '12px',
+      xl: '14px',
+      card: '18px',
+      sheet: '24px',
       '2xl': '16px',
       '3xl': '20px',
       full: '9999px',
@@ -128,7 +142,14 @@ module.exports = {
         thumb: '96px',
         preview: '160px',
       },
-      height: { 9: '36px', 24: '96px', thumb: '96px', preview: '160px' },
+      height: {
+        9: '36px',
+        13: '52px',
+        19: '76px',
+        24: '96px',
+        thumb: '96px',
+        preview: '160px',
+      },
       minWidth: { 36: '144px', 48: '192px' },
       minHeight: { 24: '96px' },
     },

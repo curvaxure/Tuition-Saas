@@ -70,7 +70,7 @@ select is((select count(*)::int from public.profiles), 1, 'Alpha sees only its p
 select is((select count(*)::int from public.academic_years), 1, 'Alpha sees only its years');
 select is((select count(*)::int from public.rooms), 0, 'Alpha does not see Beta''s room');
 select is((select count(*)::int from public.centres), 1, 'Alpha sees only its own centre row');
-select throws_ok($$ select count(*) from public.platform_staff $$, '42501', null,
+select is((select count(*)::int from public.platform_staff), 0,
   'centres cannot read the platform team');
 select is((select count(*)::int from public.dashboard_overview()), 1,
   'a definer function (dashboard) lists only Alpha''s branch');

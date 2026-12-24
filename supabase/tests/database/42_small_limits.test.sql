@@ -152,9 +152,9 @@ insert into public.consents (student_id, policy_version_id, method, given_by_nam
    from public.policy_versions v where v.is_current);
 
 -- Resets: three an hour per username, any case.
-select ok(public.reserve_reset('T-Limit', 3) and public.reserve_reset('t-limit', 3) and public.reserve_reset('t-limit', 3),
+select ok(public.reserve_reset((select id from public.centres limit 1), 'T-Limit', 3) and public.reserve_reset((select id from public.centres limit 1), 't-limit', 3) and public.reserve_reset((select id from public.centres limit 1), 't-limit', 3),
   'three resets an hour are allowed');
-select is(public.reserve_reset('T-LIMIT', 3), false, 'the fourth is refused');
+select is(public.reserve_reset((select id from public.centres limit 1), 'T-LIMIT', 3), false, 'the fourth is refused');
 select is((select count(*)::int from public.reset_requests where username = 't-limit'), 3, 'only allowed requests are recorded');
 
 -- Push: the 10 most recent devices stay.

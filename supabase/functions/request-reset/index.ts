@@ -29,6 +29,7 @@ Deno.serve(
       throw new FunctionError('validation');
     }
     const username = parsed.data.username.toLowerCase();
+    const centreCode = parsed.data.centre;
     const admin = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ??
@@ -37,17 +38,21 @@ Deno.serve(
       { auth: { persistSession: false, autoRefreshToken: false } },
     );
 
+    const centre = await admin.from('centres').select('id').eq('code', centreCode).maybeSingle();
+    if (!centre.data) return json(SAME_ANSWER);
+
     // Counts and records in one step, so parallel requests share the limit.
     const reserved = await admin.rpc('reserve_reset', {
+      p_centre: centre.data.id,
       p_username: username,
       p_limit: RESETS_PER_HOUR,
     });
     if (reserved.error) throw new FunctionError('unknown');
     if (reserved.data !== true) throw new FunctionError('rate_limited');
-
     const person = await admin
       .from('profiles')
       .select('id, full_name, username, is_active, deleted_at, anonymised_at')
+      .eq('centre_id', centre.data.id)
       .ilike('username', username.replace(/[\\%_]/g, '\\$&'))
       .maybeSingle();
     const p = person.data;

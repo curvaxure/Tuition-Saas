@@ -2,7 +2,7 @@
 // changes a person's username. The login address changes with the service
 // role, then rename_person() stores the username as the caller; if that
 // fails the old address is put back. Password and sessions are unchanged.
-import { changeUsernameInput, domainOf, loginEmail } from '../_shared/accounts.ts';
+import { changeUsernameInput, domainOf, isUsernameLogin, loginEmail } from '../_shared/accounts.ts';
 import { clientsFor } from '../_shared/clients.ts';
 import { FunctionError, fromDbError, handle, json, readJson } from '../_shared/http.ts';
 
@@ -20,9 +20,13 @@ Deno.serve(
     const current = await admin.auth.admin.getUserById(user_id);
     const oldEmail = current.data.user?.email;
     if (current.error || !oldEmail) throw new FunctionError('not_found');
-    const newEmail = loginEmail(username, domainOf(oldEmail));
+    // A Centre head who signed up logs in with their own email, which a
+    // username change leaves alone.
+    const newEmail = isUsernameLogin(oldEmail)
+      ? loginEmail(username, domainOf(oldEmail))
+      : oldEmail;
 
-    // Only the letter case changes: same login address.
+    // Only the letter case changes (or an email login): same login address.
     const moved = newEmail !== oldEmail;
     if (moved) {
       const available = await asCaller.rpc('username_available', { p_username: username });

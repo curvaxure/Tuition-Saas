@@ -2,7 +2,8 @@
 // account switch (Unit 06b) and "Forgot password" (Unit 12).
 import { getClientConfig } from '@/lib/clientConfig';
 import { AppError, toAppError } from '@/lib/errors';
-import { loginEmail } from '@/lib/username';
+import { isEmailLogin, loginEmail } from '@/lib/username';
+import { useCentre } from '@/stores/centre';
 
 import * as vault from './accountVault';
 import { getMyProfile, type MyProfile } from './api';
@@ -23,8 +24,20 @@ export interface SignedInUser {
  * or deleted account is signed straight out again (AppError
  * 'account_inactive').
  */
+/**
+ * The login address for what was typed: an email as it is, a username at
+ * the centre picked on this device (SaaS). AppError centre_required when a
+ * username is typed before a centre is picked.
+ */
+export function loginAddress(username: string): string {
+  if (isEmailLogin(username)) return loginEmail(username, '', getClientConfig().appDomain);
+  const centre = useCentre.getState().centre;
+  if (!centre) throw new AppError('centre_required');
+  return loginEmail(username, centre.code, getClientConfig().appDomain);
+}
+
 export async function signIn(username: string, password: string): Promise<SignedInUser> {
-  const email = loginEmail(username, getClientConfig().appDomain);
+  const email = loginAddress(username);
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) throw toAppError(error);
 
@@ -52,7 +65,26 @@ export async function changePassword(newPassword: string): Promise<void> {
  * exists; AppError rate_limited after 3 requests an hour.
  */
 export async function requestPasswordReset(username: string): Promise<void> {
-  await invokeFunction('request-reset', { username: username.trim() });
+  // A Centre head (or platform staff) signs in with their own email: Supabase
+  // Auth sends the reset link itself.
+  if (isEmailLogin(username)) {
+    const { error } = await supabase.auth.resetPasswordForEmail(username.trim().toLowerCase(), {
+      redirectTo: resetRedirect(),
+    });
+    if (error) throw toAppError(error);
+    return;
+  }
+  const centre = useCentre.getState().centre;
+  if (!centre) throw new AppError('centre_required');
+  await invokeFunction('request-reset', { username: username.trim(), centre: centre.code });
+}
+
+/** Where an email reset link opens: this web app's reset page, or the app's scheme. */
+function resetRedirect(): string | undefined {
+  if (typeof window !== 'undefined' && window.location?.origin) {
+    return `${window.location.origin}/reset-password`;
+  }
+  return undefined;
 }
 
 /**
@@ -200,7 +232,7 @@ export async function addAccount(
   if ((await vault.listSaved()).length + 1 >= vault.MAX_CHILDREN) {
     throw new AppError('too_many_accounts');
   }
-  const email = loginEmail(username, getClientConfig().appDomain);
+  const email = loginAddress(username);
   return whileSwapping(async () => {
     // A sign-in replaces the stored session, so the current child is saved first.
     await vault.putSaved(toSaved(current, await activeSession()));

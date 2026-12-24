@@ -45,6 +45,8 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
   variant?: ButtonVariant;
   size?: ButtonSize;
   icon?: LucideIcon;
+  /** An icon after the label (canvas: "Sign in →"). */
+  iconRight?: LucideIcon;
   loading?: boolean;
   fullWidth?: boolean;
   /** Where the button sits in a column when not full width. */
@@ -57,6 +59,7 @@ export function Button({
   variant = 'primary',
   size = 'md',
   icon,
+  iconRight,
   loading = false,
   fullWidth = false,
   align = 'start',
@@ -75,7 +78,8 @@ export function Button({
       aria-busy={loading}
       disabled={inactive}
       className={cn(
-        'flex-row items-center justify-center gap-2 rounded-md px-4',
+        // Canvas .btn: radius 14, 48 high (lg 56), 20 side padding.
+        'flex-row items-center justify-center gap-2 rounded-xl px-5',
         size === 'lg' ? 'min-h-14' : 'min-h-12',
         fullWidth ? 'w-full' : align === 'center' ? 'self-center' : 'self-start',
         containerClass[variant],
@@ -89,9 +93,14 @@ export function Button({
       ) : icon ? (
         <Icon icon={icon} size={20} tone={labelTone[variant]} />
       ) : null}
-      <Text variant="bodyStrong" tone={labelTone[variant]}>
+      <Text
+        variant="bodyStrong"
+        tone={labelTone[variant]}
+        className={cn('font-bold', size === 'lg' && 'text-[16px]')}
+      >
         {label}
       </Text>
+      {iconRight && !loading ? <Icon icon={iconRight} size={20} tone={labelTone[variant]} /> : null}
     </Pressable>
   );
 }
