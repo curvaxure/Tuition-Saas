@@ -78,7 +78,9 @@ export const MessageBubble = memo(function MessageBubble({
               <CheckCheck
                 size={16}
                 strokeWidth={2}
-                color={message.readByAll ? colors['--accent-secondary'] : colors['--text-secondary']}
+                color={
+                  message.readByAll ? colors['--accent-secondary'] : colors['--text-secondary']
+                }
               />
             </View>
           ) : null}
@@ -105,7 +107,7 @@ function Body({ message }: { message: ChatMessage }) {
         accessibilityLabel={t('chat.conversation.openFile', { name: message.fileName ?? '' })}
         disabled={!message.fileId}
         onPress={() => message.fileId && void openFile(message.fileId)}
-        className="my-1 min-w-48 flex-row items-center gap-2.5 rounded-lg border border-default bg-subtle px-2.5 py-2"
+        className="gap-2.5 px-2.5 my-1 min-w-48 flex-row items-center rounded-lg border border-default bg-subtle py-2"
       >
         <View className="h-10 w-9 items-center justify-center rounded-md bg-error-soft">
           <Icon icon={FileText} size={20} tone="error" />
@@ -127,7 +129,7 @@ function Body({ message }: { message: ChatMessage }) {
         accessibilityRole="link"
         accessibilityLabel={t('chat.conversation.openLink', { url: message.linkUrl ?? '' })}
         onPress={() => message.linkUrl && void Linking.openURL(message.linkUrl)}
-        className="my-1 rounded-md border-l-4 border-ink bg-subtle px-2.5 py-1.5"
+        className="px-2.5 my-1 rounded-md border-l-4 border-ink bg-subtle py-1.5"
       >
         {message.body ? (
           <Text variant="small" className="font-semibold">
@@ -157,7 +159,11 @@ function Photo({ fileId, name }: { fileId: string | null; name: string }) {
       className="my-1 h-photo w-photo items-center justify-center overflow-hidden rounded-lg bg-subtle"
     >
       {url && fileId ? (
-        <Image source={{ uri: url, cacheKey: fileId }} className="h-full w-full" contentFit="cover" />
+        <Image
+          source={{ uri: url, cacheKey: fileId }}
+          className="h-full w-full"
+          contentFit="cover"
+        />
       ) : (
         <View className="items-center gap-1.5">
           <Icon icon={ImageIcon} size={24} tone="muted" />

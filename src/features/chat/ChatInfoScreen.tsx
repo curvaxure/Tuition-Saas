@@ -53,7 +53,15 @@ const DANGER_ICONS: Record<DangerKey, LucideIcon> = {
 };
 
 /** Group info or contact info (canvas "INFO"). */
-export function ChatInfoScreen({ id, meId, homeHref }: { id: string; meId: string; homeHref: string }) {
+export function ChatInfoScreen({
+  id,
+  meId,
+  homeHref,
+}: {
+  id: string;
+  meId: string;
+  homeHref: string;
+}) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const toast = useToast();
@@ -72,7 +80,12 @@ export function ChatInfoScreen({ id, meId, homeHref }: { id: string; meId: strin
   const back = () => (router.canGoBack() ? router.back() : router.replace(`/chat/${id}`));
 
   if (conversation.isError) {
-    return <ErrorState message={t(toAppError(conversation.error).messageKey)} onRetry={() => void conversation.refetch()} />;
+    return (
+      <ErrorState
+        message={t(toAppError(conversation.error).messageKey)}
+        onRetry={() => void conversation.refetch()}
+      />
+    );
   }
 
   const items = media.data ?? [];
@@ -84,8 +97,16 @@ export function ChatInfoScreen({ id, meId, homeHref }: { id: string; meId: strin
 
   return (
     <View className="flex-1 bg-base">
-      <View style={{ paddingTop: insets.top + 8 }} className="flex-row items-center gap-1 bg-base px-2 pb-2">
-        <Pressable accessibilityRole="button" accessibilityLabel={t('chat.info.back')} onPress={back} className="h-12 w-10 items-center justify-center">
+      <View
+        style={{ paddingTop: insets.top + 8 }}
+        className="flex-row items-center gap-1 bg-base px-2 pb-2"
+      >
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('chat.info.back')}
+          onPress={back}
+          className="h-12 w-10 items-center justify-center"
+        >
           <Icon icon={ChevronLeft} size={24} />
         </Pressable>
         <Text variant="title" className="font-bold" accessibilityRole="header">
@@ -101,7 +122,13 @@ export function ChatInfoScreen({ id, meId, homeHref }: { id: string; meId: strin
         <ScrollView contentContainerClassName="w-full max-w-reading self-center gap-3.5 px-4 pb-10">
           <View className="items-center gap-0.5 py-2">
             <View className="mb-2">
-              <ChatAvatar name={c.title} role={c.otherRole} fileId={c.otherAvatarFileId} group={group} size="xl" />
+              <ChatAvatar
+                name={c.title}
+                role={c.otherRole}
+                fileId={c.otherAvatarFileId}
+                group={group}
+                size="xl"
+              />
             </View>
             <Text variant="title" className="text-center">
               {c.title}
@@ -116,7 +143,10 @@ export function ChatInfoScreen({ id, meId, homeHref }: { id: string; meId: strin
             </Text>
             {group ? null : (
               <View className="mt-1">
-                <RoleTag role={c.otherRole} label={c.otherRole ? t(`chat.roles.${c.otherRole}`) : ''} />
+                <RoleTag
+                  role={c.otherRole}
+                  label={c.otherRole ? t(`chat.roles.${c.otherRole}`) : ''}
+                />
               </View>
             )}
           </View>
@@ -131,7 +161,9 @@ export function ChatInfoScreen({ id, meId, homeHref }: { id: string; meId: strin
               <View className="flex-1">
                 <Text variant="bodyStrong">{t('chat.info.media')}</Text>
                 <Text variant="small" tone="muted">
-                  {total ? t('chat.info.mediaSummary', { photos: photos.length, links, docs }) : t('chat.info.nothingShared')}
+                  {total
+                    ? t('chat.info.mediaSummary', { photos: photos.length, links, docs })
+                    : t('chat.info.nothingShared')}
                 </Text>
               </View>
               <Icon icon={ChevronRight} size={20} />
@@ -146,14 +178,35 @@ export function ChatInfoScreen({ id, meId, homeHref }: { id: string; meId: strin
           </Pressable>
 
           <View className="rounded-card border border-default bg-surface">
-            <InfoToggle icon={Star} tint="bg-accent-soft" tone="accent" label={t('chat.info.favourite')} hint={t('chat.info.favouriteHint')} value={c.isFavourite} onChange={() => actions.toggle('favourite')} first />
-            <InfoToggle icon={Pin} label={t('chat.info.pin')} hint={t('chat.info.pinHint')} value={c.isPinned} onChange={() => actions.toggle('pinned')} />
-            <InfoToggle icon={BellOff} label={t('chat.info.mute')} hint={t('chat.info.muteHint')} value={c.isMuted} onChange={() => actions.toggle('muted')} />
+            <InfoToggle
+              icon={Star}
+              tint="bg-accent-soft"
+              tone="accent"
+              label={t('chat.info.favourite')}
+              hint={t('chat.info.favouriteHint')}
+              value={c.isFavourite}
+              onChange={() => actions.toggle('favourite')}
+              first
+            />
+            <InfoToggle
+              icon={Pin}
+              label={t('chat.info.pin')}
+              hint={t('chat.info.pinHint')}
+              value={c.isPinned}
+              onChange={() => actions.toggle('pinned')}
+            />
+            <InfoToggle
+              icon={BellOff}
+              label={t('chat.info.mute')}
+              hint={t('chat.info.muteHint')}
+              value={c.isMuted}
+              onChange={() => actions.toggle('muted')}
+            />
           </View>
 
           {group ? (
             <>
-              <View className="flex-row items-end justify-between px-0.5 pt-2.5">
+              <View className="pt-2.5 flex-row items-end justify-between px-0.5">
                 <Text variant="caption" tone="muted" className="font-bold uppercase tracking-wide">
                   {t('chat.info.members', { count: c.memberCount })}
                 </Text>
@@ -164,18 +217,32 @@ export function ChatInfoScreen({ id, meId, homeHref }: { id: string; meId: strin
               <View className="rounded-card border border-default bg-surface">
                 {c.isAdmin && !c.hasLeft ? (
                   <>
-                    <ActionRow icon={UserPlus} label={t('chat.info.addMembers')} onPress={() => router.push(`/chat/${id}/add`)} first />
-                    <ActionRow icon={Pencil} label={t('chat.info.rename')} onPress={() => setRenaming(c.title)} />
+                    <ActionRow
+                      icon={UserPlus}
+                      label={t('chat.info.addMembers')}
+                      onPress={() => router.push(`/chat/${id}/add`)}
+                      first
+                    />
+                    <ActionRow
+                      icon={Pencil}
+                      label={t('chat.info.rename')}
+                      onPress={() => setRenaming(c.title)}
+                    />
                   </>
                 ) : null}
                 {(members.data ?? []).map((m, i) => (
                   <Pressable
                     key={m.userId}
                     accessibilityRole={c.isAdmin && !m.isMe ? 'button' : undefined}
-                    accessibilityHint={c.isAdmin && !m.isMe ? t('chat.info.remove', { name: m.fullName }) : undefined}
+                    accessibilityHint={
+                      c.isAdmin && !m.isMe ? t('chat.info.remove', { name: m.fullName }) : undefined
+                    }
                     disabled={!c.isAdmin || m.isMe || c.hasLeft}
                     onPress={() => setRemoving(m)}
-                    className={cn('min-h-14 flex-row items-center gap-3 px-4 py-3', (i > 0 || c.isAdmin) && 'border-t border-default')}
+                    className={cn(
+                      'min-h-14 flex-row items-center gap-3 px-4 py-3',
+                      (i > 0 || c.isAdmin) && 'border-t border-default',
+                    )}
                   >
                     <ChatAvatar name={m.fullName} role={m.role} fileId={m.avatarFileId} />
                     <View className="min-w-0 flex-1">
@@ -185,7 +252,10 @@ export function ChatInfoScreen({ id, meId, homeHref }: { id: string; meId: strin
                       <RoleTag role={m.role} label={t(`chat.roles.${m.role}`)} />
                     </View>
                     {m.isAdmin ? (
-                      <Text variant="caption" className="rounded-md bg-accent-soft px-2 py-0.5 font-bold text-accent">
+                      <Text
+                        variant="caption"
+                        className="rounded-md bg-accent-soft px-2 py-0.5 font-bold text-accent"
+                      >
                         {t('chat.info.groupAdmin')}
                       </Text>
                     ) : null}
@@ -195,7 +265,11 @@ export function ChatInfoScreen({ id, meId, homeHref }: { id: string; meId: strin
             </>
           ) : (
             <>
-              <Text variant="caption" tone="muted" className="px-0.5 pt-2.5 font-bold uppercase tracking-wide">
+              <Text
+                variant="caption"
+                tone="muted"
+                className="pt-2.5 px-0.5 font-bold uppercase tracking-wide"
+              >
                 {t('chat.info.common', { count: common.data?.length ?? 0 })}
               </Text>
               <View className="rounded-card border border-default bg-surface">
@@ -205,7 +279,15 @@ export function ChatInfoScreen({ id, meId, homeHref }: { id: string; meId: strin
                   </Text>
                 ) : (
                   (common.data ?? []).map((g, i) => (
-                    <Pressable key={g.id} accessibilityRole="button" onPress={() => router.replace(`/chat/${g.id}`)} className={cn('min-h-14 flex-row items-center gap-3 px-4 py-3 hover:bg-subtle', i > 0 && 'border-t border-default')}>
+                    <Pressable
+                      key={g.id}
+                      accessibilityRole="button"
+                      onPress={() => router.replace(`/chat/${g.id}`)}
+                      className={cn(
+                        'min-h-14 flex-row items-center gap-3 px-4 py-3 hover:bg-subtle',
+                        i > 0 && 'border-t border-default',
+                      )}
+                    >
                       <ChatAvatar name={g.name} group size="md" />
                       <View className="flex-1">
                         <Text variant="bodyStrong">{g.name}</Text>
@@ -222,8 +304,20 @@ export function ChatInfoScreen({ id, meId, homeHref }: { id: string; meId: strin
 
           <View className="rounded-card border border-default bg-surface">
             {actions.danger.map((d, i) => (
-              <Pressable key={d.key} accessibilityRole="button" onPress={() => actions.run(d.key)} className={cn('min-h-14 flex-row items-center gap-3 px-4 py-3 hover:bg-subtle', i > 0 && 'border-t border-default')}>
-                <Icon icon={DANGER_ICONS[d.key]} size={20} tone={d.key === 'export' ? 'primary' : 'error'} />
+              <Pressable
+                key={d.key}
+                accessibilityRole="button"
+                onPress={() => actions.run(d.key)}
+                className={cn(
+                  'min-h-14 flex-row items-center gap-3 px-4 py-3 hover:bg-subtle',
+                  i > 0 && 'border-t border-default',
+                )}
+              >
+                <Icon
+                  icon={DANGER_ICONS[d.key]}
+                  size={20}
+                  tone={d.key === 'export' ? 'primary' : 'error'}
+                />
                 <Text className={d.key === 'export' ? undefined : 'text-error'}>{d.label}</Text>
               </Pressable>
             ))}
@@ -233,7 +327,16 @@ export function ChatInfoScreen({ id, meId, homeHref }: { id: string; meId: strin
 
       <ConfirmSheet {...actions.confirm} />
       <ConfirmSheet
-        content={removing ? { title: t('chat.info.removeTitle', { name: removing.fullName }), body: t('chat.info.removeBody', { name: firstName(removing.fullName) }), button: t('chat.info.removeButton'), danger: true } : null}
+        content={
+          removing
+            ? {
+                title: t('chat.info.removeTitle', { name: removing.fullName }),
+                body: t('chat.info.removeBody', { name: firstName(removing.fullName) }),
+                button: t('chat.info.removeButton'),
+                danger: true,
+              }
+            : null
+        }
         busy={remove.isPending}
         onClose={() => setRemoving(null)}
         onConfirm={() =>
@@ -250,8 +353,18 @@ export function ChatInfoScreen({ id, meId, homeHref }: { id: string; meId: strin
           )
         }
       />
-      <ChatSheet visible={renaming !== null} onClose={() => setRenaming(null)} title={t('chat.info.rename')} closeLabel={t('chat.confirm.cancel')}>
-        <TextField label={t('chat.info.renameLabel')} value={renaming ?? ''} onChangeText={setRenaming} maxLength={60} />
+      <ChatSheet
+        visible={renaming !== null}
+        onClose={() => setRenaming(null)}
+        title={t('chat.info.rename')}
+        closeLabel={t('chat.confirm.cancel')}
+      >
+        <TextField
+          label={t('chat.info.renameLabel')}
+          value={renaming ?? ''}
+          onChangeText={setRenaming}
+          maxLength={60}
+        />
         <Button
           label={t('chat.info.renameSave')}
           fullWidth
@@ -276,7 +389,15 @@ export function ChatInfoScreen({ id, meId, homeHref }: { id: string; meId: strin
   );
 }
 
-function IconTile({ icon, tint = 'bg-subtle', tone = 'secondary' }: { icon: LucideIcon; tint?: string; tone?: 'accent' | 'secondary' }) {
+function IconTile({
+  icon,
+  tint = 'bg-subtle',
+  tone = 'secondary',
+}: {
+  icon: LucideIcon;
+  tint?: string;
+  tone?: 'accent' | 'secondary';
+}) {
   return (
     <View className={cn('h-9 w-9 items-center justify-center rounded-lg', tint)}>
       <Icon icon={icon} size={20} tone={tone} />
@@ -284,9 +405,26 @@ function IconTile({ icon, tint = 'bg-subtle', tone = 'secondary' }: { icon: Luci
   );
 }
 
-function ActionRow({ icon, label, onPress, first = false }: { icon: LucideIcon; label: string; onPress: () => void; first?: boolean }) {
+function ActionRow({
+  icon,
+  label,
+  onPress,
+  first = false,
+}: {
+  icon: LucideIcon;
+  label: string;
+  onPress: () => void;
+  first?: boolean;
+}) {
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} className={cn('min-h-14 flex-row items-center gap-3 px-4 py-3 hover:bg-subtle', !first && 'border-t border-default')}>
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      className={cn(
+        'min-h-14 flex-row items-center gap-3 px-4 py-3 hover:bg-subtle',
+        !first && 'border-t border-default',
+      )}
+    >
       <IconTile icon={icon} tint="bg-accent-soft" tone="accent" />
       <Text variant="bodyStrong">{label}</Text>
     </Pressable>

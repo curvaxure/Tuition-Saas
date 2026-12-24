@@ -113,7 +113,10 @@ export function useInvalidateChat() {
   };
 }
 
-function useChatMutation<Input>(run: (input: Input) => Promise<unknown>, idOf: (input: Input) => string | null) {
+function useChatMutation<Input>(
+  run: (input: Input) => Promise<unknown>,
+  idOf: (input: Input) => string | null,
+) {
   const invalidate = useInvalidateChat();
   return useMutation({
     mutationFn: run,
@@ -193,7 +196,8 @@ export function useCreateGroup() {
 export function useDecideGroup() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (input: { id: string; approve: boolean }) => api.decideGroup(input.id, input.approve),
+    mutationFn: (input: { id: string; approve: boolean }) =>
+      api.decideGroup(input.id, input.approve),
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: chatKeys.requests() });
       void client.invalidateQueries({ queryKey: chatKeys.list() });

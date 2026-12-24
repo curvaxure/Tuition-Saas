@@ -51,7 +51,9 @@ export function ChatSheet({
               : 'm-auto w-full max-w-form rounded-sheet py-6',
           )}
         >
-          {phone ? <View aria-hidden className="h-1 w-10 self-center rounded-full bg-subtle" /> : null}
+          {phone ? (
+            <View aria-hidden className="h-1 w-10 self-center rounded-full bg-subtle" />
+          ) : null}
           <View className="gap-1">
             <Text variant="title" accessibilityRole="header">
               {title}

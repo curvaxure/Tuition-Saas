@@ -177,7 +177,13 @@ export function exportText(
   t: TFunction,
   now: Date = new Date(),
 ): string {
-  const lines = [t('chat.export.header', { name: title, at: `${formatDayShort(istDate(now))} ${formatIstTime(now.toISOString())}` }), ''];
+  const lines = [
+    t('chat.export.header', {
+      name: title,
+      at: `${formatDayShort(istDate(now))} ${formatIstTime(now.toISOString())}`,
+    }),
+    '',
+  ];
   for (const m of messages) {
     const at = `${formatDayShort(istDate(m.createdAt))} ${formatIstTime(m.createdAt)}`;
     if (m.kind === 'system') {

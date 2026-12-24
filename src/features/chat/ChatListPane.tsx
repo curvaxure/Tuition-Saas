@@ -1,4 +1,11 @@
-import { CircleX, Clock, MessageSquarePlus, Search, ShieldCheck, ChevronRight } from 'lucide-react-native';
+import {
+  CircleX,
+  Clock,
+  MessageSquarePlus,
+  Search,
+  ShieldCheck,
+  ChevronRight,
+} from 'lucide-react-native';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -69,7 +76,9 @@ export function ChatListPane({
               <Icon icon={ShieldCheck} size={20} tone="accent" />
             </View>
             <View className="min-w-0 flex-1">
-              <Text variant="bodyStrong">{t('chat.requests.banner', { count: pending.length })}</Text>
+              <Text variant="bodyStrong">
+                {t('chat.requests.banner', { count: pending.length })}
+              </Text>
               <Text variant="small" tone="secondary">
                 {t('chat.requests.bannerText')}
               </Text>
@@ -86,7 +95,7 @@ export function ChatListPane({
 
   return (
     <View className="flex-1 bg-surface">
-      <View className="gap-2.5 px-4 pb-2.5 pt-1">
+      <View className="gap-2.5 pb-2.5 px-4 pt-1">
         <ChatSearch
           value={query}
           onChangeText={setQuery}
@@ -94,9 +103,17 @@ export function ChatListPane({
           clearLabel={t('chat.clearSearch')}
         />
         <View accessibilityRole="tablist" className="flex-row flex-wrap gap-2">
-          <FilterChip label={t('chat.filters.all')} on={filter === 'all'} onPress={() => setFilter('all')} />
           <FilterChip
-            label={unreadCount ? t('chat.filters.unreadCount', { count: unreadCount }) : t('chat.filters.unread')}
+            label={t('chat.filters.all')}
+            on={filter === 'all'}
+            onPress={() => setFilter('all')}
+          />
+          <FilterChip
+            label={
+              unreadCount
+                ? t('chat.filters.unreadCount', { count: unreadCount })
+                : t('chat.filters.unread')
+            }
             on={filter === 'unread'}
             onPress={() => setFilter('unread')}
           />
@@ -105,11 +122,18 @@ export function ChatListPane({
             on={filter === 'favourites'}
             onPress={() => setFilter('favourites')}
           />
-          <FilterChip label={t('chat.filters.groups')} on={filter === 'groups'} onPress={() => setFilter('groups')} />
+          <FilterChip
+            label={t('chat.filters.groups')}
+            on={filter === 'groups'}
+            onPress={() => setFilter('groups')}
+          />
         </View>
       </View>
       {list.isError ? (
-        <ErrorState message={t(toAppError(list.error).messageKey)} onRetry={() => void list.refetch()} />
+        <ErrorState
+          message={t(toAppError(list.error).messageKey)}
+          onRetry={() => void list.refetch()}
+        />
       ) : list.isPending ? (
         <View className="gap-3 px-4 py-2">
           <Skeleton className="h-14 w-full" />
@@ -126,7 +150,7 @@ export function ChatListPane({
             <ChatRow row={item} meId={meId} selected={item.id === selectedId} onOpen={onOpen} />
           )}
           ListEmptyComponent={
-            <View className="items-center gap-2.5 px-6 py-10">
+            <View className="gap-2.5 items-center px-6 py-10">
               <View className="h-9 w-9 items-center justify-center rounded-lg bg-subtle">
                 <Icon icon={Search} size={20} tone="secondary" />
               </View>

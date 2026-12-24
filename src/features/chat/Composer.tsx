@@ -76,7 +76,7 @@ export function Composer({ onSend }: { onSend: (message: NewMessage) => void }) 
     <>
       <View
         style={{ paddingBottom: Math.max(insets.bottom, 18) }}
-        className="flex-row items-center gap-2 border-t border-default bg-surface px-3 pt-2.5"
+        className="pt-2.5 flex-row items-center gap-2 border-t border-default bg-surface px-3"
       >
         <Pressable
           accessibilityRole="button"
@@ -92,7 +92,9 @@ export function Composer({ onSend }: { onSend: (message: NewMessage) => void }) 
           <TextInput
             value={draft}
             onChangeText={setDraft}
-            placeholder={uploading ? t('chat.attach.uploading') : t('chat.conversation.placeholder')}
+            placeholder={
+              uploading ? t('chat.attach.uploading') : t('chat.conversation.placeholder')
+            }
             placeholderTextColor={colors['--text-muted']}
             accessibilityLabel={t('chat.conversation.placeholder')}
             multiline
@@ -123,9 +125,27 @@ export function Composer({ onSend }: { onSend: (message: NewMessage) => void }) 
         closeLabel={t('chat.confirm.cancel')}
       >
         <View className="flex-row gap-3">
-          <AttachTile icon={FileText} tint="bg-error-soft" tone="error" label={t('chat.attach.document')} onPress={() => void attach('documents')} />
-          <AttachTile icon={ImageIcon} tint="bg-accent3-soft" tone="accent3" label={t('chat.attach.photo')} onPress={() => void attach('images')} />
-          <AttachTile icon={Link2} tint="bg-accent2-soft" tone="accent2" label={t('chat.attach.link')} onPress={() => setSheet('link')} />
+          <AttachTile
+            icon={FileText}
+            tint="bg-error-soft"
+            tone="error"
+            label={t('chat.attach.document')}
+            onPress={() => void attach('documents')}
+          />
+          <AttachTile
+            icon={ImageIcon}
+            tint="bg-accent3-soft"
+            tone="accent3"
+            label={t('chat.attach.photo')}
+            onPress={() => void attach('images')}
+          />
+          <AttachTile
+            icon={Link2}
+            tint="bg-accent2-soft"
+            tone="accent2"
+            label={t('chat.attach.link')}
+            onPress={() => setSheet('link')}
+          />
         </View>
       </ChatSheet>
 
@@ -144,7 +164,12 @@ export function Composer({ onSend }: { onSend: (message: NewMessage) => void }) 
           autoCorrect={false}
           keyboardType="url"
         />
-        <TextField label={t('chat.attach.linkText')} value={linkText} onChangeText={setLinkText} maxLength={200} />
+        <TextField
+          label={t('chat.attach.linkText')}
+          value={linkText}
+          onChangeText={setLinkText}
+          maxLength={200}
+        />
         <Button
           label={t('chat.attach.linkSend')}
           fullWidth

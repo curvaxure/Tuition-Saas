@@ -64,7 +64,11 @@ export function RequestsSheet({
       subtitle={t('chat.requests.subtitle')}
       closeLabel={t('chat.confirm.cancel')}
     >
-      <ScrollView style={{ maxHeight: 560 }} className="-mx-5 grow-0" contentContainerClassName="gap-3 px-5 pb-2">
+      <ScrollView
+        style={{ maxHeight: 560 }}
+        className="-mx-5 grow-0"
+        contentContainerClassName="gap-3 px-5 pb-2"
+      >
         {pending.map((r) => (
           <Card key={r.id} className="gap-2.5">
             <View className="flex-row items-start gap-3">
@@ -72,7 +76,10 @@ export function RequestsSheet({
               <View className="min-w-0 flex-1">
                 <Text variant="heading">{r.name}</Text>
                 <Text variant="small" tone="muted">
-                  {t('chat.requests.byLine', { name: r.creatorName, at: timeLabel(r.createdAt, t) })}
+                  {t('chat.requests.byLine', {
+                    name: r.creatorName,
+                    at: timeLabel(r.createdAt, t),
+                  })}
                 </Text>
               </View>
             </View>
@@ -83,13 +90,22 @@ export function RequestsSheet({
               {r.members.map((m) => m.name).join(', ')}
             </Text>
             <View className="flex-row gap-2">
-              <Button variant="outline" label={t('chat.requests.reject')} className="flex-1" onPress={() => act(r, false)} />
-              <Button label={t('chat.requests.approve')} className="flex-1" onPress={() => act(r, true)} />
+              <Button
+                variant="outline"
+                label={t('chat.requests.reject')}
+                className="flex-1"
+                onPress={() => act(r, false)}
+              />
+              <Button
+                label={t('chat.requests.approve')}
+                className="flex-1"
+                onPress={() => act(r, true)}
+              />
             </View>
           </Card>
         ))}
         {pending.length === 0 ? (
-          <View className="items-center gap-2.5 px-6 py-5">
+          <View className="gap-2.5 items-center px-6 py-5">
             <View className="flex-row items-center gap-1.5">
               <Icon icon={CircleCheck} size={16} tone="success" />
               <Text variant="small" tone="success" className="font-semibold">
@@ -108,7 +124,11 @@ export function RequestsSheet({
               {decided.map((r, i) => (
                 <View
                   key={r.id}
-                  className={i === 0 ? 'min-h-14 flex-row items-center gap-3 px-4 py-3' : 'min-h-14 flex-row items-center gap-3 border-t border-default px-4 py-3'}
+                  className={
+                    i === 0
+                      ? 'min-h-14 flex-row items-center gap-3 px-4 py-3'
+                      : 'min-h-14 flex-row items-center gap-3 border-t border-default px-4 py-3'
+                  }
                 >
                   <View className="flex-1">
                     <Text variant="bodyStrong">{r.name}</Text>
@@ -117,9 +137,19 @@ export function RequestsSheet({
                     </Text>
                   </View>
                   <View className="flex-row items-center gap-1">
-                    <Icon icon={r.status === 'active' ? CircleCheck : CircleX} size={16} tone={r.status === 'active' ? 'success' : 'error'} />
-                    <Text variant="small" tone={r.status === 'active' ? 'success' : 'error'} className="font-semibold">
-                      {r.status === 'active' ? t('chat.requests.approved') : t('chat.requests.rejected')}
+                    <Icon
+                      icon={r.status === 'active' ? CircleCheck : CircleX}
+                      size={16}
+                      tone={r.status === 'active' ? 'success' : 'error'}
+                    />
+                    <Text
+                      variant="small"
+                      tone={r.status === 'active' ? 'success' : 'error'}
+                      className="font-semibold"
+                    >
+                      {r.status === 'active'
+                        ? t('chat.requests.approved')
+                        : t('chat.requests.rejected')}
                     </Text>
                   </View>
                 </View>

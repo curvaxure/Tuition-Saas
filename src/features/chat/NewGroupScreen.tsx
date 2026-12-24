@@ -15,7 +15,13 @@ import type { Role } from '@/services/api';
 import { ChatAvatar, RoleTag } from './ChatAvatar';
 import { ChatSearch } from './ChatSearch';
 import { firstName } from './format';
-import { useAddMembers, useChatAbilities, useChatPeople, useCreateGroup, useMembers } from './queries';
+import {
+  useAddMembers,
+  useChatAbilities,
+  useChatPeople,
+  useCreateGroup,
+  useMembers,
+} from './queries';
 
 const ROLE_ORDER: ChatRole[] = ['super_admin', 'admin', 'teacher', 'student', 'parent'];
 
@@ -50,7 +56,10 @@ export function NewGroupScreen({
   const needsApproval = abilities.data?.groupNeedsApproval ?? false;
   const student = meRole === 'student';
 
-  const inGroup = useMemo(() => new Set((existing.data ?? []).map((m) => m.userId)), [existing.data]);
+  const inGroup = useMemo(
+    () => new Set((existing.data ?? []).map((m) => m.userId)),
+    [existing.data],
+  );
   const groups = useMemo(
     () =>
       ROLE_ORDER.map((role) => ({
@@ -65,10 +74,13 @@ export function NewGroupScreen({
       toast.show(t('chat.newGroup.locked'));
       return;
     }
-    setSelected((list) => (isOn(person.userId) ? list.filter((p) => p.userId !== person.userId) : [...list, person]));
+    setSelected((list) =>
+      isOn(person.userId) ? list.filter((p) => p.userId !== person.userId) : [...list, person],
+    );
   };
   const count = selected.length;
-  const selCount = count === 0 ? t('chat.newGroup.addMembers') : t('chat.newGroup.selected', { count });
+  const selCount =
+    count === 0 ? t('chat.newGroup.addMembers') : t('chat.newGroup.selected', { count });
   const failed = (error: unknown) => toast.show(t(toAppError(error).messageKey), 'error');
   const back = () => {
     if (step === 'name') setStep('pick');
@@ -119,10 +131,15 @@ export function NewGroupScreen({
 
   return (
     <View className="flex-1 bg-base">
-      <View style={{ paddingTop: insets.top + 8 }} className="flex-row items-center gap-1 px-2 pb-2">
+      <View
+        style={{ paddingTop: insets.top + 8 }}
+        className="flex-row items-center gap-1 px-2 pb-2"
+      >
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={step === 'name' ? t('chat.newGroup.backToMembers') : t('chat.conversation.back')}
+          accessibilityLabel={
+            step === 'name' ? t('chat.newGroup.backToMembers') : t('chat.conversation.back')
+          }
           onPress={back}
           className="h-12 w-10 items-center justify-center"
         >
@@ -130,7 +147,11 @@ export function NewGroupScreen({
         </Pressable>
         <View className="min-w-0 flex-1">
           <Text variant="title" className="font-bold" accessibilityRole="header">
-            {addTo ? t('chat.newGroup.addTitle') : step === 'name' ? t('chat.newGroup.nameTitle') : t('chat.newGroup.title')}
+            {addTo
+              ? t('chat.newGroup.addTitle')
+              : step === 'name'
+                ? t('chat.newGroup.nameTitle')
+                : t('chat.newGroup.title')}
           </Text>
           <Text variant="small" tone="muted" className="font-medium">
             {selCount}
@@ -155,9 +176,18 @@ export function NewGroupScreen({
               </View>
             </View>
           )}
-          <ChatSearch value={search} onChangeText={setSearch} placeholder={t('chat.newGroup.searchPeople')} clearLabel={t('chat.clearSearch')} />
+          <ChatSearch
+            value={search}
+            onChangeText={setSearch}
+            placeholder={t('chat.newGroup.searchPeople')}
+            clearLabel={t('chat.clearSearch')}
+          />
           {count > 0 ? (
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-2 py-0.5">
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerClassName="gap-2 py-0.5"
+            >
               {selected.map((p) => (
                 <Pressable
                   key={p.userId}
@@ -179,7 +209,11 @@ export function NewGroupScreen({
           ) : (
             groups.map((g) => (
               <View key={g.role} className="gap-2">
-                <Text variant="caption" tone="muted" className="px-0.5 pt-2.5 font-bold uppercase tracking-wide">
+                <Text
+                  variant="caption"
+                  tone="muted"
+                  className="pt-2.5 px-0.5 font-bold uppercase tracking-wide"
+                >
                   {t(`chat.rolesPlural.${g.role}`)}
                 </Text>
                 <View className="rounded-card border border-default bg-surface">
@@ -192,7 +226,11 @@ export function NewGroupScreen({
                         aria-checked={on}
                         aria-disabled={!p.allowed}
                         onPress={() => toggle(p)}
-                        className={cn('min-h-14 flex-row items-center gap-3 px-4 py-3', i > 0 && 'border-t border-default', p.allowed ? 'hover:bg-subtle' : 'opacity-55')}
+                        className={cn(
+                          'min-h-14 flex-row items-center gap-3 px-4 py-3',
+                          i > 0 && 'border-t border-default',
+                          p.allowed ? 'hover:bg-subtle' : 'opacity-55',
+                        )}
                       >
                         <ChatAvatar name={p.fullName} role={p.role} fileId={p.avatarFileId} />
                         <View className="min-w-0 flex-1">
@@ -200,12 +238,21 @@ export function NewGroupScreen({
                             {p.fullName}
                           </Text>
                           <Text variant="small" tone="muted" numberOfLines={1}>
-                            {p.allowed ? (p.detail ?? t('chat.allBranches')) : t('chat.newGroup.locked')}
+                            {p.allowed
+                              ? (p.detail ?? t('chat.allBranches'))
+                              : t('chat.newGroup.locked')}
                           </Text>
                         </View>
                         {p.allowed ? (
-                          <View className={cn('h-6 w-6 items-center justify-center rounded-md border-2', on ? 'border-ink bg-accent' : 'border-strong bg-surface')}>
-                            {on ? <Check size={14} strokeWidth={3} color={colors['--text-on-accent']} /> : null}
+                          <View
+                            className={cn(
+                              'h-6 w-6 items-center justify-center rounded-md border-2',
+                              on ? 'border-ink bg-accent' : 'border-strong bg-surface',
+                            )}
+                          >
+                            {on ? (
+                              <Check size={14} strokeWidth={3} color={colors['--text-on-accent']} />
+                            ) : null}
                           </View>
                         ) : (
                           <Icon icon={Lock} size={16} tone="muted" />
@@ -251,7 +298,10 @@ export function NewGroupScreen({
               </View>
             </View>
             {selected.map((p) => (
-              <View key={p.userId} className="min-h-14 flex-row items-center gap-3 border-t border-default px-4 py-3">
+              <View
+                key={p.userId}
+                className="min-h-14 flex-row items-center gap-3 border-t border-default px-4 py-3"
+              >
                 <ChatAvatar name={p.fullName} role={p.role} fileId={p.avatarFileId} />
                 <View className="min-w-0 flex-1">
                   <Text variant="bodyStrong" numberOfLines={1}>
@@ -278,7 +328,10 @@ export function NewGroupScreen({
         </ScrollView>
       )}
 
-      <View style={{ paddingBottom: Math.max(insets.bottom, 16) }} className="absolute bottom-0 left-0 right-0 border-t border-default bg-surface px-4 pt-3">
+      <View
+        style={{ paddingBottom: Math.max(insets.bottom, 16) }}
+        className="absolute bottom-0 left-0 right-0 border-t border-default bg-surface px-4 pt-3"
+      >
         <View className="w-full max-w-reading self-center">
           {step === 'pick' ? (
             <Button

@@ -57,7 +57,7 @@ export function ChatAvatar({
 export function RoleTag({ role, label }: { role: ChatRole | null; label: string }) {
   if (!role) return null;
   return (
-    <Text className={cn('text-caption font-bold uppercase tracking-wide', roleStyle(role).text)}>
+    <Text className={cn('font-bold text-caption uppercase tracking-wide', roleStyle(role).text)}>
       {label}
     </Text>
   );

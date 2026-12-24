@@ -814,6 +814,32 @@ as $$
   order by (c.status = 'pending') desc, coalesce(c.decided_at, c.created_at) desc;
 $$;
 
+-- What the caller may do on the Chat screens: create groups (and whether
+-- an admin approves them first), approve teachers' groups.
+create or replace function public.chat_my_abilities()
+returns table (can_create_group boolean, group_needs_approval boolean, can_approve boolean)
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  r text := public.my_role();
+  rule text := coalesce(public.chat_policy('teacherGroups') #>> '{}', 'approval');
+begin
+  return query select
+    case r
+      when 'super_admin' then true
+      when 'admin' then true
+      when 'teacher' then rule <> 'off'
+      when 'student' then coalesce((public.chat_policy('studentGroups'))::boolean, false)
+      else false
+    end,
+    r = 'teacher' and rule = 'approval',
+    coalesce(r = 'super_admin' or (r = 'admin' and public.has_perm('announcements')), false);
+end;
+$$;
+
 -- ---------------------------------------------------------------------
 -- 5. Writing
 -- ---------------------------------------------------------------------
@@ -1798,6 +1824,7 @@ revoke execute on function
   public.chat_common_groups(uuid),
   public.chat_people(text),
   public.chat_group_requests(),
+  public.chat_my_abilities(),
   public.chat_open_direct(uuid),
   public.chat_send(uuid, text, text, uuid, text, uuid),
   public.chat_mark_read(uuid),
@@ -1824,6 +1851,7 @@ grant execute on function
   public.chat_common_groups(uuid),
   public.chat_people(text),
   public.chat_group_requests(),
+  public.chat_my_abilities(),
   public.chat_open_direct(uuid),
   public.chat_send(uuid, text, text, uuid, text, uuid),
   public.chat_mark_read(uuid),

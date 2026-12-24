@@ -2,7 +2,14 @@ import { ChevronLeft, EllipsisVertical } from 'lucide-react-native';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
+import {
+  ActivityIndicator,
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button, ErrorState, Icon, Skeleton, Text, useToast } from '@/components/ui';
@@ -101,7 +108,10 @@ export function ConversationView({
   }, [loaded, pending, c?.kind, meId, meName, t]);
 
   const deliver = (item: Pending) => {
-    setPending((list) => [...list.filter((p) => p.clientId !== item.clientId), { ...item, state: 'sending' }]);
+    setPending((list) => [
+      ...list.filter((p) => p.clientId !== item.clientId),
+      { ...item, state: 'sending' },
+    ]);
     send.mutate(
       { id, message: item.message, clientId: item.clientId },
       {
@@ -110,7 +120,9 @@ export function ConversationView({
           setPending((list) => list.filter((p) => p.clientId !== item.clientId));
         },
         onError: (error) => {
-          setPending((list) => list.map((p) => (p.clientId === item.clientId ? { ...p, state: 'failed' } : p)));
+          setPending((list) =>
+            list.map((p) => (p.clientId === item.clientId ? { ...p, state: 'failed' } : p)),
+          );
           toast.show(t(toAppError(error).messageKey), 'error');
         },
       },
@@ -123,23 +135,34 @@ export function ConversationView({
   if (conversation.isError) {
     return (
       <View className="flex-1 bg-surface" style={insetTop ? { paddingTop: insets.top } : undefined}>
-        <ErrorState message={t(toAppError(conversation.error).messageKey)} onRetry={() => void conversation.refetch()} />
+        <ErrorState
+          message={t(toAppError(conversation.error).messageKey)}
+          onRetry={() => void conversation.refetch()}
+        />
       </View>
     );
   }
 
-  const stateOf = (rowId: string): SendState => pending.find((p) => p.clientId === rowId)?.state ?? 'sent';
+  const stateOf = (rowId: string): SendState =>
+    pending.find((p) => p.clientId === rowId)?.state ?? 'sent';
   const renderRow = ({ item }: { item: ConversationRow }) => {
     if (item.type === 'day') {
       return (
-        <Text variant="caption" tone="muted" className="my-1 self-center rounded-md border border-default bg-surface px-2.5 py-0.5 font-semibold">
+        <Text
+          variant="caption"
+          tone="muted"
+          className="px-2.5 my-1 self-center rounded-md border border-default bg-surface py-0.5 font-semibold"
+        >
           {item.label}
         </Text>
       );
     }
     if (item.type === 'system') {
       return (
-        <Text variant="caption" className="my-1 self-center rounded-lg bg-accent-soft px-3 py-1 text-center font-semibold text-accent">
+        <Text
+          variant="caption"
+          className="my-1 self-center rounded-lg bg-accent-soft px-3 py-1 text-center font-semibold text-accent"
+        >
           {item.text}
         </Text>
       );
@@ -157,13 +180,21 @@ export function ConversationView({
   };
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} className="flex-1 bg-surface">
-      <Header conversation={c} onBack={onBack} onMenu={() => setMenuOpen(true)} insetTop={insetTop} />
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      className="flex-1 bg-surface"
+    >
+      <Header
+        conversation={c}
+        onBack={onBack}
+        onMenu={() => setMenuOpen(true)}
+        insetTop={insetTop}
+      />
       <View className="flex-1 bg-subtle">
         {messages.isPending || conversation.isPending ? (
           <View className="gap-3 p-4">
             <Skeleton className="h-10 w-64" />
-            <Skeleton className="h-10 w-48 self-end" />
+            <Skeleton className="w-48 h-10 self-end" />
             <Skeleton className="h-10 w-64" />
           </View>
         ) : (
@@ -175,9 +206,15 @@ export function ConversationView({
             contentContainerClassName="gap-1.5 px-3 pb-3 pt-4"
             onEndReached={() => messages.hasNextPage && void messages.fetchNextPage()}
             onEndReachedThreshold={0.3}
-            ListFooterComponent={messages.isFetchingNextPage ? <ActivityIndicator className="py-2" /> : undefined}
+            ListFooterComponent={
+              messages.isFetchingNextPage ? <ActivityIndicator className="py-2" /> : undefined
+            }
             ListEmptyComponent={
-              <Text tone="muted" className="py-10 text-center" style={{ transform: [{ scaleY: -1 }] }}>
+              <Text
+                tone="muted"
+                className="py-10 text-center"
+                style={{ transform: [{ scaleY: -1 }] }}
+              >
                 {t('chat.noMessagesHere')}
               </Text>
             }
@@ -222,7 +259,10 @@ function Header({
   return (
     <View
       style={insetTop ? { paddingTop: insets.top + 10 } : undefined}
-      className={cn('flex-row items-center gap-1 border-b border-default bg-surface px-1.5 pb-2.5', !insetTop && 'pt-2.5')}
+      className={cn(
+        'pb-2.5 flex-row items-center gap-1 border-b border-default bg-surface px-1.5',
+        !insetTop && 'pt-2.5',
+      )}
     >
       {onBack ? (
         <Pressable
@@ -239,9 +279,14 @@ function Header({
         accessibilityLabel={t('chat.conversation.openInfo')}
         disabled={!c}
         onPress={() => c && router.push(`/chat/${c.id}/info`)}
-        className="min-w-0 flex-1 flex-row items-center gap-2.5 rounded-lg px-1.5 py-1 hover:bg-subtle"
+        className="gap-2.5 min-w-0 flex-1 flex-row items-center rounded-lg px-1.5 py-1 hover:bg-subtle"
       >
-        <ChatAvatar name={c?.title ?? ''} role={c?.otherRole} fileId={c?.otherAvatarFileId} group={group} />
+        <ChatAvatar
+          name={c?.title ?? ''}
+          role={c?.otherRole}
+          fileId={c?.otherAvatarFileId}
+          group={group}
+        />
         <View className="min-w-0 flex-1">
           <Text variant="heading" className="font-bold" numberOfLines={1}>
             {c?.title ?? ''}
@@ -278,7 +323,7 @@ function Footer({
   const bar = (children: React.ReactNode) => (
     <View
       style={{ paddingBottom: Math.max(insets.bottom, 20) }}
-      className="flex-row items-center justify-center gap-2.5 border-t border-default bg-surface px-4 pt-3.5"
+      className="gap-2.5 flex-row items-center justify-center border-t border-default bg-surface px-4 pt-3.5"
     >
       {children}
     </View>

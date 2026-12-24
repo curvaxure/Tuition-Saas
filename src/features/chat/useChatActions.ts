@@ -95,22 +95,49 @@ export function useChatActions(
   const confirmContent = (): ConfirmContent | null => {
     switch (asking) {
       case 'export':
-        return { title: t('chat.confirm.exportTitle'), body: t('chat.confirm.exportBody'), button: t('chat.confirm.exportButton'), danger: false };
+        return {
+          title: t('chat.confirm.exportTitle'),
+          body: t('chat.confirm.exportBody'),
+          button: t('chat.confirm.exportButton'),
+          danger: false,
+        };
       case 'clear':
-        return { title: t('chat.confirm.clearTitle'), body: t('chat.confirm.clearBody'), button: t('chat.confirm.clearButton'), danger: true };
+        return {
+          title: t('chat.confirm.clearTitle'),
+          body: t('chat.confirm.clearBody'),
+          button: t('chat.confirm.clearButton'),
+          danger: true,
+        };
       case 'block':
-        return { title: t('chat.confirm.blockTitle', { name }), body: t('chat.confirm.blockBody', { first: firstName(name) }), button: t('chat.confirm.blockButton'), danger: true };
+        return {
+          title: t('chat.confirm.blockTitle', { name }),
+          body: t('chat.confirm.blockBody', { first: firstName(name) }),
+          button: t('chat.confirm.blockButton'),
+          danger: true,
+        };
       case 'report':
         return {
-          title: group ? t('chat.confirm.reportGroupTitle') : t('chat.confirm.reportTitle', { name }),
+          title: group
+            ? t('chat.confirm.reportGroupTitle')
+            : t('chat.confirm.reportTitle', { name }),
           body: t('chat.confirm.reportBody'),
           button: t('chat.confirm.reportButton'),
           danger: true,
         };
       case 'delete':
-        return { title: t('chat.confirm.deleteTitle'), body: t('chat.confirm.deleteBody'), button: t('chat.confirm.deleteButton'), danger: true };
+        return {
+          title: t('chat.confirm.deleteTitle'),
+          body: t('chat.confirm.deleteBody'),
+          button: t('chat.confirm.deleteButton'),
+          danger: true,
+        };
       case 'exit':
-        return { title: t('chat.confirm.exitTitle'), body: t('chat.confirm.exitBody'), button: t('chat.confirm.exitButton'), danger: true };
+        return {
+          title: t('chat.confirm.exitTitle'),
+          body: t('chat.confirm.exitBody'),
+          button: t('chat.confirm.exitButton'),
+          danger: true,
+        };
       default:
         return null;
     }
@@ -122,7 +149,10 @@ export function useChatActions(
     try {
       if (asking === 'export') {
         const messages = (await fetchMessages(c.id, { limit: 500 })).reverse();
-        await shareText(t('chat.export.fileName', { name: c.title }), exportText(c.title, messages, meId, t));
+        await shareText(
+          t('chat.export.fileName', { name: c.title }),
+          exportText(c.title, messages, meId, t),
+        );
         toast.show(t('chat.toast.exported'));
       } else if (asking === 'clear') {
         await clear.mutateAsync(c.id);
@@ -155,6 +185,11 @@ export function useChatActions(
     danger,
     run,
     unblock,
-    confirm: { content: confirmContent(), busy, onConfirm: () => void confirm(), onClose: () => setAsking(null) },
+    confirm: {
+      content: confirmContent(),
+      busy,
+      onConfirm: () => void confirm(),
+      onClose: () => setAsking(null),
+    },
   };
 }

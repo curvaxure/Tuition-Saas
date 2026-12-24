@@ -7,12 +7,7 @@ import { cn } from '@/lib/cn';
 import { openFile } from '@/services/openFile';
 import type { ChatMessage } from '@/services/chatApi';
 
-const TINTS = [
-  'bg-accent-soft',
-  'bg-accent2-soft',
-  'bg-accent3-soft',
-  'bg-success-soft',
-] as const;
+const TINTS = ['bg-accent-soft', 'bg-accent2-soft', 'bg-accent3-soft', 'bg-success-soft'] as const;
 
 /** A shared photo as a tile (canvas `.tile`): the image, or a tinted placeholder. */
 export function MediaThumb({
@@ -40,7 +35,11 @@ export function MediaThumb({
       )}
     >
       {url && message.fileId ? (
-        <Image source={{ uri: url, cacheKey: message.fileId }} className="absolute inset-0 h-full w-full" contentFit="cover" />
+        <Image
+          source={{ uri: url, cacheKey: message.fileId }}
+          className="absolute inset-0 h-full w-full"
+          contentFit="cover"
+        />
       ) : (
         <View className="items-center gap-1.5">
           <Icon icon={ImageIcon} size={small ? 16 : 20} tone="secondary" />

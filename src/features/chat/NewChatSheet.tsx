@@ -63,7 +63,11 @@ export function NewChatSheet({
         placeholder={t('chat.newGroup.searchPeople')}
         clearLabel={t('chat.clearSearch')}
       />
-      <ScrollView style={{ maxHeight: 420 }} className="-mx-5 grow-0" contentContainerClassName="pb-2">
+      <ScrollView
+        style={{ maxHeight: 420 }}
+        className="-mx-5 grow-0"
+        contentContainerClassName="pb-2"
+      >
         {canGroup ? (
           <Pressable
             accessibilityRole="button"
@@ -84,7 +88,11 @@ export function NewChatSheet({
             </View>
           </Pressable>
         ) : null}
-        <Text variant="caption" tone="muted" className="px-5 pb-1 pt-2 font-bold uppercase tracking-wide">
+        <Text
+          variant="caption"
+          tone="muted"
+          className="px-5 pb-1 pt-2 font-bold uppercase tracking-wide"
+        >
           {t('chat.newChatSheet.startChat')}
         </Text>
         {people.isPending ? (

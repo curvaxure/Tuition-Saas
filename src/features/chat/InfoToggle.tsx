@@ -32,7 +32,10 @@ export function InfoToggle({
       accessibilityHint={hint}
       aria-checked={value}
       onPress={onChange}
-      className={cn('min-h-14 flex-row items-center gap-3 px-4 py-3', !first && 'border-t border-default')}
+      className={cn(
+        'min-h-14 flex-row items-center gap-3 px-4 py-3',
+        !first && 'border-t border-default',
+      )}
     >
       <View className={cn('h-9 w-9 items-center justify-center rounded-lg', tint)}>
         <Icon icon={icon} size={20} tone={tone} />
