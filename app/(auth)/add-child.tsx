@@ -1,6 +1,6 @@
 import { Redirect } from 'expo-router';
 
-import { SignInScreen } from '@/features/auth/SignInScreen';
+import { AddChildScreen } from '@/features/auth/AddChildScreen';
 import { useSession } from '@/features/auth/SessionProvider';
 import { MAX_CHILDREN } from '@/services/authService';
 
@@ -17,5 +17,5 @@ export default function AddChildRoute() {
   ) {
     return <Redirect href="/" />;
   }
-  return <SignInScreen mode="addChild" />;
+  return <AddChildScreen />;
 }

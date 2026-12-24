@@ -30,8 +30,8 @@ export type IconTileSize = 'md' | 'lg' | 'xl';
 
 const sizeStyle: Record<IconTileSize, { box: string; icon: IconSize }> = {
   md: { box: 'h-10 w-10 rounded-lg', icon: 20 },
-  lg: { box: 'h-16 w-16 rounded-3xl', icon: 24 },
-  xl: { box: 'h-24 w-24 rounded-hero', icon: 24 },
+  lg: { box: 'h-16 w-16 rounded-3xl', icon: 30 },
+  xl: { box: 'h-24 w-24 rounded-hero', icon: 44 },
 };
 
 export interface IconTileProps {

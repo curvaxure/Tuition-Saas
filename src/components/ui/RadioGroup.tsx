@@ -16,6 +16,8 @@ export interface RadioGroupProps<T extends string> {
   onChange: (value: T) => void;
   error?: string;
   disabled?: boolean;
+  /** list (default): a radio per row; chips: a row of canvas .fchip choices (on = ink). */
+  variant?: 'list' | 'chips';
   className?: string;
 }
 
@@ -27,8 +29,59 @@ export function RadioGroup<T extends string>({
   onChange,
   error,
   disabled = false,
+  variant = 'list',
   className,
 }: RadioGroupProps<T>) {
+  if (variant === 'chips') {
+    return (
+      <View className={cn('gap-2', className)}>
+        <Text variant="label" tone="secondary">
+          {label}
+        </Text>
+        <View
+          accessibilityRole="radiogroup"
+          accessibilityLabel={label}
+          className="flex-row flex-wrap gap-2"
+        >
+          {options.map((option) => {
+            const selected = option.value === value;
+            return (
+              <Pressable
+                key={option.value}
+                accessibilityRole="radio"
+                accessibilityLabel={option.label}
+                aria-checked={selected}
+                aria-disabled={disabled}
+                disabled={disabled}
+                onPress={() => onChange(option.value)}
+                // Canvas .fchip: 36 high, round, --line2 edge; .on: ink fill, white text.
+                className={cn(
+                  'min-h-9 items-center justify-center rounded-full border px-3.5',
+                  selected
+                    ? 'border-ink bg-ink'
+                    : cn(
+                        error ? 'border-error' : 'border-strong',
+                        'bg-surface hover:bg-subtle active:bg-subtle',
+                      ),
+                  disabled && 'opacity-50',
+                )}
+              >
+                <Text variant="label" tone={selected ? 'inverse' : 'secondary'}>
+                  {option.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+        {error ? (
+          <Text variant="caption" tone="error" accessibilityRole="alert">
+            {error}
+          </Text>
+        ) : null}
+      </View>
+    );
+  }
+
   return (
     <View className={cn('gap-1', className)}>
       <Text variant="label" tone="secondary">

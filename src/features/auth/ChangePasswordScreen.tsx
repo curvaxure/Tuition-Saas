@@ -1,11 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { router } from 'expo-router';
+import { Lock, LogOut, ShieldCheck } from 'lucide-react-native';
 import { useRef, useState, type ComponentRef } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View, type TextInput } from 'react-native';
 
-import { Button, Heading, PasswordField, Text, useToast } from '@/components/ui';
+import { Button, Icon, PasswordField, Text, useToast } from '@/components/ui';
 import { toAppError, type AppErrorMessageKey } from '@/lib/errors';
 import * as authService from '@/services/authService';
 
@@ -15,7 +16,7 @@ import {
   type ChangePasswordMessageKey,
   type ChangePasswordOutput,
 } from './changePasswordSchema';
-import { AuthScreenLayout } from './AuthScreenLayout';
+import { AuthHeader, AuthScreenLayout } from './AuthScreenLayout';
 import { PasswordRules } from './PasswordRules';
 import { useSession } from './SessionProvider';
 
@@ -65,79 +66,87 @@ export function ChangePasswordScreen({ mode = 'forced' }: { mode?: 'forced' | 'r
   const fieldError = (key: string | undefined) =>
     key ? t(key as ChangePasswordMessageKey) : undefined;
 
-  return (
-    <AuthScreenLayout>
-      <View className="gap-2">
-        <Heading>{t('auth.changePasswordTitle')}</Heading>
-        <Text tone="secondary">
-          {t(mode === 'reset' ? 'auth.resetIntro' : 'auth.changePasswordIntro')}
-        </Text>
-      </View>
+  const lock = <Icon icon={Lock} tone="muted" />;
 
-      <View className="gap-4">
-        <View className="gap-2">
-          <Controller
-            control={control}
-            name="newPassword"
-            render={({ field: { onChange, onBlur, value } }) => (
-              <PasswordField
-                label={t('auth.newPassword')}
-                error={fieldError(errors.newPassword?.message)}
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                autoComplete="new-password"
-                textContentType="newPassword"
-                returnKeyType="next"
-                submitBehavior="submit"
-                onSubmitEditing={() => confirmRef.current?.focus()}
-              />
-            )}
+  // Canvas Auth-ChangePassword (Auth-Reset in reset mode): shield tile, title and intro, the new
+  // password with its rules card, the repeat field, then Save and Sign out
+  // pinned to the bottom.
+  return (
+    <AuthScreenLayout
+      footer={
+        <>
+          <Button
+            label={t('auth.savePassword')}
+            size="lg"
+            fullWidth
+            loading={isSubmitting}
+            onPress={() => void onSubmit()}
           />
-          <PasswordRules value={newPassword} />
-        </View>
-        <Controller
-          control={control}
-          name="confirmPassword"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <PasswordField
-              ref={confirmRef}
-              label={t('auth.confirmPassword')}
-              error={fieldError(errors.confirmPassword?.message)}
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              autoComplete="new-password"
-              textContentType="newPassword"
-              returnKeyType="go"
-              onSubmitEditing={() => void onSubmit()}
-            />
-          )}
-        />
-      </View>
+          <Button
+            label={t('scaffold.signOut')}
+            variant="ghost"
+            size="sm"
+            icon={LogOut}
+            fullWidth
+            disabled={isSubmitting}
+            onPress={() => void signOut().catch(() => undefined)}
+          />
+        </>
+      }
+    >
+      <AuthHeader
+        icon={mode === 'reset' ? Lock : ShieldCheck}
+        title={t(mode === 'reset' ? 'auth.resetTitle' : 'auth.changePasswordTitle')}
+        intro={t(mode === 'reset' ? 'auth.resetIntro' : 'auth.changePasswordIntro')}
+      />
+
+      <Controller
+        control={control}
+        name="newPassword"
+        render={({ field: { onChange, onBlur, value } }) => (
+          <PasswordField
+            label={t('auth.newPassword')}
+            placeholder={t('auth.newPasswordPlaceholder')}
+            left={lock}
+            error={fieldError(errors.newPassword?.message)}
+            value={value}
+            onChangeText={onChange}
+            onBlur={onBlur}
+            autoComplete="new-password"
+            textContentType="newPassword"
+            returnKeyType="next"
+            submitBehavior="submit"
+            onSubmitEditing={() => confirmRef.current?.focus()}
+          />
+        )}
+      />
+      <PasswordRules value={newPassword} />
+      <Controller
+        control={control}
+        name="confirmPassword"
+        render={({ field: { onChange, onBlur, value } }) => (
+          <PasswordField
+            ref={confirmRef}
+            label={t('auth.confirmPassword')}
+            placeholder={t('auth.confirmPasswordPlaceholder')}
+            left={lock}
+            error={fieldError(errors.confirmPassword?.message)}
+            value={value}
+            onChangeText={onChange}
+            onBlur={onBlur}
+            autoComplete="new-password"
+            textContentType="newPassword"
+            returnKeyType="go"
+            onSubmitEditing={() => void onSubmit()}
+          />
+        )}
+      />
 
       {errorKey ? (
         <Text tone="error" accessibilityRole="alert" accessibilityLiveRegion="polite">
           {t(errorKey)}
         </Text>
       ) : null}
-
-      <View className="gap-2">
-        <Button
-          label={t('auth.savePassword')}
-          size="lg"
-          fullWidth
-          loading={isSubmitting}
-          onPress={() => void onSubmit()}
-        />
-        <Button
-          label={t('scaffold.signOut')}
-          variant="ghost"
-          fullWidth
-          disabled={isSubmitting}
-          onPress={() => void signOut().catch(() => undefined)}
-        />
-      </View>
     </AuthScreenLayout>
   );
 }

@@ -4,11 +4,11 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, View } from 'react-native';
 
-import { Button, Heading, Icon, Text } from '@/components/ui';
+import { Button, Text } from '@/components/ui';
 import { toAppError, type AppErrorMessageKey } from '@/lib/errors';
 import * as authService from '@/services/authService';
 
-import { AuthScreenLayout } from './AuthScreenLayout';
+import { AuthHeader, AuthScreenLayout } from './AuthScreenLayout';
 import { ChangePasswordScreen } from './ChangePasswordScreen';
 
 type Step =
@@ -51,18 +51,14 @@ export function ResetPasswordScreen({ tokenHash }: { tokenHash: string | undefin
   return (
     <AuthScreenLayout>
       {state.step === 'checking' ? (
-        <View className="items-center gap-3" accessibilityLiveRegion="polite">
+        <View className="items-center gap-3 pt-14" accessibilityLiveRegion="polite">
           <ActivityIndicator />
-          <Text tone="secondary">{t('auth.checkingLink')}</Text>
+          <Text tone="muted">{t('auth.checkingLink')}</Text>
         </View>
       ) : (
         <>
-          <View className="gap-3" accessibilityLiveRegion="polite">
-            <Icon icon={LinkIcon} size={24} tone="muted" />
-            <Heading>{t('auth.forgotTitle')}</Heading>
-            <Text tone="secondary" accessibilityRole="alert">
-              {t(state.messageKey)}
-            </Text>
+          <View accessibilityLiveRegion="polite" accessibilityRole="alert">
+            <AuthHeader icon={LinkIcon} title={t('auth.forgotTitle')} intro={t(state.messageKey)} />
           </View>
           <View className="gap-2">
             <Button

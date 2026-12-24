@@ -176,6 +176,8 @@ module.exports = {
         content: '1200px',
         // Canvas web search box (.wtop .search): 220.
         search: '220px',
+        // Canvas W-Consent card: 640.
+        panel: '640px',
       },
       // Component sizes outside the spacing scale: avatars, image previews
       // (Unit 09: a logo thumbnail and a file preview), menus and columns.

@@ -1,18 +1,17 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { router } from 'expo-router';
-import { MailCheck } from 'lucide-react-native';
+import { Lock, MailCheck, Send, UserRound } from 'lucide-react-native';
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { z } from 'zod';
 
-import { Button, Heading, Icon, Text, TextField } from '@/components/ui';
+import { Button, Icon, Text, TextField } from '@/components/ui';
 import { toAppError, type AppErrorMessageKey } from '@/lib/errors';
 import { isValidUsername } from '@/lib/username';
 import * as authService from '@/services/authService';
 
-import { AuthScreenLayout } from './AuthScreenLayout';
+import { AuthHeader, AuthResult, AuthScreenLayout, authBack } from './AuthScreenLayout';
 
 const schema = z.object({
   username: z
@@ -23,14 +22,12 @@ const schema = z.object({
 });
 type Form = z.input<typeof schema>;
 
-function backToSignIn() {
-  if (router.canGoBack()) router.back();
-  else router.replace('/sign-in');
-}
+const backToSignIn = authBack;
 
 /**
- * "Forgot password" (Unit 12): asks for a reset link by email. The answer
- * is the same whether or not the username exists or has an email.
+ * "Forgot password" (Unit 12, canvas Auth-Forgot): asks for a reset link by
+ * email. The answer is the same whether or not the username exists or has
+ * an email.
  */
 export function ForgotPasswordScreen() {
   const { t } = useTranslation();
@@ -57,29 +54,24 @@ export function ForgotPasswordScreen() {
 
   if (sent) {
     return (
-      <AuthScreenLayout>
-        <View className="gap-3" accessibilityLiveRegion="polite">
-          <Icon icon={MailCheck} size={24} tone="accent" />
-          <Heading>{t('auth.linkSentTitle')}</Heading>
-          <Text tone="secondary">{t('auth.linkSent')}</Text>
-        </View>
-        <Button label={t('auth.backToSignIn')} size="lg" fullWidth onPress={backToSignIn} />
+      <AuthScreenLayout onBack={backToSignIn}>
+        <AuthResult icon={MailCheck} title={t('auth.linkSentTitle')} message={t('auth.linkSent')} />
+        <Button label={t('auth.backToSignIn')} variant="outline" fullWidth onPress={backToSignIn} />
       </AuthScreenLayout>
     );
   }
 
   return (
-    <AuthScreenLayout>
-      <View className="gap-2">
-        <Heading>{t('auth.forgotTitle')}</Heading>
-        <Text tone="secondary">{t('auth.forgotIntro')}</Text>
-      </View>
+    <AuthScreenLayout onBack={backToSignIn}>
+      <AuthHeader icon={Lock} title={t('auth.forgotTitle')} intro={t('auth.forgotIntro')} />
       <Controller
         control={control}
         name="username"
         render={({ field: { onChange, onBlur, value } }) => (
           <TextField
             label={t('auth.username')}
+            left={<Icon icon={UserRound} tone="muted" />}
+            placeholder={t('saas.signIn.usernamePlaceholder')}
             error={
               errors.username?.message
                 ? t(errors.username.message as 'auth.usernameRequired')
@@ -102,22 +94,14 @@ export function ForgotPasswordScreen() {
           {t(errorKey)}
         </Text>
       ) : null}
-      <View className="gap-2">
-        <Button
-          label={t('auth.sendLink')}
-          size="lg"
-          fullWidth
-          loading={isSubmitting}
-          onPress={() => void onSubmit()}
-        />
-        <Button
-          label={t('auth.backToSignIn')}
-          variant="ghost"
-          fullWidth
-          disabled={isSubmitting}
-          onPress={backToSignIn}
-        />
-      </View>
+      <Button
+        label={t('auth.sendLink')}
+        size="lg"
+        icon={Send}
+        fullWidth
+        loading={isSubmitting}
+        onPress={() => void onSubmit()}
+      />
     </AuthScreenLayout>
   );
 }

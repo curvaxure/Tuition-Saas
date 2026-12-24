@@ -254,7 +254,10 @@
     "resetIntro": "Choose a new password for your account. You'll stay signed in on this device.",
     "checkingLink": "Checking your link…",
     "linkInvalid": "This link has expired or was already used. Ask for a new one.",
-    "newLink": "Ask for a new link"
+    "newLink": "Ask for a new link",
+    "newPasswordPlaceholder": "Type here",
+    "confirmPasswordPlaceholder": "Same again",
+    "resetTitle": "Choose a new password"
   },
   "consent": {
     "versionLine": "Version {{version}} · {{date}}",
@@ -270,7 +273,8 @@
     "submit": "I agree",
     "nameRequired": "Enter the parent's or guardian's full name.",
     "relationRequired": "Choose the relation.",
-    "agreeRequired": "Tick the box to agree."
+    "agreeRequired": "Tick the box to agree.",
+    "parentNamePlaceholder": "Full name"
   },
   "status": {
     "present": "Present",
@@ -874,7 +878,11 @@
     "studentSearch": {
       "label": "Search students by name or admission number",
       "none": "No active student matches."
-    }
+    },
+    "childUsername": "Child's username",
+    "addChildNote": "Both children stay signed in on this phone. Switch any time from the avatar at the top.",
+    "addChildButton": "Add child",
+    "addChildLimit": "Up to {{count}} children on one phone."
   },
   "today": {
     "title": "Today · {{day}}",

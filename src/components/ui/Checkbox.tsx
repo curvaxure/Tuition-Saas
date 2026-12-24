@@ -14,6 +14,8 @@ export interface CheckboxProps {
   onChange: (checked: boolean) => void;
   error?: string;
   disabled?: boolean;
+  /** card: the box and a semibold label inside a card that tints yellow when ticked (canvas Auth-Consent). */
+  variant?: 'plain' | 'card';
   className?: string;
 }
 
@@ -25,8 +27,10 @@ export function Checkbox({
   onChange,
   error,
   disabled = false,
+  variant = 'plain',
   className,
 }: CheckboxProps) {
+  const card = variant === 'card';
   return (
     <View className={cn('gap-1', className)}>
       <Pressable
@@ -36,7 +40,15 @@ export function Checkbox({
         aria-disabled={disabled}
         disabled={disabled}
         onPress={() => onChange(!checked)}
-        className={cn('min-h-12 flex-row items-center gap-3', disabled && 'opacity-50')}
+        className={cn(
+          'min-h-12 flex-row items-center gap-3',
+          card &&
+            cn(
+              'rounded-card border p-4',
+              checked ? 'border-transparent bg-accent-soft' : 'border-default bg-surface',
+            ),
+          disabled && 'opacity-50',
+        )}
       >
         {/* Canvas .check: 24, radius 7, 2 px --line2; checked: yellow with an ink edge. */}
         <View
@@ -48,7 +60,9 @@ export function Checkbox({
         >
           {checked ? <Icon icon={Check} size={16} tone="onAccent" /> : null}
         </View>
-        <Text className="flex-1">{label}</Text>
+        <Text variant={card ? 'bodyStrong' : 'body'} className="flex-1">
+          {label}
+        </Text>
       </Pressable>
       {error ? (
         <Text variant="caption" tone="error" accessibilityRole="alert">
