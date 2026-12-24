@@ -627,6 +627,190 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"chat_conversations": {
+                  Row: {
+                    "branch_id": string | null,"centre_id": string,"created_at": string,"created_by": string,"decided_at": string | null,"decided_by": string | null,"direct_key": string | null,"id": string,"kind": string,"last_message_at": string | null,"name": string | null,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "branch_id"?: string | null,"centre_id"?: string,"created_at"?: string,"created_by": string,"decided_at"?: string | null,"decided_by"?: string | null,"direct_key"?: string | null,"id"?: string,"kind": string,"last_message_at"?: string | null,"name"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "branch_id"?: string | null,"centre_id"?: string,"created_at"?: string,"created_by"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"direct_key"?: string | null,"id"?: string,"kind"?: string,"last_message_at"?: string | null,"name"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_conversations_branch_id_fkey"
+      columns: ["branch_id"]
+isOneToOne: false
+      referencedRelation: "branches"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_conversations_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_conversations_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_conversations_decided_by_fkey"
+      columns: ["decided_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"chat_members": {
+                  Row: {
+                    "centre_id": string,"cleared_at": string | null,"conversation_id": string,"has_blocked": boolean,"hidden_at": string | null,"is_admin": boolean,"is_favourite": boolean,"is_muted": boolean,"is_pinned": boolean,"joined_at": string,"last_read_at": string,"left_at": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "centre_id"?: string,"cleared_at"?: string | null,"conversation_id": string,"has_blocked"?: boolean,"hidden_at"?: string | null,"is_admin"?: boolean,"is_favourite"?: boolean,"is_muted"?: boolean,"is_pinned"?: boolean,"joined_at"?: string,"last_read_at"?: string,"left_at"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "centre_id"?: string,"cleared_at"?: string | null,"conversation_id"?: string,"has_blocked"?: boolean,"hidden_at"?: string | null,"is_admin"?: boolean,"is_favourite"?: boolean,"is_muted"?: boolean,"is_pinned"?: boolean,"joined_at"?: string,"last_read_at"?: string,"left_at"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_members_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_members_conversation_id_fkey"
+      columns: ["conversation_id"]
+isOneToOne: false
+      referencedRelation: "chat_conversations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_members_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"chat_messages": {
+                  Row: {
+                    "body": string | null,"centre_id": string,"client_id": string | null,"conversation_id": string,"created_at": string,"event": string | null,"file_id": string | null,"id": string,"kind": string,"link_url": string | null,"sender_id": string | null,"target_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string | null,"centre_id"?: string,"client_id"?: string | null,"conversation_id": string,"created_at"?: string,"event"?: string | null,"file_id"?: string | null,"id"?: string,"kind": string,"link_url"?: string | null,"sender_id"?: string | null,"target_id"?: string | null
+                  }
+                  Update: {
+                    "body"?: string | null,"centre_id"?: string,"client_id"?: string | null,"conversation_id"?: string,"created_at"?: string,"event"?: string | null,"file_id"?: string | null,"id"?: string,"kind"?: string,"link_url"?: string | null,"sender_id"?: string | null,"target_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_messages_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_messages_conversation_id_fkey"
+      columns: ["conversation_id"]
+isOneToOne: false
+      referencedRelation: "chat_conversations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_messages_file_id_fkey"
+      columns: ["file_id"]
+isOneToOne: true
+      referencedRelation: "files"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_messages_sender_id_fkey"
+      columns: ["sender_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_messages_target_id_fkey"
+      columns: ["target_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"chat_push_outbox": {
+                  Row: {
+                    "attempts": number,"centre_id": string,"created_at": string,"id": string,"last_error": string | null,"locked_at": string | null,"message_id": string,"next_attempt_at": string,"sent_at": string | null,"status": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempts"?: number,"centre_id"?: string,"created_at"?: string,"id"?: string,"last_error"?: string | null,"locked_at"?: string | null,"message_id": string,"next_attempt_at"?: string,"sent_at"?: string | null,"status"?: string,"user_id": string
+                  }
+                  Update: {
+                    "attempts"?: number,"centre_id"?: string,"created_at"?: string,"id"?: string,"last_error"?: string | null,"locked_at"?: string | null,"message_id"?: string,"next_attempt_at"?: string,"sent_at"?: string | null,"status"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_push_outbox_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_push_outbox_message_id_fkey"
+      columns: ["message_id"]
+isOneToOne: false
+      referencedRelation: "chat_messages"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_push_outbox_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"chat_reports": {
+                  Row: {
+                    "centre_id": string,"conversation_id": string,"created_at": string,"id": string,"messages": NonNullable<Json>,"reported_by": string,"reported_user": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "centre_id"?: string,"conversation_id": string,"created_at"?: string,"id"?: string,"messages": NonNullable<Json>,"reported_by": string,"reported_user"?: string | null
+                  }
+                  Update: {
+                    "centre_id"?: string,"conversation_id"?: string,"created_at"?: string,"id"?: string,"messages"?: NonNullable<Json>,"reported_by"?: string,"reported_user"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_reports_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_reports_conversation_id_fkey"
+      columns: ["conversation_id"]
+isOneToOne: false
+      referencedRelation: "chat_conversations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_reports_reported_by_fkey"
+      columns: ["reported_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_reports_reported_user_fkey"
+      columns: ["reported_user"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"class_notes": {
                   Row: {
                     "academic_year_id": string,"batch_id": string,"body": string | null,"branch_id": string,"centre_id": string,"created_at": string,"created_by": string,"deleted_at": string | null,"file_id": string | null,"id": string,"lecture_id": string,"subject_id": string,"updated_at": string
@@ -3348,6 +3532,9 @@ isOneToOne: true
 "can_view_announcement_file":
 { Args: { "p_file": string }; Returns: boolean
                            },
+"can_view_chat_file":
+{ Args: { "p_file": string }; Returns: boolean
+                           },
 "can_view_content_file":
 { Args: { "p_file": string }; Returns: boolean
                            },
@@ -3377,6 +3564,174 @@ isOneToOne: true
               "brand_accent": string,"brand_primary": string,"code": string,"name": string,"status": string
             }[]
                            },
+"chat_add_members":
+{ Args: { "p_conversation": string,"p_members": (string)[] }; Returns: number
+                           },
+"chat_approvers":
+{ Args: { "p_branch": string }; Returns: string[]
+                           },
+"chat_broadcast":
+{ Args: { "p_conversation": string,"p_event": string,"p_users": (string)[] }; Returns: undefined
+                           },
+"chat_can_decide":
+{ Args: { "p_branch": string }; Returns: boolean
+                           },
+"chat_can_message":
+{ Args: { "p_from": string,"p_to": string }; Returns: boolean
+                           },
+"chat_clear":
+{ Args: { "p_conversation": string }; Returns: undefined
+                           },
+"chat_common_groups":
+{ Args: { "p_conversation": string }; Returns: {
+              "id": string,"member_count": number,"name": string
+            }[]
+                           },
+"chat_conversation":
+{ Args: { "p_conversation": string }; Returns: {
+              "blocked_me": boolean,"can_send": boolean,"created_at": string,"created_by": string,"created_by_name": string,"has_blocked": boolean,"has_left": boolean,"id": string,"is_admin": boolean,"is_favourite": boolean,"is_muted": boolean,"is_pinned": boolean,"kind": string,"member_count": number,"member_names": (string)[],"other_avatar_file_id": string,"other_detail": string,"other_id": string,"other_role": string,"status": string,"title": string
+            }[]
+                           },
+"chat_create_group":
+{ Args: { "p_members": (string)[],"p_name": string }; Returns: {
+              "id": string,"status": string
+            }[]
+                           },
+"chat_decide_group":
+{ Args: { "p_approve": boolean,"p_conversation": string }; Returns: undefined
+                           },
+"chat_ensure_admin":
+{ Args: { "p_conversation": string }; Returns: undefined
+                           },
+"chat_group_admin":
+{ Args: { "p_conversation": string }; Returns: {
+              "branch_id": string | null,
+"centre_id": string,
+"created_at": string,
+"created_by": string,
+"decided_at": string | null,
+"decided_by": string | null,
+"direct_key": string | null,
+"id": string,
+"kind": string,
+"last_message_at": string | null,
+"name": string | null,
+"status": string,
+"updated_at": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "chat_conversations"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"chat_group_requests":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "can_decide": boolean,"created_at": string,"created_by": string,"creator_name": string,"decided_at": string,"decided_by_name": string,"id": string,"member_count": number,"members": Json,"mine": boolean,"name": string,"status": string
+            }[]
+                           },
+"chat_hide":
+{ Args: { "p_conversation": string }; Returns: undefined
+                           },
+"chat_leave":
+{ Args: { "p_conversation": string }; Returns: undefined
+                           },
+"chat_list":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "has_blocked": boolean,"has_left": boolean,"id": string,"is_favourite": boolean,"is_muted": boolean,"is_pinned": boolean,"kind": string,"last_at": string,"last_body": string,"last_event": string,"last_file_name": string,"last_kind": string,"last_sender_id": string,"last_sender_name": string,"last_target_name": string,"member_count": number,"other_avatar_file_id": string,"other_id": string,"other_role": string,"title": string,"unread": number
+            }[]
+                           },
+"chat_mark_read":
+{ Args: { "p_conversation": string }; Returns: undefined
+                           },
+"chat_member_ids":
+{ Args: { "p_conversation": string }; Returns: (string)[]
+                           },
+"chat_members_list":
+{ Args: { "p_conversation": string }; Returns: {
+              "avatar_file_id": string,"detail": string,"full_name": string,"is_admin": boolean,"is_me": boolean,"role": string,"user_id": string
+            }[]
+                           },
+"chat_messages_page":
+{ Args: { "p_before"?: string,"p_conversation": string,"p_kinds"?: (string)[],"p_limit"?: number }; Returns: {
+              "body": string,"created_at": string,"event": string,"file_id": string,"file_mime": string,"file_name": string,"file_size": number,"id": string,"kind": string,"link_url": string,"mine": boolean,"read_by_all": boolean,"sender_id": string,"sender_name": string,"sender_role": string,"target_name": string
+            }[]
+                           },
+"chat_my_membership":
+{ Args: { "p_conversation": string }; Returns: {
+              "centre_id": string,
+"cleared_at": string | null,
+"conversation_id": string,
+"has_blocked": boolean,
+"hidden_at": string | null,
+"is_admin": boolean,
+"is_favourite": boolean,
+"is_muted": boolean,
+"is_pinned": boolean,
+"joined_at": string,
+"last_read_at": string,
+"left_at": string | null,
+"user_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "chat_members"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"chat_open_direct":
+{ Args: { "p_other": string }; Returns: string
+                           },
+"chat_pair_ok":
+{ Args: { "p_a": string,"p_b": string }; Returns: boolean
+                           },
+"chat_parent_children":
+{ Args: { "p_parent": string }; Returns: (string)[]
+                           },
+"chat_people":
+{ Args: { "p_search"?: string }; Returns: {
+              "allowed": boolean,"avatar_file_id": string,"detail": string,"full_name": string,"role": string,"user_id": string
+            }[]
+                           },
+"chat_person_branches":
+{ Args: { "p_user": string }; Returns: (string)[]
+                           },
+"chat_person_detail":
+{ Args: { "p_user": string }; Returns: string
+                           },
+"chat_policy":
+{ Args: { "p_key": string }; Returns: Json
+                           },
+"chat_queue_push":
+{ Args: { "p_message": string }; Returns: undefined
+                           },
+"chat_remove_member":
+{ Args: { "p_conversation": string,"p_user": string }; Returns: undefined
+                           },
+"chat_rename_group":
+{ Args: { "p_conversation": string,"p_name": string }; Returns: undefined
+                           },
+"chat_report":
+{ Args: { "p_conversation": string }; Returns: string
+                           },
+"chat_send":
+{ Args: { "p_body"?: string,"p_client_id"?: string,"p_conversation": string,"p_file"?: string,"p_kind": string,"p_link_url"?: string }; Returns: string
+                           },
+"chat_set_block":
+{ Args: { "p_blocked": boolean,"p_conversation": string }; Returns: undefined
+                           },
+"chat_set_flags":
+{ Args: { "p_conversation": string,"p_favourite"?: boolean,"p_muted"?: boolean,"p_pinned"?: boolean }; Returns: undefined
+                           },
+"chat_system_line":
+{ Args: { "p_actor": string,"p_body"?: string,"p_conversation": string,"p_event": string,"p_target"?: string }; Returns: string
+                           },
+"chat_teaches":
+{ Args: { "p_student": string,"p_teacher": string }; Returns: boolean
+                           },
+"chat_unread_total":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "check_announcement_file":
 { Args: { "p_file": string }; Returns: undefined
                            },
@@ -3394,6 +3749,11 @@ isOneToOne: true
                            },
 "check_request":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"claim_chat_push":
+{ Args: { "p_limit"?: number }; Returns: {
+              "body": string,"data": Json,"first_name": string,"id": string,"is_student": boolean,"title": string,"tokens": (string)[],"user_id": string
+            }[]
                            },
 "claim_outbox":
 { Args: { "p_limit"?: number }; Returns: {
@@ -3585,6 +3945,9 @@ isOneToOne: true
               "amount_paise": number,"enabled": boolean,"grace_days": number,"updated_at": string
             }[]
                            },
+"finish_chat_push":
+{ Args: { "p_error"?: string,"p_id": string,"p_ok": boolean }; Returns: undefined
+                           },
 "finish_outbox":
 { Args: { "p_error"?: string,"p_id": string,"p_ok": boolean }; Returns: undefined
                            },
@@ -3631,6 +3994,9 @@ isOneToOne: true
                            },
 "ist_moment":
 { Args: { "p_at": string }; Returns: string
+                           },
+"kick_chat_push":
+{ Args: { "p_now"?: boolean }; Returns: undefined
                            },
 "kick_dispatch":
 { Args: Record<PropertyKey, never>; Returns: undefined
