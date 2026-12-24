@@ -53,3 +53,42 @@ merges it with the next module).
   next"; S02-S04 are done. Asked the lead to update it.
 - Spec naming for SaaS units not set; proposed
   `context/specs/S02-tenancy.md`, `M1-website-onboarding.md` and so on.
+
+### 2026-12-24 18:25 UTC: first pass on all five module branches
+
+Heads: M1 bf6d60b, M2 0205f04, M3 2cc520d, M4 41ba195, M5 e726dd7.
+Database layers only so far (M3 also has API, hooks and nav); no screens
+yet. Commits: all curvaxure, no Claude lines; no secrets found.
+
+Blockers sent:
+- **Migration versions clash:** M1, M2, M3 and M5 all start at
+  `20261224100100`; pgTAP 59/60/61 reused. Ranges assigned in
+  dependency order: M2 `202612241201xx` (tests 60-64), M5
+  `202612241301xx` (65-69), M1 `202612241401xx` (70-74), M4
+  `202612241501xx` (75-79), M3 `202612241601xx` (80-84). Lead's later
+  migrations after `2026122417xxxx`. Merge order: M2, M5, M1, M4, M3.
+- **M5 duplicates M2's support layer:** both create
+  `public.support_tickets` and `grant_support_access`, plus parallel
+  grant/visit/message tables. M2 owns the data layer (contract in
+  `.task-notes/shared/contracts-billing.md`); M5 drops its copies, merges
+  M2's branch and builds the centre-side screens on M2's functions.
+  M5's `close_centre` sets M2's `centres.delete_after` (one deletion job).
+- **M4 policies:** chat read `app_settings` 'policies' with camelCase
+  keys; switched to M5's `centre_policy(key)` (snake_case), with a
+  fallback to defaults until M5 is merged.
+- **M3 / M4 edge:** M4's `chat_parent_children` stub is replaced by M3's
+  later migration reading `parent_links`; M4 must not recreate it.
+
+Fixes sent:
+- M2: refuse `rzp_live_` keys unless the owner turns live on (env flag).
+- M3, M5: no spec yet. M4: spec file name `M4-chat.md`.
+
+Notes for the lead's merges: regenerate `database.types.ts` (every
+branch edits it); union the `functions:deploy` line; M2, M3 and M4
+drop-and-re-add check constraints (`centres_status`, `profiles_role`,
+`files_area`), which raise Supabase's confirm prompt when applied. No
+two branches rewrite the same constraint.
+
+OK as built: M5 pins old pgTAP files to the old rules by inserting a
+`centre_policies` row; M3 widens the role check to five roles; specs
+for M1, M2, M4 follow the existing format.
