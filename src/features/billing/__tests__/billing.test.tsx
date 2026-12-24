@@ -268,7 +268,7 @@ describe('plan states', () => {
   it('lets the Centre head of a paused centre pick a plan', async () => {
     await wrap(<PausedScreen />);
     expect(await screen.findByText('Your account is paused')).toBeTruthy();
-    expect(screen.getByText(/Your data is safe until 3.Feb.2027/)).toBeTruthy();
+    expect(await screen.findByText(/Your data is safe until 3.Feb.2027/)).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Pick a plan and continue' })).toBeTruthy();
   });
 
