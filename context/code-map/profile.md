@@ -146,9 +146,9 @@ The signed-in person's own details and photo.
 | `enabled` | `boolean` | no | default `true` |
 
 - **Returns:** `UseQueryResult<api.MyDetails, Error>`
-- **Used in** 5 files, 5 places:
+- **Used in** 5 files, 6 places:
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [37](../../src/features/home/StudentHomeScreen.tsx#L37)
-  - [src/features/parent/ParentMeScreen.tsx](../../src/features/parent/ParentMeScreen.tsx) lines [57](../../src/features/parent/ParentMeScreen.tsx#L57)
+  - [src/features/parent/ParentMeScreen.tsx](../../src/features/parent/ParentMeScreen.tsx) lines [67](../../src/features/parent/ParentMeScreen.tsx#L67), [226](../../src/features/parent/ParentMeScreen.tsx#L226)
   - [src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) lines [37](../../src/features/profile/ProfileScreen.tsx#L37)
   - [src/features/shell/AccountSwitcher.tsx](../../src/features/shell/AccountSwitcher.tsx) lines [26](../../src/features/shell/AccountSwitcher.tsx#L26)
   - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [55](../../src/features/shell/TopBar.tsx#L55)

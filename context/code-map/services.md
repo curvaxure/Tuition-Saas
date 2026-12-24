@@ -4441,7 +4441,7 @@ Opens a link made on demand (an export that downloads as a file).
   - [src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) lines [36](../../src/features/parent/ParentFrame.tsx#L36), [38](../../src/features/parent/ParentFrame.tsx#L38), [43](../../src/features/parent/ParentFrame.tsx#L43)
   - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [56](../../src/features/parent/ParentHomeScreen.tsx#L56)
   - [src/features/parent/ParentLeaveScreens.tsx](../../src/features/parent/ParentLeaveScreens.tsx) lines [76](../../src/features/parent/ParentLeaveScreens.tsx#L76), [189](../../src/features/parent/ParentLeaveScreens.tsx#L189)
-  - [src/features/parent/ParentMeScreen.tsx](../../src/features/parent/ParentMeScreen.tsx) lines [81](../../src/features/parent/ParentMeScreen.tsx#L81), [162](../../src/features/parent/ParentMeScreen.tsx#L162)
+  - [src/features/parent/ParentMeScreen.tsx](../../src/features/parent/ParentMeScreen.tsx) lines [94](../../src/features/parent/ParentMeScreen.tsx#L94), [175](../../src/features/parent/ParentMeScreen.tsx#L175)
   - [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) lines [74](../../src/features/parent/ParentProgressScreen.tsx#L74), [80](../../src/features/parent/ParentProgressScreen.tsx#L80), [205](../../src/features/parent/ParentProgressScreen.tsx#L205), [307](../../src/features/parent/ParentProgressScreen.tsx#L307)
   - [src/features/parent/queries.ts](../../src/features/parent/queries.ts) lines [38](../../src/features/parent/queries.ts#L38), [39](../../src/features/parent/queries.ts#L39)
 
@@ -4474,7 +4474,7 @@ The signed-in parent's children, oldest link first.
 | `attendance` | `string \| null` | yes | The child's mark: present, late, absent, on_leave; null when not marked. |
 
 - **Used in** 2 files, 2 places:
-  - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [251](../../src/features/parent/ParentHomeScreen.tsx#L251)
+  - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [255](../../src/features/parent/ParentHomeScreen.tsx#L255)
   - [src/features/parent/logic.ts](../../src/features/parent/logic.ts) lines [72](../../src/features/parent/logic.ts#L72)
 
 #### `listChildLectures` — function · [line 61](../../src/services/parentApi.ts#L61)
@@ -4503,8 +4503,8 @@ A child's lectures between two IST days ("YYYY-MM-DD"), cancelled ones included.
 | `authorName` | `string \| null` | yes |  |
 
 - **Used in** 2 files, 2 places:
-  - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [301](../../src/features/parent/ParentHomeScreen.tsx#L301)
-  - [src/features/parent/updates.ts](../../src/features/parent/updates.ts) lines [7](../../src/features/parent/updates.ts#L7)
+  - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [305](../../src/features/parent/ParentHomeScreen.tsx#L305)
+  - [src/features/parent/updates.ts](../../src/features/parent/updates.ts) lines [13](../../src/features/parent/updates.ts#L13)
 
 #### `listChildUpdates` — function · [line 96](../../src/services/parentApi.ts#L96)
 

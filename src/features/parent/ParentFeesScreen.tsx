@@ -7,7 +7,7 @@ import { QueryView } from '@/components/editor';
 import { EmptyState, Icon, Text } from '@/components/ui';
 import { useStudentFees } from '@/features/fees/queries';
 import { InstallmentStatusLabel } from '@/features/fees/status';
-import { formatDate, formatDayShort } from '@/lib/dates';
+import { formatDate, formatDayShort, todayIst } from '@/lib/dates';
 import { formatRupees } from '@/lib/money';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 import type { StudentFees } from '@/services/feesApi';
@@ -83,7 +83,7 @@ function Summary({ fees }: { fees: StudentFees }) {
       <Bar value={paidShare} label={t('parent.fees.paid')} tone="yellow" />
       <Text variant="small" tone="muted">
         {due
-          ? t('parent.fees.next', {
+          ? t(due.dueOn < todayIst() ? 'parent.fees.nextOverdue' : 'parent.fees.next', {
               amount: formatRupees(due.amountPaise),
               date: formatDayShort(due.dueOn),
             })
@@ -183,7 +183,13 @@ function WideFees({ fees }: { fees: StudentFees }) {
           yellow
           label={t('parent.fees.balance')}
           value={formatRupees(Math.max(fees.totals.outstandingPaise, 0))}
-          sub={due ? t('parent.fees.dueOn', { date: formatDayShort(due.dueOn) }) : undefined}
+          sub={
+            due
+              ? t(due.dueOn < todayIst() ? 'parent.fees.overdueSince' : 'parent.fees.dueOn', {
+                  date: formatDayShort(due.dueOn),
+                })
+              : undefined
+          }
         />
       </View>
       <View className="flex-row items-start gap-4">

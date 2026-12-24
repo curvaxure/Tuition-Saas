@@ -11,7 +11,7 @@ import { useSession } from '@/features/auth/SessionProvider';
 import { useExamResults } from '@/features/exams/queries';
 import { useStudentFees } from '@/features/fees/queries';
 import { useAcademicYears } from '@/features/shell/queries';
-import { formatDayShort, formatIstTime, todayIst } from '@/lib/dates';
+import { formatDayLong, formatDayShort, formatIstTime, todayIst } from '@/lib/dates';
 import { formatRupees } from '@/lib/money';
 import { firstName } from '@/lib/names';
 import { useBreakpoint } from '@/lib/useBreakpoint';
@@ -41,7 +41,7 @@ export function ParentHomeScreen() {
       title={t('parent.home.hello', { name })}
       caption={formatDayShort(today)}
       sub={() => undefined}
-      wideSub={() => formatDayShort(today)}
+      wideSub={() => formatDayLong(today)}
     >
       {(child, open) => <HomeBody child={child} wide={wide} onSwitch={open} />}
     </ParentFrame>
@@ -91,7 +91,11 @@ function HomeBody({
       label={t('parent.home.feesDue')}
       value={formatRupees(due?.amountPaise ?? 0)}
       sub={
-        due ? t('parent.home.dueBy', { date: formatDayShort(due.dueOn) }) : t('parent.home.allPaid')
+        due
+          ? t(due.dueOn < todayIst() ? 'parent.home.overdueSince' : 'parent.home.dueBy', {
+              date: formatDayShort(due.dueOn),
+            })
+          : t('parent.home.allPaid')
       }
       onPress={() => router.push('/parent/fees')}
     />
@@ -303,6 +307,7 @@ function UpdateRows({
   limit?: number;
 }) {
   const { t } = useTranslation();
+  const wide = useBreakpoint() !== 'phone';
   if (pending) return <Row first title={t('common.loading')} />;
   const shown = limit ? updates.slice(0, limit) : updates;
   if (shown.length === 0) return <Row first title={t('parent.home.noUpdates')} />;
@@ -319,7 +324,7 @@ function UpdateRows({
             />
           }
           title={update.title}
-          sub={updateFrom(t, update)}
+          sub={updateFrom(t, update, { wide })}
         />
       ))}
     </>

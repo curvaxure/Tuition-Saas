@@ -43,7 +43,7 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Feature: transfers](transfers.md) | 2 | 5 |
 | [Shared components](components.md) | 41 | 159 |
 | [Edge Functions (supabase/functions)](edge-functions.md) | 26 | 94 |
-| [Library, stores, theme and types](lib.md) | 25 | 95 |
+| [Library, stores, theme and types](lib.md) | 25 | 96 |
 | [Routes (app/ folder, Expo Router)](routes.md) | 106 | 123 |
 | [Services (data access: Supabase, Edge Functions, R2)](services.md) | 42 | 513 |
 | [Database functions](database.md) | 70 migrations | 324 |

@@ -334,8 +334,15 @@ function WideProgress({ child }: { child: Child }) {
           value={score ? `${score.percent}%` : '–'}
           sub={
             latest
-              ? prev
-                ? t('parent.progress.upFrom', { name: latest.name, percent: prev.percent })
+              ? prev && score
+                ? t(
+                    score.percent > prev.percent
+                      ? 'parent.progress.upFrom'
+                      : score.percent < prev.percent
+                        ? 'parent.progress.downFrom'
+                        : 'parent.progress.sameAs',
+                    { name: latest.name, percent: prev.percent },
+                  )
                 : latest.name
               : t('parent.home.noResult')
           }

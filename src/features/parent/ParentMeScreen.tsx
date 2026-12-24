@@ -11,6 +11,7 @@ import {
   Users,
 } from 'lucide-react-native';
 import { useState } from 'react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
@@ -51,6 +52,15 @@ export function ParentMeScreen() {
   );
 }
 
+/** "Aarav", "Aarav and Diya", "Aarav, Diya and Kabir". */
+function joinNames(t: TFunction, names: string[]): string {
+  if (names.length < 2) return names.join('');
+  return t('parent.me.listAnd', {
+    list: names.slice(0, -1).join(', '),
+    last: names[names.length - 1],
+  });
+}
+
 function ProfileCard() {
   const { t } = useTranslation();
   const { state } = useSession();
@@ -68,7 +78,10 @@ function ProfileCard() {
       <Text variant="small" tone="muted" className="text-center">
         {wide
           ? t('parent.me.parentOf', {
-              names: children.map((c) => firstName(c.fullName)).join(', '),
+              names: joinNames(
+                t,
+                children.map((c) => firstName(c.fullName)),
+              ),
             })
           : phone
             ? t('parent.me.roleWithPhone', { phone })
@@ -156,7 +169,7 @@ function PhoneMe({ child, openSwitch }: { child: Child; openSwitch: () => void }
   );
 }
 
-type MeTab = 'children' | 'leave' | 'data' | 'pin';
+type MeTab = 'children' | 'leave' | 'data' | 'profile' | 'pin';
 
 /** W-P-Me: the parent on the left with a list of parts, the part picked on the right. */
 function WideMe({ child }: { child: Child }) {
@@ -167,6 +180,7 @@ function WideMe({ child }: { child: Child }) {
     { key: 'children', label: t('parent.me.children') },
     { key: 'leave', label: t('parent.leave.title') },
     { key: 'data', label: t('parent.data.title') },
+    { key: 'profile', label: t('parent.me.profileTab') },
     ...(pin.childrenHere > 0 ? [{ key: 'pin' as const, label: t('parent.pin.rowTitle') }] : []),
   ];
   return (
@@ -200,8 +214,51 @@ function WideMe({ child }: { child: Child }) {
         {tab === 'children' ? <ChildrenPane activeId={child.studentId} /> : null}
         {tab === 'leave' ? <LeaveList child={child} /> : null}
         {tab === 'data' ? <DataBody child={child} /> : null}
+        {tab === 'profile' ? <ProfilePane /> : null}
       </View>
     </View>
+  );
+}
+
+function ProfilePane() {
+  const { t } = useTranslation();
+  const { state } = useSession();
+  const details = useMyDetails();
+  const { children } = useActiveChild();
+  const branches = [...new Set(children.map((c) => c.branchName))];
+  const fields = [
+    {
+      label: t('parent.me.name'),
+      value: state.status === 'signedIn' ? state.user.profile.fullName : '',
+    },
+    { label: t('parent.me.phone'), value: details.data?.contactPhone ?? null },
+    { label: t('parent.me.email'), value: details.data?.contactEmail ?? null },
+    { label: t('parent.me.branch'), value: branches.join(', ') || null },
+  ];
+  return (
+    <Body>
+      <Panel flat>
+        {fields.map((field, index) => (
+          <View
+            key={field.label}
+            className={cn('gap-0.5 px-4 py-3', index > 0 && 'border-t border-default')}
+          >
+            <Text variant="small" tone="muted">
+              {field.label}
+            </Text>
+            <Text variant="bodyStrong" tone={field.value ? 'primary' : 'muted'}>
+              {field.value || t('parent.me.notSet')}
+            </Text>
+          </View>
+        ))}
+      </Panel>
+      <Button
+        variant="secondary"
+        label={t('parent.me.editProfile')}
+        onPress={() => router.push('/parent/profile')}
+        className="self-start"
+      />
+    </Body>
   );
 }
 

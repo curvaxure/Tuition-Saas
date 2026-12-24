@@ -2450,6 +2450,7 @@
       "lectures": "{{attended}} of {{count}} lectures",
       "feesDue": "Fees due",
       "dueBy": "by {{date}}",
+      "overdueSince": "Overdue since {{date}}",
       "allPaid": "All paid",
       "today": "Today’s classes",
       "noClasses": "No classes today.",
@@ -2485,7 +2486,9 @@
       "absent": "Absent",
       "onLeave_one": "Plus {{count}} on leave",
       "onLeave_other": "Plus {{count}} on leave",
-      "upFrom": "{{name}} · after {{percent}}%",
+      "upFrom": "{{name}} · up from {{percent}}%",
+      "downFrom": "{{name}} · down from {{percent}}%",
+      "sameAs": "{{name}} · same as last time",
       "bySubjectTitle": "Attendance by subject",
       "present": "Present",
       "percent": "Percent",
@@ -2501,6 +2504,8 @@
       "paid": "Paid so far",
       "balance": "Balance",
       "next": "Next: {{amount}} by {{date}}",
+      "nextOverdue": "{{amount}} overdue since {{date}}",
+      "overdueSince": "Overdue since {{date}}",
       "allPaid": "All paid for the year.",
       "dueOn": "Due {{date}}",
       "instLine": "{{amount}} · due {{date}}",
@@ -2578,6 +2583,14 @@
       "children": "Children",
       "roleWithPhone": "Parent · {{phone}}",
       "parentOf": "Parent of {{names}}",
+      "listAnd": "{{list}} and {{last}}",
+      "profileTab": "Profile",
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "branch": "Branch",
+      "notSet": "Not set",
+      "editProfile": "Edit profile",
       "leaveSub": "Tell the centre when {{name}} will be absent",
       "dataSub": "Consent, a copy of the data, or deleting the account",
       "profileSub": "Your name, phone and photo",
@@ -2616,6 +2629,7 @@
       "title": "On this phone",
       "open": "Hand the phone to {{name}}"
     },
-    "fromOffice": "Office"
+    "fromOffice": "Office",
+    "fromCentre": "From the centre"
   }
 }

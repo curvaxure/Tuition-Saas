@@ -66,7 +66,7 @@ Split:
 - Permissive parent policies: own children's leave requests, data
   requests, receipts, published report cards and their files.
 - Parent functions: `my_children`, `child_lectures` (up to 31 days),
-  `child_updates` (announcements, homework, results, fees),
+  `child_updates` (published announcements that reach the child),
   `child_receipt`, `child_leave_preview`, `request_child_leave`,
   `withdraw_child_leave`, `ask_child_data_request`. A leave decision
   notifies the parents who asked (`leave_requests_notify_parents`).

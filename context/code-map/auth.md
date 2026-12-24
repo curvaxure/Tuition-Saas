@@ -711,7 +711,7 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
 
 - **Parameters:** none
 - **Returns:** `SessionContextValue`
-- **Used in** 44 files, 47 places:
+- **Used in** 44 files, 48 places:
   - [app/(auth)/add-child.tsx](../../app/(auth)/add-child.tsx) lines [10](../../app/(auth)/add-child.tsx#L10)
   - [app/(auth)/add-parent.tsx](../../app/(auth)/add-parent.tsx) lines [10](../../app/(auth)/add-parent.tsx#L10)
   - [app/(auth)/forgot-password.tsx](../../app/(auth)/forgot-password.tsx) lines [7](../../app/(auth)/forgot-password.tsx#L7)
@@ -739,7 +739,7 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
   - [src/features/parent/ChildSwitchSheet.tsx](../../src/features/parent/ChildSwitchSheet.tsx) lines [46](../../src/features/parent/ChildSwitchSheet.tsx#L46)
   - [src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) lines [47](../../src/features/parent/ParentFrame.tsx#L47)
   - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [34](../../src/features/parent/ParentHomeScreen.tsx#L34)
-  - [src/features/parent/ParentMeScreen.tsx](../../src/features/parent/ParentMeScreen.tsx) lines [39](../../src/features/parent/ParentMeScreen.tsx#L39), [56](../../src/features/parent/ParentMeScreen.tsx#L56), [84](../../src/features/parent/ParentMeScreen.tsx#L84)
+  - [src/features/parent/ParentMeScreen.tsx](../../src/features/parent/ParentMeScreen.tsx) lines [40](../../src/features/parent/ParentMeScreen.tsx#L40), [66](../../src/features/parent/ParentMeScreen.tsx#L66), [97](../../src/features/parent/ParentMeScreen.tsx#L97), [225](../../src/features/parent/ParentMeScreen.tsx#L225)
   - [src/features/parent/pin/PinSetupScreen.tsx](../../src/features/parent/pin/PinSetupScreen.tsx) lines [26](../../src/features/parent/pin/PinSetupScreen.tsx#L26)
   - [src/features/parent/pin/PinSwitchScreen.tsx](../../src/features/parent/pin/PinSwitchScreen.tsx) lines [28](../../src/features/parent/pin/PinSwitchScreen.tsx#L28)
   - [src/features/parent/pin/usePin.ts](../../src/features/parent/pin/usePin.ts) lines [14](../../src/features/parent/pin/usePin.ts#L14)
