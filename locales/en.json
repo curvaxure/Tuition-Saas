@@ -1650,7 +1650,10 @@
     "errors": {
       "message": "Write 10 to 1000 characters."
     },
-    "searchHint": "Message, person, branch or screen"
+    "searchHint": "Message, person, branch or screen",
+    "sentTitle": "Thanks, it's sent",
+    "sentBody": "The centre will look into it. You'll get a notification when it's fixed.",
+    "done": "Done"
   },
   "teacherLeave": {
     "title": "My leave",
