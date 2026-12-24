@@ -283,8 +283,7 @@ export function StudentImport({
           setError(null);
           check.mutate();
         }}
-        style={{ borderWidth: 1.5, borderStyle: 'dashed' }}
-        className="gap-2.5 items-center rounded-card border-strong bg-surface p-7 hover:bg-subtle"
+        className="gap-2.5 items-center rounded-card border-1.5 border-dashed border-strong bg-surface p-7 hover:bg-subtle"
       >
         <View className="h-10 w-10 items-center justify-center rounded-lg bg-accent-soft">
           <Icon icon={Upload} size={20} tone="accent" />

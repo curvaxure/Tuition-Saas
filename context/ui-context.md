@@ -319,9 +319,9 @@ Composite components (`src/components/` and feature folders):
   `ink` and `inkOutline`; font sizes `label` 14/18 and `body-tight` 15/20.
   M1 module tokens: font sizes `site-hero(-sm)`, `site-h2(-sm)`,
   `site-lead`, `site-body`, `site-panel`, `site-panel-lead`, `site-small`,
-  `site-link`, `site-foot`, `site-title`, `site-legal-h`, `plan`, `price`,
+  `site-link`, `site-foot`, `site-title`, `site-legal-h`, `plan`, `price`, `otp`,
   `micro`; tracking `hero`, `h2`, `display`, `kicker`, `eyebrow`, `panel`,
-  `tight`; spacing `7` (28) and `18` (72); widths `max-w-site` 1180,
+  `tight`, `otp`; border width `1.5`; spacing `7` (28) and `18` (72); widths `max-w-site` 1180,
   `site-intro` 860, `site-narrow` 820, `site-text` 680, `site-legal` 1060,
   `site-copy` 640, `signup` 440, `wizard` 640, `w-seg` 320,
   `w-signup-panel` 520, `w-wizard` 248, `w-18`/`h-18` 72. No arbitrary

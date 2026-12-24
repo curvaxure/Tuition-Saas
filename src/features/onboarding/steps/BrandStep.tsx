@@ -93,9 +93,8 @@ export function BrandStep({ setup }: { setup: CentreSetup }) {
           {t('onboarding.brand.address')}
         </Text>
         <View
-          style={{ borderWidth: 1.5 }}
           className={cn(
-            'min-h-13 flex-row items-center gap-2 rounded-xl border-strong bg-surface px-3.5',
+            'min-h-13 flex-row items-center gap-2 rounded-xl border-1.5 border-strong bg-surface px-3.5',
             setup.codeLocked && 'bg-subtle opacity-50',
           )}
         >

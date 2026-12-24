@@ -162,8 +162,7 @@ export function CodeStep({
           value={code}
           onChangeText={(v) => onCode(v.replace(/\D/g, ''))}
           onSubmitEditing={onVerify}
-          style={{ borderWidth: 1.5, letterSpacing: 10, fontSize: 24 }}
-          className="min-h-13 rounded-xl border-strong bg-surface px-3.5 text-center font-mono text-primary web:outline-none"
+          className="min-h-13 rounded-xl border-1.5 border-strong bg-surface px-3.5 text-center font-mono text-otp tracking-otp text-primary web:outline-none"
         />
         {showProblem ? <FieldProblem>{t('signup.codeInvalid')}</FieldProblem> : null}
       </View>

@@ -88,6 +88,8 @@ module.exports = {
       // M1 module sizes. Wizard step numbers in the sidebar (canvas .wz-step
       // small) 11/14.
       micro: ['11px', '14px'],
+      // Sign-up code boxes (canvas .otp input): 24/30, spaced digits.
+      otp: ['24px', '30px'],
       // Website (design/canvas/W-Site-*): clamp(34px,5vw,56px) and
       // clamp(26px,3.4vw,38px) are the -sm / full sizes per breakpoint.
       'site-hero': ['56px', '60px'],
@@ -158,6 +160,11 @@ module.exports = {
       full: '9999px',
     },
     extend: {
+      // Canvas fields and the import drop zone use a 1.5 border (.field,
+      // .drop).
+      borderWidth: {
+        1.5: '1.5px',
+      },
       letterSpacing: {
         normal: '0px',
         hero: '-1.2px',
@@ -168,6 +175,8 @@ module.exports = {
         // Sign-up panel headline (.su-panel h1) and wizard card title (.wz h2).
         panel: '-0.8px',
         tight: '-0.2px',
+        // Sign-up code digits (canvas .otp input letter-spacing 10px).
+        otp: '10px',
       },
       screens: {
         tablet: '768px',
