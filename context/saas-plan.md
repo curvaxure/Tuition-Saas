@@ -32,17 +32,64 @@ agents per module are allowed (foundation first).
 11. Missing pages built straight in code in the canvas style.
 12. Brand name, prices, domain stay placeholders.
 
-Supabase project: the owner shared the URL and publishable key of
-`nfngeusbnfefdcvlijra` (kept in local `.env`, never committed). It is the
-old Tuition-App staging. Do NOT apply migrations to it, reset it or make a
-new project until the owner says whether to reuse it or start fresh.
+Supabase: the owner chose a fresh project (2026-12-24). Hosted project
+"Tuition SaaS", ref `wyjnxxubeamuoybmcgmf`, Mumbai (ap-south-1), free plan,
+URL https://wyjnxxubeamuoybmcgmf.supabase.co. Only the lead session applies
+migrations to it (Supabase connector). The old Tuition-App staging
+(`nfngeusbnfefdcvlijra`) is left untouched.
 
 ## Roles (SaaS)
 Platform: owner, support, sales, billing (`platform_staff`).
 Centre: Centre head (`super_admin` in code), Office staff (`admin`),
 Teacher, Student, Parent (new, optional login; student login is main).
 
-## Multi-tenancy design (unit S02, in progress)
+## Multi-tenancy as built (S02, done 2026-12-24)
+
+Migration `20261224000100_tenancy.sql`, tests `57_tenancy`:
+- `centres` (tenant), `platform_staff` (company team). Every other public
+  table has `centre_id not null` (default `centre_default()`), an index and
+  a `zz_fill_centre_id` BEFORE INSERT trigger that takes the centre from the
+  first parent that is set (branch first, then each single-column FK), else
+  `app.centre_id`, the caller's centre, or (backend only) the only centre.
+  A row naming another centre than its parent is refused.
+- A RESTRICTIVE policy `centre_isolation` on every tenant table:
+  `centre_id = my_centre() or is_backend()`. `is_backend()` = no JWT
+  (pg_cron, migrations, psql) or the service role.
+- SECURITY DEFINER functions are owned by `app_definer` (no bypass RLS) so
+  the restrictive policy scopes them too. Helpers that read only the
+  caller's own rows or touch auth/net/vault stay owned by postgres and are
+  listed in `internal.cross_centre_functions`. Every migration that adds
+  definer functions ends with `select public.adopt_definer_functions();`.
+- New tenant tables: `select internal.tenant_table('public.x');`
+  (`20261224000300_tenant_helper.sql`).
+- Per-centre unique keys: branch code, username, admission number, year
+  label and one current year, board/medium names, receipt number,
+  app_settings (centre_id, key), org_branding (centre_id).
+- `my_branches()` for a Centre head = branches of `my_centre()`.
+
+## Sign in and sign up as built (S03, done 2026-12-24)
+
+Migration `20261224000200_centre_signup.sql`, tests `58_centre_signup`:
+- Username logins: `{username}@{centre code}.login.{app domain}`. Edge
+  Functions take the code from `my_centre_code()` and `APP_DOMAIN` (env).
+- A Centre head who signed up, and platform staff, sign in with their own
+  email (the sign-in field takes a username or an email).
+- `centre_public(code)` and `centre_code_available(code)` (anon) for the
+  find-centre step; `my_platform_role()`; `create_centre(...)` (service
+  role only) makes the centre on a 14-day trial, its Centre head (username
+  `owner`, must set a password next), current academic year, logo row and
+  settings. Edge Function `create-centre` calls it for a signed-in owner
+  who proved their email with a one-time code.
+- App: `src/stores/centre.ts` (persisted centre of this device;
+  `{code}.{appDomain}` on the web picks it), `src/services/centreApi.ts`,
+  `FindCentreForm` (new page in the canvas style), canvas `SignInScreen`
+  (Auth-SignIn / W-SignIn) with `BrandHero`.
+- request-reset takes `{ username, centre }`; email logins use Supabase
+  Auth's own reset email.
+- Sign up uses an email one-time code where the canvas shows a mobile
+  number, until an SMS provider is set up (decision 3: SMS costs money).
+
+## Original tenancy design notes (S02)
 - New `centres` table (code, name, status trial/active/past_due/
   cancelled/closed, plan, trial end, branding). `platform_staff` table.
 - `centre_id` on centre-level tables: branches, academic_years, boards,
@@ -67,10 +114,13 @@ Teacher, Student, Parent (new, optional login; student login is main).
 
 ## Units
 - S01 Repo start: template scaffold, port of Tuition-App. DONE.
-- S02 Tenancy schema + helpers + pgTAP. NEXT.
+- S02 Tenancy schema + helpers + pgTAP. DONE.
 - S03 Auth: centre code at sign in, create-centre Edge Function
-  (Centre head sign up), platform staff sign in, role names in UI.
-- S04 Design tokens from the canvas stylesheet (pixel match base).
+  (Centre head sign up), email sign-in. DONE (platform staff session and
+  role names in the UI go to M2 and M6).
+- S04 Design tokens from the canvas stylesheet: colours already matched;
+  radii (lg 12, xl 14, card 18, sheet 24), hero/display type, Inter 800,
+  field and button specs added. DONE. Reference: design/canvas/shared.css.
 Then in parallel (one agent each, own branch, merged into feat/saas-build):
 - M1 Website, sign up, onboarding wizard, bulk student import.
 - M2 Plans and billing (Razorpay), plan limits/states, platform console
@@ -91,7 +141,9 @@ Then in parallel (one agent each, own branch, merged into feat/saas-build):
 - `SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io npx supabase start -x studio,imgproxy,vector,logflare,supavisor,postgres-meta`
   (public.ecr.aws is blocked by the network; Docker Hub works).
 - `SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io npx supabase test db`
-  runs pgTAP locally. Baseline after the port: 1212 tests, 4 fail
-  (03_rls_core #20 #33, 05_gates #30, 08_accounts #36) - check whether
-  local-only before S02.
+  runs pgTAP locally: 1,248 tests pass (config `auto_expose_new_tables:
+  false`, as on new hosted projects; with it on, 4 grant tests fail).
+- `npm run db:types:local` regenerates `src/types/database.types.ts`.
+- Parallel agents each use their own database cloned from `agent_tmpl`
+  (see `context/agent-guide.md`).
 - `npm run check` (typecheck, lint, format, Jest 413 tests, web export).
