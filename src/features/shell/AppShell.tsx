@@ -57,7 +57,7 @@ export function AppShell({ section }: { section: RoleSection }) {
   // Branch and year do not apply to your own profile.
   // Pages about the whole organisation have no branch or year picker.
   const scoped =
-    staff && !['profile', 'transfers', 'consentRequests'].includes(active?.label ?? '');
+    staff && !['profile', 'transfers', 'consentRequests', 'billing'].includes(active?.label ?? '');
 
   return (
     <Tabs style={{ flex: 1, flexDirection: wide ? 'row' : 'column' }}>

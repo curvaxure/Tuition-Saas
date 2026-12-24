@@ -1,5 +1,10 @@
+import { RequirePlanFeature } from '@/features/billing/PlanStates';
 import { ExamsScreen } from '@/features/exams/ExamsScreen';
 
 export default function TeacherExamsRoute() {
-  return <ExamsScreen section="teacher" />;
+  return (
+    <RequirePlanFeature feature="exams">
+      <ExamsScreen section="teacher" />
+    </RequirePlanFeature>
+  );
 }

@@ -11,6 +11,7 @@ export type TextTone =
   | 'muted'
   | 'accent'
   | 'onAccent'
+  | 'inverse'
   | 'accent2'
   | 'onAccent2'
   | 'accent3'
@@ -35,6 +36,7 @@ const toneClass: Record<TextTone, string> = {
   muted: 'text-muted',
   accent: 'text-accent',
   onAccent: 'text-on-accent',
+  inverse: 'text-inverse',
   accent2: 'text-accent2',
   onAccent2: 'text-on-accent2',
   accent3: 'text-accent3',

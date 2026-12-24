@@ -12,6 +12,7 @@ import {
   CalendarDays,
   CalendarOff,
   ClipboardCheck,
+  CreditCard,
   FileCheck2,
   FolderOpen,
   GraduationCap,
@@ -80,7 +81,8 @@ export type NavLabel =
   | 'policies'
   | 'supportAccess'
   | 'contactSupport'
-  | 'closeCentre';
+  | 'closeCentre'
+  | 'billing';
 
 export interface NavItem {
   /** Route name inside the section folder (file path without extension). */
@@ -202,6 +204,8 @@ const STAFF: NavItem[] = [
   item('staff', 'super/support', { label: 'supportAccess', icon: Headset, superAdminOnly: true }),
   item('staff', 'support', { label: 'contactSupport', icon: MessageCircleQuestion }),
   item('staff', 'super/close-centre', { label: 'closeCentre', icon: Power, superAdminOnly: true }),
+  // The Centre head's plan, usage and invoices (SaaS unit M2).
+  item('staff', 'billing', { label: 'billing', icon: CreditCard, superAdminOnly: true }),
 ];
 
 /** Staff phones get a "More" tab listing the items that are not tabs. */

@@ -31,6 +31,9 @@ module.exports = {
       success: v('state-success'),
       'success-soft': v('state-success-soft'),
       'warning-soft': v('state-warning-soft'),
+      // Canvas progress bars (.bar i) and dark buttons (.btn.ink) use the ink colour.
+      ink: v('text-primary'),
+      warning: v('state-warning'),
       overlay: v('overlay'),
     },
     textColor: {
@@ -38,6 +41,8 @@ module.exports = {
       secondary: v('text-secondary'),
       muted: v('text-muted'),
       'on-accent': v('text-on-accent'),
+      // Text on the ink colour (canvas .btn.ink): the page colour.
+      inverse: v('bg-base'),
       accent: v('accent-primary-text'),
       accent2: v('accent-secondary-text'),
       'on-accent2': v('text-on-secondary'),
@@ -58,6 +63,10 @@ module.exports = {
       accent: v('accent-primary'),
       accent2: v('accent-secondary'),
       surface: v('bg-surface'),
+      // Tinted cards (canvas .card.ys) keep their border the colour of the card.
+      'accent-soft': v('accent-primary-soft'),
+      'error-soft': v('state-error-soft'),
+      subtle: v('bg-subtle'),
     },
     ringColor: {
       focus: v('focus-ring'),
