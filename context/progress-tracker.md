@@ -3,8 +3,13 @@
 ## SaaS build (current)
 
 See `context/saas-plan.md` for the plan, decisions, tenancy design and
-unit list. Status 2026-12-24: S01 done (scaffold + port, checks pass);
-S02 tenancy schema next. Everything below this section is the history
+unit list. Status 2026-12-24: S01-S04 done (scaffold and port, tenancy,
+centre sign up and sign in, design tokens; specs `S02-tenancy.md`,
+`S03-centre-signup.md`, `S04-design-tokens.md`). Modules M1-M5 are built in
+parallel threads on their own branches (see saas-plan.md); the lead
+thread merges them, applies migrations to the hosted project and does
+the design pass (M6). Hosted project `wyjnxxubeamuoybmcgmf`: see
+"Hosted database" in saas-plan.md for what is loaded. Everything below this section is the history
 of the single-client Tuition-App it was ported from.
 
 - M1 (website, sign up, setup wizard, student import) built 2026-12-24
