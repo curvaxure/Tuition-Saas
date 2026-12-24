@@ -217,3 +217,13 @@ review sessions).
 - Test merge of base + M4 + M1: conflicts only in `context/code-map/*`,
   `database.types.ts` (regenerate), `locales/en.json`, `src/lib/errors.ts`
   (union) and `tailwind.config.js` (comments only on shared tokens).
+
+### 2026-12-25 00:00 UTC: M2 console screens (dcf680c)
+
+- Console screens (overview, institutes and detail, revenue, plans,
+  coupons with Edit in place, tickets, support sign-in through the
+  Centre head's grant, team) match their W-P-* boards by name; centre
+  users are refused writes on plans, platform_settings and coupons (pgTAP 61).
+- Blocking merge: tone/colour `inverse` still used (chat and M1, both
+  signed off, use `on-ink` / `onInk`); 131 arbitrary values. Contract
+  note's plan codes to be corrected (starter/growth).
