@@ -4,7 +4,7 @@ import { Lock, LogOut, ShieldCheck } from 'lucide-react-native';
 import { useRef, useState, type ComponentRef } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { View, type TextInput } from 'react-native';
+import type { TextInput } from 'react-native';
 
 import { Button, Icon, PasswordField, Text, useToast } from '@/components/ui';
 import { toAppError, type AppErrorMessageKey } from '@/lib/errors';

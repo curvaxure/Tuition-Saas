@@ -13,7 +13,7 @@ import {
   ErrorState,
   Icon,
   Segmented,
-  Skeleton,
+  SkeletonList,
   Text,
   useToast,
 } from '@/components/ui';
@@ -83,13 +83,7 @@ export function NotificationsScreen() {
 
   let content;
   if (inbox.isPending) {
-    content = (
-      <View className="gap-3" accessibilityLabel={t('notifications.loading')}>
-        <Skeleton className="h-14 w-full" />
-        <Skeleton className="h-14 w-full" />
-        <Skeleton className="h-14 w-full" />
-      </View>
-    );
+    content = <SkeletonList label={t('notifications.loading')} />;
   } else if (inbox.isError) {
     content = (
       <ErrorState

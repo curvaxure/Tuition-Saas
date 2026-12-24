@@ -20,7 +20,7 @@ export { RadioGroup, type RadioOption } from './RadioGroup';
 export { SearchField, type SearchFieldProps } from './SearchField';
 export { Segmented, type SegmentedProps } from './Segmented';
 export { Select, type SelectOption } from './Select';
-export { Skeleton } from './Skeleton';
+export { Skeleton, SkeletonList } from './Skeleton';
 export { StatusLabel } from './StatusLabel';
 export { Stepper, type StepperProps } from './Stepper';
 export { Switch, type SwitchProps } from './Switch';

@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { Button, Card, Checkbox, ErrorState, Heading, Skeleton, Text } from '@/components/ui';
+import { Button, Card, Checkbox, ErrorState, Heading, SkeletonList, Text } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 
@@ -253,13 +253,7 @@ export function QueryView({
   children: ReactNode;
 }) {
   if (pending) {
-    return (
-      <View className="gap-2">
-        <Skeleton className="h-14" />
-        <Skeleton className="h-14" />
-        <Skeleton className="h-14" />
-      </View>
-    );
+    return <SkeletonList />;
   }
   if (error) return <ErrorState onRetry={onRetry} />;
   return <>{children}</>;

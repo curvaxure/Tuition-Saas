@@ -3,7 +3,6 @@ import { Lock, MailCheck, Send, UserRound } from 'lucide-react-native';
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
 import { z } from 'zod';
 
 import { Button, Icon, Text, TextField } from '@/components/ui';
