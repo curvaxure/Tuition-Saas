@@ -32,6 +32,8 @@ module.exports = {
       'success-soft': v('state-success-soft'),
       'warning-soft': v('state-warning-soft'),
       overlay: v('overlay'),
+      // Canvas `.fchip.on`: an ink chip with white text (chat filters).
+      ink: v('text-primary'),
     },
     textColor: {
       primary: v('text-primary'),
@@ -46,6 +48,8 @@ module.exports = {
       error: v('state-error'),
       success: v('state-success'),
       warning: v('state-warning'),
+      // Text on an ink background.
+      inverse: v('bg-surface'),
     },
     borderColor: {
       transparent: 'transparent',
@@ -128,6 +132,8 @@ module.exports = {
         // Lists people read top to bottom, e.g. the notification inbox.
         reading: '720px',
         content: '1200px',
+        // Chat (M4): message bubbles (canvas 276 px).
+        bubble: '276px',
       },
       // Component sizes outside the spacing scale: avatars, image previews
       // (Unit 09: a logo thumbnail and a file preview), menus and columns.
@@ -141,6 +147,9 @@ module.exports = {
         72: '288px',
         thumb: '96px',
         preview: '160px',
+        // Chat (M4): the chat list beside an open chat; a photo in a bubble.
+        'chat-list': '360px',
+        photo: '228px',
       },
       height: {
         9: '36px',
@@ -149,6 +158,7 @@ module.exports = {
         24: '96px',
         thumb: '96px',
         preview: '160px',
+        photo: '152px',
       },
       minWidth: { 36: '144px', 48: '192px' },
       minHeight: { 24: '96px' },

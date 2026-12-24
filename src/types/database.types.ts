@@ -3657,6 +3657,11 @@ isOneToOne: true
               "body": string,"created_at": string,"event": string,"file_id": string,"file_mime": string,"file_name": string,"file_size": number,"id": string,"kind": string,"link_url": string,"mine": boolean,"read_by_all": boolean,"sender_id": string,"sender_name": string,"sender_role": string,"target_name": string
             }[]
                            },
+"chat_my_abilities":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "can_approve": boolean,"can_create_group": boolean,"group_needs_approval": boolean
+            }[]
+                           },
 "chat_my_membership":
 { Args: { "p_conversation": string }; Returns: {
               "centre_id": string,

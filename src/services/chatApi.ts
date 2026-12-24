@@ -352,3 +352,20 @@ export async function createGroup(
   if (!row) fail({ code: 'P0002' });
   return { id: row.id, status: row.status as 'pending' | 'active' };
 }
+
+export interface ChatAbilities {
+  canCreateGroup: boolean;
+  groupNeedsApproval: boolean;
+  canApprove: boolean;
+}
+
+export async function fetchChatAbilities(): Promise<ChatAbilities> {
+  const { data, error } = await supabase.rpc('chat_my_abilities');
+  if (error) fail(error);
+  const row = data?.[0];
+  return {
+    canCreateGroup: row?.can_create_group ?? false,
+    groupNeedsApproval: row?.group_needs_approval ?? false,
+    canApprove: row?.can_approve ?? false,
+  };
+}
