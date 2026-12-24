@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-export const SIDE_NAV_WIDTH = { default: 240, min: 200, max: 400, collapsed: 72 } as const;
+export const SIDE_NAV_WIDTH = { default: 248, min: 200, max: 400, collapsed: 72 } as const;
 
 /** Clamp a dragged width to the allowed range. */
 export function clampSideNavWidth(width: number): number {

@@ -1,6 +1,12 @@
 import { ADMIN_PERMISSIONS } from '@/services/api';
 
-import { activeItem, navItemsFor, overflowItems, phoneTabsFor } from '../navConfig';
+import {
+  activeItem,
+  navItemsFor,
+  overflowItems,
+  phoneTabsFor,
+  sideNavSections,
+} from '../navConfig';
 
 jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
 let mockFeatures: Record<string, boolean> = { teacherPay: true };
@@ -11,15 +17,15 @@ jest.mock('@/lib/clientConfig', () => ({
 const labels = (items: { label: string }[]) => items.map((entry) => entry.label);
 
 describe('navItemsFor', () => {
-  it('gives students their five tabs and no fees in the menu', () => {
+  it('gives students the canvas tabs (Updates opens from Home and Me) and no fees', () => {
     const items = navItemsFor('student', []);
     expect(labels(phoneTabsFor('student', items))).toEqual([
       'home',
       'timetable',
       'classroom',
-      'updates',
       'me',
     ]);
+    expect(labels(overflowItems('student', items))).toEqual(['updates']);
     expect(labels(items)).not.toContain('fees');
   });
 
@@ -27,9 +33,9 @@ describe('navItemsFor', () => {
     const items = navItemsFor('teacher', []);
     expect(labels(phoneTabsFor('teacher', items))).toEqual(['today', 'timetable', 'classes', 'me']);
     expect(labels(overflowItems('teacher', items))).toEqual([
+      'exams',
       'announcements',
       'leave',
-      'exams',
       'myPay',
     ]);
   });
@@ -73,8 +79,7 @@ describe('navItemsFor', () => {
     const admin = navItemsFor('admin', []);
     expect(labels(phoneTabsFor('admin', admin))).toEqual([
       'dashboard',
-      'students',
-      'teachers',
+      'attendance',
       'timetable',
       'more',
     ]);
@@ -99,6 +104,42 @@ describe('Reports', () => {
     expect(labels(phoneTabsFor('admin', admin))).not.toContain('reports');
     expect(labels(overflowItems('admin', admin))).toContain('reports');
     expect(labels(navItemsFor('admin', ['fees']))).not.toContain('reports');
+  });
+});
+
+describe('sideNavSections', () => {
+  it('groups the Office staff menu as on the canvas', () => {
+    const sections = sideNavSections('admin', navItemsFor('admin', [...ADMIN_PERMISSIONS]));
+    expect(sections.map((section) => section.group)).toEqual([undefined, 'tools', 'centre']);
+    expect(labels(sections[0]?.items ?? []).slice(0, 5)).toEqual([
+      'dashboard',
+      'students',
+      'teachers',
+      'timetable',
+      'attendance',
+    ]);
+  });
+
+  it('gives the Centre head their own group and the branch pages last', () => {
+    const items = navItemsFor('super_admin', [...ADMIN_PERMISSIONS]);
+    const sections = sideNavSections('super_admin', items);
+    expect(sections.map((section) => section.group)).toEqual([
+      undefined,
+      'centreHead',
+      'insideBranch',
+    ]);
+    expect(labels(sections[0]?.items ?? [])).toEqual([
+      'dashboard',
+      'branches',
+      'people',
+      'reports',
+    ]);
+    // Every item appears once.
+    expect(sections.flatMap((section) => section.items)).toHaveLength(items.length);
+  });
+
+  it('keeps one list for students and teachers', () => {
+    expect(sideNavSections('teacher', navItemsFor('teacher', []))).toHaveLength(1);
   });
 });
 

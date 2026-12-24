@@ -8,6 +8,7 @@ import {
 } from 'lucide-react-native';
 
 import type { IconTone } from './Icon';
+import type { TextTone } from './Text';
 
 export type Status =
   | 'present'
@@ -26,7 +27,7 @@ export type Status =
   | 'upcoming';
 
 interface StatusStyle {
-  tone: IconTone;
+  tone: IconTone & TextTone;
   icon: LucideIcon;
 }
 

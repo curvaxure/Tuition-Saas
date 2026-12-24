@@ -74,7 +74,13 @@
     "collapseMenu": "Collapse menu",
     "expandMenu": "Expand menu",
     "noNotifications": "No notifications yet. Updates from the centre will appear here.",
-    "menuWidth": "Menu width"
+    "menuWidth": "Menu width",
+    "navGroups": {
+      "tools": "More tools",
+      "centre": "Centre",
+      "centreHead": "Centre head",
+      "insideBranch": "Inside a branch"
+    }
   },
   "settings": {
     "title": "Settings",

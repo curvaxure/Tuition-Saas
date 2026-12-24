@@ -30,13 +30,17 @@ import {
 } from 'lucide-react-native';
 
 import type { FeatureName } from '../../../clients/types';
+import type { IconTileTone } from '@/components/ui';
 import type { RoleSection } from '@/features/auth/roleHome';
 import { isFeatureEnabled } from '@/lib/clientConfig';
 import type { AdminPermission, Role } from '@/services/api';
 
-// ui-context.md "Navigation per role". Phone: the items marked phoneTab
-// in the bottom bar (staff also get "More"). Tablet and desktop: every
-// item in the side nav. Phase 2 items arrive with their units.
+// ui-context.md "Navigation per role", matched to the SaaS canvas boards:
+// phone bottom bars from S-Home, T-Today, A-Dashboard and SA-People (the
+// tabs and their order are PHONE_TABS below; staff also get "More");
+// tablet and desktop side nav from W-S-Home, W-T-Today, W-A-Dashboard and
+// W-SA-Dashboard (order and groups in SIDE_NAV_GROUPS). More tiles take
+// their colour from `tone` (canvas A-More).
 
 export type NavLabel =
   | 'home'
@@ -80,8 +84,8 @@ export interface NavItem {
   href: string;
   label: NavLabel;
   icon: LucideIcon;
-  /** In the phone bottom bar ('admin': only for Admins; 'super': only the SuperAdmin). */
-  phoneTab?: boolean | 'admin' | 'super';
+  /** Tile colour on the More page (canvas A-More .ico); neutral when unset. */
+  tone?: IconTileTone;
   /** Admin needs this switch on; hidden otherwise (not greyed). */
   permission?: AdminPermission;
   superAdminOnly?: boolean;
@@ -102,91 +106,209 @@ const item = (
 });
 
 const STUDENT: NavItem[] = [
-  item('student', 'index', { label: 'home', icon: House, phoneTab: true }),
-  item('student', 'timetable', { label: 'timetable', icon: CalendarDays, phoneTab: true }),
-  item('student', 'classroom', { label: 'classroom', icon: BookOpen, phoneTab: true }),
-  item('student', 'announcements', { label: 'updates', icon: Megaphone, phoneTab: true }),
-  item('student', 'me', { label: 'me', icon: User, phoneTab: true }),
+  item('student', 'index', { label: 'home', icon: House }),
+  item('student', 'timetable', { label: 'timetable', icon: CalendarDays }),
+  item('student', 'classroom', { label: 'classroom', icon: BookOpen }),
+  // Canvas S-Home: Updates is no longer a tab; Home ("See all updates")
+  // and Me (the Updates row) open it.
+  item('student', 'announcements', { label: 'updates', icon: Megaphone, tone: 'y' }),
+  item('student', 'me', { label: 'me', icon: User }),
 ];
 
 const TEACHER: NavItem[] = [
-  item('teacher', 'index', { label: 'today', icon: CalendarCheck, phoneTab: true }),
-  item('teacher', 'timetable', { label: 'timetable', icon: CalendarDays, phoneTab: true }),
-  item('teacher', 'classes', { label: 'classes', icon: Layers, phoneTab: true }),
-  item('teacher', 'me', { label: 'me', icon: User, phoneTab: true }),
-  item('teacher', 'announcements', { label: 'announcements', icon: Megaphone }),
-  item('teacher', 'leave', { label: 'leave', icon: CalendarOff }),
-  item('teacher', 'exams', { label: 'exams', icon: FileCheck2 }),
-  item('teacher', 'pay', { label: 'myPay', icon: Wallet, feature: 'teacherPay' }),
+  item('teacher', 'index', { label: 'today', icon: CalendarCheck }),
+  item('teacher', 'timetable', { label: 'timetable', icon: CalendarDays }),
+  item('teacher', 'classes', { label: 'classes', icon: Layers }),
+  // Canvas W-T-Today side nav order: Exams, Announcements, Leave, My pay.
+  item('teacher', 'exams', { label: 'exams', icon: FileCheck2, tone: 'p' }),
+  item('teacher', 'announcements', { label: 'announcements', icon: Megaphone, tone: 'y' }),
+  item('teacher', 'leave', { label: 'leave', icon: CalendarOff, tone: 'b' }),
+  item('teacher', 'pay', { label: 'myPay', icon: Wallet, tone: 'g', feature: 'teacherPay' }),
+  item('teacher', 'me', { label: 'me', icon: User }),
 ];
 
+// Canvas W-A-Dashboard side nav order (Office staff); the Centre head's
+// order and groups come from SIDE_NAV_GROUPS.
 const STAFF: NavItem[] = [
-  item('staff', 'index', { label: 'dashboard', icon: LayoutDashboard, phoneTab: true }),
-  item('staff', 'super/branches', {
-    label: 'branches',
-    icon: Building2,
-    phoneTab: true,
-    superAdminOnly: true,
-  }),
-  item('staff', 'super/people', {
-    label: 'people',
-    icon: Users,
-    phoneTab: true,
-    superAdminOnly: true,
-  }),
-  // SuperAdmin: a phone tab; Admins with the Reports switch: under More.
-  item('staff', 'reports', {
-    label: 'reports',
-    icon: BarChart3,
-    phoneTab: 'super',
-    permission: 'reports',
-  }),
-  // SuperAdmin: these two under More, for the branch picked in the top bar.
-  item('staff', 'students', { label: 'students', icon: GraduationCap, phoneTab: 'admin' }),
-  item('staff', 'teachers', { label: 'teachers', icon: Users, phoneTab: 'admin' }),
-  item('staff', 'timetable', { label: 'timetable', icon: CalendarDays, phoneTab: 'admin' }),
-  item('staff', 'attendance', { label: 'attendance', icon: ClipboardCheck }),
+  item('staff', 'index', { label: 'dashboard', icon: LayoutDashboard }),
+  item('staff', 'super/branches', { label: 'branches', icon: Building2, superAdminOnly: true }),
+  item('staff', 'super/people', { label: 'people', icon: Users, superAdminOnly: true }),
+  item('staff', 'students', { label: 'students', icon: GraduationCap, tone: 'b' }),
+  item('staff', 'teachers', { label: 'teachers', icon: Users, tone: 'p' }),
+  item('staff', 'timetable', { label: 'timetable', icon: CalendarDays, tone: 'b' }),
+  item('staff', 'attendance', { label: 'attendance', icon: ClipboardCheck, tone: 'g' }),
   // With student leave switched off, kept only while requests still wait.
   item('staff', 'leave-requests', {
     label: 'leaveRequests',
     icon: CalendarOff,
+    tone: 'r',
     feature: 'selfAbsence',
   }),
-  item('staff', 'fees', { label: 'fees', icon: IndianRupee, permission: 'fees' }),
-  item('staff', 'teacher-pay', {
-    label: 'teacherPay',
-    icon: Wallet,
-    permission: 'teacher_pay',
-    feature: 'teacherPay',
-  }),
-  item('staff', 'content', { label: 'content', icon: FolderOpen }),
-  item('staff', 'exams', { label: 'exams', icon: FileCheck2 }),
-  item('staff', 'enquiries', {
-    label: 'enquiries',
-    icon: PhoneCall,
-    permission: 'enquiries',
-    feature: 'enquiries',
-  }),
+  item('staff', 'fees', { label: 'fees', icon: IndianRupee, tone: 'p', permission: 'fees' }),
+  item('staff', 'content', { label: 'content', icon: FolderOpen, tone: 'b' }),
   item('staff', 'announcements', {
     label: 'announcements',
     icon: Megaphone,
+    tone: 'y',
     permission: 'announcements',
   }),
+  item('staff', 'exams', { label: 'exams', icon: FileCheck2, tone: 'p' }),
+  item('staff', 'enquiries', {
+    label: 'enquiries',
+    icon: PhoneCall,
+    tone: 'b',
+    permission: 'enquiries',
+    feature: 'enquiries',
+  }),
+  item('staff', 'teacher-pay', {
+    label: 'teacherPay',
+    icon: Wallet,
+    tone: 'g',
+    permission: 'teacher_pay',
+    feature: 'teacherPay',
+  }),
+  item('staff', 'promotion', {
+    label: 'promotion',
+    icon: ArrowUpRight,
+    tone: 'y',
+    permission: 'academics',
+  }),
+  // Centre head: a phone tab; Office staff with the Reports switch: under More.
+  item('staff', 'reports', { label: 'reports', icon: BarChart3, tone: 'b', permission: 'reports' }),
   item('staff', 'setup', { label: 'setup', icon: Settings2, permission: 'academics' }),
-  item('staff', 'promotion', { label: 'promotion', icon: ArrowUpRight, permission: 'academics' }),
   item('staff', 'audit-log', { label: 'auditLog', icon: History }),
+  // Office staff with the Accounts switch handle their branch's requests.
+  item('staff', 'super/consent-requests', {
+    label: 'consentRequests',
+    icon: FileCheck2,
+    tone: 'y',
+    permission: 'accounts',
+  }),
+  item('staff', 'problems', {
+    label: 'problems',
+    icon: LifeBuoy,
+    tone: 'a',
+    superAdminOnly: true,
+  }),
   item('staff', 'super/admins', { label: 'admins', icon: ShieldCheck, superAdminOnly: true }),
   item('staff', 'super/transfers', { label: 'transfers', icon: Repeat, superAdminOnly: true }),
   item('staff', 'super/years', { label: 'years', icon: CalendarDays, superAdminOnly: true }),
   item('staff', 'super/boards', { label: 'boards', icon: BookOpen, superAdminOnly: true }),
-  // Admins with the Accounts switch handle their branch's requests.
-  item('staff', 'super/consent-requests', {
-    label: 'consentRequests',
-    icon: FileCheck2,
-    permission: 'accounts',
-  }),
-  item('staff', 'problems', { label: 'problems', icon: LifeBuoy, superAdminOnly: true }),
 ];
+
+/**
+ * Phone bottom bar per role, in canvas order (S-Home, T-Today,
+ * A-Dashboard, SA-People). Staff also get More at the end.
+ */
+const PHONE_TABS: Record<Role, readonly string[]> = {
+  // Canvas: Home, Timetable, Classroom, Chat, Me.
+  // Chat (feat/saas-chat) goes between Classroom and Me.
+  student: ['index', 'timetable', 'classroom', 'me'],
+  // Canvas: Today, Timetable, Classes, Doubts, Chat, Me. There is no
+  // teacher doubts list yet (doubts open inside a class), so no Doubts tab.
+  // Chat (feat/saas-chat) goes between Classes (or Doubts) and Me.
+  teacher: ['index', 'timetable', 'classes', 'me'],
+  // Canvas: Dashboard, Attendance, Timetable, Chat, More.
+  // Chat (feat/saas-chat) goes after Timetable.
+  admin: ['index', 'attendance', 'timetable'],
+  // Canvas: Dashboard, Branches, People, Reports, Chat, More.
+  // Chat (feat/saas-chat) goes after Reports.
+  super_admin: ['index', 'super/branches', 'super/people', 'reports'],
+};
+
+/** Side-nav group headings (canvas .side .grp), shown on tablet and desktop. */
+export type NavGroup = 'tools' | 'centre' | 'centreHead' | 'insideBranch';
+
+interface NavSectionSpec {
+  group?: NavGroup;
+  /** Item names in order; items of the role that no section names go last. */
+  names: readonly string[];
+}
+
+/**
+ * Canvas W-A-Dashboard (Office staff): the daily items, then "Phase 2"
+ * (here "More tools") and "Centre". Canvas W-SA-Dashboard (Centre head):
+ * the four headline items, then "SuperAdmin" (here "Centre head") and
+ * "Inside a branch". Students and teachers have one list.
+ */
+const SIDE_NAV_GROUPS: Partial<Record<Role, readonly NavSectionSpec[]>> = {
+  admin: [
+    {
+      names: [
+        'index',
+        'students',
+        'teachers',
+        'timetable',
+        'attendance',
+        'leave-requests',
+        'fees',
+        'content',
+        'announcements',
+      ],
+    },
+    { group: 'tools', names: ['exams', 'enquiries', 'teacher-pay', 'promotion', 'reports'] },
+    { group: 'centre', names: ['setup', 'audit-log', 'super/consent-requests'] },
+  ],
+  super_admin: [
+    { names: ['index', 'super/branches', 'super/people', 'reports'] },
+    {
+      group: 'centreHead',
+      names: [
+        'super/admins',
+        'super/transfers',
+        'super/years',
+        'super/boards',
+        'super/consent-requests',
+        'problems',
+      ],
+    },
+    {
+      group: 'insideBranch',
+      names: [
+        'students',
+        'teachers',
+        'fees',
+        'audit-log',
+        'timetable',
+        'attendance',
+        'leave-requests',
+        'teacher-pay',
+        'content',
+        'announcements',
+        'exams',
+        'enquiries',
+        'setup',
+        'promotion',
+      ],
+    },
+  ],
+};
+
+export interface NavSection {
+  group?: NavGroup;
+  items: NavItem[];
+}
+
+/** The side nav's sections for this person: groups in canvas order, empty ones left out. */
+export function sideNavSections(role: Role, items: readonly NavItem[]): NavSection[] {
+  const spec = SIDE_NAV_GROUPS[role];
+  if (!spec) return [{ items: [...items] }];
+  const byName = new Map(items.map((entry) => [entry.name, entry]));
+  const used = new Set<string>();
+  const sections = spec.map((section) => {
+    const found = section.names.flatMap((name) => {
+      const entry = byName.get(name);
+      if (!entry) return [];
+      used.add(name);
+      return [entry];
+    });
+    return { group: section.group, items: found };
+  });
+  const rest = items.filter((entry) => !used.has(entry.name));
+  const last = sections[sections.length - 1];
+  if (rest.length > 0 && last) last.items.push(...rest);
+  return sections.filter((section) => section.items.length > 0);
+}
 
 /** Staff phones get a "More" tab listing the items that are not tabs. */
 export const MORE_ITEM: NavItem = item('staff', 'more', { label: 'more', icon: MenuIcon });
@@ -237,18 +359,14 @@ function itemsForRole(role: Role, permissions: readonly AdminPermission[]): NavI
   }
 }
 
-/** Items for the phone bottom bar: the tabs, plus "More" for staff. */
+/** Items for the phone bottom bar, in canvas order, plus "More" for staff. */
 export function phoneTabsFor(role: Role, items: readonly NavItem[]): NavItem[] {
-  const tabs = items.filter((entry) => isPhoneTab(role, entry));
+  const tabs = PHONE_TABS[role].flatMap((name) => items.filter((entry) => entry.name === name));
   return role === 'admin' || role === 'super_admin' ? [...tabs, MORE_ITEM] : tabs;
 }
 
 function isPhoneTab(role: Role, entry: NavItem): boolean {
-  return (
-    entry.phoneTab === true ||
-    (entry.phoneTab === 'admin' && role === 'admin') ||
-    (entry.phoneTab === 'super' && role === 'super_admin')
-  );
+  return PHONE_TABS[role].includes(entry.name);
 }
 
 /** Items reached through More (staff phones) or Me (teacher phones). */

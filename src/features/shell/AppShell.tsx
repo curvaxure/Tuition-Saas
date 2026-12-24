@@ -16,6 +16,7 @@ import {
   phoneTabsFor,
   PROFILE_ITEMS,
   SECTION_ROUTES,
+  sideNavSections,
 } from './navConfig';
 import { ScopePickers } from './ScopePickers';
 import { SideNav } from './SideNav';
@@ -66,19 +67,32 @@ export function AppShell({ section }: { section: RoleSection }) {
           <TabTrigger key={route.name} name={route.name} href={route.href as never} />
         ))}
       </TabList>
-      {wide ? <SideNav items={items} active={active} /> : null}
+      {wide ? <SideNav sections={sideNavSections(profile.role, items)} active={active} /> : null}
       <View className="flex-1">
         <TopBar
           title={title}
           insetTop
-          right={wide && scoped ? <ScopePickers role={profile.role} className="mr-2" /> : null}
+          right={
+            scoped ? (
+              wide ? (
+                <ScopePickers role={profile.role} className="mr-1" />
+              ) : (
+                // Canvas A-Dashboard: the branch chip sits in the phone top bar.
+                <ScopePickers role={profile.role} size="sm" only="branch" className="shrink" />
+              )
+            ) : null
+          }
         />
         {!wide && scoped ? (
-          <View className="border-b border-default bg-surface px-4 py-2">
-            <ScopePickers role={profile.role} />
+          // The canvas phone boards show no year chip; the app keeps it (past
+          // years are read only), on a slim row under the top bar.
+          <View className="flex-row justify-end px-4 pb-2">
+            <ScopePickers role={profile.role} size="sm" only="year" />
           </View>
         ) : null}
-        {scoped && isPastYear ? <Banner tone="warning" message={t('shell.pastYear')} /> : null}
+        {scoped && isPastYear ? (
+          <Banner tone="warning" message={t('shell.pastYear')} className="mx-4 mb-2 tablet:mx-8" />
+        ) : null}
         {/* Full width, so the scrollbar sits at the window edge; each screen
             centres its own content (max 1200 px). */}
         <View className="w-full flex-1">

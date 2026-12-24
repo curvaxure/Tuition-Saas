@@ -1,5 +1,5 @@
 import { router, usePathname } from 'expo-router';
-import { ArrowLeft, Bell, LifeBuoy, LogOut, Settings, UserRound } from 'lucide-react-native';
+import { Bell, ChevronLeft, LifeBuoy, LogOut, Settings, UserRound } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -11,6 +11,7 @@ import {
   Heading,
   IconButton,
   Menu,
+  Text,
   useMenuAnchor,
   useToast,
   type MenuItem,
@@ -19,12 +20,16 @@ import { sectionFor } from '@/features/auth/roleHome';
 import { useSession } from '@/features/auth/SessionProvider';
 import { useUnreadCount } from '@/features/notifications/queries';
 import { useMyDetails } from '@/features/profile/queries';
+import { cn } from '@/lib/cn';
 import { toAppError } from '@/lib/errors';
+import { useBreakpoint } from '@/lib/useBreakpoint';
 
 import { AccountSwitcher } from './AccountSwitcher';
 
 interface TopBarProps {
   title: string;
+  /** A line under the title (canvas .top .sub, e.g. "Across all branches"). */
+  subtitle?: string;
   /** Shows a back arrow (screens outside the role menu, e.g. Settings). */
   onBack?: () => void;
   /** Extra controls before the bell, e.g. branch and year pickers on wide screens. */
@@ -40,9 +45,15 @@ function isStandalonePage(path: string): boolean {
   return (STANDALONE_PAGES as readonly string[]).includes(path);
 }
 
-/** Title, notification bell and account menu (settings, report a problem, sign out). */
-export function TopBar({ title, onBack, right, insetTop = false }: TopBarProps) {
+/**
+ * Title, notification bell and account menu (settings, report a problem,
+ * sign out). Phones: canvas .top (14/16/8 padding, 20/26 bold title, no
+ * rule under it). Tablet and desktop: canvas .wtop at the head of the page
+ * (24/30 bold title, 24/32 padding, chips and the bell on the right).
+ */
+export function TopBar({ title, subtitle, onBack, right, insetTop = false }: TopBarProps) {
   const { t } = useTranslation();
+  const wide = useBreakpoint() !== 'phone';
   const toast = useToast();
   const insets = useSafeAreaInsets();
   const { state, signOut } = useSession();
@@ -93,21 +104,38 @@ export function TopBar({ title, onBack, right, insetTop = false }: TopBarProps) 
   ];
 
   return (
-    <View
-      style={insetTop ? { paddingTop: insets.top } : undefined}
-      className="border-b border-default bg-surface"
-    >
-      <View className="min-h-14 flex-row items-center gap-1 px-2 tablet:px-4">
+    <View style={insetTop ? { paddingTop: insets.top } : undefined} className="bg-base">
+      <View
+        className={cn(
+          'flex-row items-center gap-2.5',
+          wide ? 'min-h-14 px-8 pb-1 pt-6' : 'min-h-14 pb-2 pl-4 pr-2 pt-3.5',
+        )}
+      >
         {onBack ? (
-          <IconButton icon={ArrowLeft} accessibilityLabel={t('shell.back')} onPress={onBack} />
+          // Canvas .back: 40 x 40, radius 12, pulled 8 px into the edge.
+          <IconButton
+            icon={ChevronLeft}
+            size={22}
+            accessibilityLabel={t('shell.back')}
+            onPress={onBack}
+            className="-ml-2"
+          />
         ) : null}
-        <Heading variant="heading" numberOfLines={1} className={onBack ? 'flex-1' : 'flex-1 pl-2'}>
-          {title}
-        </Heading>
+        <View className="min-w-0 flex-1">
+          <Heading variant={wide ? 'page' : 'title'} numberOfLines={1}>
+            {title}
+          </Heading>
+          {subtitle ? (
+            <Text variant="small" tone="muted" numberOfLines={1} className="font-medium">
+              {subtitle}
+            </Text>
+          ) : null}
+        </View>
         {right}
         <View>
           <IconButton
             icon={Bell}
+            size={22}
             accessibilityLabel={
               unread > 0
                 ? t('notifications.bellUnread', { count: unread })
@@ -116,9 +144,10 @@ export function TopBar({ title, onBack, right, insetTop = false }: TopBarProps) 
             onPress={() => openPage('/notifications')}
           />
           {unread > 0 ? (
+            // Canvas .dot: 8 px in from the top right of the 44 px button.
             <View
               pointerEvents="none"
-              className="absolute right-1 top-1"
+              className="absolute right-2 top-2"
               aria-hidden
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
@@ -140,7 +169,7 @@ export function TopBar({ title, onBack, right, insetTop = false }: TopBarProps) 
             }}
             className="h-12 w-12 items-center justify-center rounded-full hover:bg-subtle active:bg-subtle"
           >
-            <PersonAvatar name={name} fileId={photo} />
+            <PersonAvatar name={name} fileId={photo} size="sm" />
           </Pressable>
         )}
       </View>

@@ -31,6 +31,8 @@ export interface SelectProps<T extends string> {
   error?: string;
   /** An icon before the value (canvas branch chip: a building). */
   icon?: LucideIcon;
+  /** Compact chip height: md 36 (canvas .fchip), sm 32 with 13 px text (phone top bar chip). */
+  size?: 'sm' | 'md';
   className?: string;
 }
 
@@ -45,6 +47,7 @@ export function Select<T extends string>({
   placeholder,
   error,
   icon,
+  size = 'md',
   className,
 }: SelectProps<T>) {
   const [open, setOpen] = useState(false);
@@ -120,13 +123,19 @@ export function Select<T extends string>({
         // Canvas .fchip: 36 high, fully round, --line2 border, 14 side padding,
         // 14/18 semibold ink2 label.
         className={cn(
-          'min-h-9 flex-row items-center gap-1.5 rounded-full border border-strong bg-surface px-3.5 hover:bg-subtle active:bg-subtle',
+          'flex-row items-center gap-1.5 rounded-full border border-strong bg-surface hover:bg-subtle active:bg-subtle',
+          size === 'sm' ? 'min-h-8 px-2.5' : 'min-h-9 px-3.5',
           disabled && 'opacity-50',
           className,
         )}
       >
         {icon ? <Icon icon={icon} size={16} tone="secondary" /> : null}
-        <Text variant="label" tone="secondary" numberOfLines={1} className="shrink">
+        <Text
+          variant={size === 'sm' ? 'small' : 'label'}
+          tone="secondary"
+          numberOfLines={1}
+          className="shrink font-semibold"
+        >
           {current?.label ?? label}
         </Text>
         <Icon icon={ChevronDown} size={16} tone="secondary" />

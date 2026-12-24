@@ -18,10 +18,14 @@ export type IconTone =
   | 'error'
   | 'success'
   | 'warning'
-  | 'inverse';
+  | 'inverse'
+  | 'accentFill';
 
-/** 16 inline with text, 20 in buttons and rows, 24 in tab bars and the top bar. */
-export type IconSize = 16 | 20 | 24;
+/**
+ * 16 inline with text, 20 in buttons, rows and the side nav, 22 in the tab
+ * bar pill and top-bar buttons (canvas), 18 in small buttons, 24 large.
+ */
+export type IconSize = 16 | 18 | 20 | 22 | 24;
 
 const toneToken: Record<IconTone, TokenName> = {
   primary: '--text-primary',
@@ -38,6 +42,8 @@ const toneToken: Record<IconTone, TokenName> = {
   warning: '--state-warning',
   // White on the ink fill (canvas .btn.ink, .toast).
   inverse: '--bg-base',
+  // The yellow itself, only on the ink fill (canvas logo tiles), never on white.
+  accentFill: '--accent-primary',
 };
 
 export interface IconProps {
