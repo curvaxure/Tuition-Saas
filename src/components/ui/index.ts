@@ -18,6 +18,7 @@ export { PasswordField } from './PasswordField';
 export { ProgressBar, type ProgressBarProps } from './ProgressBar';
 export { RadioGroup, type RadioOption } from './RadioGroup';
 export { SearchField, type SearchFieldProps } from './SearchField';
+export { Segmented, type SegmentedProps } from './Segmented';
 export { Select, type SelectOption } from './Select';
 export { Skeleton } from './Skeleton';
 export { StatusLabel } from './StatusLabel';

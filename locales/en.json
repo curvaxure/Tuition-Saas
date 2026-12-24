@@ -93,7 +93,14 @@
     },
     "notifications": "Notifications",
     "announcements": "Announcements by push and email",
-    "announcementsHint": "When off, announcements still appear in Notifications. Fee receipts, leave decisions and sign-in emails always reach you."
+    "announcementsHint": "When off, announcements still appear in Notifications. Fee receipts, leave decisions and sign-in emails always reach you.",
+    "look": "Look",
+    "viewProfile": "View profile",
+    "help": "Help",
+    "reportHint": "Something broken or confusing?",
+    "language": "Language",
+    "languageEnglish": "English",
+    "version": "{{name}} · version {{version}}"
   },
   "notifications": {
     "loading": "Loading notifications",
@@ -103,7 +110,9 @@
     "bellUnread": "Notifications, {{count}} unread",
     "searchHint": "Words in the title or message",
     "show": "Show",
-    "unreadOnly": "Unread"
+    "unreadOnly": "Unread",
+    "unreadCount": "{{count}} unread",
+    "unreadWithCount": "Unread · {{count}}"
   },
   "timetable": {
     "sectionsLabel": "Timetable sections",

@@ -121,18 +121,17 @@ export function ChoiceChips<T extends string>({
             accessibilityRole="tab"
             aria-selected={selected}
             onPress={() => onChange(option.value)}
+            // Canvas .fchip: 36 high (the touch area stays 48), round, --line2
+            // edge, 14/18 semibold ink2; on: ink fill with white text.
+            hitSlop={6}
             className={cn(
-              'min-h-12 items-center justify-center rounded-md border px-4',
+              'min-h-9 items-center justify-center rounded-full border px-3.5',
               selected
-                ? 'border-accent bg-accent-soft'
-                : 'border-default bg-surface hover:bg-subtle active:bg-subtle',
+                ? 'border-ink bg-ink'
+                : 'border-strong bg-surface hover:bg-subtle active:bg-subtle',
             )}
           >
-            <Text
-              variant="small"
-              tone={selected ? 'primary' : 'secondary'}
-              className={selected ? 'font-semibold' : undefined}
-            >
+            <Text variant="label" tone={selected ? 'inverse' : 'secondary'}>
               {option.label}
             </Text>
           </Pressable>
