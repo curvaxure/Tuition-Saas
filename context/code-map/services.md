@@ -3281,7 +3281,7 @@ Makes (or makes again) report cards: every student of the exam, or those given.
   - [src/features/fees/PaymentForm.tsx](../../src/features/fees/PaymentForm.tsx) lines [76](../../src/features/fees/PaymentForm.tsx#L76), [202](../../src/features/fees/PaymentForm.tsx#L202)
   - [src/features/fees/StudentFeesCard.tsx](../../src/features/fees/StudentFeesCard.tsx) lines [115](../../src/features/fees/StudentFeesCard.tsx#L115), [167](../../src/features/fees/StudentFeesCard.tsx#L167), [515](../../src/features/fees/StudentFeesCard.tsx#L515)
   - [src/features/fees/coverage.ts](../../src/features/fees/coverage.ts) lines [32](../../src/features/fees/coverage.ts#L32)
-  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [67](../../src/features/parent/ParentFeesScreen.tsx#L67), [114](../../src/features/parent/ParentFeesScreen.tsx#L114), [135](../../src/features/parent/ParentFeesScreen.tsx#L135), [167](../../src/features/parent/ParentFeesScreen.tsx#L167)
+  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [67](../../src/features/parent/ParentFeesScreen.tsx#L67), [109](../../src/features/parent/ParentFeesScreen.tsx#L109), [130](../../src/features/parent/ParentFeesScreen.tsx#L130), [162](../../src/features/parent/ParentFeesScreen.tsx#L162)
   - [src/features/parent/logic.ts](../../src/features/parent/logic.ts) lines [34](../../src/features/parent/logic.ts#L34), [116](../../src/features/parent/logic.ts#L116)
 
 #### `toStudentFees` — function · [line 134](../../src/services/feesApi.ts#L134)
@@ -4340,7 +4340,7 @@ Opens a link made on demand (an export that downloads as a file).
   - [src/features/fees/PaymentForm.tsx](../../src/features/fees/PaymentForm.tsx) lines [236](../../src/features/fees/PaymentForm.tsx#L236)
   - [src/features/fees/PaymentsTab.tsx](../../src/features/fees/PaymentsTab.tsx) lines [220](../../src/features/fees/PaymentsTab.tsx#L220)
   - [src/features/fees/StudentFeesCard.tsx](../../src/features/fees/StudentFeesCard.tsx) lines [197](../../src/features/fees/StudentFeesCard.tsx#L197)
-  - [src/features/parent/ParentReceiptScreen.tsx](../../src/features/parent/ParentReceiptScreen.tsx) lines [132](../../src/features/parent/ParentReceiptScreen.tsx#L132)
+  - [src/features/parent/ParentReceiptScreen.tsx](../../src/features/parent/ParentReceiptScreen.tsx) lines [129](../../src/features/parent/ParentReceiptScreen.tsx#L129)
 
 ### src/services/openFile.web.ts
 

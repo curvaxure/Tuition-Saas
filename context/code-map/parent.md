@@ -160,7 +160,7 @@ Canvas P-Children: the sheet that picks which child the parent screens show ("No
 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
-  - [src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) lines [110](../../src/features/parent/ParentFrame.tsx#L110)
+  - [src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) lines [109](../../src/features/parent/ParentFrame.tsx#L109)
   - [src/features/parent/ParentMeScreen.tsx](../../src/features/parent/ParentMeScreen.tsx) lines [310](../../src/features/parent/ParentMeScreen.tsx#L310)
 
 ### src/features/parent/logic.ts
@@ -228,7 +228,7 @@ The next installment not fully paid, with what is left of it.
 
 - **Returns:** `{ amountPaise: number; dueOn: string; } \| null`
 - **Used in** 2 files, 3 places:
-  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [69](../../src/features/parent/ParentFeesScreen.tsx#L69), [169](../../src/features/parent/ParentFeesScreen.tsx#L169)
+  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [69](../../src/features/parent/ParentFeesScreen.tsx#L69), [164](../../src/features/parent/ParentFeesScreen.tsx#L164)
   - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [75](../../src/features/parent/ParentHomeScreen.tsx#L75)
 
 #### `SubjectAttendance` — interface · [line 43](../../src/features/parent/logic.ts#L43)
@@ -301,7 +301,7 @@ The year's fee after discounts, fines and last year's balance (as My fees shows 
 
 - **Returns:** `number`
 - **Used in** 1 file, 2 places:
-  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [70](../../src/features/parent/ParentFeesScreen.tsx#L70), [170](../../src/features/parent/ParentFeesScreen.tsx#L170)
+  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [70](../../src/features/parent/ParentFeesScreen.tsx#L70), [165](../../src/features/parent/ParentFeesScreen.tsx#L165)
 
 ### src/features/parent/ParentChatsScreen.tsx
 
@@ -375,7 +375,7 @@ Consent and data (canvas P-Data): the child's consent, and requests to the offic
 
 ### src/features/parent/ParentFeesScreen.tsx
 
-[src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) · 246 lines
+[src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) · 241 lines
 
 **Imports**
 
@@ -411,7 +411,7 @@ Fees (canvas P-Fees, W-P-Fees): the year's fee, what is paid, the installments a
 
 ### src/features/parent/ParentFrame.tsx
 
-[src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) · 148 lines
+[src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) · 147 lines
 
 **Imports**
 
@@ -661,7 +661,7 @@ Me (canvas P-Me, W-P-Me): the parent, their children, leave, consent, settings, 
 
 ### src/features/parent/ParentProgressScreen.tsx
 
-[src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) · 496 lines
+[src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) · 489 lines
 
 **Imports**
 
@@ -705,7 +705,7 @@ Progress (canvas P-Progress, W-P-Progress): attendance and results of the child 
 
 ### src/features/parent/ParentReceiptScreen.tsx
 
-[src/features/parent/ParentReceiptScreen.tsx](../../src/features/parent/ParentReceiptScreen.tsx) · 159 lines
+[src/features/parent/ParentReceiptScreen.tsx](../../src/features/parent/ParentReceiptScreen.tsx) · 156 lines
 
 **Imports**
 
@@ -806,18 +806,18 @@ Canvas `.top`: optional back arrow, title with a sub line, the bell.
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) lines [92](../../src/features/parent/ParentFrame.tsx#L92)
+  - [src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) lines [91](../../src/features/parent/ParentFrame.tsx#L91)
 
-#### `BellButton` — component · [line 85](../../src/features/parent/parts.tsx#L85)
+#### `BellButton` — component · [line 84](../../src/features/parent/parts.tsx#L84)
 
 The notification bell with its unread count (`.icon-btn` + `.dot`).
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) lines [83](../../src/features/parent/ParentFrame.tsx#L83)
+  - [src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) lines [82](../../src/features/parent/ParentFrame.tsx#L82)
 
-#### `Body` — component · [line 108](../../src/features/parent/parts.tsx#L108)
+#### `Body` — component · [line 107](../../src/features/parent/parts.tsx#L107)
 
 The scrolling body of a parent screen (`.scroll`: 8 16 28, gap 12).
 
@@ -830,16 +830,16 @@ The scrolling body of a parent screen (`.scroll`: 8 16 28, gap 12).
 - **Used in** 10 files, 38 places:
   - [src/features/parent/ParentChatsScreen.tsx](../../src/features/parent/ParentChatsScreen.tsx) lines [18](../../src/features/parent/ParentChatsScreen.tsx#L18), [20](../../src/features/parent/ParentChatsScreen.tsx#L20)
   - [src/features/parent/ParentDataScreen.tsx](../../src/features/parent/ParentDataScreen.tsx) lines [43](../../src/features/parent/ParentDataScreen.tsx#L43), [161](../../src/features/parent/ParentDataScreen.tsx#L161)
-  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [44](../../src/features/parent/ParentFeesScreen.tsx#L44), [56](../../src/features/parent/ParentFeesScreen.tsx#L56), [59](../../src/features/parent/ParentFeesScreen.tsx#L59), [61](../../src/features/parent/ParentFeesScreen.tsx#L61), [172](../../src/features/parent/ParentFeesScreen.tsx#L172), [210](../../src/features/parent/ParentFeesScreen.tsx#L210)
-  - [src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) lines [105](../../src/features/parent/ParentFrame.tsx#L105), [107](../../src/features/parent/ParentFrame.tsx#L107)
+  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [44](../../src/features/parent/ParentFeesScreen.tsx#L44), [56](../../src/features/parent/ParentFeesScreen.tsx#L56), [59](../../src/features/parent/ParentFeesScreen.tsx#L59), [61](../../src/features/parent/ParentFeesScreen.tsx#L61), [167](../../src/features/parent/ParentFeesScreen.tsx#L167), [205](../../src/features/parent/ParentFeesScreen.tsx#L205)
+  - [src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) lines [104](../../src/features/parent/ParentFrame.tsx#L104), [106](../../src/features/parent/ParentFrame.tsx#L106)
   - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [115](../../src/features/parent/ParentHomeScreen.tsx#L115), [191](../../src/features/parent/ParentHomeScreen.tsx#L191), [196](../../src/features/parent/ParentHomeScreen.tsx#L196), [246](../../src/features/parent/ParentHomeScreen.tsx#L246)
   - [src/features/parent/ParentLeaveScreens.tsx](../../src/features/parent/ParentLeaveScreens.tsx) lines [84](../../src/features/parent/ParentLeaveScreens.tsx#L84), [112](../../src/features/parent/ParentLeaveScreens.tsx#L112), [209](../../src/features/parent/ParentLeaveScreens.tsx#L209), [230](../../src/features/parent/ParentLeaveScreens.tsx#L230), [258](../../src/features/parent/ParentLeaveScreens.tsx#L258), [365](../../src/features/parent/ParentLeaveScreens.tsx#L365)
   - [src/features/parent/ParentMeScreen.tsx](../../src/features/parent/ParentMeScreen.tsx) lines [103](../../src/features/parent/ParentMeScreen.tsx#L103), [168](../../src/features/parent/ParentMeScreen.tsx#L168), [239](../../src/features/parent/ParentMeScreen.tsx#L239), [261](../../src/features/parent/ParentMeScreen.tsx#L261), [273](../../src/features/parent/ParentMeScreen.tsx#L273), [316](../../src/features/parent/ParentMeScreen.tsx#L316)
   - [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) lines [56](../../src/features/parent/ParentProgressScreen.tsx#L56), [67](../../src/features/parent/ParentProgressScreen.tsx#L67), [319](../../src/features/parent/ParentProgressScreen.tsx#L319), [407](../../src/features/parent/ParentProgressScreen.tsx#L407)
-  - [src/features/parent/ParentReceiptScreen.tsx](../../src/features/parent/ParentReceiptScreen.tsx) lines [40](../../src/features/parent/ParentReceiptScreen.tsx#L40), [42](../../src/features/parent/ParentReceiptScreen.tsx#L42), [83](../../src/features/parent/ParentReceiptScreen.tsx#L83), [156](../../src/features/parent/ParentReceiptScreen.tsx#L156)
+  - [src/features/parent/ParentReceiptScreen.tsx](../../src/features/parent/ParentReceiptScreen.tsx) lines [40](../../src/features/parent/ParentReceiptScreen.tsx#L40), [42](../../src/features/parent/ParentReceiptScreen.tsx#L42), [83](../../src/features/parent/ParentReceiptScreen.tsx#L83), [153](../../src/features/parent/ParentReceiptScreen.tsx#L153)
   - [src/features/parent/pin/PinSetupScreen.tsx](../../src/features/parent/pin/PinSetupScreen.tsx) lines [59](../../src/features/parent/pin/PinSetupScreen.tsx#L59), [77](../../src/features/parent/pin/PinSetupScreen.tsx#L77)
 
-#### `Eyebrow` — component · [line 124](../../src/features/parent/parts.tsx#L124)
+#### `Eyebrow` — component · [line 123](../../src/features/parent/parts.tsx#L123)
 
 Canvas `.eyebrow`: a small upper-case section title.
 
@@ -856,7 +856,7 @@ Canvas `.eyebrow`: a small upper-case section title.
   - [src/features/parent/ParentLeaveScreens.tsx](../../src/features/parent/ParentLeaveScreens.tsx) lines [259](../../src/features/parent/ParentLeaveScreens.tsx#L259), [303](../../src/features/parent/ParentLeaveScreens.tsx#L303), [340](../../src/features/parent/ParentLeaveScreens.tsx#L340)
   - [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) lines [112](../../src/features/parent/ParentProgressScreen.tsx#L112), [145](../../src/features/parent/ParentProgressScreen.tsx#L145), [267](../../src/features/parent/ParentProgressScreen.tsx#L267), [269](../../src/features/parent/ParentProgressScreen.tsx#L269)
 
-#### `Section` — component · [line 138](../../src/features/parent/parts.tsx#L138)
+#### `Section` — component · [line 137](../../src/features/parent/parts.tsx#L137)
 
 Canvas `.sec`: an eyebrow with a link on the right.
 
@@ -870,12 +870,12 @@ Canvas `.sec`: an eyebrow with a link on the right.
 - **Used in** 1 file, 1 place:
   - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [224](../../src/features/parent/ParentHomeScreen.tsx#L224)
 
-#### `Tile` — type · [line 165](../../src/features/parent/parts.tsx#L165)
+#### `Tile` — type · [line 164](../../src/features/parent/parts.tsx#L164)
 
 - **Type:** `Tile`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `IconTile` — component · [line 187](../../src/features/parent/parts.tsx#L187)
+#### `IconTile` — component · [line 186](../../src/features/parent/parts.tsx#L186)
 
 Canvas `.ico`: a 40 px rounded tile with an icon.
 
@@ -887,13 +887,13 @@ Canvas `.ico`: a 40 px rounded tile with an icon.
 - **Returns:** `JSX.Element`
 - **Used in** 6 files, 14 places:
   - [src/features/parent/ParentDataScreen.tsx](../../src/features/parent/ParentDataScreen.tsx) lines [50](../../src/features/parent/ParentDataScreen.tsx#L50)
-  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [122](../../src/features/parent/ParentFeesScreen.tsx#L122), [151](../../src/features/parent/ParentFeesScreen.tsx#L151)
+  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [117](../../src/features/parent/ParentFeesScreen.tsx#L117), [146](../../src/features/parent/ParentFeesScreen.tsx#L146)
   - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [232](../../src/features/parent/ParentHomeScreen.tsx#L232), [321](../../src/features/parent/ParentHomeScreen.tsx#L321)
   - [src/features/parent/ParentMeScreen.tsx](../../src/features/parent/ParentMeScreen.tsx) lines [108](../../src/features/parent/ParentMeScreen.tsx#L108), [117](../../src/features/parent/ParentMeScreen.tsx#L117), [127](../../src/features/parent/ParentMeScreen.tsx#L127), [135](../../src/features/parent/ParentMeScreen.tsx#L135), [143](../../src/features/parent/ParentMeScreen.tsx#L143), [150](../../src/features/parent/ParentMeScreen.tsx#L150), [157](../../src/features/parent/ParentMeScreen.tsx#L157)
   - [src/features/parent/pin/PinSetupScreen.tsx](../../src/features/parent/pin/PinSetupScreen.tsx) lines [61](../../src/features/parent/pin/PinSetupScreen.tsx#L61)
   - [src/features/parent/pin/PinSwitchScreen.tsx](../../src/features/parent/pin/PinSwitchScreen.tsx) lines [87](../../src/features/parent/pin/PinSwitchScreen.tsx#L87)
 
-#### `InitialsAvatar` — component · [line 199](../../src/features/parent/parts.tsx#L199)
+#### `InitialsAvatar` — component · [line 198](../../src/features/parent/parts.tsx#L198)
 
 Canvas `.avatar` (yellow, initials); `soft` for the pale one.
 
@@ -906,11 +906,11 @@ Canvas `.avatar` (yellow, initials); `soft` for the pale one.
 - **Returns:** `JSX.Element`
 - **Used in** 4 files, 5 places:
   - [src/features/parent/ChildSwitchSheet.tsx](../../src/features/parent/ChildSwitchSheet.tsx) lines [99](../../src/features/parent/ChildSwitchSheet.tsx#L99)
-  - [src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) lines [140](../../src/features/parent/ParentFrame.tsx#L140)
+  - [src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) lines [139](../../src/features/parent/ParentFrame.tsx#L139)
   - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [199](../../src/features/parent/ParentHomeScreen.tsx#L199)
   - [src/features/parent/ParentMeScreen.tsx](../../src/features/parent/ParentMeScreen.tsx) lines [74](../../src/features/parent/ParentMeScreen.tsx#L74), [281](../../src/features/parent/ParentMeScreen.tsx#L281)
 
-#### `Panel` — component · [line 231](../../src/features/parent/parts.tsx#L231)
+#### `Panel` — component · [line 230](../../src/features/parent/parts.tsx#L230)
 
 Canvas `.card` (hairline, 18 radius, 16 padding, gap 10); `flat` holds rows.
 
@@ -927,14 +927,14 @@ Canvas `.card` (hairline, 18 radius, 16 padding, gap 10); `flat` holds rows.
 - **Returns:** `JSX.Element`
 - **Used in** 7 files, 64 places:
   - [src/features/parent/ParentDataScreen.tsx](../../src/features/parent/ParentDataScreen.tsx) lines [49](../../src/features/parent/ParentDataScreen.tsx#L49), [63](../../src/features/parent/ParentDataScreen.tsx#L63), [137](../../src/features/parent/ParentDataScreen.tsx#L137), [158](../../src/features/parent/ParentDataScreen.tsx#L158)
-  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [50](../../src/features/parent/ParentFeesScreen.tsx#L50), [55](../../src/features/parent/ParentFeesScreen.tsx#L55), [73](../../src/features/parent/ParentFeesScreen.tsx#L73), [92](../../src/features/parent/ParentFeesScreen.tsx#L92), [117](../../src/features/parent/ParentFeesScreen.tsx#L117), [131](../../src/features/parent/ParentFeesScreen.tsx#L131), [140](../../src/features/parent/ParentFeesScreen.tsx#L140), [142](../../src/features/parent/ParentFeesScreen.tsx#L142), [146](../../src/features/parent/ParentFeesScreen.tsx#L146), [163](../../src/features/parent/ParentFeesScreen.tsx#L163), [226](../../src/features/parent/ParentFeesScreen.tsx#L226), [243](../../src/features/parent/ParentFeesScreen.tsx#L243)
+  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [50](../../src/features/parent/ParentFeesScreen.tsx#L50), [55](../../src/features/parent/ParentFeesScreen.tsx#L55), [73](../../src/features/parent/ParentFeesScreen.tsx#L73), [92](../../src/features/parent/ParentFeesScreen.tsx#L92), [112](../../src/features/parent/ParentFeesScreen.tsx#L112), [126](../../src/features/parent/ParentFeesScreen.tsx#L126), [135](../../src/features/parent/ParentFeesScreen.tsx#L135), [137](../../src/features/parent/ParentFeesScreen.tsx#L137), [141](../../src/features/parent/ParentFeesScreen.tsx#L141), [158](../../src/features/parent/ParentFeesScreen.tsx#L158), [221](../../src/features/parent/ParentFeesScreen.tsx#L221), [238](../../src/features/parent/ParentFeesScreen.tsx#L238)
   - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [134](../../src/features/parent/ParentHomeScreen.tsx#L134), [144](../../src/features/parent/ParentHomeScreen.tsx#L144), [146](../../src/features/parent/ParentHomeScreen.tsx#L146), [178](../../src/features/parent/ParentHomeScreen.tsx#L178), [182](../../src/features/parent/ParentHomeScreen.tsx#L182), [187](../../src/features/parent/ParentHomeScreen.tsx#L187), [197](../../src/features/parent/ParentHomeScreen.tsx#L197), [213](../../src/features/parent/ParentHomeScreen.tsx#L213), [219](../../src/features/parent/ParentHomeScreen.tsx#L219), [221](../../src/features/parent/ParentHomeScreen.tsx#L221), [229](../../src/features/parent/ParentHomeScreen.tsx#L229), [238](../../src/features/parent/ParentHomeScreen.tsx#L238), [242](../../src/features/parent/ParentHomeScreen.tsx#L242), [244](../../src/features/parent/ParentHomeScreen.tsx#L244)
   - [src/features/parent/ParentLeaveScreens.tsx](../../src/features/parent/ParentLeaveScreens.tsx) lines [134](../../src/features/parent/ParentLeaveScreens.tsx#L134), [172](../../src/features/parent/ParentLeaveScreens.tsx#L172), [304](../../src/features/parent/ParentLeaveScreens.tsx#L304), [339](../../src/features/parent/ParentLeaveScreens.tsx#L339)
   - [src/features/parent/ParentMeScreen.tsx](../../src/features/parent/ParentMeScreen.tsx) lines [73](../../src/features/parent/ParentMeScreen.tsx#L73), [90](../../src/features/parent/ParentMeScreen.tsx#L90), [105](../../src/features/parent/ParentMeScreen.tsx#L105), [123](../../src/features/parent/ParentMeScreen.tsx#L123), [124](../../src/features/parent/ParentMeScreen.tsx#L124), [167](../../src/features/parent/ParentMeScreen.tsx#L167), [190](../../src/features/parent/ParentMeScreen.tsx#L190), [211](../../src/features/parent/ParentMeScreen.tsx#L211), [240](../../src/features/parent/ParentMeScreen.tsx#L240), [254](../../src/features/parent/ParentMeScreen.tsx#L254), [274](../../src/features/parent/ParentMeScreen.tsx#L274), [301](../../src/features/parent/ParentMeScreen.tsx#L301)
-  - [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) lines [92](../../src/features/parent/ParentProgressScreen.tsx#L92), [109](../../src/features/parent/ParentProgressScreen.tsx#L109), [113](../../src/features/parent/ParentProgressScreen.tsx#L113), [142](../../src/features/parent/ParentProgressScreen.tsx#L142), [146](../../src/features/parent/ParentProgressScreen.tsx#L146), [163](../../src/features/parent/ParentProgressScreen.tsx#L163), [220](../../src/features/parent/ParentProgressScreen.tsx#L220), [225](../../src/features/parent/ParentProgressScreen.tsx#L225), [272](../../src/features/parent/ParentProgressScreen.tsx#L272), [301](../../src/features/parent/ParentProgressScreen.tsx#L301), [352](../../src/features/parent/ParentProgressScreen.tsx#L352), [369](../../src/features/parent/ParentProgressScreen.tsx#L369), [370](../../src/features/parent/ParentProgressScreen.tsx#L370), [405](../../src/features/parent/ParentProgressScreen.tsx#L405), [423](../../src/features/parent/ParentProgressScreen.tsx#L423), [440](../../src/features/parent/ParentProgressScreen.tsx#L440)
-  - [src/features/parent/ParentReceiptScreen.tsx](../../src/features/parent/ParentReceiptScreen.tsx) lines [85](../../src/features/parent/ParentReceiptScreen.tsx#L85), [123](../../src/features/parent/ParentReceiptScreen.tsx#L123)
+  - [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) lines [92](../../src/features/parent/ParentProgressScreen.tsx#L92), [109](../../src/features/parent/ParentProgressScreen.tsx#L109), [113](../../src/features/parent/ParentProgressScreen.tsx#L113), [142](../../src/features/parent/ParentProgressScreen.tsx#L142), [146](../../src/features/parent/ParentProgressScreen.tsx#L146), [163](../../src/features/parent/ParentProgressScreen.tsx#L163), [220](../../src/features/parent/ParentProgressScreen.tsx#L220), [225](../../src/features/parent/ParentProgressScreen.tsx#L225), [272](../../src/features/parent/ParentProgressScreen.tsx#L272), [301](../../src/features/parent/ParentProgressScreen.tsx#L301), [352](../../src/features/parent/ParentProgressScreen.tsx#L352), [369](../../src/features/parent/ParentProgressScreen.tsx#L369), [370](../../src/features/parent/ParentProgressScreen.tsx#L370), [405](../../src/features/parent/ParentProgressScreen.tsx#L405), [423](../../src/features/parent/ParentProgressScreen.tsx#L423), [437](../../src/features/parent/ParentProgressScreen.tsx#L437)
+  - [src/features/parent/ParentReceiptScreen.tsx](../../src/features/parent/ParentReceiptScreen.tsx) lines [85](../../src/features/parent/ParentReceiptScreen.tsx#L85), [120](../../src/features/parent/ParentReceiptScreen.tsx#L120)
 
-#### `Row` — component · [line 276](../../src/features/parent/parts.tsx#L276)
+#### `Row` — component · [line 275](../../src/features/parent/parts.tsx#L275)
 
 Canvas `.row` inside a flat card: left art, title and sub line, right.
 
@@ -952,12 +952,12 @@ Canvas `.row` inside a flat card: left art, title and sub line, right.
 - **Returns:** `ReactNode`
 - **Used in** 5 files, 24 places:
   - [src/features/parent/ParentDataScreen.tsx](../../src/features/parent/ParentDataScreen.tsx) lines [139](../../src/features/parent/ParentDataScreen.tsx#L139)
-  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [119](../../src/features/parent/ParentFeesScreen.tsx#L119), [141](../../src/features/parent/ParentFeesScreen.tsx#L141), [148](../../src/features/parent/ParentFeesScreen.tsx#L148)
+  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [114](../../src/features/parent/ParentFeesScreen.tsx#L114), [136](../../src/features/parent/ParentFeesScreen.tsx#L136), [143](../../src/features/parent/ParentFeesScreen.tsx#L143)
   - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [162](../../src/features/parent/ParentHomeScreen.tsx#L162), [230](../../src/features/parent/ParentHomeScreen.tsx#L230), [260](../../src/features/parent/ParentHomeScreen.tsx#L260), [261](../../src/features/parent/ParentHomeScreen.tsx#L261), [276](../../src/features/parent/ParentHomeScreen.tsx#L276), [311](../../src/features/parent/ParentHomeScreen.tsx#L311), [313](../../src/features/parent/ParentHomeScreen.tsx#L313), [317](../../src/features/parent/ParentHomeScreen.tsx#L317)
   - [src/features/parent/ParentMeScreen.tsx](../../src/features/parent/ParentMeScreen.tsx) lines [106](../../src/features/parent/ParentMeScreen.tsx#L106), [116](../../src/features/parent/ParentMeScreen.tsx#L116), [125](../../src/features/parent/ParentMeScreen.tsx#L125), [134](../../src/features/parent/ParentMeScreen.tsx#L134), [142](../../src/features/parent/ParentMeScreen.tsx#L142), [149](../../src/features/parent/ParentMeScreen.tsx#L149), [156](../../src/features/parent/ParentMeScreen.tsx#L156), [278](../../src/features/parent/ParentMeScreen.tsx#L278)
   - [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) lines [148](../../src/features/parent/ParentProgressScreen.tsx#L148), [151](../../src/features/parent/ParentProgressScreen.tsx#L151), [274](../../src/features/parent/ParentProgressScreen.tsx#L274), [292](../../src/features/parent/ParentProgressScreen.tsx#L292)
 
-#### `StatTile` — component · [line 337](../../src/features/parent/parts.tsx#L337)
+#### `StatTile` — component · [line 336](../../src/features/parent/parts.tsx#L336)
 
 A stat tile of Home (`.card` / `.card.y` with a big number).
 
@@ -1337,7 +1337,7 @@ Phones share the receipt's summary as text (canvas P-Receipt "Share").
 
 - **Type:** `"print" \| "share"`
 - **Used in** 1 file, 2 places:
-  - [src/features/parent/ParentReceiptScreen.tsx](../../src/features/parent/ParentReceiptScreen.tsx) lines [141](../../src/features/parent/ParentReceiptScreen.tsx#L141), [143](../../src/features/parent/ParentReceiptScreen.tsx#L143)
+  - [src/features/parent/ParentReceiptScreen.tsx](../../src/features/parent/ParentReceiptScreen.tsx) lines [138](../../src/features/parent/ParentReceiptScreen.tsx#L138), [140](../../src/features/parent/ParentReceiptScreen.tsx#L140)
 
 #### `receiptAction` — function · [line 6](../../src/features/parent/receiptAction.ts#L6)
 
@@ -1347,7 +1347,7 @@ Phones share the receipt's summary as text (canvas P-Receipt "Share").
 
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 1 place:
-  - [src/features/parent/ParentReceiptScreen.tsx](../../src/features/parent/ParentReceiptScreen.tsx) lines [146](../../src/features/parent/ParentReceiptScreen.tsx#L146)
+  - [src/features/parent/ParentReceiptScreen.tsx](../../src/features/parent/ParentReceiptScreen.tsx) lines [143](../../src/features/parent/ParentReceiptScreen.tsx#L143)
 
 ### src/features/parent/receiptAction.web.ts
 

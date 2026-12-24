@@ -115,7 +115,7 @@ Split:
 - **Shared fixes made here:** `Text` lets a `className` weight, size or
   colour beat the variant's (NativeWind orders classes alphabetically, so
   bold titles and white-on-dark chip labels were lost). New tokens:
-  `text-stat` (34/38), `bg-ink`, `text-on-ink`, size `18` (72 px), width
+  `text-stat` (34/38), `text-stat-sm` (24/30), `text-label` (14/18, shared set), `text-badge` (11/18), `bg-ink`, `text-on-ink`, size `18` (72 px), width
   `aside` (380 px).
 
 ## Verify when done

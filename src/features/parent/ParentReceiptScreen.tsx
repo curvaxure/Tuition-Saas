@@ -113,10 +113,7 @@ function Slip({ receipt }: { receipt: ChildReceipt }) {
           <View className="h-px bg-subtle" />
           <View className="flex-row items-center justify-between">
             <Text className="font-bold">{t('parent.receipt.amount')}</Text>
-            <Text
-              className="font-bold text-title"
-              style={{ fontSize: 24, fontVariant: ['tabular-nums'] }}
-            >
+            <Text className="font-bold text-stat-sm" numeric>
               {formatRupees(receipt.amountPaise)}
             </Text>
           </View>

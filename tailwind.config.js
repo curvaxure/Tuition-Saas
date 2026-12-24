@@ -72,6 +72,14 @@ module.exports = {
       // and onboarding headlines 26/32, section titles 17/22.
       // Canvas stat tiles (parent Home): 34/38 extra bold.
       stat: ['34px', '38px'],
+      // Canvas parent page title ("Hi, Meera", P-Home) and receipt amount
+      // (P-Receipt): 24/30.
+      'stat-sm': ['24px', '30px'],
+      // Shared set (contracts-ui-tokens.md): canvas row titles, chips, small
+      // buttons 14/18.
+      label: ['14px', '18px'],
+      // Canvas .dot count badge: 11/18 bold.
+      badge: ['11px', '18px'],
       hero: ['26px', '32px'],
       display: ['28px', '34px'],
       title: ['20px', '26px'],

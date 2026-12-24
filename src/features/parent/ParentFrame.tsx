@@ -59,8 +59,7 @@ export function ParentFrame({
           <View className="min-w-0 flex-1">
             <Text
               accessibilityRole="header"
-              className="font-bold text-primary"
-              style={{ fontSize: 24, lineHeight: 30 }}
+              className="font-bold text-stat-sm text-primary"
               numberOfLines={1}
             >
               {title}

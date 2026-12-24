@@ -63,9 +63,8 @@ export function TopHeader({
         ) : null}
         <Text
           accessibilityRole="header"
-          className="font-bold text-title text-primary"
+          className={cn('font-bold text-primary', big ? 'text-stat-sm' : 'text-title')}
           numberOfLines={1}
-          style={big ? { fontSize: 24, lineHeight: 30 } : undefined}
         >
           {title}
         </Text>
@@ -95,7 +94,7 @@ export function BellButton() {
       <Icon icon={Bell} size={24} />
       {unread > 0 ? (
         <View className="absolute right-2 top-2 h-5 items-center justify-center rounded-full bg-ink px-1.5">
-          <Text className="font-bold text-on-ink" style={{ fontSize: 11, lineHeight: 18 }}>
+          <Text className="font-bold text-badge text-on-ink">
             {unread > 99 ? '99+' : String(unread)}
           </Text>
         </View>
@@ -364,7 +363,8 @@ export function StatTile({
         className="font-extrabold text-stat text-on-accent"
         numberOfLines={1}
         adjustsFontSizeToFit
-        style={{ letterSpacing: -1, fontVariant: ['tabular-nums'] }}
+        numeric
+        style={{ letterSpacing: -1 }}
       >
         {value}
       </Text>

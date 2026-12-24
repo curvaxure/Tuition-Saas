@@ -279,7 +279,7 @@ function LectureRows({
             left={
               <View className="flex-row items-center gap-3">
                 {timeColumn ? (
-                  <Text className="w-18 font-bold" style={{ fontVariant: ['tabular-nums'] }}>
+                  <Text className="w-18 font-bold" numeric>
                     {formatIstTime(lecture.startsAt)}
                   </Text>
                 ) : null}

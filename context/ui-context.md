@@ -446,7 +446,7 @@ count) plus "Add another child". One tap switches.
 A parent saved on the same phone shows in that sheet with a lock: moving
 from a child to the parent asks the parent's 4-digit PIN (M3,
 `app/(auth)/pin-switch.tsx`); a child with no parent saved sees "Add my
-parent". Parent screens use `text-stat` (34/38) for big numbers,
+parent". Parent screens use `text-stat` (34/38) for big numbers, `text-stat-sm` (24/30) for page titles and the receipt amount, `text-label` (14/18), `text-badge` (11/18),
 `bg-ink` / `text-on-ink` for the selected filter chip, size `18` (72 px)
 tiles and width `aside` (380 px) for the web side column.
 SuperAdmin also gets a branch picker ("All branches" or one branch) that

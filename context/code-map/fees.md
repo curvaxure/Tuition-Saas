@@ -832,7 +832,7 @@ An installment's status. Staff see "Overdue" in amber; students never do (ui-con
 - **Used in** 3 files, 3 places:
   - [src/features/fees/MyFeesScreen.tsx](../../src/features/fees/MyFeesScreen.tsx) lines [120](../../src/features/fees/MyFeesScreen.tsx#L120)
   - [src/features/fees/StudentFeesCard.tsx](../../src/features/fees/StudentFeesCard.tsx) lines [159](../../src/features/fees/StudentFeesCard.tsx#L159)
-  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [128](../../src/features/parent/ParentFeesScreen.tsx#L128)
+  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [123](../../src/features/parent/ParentFeesScreen.tsx#L123)
 
 ### src/features/fees/StudentFeesCard.tsx
 

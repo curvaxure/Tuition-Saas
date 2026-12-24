@@ -49,7 +49,7 @@ function FeesBody({ child }: { child: Child }) {
             <Receipts fees={fees.data} />
             <Panel tone="soft" className="flex-row items-center gap-3">
               <Icon icon={Info} size={20} tone="accent" />
-              <Text tone="secondary" className="flex-1" style={{ fontSize: 14 }}>
+              <Text tone="secondary" className="flex-1 text-label">
                 {t('parent.fees.payAtDesk')}
               </Text>
             </Panel>
@@ -99,12 +99,7 @@ function Money({ label, paise }: { label: string; paise: number }) {
       <Text variant="caption" tone="muted" numberOfLines={1}>
         {label}
       </Text>
-      <Text
-        className="font-extrabold text-heading"
-        style={{ fontVariant: ['tabular-nums'] }}
-        numberOfLines={1}
-        adjustsFontSizeToFit
-      >
+      <Text className="font-extrabold text-heading" numeric numberOfLines={1} adjustsFontSizeToFit>
         {formatRupees(paise)}
       </Text>
     </View>
@@ -229,7 +224,7 @@ function WideTile({
       </Text>
       <Text
         className="font-extrabold text-stat text-on-accent"
-        style={{ fontVariant: ['tabular-nums'] }}
+        numeric
         numberOfLines={1}
         adjustsFontSizeToFit
       >

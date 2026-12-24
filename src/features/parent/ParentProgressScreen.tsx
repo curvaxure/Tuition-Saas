@@ -124,7 +124,7 @@ function AttendanceTab({ child }: { child: Child }) {
                         {s.subjectName}
                       </Text>
                     </View>
-                    <Text variant="small" tone="muted" style={{ fontVariant: ['tabular-nums'] }}>
+                    <Text variant="small" tone="muted" numeric>
                       {t('parent.progress.subjectLine', {
                         attended: s.attended,
                         count: s.marked,
@@ -240,7 +240,7 @@ function ExamChart({ exams }: { exams: ExamResult[] }) {
         const last = index === shown.length - 1;
         return (
           <View key={exam.examId} className="h-full flex-1 items-center justify-end gap-1.5">
-            <Text variant="caption" className="font-bold" style={{ fontVariant: ['tabular-nums'] }}>
+            <Text variant="caption" className="font-bold" numeric>
               {`${percent}%`}
             </Text>
             <View
@@ -292,7 +292,7 @@ function ExamCard({ exam }: { exam: ExamResult }) {
           <Row
             title={t('parent.progress.total')}
             right={
-              <Text className="font-bold" style={{ fontVariant: ['tabular-nums'] }}>
+              <Text className="font-bold" numeric>
                 {`${score.marks} / ${score.max}`}
               </Text>
             }
@@ -424,10 +424,7 @@ function Tile({
       <Text variant="caption" className={yellow ? 'text-on-accent' : 'text-muted'}>
         {label}
       </Text>
-      <Text
-        className="font-extrabold text-stat text-on-accent"
-        style={{ fontVariant: ['tabular-nums'] }}
-      >
+      <Text className="font-extrabold text-stat text-on-accent" numeric>
         {value}
       </Text>
       <Text
@@ -482,11 +479,7 @@ function TableRow({
         </Text>
       </View>
       {cells.map((cell, index) => (
-        <Text
-          key={index}
-          className={cn('w-28', bold && 'font-bold')}
-          style={{ fontVariant: ['tabular-nums'] }}
-        >
+        <Text key={index} className={cn('w-28', bold && 'font-bold')} numeric>
           {cell}
         </Text>
       ))}
