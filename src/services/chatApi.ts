@@ -369,3 +369,75 @@ export async function fetchChatAbilities(): Promise<ChatAbilities> {
     canApprove: row?.can_approve ?? false,
   };
 }
+
+// --- Chat reports (Centre head and office staff of the reporter's branch) ---
+
+export type ChatReportStatus = 'open' | 'closed';
+
+/** One message in a report's copy of the chat's last messages. */
+export interface ReportedMessage {
+  at: string;
+  sender: string | null;
+  role: ChatRole | null;
+  kind: MessageKind;
+  body: string | null;
+  file: string | null;
+  link: string | null;
+}
+
+export interface ChatReport {
+  id: string;
+  status: ChatReportStatus;
+  createdAt: string;
+  conversationId: string;
+  conversationKind: ChatKind;
+  conversationName: string | null;
+  reporterName: string;
+  reporterRole: ChatRole | null;
+  reportedName: string | null;
+  reportedRole: ChatRole | null;
+  messageCount: number;
+  closedByName: string | null;
+  closedAt: string | null;
+  messages: ReportedMessage[];
+}
+
+export async function fetchChatReports(
+  status: ChatReportStatus | null,
+  id: string | null = null,
+): Promise<ChatReport[]> {
+  const { data, error } = await supabase.rpc('chat_report_list', {
+    p_status: status ?? undefined,
+    p_id: id ?? undefined,
+  });
+  if (error) fail(error);
+  return (data ?? []).map((r) => ({
+    id: r.id,
+    status: r.status as ChatReportStatus,
+    createdAt: r.created_at,
+    conversationId: r.conversation_id,
+    conversationKind: r.conversation_kind as ChatKind,
+    conversationName: r.conversation_name,
+    reporterName: r.reporter_name,
+    reporterRole: asRole(r.reporter_role),
+    reportedName: r.reported_name,
+    reportedRole: asRole(r.reported_role),
+    messageCount: r.message_count,
+    closedByName: r.closed_by_name,
+    closedAt: r.closed_at,
+    messages: Array.isArray(r.messages) ? (r.messages as unknown as ReportedMessage[]) : [],
+  }));
+}
+
+export async function fetchChatReport(id: string): Promise<ChatReport | null> {
+  const rows = await fetchChatReports(null, id);
+  return rows[0] ?? null;
+}
+
+export async function setReportClosed(id: string, closed: boolean): Promise<void> {
+  const { error } = await supabase.rpc('chat_set_report_status', {
+    p_report: id,
+    p_closed: closed,
+  });
+  if (error) fail(error);
+}

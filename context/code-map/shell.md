@@ -261,13 +261,13 @@ One menu entry: a bottom-bar tab on phones, a side-nav row on wide screens.
 
 ### src/features/shell/navConfig.ts
 
-[src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) · 272 lines
+[src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) · 276 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
-| `lucide-react-native` | `ArrowUpRight`, `PhoneCall`, `BarChart3`, `BookOpen`, `Building2`, `CalendarCheck`, `CalendarDays`, `CalendarOff`, `ClipboardCheck`, `FileCheck2`, `FolderOpen`, `GraduationCap`, `History`, `House`, `IndianRupee`, `LayoutDashboard`, `LifeBuoy`, `Layers`, `Megaphone`, `Menu as MenuIcon`, `MessagesSquare`, `Repeat`, `Settings2`, `ShieldCheck`, `User`, `UserRound`, `Users`, `Wallet`, `LucideIcon` |
+| `lucide-react-native` | `ArrowUpRight`, `PhoneCall`, `BarChart3`, `BookOpen`, `Building2`, `CalendarCheck`, `CalendarDays`, `CalendarOff`, `ClipboardCheck`, `FileCheck2`, `FolderOpen`, `GraduationCap`, `History`, `House`, `IndianRupee`, `LayoutDashboard`, `LifeBuoy`, `MessageSquareWarning`, `Layers`, `Megaphone`, `Menu as MenuIcon`, `MessagesSquare`, `Repeat`, `Settings2`, `ShieldCheck`, `User`, `UserRound`, `Users`, `Wallet`, `LucideIcon` |
 | `../../../clients/types` (types) | `FeatureName` |
 | [src/features/auth/roleHome.ts](../../src/features/auth/roleHome.ts) (types) | `RoleSection` |
 | [src/lib/clientConfig.ts](../../src/lib/clientConfig.ts) | `isFeatureEnabled` |
@@ -275,12 +275,12 @@ One menu entry: a bottom-bar tab on phones, a side-nav row on wide screens.
 
 **Exports**
 
-#### `NavLabel` — type · [line 42](../../src/features/shell/navConfig.ts#L42)
+#### `NavLabel` — type · [line 43](../../src/features/shell/navConfig.ts#L43)
 
 - **Type:** `NavLabel`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `NavItem` — interface · [line 79](../../src/features/shell/navConfig.ts#L79)
+#### `NavItem` — interface · [line 81](../../src/features/shell/navConfig.ts#L81)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -301,7 +301,7 @@ One menu entry: a bottom-bar tab on phones, a side-nav row on wide screens.
   - [src/features/shell/OverflowList.tsx](../../src/features/shell/OverflowList.tsx) lines [10](../../src/features/shell/OverflowList.tsx#L10)
   - [src/features/shell/SideNav.tsx](../../src/features/shell/SideNav.tsx) lines [26](../../src/features/shell/SideNav.tsx#L26)
 
-#### `MORE_ITEM` — constant · [line 199](../../src/features/shell/navConfig.ts#L199)
+#### `MORE_ITEM` — constant · [line 203](../../src/features/shell/navConfig.ts#L203)
 
 Staff phones get a "More" tab listing the items that are not tabs.
 
@@ -310,7 +310,7 @@ Staff phones get a "More" tab listing the items that are not tabs.
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [46](../../src/features/shell/AppShell.tsx#L46)
   - [src/features/shell/BottomTabBar.tsx](../../src/features/shell/BottomTabBar.tsx) lines [25](../../src/features/shell/BottomTabBar.tsx#L25)
 
-#### `PROFILE_ITEMS` — constant · [line 202](../../src/features/shell/navConfig.ts#L202)
+#### `PROFILE_ITEMS` — constant · [line 206](../../src/features/shell/navConfig.ts#L206)
 
 My profile: a page of every section, opened from the avatar menu and Me, not a menu item.
 
@@ -318,7 +318,7 @@ My profile: a page of every section, opened from the avatar menu and Me, not a m
 - **Used in** 1 file, 1 place:
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [46](../../src/features/shell/AppShell.tsx#L46)
 
-#### `SECTION_ROUTES` — constant · [line 209](../../src/features/shell/navConfig.ts#L209)
+#### `SECTION_ROUTES` — constant · [line 213](../../src/features/shell/navConfig.ts#L213)
 
 Every route a section's navigator knows about (filtered menus come from navItemsFor).
 
@@ -326,7 +326,7 @@ Every route a section's navigator knows about (filtered menus come from navItems
 - **Used in** 1 file, 2 places:
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [49](../../src/features/shell/AppShell.tsx#L49), [65](../../src/features/shell/AppShell.tsx#L65)
 
-#### `navItemsFor` — function · [line 219](../../src/features/shell/navConfig.ts#L219)
+#### `navItemsFor` — function · [line 223](../../src/features/shell/navConfig.ts#L223)
 
 The menu items this person may see, in menu order. `keep` names items shown even though their feature is off (Leave requests while some wait).
 
@@ -341,7 +341,7 @@ The menu items this person may see, in menu order. `keep` names items shown even
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [45](../../src/features/shell/AppShell.tsx#L45)
   - [src/features/shell/MoreScreen.tsx](../../src/features/shell/MoreScreen.tsx) lines [32](../../src/features/shell/MoreScreen.tsx#L32), [49](../../src/features/shell/MoreScreen.tsx#L49)
 
-#### `phoneTabsFor` — function · [line 248](../../src/features/shell/navConfig.ts#L248)
+#### `phoneTabsFor` — function · [line 252](../../src/features/shell/navConfig.ts#L252)
 
 Items for the phone bottom bar: the tabs, plus "More" for staff.
 
@@ -354,7 +354,7 @@ Items for the phone bottom bar: the tabs, plus "More" for staff.
 - **Used in** 1 file, 1 place:
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [89](../../src/features/shell/AppShell.tsx#L89)
 
-#### `overflowItems` — function · [line 262](../../src/features/shell/navConfig.ts#L262)
+#### `overflowItems` — function · [line 266](../../src/features/shell/navConfig.ts#L266)
 
 Items reached through More (staff phones) or Me (teacher phones).
 
@@ -367,7 +367,7 @@ Items reached through More (staff phones) or Me (teacher phones).
 - **Used in** 1 file, 2 places:
   - [src/features/shell/MoreScreen.tsx](../../src/features/shell/MoreScreen.tsx) lines [32](../../src/features/shell/MoreScreen.tsx#L32), [49](../../src/features/shell/MoreScreen.tsx#L49)
 
-#### `activeItem` — function · [line 267](../../src/features/shell/navConfig.ts#L267)
+#### `activeItem` — function · [line 271](../../src/features/shell/navConfig.ts#L271)
 
 The item whose page is showing, by longest matching href.
 

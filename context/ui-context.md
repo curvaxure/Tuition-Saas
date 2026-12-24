@@ -406,7 +406,7 @@ app/
     leave-requests/...  fees/...  content/...  announcements/...
     setup/...                 classes, batches, rooms, subjects
     enquiries/... (P2)  exams/... (P2)  promotion/... (P2)  reports/... (P2)
-    audit-log.tsx  problems.tsx
+    audit-log.tsx  problems.tsx  chat.tsx  chat-reports/... (M4)
     super/                    SuperAdmin only (guarded)
       branches/...  admins/...  transfers/...  years/...  boards/...
       consent-requests/...  backups.tsx (P3)
@@ -777,6 +777,14 @@ Announcements), each with a one-line explanation.
   admin" (group admins also get Add members and Rename; tap a member to
   remove) or groups in common, the danger list in red.
 - **Media** (`/chat/[id]/media`): segmented Media n · Links n · Docs n.
+- **Chat reports** (staff, More → Chat reports, `/staff/chat-reports`;
+  no canvas board, so it follows Problem reports): search with an
+  Open/Handled filter, cards (avatar, "Name reported a chat with …",
+  last copied message, time, status label). One report
+  (`/staff/chat-reports/[id]`, opened by the `chat_report` notification):
+  back, a card with reported by / chat with or group / when, the copied
+  messages (avatar, name, role tag, time, text), the note that it is a
+  copy, and Mark handled or Reopen.
 - **New group** (`/chat/new-group`; `/chat/[id]/add` to add members):
   who-you-can-add card, picked people strip, people by role with
   checkboxes (locked rows greyed), Next, then name and members, the

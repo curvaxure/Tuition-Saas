@@ -3,7 +3,7 @@
 -- admins, reports, files, push rows, other centres.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(80);
+select plan(87);
 
 -- A centre of its own (C) and another centre (X).
 insert into public.centres (id, code, name) values
@@ -320,7 +320,26 @@ select is((select count(*)::int from public.notifications where kind = 'chat_rep
   'the Centre head and the branch''s office staff are told');
 select is((select count(*)::int from public.notifications where kind = 'chat_report'
            and user_id = '14000000-0000-4000-8000-000000000003'), 0, 'office staff of another branch are not');
+select is((select data->>'screen' from public.notifications where kind = 'chat_report'
+           and user_id = '14000000-0000-4000-8000-000000000001' limit 1),
+  '/staff/chat-reports/' || (select id::text from public.chat_reports limit 1), 'the notification opens the report');
 set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"14000000-0000-4000-8000-000000000002","role":"authenticated"}', true);
+select ok((select jsonb_array_length(messages) from public.chat_report_list('open')) between 1 and 5,
+  'branch office staff see the report with the last messages');
+select set_config('request.jwt.claims', '{"sub":"14000000-0000-4000-8000-000000000003","role":"authenticated"}', true);
+select is((select count(*)::int from public.chat_report_list(null)) + (select count(*)::int from public.chat_reports), 0,
+  'office staff of another branch cannot see it');
+select throws_ok($$ select public.chat_set_report_status((select id from public.chat_report_list(null) limit 1), true) $$,
+  '42501', null, 'nor close it');
+select set_config('request.jwt.claims', '{"sub":"14000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+select lives_ok($$ select public.chat_set_report_status((select id from public.chat_report_list('open') limit 1), true) $$,
+  'the Centre head closes the report');
+select is((select count(*)::int from public.chat_report_list('open')) * 10
+          + (select count(*)::int from public.chat_report_list('closed') where closed_by_name = 'Anand Head'), 1,
+  'it moves to closed, with who closed it');
+select set_config('request.jwt.claims', '{"sub":"14000000-0000-4000-8000-000000000006","role":"authenticated"}', true);
+select is((select count(*)::int from public.chat_report_list(null)), 0, 'a student cannot list reports');
 
 select set_config('request.jwt.claims', '{"sub":"14000000-0000-4000-8000-000000000006","role":"authenticated"}', true);
 insert into t_ids select 'f1', id from public.begin_upload('chat', null, 'image/png', 1200, 'working.png');

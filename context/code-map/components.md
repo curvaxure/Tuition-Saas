@@ -191,10 +191,11 @@ Heading row of a list, with its "Add" button. `extra` (a compact Select, e.g. "A
 | `extra` | `ReactNode` | no |  |
 
 - **Returns:** `JSX.Element \| null`
-- **Used in** 15 files, 15 places:
+- **Used in** 16 files, 16 places:
   - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [100](../../src/features/accounts/AdminsScreen.tsx#L100)
   - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [67](../../src/features/accounts/StudentsScreen.tsx#L67)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [132](../../src/features/accounts/TeachersScreen.tsx#L132)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [70](../../src/features/chat/ChatReportsScreen.tsx#L70)
   - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [53](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L53)
   - [src/features/setup/BatchesSection.tsx](../../src/features/setup/BatchesSection.tsx) lines [76](../../src/features/setup/BatchesSection.tsx#L76)
   - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [32](../../src/features/setup/BranchesScreen.tsx#L32)
@@ -322,7 +323,7 @@ Skeleton while loading, error with retry, else the content.
 | `children` | `ReactNode` | yes |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 66 files, 178 places:
+- **Used in** 67 files, 182 places:
   - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [146](../../src/features/accounts/AdminsScreen.tsx#L146), [184](../../src/features/accounts/AdminsScreen.tsx#L184)
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [313](../../src/features/accounts/AdmitStudentScreen.tsx#L313), [323](../../src/features/accounts/AdmitStudentScreen.tsx#L323)
   - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [45](../../src/features/accounts/StudentProfileScreen.tsx#L45), [67](../../src/features/accounts/StudentProfileScreen.tsx#L67)
@@ -338,6 +339,7 @@ Skeleton while loading, error with retry, else the content.
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [86](../../src/features/attendance/StaffAttendanceScreen.tsx#L86), [151](../../src/features/attendance/StaffAttendanceScreen.tsx#L151)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [93](../../src/features/attendance/TeacherTodayScreen.tsx#L93), [112](../../src/features/attendance/TeacherTodayScreen.tsx#L112)
   - [src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) lines [98](../../src/features/audit/AuditLogScreen.tsx#L98), [128](../../src/features/audit/AuditLogScreen.tsx#L128)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [92](../../src/features/chat/ChatReportsScreen.tsx#L92), [115](../../src/features/chat/ChatReportsScreen.tsx#L115), [187](../../src/features/chat/ChatReportsScreen.tsx#L187), [289](../../src/features/chat/ChatReportsScreen.tsx#L289)
   - [src/features/content/ContentHomeScreen.tsx](../../src/features/content/ContentHomeScreen.tsx) lines [54](../../src/features/content/ContentHomeScreen.tsx#L54), [73](../../src/features/content/ContentHomeScreen.tsx#L73)
   - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [175](../../src/features/content/SubjectContentScreen.tsx#L175), [201](../../src/features/content/SubjectContentScreen.tsx#L201)
   - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [91](../../src/features/dashboard/DashboardScreen.tsx#L91), [106](../../src/features/dashboard/DashboardScreen.tsx#L106), [460](../../src/features/dashboard/DashboardScreen.tsx#L460), [499](../../src/features/dashboard/DashboardScreen.tsx#L499)
@@ -399,7 +401,7 @@ Page body for list-and-editor screens: scrolls, with the standard padding.
 | `children` | `ReactNode` | yes |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 42 files, 96 places:
+- **Used in** 43 files, 100 places:
   - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [98](../../src/features/accounts/AdminsScreen.tsx#L98), [186](../../src/features/accounts/AdminsScreen.tsx#L186)
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [93](../../src/features/accounts/AdmitStudentScreen.tsx#L93), [103](../../src/features/accounts/AdmitStudentScreen.tsx#L103)
   - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [36](../../src/features/accounts/StudentProfileScreen.tsx#L36), [69](../../src/features/accounts/StudentProfileScreen.tsx#L69)
@@ -411,6 +413,7 @@ Page body for list-and-editor screens: scrolls, with the standard padding.
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [54](../../src/features/attendance/StaffAttendanceScreen.tsx#L54), [153](../../src/features/attendance/StaffAttendanceScreen.tsx#L153)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [63](../../src/features/attendance/TeacherTodayScreen.tsx#L63), [123](../../src/features/attendance/TeacherTodayScreen.tsx#L123)
   - [src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) lines [60](../../src/features/audit/AuditLogScreen.tsx#L60), [129](../../src/features/audit/AuditLogScreen.tsx#L129)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [69](../../src/features/chat/ChatReportsScreen.tsx#L69), [118](../../src/features/chat/ChatReportsScreen.tsx#L118), [175](../../src/features/chat/ChatReportsScreen.tsx#L175), [292](../../src/features/chat/ChatReportsScreen.tsx#L292)
   - [src/features/content/ContentHomeScreen.tsx](../../src/features/content/ContentHomeScreen.tsx) lines [46](../../src/features/content/ContentHomeScreen.tsx#L46), [75](../../src/features/content/ContentHomeScreen.tsx#L75)
   - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [88](../../src/features/content/SubjectContentScreen.tsx#L88), [203](../../src/features/content/SubjectContentScreen.tsx#L203)
   - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [77](../../src/features/dashboard/DashboardScreen.tsx#L77), [107](../../src/features/dashboard/DashboardScreen.tsx#L107)
@@ -643,11 +646,12 @@ Narrows a list: a button beside the page tabs or the search box that opens a men
 | `resting` | `T \| undefined` | no | The choice the list opens on, when it is not the first; not tinted. |
 
 - **Returns:** `JSX.Element`
-- **Used in** 11 files, 11 places:
+- **Used in** 12 files, 12 places:
   - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [55](../../src/features/accounts/AdminsScreen.tsx#L55)
   - [src/features/announcements/parts.tsx](../../src/features/announcements/parts.tsx) lines [153](../../src/features/announcements/parts.tsx#L153)
   - [src/features/assignments/AssignmentsTab.tsx](../../src/features/assignments/AssignmentsTab.tsx) lines [157](../../src/features/assignments/AssignmentsTab.tsx#L157)
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [117](../../src/features/attendance/StaffAttendanceScreen.tsx#L117)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [81](../../src/features/chat/ChatReportsScreen.tsx#L81)
   - [src/features/doubts/DoubtsTab.tsx](../../src/features/doubts/DoubtsTab.tsx) lines [213](../../src/features/doubts/DoubtsTab.tsx#L213)
   - [src/features/enquiries/EnquiriesScreen.tsx](../../src/features/enquiries/EnquiriesScreen.tsx) lines [94](../../src/features/enquiries/EnquiriesScreen.tsx#L94)
   - [src/features/fees/DuesTab.tsx](../../src/features/fees/DuesTab.tsx) lines [28](../../src/features/fees/DuesTab.tsx#L28)
@@ -897,13 +901,14 @@ The search box above a list (Unit 24 search pass): "Search" label, a hint saying
 | `filter` | `ReactNode` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 17 files, 17 places:
+- **Used in** 18 files, 18 places:
   - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [140](../../src/features/accounts/AdminsScreen.tsx#L140)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [191](../../src/features/accounts/TeachersScreen.tsx#L191)
   - [src/features/announcements/parts.tsx](../../src/features/announcements/parts.tsx) lines [147](../../src/features/announcements/parts.tsx#L147)
   - [src/features/assignments/AssignmentsTab.tsx](../../src/features/assignments/AssignmentsTab.tsx) lines [152](../../src/features/assignments/AssignmentsTab.tsx#L152)
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [112](../../src/features/attendance/StaffAttendanceScreen.tsx#L112)
   - [src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) lines [97](../../src/features/audit/AuditLogScreen.tsx#L97)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [76](../../src/features/chat/ChatReportsScreen.tsx#L76)
   - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [181](../../src/features/content/SubjectContentScreen.tsx#L181)
   - [src/features/doubts/DoubtsTab.tsx](../../src/features/doubts/DoubtsTab.tsx) lines [208](../../src/features/doubts/DoubtsTab.tsx#L208)
   - [src/features/enquiries/EnquiriesScreen.tsx](../../src/features/enquiries/EnquiriesScreen.tsx) lines [89](../../src/features/enquiries/EnquiriesScreen.tsx#L89)
@@ -1266,7 +1271,7 @@ primary: the main action (yellow, filled). secondary: other actions (blue tint).
 | `…` | `129 more from library types` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 82 files, 273 places:
+- **Used in** 83 files, 275 places:
   - [src/components/charts/TrendBarChart.tsx](../../src/components/charts/TrendBarChart.tsx) lines [68](../../src/components/charts/TrendBarChart.tsx#L68)
   - [src/components/editor.tsx](../../src/components/editor.tsx) lines [41](../../src/components/editor.tsx#L41), [81](../../src/components/editor.tsx#L81), [87](../../src/components/editor.tsx#L87)
   - [src/components/files/FileUploader.tsx](../../src/components/files/FileUploader.tsx) lines [89](../../src/components/files/FileUploader.tsx#L89), [109](../../src/components/files/FileUploader.tsx#L109)
@@ -1295,6 +1300,7 @@ primary: the main action (yellow, filled). secondary: other actions (blue tint).
   - [src/features/auth/ResetPasswordScreen.tsx](../../src/features/auth/ResetPasswordScreen.tsx) lines [68](../../src/features/auth/ResetPasswordScreen.tsx#L68), [74](../../src/features/auth/ResetPasswordScreen.tsx#L74)
   - [src/features/auth/SignInScreen.tsx](../../src/features/auth/SignInScreen.tsx) lines [253](../../src/features/auth/SignInScreen.tsx#L253), [262](../../src/features/auth/SignInScreen.tsx#L262)
   - [src/features/chat/ChatInfoScreen.tsx](../../src/features/chat/ChatInfoScreen.tsx) lines [368](../../src/features/chat/ChatInfoScreen.tsx#L368)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [177](../../src/features/chat/ChatReportsScreen.tsx#L177), [263](../../src/features/chat/ChatReportsScreen.tsx#L263)
   - [src/features/chat/Composer.tsx](../../src/features/chat/Composer.tsx) lines [173](../../src/features/chat/Composer.tsx#L173)
   - [src/features/chat/ConfirmSheet.tsx](../../src/features/chat/ConfirmSheet.tsx) lines [35](../../src/features/chat/ConfirmSheet.tsx#L35), [42](../../src/features/chat/ConfirmSheet.tsx#L42)
   - [src/features/chat/ConversationView.tsx](../../src/features/chat/ConversationView.tsx) lines [335](../../src/features/chat/ConversationView.tsx#L335)
@@ -1386,7 +1392,7 @@ White card on the white page, separated by a hairline border, no shadow.
 | `…` | `115 more from library types` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 70 files, 289 places:
+- **Used in** 71 files, 295 places:
   - [src/components/charts/StatCard.tsx](../../src/components/charts/StatCard.tsx) lines [32](../../src/components/charts/StatCard.tsx#L32), [53](../../src/components/charts/StatCard.tsx#L53)
   - [src/components/editor.tsx](../../src/components/editor.tsx) lines [72](../../src/components/editor.tsx#L72), [89](../../src/components/editor.tsx#L89)
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [5](../../src/components/ui/index.ts#L5)
@@ -1407,6 +1413,7 @@ White card on the white page, separated by a hairline border, no shadow.
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [95](../../src/features/attendance/StaffAttendanceScreen.tsx#L95), [111](../../src/features/attendance/StaffAttendanceScreen.tsx#L111), [131](../../src/features/attendance/StaffAttendanceScreen.tsx#L131), [147](../../src/features/attendance/StaffAttendanceScreen.tsx#L147)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [170](../../src/features/attendance/TeacherTodayScreen.tsx#L170), [200](../../src/features/attendance/TeacherTodayScreen.tsx#L200)
   - [src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) lines [110](../../src/features/audit/AuditLogScreen.tsx#L110), [114](../../src/features/audit/AuditLogScreen.tsx#L114)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [133](../../src/features/chat/ChatReportsScreen.tsx#L133), [156](../../src/features/chat/ChatReportsScreen.tsx#L156), [196](../../src/features/chat/ChatReportsScreen.tsx#L196), [238](../../src/features/chat/ChatReportsScreen.tsx#L238), [251](../../src/features/chat/ChatReportsScreen.tsx#L251), [255](../../src/features/chat/ChatReportsScreen.tsx#L255)
   - [src/features/chat/RequestsSheet.tsx](../../src/features/chat/RequestsSheet.tsx) lines [73](../../src/features/chat/RequestsSheet.tsx#L73), [105](../../src/features/chat/RequestsSheet.tsx#L105), [123](../../src/features/chat/RequestsSheet.tsx#L123), [157](../../src/features/chat/RequestsSheet.tsx#L157)
   - [src/features/content/ClassNoteCard.tsx](../../src/features/content/ClassNoteCard.tsx) lines [48](../../src/features/content/ClassNoteCard.tsx#L48), [70](../../src/features/content/ClassNoteCard.tsx#L70)
   - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [232](../../src/features/content/SubjectContentScreen.tsx#L232), [265](../../src/features/content/SubjectContentScreen.tsx#L265), [280](../../src/features/content/SubjectContentScreen.tsx#L280), [314](../../src/features/content/SubjectContentScreen.tsx#L314), [331](../../src/features/content/SubjectContentScreen.tsx#L331), [352](../../src/features/content/SubjectContentScreen.tsx#L352)
@@ -1624,7 +1631,7 @@ Icon + one line + one clear action. No illustrations.
 | `className` | `string \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 52 files, 74 places:
+- **Used in** 53 files, 76 places:
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [9](../../src/components/ui/index.ts#L9)
   - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [179](../../src/features/accounts/AdminsScreen.tsx#L179)
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [98](../../src/features/accounts/AdmitStudentScreen.tsx#L98)
@@ -1638,6 +1645,7 @@ Icon + one line + one clear action. No illustrations.
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [92](../../src/features/attendance/StaffAttendanceScreen.tsx#L92), [129](../../src/features/attendance/StaffAttendanceScreen.tsx#L129)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [100](../../src/features/attendance/TeacherTodayScreen.tsx#L100)
   - [src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) lines [104](../../src/features/audit/AuditLogScreen.tsx#L104), [108](../../src/features/audit/AuditLogScreen.tsx#L108)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [98](../../src/features/chat/ChatReportsScreen.tsx#L98), [193](../../src/features/chat/ChatReportsScreen.tsx#L193)
   - [src/features/content/ContentHomeScreen.tsx](../../src/features/content/ContentHomeScreen.tsx) lines [52](../../src/features/content/ContentHomeScreen.tsx#L52), [60](../../src/features/content/ContentHomeScreen.tsx#L60)
   - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [184](../../src/features/content/SubjectContentScreen.tsx#L184), [230](../../src/features/content/SubjectContentScreen.tsx#L230), [278](../../src/features/content/SubjectContentScreen.tsx#L278), [327](../../src/features/content/SubjectContentScreen.tsx#L327)
   - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [466](../../src/features/dashboard/DashboardScreen.tsx#L466)
@@ -2595,7 +2603,7 @@ Style B: icon + coloured word, no background. The only way to show a status.
 | `label` | `string \| undefined` | no | Overrides the word, e.g. "Graded 18/20"; colour and icon still come from status. |
 
 - **Returns:** `JSX.Element`
-- **Used in** 27 files, 79 places:
+- **Used in** 28 files, 83 places:
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [22](../../src/components/ui/index.ts#L22)
   - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [36](../../src/features/accounts/AdminsScreen.tsx#L36)
   - [src/features/announcements/parts.tsx](../../src/features/announcements/parts.tsx) lines [40](../../src/features/announcements/parts.tsx#L40), [42](../../src/features/announcements/parts.tsx#L42), [45](../../src/features/announcements/parts.tsx#L45), [53](../../src/features/announcements/parts.tsx#L53), [55](../../src/features/announcements/parts.tsx#L55)
@@ -2605,6 +2613,7 @@ Style B: icon + coloured word, no background. The only way to show a status.
   - [src/features/attendance/MyAttendanceScreen.tsx](../../src/features/attendance/MyAttendanceScreen.tsx) lines [160](../../src/features/attendance/MyAttendanceScreen.tsx#L160), [162](../../src/features/attendance/MyAttendanceScreen.tsx#L162)
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [159](../../src/features/attendance/StaffAttendanceScreen.tsx#L159), [160](../../src/features/attendance/StaffAttendanceScreen.tsx#L160), [163](../../src/features/attendance/StaffAttendanceScreen.tsx#L163), [174](../../src/features/attendance/StaffAttendanceScreen.tsx#L174), [175](../../src/features/attendance/StaffAttendanceScreen.tsx#L175)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [150](../../src/features/attendance/TeacherTodayScreen.tsx#L150), [152](../../src/features/attendance/TeacherTodayScreen.tsx#L152), [154](../../src/features/attendance/TeacherTodayScreen.tsx#L154), [156](../../src/features/attendance/TeacherTodayScreen.tsx#L156), [161](../../src/features/attendance/TeacherTodayScreen.tsx#L161), [163](../../src/features/attendance/TeacherTodayScreen.tsx#L163)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [151](../../src/features/chat/ChatReportsScreen.tsx#L151), [153](../../src/features/chat/ChatReportsScreen.tsx#L153), [202](../../src/features/chat/ChatReportsScreen.tsx#L202), [204](../../src/features/chat/ChatReportsScreen.tsx#L204)
   - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [358](../../src/features/dashboard/DashboardScreen.tsx#L358), [478](../../src/features/dashboard/DashboardScreen.tsx#L478), [486](../../src/features/dashboard/DashboardScreen.tsx#L486), [488](../../src/features/dashboard/DashboardScreen.tsx#L488)
   - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [110](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L110)
   - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [109](../../src/features/dataRequests/MyDataScreen.tsx#L109)
@@ -2797,7 +2806,7 @@ An on/off row: label (and description) with a track on the right. On is a yellow
 | `…` | `75 more from library types` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 132 files, 1190 places:
+- **Used in** 133 files, 1218 places:
   - [src/components/SubjectArt.tsx](../../src/components/SubjectArt.tsx) lines [170](../../src/components/SubjectArt.tsx#L170), [172](../../src/components/SubjectArt.tsx#L172)
   - [src/components/charts/StatCard.tsx](../../src/components/charts/StatCard.tsx) lines [33](../../src/components/charts/StatCard.tsx#L33), [35](../../src/components/charts/StatCard.tsx#L35), [36](../../src/components/charts/StatCard.tsx#L36), [38](../../src/components/charts/StatCard.tsx#L38), [40](../../src/components/charts/StatCard.tsx#L40), [45](../../src/components/charts/StatCard.tsx#L45), [48](../../src/components/charts/StatCard.tsx#L48), [50](../../src/components/charts/StatCard.tsx#L50)
   - [src/components/charts/TrendBarChart.tsx](../../src/components/charts/TrendBarChart.tsx) lines [67](../../src/components/charts/TrendBarChart.tsx#L67), [82](../../src/components/charts/TrendBarChart.tsx#L82), [83](../../src/components/charts/TrendBarChart.tsx#L83), [89](../../src/components/charts/TrendBarChart.tsx#L89), [93](../../src/components/charts/TrendBarChart.tsx#L93), [142](../../src/components/charts/TrendBarChart.tsx#L142), [144](../../src/components/charts/TrendBarChart.tsx#L144), [153](../../src/components/charts/TrendBarChart.tsx#L153), [161](../../src/components/charts/TrendBarChart.tsx#L161)
@@ -2857,6 +2866,7 @@ An on/off row: label (and description) with a track on the right. On is a yellow
   - [src/features/chat/ChatListPane.tsx](../../src/features/chat/ChatListPane.tsx) lines [79](../../src/features/chat/ChatListPane.tsx#L79), [81](../../src/features/chat/ChatListPane.tsx#L81), [82](../../src/features/chat/ChatListPane.tsx#L82), [84](../../src/features/chat/ChatListPane.tsx#L84), [157](../../src/features/chat/ChatListPane.tsx#L157), [159](../../src/features/chat/ChatListPane.tsx#L159), [170](../../src/features/chat/ChatListPane.tsx#L170), [172](../../src/features/chat/ChatListPane.tsx#L172), [202](../../src/features/chat/ChatListPane.tsx#L202), [204](../../src/features/chat/ChatListPane.tsx#L204), [205](../../src/features/chat/ChatListPane.tsx#L205), [211](../../src/features/chat/ChatListPane.tsx#L211), [212](../../src/features/chat/ChatListPane.tsx#L212), [217](../../src/features/chat/ChatListPane.tsx#L217)
   - [src/features/chat/ChatMediaScreen.tsx](../../src/features/chat/ChatMediaScreen.tsx) lines [60](../../src/features/chat/ChatMediaScreen.tsx#L60), [62](../../src/features/chat/ChatMediaScreen.tsx#L62), [63](../../src/features/chat/ChatMediaScreen.tsx#L63), [65](../../src/features/chat/ChatMediaScreen.tsx#L65), [81](../../src/features/chat/ChatMediaScreen.tsx#L81), [83](../../src/features/chat/ChatMediaScreen.tsx#L83), [92](../../src/features/chat/ChatMediaScreen.tsx#L92), [94](../../src/features/chat/ChatMediaScreen.tsx#L94), [132](../../src/features/chat/ChatMediaScreen.tsx#L132), [134](../../src/features/chat/ChatMediaScreen.tsx#L134), [135](../../src/features/chat/ChatMediaScreen.tsx#L135), [141](../../src/features/chat/ChatMediaScreen.tsx#L141), [142](../../src/features/chat/ChatMediaScreen.tsx#L142), [144](../../src/features/chat/ChatMediaScreen.tsx#L144)
   - [src/features/chat/ChatMenu.tsx](../../src/features/chat/ChatMenu.tsx) lines [103](../../src/features/chat/ChatMenu.tsx#L103)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [72](../../src/features/chat/ChatReportsScreen.tsx#L72), [75](../../src/features/chat/ChatReportsScreen.tsx#L75), [140](../../src/features/chat/ChatReportsScreen.tsx#L140), [142](../../src/features/chat/ChatReportsScreen.tsx#L142), [143](../../src/features/chat/ChatReportsScreen.tsx#L143), [145](../../src/features/chat/ChatReportsScreen.tsx#L145), [146](../../src/features/chat/ChatReportsScreen.tsx#L146), [148](../../src/features/chat/ChatReportsScreen.tsx#L148), [185](../../src/features/chat/ChatReportsScreen.tsx#L185), [198](../../src/features/chat/ChatReportsScreen.tsx#L198), [200](../../src/features/chat/ChatReportsScreen.tsx#L200), [208](../../src/features/chat/ChatReportsScreen.tsx#L208), [216](../../src/features/chat/ChatReportsScreen.tsx#L216), [220](../../src/features/chat/ChatReportsScreen.tsx#L220), [228](../../src/features/chat/ChatReportsScreen.tsx#L228), [231](../../src/features/chat/ChatReportsScreen.tsx#L231), [236](../../src/features/chat/ChatReportsScreen.tsx#L236), [241](../../src/features/chat/ChatReportsScreen.tsx#L241), [247](../../src/features/chat/ChatReportsScreen.tsx#L247), [249](../../src/features/chat/ChatReportsScreen.tsx#L249), [257](../../src/features/chat/ChatReportsScreen.tsx#L257), [259](../../src/features/chat/ChatReportsScreen.tsx#L259), [299](../../src/features/chat/ChatReportsScreen.tsx#L299), [301](../../src/features/chat/ChatReportsScreen.tsx#L301), [315](../../src/features/chat/ChatReportsScreen.tsx#L315), [320](../../src/features/chat/ChatReportsScreen.tsx#L320), [322](../../src/features/chat/ChatReportsScreen.tsx#L322), [324](../../src/features/chat/ChatReportsScreen.tsx#L324)
   - [src/features/chat/ChatRow.tsx](../../src/features/chat/ChatRow.tsx) lines [61](../../src/features/chat/ChatRow.tsx#L61), [63](../../src/features/chat/ChatRow.tsx#L63), [70](../../src/features/chat/ChatRow.tsx#L70), [75](../../src/features/chat/ChatRow.tsx#L75), [78](../../src/features/chat/ChatRow.tsx#L78), [80](../../src/features/chat/ChatRow.tsx#L80), [91](../../src/features/chat/ChatRow.tsx#L91), [93](../../src/features/chat/ChatRow.tsx#L93)
   - [src/features/chat/ChatSearch.tsx](../../src/features/chat/ChatSearch.tsx) lines [70](../../src/features/chat/ChatSearch.tsx#L70), [72](../../src/features/chat/ChatSearch.tsx#L72)
   - [src/features/chat/ChatSheet.tsx](../../src/features/chat/ChatSheet.tsx) lines [58](../../src/features/chat/ChatSheet.tsx#L58), [60](../../src/features/chat/ChatSheet.tsx#L60), [62](../../src/features/chat/ChatSheet.tsx#L62), [64](../../src/features/chat/ChatSheet.tsx#L64)
@@ -3104,7 +3114,7 @@ One toast at a time, floating near the bottom, hidden after 3 seconds.
 
 - **Parameters:** none
 - **Returns:** `ToastApi`
-- **Used in** 69 files, 100 places:
+- **Used in** 70 files, 101 places:
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [28](../../src/components/ui/index.ts#L28)
   - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [199](../../src/features/accounts/AdminsScreen.tsx#L199), [277](../../src/features/accounts/AdminsScreen.tsx#L277)
   - [src/features/accounts/PersonActions.tsx](../../src/features/accounts/PersonActions.tsx) lines [41](../../src/features/accounts/PersonActions.tsx#L41), [150](../../src/features/accounts/PersonActions.tsx#L150)
@@ -3119,6 +3129,7 @@ One toast at a time, floating near the bottom, hidden after 3 seconds.
   - [src/features/auth/ChangePasswordScreen.tsx](../../src/features/auth/ChangePasswordScreen.tsx) lines [28](../../src/features/auth/ChangePasswordScreen.tsx#L28)
   - [src/features/auth/SignInScreen.tsx](../../src/features/auth/SignInScreen.tsx) lines [151](../../src/features/auth/SignInScreen.tsx#L151)
   - [src/features/chat/ChatInfoScreen.tsx](../../src/features/chat/ChatInfoScreen.tsx) lines [67](../../src/features/chat/ChatInfoScreen.tsx#L67)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [168](../../src/features/chat/ChatReportsScreen.tsx#L168)
   - [src/features/chat/Composer.tsx](../../src/features/chat/Composer.tsx) lines [28](../../src/features/chat/Composer.tsx#L28)
   - [src/features/chat/ConversationView.tsx](../../src/features/chat/ConversationView.tsx) lines [58](../../src/features/chat/ConversationView.tsx#L58)
   - [src/features/chat/NewChatSheet.tsx](../../src/features/chat/NewChatSheet.tsx) lines [29](../../src/features/chat/NewChatSheet.tsx#L29)

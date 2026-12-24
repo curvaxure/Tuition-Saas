@@ -220,3 +220,38 @@ export function useDecideGroup() {
     },
   });
 }
+
+// --- Chat reports (staff) ---
+
+export const chatReportKeys = {
+  all: [...chatKeys.all, 'reports'] as const,
+  list: (status: api.ChatReportStatus) => [...chatReportKeys.all, 'list', status] as const,
+  one: (id: string) => [...chatReportKeys.all, 'one', id] as const,
+};
+
+export function useChatReports(status: api.ChatReportStatus, enabled = true) {
+  return useQuery({
+    queryKey: chatReportKeys.list(status),
+    queryFn: () => api.fetchChatReports(status),
+    enabled,
+  });
+}
+
+export function useChatReport(id: string, enabled = true) {
+  return useQuery({
+    queryKey: chatReportKeys.one(id),
+    queryFn: () => api.fetchChatReport(id),
+    enabled,
+  });
+}
+
+export function useSetReportClosed() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { id: string; closed: boolean }) =>
+      api.setReportClosed(input.id, input.closed),
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: chatReportKeys.all });
+    },
+  });
+}

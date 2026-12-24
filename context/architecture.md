@@ -584,7 +584,9 @@ Spec: `context/specs/M4-chat.md`. Migration `20261224150100_chat.sql`.
   left, last read, cleared, hidden, pin, favourite, mute, block),
   `chat_messages` (text, image, file, link, system; never updated; one
   message per file; `client_id` makes sends idempotent),
-  `chat_reports` (copy of the last 5 messages), `chat_push_outbox`.
+  `chat_reports` (copy of the last 5 messages, the reporter's branches,
+  open or handled; read by the Centre head and those branches' office
+  staff through `chat_can_review`), `chat_push_outbox`.
 - All reads and writes go through `chat_*` SECURITY DEFINER functions
   (owned by `app_definer`, so the centre policy applies); members may
   also select their rows directly. Who may message whom is one function,

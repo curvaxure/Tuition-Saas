@@ -74,7 +74,7 @@ Narrows app.config.ts `extra` to ClientExtra; throws if the build is misconfigur
 
 - **Returns:** `boolean`
 - **Used in** 3 files, 3 places:
-  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [226](../../src/features/shell/navConfig.ts#L226)
+  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [230](../../src/features/shell/navConfig.ts#L230)
   - [src/features/shell/useNavKeep.ts](../../src/features/shell/useNavKeep.ts) lines [15](../../src/features/shell/useNavKeep.ts#L15)
   - [src/lib/useFeature.ts](../../src/lib/useFeature.ts) lines [9](../../src/lib/useFeature.ts#L9)
 
@@ -303,9 +303,10 @@ Whole days from `from` to `to`, both included.
 | `now` | `Date` | no | default `new Date()` |
 
 - **Returns:** `string`
-- **Used in** 12 files, 15 places:
+- **Used in** 13 files, 18 places:
   - [src/features/announcements/parts.tsx](../../src/features/announcements/parts.tsx) lines [48](../../src/features/announcements/parts.tsx#L48), [84](../../src/features/announcements/parts.tsx#L84)
   - [src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) lines [161](../../src/features/audit/AuditLogScreen.tsx#L161)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [147](../../src/features/chat/ChatReportsScreen.tsx#L147), [228](../../src/features/chat/ChatReportsScreen.tsx#L228), [234](../../src/features/chat/ChatReportsScreen.tsx#L234)
   - [src/features/doubts/DoubtScreen.tsx](../../src/features/doubts/DoubtScreen.tsx) lines [192](../../src/features/doubts/DoubtScreen.tsx#L192), [266](../../src/features/doubts/DoubtScreen.tsx#L266)
   - [src/features/doubts/DoubtsTab.tsx](../../src/features/doubts/DoubtsTab.tsx) lines [249](../../src/features/doubts/DoubtsTab.tsx#L249)
   - [src/features/exams/ExamsScreen.tsx](../../src/features/exams/ExamsScreen.tsx) lines [768](../../src/features/exams/ExamsScreen.tsx#L768)
@@ -650,7 +651,7 @@ The AppError code for a database hint, if it names one (used for function answer
 | `error` | `unknown` | yes |  |
 
 - **Returns:** `AppError`
-- **Used in** 78 files, 144 places:
+- **Used in** 79 files, 145 places:
   - [src/components/files/FileUploader.tsx](../../src/components/files/FileUploader.tsx) lines [52](../../src/components/files/FileUploader.tsx#L52), [61](../../src/components/files/FileUploader.tsx#L61)
   - [src/components/files/FileViewer.tsx](../../src/components/files/FileViewer.tsx) lines [61](../../src/components/files/FileViewer.tsx#L61), [105](../../src/components/files/FileViewer.tsx#L105)
   - [src/components/formFields.tsx](../../src/components/formFields.tsx) lines [21](../../src/components/formFields.tsx#L21)
@@ -669,6 +670,7 @@ The AppError code for a database hint, if it names one (used for function answer
   - [src/features/auth/SignInScreen.tsx](../../src/features/auth/SignInScreen.tsx) lines [177](../../src/features/auth/SignInScreen.tsx#L177)
   - [src/features/chat/ChatInfoScreen.tsx](../../src/features/chat/ChatInfoScreen.tsx) lines [85](../../src/features/chat/ChatInfoScreen.tsx#L85), [96](../../src/features/chat/ChatInfoScreen.tsx#L96)
   - [src/features/chat/ChatListPane.tsx](../../src/features/chat/ChatListPane.tsx) lines [134](../../src/features/chat/ChatListPane.tsx#L134)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [281](../../src/features/chat/ChatReportsScreen.tsx#L281)
   - [src/features/chat/Composer.tsx](../../src/features/chat/Composer.tsx) lines [60](../../src/features/chat/Composer.tsx#L60)
   - [src/features/chat/ConversationView.tsx](../../src/features/chat/ConversationView.tsx) lines [126](../../src/features/chat/ConversationView.tsx#L126), [139](../../src/features/chat/ConversationView.tsx#L139)
   - [src/features/chat/NewChatSheet.tsx](../../src/features/chat/NewChatSheet.tsx) lines [49](../../src/features/chat/NewChatSheet.tsx#L49)
@@ -1020,13 +1022,14 @@ True when every word of `query` appears in at least one of `fields` (any order, 
 | `fields` | `readonly (string \| null \| undefined)[]` | yes |  |
 
 - **Returns:** `boolean`
-- **Used in** 17 files, 18 places:
+- **Used in** 18 files, 19 places:
   - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [88](../../src/features/accounts/AdminsScreen.tsx#L88)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [121](../../src/features/accounts/TeachersScreen.tsx#L121)
   - [src/features/announcements/parts.tsx](../../src/features/announcements/parts.tsx) lines [122](../../src/features/announcements/parts.tsx#L122)
   - [src/features/assignments/AssignmentsTab.tsx](../../src/features/assignments/AssignmentsTab.tsx) lines [123](../../src/features/assignments/AssignmentsTab.tsx#L123)
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [50](../../src/features/attendance/StaffAttendanceScreen.tsx#L50)
   - [src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) lines [57](../../src/features/audit/AuditLogScreen.tsx#L57)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [60](../../src/features/chat/ChatReportsScreen.tsx#L60)
   - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [78](../../src/features/content/SubjectContentScreen.tsx#L78)
   - [src/features/doubts/DoubtsTab.tsx](../../src/features/doubts/DoubtsTab.tsx) lines [165](../../src/features/doubts/DoubtsTab.tsx#L165)
   - [src/features/enquiries/EnquiriesScreen.tsx](../../src/features/enquiries/EnquiriesScreen.tsx) lines [56](../../src/features/enquiries/EnquiriesScreen.tsx#L56)
@@ -1479,7 +1482,7 @@ Follows the system setting unless a preference was set (Settings, Unit 06).
 
 - **Parameters:** none
 - **Returns:** `ThemeValue`
-- **Used in** 18 files, 19 places:
+- **Used in** 19 files, 20 places:
   - [src/components/charts/Sparkline.tsx](../../src/components/charts/Sparkline.tsx) lines [16](../../src/components/charts/Sparkline.tsx#L16)
   - [src/components/charts/TrendBarChart.tsx](../../src/components/charts/TrendBarChart.tsx) lines [51](../../src/components/charts/TrendBarChart.tsx#L51)
   - [src/components/ui/AppCalendar.tsx](../../src/components/ui/AppCalendar.tsx) lines [17](../../src/components/ui/AppCalendar.tsx#L17)
@@ -1492,6 +1495,7 @@ Follows the system setting unless a preference was set (Settings, Unit 06).
   - [src/features/auth/SignInScreen.tsx](../../src/features/auth/SignInScreen.tsx) lines [44](../../src/features/auth/SignInScreen.tsx#L44), [152](../../src/features/auth/SignInScreen.tsx#L152)
   - [src/features/chat/ChatAvatar.tsx](../../src/features/chat/ChatAvatar.tsx) lines [38](../../src/features/chat/ChatAvatar.tsx#L38)
   - [src/features/chat/ChatMenu.tsx](../../src/features/chat/ChatMenu.tsx) lines [38](../../src/features/chat/ChatMenu.tsx#L38)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [124](../../src/features/chat/ChatReportsScreen.tsx#L124)
   - [src/features/chat/ChatRow.tsx](../../src/features/chat/ChatRow.tsx) lines [27](../../src/features/chat/ChatRow.tsx#L27)
   - [src/features/chat/ChatSearch.tsx](../../src/features/chat/ChatSearch.tsx) lines [20](../../src/features/chat/ChatSearch.tsx#L20)
   - [src/features/chat/ChatSheet.tsx](../../src/features/chat/ChatSheet.tsx) lines [33](../../src/features/chat/ChatSheet.tsx#L33)
@@ -1556,7 +1560,7 @@ Base tokens for a scheme with the client's accent colours applied.
 
 ### src/types/database.types.ts
 
-[src/types/database.types.ts](../../src/types/database.types.ts) · 4763 lines
+[src/types/database.types.ts](../../src/types/database.types.ts) · 4774 lines
 
 **Exports**
 
@@ -1577,32 +1581,32 @@ Base tokens for a scheme with the client's accent colours applied.
   - [src/services/reportsApi.ts](../../src/services/reportsApi.ts) lines [29](../../src/services/reportsApi.ts#L29)
   - [src/services/supabaseClient.ts](../../src/services/supabaseClient.ts) lines [18](../../src/services/supabaseClient.ts#L18)
 
-#### `Tables` — type · [line 4655](../../src/types/database.types.ts#L4655)
+#### `Tables` — type · [line 4666](../../src/types/database.types.ts#L4666)
 
 - **Type:** `Tables<DefaultSchemaTableNameOrOptions, TableName>`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `TablesInsert` — type · [line 4680](../../src/types/database.types.ts#L4680)
+#### `TablesInsert` — type · [line 4691](../../src/types/database.types.ts#L4691)
 
 - **Type:** `TablesInsert<DefaultSchemaTableNameOrOptions, TableName>`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `TablesUpdate` — type · [line 4703](../../src/types/database.types.ts#L4703)
+#### `TablesUpdate` — type · [line 4714](../../src/types/database.types.ts#L4714)
 
 - **Type:** `TablesUpdate<DefaultSchemaTableNameOrOptions, TableName>`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `Enums` — type · [line 4726](../../src/types/database.types.ts#L4726)
+#### `Enums` — type · [line 4737](../../src/types/database.types.ts#L4737)
 
 - **Type:** `Enums<DefaultSchemaEnumNameOrOptions, EnumName>`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `CompositeTypes` — type · [line 4741](../../src/types/database.types.ts#L4741)
+#### `CompositeTypes` — type · [line 4752](../../src/types/database.types.ts#L4752)
 
 - **Type:** `CompositeTypes<PublicCompositeTypeNameOrOptions, CompositeTypeName>`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `Constants` — constant · [line 4756](../../src/types/database.types.ts#L4756)
+#### `Constants` — constant · [line 4767](../../src/types/database.types.ts#L4767)
 
 - **Type:** `{ readonly public: { readonly Enums: {}; }; }`
 - **Used in:** nowhere else (local, tests only, or used by the framework).

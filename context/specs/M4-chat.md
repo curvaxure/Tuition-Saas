@@ -80,8 +80,17 @@ design canvas (`design/canvas/ChatApp.dc.html` and the `Chat-*`,
 - **Report** (guardrail "any message can be reported"): the last 5
   messages are copied into `chat_reports`; the Centre head and the office
   staff of the reporter's branches get an inbox notification
-  (`chat_report`). Nobody in the chat is told. A review screen is not in
-  this unit (suggestion in the tracker).
+  (`chat_report`, it opens `/staff/chat-reports/<id>`). Nobody in the
+  chat is told. Each report keeps the reporter's branches then
+  (`branch_ids`) and is open or handled (`status`, `closed_by`,
+  `closed_at`).
+- **Chat reports screen** (staff, More → Chat reports): list with an
+  Open/Handled filter and search; one report shows who reported which
+  chat, when, the copied messages with names and roles, and Mark handled
+  or Reopen. The Centre head sees every report; office staff see reports
+  whose reporter was in one of their branches (`chat_can_review`).
+  Functions: `chat_report_list(status, id)`, `chat_set_report_status(id,
+  closed)`.
 - **Export:** the app builds a text file of the messages I can see
   (photos and documents as their names) and shares or downloads it.
 - **Realtime:** Supabase Broadcast from the database, one private topic
@@ -117,12 +126,14 @@ design canvas (`design/canvas/ChatApp.dc.html` and the `Chat-*`,
   pending group, file rules, rate limit); unread and read ticks; clear,
   delete and reappear; teacher group needs approval, approver rules,
   reject; group admin add/remove/rename, last admin leaves; report
-  notifies staff; push rows (muted, sender, blocked skipped); file
+  notifies staff and opens the report, branch staff see and close it,
+  other branches and students cannot; push rows (muted, sender, blocked skipped); file
   visibility; other centre sees nothing; realtime topic policy.
 - Jest: list filters and search, unread badge, conversation renders
   every message kind with ticks, composer sends and attaches, new chat
   sheet with locked rows, new group (approval note for teachers),
-  requests sheet approve/reject, info toggles and danger actions.
+  requests sheet approve/reject, info toggles and danger actions; chat
+  reports list, detail, mark handled and reopen.
 - Live check on web (phone width and desktop) as Centre head, office
   staff, teacher and student, light and dark, long names.
 - Phone, tablet, desktop widths; `npm run check` passes; code map rerun.
@@ -134,8 +145,10 @@ design canvas (`design/canvas/ChatApp.dc.html` and the `Chat-*`,
   file area `chat` (upload rule, key, `files_select` clause, the two
   `files` checks), push outbox with `claim_chat_push`,
   `finish_chat_push` and `kick_chat_push` (insert trigger, throttled,
-  plus a pg_cron job). Applied locally; pgTAP `75_chat` 80 checks pass and
-  the whole suite (1,328 checks in 58 files) passes.
+  plus a pg_cron job). Applied locally; pgTAP `75_chat` 87 checks pass and
+  the whole suite (1,335 checks in 58 files) passes, apart from the
+  three date checks in `28_late_fines_refunds` and `50_net_collections`
+  that fail on any branch after 18:30 UTC (UTC date against IST date).
 - `realtime.send` from a postgres-owned helper (`chat_broadcast`, listed
   in `internal.cross_centre_functions`) works on the local stack; a
   failure never blocks a send.
@@ -143,9 +156,9 @@ design canvas (`design/canvas/ChatApp.dc.html` and the `Chat-*`,
 - App: `src/services/chatApi.ts`, `watchChat` in `realtimeService.ts`,
   `src/features/chat/*`, routes `app/chat/*` and `app/{student,teacher,
   staff}/chat.tsx`, Chat phone tabs per the canvas, `ChatRealtimeBridge`
-  in the root layout. Jest: 14 chat tests pass.
-- Not done here: a review screen for reports, a tab badge (suggestions
-  in the tracker). Parents' screens wait for M3 (rules are in place).
+  in the root layout; staff Chat reports (`app/staff/chat-reports/*`,
+  More item). Jest: 19 chat tests pass.
+- Not done here: a tab badge (suggestion in the tracker). Parents' screens wait for M3 (rules are in place).
 - No browser could run in the build session, so the screens were not
   looked at by eye; the live check at three widths and in dark mode is
   still to do.

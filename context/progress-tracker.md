@@ -17,7 +17,9 @@ Update this file after every meaningful implementation change.
   Broadcast topics, chat file area, push outbox and sending in
   `dispatch-notifications`; Chat tab for every role, list, conversation,
   info, media, new group, add members, requests, menus and sheets; wide
-  split view. pgTAP `75_chat` (80 checks), Jest `features/chat` (14).
+  split view; staff Chat reports list and detail (More, and the report
+  notification opens it). pgTAP `75_chat` (87 checks), Jest
+  `features/chat` (19).
 - Decisions taken without the owner (owner: "take the recommended
   option"), open until confirmed: policies read from M5's `centre_policy()` with the roles doc defaults
   until M5 is merged; students may not start a chat
@@ -41,9 +43,10 @@ Update this file after every meaningful implementation change.
   'parents_message_parents' | 'parents_message_teachers')`.
 - Review fixes (2026-12-24): migration renamed `20261224150100_chat.sql`,
   pgTAP `75_chat`, spec `M4-chat.md`; policies from M5; M3 replaces
-  `chat_parent_children`, no later chat migration recreates it.
-- Suggestions (not built): a review screen for chat reports (they reach
-  staff as inbox notifications now), an unread badge on the Chat tab,
+  `chat_parent_children`, no later chat migration recreates it. Chat
+  reports screen added (list, detail with the copied messages, mark
+  handled/reopen), reached from the notification and from More.
+- Suggestions (not built): an unread badge on the Chat tab,
   delete for everyone, typing indicators, push on the web.
 - Not checked: no browser could run in the build session (the network
   blocks the Chromium download), so the screens were checked by Jest

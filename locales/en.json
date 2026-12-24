@@ -59,7 +59,8 @@
     "enquiries": "Enquiries",
     "promotion": "Promotion",
     "profile": "My profile",
-    "chat": "Chat"
+    "chat": "Chat",
+    "chatReports": "Chat reports"
   },
   "shell": {
     "back": "Back",
@@ -2673,5 +2674,34 @@
       "photo": "[Photo: {{name}}]",
       "document": "[Document: {{name}}]"
     }
+  },
+  "chatReports": {
+    "title": "Chat reports",
+    "intro": "Chats that students, teachers and staff reported. Read the last messages, deal with it, then mark it handled.",
+    "staffOnly": "Only the Centre head and office staff can see chat reports.",
+    "searchHint": "Search by name, group or message",
+    "show": "Show",
+    "open": "Open",
+    "closed": "Handled",
+    "noneOpen": "No open chat reports.",
+    "noneClosed": "No handled chat reports yet.",
+    "reportedChat": "{{name}} reported a chat with {{other}}",
+    "reportedGroup": "{{name}} reported the group {{group}}",
+    "someone": "Someone",
+    "noMessages": "No messages were copied.",
+    "back": "Chat reports",
+    "notFound": "This report is not there, or it is from another branch.",
+    "reporter": "Reported by",
+    "group": "Group",
+    "with": "Chat with",
+    "when": "When",
+    "closedBy": "Marked handled by {{name}}, {{when}}",
+    "lastMessages_one": "Last message before the report",
+    "lastMessages_other": "Last {{count}} messages before the report",
+    "snapshotNote": "This is a copy made when the chat was reported. Later changes in the chat do not show here.",
+    "markHandled": "Mark handled",
+    "reopen": "Reopen",
+    "closedToast": "Report marked handled",
+    "reopenedToast": "Report reopened"
   }
 }

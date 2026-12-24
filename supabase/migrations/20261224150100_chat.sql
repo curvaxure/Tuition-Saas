@@ -106,7 +106,13 @@ create table public.chat_reports (
   reported_user uuid references public.profiles (id) on delete set null,
   -- Copy of the last 5 messages the reporter could see.
   messages jsonb not null,
-  created_at timestamptz not null default now()
+  -- The reporter's branches then: office staff of these review it.
+  branch_ids uuid[] not null default '{}',
+  status text not null default 'open' check (status in ('open', 'closed')),
+  closed_by uuid references public.profiles (id) on delete set null,
+  closed_at timestamptz,
+  created_at timestamptz not null default now(),
+  constraint chat_reports_closed check ((status = 'closed') = (closed_at is not null))
 );
 
 comment on table public.chat_reports is
@@ -156,6 +162,21 @@ create trigger chat_conversations_audit after insert or update or delete on publ
 create trigger chat_reports_audit after insert or update or delete on public.chat_reports
   for each row execute function public.audit_row('id', 'none');
 
+-- Who reviews a chat report: the Centre head, and office staff of one of
+-- the reporter's branches.
+create or replace function public.chat_can_review(p_branches uuid[])
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce(
+    public.my_role() = 'super_admin'
+    or (public.my_role() = 'admin' and p_branches && public.my_branches()),
+    false);
+$$;
+
 -- Members read their chats; writes only through the functions.
 create policy chat_conversations_select on public.chat_conversations
   for select to authenticated using (
@@ -172,7 +193,7 @@ create policy chat_messages_select on public.chat_messages
               and (m.left_at is null or chat_messages.created_at <= m.left_at)));
 create policy chat_reports_select on public.chat_reports
   for select to authenticated using (
-    reported_by = public.current_user_id() or public.my_role() in ('super_admin', 'admin'));
+    reported_by = public.current_user_id() or public.chat_can_review(branch_ids));
 
 revoke all on table public.chat_conversations, public.chat_members, public.chat_messages,
   public.chat_reports, public.chat_push_outbox from anon, authenticated;
@@ -1219,8 +1240,8 @@ begin
     into snapshot
   from public.chat_messages_page(p_conversation, null, 5, array['text', 'image', 'file', 'link']) z;
 
-  insert into public.chat_reports (conversation_id, reported_by, reported_user, messages)
-  values (c.id, me, other, snapshot)
+  insert into public.chat_reports (conversation_id, reported_by, reported_user, messages, branch_ids)
+  values (c.id, me, other, snapshot, my_branches)
   returning id into new_id;
 
   select p.full_name into reporter from public.profiles p where p.id = me;
@@ -1236,9 +1257,69 @@ begin
       staff, 'chat_report', 'Chat reported',
       reporter || ' reported ' || case when c.kind = 'group' then 'the group ' || c.name else 'a chat' end
         || '. Open the report to see the last messages.',
-      jsonb_build_object('reportId', new_id, 'conversationId', c.id));
+      jsonb_build_object('reportId', new_id, 'screen', '/staff/chat-reports/' || new_id::text));
   end loop;
   return new_id;
+end;
+$$;
+
+-- Chat reports for the Centre head and office staff (list, one report,
+-- close or reopen).
+create or replace function public.chat_report_list(p_status text default null, p_id uuid default null)
+returns table (
+  id uuid,
+  status text,
+  created_at timestamptz,
+  conversation_id uuid,
+  conversation_kind text,
+  conversation_name text,
+  reporter_name text,
+  reporter_role text,
+  reported_name text,
+  reported_role text,
+  message_count integer,
+  closed_by_name text,
+  closed_at timestamptz,
+  messages jsonb
+)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select r.id, r.status, r.created_at, c.id, c.kind, c.name,
+         rp.full_name, rp.role, up.full_name, up.role,
+         jsonb_array_length(r.messages), cp.full_name, r.closed_at, r.messages
+  from public.chat_reports r
+  join public.chat_conversations c on c.id = r.conversation_id
+  join public.profiles rp on rp.id = r.reported_by
+  left join public.profiles up on up.id = r.reported_user
+  left join public.profiles cp on cp.id = r.closed_by
+  where public.chat_can_review(r.branch_ids)
+    and (p_status is null or r.status = p_status)
+    and (p_id is null or r.id = p_id)
+  order by r.created_at desc
+  limit 500;
+$$;
+
+create or replace function public.chat_set_report_status(p_report uuid, p_closed boolean)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  r public.chat_reports;
+begin
+  select * into r from public.chat_reports x where x.id = p_report;
+  if r.id is null or not public.chat_can_review(r.branch_ids) then
+    raise exception 'not allowed' using errcode = '42501', hint = 'chat_not_allowed';
+  end if;
+  update public.chat_reports
+     set status = case when p_closed then 'closed' else 'open' end,
+         closed_by = case when p_closed then public.current_user_id() end,
+         closed_at = case when p_closed then now() end
+   where id = p_report;
 end;
 $$;
 
@@ -1817,6 +1898,7 @@ revoke execute on function
   public.chat_pair_ok(uuid, uuid),
   public.chat_person_detail(uuid),
   public.chat_can_decide(uuid),
+  public.chat_can_review(uuid[]),
   public.chat_approvers(uuid),
   public.chat_my_membership(uuid),
   public.chat_member_ids(uuid),
@@ -1834,6 +1916,8 @@ revoke execute on function
   public.chat_people(text),
   public.chat_group_requests(),
   public.chat_my_abilities(),
+  public.chat_report_list(text, uuid),
+  public.chat_set_report_status(uuid, boolean),
   public.chat_open_direct(uuid),
   public.chat_send(uuid, text, text, uuid, text, uuid),
   public.chat_mark_read(uuid),
@@ -1861,6 +1945,8 @@ grant execute on function
   public.chat_people(text),
   public.chat_group_requests(),
   public.chat_my_abilities(),
+  public.chat_report_list(text, uuid),
+  public.chat_set_report_status(uuid, boolean),
   public.chat_open_direct(uuid),
   public.chat_send(uuid, text, text, uuid, text, uuid),
   public.chat_mark_read(uuid),
@@ -1875,7 +1961,9 @@ grant execute on function
   public.chat_add_members(uuid, uuid[]),
   public.chat_remove_member(uuid, uuid),
   public.chat_rename_group(uuid, text),
-  public.can_view_chat_file(uuid)
+  public.can_view_chat_file(uuid),
+  -- Used by the chat_reports policy.
+  public.chat_can_review(uuid[])
   to authenticated;
 
 revoke execute on function

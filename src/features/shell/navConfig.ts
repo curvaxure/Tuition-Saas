@@ -16,6 +16,7 @@ import {
   IndianRupee,
   LayoutDashboard,
   LifeBuoy,
+  MessageSquareWarning,
   Layers,
   Megaphone,
   Menu as MenuIcon,
@@ -74,7 +75,8 @@ export type NavLabel =
   | 'exams'
   | 'enquiries'
   | 'promotion'
-  | 'chat';
+  | 'chat'
+  | 'chatReports';
 
 export interface NavItem {
   /** Route name inside the section folder (file path without extension). */
@@ -192,6 +194,8 @@ const STAFF: NavItem[] = [
     icon: FileCheck2,
     permission: 'accounts',
   }),
+  // Chats people reported: the Centre head and the branch's office staff.
+  item('staff', 'chat-reports', { label: 'chatReports', icon: MessageSquareWarning }),
   item('staff', 'problems', { label: 'problems', icon: LifeBuoy, superAdminOnly: true }),
 ];
 

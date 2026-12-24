@@ -8,3 +8,4 @@ export {
   NewGroupRoute,
 } from './ChatRoutes';
 export { chatHomeHref } from './routes';
+export { ChatReportScreen, ChatReportsScreen } from './ChatReportsScreen';

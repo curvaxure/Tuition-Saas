@@ -775,14 +775,14 @@ isOneToOne: false
                   ]
                 },"chat_reports": {
                   Row: {
-                    "centre_id": string,"conversation_id": string,"created_at": string,"id": string,"messages": NonNullable<Json>,"reported_by": string,"reported_user": string | null
+                    "branch_ids": string[],"centre_id": string,"closed_at": string | null,"closed_by": string | null,"conversation_id": string,"created_at": string,"id": string,"messages": NonNullable<Json>,"reported_by": string,"reported_user": string | null,"status": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "centre_id"?: string,"conversation_id": string,"created_at"?: string,"id"?: string,"messages": NonNullable<Json>,"reported_by": string,"reported_user"?: string | null
+                    "branch_ids"?: string[],"centre_id"?: string,"closed_at"?: string | null,"closed_by"?: string | null,"conversation_id": string,"created_at"?: string,"id"?: string,"messages": NonNullable<Json>,"reported_by": string,"reported_user"?: string | null,"status"?: string
                   }
                   Update: {
-                    "centre_id"?: string,"conversation_id"?: string,"created_at"?: string,"id"?: string,"messages"?: NonNullable<Json>,"reported_by"?: string,"reported_user"?: string | null
+                    "branch_ids"?: string[],"centre_id"?: string,"closed_at"?: string | null,"closed_by"?: string | null,"conversation_id"?: string,"created_at"?: string,"id"?: string,"messages"?: NonNullable<Json>,"reported_by"?: string,"reported_user"?: string | null,"status"?: string
                   }
                   Relationships: [
                     {
@@ -3657,10 +3657,21 @@ isOneToOne: true
               "body": string,"created_at": string,"event": string,"file_id": string,"file_mime": string,"file_name": string,"file_size": number,"id": string,"kind": string,"link_url": string,"mine": boolean,"read_by_all": boolean,"sender_id": string,"sender_name": string,"sender_role": string,"target_name": string
             }[]
                            },
+"chat_report_list":
+{ Args: { "p_id"?: string; "p_status"?: string }; Returns: {
+              "closed_at": string | null,"closed_by_name": string | null,"conversation_id": string,"conversation_kind": string,"conversation_name": string | null,"created_at": string,"id": string,"message_count": number,"messages": NonNullable<Json>,"reported_name": string | null,"reported_role": string | null,"reporter_name": string,"reporter_role": string,"status": string
+            }[]
+                           },
+"chat_set_report_status":
+{ Args: { "p_closed": boolean; "p_report": string }; Returns: undefined
+                           },
 "chat_my_abilities":
 { Args: Record<PropertyKey, never>; Returns: {
               "can_approve": boolean,"can_create_group": boolean,"group_needs_approval": boolean
             }[]
+                           },
+"chat_can_review":
+{ Args: { "p_branches": string[] }; Returns: boolean
                            },
 "chat_my_membership":
 { Args: { "p_conversation": string }; Returns: {

@@ -626,7 +626,7 @@ Where the reset email's link lands (Unit 12): the one-time token signs the perso
 - **Used in** 3 files, 5 places:
   - [src/features/auth/RequireSection.tsx](../../src/features/auth/RequireSection.tsx) lines [19](../../src/features/auth/RequireSection.tsx#L19)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [33](../../src/features/shell/AppShell.tsx#L33)
-  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [97](../../src/features/shell/navConfig.ts#L97), [202](../../src/features/shell/navConfig.ts#L202), [209](../../src/features/shell/navConfig.ts#L209)
+  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [99](../../src/features/shell/navConfig.ts#L99), [206](../../src/features/shell/navConfig.ts#L206), [213](../../src/features/shell/navConfig.ts#L213)
 
 #### `sectionFor` — function · [line 6](../../src/features/auth/roleHome.ts#L6)
 
@@ -708,7 +708,7 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
 
 - **Parameters:** none
 - **Returns:** `SessionContextValue`
-- **Used in** 37 files, 38 places:
+- **Used in** 38 files, 39 places:
   - [app/(auth)/add-child.tsx](../../app/(auth)/add-child.tsx) lines [10](../../app/(auth)/add-child.tsx#L10)
   - [app/(auth)/forgot-password.tsx](../../app/(auth)/forgot-password.tsx) lines [7](../../app/(auth)/forgot-password.tsx#L7)
   - [app/(auth)/sign-in.tsx](../../app/(auth)/sign-in.tsx) lines [7](../../app/(auth)/sign-in.tsx#L7)
@@ -725,6 +725,7 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
   - [src/features/auth/RequireSection.tsx](../../src/features/auth/RequireSection.tsx) lines [22](../../src/features/auth/RequireSection.tsx#L22)
   - [src/features/auth/SignInScreen.tsx](../../src/features/auth/SignInScreen.tsx) lines [153](../../src/features/auth/SignInScreen.tsx#L153)
   - [src/features/chat/ChatRealtimeBridge.tsx](../../src/features/chat/ChatRealtimeBridge.tsx) lines [17](../../src/features/chat/ChatRealtimeBridge.tsx#L17)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [32](../../src/features/chat/ChatReportsScreen.tsx#L32)
   - [src/features/chat/useMe.ts](../../src/features/chat/useMe.ts) lines [6](../../src/features/chat/useMe.ts#L6)
   - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [38](../../src/features/dataRequests/MyDataScreen.tsx#L38)
   - [src/features/enquiries/queries.ts](../../src/features/enquiries/queries.ts) lines [16](../../src/features/enquiries/queries.ts#L16)
