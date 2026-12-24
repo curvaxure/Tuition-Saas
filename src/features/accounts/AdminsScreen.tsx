@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ShieldCheck } from 'lucide-react-native';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -197,7 +197,7 @@ function NewAdminEditor({
   const branches = useBranches();
   const error = useSaveError(create.error);
   const [levels, setLevels] = useState<StaffLevels>(() => presetLevels('frontDesk'));
-  const { control, handleSubmit, watch } = useForm<NewAdminForm>({
+  const { control, handleSubmit } = useForm<NewAdminForm>({
     resolver: zodResolver(newAdminSchema),
     defaultValues: {
       fullName: '',
@@ -210,6 +210,8 @@ function NewAdminEditor({
       permissions: [],
     },
   });
+
+  const fullName = useWatch({ control, name: 'fullName' });
 
   const onSave = handleSubmit(async (values) => {
     let result;
@@ -266,7 +268,7 @@ function NewAdminEditor({
       />
       <PersonInfoFields control={control} />
       <StaffLevelsGrid
-        name={watch('fullName').trim() || t('policies.staff.thisPerson')}
+        name={fullName.trim() || t('policies.staff.thisPerson')}
         value={levels}
         onChange={setLevels}
       />

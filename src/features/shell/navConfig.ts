@@ -1,5 +1,9 @@
 import {
   ArrowUpRight,
+  Headset,
+  MessageCircleQuestion,
+  Power,
+  SlidersHorizontal,
   PhoneCall,
   BarChart3,
   BookOpen,
@@ -72,7 +76,11 @@ export type NavLabel =
   | 'myPay'
   | 'exams'
   | 'enquiries'
-  | 'promotion';
+  | 'promotion'
+  | 'policies'
+  | 'supportAccess'
+  | 'contactSupport'
+  | 'closeCentre';
 
 export interface NavItem {
   /** Route name inside the section folder (file path without extension). */
@@ -186,6 +194,14 @@ const STAFF: NavItem[] = [
     permission: 'accounts',
   }),
   item('staff', 'problems', { label: 'problems', icon: LifeBuoy, superAdminOnly: true }),
+  item('staff', 'super/policies', {
+    label: 'policies',
+    icon: SlidersHorizontal,
+    superAdminOnly: true,
+  }),
+  item('staff', 'super/support', { label: 'supportAccess', icon: Headset, superAdminOnly: true }),
+  item('staff', 'support', { label: 'contactSupport', icon: MessageCircleQuestion }),
+  item('staff', 'super/close-centre', { label: 'closeCentre', icon: Power, superAdminOnly: true }),
 ];
 
 /** Staff phones get a "More" tab listing the items that are not tabs. */
