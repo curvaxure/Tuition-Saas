@@ -1,5 +1,7 @@
 -- Unit 29: late fines and refunds.
 begin;
+-- Dates in this app are Indian dates; current_date must match them.
+set local timezone = 'Asia/Kolkata';
 create extension if not exists pgtap with schema extensions;
 select plan(27);
 

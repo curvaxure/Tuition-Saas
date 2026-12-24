@@ -1,5 +1,7 @@
 -- Fee collection is net of refunds: refunds are rows of their own (owner decision 2026-12-14).
 begin;
+-- Dates in this app are Indian dates; current_date must match them.
+set local timezone = 'Asia/Kolkata';
 create extension if not exists pgtap with schema extensions;
 select plan(2);
 
