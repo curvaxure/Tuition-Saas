@@ -148,7 +148,11 @@ export function Section({
     <View className="mt-1.5 flex-row items-center justify-between">
       <Eyebrow flush>{title}</Eyebrow>
       {link && onLink ? (
-        <Pressable accessibilityRole="link" onPress={onLink} className="min-h-12 justify-center">
+        <Pressable
+          accessibilityRole="link"
+          onPress={onLink}
+          className="-my-3 min-h-12 justify-center"
+        >
           <Text variant="small" tone="accent" className="font-semibold">
             {link}
           </Text>
