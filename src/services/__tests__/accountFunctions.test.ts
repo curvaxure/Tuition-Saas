@@ -9,7 +9,7 @@ import {
   loginEmail,
   temporaryPassword,
 } from '../../../supabase/functions/_shared/accounts';
-import { PERMISSION_PRESETS } from '../accountsApi';
+import { legacySwitches, presetLevels } from '@/lib/staffLevels';
 import { functionError } from '../functions';
 
 jest.mock('../supabaseClient', () => ({ supabase: {} }));
@@ -72,11 +72,13 @@ describe('create-account input', () => {
       username: 'asha.k',
       full_name: 'Asha K',
       branch_id: BRANCH,
-      permissions: [...PERMISSION_PRESETS.frontDesk],
+      permissions: legacySwitches(presetLevels('frontDesk')),
     });
     expect(createAccountArgs(admin, 'u2')).toMatchObject({
       p_branch_ids: [BRANCH],
-      p_details: { permissions: ['enquiries', 'accounts', 'announcements'] },
+      p_details: {
+        permissions: ['fees', 'accounts', 'academics', 'enquiries', 'announcements'],
+      },
     });
   });
 });

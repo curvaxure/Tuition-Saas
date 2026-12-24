@@ -7,24 +7,6 @@ import type { AdminPermission } from './api';
 import { invokeFunction as invoke } from './functions';
 import { supabase } from './supabaseClient';
 
-/**
- * Starting points for an Admin's switches (ui-context.md "Create admin");
- * the SuperAdmin fine-tunes them after picking one.
- */
-export const PERMISSION_PRESETS = {
-  branchManager: [
-    'fees',
-    'teacher_pay',
-    'accounts',
-    'academics',
-    'enquiries',
-    'reports',
-    'announcements',
-  ],
-  frontDesk: ['enquiries', 'accounts', 'announcements'],
-  academicCoordinator: ['academics', 'reports'],
-} as const satisfies Record<string, readonly AdminPermission[]>;
-
 export type PayModel = 'fixed_monthly' | 'per_lecture' | 'per_hour';
 
 type StaffContact = {
@@ -194,21 +176,6 @@ export async function listAdmins(): Promise<AdminAccount[]> {
     branchId: row.staff_branches[0]?.branch_id ?? null,
     permissions: row.admin_permissions.map((p) => p.permission as AdminPermission),
   }));
-}
-
-/** SuperAdmin: sets an Admin's switches to exactly this list (one transaction). */
-export async function setAdminPermissions(
-  userId: string,
-  current: readonly AdminPermission[],
-  next: readonly AdminPermission[],
-): Promise<void> {
-  const same = current.length === next.length && current.every((p) => next.includes(p));
-  if (same) return;
-  const { error } = await supabase.rpc('set_admin_permissions', {
-    p_user: userId,
-    p_permissions: [...next],
-  });
-  if (error) throw toAppError(error);
 }
 
 export interface TeacherAccount {

@@ -103,6 +103,11 @@ export type AppErrorCode =
   | 'pay_adjust_too_much'
   | 'pay_month_future'
   | 'feature_off'
+  | 'own_permissions'
+  | 'fees_adjust_needed'
+  | 'lecture_requests_off'
+  | 'centre_code'
+  | 'last_centre_head'
   | 'unknown';
 
 const MESSAGE_KEYS = {
@@ -157,6 +162,11 @@ const MESSAGE_KEYS = {
   fee_no_batch: 'errors.feeNoBatch',
   request_open: 'errors.requestOpen',
   request_handled: 'errors.requestHandled',
+  own_permissions: 'errors.ownPermissions',
+  fees_adjust_needed: 'errors.feesAdjustNeeded',
+  lecture_requests_off: 'errors.lectureRequestsOff',
+  centre_code: 'errors.centreCode',
+  last_centre_head: 'errors.lastCentreHead',
   transfer_no_batch: 'errors.transferNoBatch',
   transfer_same_branch: 'errors.transferSameBranch',
   transfer_other_year: 'errors.transferOtherYear',
@@ -286,6 +296,18 @@ const HINTS: Record<string, AppErrorCode> = {
   fee_no_batch: 'fee_no_batch',
   request_open: 'request_open',
   request_handled: 'request_handled',
+  // Policies and permissions (SaaS M5).
+  own_permissions: 'own_permissions',
+  not_office_staff: 'not_allowed',
+  fees_adjust: 'fees_adjust_needed',
+  lecture_requests_off: 'lecture_requests_off',
+  lecture_time: 'validation',
+  support_hours: 'validation',
+  support_not_granted: 'not_allowed',
+  centre_code: 'centre_code',
+  centre_closed: 'conflict',
+  last_centre_head: 'last_centre_head',
+  body_required: 'validation',
   requested_by: 'validation',
   transfer_no_batch: 'transfer_no_batch',
   transfer_same_branch: 'transfer_same_branch',
