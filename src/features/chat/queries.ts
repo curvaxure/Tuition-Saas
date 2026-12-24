@@ -134,7 +134,7 @@ export const useSendMessage = () =>
 export function useMarkRead() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: api.markRead,
+    mutationFn: (id: string) => api.markRead(id),
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: chatKeys.list() });
       void client.invalidateQueries({ queryKey: chatKeys.unread() });
@@ -148,15 +148,31 @@ export const useSetFlags = () =>
       api.setChatFlags(input.id, input),
     (input) => input.id,
   );
-export const useClearChat = () => useChatMutation(api.clearChat, (id) => id);
-export const useDeleteChat = () => useChatMutation(api.deleteChat, (id) => id);
+export const useClearChat = () =>
+  useChatMutation(
+    (id: string) => api.clearChat(id),
+    (id) => id,
+  );
+export const useDeleteChat = () =>
+  useChatMutation(
+    (id: string) => api.deleteChat(id),
+    (id) => id,
+  );
 export const useSetBlocked = () =>
   useChatMutation(
     (input: { id: string; blocked: boolean }) => api.setBlocked(input.id, input.blocked),
     (input) => input.id,
   );
-export const useLeaveGroup = () => useChatMutation(api.leaveGroup, (id) => id);
-export const useReportChat = () => useChatMutation(api.reportChat, (id) => id);
+export const useLeaveGroup = () =>
+  useChatMutation(
+    (id: string) => api.leaveGroup(id),
+    (id) => id,
+  );
+export const useReportChat = () =>
+  useChatMutation(
+    (id: string) => api.reportChat(id),
+    (id) => id,
+  );
 export const useAddMembers = () =>
   useChatMutation(
     (input: { id: string; members: string[] }) => api.addMembers(input.id, input.members),
@@ -176,7 +192,7 @@ export const useRenameGroup = () =>
 export function useOpenDirect() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: api.openDirectChat,
+    mutationFn: (otherId: string) => api.openDirectChat(otherId),
     onSuccess: () => void client.invalidateQueries({ queryKey: chatKeys.list() }),
   });
 }

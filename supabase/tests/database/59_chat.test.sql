@@ -3,7 +3,7 @@
 -- admins, reports, files, push rows, other centres.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(78);
+select plan(80);
 
 -- A centre of its own (C) and another centre (X).
 insert into public.centres (id, code, name) values
@@ -231,6 +231,8 @@ select throws_ok($$ select * from public.chat_create_group('Study gang', array['
   '42501', null, 'students cannot create groups by default');
 
 select set_config('request.jwt.claims', '{"sub":"14000000-0000-4000-8000-000000000004","role":"authenticated"}', true);
+select is((select row(can_create_group, group_needs_approval, can_approve)::text from public.chat_my_abilities()),
+  '(t,t,f)', 'a teacher may create groups that need approval, and approves none');
 select throws_ok($$ select * from public.chat_create_group('Mixed', array['14000000-0000-4000-8000-000000000008'::uuid]) $$,
   '42501', null, 'a teacher cannot add a student they do not teach');
 insert into t_ids select 'g1', id from public.chat_create_group('Physics revision · 9A',
@@ -251,6 +253,8 @@ select throws_ok($$ select public.chat_decide_group((select v from t_ids where k
   '42501', null, 'office staff of another branch cannot approve');
 
 select set_config('request.jwt.claims', '{"sub":"14000000-0000-4000-8000-000000000002","role":"authenticated"}', true);
+select is((select can_approve from public.chat_my_abilities()), true,
+  'office staff with Announcements approve groups');
 select is((select can_decide from public.chat_group_requests() where id = (select v from t_ids where k = 'g1')), true,
   'office staff of the branch with Announcements can decide');
 select lives_ok($$ select public.chat_decide_group((select v from t_ids where k = 'g1'), true) $$, 'approve');
