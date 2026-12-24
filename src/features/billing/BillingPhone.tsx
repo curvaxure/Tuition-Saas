@@ -24,7 +24,14 @@ export interface BillingLayoutProps {
 
 const toPlans = () => router.push('/staff/billing/plans');
 
-export function BillingPhone({ billing, summary, invoices, onAskCancel, onKeep, keeping }: BillingLayoutProps) {
+export function BillingPhone({
+  billing,
+  summary,
+  invoices,
+  onAskCancel,
+  onKeep,
+  keeping,
+}: BillingLayoutProps) {
   const { t } = useTranslation();
   const [editing, setEditing] = useState(false);
   return (
@@ -39,7 +46,13 @@ export function BillingPhone({ billing, summary, invoices, onAskCancel, onKeep, 
           <Text variant="small" tone="secondary">
             {t('billing.endsAfter')}
           </Text>
-          <Button label={t('billing.keepMyPlan')} variant="outline" size="sm" loading={keeping} onPress={onKeep} />
+          <Button
+            label={t('billing.keepMyPlan')}
+            variant="outline"
+            size="sm"
+            loading={keeping}
+            onPress={onKeep}
+          />
         </Tile>
       ) : null}
 

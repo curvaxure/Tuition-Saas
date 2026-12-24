@@ -33,14 +33,19 @@ export interface BillingSummary {
 export function billingSummary(billing: Billing, t: TFunction): BillingSummary {
   const onTrial = billing.plan.is_internal;
   const yearly = billing.cycle === 'yearly';
-  const periodEnd = billing.current_period_end ? formatMomentDate(billing.current_period_end) : null;
+  const periodEnd = billing.current_period_end
+    ? formatMomentDate(billing.current_period_end)
+    : null;
   const method = billing.payment_method;
   const placeholder = t('billing.yourPrice');
   const price = onTrial
     ? ''
     : billing.plan.is_custom
       ? t('billing.customPlan')
-      : priceText(yearly ? billing.plan.yearly_price_paise : billing.plan.monthly_price_paise, placeholder);
+      : priceText(
+          yearly ? billing.plan.yearly_price_paise : billing.plan.monthly_price_paise,
+          placeholder,
+        );
   const trialEnd = billing.trial_ends_at ? formatMomentDate(billing.trial_ends_at) : '';
 
   const stateLabel = (() => {
@@ -83,13 +88,23 @@ export function billingSummary(billing: Billing, t: TFunction): BillingSummary {
     onTrial,
     price,
     per: onTrial || billing.plan.is_custom ? '' : yearly ? t('billing.aYear') : t('billing.aMonth'),
-    perWide: onTrial || billing.plan.is_custom ? '' : yearly ? t('billing.aYearGst') : t('billing.aMonthGst'),
+    perWide:
+      onTrial || billing.plan.is_custom
+        ? ''
+        : yearly
+          ? t('billing.aYearGst')
+          : t('billing.aMonthGst'),
     nextLine,
     billedLine,
     canSwitchYearly:
-      !onTrial && !billing.plan.is_custom && !yearly && ['active', 'past_due'].includes(billing.state),
+      !onTrial &&
+      !billing.plan.is_custom &&
+      !yearly &&
+      ['active', 'past_due'].includes(billing.state),
     savePct:
-      billing.yearly_saving_pct === null ? t('billing.savePctUnknown') : String(billing.yearly_saving_pct),
+      billing.yearly_saving_pct === null
+        ? t('billing.savePctUnknown')
+        : String(billing.yearly_saving_pct),
     endsOn: billing.cancel_at ? formatMomentDate(billing.cancel_at) : null,
     canCancel: billing.has_subscription && ['active', 'past_due'].includes(billing.state),
     periodEnd,

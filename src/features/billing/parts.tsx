@@ -29,7 +29,7 @@ export function daysUntil(value: string, now: Date = new Date()): number {
 
 export function gigabytes(bytes: number): string {
   const gb = bytes / 1024 ** 3;
-  return gb >= 10 ? gb.toFixed(0) : gb.toFixed(1);
+  return gb >= 100 ? gb.toFixed(0) : gb.toFixed(1);
 }
 
 /** One usage line: name, "142 of 300", and an ink bar (canvas .bar). */
@@ -85,7 +85,15 @@ export interface Limits {
 }
 
 /** Students, branches, staff logins and storage against the plan. */
-export function UsageBars({ usage, limits, columns }: { usage: Usage; limits: Limits; columns: 1 | 2 }) {
+export function UsageBars({
+  usage,
+  limits,
+  columns,
+}: {
+  usage: Usage;
+  limits: Limits;
+  columns: 1 | 2;
+}) {
   const { t } = useTranslation();
   const count = (used: number, limit: number | null) =>
     limit === null
@@ -96,9 +104,27 @@ export function UsageBars({ usage, limits, columns }: { usage: Usage; limits: Li
         });
   const storageUsed = gigabytes(usage.storage_bytes);
   const items = [
-    { key: 'students', label: t('billing.students'), used: usage.students, limit: limits.students, text: count(usage.students, limits.students) },
-    { key: 'branches', label: t('billing.branches'), used: usage.branches, limit: limits.branches, text: count(usage.branches, limits.branches) },
-    { key: 'staff', label: t('billing.staffLogins'), used: usage.staff, limit: limits.staff, text: count(usage.staff, limits.staff) },
+    {
+      key: 'students',
+      label: t('billing.students'),
+      used: usage.students,
+      limit: limits.students,
+      text: count(usage.students, limits.students),
+    },
+    {
+      key: 'branches',
+      label: t('billing.branches'),
+      used: usage.branches,
+      limit: limits.branches,
+      text: count(usage.branches, limits.branches),
+    },
+    {
+      key: 'staff',
+      label: t('billing.staffLogins'),
+      used: usage.staff,
+      limit: limits.staff,
+      text: count(usage.staff, limits.staff),
+    },
     {
       key: 'storage',
       label: t('billing.storage'),
@@ -136,7 +162,11 @@ export function PlanStateLabel({ state, label }: { state: CentreState; label: st
   return (
     <View accessible accessibilityLabel={label} className="flex-row items-center gap-1.5">
       <Icon icon={style.icon} size={16} tone={style.tone} />
-      <Text tone={style.tone} className="font-semibold text-[14px] leading-[18px]" numberOfLines={1}>
+      <Text
+        tone={style.tone}
+        className="font-semibold text-[14px] leading-[18px]"
+        numberOfLines={1}
+      >
         {label}
       </Text>
     </View>
@@ -209,11 +239,7 @@ export function Row({
     <>
       {icon ? <IconTile icon={icon} /> : null}
       <View className="min-w-0 flex-1">
-        <Text
-          numberOfLines={1}
-          mono={mono}
-          className={cn('font-semibold', mono && 'text-[14px]')}
-        >
+        <Text numberOfLines={1} mono={mono} className={cn('font-semibold', mono && 'text-[14px]')}>
           {title}
         </Text>
         {subtitle ? (
@@ -248,7 +274,7 @@ export function Eyebrow({ children }: { children: string }) {
     <Text
       accessibilityRole="header"
       tone="muted"
-      className="mx-0.5 mt-2.5 font-bold text-[12px] uppercase leading-[16px] tracking-[0.6px]"
+      className="mt-2.5 mx-0.5 font-bold text-[12px] uppercase leading-[16px] tracking-[0.6px]"
     >
       {children}
     </Text>
@@ -263,7 +289,16 @@ const TILE_TONES = {
   subtle: 'border-subtle bg-subtle',
 } as const;
 
-const TILE_GAPS = { 1: 'gap-1', 1.5: 'gap-1.5', 2: 'gap-2', 2.5: 'gap-2.5', 3: 'gap-3', 3.5: 'gap-3.5', 4: 'gap-4', 5: 'gap-5' } as const;
+const TILE_GAPS = {
+  1: 'gap-1',
+  1.5: 'gap-1.5',
+  2: 'gap-2',
+  2.5: 'gap-2.5',
+  3: 'gap-3',
+  3.5: 'gap-3.5',
+  4: 'gap-4',
+  5: 'gap-5',
+} as const;
 
 /** Canvas .card in its tints (.card.y, .card.ys): 18 radius, 16 padding. */
 export function Tile({
@@ -280,7 +315,9 @@ export function Tile({
   children: ReactNode;
 }) {
   return (
-    <View className={cn('rounded-card border', TILE_TONES[tone], TILE_GAPS[gap], className ?? 'p-4')}>
+    <View
+      className={cn('rounded-card border', TILE_TONES[tone], TILE_GAPS[gap], className ?? 'p-4')}
+    >
       {children}
     </View>
   );

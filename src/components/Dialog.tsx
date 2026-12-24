@@ -27,7 +27,16 @@ export interface DialogProps {
   icon?: ReactNode;
 }
 
-export function Dialog({ visible, title, body, onClose, alert, children, actions, icon }: DialogProps) {
+export function Dialog({
+  visible,
+  title,
+  body,
+  onClose,
+  alert,
+  children,
+  actions,
+  icon,
+}: DialogProps) {
   const { t } = useTranslation();
   const { tokenStyle } = useTheme();
   const insets = useSafeAreaInsets();
@@ -35,7 +44,10 @@ export function Dialog({ visible, title, body, onClose, alert, children, actions
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       {/* A Modal is a portal on web, outside the themed root view. */}
-      <View style={tokenStyle} className={cn('flex-1', phone ? 'justify-end' : 'items-center justify-center p-6')}>
+      <View
+        style={tokenStyle}
+        className={cn('flex-1', phone ? 'justify-end' : 'items-center justify-center p-6')}
+      >
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('common.dismiss')}
@@ -50,11 +62,13 @@ export function Dialog({ visible, title, body, onClose, alert, children, actions
           className={cn(
             'gap-3.5 bg-surface',
             phone
-              ? 'w-full rounded-t-sheet px-5 pt-2.5'
+              ? 'pt-2.5 w-full rounded-t-sheet px-5'
               : 'w-full max-w-form rounded-3xl p-6 shadow-lg desktop:max-w-[440px]',
           )}
         >
-          {phone ? <View className="h-1.5 w-10 self-center rounded-full bg-subtle" aria-hidden /> : null}
+          {phone ? (
+            <View className="h-1.5 w-10 self-center rounded-full bg-subtle" aria-hidden />
+          ) : null}
           {!phone && icon ? icon : null}
           <Heading variant="heading">{title}</Heading>
           {body ? (

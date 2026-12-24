@@ -59,10 +59,12 @@ export function PeriodSwitch({
   );
 }
 
-export function limitsLine(plan: Pick<Plan, 'student_limit' | 'branch_limit' | 'is_custom'>, t: TFunction) {
+export function limitsLine(
+  plan: Pick<Plan, 'student_limit' | 'branch_limit' | 'is_custom'>,
+  t: TFunction,
+) {
   if (plan.is_custom && plan.student_limit === null) return t('billing.plans.customLimits');
-  const students =
-    plan.student_limit === null ? null : plan.student_limit.toLocaleString('en-IN');
+  const students = plan.student_limit === null ? null : plan.student_limit.toLocaleString('en-IN');
   const branches =
     plan.branch_limit === null
       ? t('billing.plans.unlimitedBranches')
@@ -100,7 +102,10 @@ export function PlanCard({
   const { t } = useTranslation();
   const price = plan.is_custom
     ? t('billing.plans.talkToUs')
-    : priceText(cycle === 'yearly' ? plan.yearly_price_paise : plan.monthly_price_paise, t('billing.yourPrice'));
+    : priceText(
+        cycle === 'yearly' ? plan.yearly_price_paise : plan.monthly_price_paise,
+        t('billing.yourPrice'),
+      );
   const per = plan.is_custom
     ? t('billing.plans.customPrice')
     : cycle === 'yearly'

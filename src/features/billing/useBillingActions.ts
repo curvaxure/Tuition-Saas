@@ -19,10 +19,13 @@ export function useBillingActions() {
 
   return {
     cancel: () =>
-      cancel.mutateAsync().then(
-        (result) => toast.show(t('billing.cancelled', { date: formatMomentDate(result.cancel_at) })),
-        fail,
-      ),
+      cancel
+        .mutateAsync()
+        .then(
+          (result) =>
+            toast.show(t('billing.cancelled', { date: formatMomentDate(result.cancel_at) })),
+          fail,
+        ),
     keep: () =>
       keep.mutateAsync().then(async (result) => {
         toast.show(t('billing.kept'));

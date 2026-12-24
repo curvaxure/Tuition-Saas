@@ -76,7 +76,7 @@ export function DashboardScreen() {
 
   return (
     <PageBody>
-      <TrialBanner />
+      <TrialBanner centreHead={isSuperAdmin} />
       <View className="flex-row flex-wrap items-center justify-between gap-3">
         <Heading variant="title">{t('dashboard.title')}</Heading>
         <ChoiceChips

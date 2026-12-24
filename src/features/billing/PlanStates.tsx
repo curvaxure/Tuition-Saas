@@ -25,13 +25,16 @@ function useIsCentreHead(): boolean {
 }
 
 /** Dashboard banner in the last 7 days of the trial; Centre head only. */
-export function TrialBanner() {
+export function TrialBanner({ centreHead }: { centreHead: boolean }) {
+  return centreHead ? <TrialBannerBody /> : null;
+}
+
+function TrialBannerBody() {
   const { t } = useTranslation();
-  const head = useIsCentreHead();
   const wide = useBreakpoint() !== 'phone';
   const plan = useMyPlan();
   const ends = plan.data?.trial_ends_at;
-  if (!head || plan.data?.state !== 'trial' || !ends) return null;
+  if (plan.data?.state !== 'trial' || !ends) return null;
   const days = daysUntil(ends);
   if (days > 7) return null;
   const date = formatMomentDate(ends);
@@ -69,7 +72,12 @@ export function TrialBanner() {
       </Text>
       <View className="flex-row gap-2">
         <Button label={t('billing.states.pickPlan')} size="sm" onPress={pick} />
-        <Button label={t('billing.states.askQuestion')} variant="ghost" size="sm" onPress={talkToUs} />
+        <Button
+          label={t('billing.states.askQuestion')}
+          variant="ghost"
+          size="sm"
+          onPress={talkToUs}
+        />
       </View>
     </Tile>
   );
@@ -105,7 +113,7 @@ export function LockedFeature({ feature }: { feature: PlanFeature }) {
       <View className="w-full">
         <Tile gap={2}>
           {ticks.map((tick) => (
-            <View key={tick} className="flex-row gap-2.5">
+            <View key={tick} className="gap-2.5 flex-row">
               <Icon icon={Check} size={20} tone="success" />
               <Text className="flex-1">{tick}</Text>
             </View>
@@ -139,7 +147,13 @@ export function LockedFeature({ feature }: { feature: PlanFeature }) {
 }
 
 /** Shows the screen only when the plan has the feature; else the lock. */
-export function RequirePlanFeature({ feature, children }: { feature: PlanFeature; children: ReactNode }) {
+export function RequirePlanFeature({
+  feature,
+  children,
+}: {
+  feature: PlanFeature;
+  children: ReactNode;
+}) {
   const { enabled } = usePlanFeature(feature);
   return enabled ? <>{children}</> : <LockedFeature feature={feature} />;
 }
@@ -165,7 +179,9 @@ export function LimitReached({
       <Tile gap={2.5}>
         <View className="flex-row items-center gap-2">
           <IconTile icon={Users} tone="amber" />
-          <Text className="flex-1 font-bold">{t('billing.states.limitTitle', { limit, what: label })}</Text>
+          <Text className="flex-1 font-bold">
+            {t('billing.states.limitTitle', { limit, what: label })}
+          </Text>
         </View>
         <View className="h-2 overflow-hidden rounded-[4px] bg-subtle">
           <View className="h-full w-full rounded-[4px] bg-warning" />
@@ -247,7 +263,12 @@ export function PausedScreen() {
               onPress={() => router.push('/paused/plans')}
             />
           ) : null}
-          <Button label={t('billing.states.talkToUs')} variant="outline" fullWidth onPress={talkToUs} />
+          <Button
+            label={t('billing.states.talkToUs')}
+            variant="outline"
+            fullWidth
+            onPress={talkToUs}
+          />
         </>
       ) : (
         <>
@@ -259,7 +280,12 @@ export function PausedScreen() {
           </Text>
         </>
       )}
-      <Button label={t('billing.states.signOut')} variant="ghost" align="center" onPress={() => void signOut()} />
+      <Button
+        label={t('billing.states.signOut')}
+        variant="ghost"
+        align="center"
+        onPress={() => void signOut()}
+      />
     </ScrollView>
   );
 }

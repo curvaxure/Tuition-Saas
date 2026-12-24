@@ -16,7 +16,8 @@ import { PlanStateLabel, Row } from './parts';
 function InvoiceStatus({ invoice }: { invoice: Invoice }) {
   const { t } = useTranslation();
   const label = t(`billing.invoiceStatus.${invoice.status}`);
-  const state = invoice.status === 'paid' ? 'active' : invoice.status === 'failed' ? 'past_due' : 'closed';
+  const state =
+    invoice.status === 'paid' ? 'active' : invoice.status === 'failed' ? 'past_due' : 'closed';
   return <PlanStateLabel state={state} label={label} />;
 }
 

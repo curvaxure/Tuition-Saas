@@ -17,7 +17,15 @@ import { limitsLine } from './ChangePlanParts';
 import { PlanStateLabel, Tile } from './parts';
 import { useInvoice, useInvoicePdf, usePlans } from './queries';
 
-function Line({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
+function Line({
+  label,
+  value,
+  strong = false,
+}: {
+  label: string;
+  value: string;
+  strong?: boolean;
+}) {
   return (
     <View className="flex-row items-center justify-between gap-2">
       <Text className={strong ? 'font-bold' : undefined}>{label}</Text>
@@ -53,7 +61,10 @@ function InvoiceBody({ invoice }: { invoice: Invoice }) {
       <View className="flex-row flex-wrap items-start justify-between gap-4">
         <View className="gap-1">
           <View className="flex-row items-center gap-2">
-            <View className="h-10 w-10 items-center justify-center rounded-[10px] bg-ink" aria-hidden>
+            <View
+              className="h-10 w-10 items-center justify-center rounded-[10px] bg-ink"
+              aria-hidden
+            >
               <Icon icon={GraduationCap} size={20} tone="inverse" />
             </View>
             <Text className="font-bold">{supplier.name ?? ''}</Text>
@@ -64,7 +75,9 @@ function InvoiceBody({ invoice }: { invoice: Invoice }) {
           <Text variant="small" tone="muted">{`GSTIN ${supplier.gstin ?? ''}`}</Text>
         </View>
         <View className={phone ? 'gap-0.5' : 'items-end gap-0.5'}>
-          <Text className="font-bold text-[20px] leading-[26px]">{t('billing.invoicePage.taxInvoice')}</Text>
+          <Text className="font-bold text-[20px] leading-[26px]">
+            {t('billing.invoicePage.taxInvoice')}
+          </Text>
           <Text variant="small" tone="muted">
             {invoice.number}
           </Text>
@@ -88,7 +101,12 @@ function InvoiceBody({ invoice }: { invoice: Invoice }) {
         <Block caption={t('billing.invoicePage.billedTo')}>
           <Text className="font-semibold">{billed.name ?? ''}</Text>
           <Text variant="small" tone="muted">
-            {[billed.address, [billed.gstin ? `GSTIN ${billed.gstin}` : null, billed.state].filter(Boolean).join(' · ')]
+            {[
+              billed.address,
+              [billed.gstin ? `GSTIN ${billed.gstin}` : null, billed.state]
+                .filter(Boolean)
+                .join(' · '),
+            ]
               .filter(Boolean)
               .join('\n')}
           </Text>
@@ -109,14 +127,17 @@ function InvoiceBody({ invoice }: { invoice: Invoice }) {
       </View>
 
       <View>
-        <View className="flex-row border-b border-default py-2.5">
+        <View className="py-2.5 flex-row border-b border-default">
           <Text tone="muted" className="flex-1 font-bold text-[12px] uppercase tracking-[0.5px]">
             {t('billing.invoicePage.item')}
           </Text>
           <Text tone="muted" className="w-28 font-bold text-[12px] uppercase tracking-[0.5px]">
             {t('billing.invoicePage.sac')}
           </Text>
-          <Text tone="muted" className="w-28 text-right font-bold text-[12px] uppercase tracking-[0.5px]">
+          <Text
+            tone="muted"
+            className="w-28 text-right font-bold text-[12px] uppercase tracking-[0.5px]"
+          >
             {t('billing.invoicePage.amount')}
           </Text>
         </View>
@@ -139,7 +160,10 @@ function InvoiceBody({ invoice }: { invoice: Invoice }) {
       </View>
 
       <View className={phone ? 'gap-1' : 'ml-auto w-72 gap-1'}>
-        <Line label={t('billing.invoicePage.taxable')} value={formatRupees(invoice.taxable_paise)} />
+        <Line
+          label={t('billing.invoicePage.taxable')}
+          value={formatRupees(invoice.taxable_paise)}
+        />
         {igst ? (
           <Line label={t('billing.invoicePage.igst')} value={formatRupees(invoice.igst_paise)} />
         ) : (
@@ -149,7 +173,11 @@ function InvoiceBody({ invoice }: { invoice: Invoice }) {
           </>
         )}
         <View className="border-t border-default pt-2">
-          <Line label={t('billing.invoicePage.total')} value={formatRupees(invoice.total_paise)} strong />
+          <Line
+            label={t('billing.invoicePage.total')}
+            value={formatRupees(invoice.total_paise)}
+            strong
+          />
         </View>
       </View>
       <Text variant="small" tone="muted">
@@ -172,12 +200,22 @@ export function InvoiceScreen({ id }: { id: string }) {
   return (
     <ScrollView
       contentContainerClassName={
-        phone ? 'gap-3 px-4 pb-7 pt-2' : 'w-full max-w-content self-center gap-[18px] px-8 pb-10 pt-6'
+        phone
+          ? 'gap-3 px-4 pb-7 pt-2'
+          : 'w-full max-w-content self-center gap-[18px] px-8 pb-10 pt-6'
       }
     >
-      <View className="flex-row flex-wrap items-center gap-2.5">
-        <IconButton icon={ArrowLeft} accessibilityLabel={t('billing.plans.backToBilling')} onPress={back} />
-        <Text className={phone ? 'flex-1 font-bold text-[20px]' : 'flex-1 font-bold text-[24px] leading-[30px]'}>
+      <View className="gap-2.5 flex-row flex-wrap items-center">
+        <IconButton
+          icon={ArrowLeft}
+          accessibilityLabel={t('billing.plans.backToBilling')}
+          onPress={back}
+        />
+        <Text
+          className={
+            phone ? 'flex-1 font-bold text-[20px]' : 'flex-1 font-bold text-[24px] leading-[30px]'
+          }
+        >
           {invoice.data ? t('billing.invoicePage.title', { number: invoice.data.number }) : ''}
         </Text>
         <Button
@@ -194,7 +232,11 @@ export function InvoiceScreen({ id }: { id: string }) {
         {invoice.data ? (
           <InvoiceBody invoice={invoice.data} />
         ) : (
-          <QueryView pending={invoice.isPending} error={invoice.isError} onRetry={() => void invoice.refetch()}>
+          <QueryView
+            pending={invoice.isPending}
+            error={invoice.isError}
+            onRetry={() => void invoice.refetch()}
+          >
             {null}
           </QueryView>
         )}

@@ -13,7 +13,8 @@ import { Text, type TextTone } from './Text';
  * tint). outline: neutral (Cancel, Back). ghost: minor, text only. danger:
  * delete, sign out, refund.
  */
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'ink' | 'destructive';
+export type ButtonVariant =
+  'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'ink' | 'destructive';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const containerClass: Record<ButtonVariant, string> = {

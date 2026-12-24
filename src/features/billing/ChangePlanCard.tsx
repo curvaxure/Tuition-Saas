@@ -77,12 +77,15 @@ export function ChangePlanCard({
         ? t('billing.plans.payAndStart')
         : t('billing.plans.payAndSwitch');
   const dueToday = quote.kind === 'downgrade' ? '₹0' : price;
-  const then = renews && quote.kind !== 'new'
-    ? t('billing.plans.thenLine', { price, per, date: renews })
-    : t('billing.plans.thenLineNoDate', { price, per });
+  const then =
+    renews && quote.kind !== 'new'
+      ? t('billing.plans.thenLine', { price, per, date: renews })
+      : t('billing.plans.thenLineNoDate', { price, per });
 
   const allowStudents =
-    quote.plan.student_limit === null ? t('billing.plans.anyNumber') : String(quote.plan.student_limit);
+    quote.plan.student_limit === null
+      ? t('billing.plans.anyNumber')
+      : String(quote.plan.student_limit);
   const allowBranches =
     quote.plan.branch_limit === null
       ? `${t('billing.plans.anyNumber')} ${t('billing.branches').toLowerCase()}`
@@ -96,7 +99,9 @@ export function ChangePlanCard({
         <View className="items-center gap-2">
           <IconTile icon={Check} tone="green" />
           <Text className="text-center font-bold">
-            {done === 'now' ? t('billing.plans.doneTitle', { plan }) : t('billing.plans.doneLater', { plan })}
+            {done === 'now'
+              ? t('billing.plans.doneTitle', { plan })
+              : t('billing.plans.doneLater', { plan })}
           </Text>
           <Text variant="small" tone="muted" className="text-center">
             {done === 'now' ? t('billing.plans.doneBody') : t('billing.plans.doneLaterBody')}
@@ -136,7 +141,12 @@ export function ChangePlanCard({
           <Text variant="small" tone="muted">
             {t('billing.plans.customHelp', { plan })}
           </Text>
-          <Button label={t('billing.plans.talkToUs')} variant="ink" fullWidth onPress={() => void Linking.openURL(website())} />
+          <Button
+            label={t('billing.plans.talkToUs')}
+            variant="ink"
+            fullWidth
+            onPress={() => void Linking.openURL(website())}
+          />
         </>
       ) : null}
 
@@ -179,7 +189,9 @@ export function ChangePlanCard({
               ) : null}
               {error ? (
                 <Text variant="small" tone="error">
-                  {error.code === 'payments_not_set_up' ? t('billing.plans.notSetUp') : t(error.messageKey)}
+                  {error.code === 'payments_not_set_up'
+                    ? t('billing.plans.notSetUp')
+                    : t(error.messageKey)}
                 </Text>
               ) : null}
               <Button label={payLabel} fullWidth loading={checkout.isPending} onPress={pay} />

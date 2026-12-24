@@ -26,7 +26,8 @@ export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string })
   const list = plans.data ?? [];
   // Start on the next plan up (the canvas opens on Pro for an Institute owner).
   const currentSort = list.find((plan) => plan.code === current)?.sort ?? 0;
-  const fallback = list.find((plan) => plan.sort > currentSort && !plan.is_custom)?.code ?? list[0]?.code ?? null;
+  const fallback =
+    list.find((plan) => plan.sort > currentSort && !plan.is_custom)?.code ?? list[0]?.code ?? null;
   const pick = picked ?? fallback;
   const period: Cycle = cycle ?? billing.data?.cycle ?? 'monthly';
   const quote = useQuote(pick, period);
@@ -50,7 +51,9 @@ export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string })
 
   const { usage } = billing.data;
   const savePct =
-    billing.data.yearly_saving_pct === null ? t('billing.savePctUnknown') : String(billing.data.yearly_saving_pct);
+    billing.data.yearly_saving_pct === null
+      ? t('billing.savePctUnknown')
+      : String(billing.data.yearly_saving_pct);
   const back = () => (router.canGoBack() ? router.back() : router.replace(base as never));
   const phone = breakpoint === 'phone';
   const desktop = breakpoint === 'desktop';
@@ -78,8 +81,12 @@ export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string })
   if (phone) {
     return (
       <ScrollView contentContainerClassName="gap-3 px-4 pb-7 pt-2">
-        <View className="flex-row items-center gap-2.5">
-          <IconButton icon={ArrowLeft} accessibilityLabel={t('billing.plans.backToBilling')} onPress={back} />
+        <View className="gap-2.5 flex-row items-center">
+          <IconButton
+            icon={ArrowLeft}
+            accessibilityLabel={t('billing.plans.backToBilling')}
+            onPress={back}
+          />
           <View className="min-w-0 flex-1">
             <Text className="font-bold text-[20px] leading-[26px]">{t('billing.plans.title')}</Text>
             <Text variant="small" tone="muted" className="font-medium">
@@ -96,8 +103,12 @@ export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string })
 
   return (
     <ScrollView contentContainerClassName="w-full max-w-content self-center gap-[18px] px-8 pb-10 pt-6">
-      <View className="flex-row flex-wrap items-center gap-2.5">
-        <IconButton icon={ArrowLeft} accessibilityLabel={t('billing.plans.backToBilling')} onPress={back} />
+      <View className="gap-2.5 flex-row flex-wrap items-center">
+        <IconButton
+          icon={ArrowLeft}
+          accessibilityLabel={t('billing.plans.backToBilling')}
+          onPress={back}
+        />
         <View className="min-w-0 flex-1">
           <Text className="font-bold text-[24px] leading-[30px]">{t('billing.plans.title')}</Text>
           <Text variant="small" tone="muted">
@@ -109,7 +120,9 @@ export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string })
         </View>
       </View>
       <View className={desktop ? 'flex-row items-start gap-[18px]' : 'gap-[18px]'}>
-        <View className={desktop ? 'flex-1 flex-row flex-wrap gap-4' : 'flex-row flex-wrap gap-4'}>{cards}</View>
+        <View className={desktop ? 'flex-1 flex-row flex-wrap gap-4' : 'flex-row flex-wrap gap-4'}>
+          {cards}
+        </View>
         <View className={desktop ? 'w-[380px]' : undefined}>{card}</View>
       </View>
     </ScrollView>

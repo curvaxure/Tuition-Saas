@@ -15,7 +15,14 @@ import { DangerTextButton, IconTile, PlanStateLabel, Tile, UsageBars } from './p
 
 const toPlans = () => router.push('/staff/billing/plans');
 
-export function BillingWide({ billing, summary, invoices, onAskCancel, onKeep, keeping }: BillingLayoutProps) {
+export function BillingWide({
+  billing,
+  summary,
+  invoices,
+  onAskCancel,
+  onKeep,
+  keeping,
+}: BillingLayoutProps) {
   const { t } = useTranslation();
   const desktop = useBreakpoint() === 'desktop';
   const [editing, setEditing] = useState(false);
@@ -23,7 +30,7 @@ export function BillingWide({ billing, summary, invoices, onAskCancel, onKeep, k
 
   return (
     <ScrollView contentContainerClassName="w-full max-w-content self-center gap-[18px] px-8 pb-10 pt-6">
-      <View className="flex-row flex-wrap items-center gap-2.5">
+      <View className="gap-2.5 flex-row flex-wrap items-center">
         <Text variant="small" tone="muted" className="min-w-0 flex-1">
           {t('billing.ownerOnlyLong')}
         </Text>
@@ -39,7 +46,13 @@ export function BillingWide({ billing, summary, invoices, onAskCancel, onKeep, k
               {t('billing.endsAfterWide', { days: summary.dataDays })}
             </Text>
           </View>
-          <Button label={t('billing.keepMyPlan')} variant="outline" size="sm" loading={keeping} onPress={onKeep} />
+          <Button
+            label={t('billing.keepMyPlan')}
+            variant="outline"
+            size="sm"
+            loading={keeping}
+            onPress={onKeep}
+          />
         </Tile>
       ) : null}
 
@@ -60,7 +73,7 @@ export function BillingWide({ billing, summary, invoices, onAskCancel, onKeep, k
                 <Text variant="caption" tone="muted">
                   {t('billing.currentPlan')}
                 </Text>
-                <View className="flex-row items-center gap-2.5">
+                <View className="gap-2.5 flex-row items-center">
                   <Text className="font-bold text-[24px] leading-[30px]">{summary.planName}</Text>
                   <PlanStateLabel state={summary.state} label={summary.stateLabel} />
                 </View>
@@ -90,7 +103,12 @@ export function BillingWide({ billing, summary, invoices, onAskCancel, onKeep, k
                     {t('billing.switchYearlyHelp')}
                   </Text>
                 </View>
-                <Button label={t('billing.switchYearlyButton')} variant="ink" size="sm" onPress={toPlans} />
+                <Button
+                  label={t('billing.switchYearlyButton')}
+                  variant="ink"
+                  size="sm"
+                  onPress={toPlans}
+                />
               </Tile>
             ) : null}
             <UsageBars usage={billing.usage} limits={billing.limits} columns={2} />
@@ -145,7 +163,9 @@ export function BillingWide({ billing, summary, invoices, onAskCancel, onKeep, k
                 {`${t('billing.gstin')} ${details.gstin}`}
               </Text>
             ) : null}
-            {editing ? <BillingDetailsForm billing={details} onDone={() => setEditing(false)} /> : null}
+            {editing ? (
+              <BillingDetailsForm billing={details} onDone={() => setEditing(false)} />
+            ) : null}
           </Tile>
         </View>
       </View>

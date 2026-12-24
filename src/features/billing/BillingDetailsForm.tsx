@@ -11,7 +11,13 @@ import type { Billing } from '@/services/billingApi';
 import { useSaveBillingDetails } from './queries';
 import { billingDetailsSchema, type BillingDetailsForm as FormValues } from './schema';
 
-export function BillingDetailsForm({ billing, onDone }: { billing: Billing['billing']; onDone: () => void }) {
+export function BillingDetailsForm({
+  billing,
+  onDone,
+}: {
+  billing: Billing['billing'];
+  onDone: () => void;
+}) {
   const { t } = useTranslation();
   const toast = useToast();
   const save = useSaveBillingDetails();
@@ -49,7 +55,12 @@ export function BillingDetailsForm({ billing, onDone }: { billing: Billing['bill
           {saveError}
         </Text>
       ) : null}
-      <Button label={t('billing.save')} size="sm" loading={save.isPending} onPress={() => void submit()} />
+      <Button
+        label={t('billing.save')}
+        size="sm"
+        loading={save.isPending}
+        onPress={() => void submit()}
+      />
     </View>
   );
 }

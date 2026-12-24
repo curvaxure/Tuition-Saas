@@ -22,7 +22,14 @@ export const PLAN_FEATURES = [
 ] as const;
 export type PlanFeature = (typeof PLAN_FEATURES)[number];
 
-export const CENTRE_STATES = ['trial', 'active', 'past_due', 'cancelled', 'paused', 'closed'] as const;
+export const CENTRE_STATES = [
+  'trial',
+  'active',
+  'past_due',
+  'cancelled',
+  'paused',
+  'closed',
+] as const;
 export type CentreState = (typeof CENTRE_STATES)[number];
 
 export type Cycle = 'monthly' | 'yearly';
@@ -38,7 +45,11 @@ const myPlanSchema = z.object({
   features: z.array(z.string()),
   trial_ends_at: z.string().nullable(),
   limits: z.object({ students: nullableInt, branches: nullableInt, staff: nullableInt }),
-  usage: z.object({ students: z.number().int(), branches: z.number().int(), staff: z.number().int() }),
+  usage: z.object({
+    students: z.number().int(),
+    branches: z.number().int(),
+    staff: z.number().int(),
+  }),
   next_plan: z.object({ code: z.string(), name: z.string() }).nullable(),
   feature_plans: z.record(z.string(), z.string().nullable()).nullable(),
 });
@@ -248,7 +259,11 @@ export interface CheckoutResult {
 }
 
 /** Picks or changes the plan. A new subscription answers Razorpay's page. */
-export async function checkout(plan: string, period: Cycle, coupon?: string): Promise<CheckoutResult> {
+export async function checkout(
+  plan: string,
+  period: Cycle,
+  coupon?: string,
+): Promise<CheckoutResult> {
   return invokeFunction<CheckoutResult>('billing-checkout', {
     action: 'subscribe',
     plan,

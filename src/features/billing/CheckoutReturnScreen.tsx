@@ -56,10 +56,25 @@ export function CheckoutReturnScreen({ base = '/staff/billing' }: { base?: strin
         body: t('billing.checkout.successBody', { plan: billing.data?.plan.name ?? '' }),
       }
     : failed
-      ? { icon: CircleAlert, tone: 'red' as const, title: t('billing.checkout.failedTitle'), body: t('billing.checkout.failedBody') }
+      ? {
+          icon: CircleAlert,
+          tone: 'red' as const,
+          title: t('billing.checkout.failedTitle'),
+          body: t('billing.checkout.failedBody'),
+        }
       : slow
-        ? { icon: Clock, tone: 'amber' as const, title: t('billing.checkout.slowTitle'), body: t('billing.checkout.slowBody') }
-        : { icon: Clock, tone: 'yellow' as const, title: t('billing.checkout.waitingTitle'), body: t('billing.checkout.waitingBody') };
+        ? {
+            icon: Clock,
+            tone: 'amber' as const,
+            title: t('billing.checkout.slowTitle'),
+            body: t('billing.checkout.slowBody'),
+          }
+        : {
+            icon: Clock,
+            tone: 'yellow' as const,
+            title: t('billing.checkout.waitingTitle'),
+            body: t('billing.checkout.waitingBody'),
+          };
 
   return (
     <ScrollView contentContainerClassName="w-full max-w-form self-center p-4 tablet:p-6">
