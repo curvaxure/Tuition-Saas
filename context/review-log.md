@@ -204,3 +204,16 @@ review sessions).
   `20261224100100/100200/100300`: billing tables would be created twice.
   Asked to merge M2 again and drop the old files. Open: token names,
   phone Delete, choose centre / solo switch, M5 spec, docs, code map.
+
+### 2026-12-24 23:55 UTC: M1 website signed off
+
+- **M1: SIGNED OFF at 0c2f098** (sent to the lead). Shared token names
+  (bg `ink`, `on-ink` / `on-ink-muted`, `onInk` / `onInkMuted`, Button
+  `ink` / `inkOutline`, size `sm`, `label`, `body-tight`); arbitrary
+  values replaced by named module tokens (gaps 18/22 rounded to 20/24,
+  radius 10 to 12); pricing reads `public_plans()` by code. `npm run
+  check`: 83 suites / 456 tests, web export. Follow-up (not blocking):
+  inline style on the sign-up code boxes in `SignupSteps.tsx`.
+- Test merge of base + M4 + M1: conflicts only in `context/code-map/*`,
+  `database.types.ts` (regenerate), `locales/en.json`, `src/lib/errors.ts`
+  (union) and `tailwind.config.js` (comments only on shared tokens).
