@@ -22,7 +22,7 @@ with the centre's grant, and their own team.
 
 Split:
 
-- **M2a (backend):** migration `20261224100100_billing.sql`, pgTAP
+- **M2a (backend):** migration `20261224120100_billing.sql`, pgTAP
   `60_billing`, `61_platform_console`.
 - **M2b (payments):** Edge Functions `billing-checkout`,
   `razorpay-webhook`, `invoice-pdf`; shared `_shared/razorpay.ts`,
@@ -113,7 +113,7 @@ Split:
   `RAZORPAY_WEBHOOK_SECRET` (Edge Function secrets) and each plan's
   `razorpay_plan_monthly` / `razorpay_plan_yearly` (console). None exist
   yet: without keys `billing-checkout` answers `payments_not_set_up` and
-  the screen says so. Test mode only until the owner says live.
+  the screen says so. Test mode only: `rzp_live_` keys are refused (treated as not set up) unless `RAZORPAY_ALLOW_LIVE=true` is also set, which is the owner's call when going live.
 - **Company roles** (`platform_staff.role`): owner (everything, team),
   support (centres read, tickets, support sign-in), sales (centres,
   extend trials, notes), billing (revenue, invoices, coupons, plan
@@ -133,6 +133,14 @@ Split:
   plan (from today, no charge; the owner pays the difference at renewal
   or a coupon covers it), pause / resume, delete (closes now, data
   deleted after 30 days; can be undone until then), private notes.
+- **Deletion due:** the hourly `billing_tick` logs a `delete_due` event
+  once for every closed centre past `delete_after`, whoever closed it
+  (the console, or M5's `close_centre`). The actual purge (rows, R2
+  files, sign-ins) is a follow-up job; nothing is hard-deleted yet.
+- **Support data layer** (grants, sessions, tickets) is owned here; M5
+  builds the centre screens on `grant_support_access`,
+  `revoke_support_access`, `support_access_status`, `raise_ticket` and
+  `reply_my_ticket`, whose names stay stable.
 - **Tickets:** centres raise them from Help (M5 adds the centre form; the
   `raise_ticket` function is here); statuses Open, Waiting on them,
   Solved; priority Normal or High; replies by email and in the app.

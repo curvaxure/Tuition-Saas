@@ -2,7 +2,8 @@
 // with the key id and secret (Edge Function secrets), the webhook
 // signature check, and the pure parts the webhook needs. Pure code is
 // tested with Jest (src/services/__tests__/billingFunctions.test.ts).
-// Test mode only until the owner says live: the keys decide which.
+// Test mode only: live keys (rzp_live_) are refused unless the owner
+// sets RAZORPAY_ALLOW_LIVE=true, so no real charge happens by mistake.
 import { z } from 'npm:zod@4';
 
 const API = 'https://api.razorpay.com/v1';
@@ -12,11 +13,13 @@ export interface RazorpayKeys {
   keySecret: string;
 }
 
-/** The keys, or null when payments are not set up yet (no secrets). */
+/** The keys, or null when payments are not set up yet (no secrets, or
+ * live keys without RAZORPAY_ALLOW_LIVE=true). */
 export function keysFromEnv(get: (name: string) => string | undefined): RazorpayKeys | null {
   const keyId = get('RAZORPAY_KEY_ID');
   const keySecret = get('RAZORPAY_KEY_SECRET');
   if (!keyId || !keySecret) return null;
+  if (keyId.startsWith('rzp_live_') && get('RAZORPAY_ALLOW_LIVE') !== 'true') return null;
   return { keyId, keySecret };
 }
 

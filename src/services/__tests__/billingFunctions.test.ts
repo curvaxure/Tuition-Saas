@@ -139,6 +139,14 @@ describe('checkout input', () => {
     });
     expect(totalCount('yearly')).toBe(10);
   });
+
+  it('refuses live keys unless the owner allows live payments', () => {
+    const env = (allow?: string) => (n: string) =>
+      n === 'RAZORPAY_KEY_ID' ? 'rzp_live_1' : n === 'RAZORPAY_ALLOW_LIVE' ? allow : 's';
+    expect(keysFromEnv(env())).toBeNull();
+    expect(keysFromEnv(env('yes'))).toBeNull();
+    expect(keysFromEnv(env('true'))).toEqual({ keyId: 'rzp_live_1', keySecret: 's' });
+  });
 });
 
 describe('invoice PDF', () => {
