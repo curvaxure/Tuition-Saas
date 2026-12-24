@@ -424,7 +424,8 @@ The menu items that are not phone tabs: the More page and the bottom of Me.
 #### `shellKeys` — constant · [line 5](../../src/features/shell/queries.ts#L5)
 
 - **Type:** `{ branches: () => readonly ["branches"]; years: () => readonly ["academic-years"]; }`
-- **Used in** 1 file, 3 places:
+- **Used in** 2 files, 4 places:
+  - [src/features/onboarding/steps/BranchesStep.tsx](../../src/features/onboarding/steps/BranchesStep.tsx) lines [77](../../src/features/onboarding/steps/BranchesStep.tsx#L77)
   - [src/features/setup/queries.ts](../../src/features/setup/queries.ts) lines [92](../../src/features/setup/queries.ts#L92), [118](../../src/features/setup/queries.ts#L118), [126](../../src/features/setup/queries.ts#L126)
 
 #### `useBranches` — hook · [line 10](../../src/features/shell/queries.ts#L10)

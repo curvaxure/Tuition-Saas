@@ -311,6 +311,18 @@ Composite components (`src/components/` and feature folders):
   PDF and Office files as a row opened by the system),
   `ConsentScreen`, `PermissionSwitches`, `ClashWarning`, `PersonHeader`
 
+- SaaS website, sign up and wizard (M1, 2026-12-24): `Chip` and
+  `ChipGroup` (canvas `fchip`, one or many values); `Button` size `sm` and
+  kinds `ink` (dark fill) and `inverseOutline` (on dark bands); `Text` and
+  `Icon` tones `onInverse`, `onInverseMuted`. Tokens: `bg-inverse`,
+  `text-on-inverse(-muted)`, `border-muted`; font sizes `site-hero(-sm)`,
+  `site-h2(-sm)`, `site-lead`, `site-body`, `site-panel`, `plan`, `price`;
+  widths `max-w-site` 1180, `site-intro` 860, `site-narrow` 820,
+  `site-text` 680, `site-legal` 1060, `signup` 440, `wizard` 640,
+  `w-seg` 320, `w-signup-panel` 520, `w-wizard` 248. Website parts in
+  `src/features/site/parts.tsx` (Wrap, Band, Kicker, PageTitle,
+  SectionTitle, Lead, SiteCard, Columns, FeatureCard, FaqItem).
+
 ## Layout Patterns
 
 - **Breakpoints**: phone < 768 px; tablet 768-1199; desktop ≥ 1200.
@@ -366,8 +378,14 @@ add to the URL, so two roles' screens would share one address. Only
 ```
 app/
   _layout.tsx                 providers (Query, i18n, theme), session guard
+  index.tsx                   web, signed out, no centre host: website
+                              landing (M1); else sign in or role home
+  (site)/                     M1 website (web only): features, pricing,
+                              demo, contact, terms, privacy, refund
+  onboarding.tsx              M1 setup wizard (Centre head, 8 steps)
   (auth)/
     sign-in.tsx
+    signup.tsx                M1 sign up: email, code, centre, done
     forgot-password.tsx
     change-password.tsx       forced on first login
     consent.tsx               students, after password change
@@ -402,7 +420,7 @@ app/
   staff/                      Admin and SuperAdmin
     _layout.tsx
     index.tsx                 Dashboard (cross-branch for SuperAdmin)
-    students/...  teachers/...  timetable/...  attendance/...
+    students/...  teachers/...  (students/import.tsx: Excel import, M1)  timetable/...  attendance/...
     leave-requests/...  fees/...  content/...  announcements/...
     setup/...                 classes, batches, rooms, subjects
     enquiries/... (P2)  exams/... (P2)  promotion/... (P2)  reports/... (P2)

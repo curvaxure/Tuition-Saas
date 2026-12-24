@@ -119,7 +119,7 @@
 - **Returns:** `JSX.Element \| null`
 - **Used in** 3 files, 3 places:
   - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [86](../../src/features/accounts/StudentProfileScreen.tsx#L86)
-  - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [119](../../src/features/accounts/StudentsScreen.tsx#L119)
+  - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [138](../../src/features/accounts/StudentsScreen.tsx#L138)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [223](../../src/features/accounts/TeachersScreen.tsx#L223)
 
 #### `PersonStatusFilter` — type · [line 43](../../src/features/accounts/AdminsScreen.tsx#L43)
@@ -139,7 +139,7 @@ Active / Deactivated / Deleted / All: a filter button beside a people search.
 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
-  - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [95](../../src/features/accounts/StudentsScreen.tsx#L95)
+  - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [114](../../src/features/accounts/StudentsScreen.tsx#L114)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [195](../../src/features/accounts/TeachersScreen.tsx#L195)
 
 #### `AdminsScreen` — component · [line 73](../../src/features/accounts/AdminsScreen.tsx#L73)
@@ -327,7 +327,8 @@ Date of birth and address of a staff member.
 #### `accountKeys` — constant · [line 8](../../src/features/accounts/queries.ts#L8)
 
 - **Type:** `{ all: readonly ["accounts"]; admins: () => readonly ["accounts", "admins"]; teachers: (branchId: string) => readonly ["accounts", "teachers", string]; student…`
-- **Used in:** nowhere else (local, tests only, or used by the framework).
+- **Used in** 1 file, 1 place:
+  - [src/features/studentImport/StudentImport.tsx](../../src/features/studentImport/StudentImport.tsx) lines [101](../../src/features/studentImport/StudentImport.tsx#L101)
 
 #### `useAdmins` — hook · [line 19](../../src/features/accounts/queries.ts#L19)
 
@@ -357,7 +358,7 @@ Date of birth and address of a staff member.
 - **Returns:** `UseQueryResult<accountsApi.StudentAccount[], Error>`
 - **Used in** 3 files, 3 places:
   - [src/features/accounts/StudentSearch.tsx](../../src/features/accounts/StudentSearch.tsx) lines [20](../../src/features/accounts/StudentSearch.tsx#L20)
-  - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [40](../../src/features/accounts/StudentsScreen.tsx#L40)
+  - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [49](../../src/features/accounts/StudentsScreen.tsx#L49)
   - [src/features/fees/FeesScreen.tsx](../../src/features/fees/FeesScreen.tsx) lines [115](../../src/features/fees/FeesScreen.tsx#L115)
 
 #### `useStudent` — hook · [line 39](../../src/features/accounts/queries.ts#L39)
@@ -413,15 +414,17 @@ Live "already taken" check; idle until the text has the username format.
 | `username` | `string` | yes |  |
 
 - **Returns:** `UseQueryResult<boolean, Error>`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
   - [src/features/accounts/UsernameField.tsx](../../src/features/accounts/UsernameField.tsx) lines [67](../../src/features/accounts/UsernameField.tsx#L67)
+  - [src/features/onboarding/steps/StaffStep.tsx](../../src/features/onboarding/steps/StaffStep.tsx) lines [56](../../src/features/onboarding/steps/StaffStep.tsx#L56)
 
 #### `useCreateAccount` — hook · [line 86](../../src/features/accounts/queries.ts#L86)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<accountsApi.CreatedAccount, Error, accountsApi.NewAccount, unknown>`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [117](../../src/features/accounts/AdmitStudentScreen.tsx#L117)
+  - [src/features/onboarding/steps/StaffStep.tsx](../../src/features/onboarding/steps/StaffStep.tsx) lines [43](../../src/features/onboarding/steps/StaffStep.tsx#L43)
 
 #### `useCreateStaff` — hook · [line 96](../../src/features/accounts/queries.ts#L96)
 
@@ -506,12 +509,13 @@ What the signed-in staff member may do on the accounts screens. manage: add and 
 
 - **Parameters:** none
 - **Returns:** `{ manage: boolean; seePay: boolean; }`
-- **Used in** 5 files, 5 places:
+- **Used in** 6 files, 6 places:
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [75](../../src/features/accounts/AdmitStudentScreen.tsx#L75)
   - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [32](../../src/features/accounts/StudentProfileScreen.tsx#L32)
-  - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [39](../../src/features/accounts/StudentsScreen.tsx#L39)
+  - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [48](../../src/features/accounts/StudentsScreen.tsx#L48)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [85](../../src/features/accounts/TeachersScreen.tsx#L85)
   - [src/features/enquiries/EnquiriesScreen.tsx](../../src/features/enquiries/EnquiriesScreen.tsx) lines [191](../../src/features/enquiries/EnquiriesScreen.tsx#L191)
+  - [src/features/studentImport/ImportStudentsScreen.tsx](../../src/features/studentImport/ImportStudentsScreen.tsx) lines [18](../../src/features/studentImport/ImportStudentsScreen.tsx#L18)
 
 ### src/features/accounts/schema.ts
 
@@ -863,19 +867,19 @@ Find an active student of a branch, by name or admission number.
 
 ### src/features/accounts/StudentsScreen.tsx
 
-[src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) · 135 lines
+[src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) · 154 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
 | `expo-router` | `router` |
-| `lucide-react-native` | `GraduationCap` |
+| `lucide-react-native` | `FileSpreadsheet`, `GraduationCap` |
 | `react` | `useState` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `View` |
 | [src/components/editor.tsx](../../src/components/editor.tsx) | `PageBody`, `QueryView`, `SectionHeader` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Banner`, `Card`, `EmptyState`, `ListItem`, `SearchField`, `Select`, `Text` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Banner`, `Button`, `Card`, `EmptyState`, `ListItem`, `SearchField`, `Select`, `Text` |
 | [src/features/setup/parts.tsx](../../src/features/setup/parts.tsx) | `useWorkingBranch` |
 | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) (types) | `PersonStatus`, `StudentAccount` |
 | [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) | `PersonStatusButton`, `PersonStatusLabel` |
@@ -884,7 +888,7 @@ Find an active student of a branch, by name or admission number.
 
 **Exports**
 
-#### `matchesStudent` — function · [line 19](../../src/features/accounts/StudentsScreen.tsx#L19)
+#### `matchesStudent` — function · [line 28](../../src/features/accounts/StudentsScreen.tsx#L28)
 
 Matches name, username, admission number or parent phone (digits only).
 
@@ -896,7 +900,7 @@ Matches name, username, admission number or parent phone (digits only).
 - **Returns:** `boolean`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `StudentsScreen` — component · [line 36](../../src/features/accounts/StudentsScreen.tsx#L36)
+#### `StudentsScreen` — component · [line 45](../../src/features/accounts/StudentsScreen.tsx#L45)
 
 Students of the branch (ui-context.md "Admin: Students list"): search, batch and status filters, tap for the profile, "Admit student" with the Accounts switch. Filtering runs on the branch's list in the app.
 

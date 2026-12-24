@@ -379,7 +379,8 @@ Shows a logo with Upload/Change and Remove. Used for the organisation logo and e
 | `hint` | `string` | yes |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 2 files, 2 places:
+- **Used in** 3 files, 3 places:
+  - [src/features/onboarding/steps/InstituteStep.tsx](../../src/features/onboarding/steps/InstituteStep.tsx) lines [40](../../src/features/onboarding/steps/InstituteStep.tsx#L40)
   - [src/features/setup/BranchLogo.tsx](../../src/features/setup/BranchLogo.tsx) lines [36](../../src/features/setup/BranchLogo.tsx#L36)
   - [src/features/setup/OrgLogo.tsx](../../src/features/setup/OrgLogo.tsx) lines [22](../../src/features/setup/OrgLogo.tsx#L22)
 
@@ -428,9 +429,9 @@ The branch a setup page works on: an Admin's own branch; for the SuperAdmin the 
 
 - **Parameters:** none
 - **Returns:** `{ branchId: string \| null; branches: Branch[]; isSuperAdmin: boolean; loading: boolean; }`
-- **Used in** 17 files, 18 places:
+- **Used in** 18 files, 19 places:
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [73](../../src/features/accounts/AdmitStudentScreen.tsx#L73)
-  - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [38](../../src/features/accounts/StudentsScreen.tsx#L38)
+  - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [47](../../src/features/accounts/StudentsScreen.tsx#L47)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [84](../../src/features/accounts/TeachersScreen.tsx#L84)
   - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [49](../../src/features/announcements/AnnouncementsScreens.tsx#L49)
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [34](../../src/features/attendance/StaffAttendanceScreen.tsx#L34)
@@ -444,6 +445,7 @@ The branch a setup page works on: an Admin's own branch; for the SuperAdmin the 
   - [src/features/promotion/PromotionScreen.tsx](../../src/features/promotion/PromotionScreen.tsx) lines [38](../../src/features/promotion/PromotionScreen.tsx#L38)
   - [src/features/reports/ReportsScreen.tsx](../../src/features/reports/ReportsScreen.tsx) lines [65](../../src/features/reports/ReportsScreen.tsx#L65)
   - [src/features/setup/SetupScreen.tsx](../../src/features/setup/SetupScreen.tsx) lines [31](../../src/features/setup/SetupScreen.tsx#L31)
+  - [src/features/studentImport/ImportStudentsScreen.tsx](../../src/features/studentImport/ImportStudentsScreen.tsx) lines [17](../../src/features/studentImport/ImportStudentsScreen.tsx#L17)
   - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [52](../../src/features/teacherPay/TeacherPayScreen.tsx#L52)
   - [src/features/timetable/StaffTimetableScreen.tsx](../../src/features/timetable/StaffTimetableScreen.tsx) lines [43](../../src/features/timetable/StaffTimetableScreen.tsx#L43)
 
@@ -464,13 +466,16 @@ The branch a setup page works on: an Admin's own branch; for the SuperAdmin the 
 #### `setupKeys` — constant · [line 6](../../src/features/setup/queries.ts#L6)
 
 - **Type:** `{ all: readonly ["setup"]; branches: () => readonly ["setup", "branches"]; orgLogo: () => readonly ["setup", "orgLogo"]; catalog: (table: setupApi.CatalogTable…`
-- **Used in:** nowhere else (local, tests only, or used by the framework).
+- **Used in** 2 files, 2 places:
+  - [src/features/onboarding/steps/AcademicsStep.tsx](../../src/features/onboarding/steps/AcademicsStep.tsx) lines [46](../../src/features/onboarding/steps/AcademicsStep.tsx#L46)
+  - [src/features/onboarding/steps/BranchesStep.tsx](../../src/features/onboarding/steps/BranchesStep.tsx) lines [76](../../src/features/onboarding/steps/BranchesStep.tsx#L76)
 
 #### `useBranchDetails` — hook · [line 24](../../src/features/setup/queries.ts#L24)
 
 - **Parameters:** none
 - **Returns:** `UseQueryResult<setupApi.BranchDetail[], Error>`
-- **Used in** 2 files, 2 places:
+- **Used in** 3 files, 3 places:
+  - [src/features/onboarding/steps/BranchesStep.tsx](../../src/features/onboarding/steps/BranchesStep.tsx) lines [25](../../src/features/onboarding/steps/BranchesStep.tsx#L25)
   - [src/features/setup/BranchLogo.tsx](../../src/features/setup/BranchLogo.tsx) lines [20](../../src/features/setup/BranchLogo.tsx#L20)
   - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [25](../../src/features/setup/BranchesScreen.tsx#L25)
 
@@ -478,7 +483,8 @@ The branch a setup page works on: an Admin's own branch; for the SuperAdmin the 
 
 - **Parameters:** none
 - **Returns:** `UseQueryResult<string \| null, Error>`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
+  - [src/features/onboarding/steps/InstituteStep.tsx](../../src/features/onboarding/steps/InstituteStep.tsx) lines [18](../../src/features/onboarding/steps/InstituteStep.tsx#L18)
   - [src/features/setup/OrgLogo.tsx](../../src/features/setup/OrgLogo.tsx) lines [15](../../src/features/setup/OrgLogo.tsx#L15)
 
 #### `useCatalog` — hook · [line 32](../../src/features/setup/queries.ts#L32)
@@ -581,7 +587,8 @@ Classes of these branches, or of every visible branch ('all').
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, string \| null, unknown>`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
+  - [src/features/onboarding/steps/InstituteStep.tsx](../../src/features/onboarding/steps/InstituteStep.tsx) lines [19](../../src/features/onboarding/steps/InstituteStep.tsx#L19)
   - [src/features/setup/OrgLogo.tsx](../../src/features/setup/OrgLogo.tsx) lines [16](../../src/features/setup/OrgLogo.tsx#L16)
 
 #### `useSaveYear` — hook · [line 113](../../src/features/setup/queries.ts#L113)

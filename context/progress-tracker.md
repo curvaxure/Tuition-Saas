@@ -7,6 +7,19 @@ unit list. Status 2026-12-24: S01 done (scaffold + port, checks pass);
 S02 tenancy schema next. Everything below this section is the history
 of the single-client Tuition-App it was ported from.
 
+- M1 (website, sign up, setup wizard, student import) built 2026-12-24
+  on `feat/saas-website-onboarding`: 8 website pages, email sign up with
+  a 14-day trial, 8-step setup wizard, import from Excel or CSV in the
+  wizard and on Students. Checks pass (typecheck, lint, format, 455 Jest
+  tests, web export); pgTAP 1,295 tests, of which `28` (test 24) and
+  `50` fail only between 18:30 and 24:00 UTC (they compare UTC
+  `current_date` with India dates; existing, not M1). Open questions:
+  sign ups that stop after the email code leave a login with no centre
+  (it can resume; clean-up later); SMS code once a provider is chosen;
+  plan prices and limits come from M2 (website shows placeholders);
+  website copy, brand name and domain are placeholders; no pixel check
+  in a browser was possible from the build machine.
+
 Update this file after every meaningful implementation change.
 
 ## Current Phase

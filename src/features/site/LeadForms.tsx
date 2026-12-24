@@ -22,6 +22,7 @@ import {
   type CentreKind,
   type CentreSize,
   type ContactTopic,
+  type SiteLead,
 } from '@/services/siteApi';
 
 import {
@@ -95,7 +96,7 @@ export function DemoForm() {
   const [kind, setKind] = useState<CentreKind>('institute');
   const [size, setSize] = useState<CentreSize>('up_to_300');
   const [time, setTime] = useState<CallTime>('morning');
-  const send = useMutation({ mutationFn: submitSiteLead });
+  const send = useMutation({ mutationFn: (lead: SiteLead) => submitSiteLead(lead) });
   const { control, handleSubmit, formState } = useForm<DemoInput>({
     resolver: zodResolver(demoSchema),
     defaultValues: { name: '', phone: '', centreName: '', website: '' },
@@ -207,7 +208,7 @@ export function DemoForm() {
 export function ContactForm() {
   const { t } = useTranslation();
   const [topic, setTopic] = useState<ContactTopic>('plans');
-  const send = useMutation({ mutationFn: submitSiteLead });
+  const send = useMutation({ mutationFn: (lead: SiteLead) => submitSiteLead(lead) });
   const { control, handleSubmit, formState } = useForm<ContactInput>({
     resolver: zodResolver(contactSchema),
     defaultValues: { name: '', reach: '', message: '', website: '' },

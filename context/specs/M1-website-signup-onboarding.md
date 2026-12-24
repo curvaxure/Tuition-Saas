@@ -240,6 +240,35 @@ be brought in from an Excel sheet, during setup or later from Students.
   sideways scroll, touch targets 48 px; light and dark.
 - `npm run check` passes; code map rerun.
 
-## Findings
+## Findings (2026-12-24)
 
-(Filled in as parts are built.)
+- Migrations `20261224100100_m1_onboarding.sql` and
+  `20261224100200_m1_student_import.sql`; pgTAP `59_onboarding` (43
+  checks) and `60_student_import` (4 checks) pass. Not applied to the
+  hosted project (the main build thread applies migrations).
+- Branches can't be deleted (audit rows point at them), so a branch taken
+  out in the wizard is set inactive; one with batches, staff or students
+  is refused with `branch_in_use`.
+- Helpers called by the wizard's definer functions live in `public` as
+  security invoker functions granted only to `app_definer`, because
+  `app_definer` has no use of schema `internal`.
+- Supabase Auth has sign ups switched off, so `signup-start` (anon) makes
+  the login and the app then asks for the email code with
+  `shouldCreateUser: false`. A sign up that stops after the code leaves a
+  login with no centre; the same email can carry on later (`pending`).
+  Clean-up of old ones is left open.
+- Reading Excel: SheetJS reading has known advisories, so
+  `import-students` reads `.xlsx` with its own small reader
+  (`_shared/xlsx.ts`: zip directory, shared strings, first sheet) and
+  CSV; the template is written with `npm:xlsx` (writing only) and served
+  from R2 by a signed link, so the template button needs R2 secrets.
+- Fees due in the sheet become the opening due of a fee plan only when
+  the batch has fees set; otherwise the student is made and the result
+  says the fee was not saved.
+- Checks: typecheck (app and functions), lint, format, 455 Jest tests and
+  the web export pass. No browser could be run on the build machine, so
+  the pixel match to the canvas was checked by reading the canvas CSS,
+  not by screenshots.
+- Existing pgTAP files `28_late_fines_refunds` (test 24) and
+  `50_net_collections` fail between 18:30 and 24:00 UTC because they
+  compare UTC `current_date` with India dates; not caused by M1.
