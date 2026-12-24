@@ -9,8 +9,8 @@
 -- * close_centre(code, reason): the Centre head types the centre code to
 --   confirm. The centre is marked closed, every login of the centre is
 --   switched off (kept in centre_closures so the platform team can reopen
---   it within 30 days) and the platform deletes the data 30 days after
---   closed_at (job in M2's platform console).
+--   it within 30 days); centres.delete_after is set to 30 days on, so M2's
+--   deletion job removes the data then, unless the platform undoes it.
 -- * delete_my_account(reason): app stores ask that people can delete their
 --   own account in the app. A student's goes to the office as a delete
 --   request (the existing DPDP flow); a teacher's or office staff
@@ -107,9 +107,15 @@ begin
     set closed_by = excluded.closed_by, reason = excluded.reason, closed_at = now(),
         deactivated_ids = excluded.deactivated_ids, reopened_at = null;
 
-  update public.support_grants set revoked_at = now(), revoked_by = public.current_user_id()
-  where revoked_at is null and ends_at > now();
-  update public.centres set status = 'closed', closed_at = now() where id = v_centre.id;
+  -- Support access ends with the centre (M2's grants and sessions).
+  update public.support_sessions set ended_at = now()
+  where centre_id = v_centre.id and ended_at is null;
+  update public.support_access_grants set revoked_at = now()
+  where centre_id = v_centre.id and revoked_at is null and ends_at > now();
+  -- M2's deletion job removes the data at delete_after (closed_at + 30 days);
+  -- the platform team can undo it until then (platform_cancel_delete).
+  update public.centres set status = 'closed', closed_at = now(), delete_after = now() + interval '30 days'
+  where id = v_centre.id;
   -- Everyone but the caller now; the caller's own login is switched off by
   -- the Edge Function close-centre (finish_centre_close, service role),
   -- because the caller's audit rows need their centre until the end.

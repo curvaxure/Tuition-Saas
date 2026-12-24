@@ -14,7 +14,7 @@
 -- has_perm('accounts') / can_act('fees', ...) keeps working and the app's
 -- session still reads them. has_perm() now also takes the new names
 -- ('<name>' = edit or more, '<name>:view', '<name>:full'); a later migration
--- (20261224100200) moves existing checks onto the finer names.
+-- (20261224130200) moves existing checks onto the finer names.
 --
 -- A staff member with no level rows yet (made before this migration, or by
 -- create-account before the app saved levels) is read from their old
