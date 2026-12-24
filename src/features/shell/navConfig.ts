@@ -7,6 +7,7 @@ import {
   CalendarCheck,
   CalendarDays,
   CalendarOff,
+  ChartLine,
   ClipboardCheck,
   FileCheck2,
   FolderOpen,
@@ -18,6 +19,7 @@ import {
   LifeBuoy,
   Layers,
   Megaphone,
+  MessagesSquare,
   Menu as MenuIcon,
   Repeat,
   Settings2,
@@ -72,7 +74,9 @@ export type NavLabel =
   | 'myPay'
   | 'exams'
   | 'enquiries'
-  | 'promotion';
+  | 'promotion'
+  | 'progress'
+  | 'chat';
 
 export interface NavItem {
   /** Route name inside the section folder (file path without extension). */
@@ -118,6 +122,16 @@ const TEACHER: NavItem[] = [
   item('teacher', 'leave', { label: 'leave', icon: CalendarOff }),
   item('teacher', 'exams', { label: 'exams', icon: FileCheck2 }),
   item('teacher', 'pay', { label: 'myPay', icon: Wallet, feature: 'teacherPay' }),
+];
+
+// Parent (M3): Home, Progress, Fees, Chat, Me on phones; the web side nav
+// leaves Chat to the chat module (design W-P-*).
+const PARENT: NavItem[] = [
+  item('parent', 'index', { label: 'home', icon: House, phoneTab: true }),
+  item('parent', 'progress', { label: 'progress', icon: ChartLine, phoneTab: true }),
+  item('parent', 'fees', { label: 'fees', icon: Wallet, phoneTab: true }),
+  item('parent', 'chats', { label: 'chat', icon: MessagesSquare, phoneTab: true }),
+  item('parent', 'me', { label: 'me', icon: User, phoneTab: true }),
 ];
 
 const STAFF: NavItem[] = [
@@ -196,6 +210,7 @@ export const PROFILE_ITEMS: Record<RoleSection, NavItem> = {
   student: item('student', 'profile', { label: 'profile', icon: UserRound }),
   teacher: item('teacher', 'profile', { label: 'profile', icon: UserRound }),
   staff: item('staff', 'profile', { label: 'profile', icon: UserRound }),
+  parent: item('parent', 'profile', { label: 'profile', icon: UserRound }),
 };
 
 /** Every route a section's navigator knows about (filtered menus come from navItemsFor). */
@@ -203,6 +218,7 @@ export const SECTION_ROUTES: Record<RoleSection, NavItem[]> = {
   student: [...STUDENT, PROFILE_ITEMS.student],
   teacher: [...TEACHER, PROFILE_ITEMS.teacher],
   staff: [...STAFF, MORE_ITEM, PROFILE_ITEMS.staff],
+  parent: [...PARENT, PROFILE_ITEMS.parent],
 };
 
 /**
@@ -226,6 +242,8 @@ function itemsForRole(role: Role, permissions: readonly AdminPermission[]): NavI
       return STUDENT;
     case 'teacher':
       return TEACHER;
+    case 'parent':
+      return PARENT;
     case 'super_admin':
       return STAFF.filter((entry) => !entry.adminOnly);
     case 'admin':

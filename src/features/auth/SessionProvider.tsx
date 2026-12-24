@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 import { AppError, toAppError } from '@/lib/errors';
 import { queryClient } from '@/lib/queryClient';
+import { useParentChild } from '@/stores/parentChild';
 import { useScope } from '@/stores/scope';
 import * as authService from '@/services/authService';
 import * as pushService from '@/services/pushService';
@@ -41,6 +42,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const show = useCallback(async (user: authService.SignedInUser | null) => {
     queryClient.clear();
     useScope.getState().reset();
+    useParentChild.getState().reset();
     setOtherAccounts(user ? await authService.listOtherAccounts() : []);
     setState(user ? { status: 'signedIn', user } : { status: 'signedOut' });
   }, []);

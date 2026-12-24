@@ -1469,14 +1469,14 @@ isOneToOne: false
                   ]
                 },"leave_requests": {
                   Row: {
-                    "academic_year_id": string,"batch_id": string,"branch_id": string,"call_note": string | null,"centre_id": string,"created_at": string,"decided_at": string | null,"decided_by": string | null,"from_date": string,"id": string,"reason": string,"status": string,"student_id": string,"to_date": string,"updated_at": string
+                    "academic_year_id": string,"batch_id": string,"branch_id": string,"call_note": string | null,"centre_id": string,"created_at": string,"decided_at": string | null,"decided_by": string | null,"from_date": string,"id": string,"reason": string,"requested_by": string | null,"status": string,"student_id": string,"to_date": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "academic_year_id": string,"batch_id": string,"branch_id": string,"call_note"?: string | null,"centre_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"from_date": string,"id"?: string,"reason": string,"status"?: string,"student_id": string,"to_date": string,"updated_at"?: string
+                    "academic_year_id": string,"batch_id": string,"branch_id": string,"call_note"?: string | null,"centre_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"from_date": string,"id"?: string,"reason": string,"requested_by"?: string | null,"status"?: string,"student_id": string,"to_date": string,"updated_at"?: string
                   }
                   Update: {
-                    "academic_year_id"?: string,"batch_id"?: string,"branch_id"?: string,"call_note"?: string | null,"centre_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"from_date"?: string,"id"?: string,"reason"?: string,"status"?: string,"student_id"?: string,"to_date"?: string,"updated_at"?: string
+                    "academic_year_id"?: string,"batch_id"?: string,"branch_id"?: string,"call_note"?: string | null,"centre_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"from_date"?: string,"id"?: string,"reason"?: string,"requested_by"?: string | null,"status"?: string,"student_id"?: string,"to_date"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1506,6 +1506,12 @@ isOneToOne: false
     },{
       foreignKeyName: "leave_requests_decided_by_fkey"
       columns: ["decided_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "leave_requests_requested_by_fkey"
+      columns: ["requested_by"]
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
@@ -1900,6 +1906,44 @@ isOneToOne: true
       columns: ["logo_file_id"]
 isOneToOne: false
       referencedRelation: "files"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"parent_links": {
+                  Row: {
+                    "centre_id": string,"created_at": string,"created_by": string | null,"id": string,"parent_id": string,"relation": string,"student_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "centre_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"parent_id": string,"relation": string,"student_id": string
+                  }
+                  Update: {
+                    "centre_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"parent_id"?: string,"relation"?: string,"student_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "parent_links_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parent_links_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parent_links_parent_id_fkey"
+      columns: ["parent_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parent_links_student_id_fkey"
+      columns: ["student_id"]
+isOneToOne: false
+      referencedRelation: "students"
       referencedColumns: ["id"]
     }
                   ]
@@ -3230,6 +3274,9 @@ isOneToOne: true
 "apply_subject":
 { Args: { "p_academic_year_id"?: string,"p_batch_ids"?: (string)[],"p_branch_ids": (string)[],"p_is_active": boolean,"p_name": string,"p_original_name": string }; Returns: number
                            },
+"ask_child_data_request":
+{ Args: { "p_kind": string,"p_note"?: string,"p_student": string }; Returns: string
+                           },
 "ask_data_request":
 { Args: { "p_kind": string,"p_note"?: string,"p_requested_by": string }; Returns: string
                            },
@@ -3395,6 +3442,24 @@ isOneToOne: true
 "check_request":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
+"child_leave_preview":
+{ Args: { "p_from": string,"p_student": string,"p_to": string }; Returns: {
+              "lecture_id": string,"starts_at": string,"subject_name": string
+            }[]
+                           },
+"child_lectures":
+{ Args: { "p_from": string,"p_student": string,"p_to": string }; Returns: {
+              "attendance": string,"ends_at": string,"is_online": boolean,"lecture_id": string,"room_name": string,"starts_at": string,"status": string,"subject_name": string,"teacher_name": string
+            }[]
+                           },
+"child_receipt":
+{ Args: { "p_receipt": string }; Returns: Json
+                           },
+"child_updates":
+{ Args: { "p_limit"?: number,"p_student": string }; Returns: {
+              "author_name": string,"author_role": string,"body": string,"id": string,"published_at": string,"title": string
+            }[]
+                           },
 "claim_outbox":
 { Args: { "p_limit"?: number }; Returns: {
               "body": string,"channel": string,"data": Json,"email": string,"first_name": string,"id": string,"kind": string,"title": string,"tokens": (string)[],"user_id": string
@@ -3435,6 +3500,9 @@ isOneToOne: true
                            },
 "create_fee_plan_in":
 { Args: { "p_batch": string,"p_discount"?: number,"p_note"?: string,"p_opening_due"?: number,"p_scholarship"?: number,"p_student": string }; Returns: string
+                           },
+"create_parent_rows":
+{ Args: { "p_email"?: string,"p_full_name": string,"p_phone"?: string,"p_relation": string,"p_student": string,"p_user_id": string,"p_username": string }; Returns: Json
                            },
 "current_user_id":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -3575,6 +3643,11 @@ isOneToOne: true
 "file_extension":
 { Args: { "p_mime": string }; Returns: string
                            },
+"find_parents":
+{ Args: { "p_query": string }; Returns: {
+              "children": string,"contact_phone": string,"full_name": string,"parent_id": string,"username": string
+            }[]
+                           },
 "find_teacher":
 { Args: { "p_username": string }; Returns: {
               "full_name": string,"id": string
@@ -3625,6 +3698,9 @@ isOneToOne: true
                            },
 "is_backend":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"is_parent_of":
+{ Args: { "p_student": string }; Returns: boolean
                            },
 "is_staff_of":
 { Args: { "branch": string }; Returns: boolean
@@ -3721,6 +3797,14 @@ isOneToOne: true
 "link_enquiry_student":
 { Args: { "p_id": string,"p_student": string }; Returns: undefined
                            },
+"link_parent":
+{ Args: { "p_parent": string,"p_relation": string,"p_student": string }; Returns: undefined
+                           },
+"login_of":
+{ Args: { "p_user": string }; Returns: {
+              "created_at": string,"email": string
+            }[]
+                           },
 "mark_all_read":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
@@ -3741,6 +3825,11 @@ isOneToOne: true
                            },
 "my_centre_code":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"my_children":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "admission_no": string,"batch_name": string,"branch_name": string,"class_name": string,"full_name": string,"relation": string,"student_id": string
+            }[]
                            },
 "my_due_work":
 { Args: Record<PropertyKey, never>; Returns: {
@@ -4012,6 +4101,9 @@ isOneToOne: true
 "report_year":
 { Args: { "p_year": string }; Returns: string
                            },
+"request_child_leave":
+{ Args: { "p_from": string,"p_reason": string,"p_student": string,"p_to": string }; Returns: string
+                           },
 "request_leave":
 { Args: { "p_from": string,"p_reason": string,"p_to": string }; Returns: string
                            },
@@ -4181,6 +4273,11 @@ isOneToOne: true
 "student_fees":
 { Args: { "p_student": string,"p_year"?: string }; Returns: Json
                            },
+"student_parents":
+{ Args: { "p_student": string }; Returns: {
+              "children": number,"contact_email": string,"contact_phone": string,"full_name": string,"is_active": boolean,"must_change_password": boolean,"parent_id": string,"relation": string,"username": string
+            }[]
+                           },
 "submit_assignment":
 { Args: { "p_assignment": string,"p_files": (string)[],"p_note": string }; Returns: string
                            },
@@ -4249,6 +4346,9 @@ isOneToOne: true
 "undo_turn_in":
 { Args: { "p_assignment": string }; Returns: Json
                            },
+"unlink_parent":
+{ Args: { "p_parent": string,"p_student": string }; Returns: undefined
+                           },
 "update_person_details":
 { Args: { "p_contact_email"?: string,"p_contact_phone"?: string,"p_full_name": string,"p_user": string }; Returns: undefined
                            },
@@ -4257,6 +4357,9 @@ isOneToOne: true
                            },
 "waive_fine":
 { Args: { "p_fine": string,"p_reason": string }; Returns: string
+                           },
+"withdraw_child_leave":
+{ Args: { "p_id": string }; Returns: undefined
                            },
 "withdraw_leave":
 { Args: { "p_id": string }; Returns: undefined

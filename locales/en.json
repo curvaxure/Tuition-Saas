@@ -58,7 +58,9 @@
     "exams": "Exams",
     "enquiries": "Enquiries",
     "promotion": "Promotion",
-    "profile": "My profile"
+    "profile": "My profile",
+    "progress": "Progress",
+    "chat": "Chat"
   },
   "shell": {
     "back": "Back",
@@ -385,7 +387,11 @@
     "transferDate": "Pick a date from when the student joined their batch, up to today.",
     "requestOpen": "You have already asked for this. The office will reply.",
     "requestHandled": "This request was already handled.",
-    "centreRequired": "Pick your centre first."
+    "centreRequired": "Pick your centre first.",
+    "alreadyLinked": "This parent is already linked to this student.",
+    "notYourChild": "This child isn't linked to your parent account. Ask the centre to link them.",
+    "wrongPin": "Wrong PIN. Try again.",
+    "pinLocked": "Too many wrong tries. The parent was signed out of this phone; sign in again with the password."
   },
   "files": {
     "uploading": "Uploading {{name}}",
@@ -2223,7 +2229,8 @@
       "student": "Student",
       "teacher": "Teacher",
       "admin": "Admin",
-      "super_admin": "SuperAdmin"
+      "super_admin": "SuperAdmin",
+      "parent": "Parent"
     },
     "fields": {
       "branch": "Branch",
