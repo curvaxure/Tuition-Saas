@@ -435,6 +435,7 @@ permission switch is off are removed, not greyed.
 | Teacher | Today · Timetable · Classes · Doubts (P2) · Me | Leave (P2), My pay (P2, own pay summary only), Announcements (draft, sent for approval) |
 | Admin | Dashboard · Students · Teachers · Timetable · More | Attendance, Leave requests, Fees, Content, Announcements (incl. approvals), Setup, Audit log, Enquiries (P2), Exams (P2), Teacher pay (P2), Teacher performance (P2), Promotion (P2), Reports (P2) |
 | SuperAdmin | Dashboard · Branches · People · Reports · More | Everything Admin has + Admins, Transfers, Years, Boards, Consent and data requests |
+| Parent (M3) | Home · Progress · Fees · Chat · Me | Same five in the side nav; the active child is a chip in the header. Leave, data request and PIN open from Me |
 
 Top bar on every screen: title, notification bell with unread count,
 avatar menu (profile, settings, report a problem, sign out).
@@ -442,6 +443,12 @@ Students with more than one child signed in on the device see the
 `AccountSwitcher` in place of the avatar: the active child's initials and
 first name; tapping opens a sheet listing each child (name, class, unread
 count) plus "Add another child". One tap switches.
+A parent saved on the same phone shows in that sheet with a lock: moving
+from a child to the parent asks the parent's 4-digit PIN (M3,
+`app/(auth)/pin-switch.tsx`); a child with no parent saved sees "Add my
+parent". Parent screens use `text-stat` (34/38) for big numbers,
+`bg-ink` / `text-on-ink` for the selected filter chip, size `18` (72 px)
+tiles and width `aside` (380 px) for the web side column.
 SuperAdmin also gets a branch picker ("All branches" or one branch) that
 filters every list and dashboard; Admin sees their branch name as a
 static chip. Year picker appears on staff screens and defaults to the

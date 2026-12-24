@@ -125,7 +125,8 @@ Then in parallel (one agent each, own branch, merged into feat/saas-build):
 - M1 Website, sign up, onboarding wizard, bulk student import.
 - M2 Plans and billing (Razorpay), plan limits/states, platform console
   (centres, plans, coupons, revenue, tickets, team, support access log).
-- M3 Parent role, parent/child switch with PIN.
+- M3 Parent role, parent/child switch with PIN. BUILT on
+  `feat/saas-parent`, waiting for merge (spec `M3-parent.md`).
 - M4 Chat.
 - M5 Centre policies (12), office staff presets grid, support access
   grant, close centre / export / delete account.
