@@ -38,6 +38,13 @@ insert into public.academic_years (label, starts_on, ends_on)
   values ('2089-90', '2089-06-01', '2090-05-31');
 -- end fixtures
 
+-- These tests pin the rules from before centre policies (SaaS M5b):
+-- teachers mark their own lectures for 48 hours, change their own
+-- lectures, students ask for absence, classmates' doubts show names.
+insert into public.centre_policies (attendance_marking, attendance_window_hours, student_self_absence,
+                                    teacher_lecture_changes, doubts_without_names)
+values ('teacher_window', 48, 'approval', 'allowed', 'off');
+
 -- Unit 07 fixtures: Admin A also has the Academics switch (Admin B has no
 -- switches); a past year; setup rows in both branches.
 insert into public.admin_permissions (user_id, permission) values
@@ -241,7 +248,7 @@ select throws_ok(
   'An Admin of another branch cannot cancel the lecture'
 );
 reset role;
-insert into public.app_settings (key, value) values ('teachers_change_lectures', 'false');
+update public.centre_policies set teacher_lecture_changes = 'off';
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000004"}', true);
 select throws_ok(
@@ -254,7 +261,7 @@ select ok(
   'can_change_lecture says no to the teacher while the setting is off'
 );
 reset role;
-delete from public.app_settings where key = 'teachers_change_lectures';
+update public.centre_policies set teacher_lecture_changes = 'allowed';
 
 -- Admin A restores L1
 set local role authenticated;
