@@ -187,3 +187,20 @@ review sessions).
   plan.key)` would miss two plans); 126 arbitrary values; token names
   (`inverse`, `on-inverse`, `inverseOutline`).
 - Base fees date tests fixed by the lead (189e721).
+
+### 2026-12-24 23:45 UTC: M2 and M5 fix pushes; M1 plan codes corrected
+
+- **M1:** my plan-code point was wrong: M2's `plans` uses starter, growth,
+  pro, enterprise (names Solo, Institute, ...); only M2's contract note
+  said solo/institute. Withdrawn; M2 asked to correct its note. M1 open:
+  126 arbitrary values, token names.
+- **M2 59edcf7:** migrations `20261224120100/120200/120300`; live keys
+  refused without `RAZORPAY_ALLOW_LIVE`; closed centres due for deletion
+  logged. Open: token names, about 66 arbitrary values.
+- **M5 9993dc1:** own support tables and functions removed; screens on
+  M2's functions; `close_centre` sets `delete_after` and ends M2's grants
+  and sessions; migrations `1301xx`, tests 65-67. Blocker: it merged M2
+  before M2's rename, so it still carries M2's migrations as
+  `20261224100100/100200/100300`: billing tables would be created twice.
+  Asked to merge M2 again and drop the old files. Open: token names,
+  phone Delete, choose centre / solo switch, M5 spec, docs, code map.
