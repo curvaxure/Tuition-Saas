@@ -125,3 +125,19 @@ For the lead's design pass: canvas teacher bar is Today, Timetable,
 Classes, Doubts, Chat, Me (T-Today); chat's nav has no Doubts tab.
 Nobody has looked at the screens by eye yet (no browser in the module or
 review sessions).
+
+### 2026-12-24 19:00 UTC: M4 re-check (bf347ef) and status of the others
+
+- M4: blockers 1 and 2 fixed (migration `20261224150100_chat.sql`, test
+  `75_chat`, spec `M4-chat.md`; `chat_policy` is plpgsql, reads
+  `centre_policy()` when present, roles-doc defaults otherwise). Blocker 3
+  (staff Chat reports screen) open. The parent chat page is M3's route
+  `/parent/chats` rendering M4's `ChatHome` (no second chat UI).
+- M1 08bfc73, M2 f39cb89, M3 d0ccd6a, M5 c4808e6: still on the clashing
+  `20261224100100` versions; M5 still creates `support_grants`,
+  `support_visits`, `support_tickets`, `support_ticket_messages` and does
+  not contain M2's branch. The 18:25 notes had queued behind long turns;
+  re-sent as interrupting messages.
+- Base: two older fees tests reported failing after midnight IST (UTC
+  date compared with the Indian date). Jest passes in UTC and
+  Asia/Kolkata at 00:12 IST, so likely pgTAP. Sent to the lead.
