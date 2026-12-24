@@ -24,9 +24,11 @@ import { useNavKeep } from './useNavKeep';
 /** Staff phones: every menu item that is not a bottom tab. */
 export function MoreScreen() {
   const { state } = useSession();
-  const keep = useNavKeep(state.status === 'signedIn' ? state.user.profile.role : null);
+  const centreRole = state.status === 'signedIn' ? state.user.profile.role : null;
+  const keep = useNavKeep(centreRole === 'platform' ? null : centreRole);
   if (state.status !== 'signedIn') return null;
   const { role, permissions } = state.user.profile;
+  if (role === 'platform') return null;
   return (
     <ScrollView contentContainerClassName="w-full max-w-content self-center p-4">
       <OverflowList items={overflowItems(role, navItemsFor(role, permissions, keep))} />
@@ -46,6 +48,7 @@ export function MeScreen() {
   const phone = useBreakpoint() === 'phone';
   if (state.status !== 'signedIn') return null;
   const { role, permissions } = state.user.profile;
+  if (role === 'platform') return null;
   const items: NavItem[] = overflowItems(role, navItemsFor(role, permissions));
   return (
     <ScrollView contentContainerClassName="w-full max-w-content flex-grow self-center gap-6 p-4 tablet:p-6">

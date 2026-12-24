@@ -11,6 +11,8 @@ export interface SwitchProps {
   value: boolean;
   onValueChange: (value: boolean) => void;
   disabled?: boolean;
+  /** Only the track shows (a table cell); the label stays for screen readers. */
+  labelHidden?: boolean;
 }
 
 /**
@@ -24,6 +26,7 @@ export function Switch({
   value,
   onValueChange,
   disabled = false,
+  labelHidden = false,
 }: SwitchProps) {
   return (
     <Pressable
@@ -36,14 +39,16 @@ export function Switch({
       onPress={() => onValueChange(!value)}
       className={cn('min-h-12 flex-row items-center gap-3 py-1', disabled && 'opacity-50')}
     >
-      <View className="flex-1 gap-1">
-        <Text>{label}</Text>
-        {description ? (
-          <Text variant="caption" tone="secondary">
-            {description}
-          </Text>
-        ) : null}
-      </View>
+      {labelHidden ? null : (
+        <View className="flex-1 gap-1">
+          <Text>{label}</Text>
+          {description ? (
+            <Text variant="caption" tone="secondary">
+              {description}
+            </Text>
+          ) : null}
+        </View>
+      )}
       <View
         aria-hidden
         className={cn(

@@ -2,7 +2,7 @@
 -- support needs the Centre head's grant.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(32);
+select plan(36);
 
 insert into public.centres (id, code, name, status, plan, trial_ends_at) values
   ('c7000000-0000-4000-8000-00000000000a', 'cons-alpha', 'Cons Alpha', 'trial', 'trial', now() + interval '2 days'),
@@ -27,6 +27,14 @@ set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"7a000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
 select throws_ok($$ select public.platform_overview() $$, '42501', null, 'a Centre head cannot open the console');
 select is(public.platform_me(), null, 'and is not platform staff');
+select throws_ok($$ update public.plans set name = 'Mine' where code = 'starter' $$, '42501', null,
+  'a Centre head cannot change plans directly');
+select throws_ok($$ update public.platform_settings set value = '1' where key = 'paused_data_days' $$, '42501', null,
+  'or platform settings');
+select throws_ok($$ insert into public.coupons (code, kind, value) values ('FREE', 'percent', 100) $$, '42501', null,
+  'or add a coupon');
+select throws_ok($$ select public.platform_save_coupon(null, 'FREE', 'percent', 100, null, null, null) $$, '42501', null,
+  'or save one through the console');
 select lives_ok($$ select public.raise_ticket('Fee import is wrong', 'Three students show zero due.') $$,
   'a Centre head raises a ticket');
 

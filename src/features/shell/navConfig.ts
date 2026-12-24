@@ -1,5 +1,11 @@
 import {
   ArrowUpRight,
+  BadgePercent,
+  Globe,
+  KeyRound,
+  LineChart,
+  MessagesSquare,
+  UsersRound,
   PhoneCall,
   BarChart3,
   BookOpen,
@@ -33,7 +39,7 @@ import {
 import type { FeatureName } from '../../../clients/types';
 import type { RoleSection } from '@/features/auth/roleHome';
 import { isFeatureEnabled } from '@/lib/clientConfig';
-import type { AdminPermission, Role } from '@/services/api';
+import type { AdminPermission, PlatformRole, Role } from '@/services/api';
 
 // ui-context.md "Navigation per role". Phone: the items marked phoneTab
 // in the bottom bar (staff also get "More"). Tablet and desktop: every
@@ -74,7 +80,17 @@ export type NavLabel =
   | 'exams'
   | 'enquiries'
   | 'promotion'
-  | 'billing';
+  | 'billing'
+  // Platform owner console (SaaS M2).
+  | 'overview'
+  | 'institutes'
+  | 'revenue'
+  | 'plansFeatures'
+  | 'coupons'
+  | 'tickets'
+  | 'supportSignIn'
+  | 'team'
+  | 'website';
 
 export interface NavItem {
   /** Route name inside the section folder (file path without extension). */
@@ -91,6 +107,10 @@ export interface NavItem {
   adminOnly?: boolean;
   /** Shown only when this client has the feature switched on. */
   feature?: FeatureName;
+  /** Console: only these company roles (the owner sees everything). */
+  platformRoles?: PlatformRole[];
+  /** Console: the side nav group it sits under. */
+  group?: 'platform' | 'public';
 }
 
 const item = (
@@ -192,6 +212,47 @@ const STAFF: NavItem[] = [
   item('staff', 'billing', { label: 'billing', icon: CreditCard, superAdminOnly: true }),
 ];
 
+// The platform owner console (canvas W-P-*): one side nav on every width.
+export const PLATFORM: NavItem[] = [
+  item('platform', 'index', { label: 'overview', icon: LayoutDashboard, group: 'platform' }),
+  item('platform', 'institutes', { label: 'institutes', icon: Building2, group: 'platform' }),
+  item('platform', 'revenue', {
+    label: 'revenue',
+    icon: LineChart,
+    group: 'platform',
+    platformRoles: ['billing'],
+  }),
+  item('platform', 'plans', { label: 'plansFeatures', icon: Layers, group: 'platform' }),
+  item('platform', 'coupons', {
+    label: 'coupons',
+    icon: BadgePercent,
+    group: 'platform',
+    platformRoles: ['billing', 'sales'],
+  }),
+  item('platform', 'tickets', {
+    label: 'tickets',
+    icon: MessagesSquare,
+    group: 'platform',
+    platformRoles: ['support'],
+  }),
+  item('platform', 'support', {
+    label: 'supportSignIn',
+    icon: KeyRound,
+    group: 'platform',
+    platformRoles: ['support'],
+  }),
+  item('platform', 'team', { label: 'team', icon: UsersRound, group: 'platform', platformRoles: [] }),
+];
+
+/** Console items a company role may open (owner: all; team: owner only). */
+export function platformItemsFor(role: PlatformRole): NavItem[] {
+  return PLATFORM.filter(
+    (entry) => role === 'owner' || entry.platformRoles === undefined || entry.platformRoles.includes(role),
+  );
+}
+
+export const PLATFORM_WEBSITE_ICON = Globe;
+
 /** Staff phones get a "More" tab listing the items that are not tabs. */
 export const MORE_ITEM: NavItem = item('staff', 'more', { label: 'more', icon: MenuIcon });
 
@@ -200,6 +261,7 @@ export const PROFILE_ITEMS: Record<RoleSection, NavItem> = {
   student: item('student', 'profile', { label: 'profile', icon: UserRound }),
   teacher: item('teacher', 'profile', { label: 'profile', icon: UserRound }),
   staff: item('staff', 'profile', { label: 'profile', icon: UserRound }),
+  platform: item('platform', 'profile', { label: 'profile', icon: UserRound }),
 };
 
 /** Every route a section's navigator knows about (filtered menus come from navItemsFor). */
@@ -207,6 +269,7 @@ export const SECTION_ROUTES: Record<RoleSection, NavItem[]> = {
   student: [...STUDENT, PROFILE_ITEMS.student],
   teacher: [...TEACHER, PROFILE_ITEMS.teacher],
   staff: [...STAFF, MORE_ITEM, PROFILE_ITEMS.staff],
+  platform: PLATFORM,
 };
 
 /**

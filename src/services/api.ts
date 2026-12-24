@@ -11,9 +11,16 @@ function isRole(value: string): value is Role {
   return (ROLES as readonly string[]).includes(value);
 }
 
+/** The company's own team (platform owner console, SaaS M2). */
+export const PLATFORM_ROLES = ['owner', 'support', 'sales', 'billing'] as const;
+export type PlatformRole = (typeof PLATFORM_ROLES)[number];
+
 export interface MyProfile {
   id: string;
-  role: Role;
+  /** A centre role, or 'platform' for the company's team (no centre). */
+  role: Role | 'platform';
+  /** Set for the company's team only. */
+  platformRole?: PlatformRole;
   username: string;
   fullName: string;
   /** Next first-login gate; 'ok' once the password is changed and (students) consent given. */
@@ -62,6 +69,11 @@ export async function getMyProfile(userId: string): Promise<MyProfile> {
   if (profile.error) throw toAppError(profile.error);
   if (gate.error) throw toAppError(gate.error);
   if (switches.error) throw toAppError(switches.error);
+  // No centre profile: the company's own team signs in to the console.
+  if (!profile.data) {
+    const platform = await getPlatformProfile(userId);
+    if (platform) return platform;
+  }
   // my_gate() is null for a deactivated or deleted account.
   if (!profile.data || gate.data === null) throw new AppError('account_inactive');
   if (!isRole(profile.data.role) || !isGate(gate.data)) throw new AppError('unknown');
@@ -78,6 +90,27 @@ export async function getMyProfile(userId: string): Promise<MyProfile> {
         : role === 'admin'
           ? switches.data.map((row) => row.permission).filter(isAdminPermission)
           : [],
+  };
+}
+
+function isPlatformRole(value: unknown): value is PlatformRole {
+  return typeof value === 'string' && (PLATFORM_ROLES as readonly string[]).includes(value);
+}
+
+/** The company's team member signed in, or null (platform_me, SaaS M2). */
+async function getPlatformProfile(userId: string): Promise<MyProfile | null> {
+  const { data, error } = await supabase.rpc('platform_me');
+  if (error) throw toAppError(error);
+  const me = data as { role?: unknown; name?: unknown } | null;
+  if (!me || !isPlatformRole(me.role)) return null;
+  return {
+    id: userId,
+    role: 'platform',
+    platformRole: me.role,
+    username: '',
+    fullName: typeof me.name === 'string' ? me.name : '',
+    gate: 'ok',
+    permissions: [],
   };
 }
 

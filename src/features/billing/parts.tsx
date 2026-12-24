@@ -218,6 +218,7 @@ export function IconTile({
 /** Canvas .row inside a flat card: tile, title and subtitle, right side. */
 export function Row({
   icon,
+  iconTone,
   title,
   subtitle,
   right,
@@ -227,6 +228,7 @@ export function Row({
   accessibilityLabel,
 }: {
   icon?: LucideIcon;
+  iconTone?: 'neutral' | 'yellow' | 'red' | 'amber' | 'blue' | 'green';
   title: string;
   subtitle?: string;
   right?: ReactNode;
@@ -237,7 +239,7 @@ export function Row({
 }) {
   const content = (
     <>
-      {icon ? <IconTile icon={icon} /> : null}
+      {icon ? <IconTile icon={icon} tone={iconTone} /> : null}
       <View className="min-w-0 flex-1">
         <Text numberOfLines={1} mono={mono} className={cn('font-semibold', mono && 'text-[14px]')}>
           {title}
@@ -290,6 +292,8 @@ const TILE_TONES = {
 } as const;
 
 const TILE_GAPS = {
+  0: 'gap-0',
+  0.5: 'gap-0.5',
   1: 'gap-1',
   1.5: 'gap-1.5',
   2: 'gap-2',

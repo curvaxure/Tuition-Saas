@@ -35,7 +35,9 @@ export function AppShell({ section }: { section: RoleSection }) {
   const pathname = usePathname();
   const breakpoint = useBreakpoint();
   const { state } = useSession();
-  const profile = state.status === 'signedIn' ? state.user.profile : null;
+  const signedIn = state.status === 'signedIn' ? state.user.profile : null;
+  // The company's team has its own console shell (/platform).
+  const profile = signedIn && signedIn.role !== 'platform' ? { ...signedIn, role: signedIn.role } : null;
   const staff = section === 'staff';
   const { isPastYear } = useActiveYear();
   const keep = useNavKeep(profile?.role ?? null);
