@@ -6,7 +6,8 @@ Backend is Supabase (Postgres + RLS, Auth, Edge Functions, Realtime), files
 are on Cloudflare R2. The app is white-label: each tuition owner gets
 a personalised build from `clients/<client-id>/config.ts`.
 
-Read the following files in order before implementing
+Read `context/saas-plan.md` first (the SaaS build plan and current
+unit), then the following files in order before implementing
 or making any architectural decision:
 
 1. `context/project-overview.md` — product definition,

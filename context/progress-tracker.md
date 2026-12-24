@@ -1,5 +1,12 @@
 # Progress Tracker
 
+## SaaS build (current)
+
+See `context/saas-plan.md` for the plan, decisions, tenancy design and
+unit list. Status 2026-12-24: S01 done (scaffold + port, checks pass);
+S02 tenancy schema next. Everything below this section is the history
+of the single-client Tuition-App it was ported from.
+
 Update this file after every meaningful implementation change.
 
 ## Current Phase
