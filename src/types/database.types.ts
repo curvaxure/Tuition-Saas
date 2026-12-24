@@ -419,14 +419,14 @@ isOneToOne: false
                   ]
                 },"batches": {
                   Row: {
-                    "academic_year_id": string,"board_id": string,"branch_id": string,"centre_id": string,"class_id": string,"created_at": string,"id": string,"is_active": boolean,"medium_id": string,"name": string,"shift": string,"starts_on": string | null,"updated_at": string
+                    "academic_year_id": string,"board_id": string,"branch_id": string,"centre_id": string,"class_id": string,"created_at": string,"id": string,"is_active": boolean,"medium_id": string,"name": string,"shift": string,"starts_on": string | null,"updated_at": string,"usual_days": (number)[] | null,"usual_ends_at": string | null,"usual_room_id": string | null,"usual_starts_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "academic_year_id": string,"board_id": string,"branch_id": string,"centre_id"?: string,"class_id": string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"medium_id": string,"name": string,"shift": string,"starts_on"?: string | null,"updated_at"?: string
+                    "academic_year_id": string,"board_id": string,"branch_id": string,"centre_id"?: string,"class_id": string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"medium_id": string,"name": string,"shift": string,"starts_on"?: string | null,"updated_at"?: string,"usual_days"?: (number)[] | null,"usual_ends_at"?: string | null,"usual_room_id"?: string | null,"usual_starts_at"?: string | null
                   }
                   Update: {
-                    "academic_year_id"?: string,"board_id"?: string,"branch_id"?: string,"centre_id"?: string,"class_id"?: string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"medium_id"?: string,"name"?: string,"shift"?: string,"starts_on"?: string | null,"updated_at"?: string
+                    "academic_year_id"?: string,"board_id"?: string,"branch_id"?: string,"centre_id"?: string,"class_id"?: string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"medium_id"?: string,"name"?: string,"shift"?: string,"starts_on"?: string | null,"updated_at"?: string,"usual_days"?: (number)[] | null,"usual_ends_at"?: string | null,"usual_room_id"?: string | null,"usual_starts_at"?: string | null
                   }
                   Relationships: [
                     {
@@ -464,6 +464,12 @@ isOneToOne: false
       columns: ["medium_id"]
 isOneToOne: false
       referencedRelation: "mediums"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "batches_usual_room_id_fkey"
+      columns: ["usual_room_id"]
+isOneToOne: false
+      referencedRelation: "rooms"
       referencedColumns: ["id"]
     }
                   ]
@@ -615,14 +621,14 @@ isOneToOne: false
                   ]
                 },"centres": {
                   Row: {
-                    "billing_cycle": string | null,"branch_limit": number | null,"brand_accent": string | null,"brand_primary": string | null,"city": string | null,"closed_at": string | null,"code": string,"created_at": string,"current_period_end": string | null,"id": string,"kind": string,"name": string,"owner_email": string | null,"owner_name": string | null,"owner_phone": string | null,"plan": string,"status": string,"student_limit": number | null,"trial_ends_at": string | null,"updated_at": string
+                    "billing_cycle": string | null,"branch_limit": number | null,"brand_accent": string | null,"brand_primary": string | null,"city": string | null,"closed_at": string | null,"code": string,"created_at": string,"current_period_end": string | null,"gstin": string | null,"id": string,"kind": string,"name": string,"onboarding_status": string,"onboarding_steps": (string)[],"owner_email": string | null,"owner_name": string | null,"owner_phone": string | null,"plan": string,"status": string,"student_limit": number | null,"trial_ends_at": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "billing_cycle"?: string | null,"branch_limit"?: number | null,"brand_accent"?: string | null,"brand_primary"?: string | null,"city"?: string | null,"closed_at"?: string | null,"code": string,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"kind"?: string,"name": string,"owner_email"?: string | null,"owner_name"?: string | null,"owner_phone"?: string | null,"plan"?: string,"status"?: string,"student_limit"?: number | null,"trial_ends_at"?: string | null,"updated_at"?: string
+                    "billing_cycle"?: string | null,"branch_limit"?: number | null,"brand_accent"?: string | null,"brand_primary"?: string | null,"city"?: string | null,"closed_at"?: string | null,"code": string,"created_at"?: string,"current_period_end"?: string | null,"gstin"?: string | null,"id"?: string,"kind"?: string,"name": string,"onboarding_status"?: string,"onboarding_steps"?: (string)[],"owner_email"?: string | null,"owner_name"?: string | null,"owner_phone"?: string | null,"plan"?: string,"status"?: string,"student_limit"?: number | null,"trial_ends_at"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "billing_cycle"?: string | null,"branch_limit"?: number | null,"brand_accent"?: string | null,"brand_primary"?: string | null,"city"?: string | null,"closed_at"?: string | null,"code"?: string,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"kind"?: string,"name"?: string,"owner_email"?: string | null,"owner_name"?: string | null,"owner_phone"?: string | null,"plan"?: string,"status"?: string,"student_limit"?: number | null,"trial_ends_at"?: string | null,"updated_at"?: string
+                    "billing_cycle"?: string | null,"branch_limit"?: number | null,"brand_accent"?: string | null,"brand_primary"?: string | null,"city"?: string | null,"closed_at"?: string | null,"code"?: string,"created_at"?: string,"current_period_end"?: string | null,"gstin"?: string | null,"id"?: string,"kind"?: string,"name"?: string,"onboarding_status"?: string,"onboarding_steps"?: (string)[],"owner_email"?: string | null,"owner_name"?: string | null,"owner_phone"?: string | null,"plan"?: string,"status"?: string,"student_limit"?: number | null,"trial_ends_at"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -2739,6 +2745,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"site_leads": {
+                  Row: {
+                    "best_time": string | null,"centre_kind": string | null,"centre_name": string | null,"created_at": string,"email": string | null,"id": string,"kind": string,"message": string | null,"name": string,"phone": string | null,"size": string | null,"topic": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "best_time"?: string | null,"centre_kind"?: string | null,"centre_name"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"kind": string,"message"?: string | null,"name": string,"phone"?: string | null,"size"?: string | null,"topic"?: string | null
+                  }
+                  Update: {
+                    "best_time"?: string | null,"centre_kind"?: string | null,"centre_name"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"kind"?: string,"message"?: string | null,"name"?: string,"phone"?: string | null,"size"?: string | null,"topic"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"staff_branches": {
                   Row: {
                     "branch_id": string,"centre_id": string,"created_at": string,"user_id": string
@@ -3585,6 +3605,9 @@ isOneToOne: true
               "amount_paise": number,"enabled": boolean,"grace_days": number,"updated_at": string
             }[]
                            },
+"finish_onboarding":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "finish_outbox":
 { Args: { "p_error"?: string,"p_id": string,"p_ok": boolean }; Returns: undefined
                            },
@@ -3724,6 +3747,9 @@ isOneToOne: true
 "mark_all_read":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
+"mark_onboarding_step":
+{ Args: { "p_step": string }; Returns: undefined
+                           },
 "my_account_role":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
@@ -3741,6 +3767,9 @@ isOneToOne: true
                            },
 "my_centre_code":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"my_centre_setup":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "my_due_work":
 { Args: Record<PropertyKey, never>; Returns: {
@@ -3786,6 +3815,21 @@ isOneToOne: true
                            },
 "on_leave":
 { Args: { "p_starts_at": string,"p_student": string }; Returns: boolean
+                           },
+"onboarding_apply_academics":
+{ Args: { "p_branch": string,"p_classes": (string)[] }; Returns: undefined
+                           },
+"onboarding_centre":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"onboarding_class_order":
+{ Args: { "p_class": string }; Returns: number
+                           },
+"onboarding_default_subjects":
+{ Args: { "p_class": string }; Returns: (string)[]
+                           },
+"onboarding_step_done":
+{ Args: { "p_centre": string,"p_step": string }; Returns: undefined
                            },
 "open_pay_period":
 { Args: { "p_branch": string,"p_month": string }; Returns: string
@@ -4039,6 +4083,9 @@ isOneToOne: true
 "reserve_reset":
 { Args: { "p_centre": string,"p_limit": number,"p_username": string }; Returns: boolean
                            },
+"reserve_signup":
+{ Args: { "p_email": string }; Returns: boolean
+                           },
 "resolve_problem":
 { Args: { "p_id": string,"p_resolved": boolean }; Returns: undefined
                            },
@@ -4059,6 +4106,12 @@ isOneToOne: true
                            },
 "save_attendance":
 { Args: { "p_absent"?: (string)[],"p_late"?: (string)[],"p_lecture": string }; Returns: number
+                           },
+"save_centre_brand":
+{ Args: { "p_code": string,"p_colour": string }; Returns: undefined
+                           },
+"save_centre_profile":
+{ Args: { "p_city"?: string,"p_gstin"?: string,"p_kind": string,"p_name": string }; Returns: undefined
                            },
 "save_class_note":
 { Args: { "p_body": string,"p_file": string,"p_lecture": string }; Returns: string
@@ -4083,6 +4136,15 @@ isOneToOne: true
                            },
 "save_note":
 { Args: { "p_batch": string,"p_description": string,"p_file": string,"p_id": string,"p_subject": string,"p_title": string }; Returns: string
+                           },
+"save_onboarding_academics":
+{ Args: { "p_board": string,"p_classes": (string)[],"p_mediums": (string)[] }; Returns: undefined
+                           },
+"save_onboarding_batch":
+{ Args: { "p_class": string,"p_days": (number)[],"p_ends": string,"p_name": string,"p_room"?: string,"p_starts": string }; Returns: string
+                           },
+"save_onboarding_branches":
+{ Args: { "p_branches": Json }; Returns: undefined
                            },
 "save_quiz":
 { Args: { "p_batch": string,"p_closes_at": string,"p_id": string,"p_instructions": string,"p_questions": Json,"p_subject": string,"p_title": string }; Returns: string
@@ -4141,6 +4203,12 @@ isOneToOne: true
 "settle_assignment":
 { Args: { "p_assignment": string }; Returns: number
                            },
+"signup_email_state":
+{ Args: { "p_email": string }; Returns: string
+                           },
+"skip_onboarding":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "snapshot_month":
 { Args: { "p_month": string }; Returns: number
                            },
@@ -4187,10 +4255,16 @@ isOneToOne: true
 "submit_quiz":
 { Args: { "p_answers": Json,"p_quiz": string }; Returns: string
                            },
+"submit_site_lead":
+{ Args: { "p_best_time"?: string,"p_centre_kind"?: string,"p_centre_name"?: string,"p_email"?: string,"p_kind": string,"p_message"?: string,"p_name": string,"p_phone"?: string,"p_size"?: string,"p_topic"?: string,"p_website"?: string }; Returns: undefined
+                           },
 "substitute_options":
 { Args: { "p_lecture": string }; Returns: {
               "busy": boolean,"full_name": string,"on_leave": boolean,"teacher_id": string,"teaches_subject": boolean
             }[]
+                           },
+"suggest_centre_code":
+{ Args: { "p_name": string }; Returns: string
                            },
 "teacher_in_my_branches":
 { Args: { "p_teacher": string }; Returns: boolean
