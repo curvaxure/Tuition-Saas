@@ -575,7 +575,7 @@ Table list is in the requirements doc. Rules that shape every table:
 
 ## Chat (M4)
 
-Spec: `context/specs/m4-chat.md`. Migration `20261224180100_chat.sql`.
+Spec: `context/specs/M4-chat.md`. Migration `20261224150100_chat.sql`.
 
 - Tables (tenant tables, centre-scoped by `internal.tenant_table`):
   `chat_conversations` (direct with one row per pair through
@@ -588,8 +588,8 @@ Spec: `context/specs/m4-chat.md`. Migration `20261224180100_chat.sql`.
 - All reads and writes go through `chat_*` SECURITY DEFINER functions
   (owned by `app_definer`, so the centre policy applies); members may
   also select their rows directly. Who may message whom is one function,
-  `chat_can_message(a, b)`; centre policies come from `app_settings`
-  key `policies` (M5 writes it).
+  `chat_can_message(a, b)`; centre policies come from M5's
+  `centre_policy(key)` (roles doc defaults until it exists).
 - Realtime: Supabase Broadcast from the database (`realtime.send`) to a
   private topic per person, `chat:<user id>`; a policy on
   `realtime.messages` lets each person read only their own topic. Events

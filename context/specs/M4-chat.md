@@ -61,12 +61,13 @@ design canvas (`design/canvas/ChatApp.dc.html` and the `Chat-*`,
 - **Group admins** (the creator; the approver does not join): rename,
   add members (same rules), remove members. If the last group admin
   leaves, the longest-standing member becomes admin.
-- **Policies** are read from `app_settings` key `policies` (jsonb), the
-  key M5 (centre policies screen) writes: `teacherGroups`
-  (`off`/`approval`/`allowed`), `studentGroups` (bool),
-  `studentsMessageStudents` (bool), `parentsMessageParents` (bool),
-  `parentsMessageTeachers` (bool). Missing keys use the roles doc
-  defaults above.
+- **Policies** come from `public.centre_policy(key)` (M5, table
+  `centre_policies`) through `chat_policy(key)`, which falls back to the
+  roles doc defaults while M5 is not merged: `teacher_chat_groups`
+  (`off`/`approval`/`allowed`, default `approval`), `student_chat_groups`
+  (`off`), `students_message_students`, `parents_message_parents` (`off`),
+  `parents_message_teachers` (`on`). Review note (2026-12-24): switched
+  from an `app_settings` key to M5's function and keys.
 - **Per person, per chat:** pin, favourite, mute, clear (messages before
   now disappear for me), delete chat (leaves my list until a new message
   arrives; clears it), block (direct only: neither side can send; the
@@ -111,7 +112,7 @@ design canvas (`design/canvas/ChatApp.dc.html` and the `Chat-*`,
 
 ## Verify when done
 
-- pgTAP `59_chat.test.sql`: who may message whom per role and policy;
+- pgTAP `75_chat.test.sql`: who may message whom per role and policy;
   direct chat made once per pair; send (member only, blocked, left,
   pending group, file rules, rate limit); unread and read ticks; clear,
   delete and reappear; teacher group needs approval, approver rules,
@@ -128,12 +129,12 @@ design canvas (`design/canvas/ChatApp.dc.html` and the `Chat-*`,
 
 ## Findings (2026-12-24)
 
-- Migration `20261224180100_chat.sql`: the five tables (tenant tables),
+- Migration `20261224150100_chat.sql`: the five tables (tenant tables),
   `chat_*` functions, `chat_my_abilities`, the realtime topic policy,
   file area `chat` (upload rule, key, `files_select` clause, the two
   `files` checks), push outbox with `claim_chat_push`,
   `finish_chat_push` and `kick_chat_push` (insert trigger, throttled,
-  plus a pg_cron job). Applied locally; pgTAP `59_chat` 80 checks pass and
+  plus a pg_cron job). Applied locally; pgTAP `75_chat` 80 checks pass and
   the whole suite (1,328 checks in 58 files) passes.
 - `realtime.send` from a postgres-owned helper (`chat_broadcast`, listed
   in `internal.cross_centre_functions`) works on the local stack; a

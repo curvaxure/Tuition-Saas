@@ -38,18 +38,18 @@
 | SQL function | `cancel_payout` ([supabase/migrations/20261213000100_teacher_pay.sql:466](../../supabase/migrations/20261213000100_teacher_pay.sql#L466)) | `p_payout uuid, p_reason text` | [src/services/teacherPayApi.ts](../../src/services/teacherPayApi.ts) |
 | SQL function | `centre_code_available` ([supabase/migrations/20261224000200_centre_signup.sql:30](../../supabase/migrations/20261224000200_centre_signup.sql#L30)) | `p_code text` | [src/services/centreApi.ts](../../src/services/centreApi.ts) |
 | SQL function | `centre_public` ([supabase/migrations/20261224000200_centre_signup.sql:16](../../supabase/migrations/20261224000200_centre_signup.sql#L16)) | `p_code text` | [src/services/centreApi.ts](../../src/services/centreApi.ts) |
-| SQL function | `chat_common_groups` ([supabase/migrations/20261224180100_chat.sql:712](../../supabase/migrations/20261224180100_chat.sql#L712)) | `p_conversation uuid` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
-| SQL function | `chat_conversation` ([supabase/migrations/20261224180100_chat.sql:563](../../supabase/migrations/20261224180100_chat.sql#L563)) | `p_conversation uuid` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
-| SQL function | `chat_create_group` ([supabase/migrations/20261224180100_chat.sql:1238](../../supabase/migrations/20261224180100_chat.sql#L1238)) | `p_name text, p_members uuid[]` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
-| SQL function | `chat_group_requests` ([supabase/migrations/20261224180100_chat.sql:775](../../supabase/migrations/20261224180100_chat.sql#L775)) | `—` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
-| SQL function | `chat_list` ([supabase/migrations/20261224180100_chat.sql:482](../../supabase/migrations/20261224180100_chat.sql#L482)) | `—` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
-| SQL function | `chat_members_list` ([supabase/migrations/20261224180100_chat.sql:689](../../supabase/migrations/20261224180100_chat.sql#L689)) | `p_conversation uuid` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
-| SQL function | `chat_messages_page` ([supabase/migrations/20261224180100_chat.sql:631](../../supabase/migrations/20261224180100_chat.sql#L631)) | `p_conversation uuid, p_before timestamptz default null, p_limit integer default 50, p_kinds text[] default null` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
-| SQL function | `chat_my_abilities` ([supabase/migrations/20261224180100_chat.sql:819](../../supabase/migrations/20261224180100_chat.sql#L819)) | `—` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
-| SQL function | `chat_open_direct` ([supabase/migrations/20261224180100_chat.sql:849](../../supabase/migrations/20261224180100_chat.sql#L849)) | `p_other uuid` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
-| SQL function | `chat_people` ([supabase/migrations/20261224180100_chat.sql:741](../../supabase/migrations/20261224180100_chat.sql#L741)) | `p_search text default null` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
-| SQL function | `chat_send` ([supabase/migrations/20261224180100_chat.sql:915](../../supabase/migrations/20261224180100_chat.sql#L915)) | `p_conversation uuid, p_kind text, p_body text default null, p_file uuid default null, p_link_url text default null, p_client_id uuid default null` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
-| SQL function | `chat_unread_total` ([supabase/migrations/20261224180100_chat.sql:552](../../supabase/migrations/20261224180100_chat.sql#L552)) | `—` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
+| SQL function | `chat_common_groups` ([supabase/migrations/20261224150100_chat.sql:721](../../supabase/migrations/20261224150100_chat.sql#L721)) | `p_conversation uuid` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
+| SQL function | `chat_conversation` ([supabase/migrations/20261224150100_chat.sql:572](../../supabase/migrations/20261224150100_chat.sql#L572)) | `p_conversation uuid` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
+| SQL function | `chat_create_group` ([supabase/migrations/20261224150100_chat.sql:1247](../../supabase/migrations/20261224150100_chat.sql#L1247)) | `p_name text, p_members uuid[]` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
+| SQL function | `chat_group_requests` ([supabase/migrations/20261224150100_chat.sql:784](../../supabase/migrations/20261224150100_chat.sql#L784)) | `—` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
+| SQL function | `chat_list` ([supabase/migrations/20261224150100_chat.sql:491](../../supabase/migrations/20261224150100_chat.sql#L491)) | `—` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
+| SQL function | `chat_members_list` ([supabase/migrations/20261224150100_chat.sql:698](../../supabase/migrations/20261224150100_chat.sql#L698)) | `p_conversation uuid` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
+| SQL function | `chat_messages_page` ([supabase/migrations/20261224150100_chat.sql:640](../../supabase/migrations/20261224150100_chat.sql#L640)) | `p_conversation uuid, p_before timestamptz default null, p_limit integer default 50, p_kinds text[] default null` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
+| SQL function | `chat_my_abilities` ([supabase/migrations/20261224150100_chat.sql:828](../../supabase/migrations/20261224150100_chat.sql#L828)) | `—` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
+| SQL function | `chat_open_direct` ([supabase/migrations/20261224150100_chat.sql:858](../../supabase/migrations/20261224150100_chat.sql#L858)) | `p_other uuid` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
+| SQL function | `chat_people` ([supabase/migrations/20261224150100_chat.sql:750](../../supabase/migrations/20261224150100_chat.sql#L750)) | `p_search text default null` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
+| SQL function | `chat_send` ([supabase/migrations/20261224150100_chat.sql:924](../../supabase/migrations/20261224150100_chat.sql#L924)) | `p_conversation uuid, p_kind text, p_body text default null, p_file uuid default null, p_link_url text default null, p_client_id uuid default null` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
+| SQL function | `chat_unread_total` ([supabase/migrations/20261224150100_chat.sql:561](../../supabase/migrations/20261224150100_chat.sql#L561)) | `—` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
 | SQL function | `close_pay_period` ([supabase/migrations/20261214002500_branch_pay_terms.sql:228](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L228)) | `p_period uuid` | [src/services/teacherPayApi.ts](../../src/services/teacherPayApi.ts) |
 | SQL function | `content_list` ([supabase/migrations/20261211001100_content.sql:602](../../supabase/migrations/20261211001100_content.sql#L602)) | `p_batch uuid, p_subject uuid` | [src/services/contentApi.ts](../../src/services/contentApi.ts) |
 | SQL function | `content_subjects` ([supabase/migrations/20261211001400_assignments.sql:681](../../supabase/migrations/20261211001400_assignments.sql#L681)) | `p_branch uuid default null, p_year uuid default null` | [src/services/contentApi.ts](../../src/services/contentApi.ts) |
@@ -2005,18 +2005,18 @@ Step 3 of sign up: makes the centre for the signed-in (email-verified) owner.
 
 | Kind | Name | Line |
 |---|---|---|
-| SQL function | `chat_list` ([supabase/migrations/20261224180100_chat.sql:482](../../supabase/migrations/20261224180100_chat.sql#L482)) | [139](../../src/services/chatApi.ts#L139) |
-| SQL function | `chat_unread_total` ([supabase/migrations/20261224180100_chat.sql:552](../../supabase/migrations/20261224180100_chat.sql#L552)) | [169](../../src/services/chatApi.ts#L169) |
-| SQL function | `chat_conversation` ([supabase/migrations/20261224180100_chat.sql:563](../../supabase/migrations/20261224180100_chat.sql#L563)) | [175](../../src/services/chatApi.ts#L175) |
-| SQL function | `chat_messages_page` ([supabase/migrations/20261224180100_chat.sql:631](../../supabase/migrations/20261224180100_chat.sql#L631)) | [209](../../src/services/chatApi.ts#L209) |
-| SQL function | `chat_members_list` ([supabase/migrations/20261224180100_chat.sql:689](../../supabase/migrations/20261224180100_chat.sql#L689)) | [237](../../src/services/chatApi.ts#L237) |
-| SQL function | `chat_common_groups` ([supabase/migrations/20261224180100_chat.sql:712](../../supabase/migrations/20261224180100_chat.sql#L712)) | [251](../../src/services/chatApi.ts#L251) |
-| SQL function | `chat_people` ([supabase/migrations/20261224180100_chat.sql:741](../../supabase/migrations/20261224180100_chat.sql#L741)) | [257](../../src/services/chatApi.ts#L257) |
-| SQL function | `chat_group_requests` ([supabase/migrations/20261224180100_chat.sql:775](../../supabase/migrations/20261224180100_chat.sql#L775)) | [270](../../src/services/chatApi.ts#L270) |
-| SQL function | `chat_open_direct` ([supabase/migrations/20261224180100_chat.sql:849](../../supabase/migrations/20261224180100_chat.sql#L849)) | [289](../../src/services/chatApi.ts#L289) |
-| SQL function | `chat_send` ([supabase/migrations/20261224180100_chat.sql:915](../../supabase/migrations/20261224180100_chat.sql#L915)) | [299](../../src/services/chatApi.ts#L299) |
-| SQL function | `chat_create_group` ([supabase/migrations/20261224180100_chat.sql:1238](../../supabase/migrations/20261224180100_chat.sql#L1238)) | [346](../../src/services/chatApi.ts#L346) |
-| SQL function | `chat_my_abilities` ([supabase/migrations/20261224180100_chat.sql:819](../../supabase/migrations/20261224180100_chat.sql#L819)) | [363](../../src/services/chatApi.ts#L363) |
+| SQL function | `chat_list` ([supabase/migrations/20261224150100_chat.sql:491](../../supabase/migrations/20261224150100_chat.sql#L491)) | [139](../../src/services/chatApi.ts#L139) |
+| SQL function | `chat_unread_total` ([supabase/migrations/20261224150100_chat.sql:561](../../supabase/migrations/20261224150100_chat.sql#L561)) | [169](../../src/services/chatApi.ts#L169) |
+| SQL function | `chat_conversation` ([supabase/migrations/20261224150100_chat.sql:572](../../supabase/migrations/20261224150100_chat.sql#L572)) | [175](../../src/services/chatApi.ts#L175) |
+| SQL function | `chat_messages_page` ([supabase/migrations/20261224150100_chat.sql:640](../../supabase/migrations/20261224150100_chat.sql#L640)) | [209](../../src/services/chatApi.ts#L209) |
+| SQL function | `chat_members_list` ([supabase/migrations/20261224150100_chat.sql:698](../../supabase/migrations/20261224150100_chat.sql#L698)) | [237](../../src/services/chatApi.ts#L237) |
+| SQL function | `chat_common_groups` ([supabase/migrations/20261224150100_chat.sql:721](../../supabase/migrations/20261224150100_chat.sql#L721)) | [251](../../src/services/chatApi.ts#L251) |
+| SQL function | `chat_people` ([supabase/migrations/20261224150100_chat.sql:750](../../supabase/migrations/20261224150100_chat.sql#L750)) | [257](../../src/services/chatApi.ts#L257) |
+| SQL function | `chat_group_requests` ([supabase/migrations/20261224150100_chat.sql:784](../../supabase/migrations/20261224150100_chat.sql#L784)) | [270](../../src/services/chatApi.ts#L270) |
+| SQL function | `chat_open_direct` ([supabase/migrations/20261224150100_chat.sql:858](../../supabase/migrations/20261224150100_chat.sql#L858)) | [289](../../src/services/chatApi.ts#L289) |
+| SQL function | `chat_send` ([supabase/migrations/20261224150100_chat.sql:924](../../supabase/migrations/20261224150100_chat.sql#L924)) | [299](../../src/services/chatApi.ts#L299) |
+| SQL function | `chat_create_group` ([supabase/migrations/20261224150100_chat.sql:1247](../../supabase/migrations/20261224150100_chat.sql#L1247)) | [346](../../src/services/chatApi.ts#L346) |
+| SQL function | `chat_my_abilities` ([supabase/migrations/20261224150100_chat.sql:828](../../supabase/migrations/20261224150100_chat.sql#L828)) | [363](../../src/services/chatApi.ts#L363) |
 
 **Exports**
 

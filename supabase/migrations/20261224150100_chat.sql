@@ -1,4 +1,4 @@
--- M4 chat (context/specs/m4-chat.md): one-to-one and group chats inside a
+-- M4 chat (context/specs/M4-chat.md): one-to-one and group chats inside a
 -- centre, with text, photos, documents and links, read ticks, unread
 -- counts, push and realtime. Everything the app does goes through the
 -- chat_* functions below; the tables are read only through them.
@@ -185,22 +185,31 @@ grant select, insert, update, delete on table public.chat_conversations, public.
 -- 2. Who may message whom
 -- ---------------------------------------------------------------------
 
--- A centre policy from app_settings key 'policies' (written by the centre
--- policies screen, M5), else the roles doc default.
+-- A centre policy as text, from public.centre_policy (M5, centre policies
+-- screen) when it exists, else the roles doc default, so this branch
+-- works on its own. Keys: teacher_chat_groups (off/approval/allowed),
+-- student_chat_groups, students_message_students,
+-- parents_message_parents, parents_message_teachers (off/on).
 create or replace function public.chat_policy(p_key text)
-returns jsonb
-language sql
+returns text
+language plpgsql
 stable
 security definer
 set search_path = ''
 as $$
-  select coalesce(
-    (select s.value -> p_key from public.app_settings s where s.key = 'policies'),
+declare
+  v text;
+begin
+  if to_regprocedure('public.centre_policy(text)') is not null then
+    execute 'select public.centre_policy($1)' into v using p_key;
+  end if;
+  return coalesce(v,
     case p_key
-      when 'teacherGroups' then '"approval"'::jsonb
-      when 'parentsMessageTeachers' then 'true'::jsonb
-      else 'false'::jsonb
+      when 'teacher_chat_groups' then 'approval'
+      when 'parents_message_teachers' then 'on'
+      else 'off'
     end);
+end;
 $$;
 
 -- Children of a parent login. The parent role arrives with M3, which
@@ -297,7 +306,7 @@ begin
       elsif b.role = 'student' then
         return public.chat_teaches(p_from, p_to);
       elsif b.role = 'parent' then
-        return coalesce((public.chat_policy('parentsMessageTeachers'))::boolean, true)
+        return public.chat_policy('parents_message_teachers') = 'on'
           and exists (select 1 from unnest(public.chat_parent_children(p_to)) c(id)
                       where public.chat_teaches(p_from, c.id));
       end if;
@@ -307,7 +316,7 @@ begin
       elsif b.role = 'teacher' then
         return public.chat_teaches(p_to, p_from);
       elsif b.role = 'student' then
-        return coalesce((public.chat_policy('studentsMessageStudents'))::boolean, false)
+        return public.chat_policy('students_message_students') = 'on'
           and public.chat_person_branches(p_from) && public.chat_person_branches(p_to);
       end if;
     when 'parent' then
@@ -316,13 +325,13 @@ begin
       elsif b.role = 'admin' then
         return public.chat_person_branches(p_from) && public.chat_person_branches(p_to);
       elsif b.role = 'teacher' then
-        return coalesce((public.chat_policy('parentsMessageTeachers'))::boolean, true)
+        return public.chat_policy('parents_message_teachers') = 'on'
           and exists (select 1 from unnest(public.chat_parent_children(p_from)) c(id)
                       where public.chat_teaches(p_to, c.id));
       elsif b.role = 'student' then
         return p_to = any (public.chat_parent_children(p_from));
       elsif b.role = 'parent' then
-        return coalesce((public.chat_policy('parentsMessageParents'))::boolean, false)
+        return public.chat_policy('parents_message_parents') = 'on'
           and public.chat_person_branches(p_from) && public.chat_person_branches(p_to);
       end if;
     else
@@ -825,14 +834,14 @@ set search_path = ''
 as $$
 declare
   r text := public.my_role();
-  rule text := coalesce(public.chat_policy('teacherGroups') #>> '{}', 'approval');
+  rule text := public.chat_policy('teacher_chat_groups');
 begin
   return query select
     case r
       when 'super_admin' then true
       when 'admin' then true
       when 'teacher' then rule <> 'off'
-      when 'student' then coalesce((public.chat_policy('studentGroups'))::boolean, false)
+      when 'student' then public.chat_policy('student_chat_groups') <> 'off'
       else false
     end,
     r = 'teacher' and rule = 'approval',
@@ -1233,8 +1242,8 @@ begin
 end;
 $$;
 
--- New group. Staff: open at once. Teachers: per policy teacherGroups.
--- Students: only if studentGroups is on. Returns the id and status.
+-- New group. Staff: open at once. Teachers: per policy teacher_chat_groups.
+-- Students: only if student_chat_groups is not off. Returns the id and status.
 create or replace function public.chat_create_group(p_name text, p_members uuid[])
 returns table (id uuid, status text)
 language plpgsql
@@ -1259,12 +1268,12 @@ begin
   if my_role in ('super_admin', 'admin') then
     st := 'active';
   elsif my_role = 'teacher' then
-    rule := coalesce(public.chat_policy('teacherGroups') #>> '{}', 'approval');
+    rule := public.chat_policy('teacher_chat_groups');
     if rule = 'off' then
       raise exception 'teachers cannot create groups here' using errcode = '42501', hint = 'chat_policy_off';
     end if;
     st := case when rule = 'allowed' then 'active' else 'pending' end;
-  elsif my_role = 'student' and coalesce((public.chat_policy('studentGroups'))::boolean, false) then
+  elsif my_role = 'student' and public.chat_policy('student_chat_groups') <> 'off' then
     st := 'active';
   else
     raise exception 'you cannot create groups' using errcode = '42501', hint = 'chat_policy_off';

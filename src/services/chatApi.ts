@@ -1,5 +1,5 @@
 // Chat (M4). Everything goes through the chat_* database functions, which
-// check who may do what (context/specs/m4-chat.md). Every error leaves
+// check who may do what (context/specs/M4-chat.md). Every error leaves
 // this file as an AppError.
 import { toAppError } from '@/lib/errors';
 

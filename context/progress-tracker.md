@@ -12,15 +12,15 @@ Update this file after every meaningful implementation change.
 ### M4 Chat (branch `feat/saas-chat`, 2026-12-24)
 
 - Status: built and checked locally; waiting for the lead session to
-  merge and apply `20261224180100_chat.sql`. Spec `context/specs/m4-chat.md`.
+  merge and apply `20261224150100_chat.sql`. Spec `context/specs/M4-chat.md`.
 - Done: tables, `chat_*` functions, who-may-message rules and policies,
   Broadcast topics, chat file area, push outbox and sending in
   `dispatch-notifications`; Chat tab for every role, list, conversation,
   info, media, new group, add members, requests, menus and sheets; wide
-  split view. pgTAP `59_chat` (80 checks), Jest `features/chat` (14).
+  split view. pgTAP `75_chat` (80 checks), Jest `features/chat` (14).
 - Decisions taken without the owner (owner: "take the recommended
-  option"), open until confirmed: policies read from `app_settings`
-  `policies` with the roles doc defaults; students may not start a chat
+  option"), open until confirmed: policies read from M5's `centre_policy()` with the roles doc defaults
+  until M5 is merged; students may not start a chat
   with the Centre head (canvas) but may answer one; teachers message only
   students they teach; office staff only students of their branches;
   group approvers are office staff of the group's branch with the
@@ -34,9 +34,12 @@ Update this file after every meaningful implementation change.
   `tailwind.config.js` (chat tokens); `lib/errors.ts` (chat codes).
 - For M3 (parents): replace `chat_parent_children(uuid)`; the parent
   rules in `chat_can_message` and the `/parent/chat` home are ready.
-- For M5 (policies screen): write `app_settings.policies` keys
-  `teacherGroups`, `studentGroups`, `studentsMessageStudents`,
-  `parentsMessageParents`, `parentsMessageTeachers`.
+- For M5: chat reads `centre_policy('teacher_chat_groups' |
+  'student_chat_groups' | 'students_message_students' |
+  'parents_message_parents' | 'parents_message_teachers')`.
+- Review fixes (2026-12-24): migration renamed `20261224150100_chat.sql`,
+  pgTAP `75_chat`, spec `M4-chat.md`; policies from M5; M3 replaces
+  `chat_parent_children`, no later chat migration recreates it.
 - Suggestions (not built): a review screen for chat reports (they reach
   staff as inbox notifications now), an unread badge on the Chat tab,
   delete for everyone, typing indicators, push on the web.

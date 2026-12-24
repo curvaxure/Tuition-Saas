@@ -217,7 +217,7 @@ The day a batch starts: its own, else its class's for the year, else the year's.
 
 - **Arguments:** `p_area text, p_branch uuid, p_mime text, p_size integer, p_name text`
 - **Returns:** `table (id uuid, object_key text)`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1541](../../supabase/migrations/20261224180100_chat.sql#L1541)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1550](../../supabase/migrations/20261224150100_chat.sql#L1550)
 - **Called from:** [supabase/functions/sign-file-url/index.ts:42](../../supabase/functions/sign-file-url/index.ts#L42)
 
 ## `branch_pay_terms`
@@ -374,7 +374,7 @@ can_see_submission: from 20261211001400_assignments.sql; false, never null.
 
 - **Arguments:** `p_area text, p_branch uuid`
 - **Returns:** `boolean`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1498](../../supabase/migrations/20261224180100_chat.sql#L1498)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1507](../../supabase/migrations/20261224150100_chat.sql#L1507)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `can_view_announcement_file`
@@ -388,7 +388,7 @@ can_see_submission: from 20261211001400_assignments.sql; false, never null.
 
 - **Arguments:** `p_file uuid`
 - **Returns:** `boolean`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1480](../../supabase/migrations/20261224180100_chat.sql#L1480)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1489](../../supabase/migrations/20261224150100_chat.sql#L1489)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `can_view_content_file`
@@ -468,21 +468,21 @@ Public facts about a centre for its sign-in page (name and colours). Anyone may 
 
 - **Arguments:** `p_conversation uuid, p_members uuid[]`
 - **Returns:** `integer`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1378](../../supabase/migrations/20261224180100_chat.sql#L1378)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1387](../../supabase/migrations/20261224150100_chat.sql#L1387)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_approvers`
 
 - **Arguments:** `p_branch uuid`
 - **Returns:** `setof uuid`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:390](../../supabase/migrations/20261224180100_chat.sql#L390)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:399](../../supabase/migrations/20261224150100_chat.sql#L399)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_broadcast`
 
 - **Arguments:** `p_users uuid[], p_event text, p_conversation uuid`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:435](../../supabase/migrations/20261224180100_chat.sql#L435)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:444](../../supabase/migrations/20261224150100_chat.sql#L444)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_can_decide`
@@ -491,7 +491,7 @@ Approvers of teacher groups: the Centre head, and office staff of the group's br
 
 - **Arguments:** `p_branch uuid`
 - **Returns:** `boolean`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:376](../../supabase/migrations/20261224180100_chat.sql#L376)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:385](../../supabase/migrations/20261224150100_chat.sql#L385)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_can_message`
@@ -500,7 +500,7 @@ May p_from start a chat with p_to (or add them to a group)? Same centre, both ac
 
 - **Arguments:** `p_from uuid, p_to uuid`
 - **Returns:** `boolean`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:263](../../supabase/migrations/20261224180100_chat.sql#L263)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:272](../../supabase/migrations/20261224150100_chat.sql#L272)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_clear`
@@ -509,7 +509,7 @@ Clear chat: every message so far disappears for the caller only.
 
 - **Arguments:** `p_conversation uuid`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1063](../../supabase/migrations/20261224180100_chat.sql#L1063)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1072](../../supabase/migrations/20261224150100_chat.sql#L1072)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_common_groups`
@@ -518,7 +518,7 @@ Groups the caller and the other person of a direct chat are both in.
 
 - **Arguments:** `p_conversation uuid`
 - **Returns:** `table (id uuid, name text, member_count integer)`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:712](../../supabase/migrations/20261224180100_chat.sql#L712)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:721](../../supabase/migrations/20261224150100_chat.sql#L721)
 - **Called from:** [src/services/chatApi.ts:251](../../src/services/chatApi.ts#L251)
 
 ## `chat_conversation`
@@ -527,16 +527,16 @@ One chat's header, settings and what the caller may do there.
 
 - **Arguments:** `p_conversation uuid`
 - **Returns:** `table ( id uuid, kind text, status text, title text, other_id uuid, other_role text, other_detail text, other_avatar_file_id uuid, member_names text[], member_…`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:563](../../supabase/migrations/20261224180100_chat.sql#L563)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:572](../../supabase/migrations/20261224150100_chat.sql#L572)
 - **Called from:** [src/services/chatApi.ts:175](../../src/services/chatApi.ts#L175)
 
 ## `chat_create_group`
 
-New group. Staff: open at once. Teachers: per policy teacherGroups. Students: only if studentGroups is on. Returns the id and status.
+New group. Staff: open at once. Teachers: per policy teacher_chat_groups. Students: only if student_chat_groups is not off. Returns the id and status.
 
 - **Arguments:** `p_name text, p_members uuid[]`
 - **Returns:** `table (id uuid, status text)`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1238](../../supabase/migrations/20261224180100_chat.sql#L1238)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1247](../../supabase/migrations/20261224150100_chat.sql#L1247)
 - **Called from:** [src/services/chatApi.ts:346](../../src/services/chatApi.ts#L346)
 
 ## `chat_decide_group`
@@ -545,7 +545,7 @@ Approve or reject a teacher's group.
 
 - **Arguments:** `p_conversation uuid, p_approve boolean`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1318](../../supabase/migrations/20261224180100_chat.sql#L1318)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1327](../../supabase/migrations/20261224150100_chat.sql#L1327)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_ensure_admin`
@@ -554,7 +554,7 @@ When a group has no admin left, its longest-standing member becomes one.
 
 - **Arguments:** `p_conversation uuid`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1117](../../supabase/migrations/20261224180100_chat.sql#L1117)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1126](../../supabase/migrations/20261224150100_chat.sql#L1126)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_group_admin`
@@ -563,7 +563,7 @@ Group admins: add members (same rules as creating), remove a member, rename the 
 
 - **Arguments:** `p_conversation uuid`
 - **Returns:** `public.chat_conversations`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1359](../../supabase/migrations/20261224180100_chat.sql#L1359)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1368](../../supabase/migrations/20261224150100_chat.sql#L1368)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_group_requests`
@@ -572,7 +572,7 @@ Group requests. Approvers: pending ones they can decide plus those decided in th
 
 - **Arguments:** `none`
 - **Returns:** `table ( id uuid, name text, status text, created_by uuid, creator_name text, created_at timestamptz, decided_by_name text, decided_at timestamptz, member_count…`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:775](../../supabase/migrations/20261224180100_chat.sql#L775)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:784](../../supabase/migrations/20261224150100_chat.sql#L784)
 - **Called from:** [src/services/chatApi.ts:270](../../src/services/chatApi.ts#L270)
 
 ## `chat_hide`
@@ -581,7 +581,7 @@ Delete chat: cleared and off the caller's list until a new message.
 
 - **Arguments:** `p_conversation uuid`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1080](../../supabase/migrations/20261224180100_chat.sql#L1080)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1089](../../supabase/migrations/20261224150100_chat.sql#L1089)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_leave`
@@ -590,7 +590,7 @@ Exit group.
 
 - **Arguments:** `p_conversation uuid`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1152](../../supabase/migrations/20261224180100_chat.sql#L1152)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1161](../../supabase/migrations/20261224150100_chat.sql#L1161)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_list`
@@ -599,7 +599,7 @@ The caller's chats for the list: active chats they are in (left groups too), not
 
 - **Arguments:** `none`
 - **Returns:** `table ( id uuid, kind text, title text, other_id uuid, other_role text, other_avatar_file_id uuid, member_count integer, last_kind text, last_body text, last_e…`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:482](../../supabase/migrations/20261224180100_chat.sql#L482)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:491](../../supabase/migrations/20261224150100_chat.sql#L491)
 - **Called from:** [src/services/chatApi.ts:139](../../src/services/chatApi.ts#L139)
 
 ## `chat_mark_read`
@@ -608,14 +608,14 @@ Everything up to now is read; tells the other members (for ticks).
 
 - **Arguments:** `p_conversation uuid`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1010](../../supabase/migrations/20261224180100_chat.sql#L1010)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1019](../../supabase/migrations/20261224150100_chat.sql#L1019)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_member_ids`
 
 - **Arguments:** `p_conversation uuid`
 - **Returns:** `uuid[]`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:459](../../supabase/migrations/20261224180100_chat.sql#L459)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:468](../../supabase/migrations/20261224150100_chat.sql#L468)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_members_list`
@@ -624,7 +624,7 @@ Group members (current), group admins first.
 
 - **Arguments:** `p_conversation uuid`
 - **Returns:** `table (user_id uuid, full_name text, role text, detail text, avatar_file_id uuid, is_admin boolean, is_me boolean)`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:689](../../supabase/migrations/20261224180100_chat.sql#L689)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:698](../../supabase/migrations/20261224150100_chat.sql#L698)
 - **Called from:** [src/services/chatApi.ts:237](../../src/services/chatApi.ts#L237)
 
 ## `chat_messages_page`
@@ -633,7 +633,7 @@ A page of messages, newest first (the app reverses). p_kinds narrows it for the 
 
 - **Arguments:** `p_conversation uuid, p_before timestamptz default null, p_limit integer default 50, p_kinds text[] default null`
 - **Returns:** `table ( id uuid, kind text, sender_id uuid, sender_name text, sender_role text, body text, file_id uuid, file_name text, file_mime text, file_size integer, lin…`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:631](../../supabase/migrations/20261224180100_chat.sql#L631)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:640](../../supabase/migrations/20261224150100_chat.sql#L640)
 - **Called from:** [src/services/chatApi.ts:209](../../src/services/chatApi.ts#L209)
 
 ## `chat_my_abilities`
@@ -642,7 +642,7 @@ What the caller may do on the Chat screens: create groups (and whether an admin 
 
 - **Arguments:** `none`
 - **Returns:** `table (can_create_group boolean, group_needs_approval boolean, can_approve boolean)`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:819](../../supabase/migrations/20261224180100_chat.sql#L819)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:828](../../supabase/migrations/20261224150100_chat.sql#L828)
 - **Called from:** [src/services/chatApi.ts:363](../../src/services/chatApi.ts#L363)
 
 ## `chat_my_membership`
@@ -651,7 +651,7 @@ The caller's membership row, checked. Raises when not a member.
 
 - **Arguments:** `p_conversation uuid`
 - **Returns:** `public.chat_members`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:408](../../supabase/migrations/20261224180100_chat.sql#L408)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:417](../../supabase/migrations/20261224150100_chat.sql#L417)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_open_direct`
@@ -660,7 +660,7 @@ The direct chat with p_other: the existing one, or a new one when the caller may
 
 - **Arguments:** `p_other uuid`
 - **Returns:** `uuid`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:849](../../supabase/migrations/20261224180100_chat.sql#L849)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:858](../../supabase/migrations/20261224150100_chat.sql#L858)
 - **Called from:** [src/services/chatApi.ts:289](../../src/services/chatApi.ts#L289)
 
 ## `chat_pair_ok`
@@ -669,7 +669,7 @@ A direct chat stays usable while either side may message the other.
 
 - **Arguments:** `p_a uuid, p_b uuid`
 - **Returns:** `boolean`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:336](../../supabase/migrations/20261224180100_chat.sql#L336)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:345](../../supabase/migrations/20261224150100_chat.sql#L345)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_parent_children`
@@ -678,7 +678,7 @@ Children of a parent login. The parent role arrives with M3, which replaces this
 
 - **Arguments:** `p_parent uuid`
 - **Returns:** `uuid[]`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:208](../../supabase/migrations/20261224180100_chat.sql#L208)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:217](../../supabase/migrations/20261224150100_chat.sql#L217)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_people`
@@ -687,7 +687,7 @@ People for "New chat" and "New group": everyone the caller may message, plus (fo
 
 - **Arguments:** `p_search text default null`
 - **Returns:** `table (user_id uuid, full_name text, role text, detail text, avatar_file_id uuid, allowed boolean)`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:741](../../supabase/migrations/20261224180100_chat.sql#L741)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:750](../../supabase/migrations/20261224150100_chat.sql#L750)
 - **Called from:** [src/services/chatApi.ts:257](../../src/services/chatApi.ts#L257)
 
 ## `chat_person_branches`
@@ -696,7 +696,7 @@ The branches a person belongs to.
 
 - **Arguments:** `p_user uuid`
 - **Returns:** `uuid[]`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:219](../../supabase/migrations/20261224180100_chat.sql#L219)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:228](../../supabase/migrations/20261224150100_chat.sql#L228)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_person_detail`
@@ -705,23 +705,23 @@ What the app shows under a person's name: batches for a student, branches for st
 
 - **Arguments:** `p_user uuid`
 - **Returns:** `text`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:348](../../supabase/migrations/20261224180100_chat.sql#L348)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:357](../../supabase/migrations/20261224150100_chat.sql#L357)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_policy`
 
-A centre policy from app_settings key 'policies' (written by the centre policies screen, M5), else the roles doc default.
+A centre policy as text, from public.centre_policy (M5, centre policies screen) when it exists, else the roles doc default, so this branch works on its own. Keys: teacher_chat_groups (off/approval/allowed), student_chat_groups, students_message_students, parents_message_parents, parents_message_teachers (off/on).
 
 - **Arguments:** `p_key text`
-- **Returns:** `jsonb`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:190](../../supabase/migrations/20261224180100_chat.sql#L190)
+- **Returns:** `text`
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:193](../../supabase/migrations/20261224150100_chat.sql#L193)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_push_outbox_kick`
 
 - **Arguments:** `none`
 - **Returns:** `trigger`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1777](../../supabase/migrations/20261224180100_chat.sql#L1777)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1786](../../supabase/migrations/20261224150100_chat.sql#L1786)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_queue_push`
@@ -730,21 +730,21 @@ Queue pushes for a new message: members other than the sender who have not left 
 
 - **Arguments:** `p_message uuid`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:896](../../supabase/migrations/20261224180100_chat.sql#L896)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:905](../../supabase/migrations/20261224150100_chat.sql#L905)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_remove_member`
 
 - **Arguments:** `p_conversation uuid, p_user uuid`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1421](../../supabase/migrations/20261224180100_chat.sql#L1421)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1430](../../supabase/migrations/20261224150100_chat.sql#L1430)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_rename_group`
 
 - **Arguments:** `p_conversation uuid, p_name text`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1444](../../supabase/migrations/20261224180100_chat.sql#L1444)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1453](../../supabase/migrations/20261224150100_chat.sql#L1453)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_report`
@@ -753,7 +753,7 @@ Report a chat: the last 5 messages the caller can see go to the Centre head and 
 
 - **Arguments:** `p_conversation uuid`
 - **Returns:** `uuid`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1180](../../supabase/migrations/20261224180100_chat.sql#L1180)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1189](../../supabase/migrations/20261224150100_chat.sql#L1189)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_send`
@@ -762,7 +762,7 @@ Send a message. Returns its id (the same id again for a retried send).
 
 - **Arguments:** `p_conversation uuid, p_kind text, p_body text default null, p_file uuid default null, p_link_url text default null, p_client_id uuid default null`
 - **Returns:** `uuid`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:915](../../supabase/migrations/20261224180100_chat.sql#L915)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:924](../../supabase/migrations/20261224150100_chat.sql#L924)
 - **Called from:** [src/services/chatApi.ts:299](../../src/services/chatApi.ts#L299)
 
 ## `chat_set_block`
@@ -771,7 +771,7 @@ Block or unblock the other person of a direct chat.
 
 - **Arguments:** `p_conversation uuid, p_blocked boolean`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1098](../../supabase/migrations/20261224180100_chat.sql#L1098)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1107](../../supabase/migrations/20261224150100_chat.sql#L1107)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_set_flags`
@@ -780,7 +780,7 @@ Pin, favourite, mute (nulls leave a setting as it is).
 
 - **Arguments:** `p_conversation uuid, p_pinned boolean default null, p_favourite boolean default null, p_muted boolean default null`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1040](../../supabase/migrations/20261224180100_chat.sql#L1040)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1049](../../supabase/migrations/20261224150100_chat.sql#L1049)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_system_line`
@@ -789,7 +789,7 @@ A system line in a chat (created, approved, added, removed, left, renamed).
 
 - **Arguments:** `p_conversation uuid, p_actor uuid, p_event text, p_target uuid default null, p_body text default null`
 - **Returns:** `timestamptz`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1133](../../supabase/migrations/20261224180100_chat.sql#L1133)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1142](../../supabase/migrations/20261224150100_chat.sql#L1142)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_teaches`
@@ -798,7 +798,7 @@ The teacher teaches the student in one of their current batches.
 
 - **Arguments:** `p_teacher uuid, p_student uuid`
 - **Returns:** `boolean`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:243](../../supabase/migrations/20261224180100_chat.sql#L243)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:252](../../supabase/migrations/20261224150100_chat.sql#L252)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `chat_unread_total`
@@ -807,7 +807,7 @@ Chats with something unread, for the tab badge.
 
 - **Arguments:** `none`
 - **Returns:** `integer`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:552](../../supabase/migrations/20261224180100_chat.sql#L552)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:561](../../supabase/migrations/20261224150100_chat.sql#L561)
 - **Called from:** [src/services/chatApi.ts:169](../../src/services/chatApi.ts#L169)
 
 ## `check_admin_permission`
@@ -957,7 +957,7 @@ The subject's branch, which must be one of the teacher's branches.
 
 - **Arguments:** `p_limit integer default 50`
 - **Returns:** `table ( id uuid, user_id uuid, first_name text, is_student boolean, title text, body text, data jsonb, tokens text[] )`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1630](../../supabase/migrations/20261224180100_chat.sql#L1630)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1639](../../supabase/migrations/20261224150100_chat.sql#L1639)
 - **Called from:** [supabase/functions/dispatch-notifications/index.ts:150](../../supabase/functions/dispatch-notifications/index.ts#L150)
 
 ## `claim_outbox`
@@ -1394,7 +1394,7 @@ The rule of a branch (defaults when never saved).
 
 - **Arguments:** `p_id uuid, p_ok boolean, p_error text default null`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1694](../../supabase/migrations/20261224180100_chat.sql#L1694)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1703](../../supabase/migrations/20261224150100_chat.sql#L1703)
 - **Called from:** [supabase/functions/dispatch-notifications/index.ts:174](../../supabase/functions/dispatch-notifications/index.ts#L174)
 
 ## `finish_outbox`
@@ -1570,7 +1570,7 @@ Wakes dispatch-notifications when chat pushes are due. p_now: called from the in
 
 - **Arguments:** `p_now boolean default false`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224180100_chat.sql:1728](../../supabase/migrations/20261224180100_chat.sql#L1728)
+- **Defined:** [supabase/migrations/20261224150100_chat.sql:1737](../../supabase/migrations/20261224150100_chat.sql#L1737)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `kick_dispatch`

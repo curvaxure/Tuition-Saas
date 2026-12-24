@@ -95,6 +95,13 @@ insert into public.push_tokens (centre_id, user_id, token, platform) values
   ('c4000000-0000-4000-8000-00000000000c', '14000000-0000-4000-8000-000000000006', 'ExponentPushToken[s1]', 'android'),
   ('c4000000-0000-4000-8000-00000000000c', '14000000-0000-4000-8000-000000000002', 'ExponentPushToken[ada]', 'android');
 
+-- Centre policies come from public.centre_policy (M5). A stand-in that
+-- reads a setting, so this file tests the chat rules with or without M5.
+create or replace function public.centre_policy(p_key text)
+returns text language sql stable set search_path = ''
+as $$ select nullif(current_setting('test.policies', true), '')::jsonb ->> p_key $$;
+grant execute on function public.centre_policy(text) to public;
+
 -- ---------------------------------------------------------------------
 -- Who may message whom (backend view of the rule)
 -- ---------------------------------------------------------------------
@@ -122,13 +129,12 @@ select ok(public.chat_can_message('14000000-0000-4000-8000-000000000006', '14000
   'a student may message office staff of their branch');
 select ok(not public.chat_can_message('14000000-0000-4000-8000-000000000006', '14000000-0000-4000-8000-000000000007'),
   'students may not message students by default');
-insert into public.app_settings (centre_id, key, value)
-  values ('c4000000-0000-4000-8000-00000000000c', 'policies', '{"studentsMessageStudents": true}');
+select set_config('test.policies', '{"students_message_students": "on"}', true);
 select ok(public.chat_can_message('14000000-0000-4000-8000-000000000006', '14000000-0000-4000-8000-000000000007'),
   'with the policy on, a student may message a student of their branch');
 select ok(not public.chat_can_message('14000000-0000-4000-8000-000000000006', '14000000-0000-4000-8000-000000000008'),
   'but not one of another branch');
-delete from public.app_settings where key = 'policies' and centre_id = 'c4000000-0000-4000-8000-00000000000c';
+select set_config('test.policies', '', true);
 select ok(not public.chat_can_message('14000000-0000-4000-8000-000000000001', '14000000-0000-4000-8000-0000000000f1'),
   'nobody may message another centre');
 
@@ -270,15 +276,13 @@ reset role;
 select is((select count(*)::int from public.notifications
            where user_id = '14000000-0000-4000-8000-000000000004' and kind = 'chat_group_decision'), 1,
   'the teacher is told');
-insert into public.app_settings (centre_id, key, value)
-  values ('c4000000-0000-4000-8000-00000000000c', 'policies', '{"teacherGroups": "off"}');
+select set_config('test.policies', '{"teacher_chat_groups": "off"}', true);
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"14000000-0000-4000-8000-000000000004","role":"authenticated"}', true);
 select throws_ok($$ select * from public.chat_create_group('Off', array['14000000-0000-4000-8000-000000000006'::uuid]) $$,
   '42501', null, 'with the policy off, teachers cannot create groups');
 reset role;
-update public.app_settings set value = '{"teacherGroups": "allowed"}'
- where key = 'policies' and centre_id = 'c4000000-0000-4000-8000-00000000000c';
+select set_config('test.policies', '{"teacher_chat_groups": "allowed"}', true);
 set local role authenticated;
 select is((select status from public.chat_create_group('Open', array['14000000-0000-4000-8000-000000000006'::uuid])), 'active',
   'with the policy on Allowed, a teacher''s group opens at once');
