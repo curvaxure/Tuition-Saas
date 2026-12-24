@@ -147,3 +147,25 @@ Then in parallel (one agent each, own branch, merged into feat/saas-build):
 - Parallel agents each use their own database cloned from `agent_tmpl`
   (see `context/agent-guide.md`).
 - `npm run check` (typecheck, lint, format, Jest 413 tests, web export).
+
+## Hosted database (wyjnxxubeamuoybmcgmf)
+
+Applied through the Supabase connector by the lead thread only. Comments
+and blank lines are stripped before sending (same schema; checked against
+a local reset). Hosted history so far (2026-12-24):
+
+- One per file: `default_privileges` through `username_formats` (the
+  first 11 files) and `person_info`.
+- Grouped (Supabase asks the owner to confirm drops, so files were sent in
+  groups to cut the prompts): `batch01_gates_to_notifications` to
+  `batch08_report_card_to_due_work` = every file from
+  `20261209001100_gates` to `20261214003100_my_due_work`.
+- Still to load: `20261215000100_branch_transfers`,
+  `20261215000200_data_requests`, `20261224000100_tenancy`,
+  `20261224000200_centre_signup`, `20261224000300_tenant_helper`,
+  `20261224000400_api_role_table_rights`, then each merged module. Most of
+  these drop and re-add a constraint or policy, which raises Supabase's
+  confirmation prompt, so they wait for a time the owner can answer.
+- Local `supabase db push` would see different version numbers for the
+  grouped files; repair with `supabase migration repair` from a machine
+  that can reach the database, or keep applying through the connector.
