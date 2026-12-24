@@ -15,6 +15,14 @@
 -- Internal login addresses are {username}@login.tuition.test; the real
 -- app domain is set per client in Unit 04.
 
+-- The demo centre (SaaS tenancy, unit S02). Every row below inherits it.
+insert into public.centres (id, code, name, status, plan, kind, owner_name)
+values ('00000000-0000-4000-8000-0000000ce001', 'demo', 'Demo Tuition', 'active', 'growth', 'institute', 'Demo Owner')
+on conflict (id) do nothing;
+
+insert into public.org_branding (centre_id) values ('00000000-0000-4000-8000-0000000ce001')
+on conflict (centre_id) do nothing;
+
 insert into public.branches (id, code, name, address, phone)
 values
   ('00000000-0000-4000-8000-00000000b001', 'PUNE', 'Pune Central', 'FC Road, Pune', '+91 20 1234 5678'),
@@ -84,7 +92,7 @@ insert into public.app_settings (key, value)
 values
   ('min_app_version', '"0.0.0"'),
   ('features', '{"quizzes": true, "doubtForum": true, "enquiries": true, "teacherPay": true, "selfAbsence": true, "offlineAttendance": false}')
-on conflict (key) do nothing;
+on conflict (centre_id, key) do nothing;
 
 -- Organisation setup (Unit 07): sample boards, mediums, rooms, classes,
 -- subjects, batches, holidays, fees and branding for 2026-27.
