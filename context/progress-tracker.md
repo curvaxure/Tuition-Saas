@@ -46,6 +46,8 @@ Update this file after every meaningful implementation change.
   `chat_parent_children`, no later chat migration recreates it. Chat
   reports screen added (list, detail with the copied messages, mark
   handled/reopen), reached from the notification and from More.
+  Ink text renamed to the shared `text-on-ink` (tones `onInk`,
+  `onInkMuted` in Text and Icon), per the reviewer's token set.
 - Suggestions (not built): an unread badge on the Chat tab,
   delete for everyone, typing indicators, push on the web.
 - Not checked: no browser could run in the build session (the network

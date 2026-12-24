@@ -795,7 +795,7 @@ Announcements), each with a one-line explanation.
   bottom sheet on phones and a centred dialog on wide screens.
 - Tablet and desktop: the list (360 px) on the left and the open chat on
   the right inside the shell; info, media and new group open full screen.
-- Tokens added for chat: `bg-ink`/`text-inverse` (ink chip),
+- Tokens added for chat: `bg-ink`/`text-on-ink` (ink chip; shared token set, with `text-on-ink-muted` and the `onInk`/`onInkMuted` tones),
   `max-w-bubble` 276, `w-chat-list` 360, `w-photo`/`h-photo` 228 × 152.
 
 ### Empty, loading and error states

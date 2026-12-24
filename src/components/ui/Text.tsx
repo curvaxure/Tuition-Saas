@@ -17,7 +17,9 @@ export type TextTone =
   | 'info'
   | 'error'
   | 'success'
-  | 'warning';
+  | 'warning'
+  | 'onInk'
+  | 'onInkMuted';
 
 const variantClass: Record<TextVariant, string> = {
   display: 'text-display font-bold',
@@ -38,6 +40,8 @@ const toneClass: Record<TextTone, string> = {
   accent2: 'text-accent2',
   onAccent2: 'text-on-accent2',
   accent3: 'text-accent3',
+  onInk: 'text-on-ink',
+  onInkMuted: 'text-on-ink-muted',
   info: 'text-info',
   error: 'text-error',
   success: 'text-success',

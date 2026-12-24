@@ -1739,7 +1739,7 @@ Icon + one line + one clear action. No illustrations.
 
 ### src/components/ui/Icon.tsx
 
-[src/components/ui/Icon.tsx](../../src/components/ui/Icon.tsx) · 57 lines
+[src/components/ui/Icon.tsx](../../src/components/ui/Icon.tsx) · 61 lines
 
 **Imports**
 
@@ -1765,7 +1765,7 @@ Icon + one line + one clear action. No illustrations.
   - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [123](../../src/features/dashboard/DashboardScreen.tsx#L123)
   - [src/features/notifications/kindStyle.ts](../../src/features/notifications/kindStyle.ts) lines [22](../../src/features/notifications/kindStyle.ts#L22), [27](../../src/features/notifications/kindStyle.ts#L27)
 
-#### `IconSize` — type · [line 23](../../src/components/ui/Icon.tsx#L23)
+#### `IconSize` — type · [line 25](../../src/components/ui/Icon.tsx#L25)
 
 16 inline with text, 20 in buttons and rows, 24 in tab bars and the top bar.
 
@@ -1774,7 +1774,7 @@ Icon + one line + one clear action. No illustrations.
   - [src/components/ui/IconButton.tsx](../../src/components/ui/IconButton.tsx) lines [13](../../src/components/ui/IconButton.tsx#L13)
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [11](../../src/components/ui/index.ts#L11)
 
-#### `IconProps` — interface · [line 40](../../src/components/ui/Icon.tsx#L40)
+#### `IconProps` — interface · [line 44](../../src/components/ui/Icon.tsx#L44)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -1784,7 +1784,7 @@ Icon + one line + one clear action. No illustrations.
 
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `Icon` — component · [line 47](../../src/components/ui/Icon.tsx#L47)
+#### `Icon` — component · [line 51](../../src/components/ui/Icon.tsx#L51)
 
 Decorative by default; give the surrounding control the accessible label.
 
@@ -2757,7 +2757,7 @@ An on/off row: label (and description) with a track on the right. On is a yellow
 
 ### src/components/ui/Text.tsx
 
-[src/components/ui/Text.tsx](../../src/components/ui/Text.tsx) · 80 lines
+[src/components/ui/Text.tsx](../../src/components/ui/Text.tsx) · 84 lines
 
 **Imports**
 
@@ -2781,7 +2781,7 @@ An on/off row: label (and description) with a track on the right. On is a yellow
   - [src/components/ui/Button.tsx](../../src/components/ui/Button.tsx) lines [27](../../src/components/ui/Button.tsx#L27)
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [26](../../src/components/ui/index.ts#L26)
 
-#### `TextProps` — interface · [line 47](../../src/components/ui/Text.tsx#L47)
+#### `TextProps` — interface · [line 51](../../src/components/ui/Text.tsx#L51)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -2794,7 +2794,7 @@ An on/off row: label (and description) with a track on the right. On is a yellow
 
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `Text` — component · [line 57](../../src/components/ui/Text.tsx#L57)
+#### `Text` — component · [line 61](../../src/components/ui/Text.tsx#L61)
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
@@ -2941,7 +2941,7 @@ An on/off row: label (and description) with a track on the right. On is a yellow
   - [src/features/timetable/TimetableWeek.tsx](../../src/features/timetable/TimetableWeek.tsx) lines [135](../../src/features/timetable/TimetableWeek.tsx#L135), [141](../../src/features/timetable/TimetableWeek.tsx#L141), [164](../../src/features/timetable/TimetableWeek.tsx#L164), [166](../../src/features/timetable/TimetableWeek.tsx#L166), [199](../../src/features/timetable/TimetableWeek.tsx#L199), [216](../../src/features/timetable/TimetableWeek.tsx#L216), [220](../../src/features/timetable/TimetableWeek.tsx#L220), [222](../../src/features/timetable/TimetableWeek.tsx#L222)
   - [src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) lines [97](../../src/features/transfers/TransfersScreen.tsx#L97), [169](../../src/features/transfers/TransfersScreen.tsx#L169), [170](../../src/features/transfers/TransfersScreen.tsx#L170), [172](../../src/features/transfers/TransfersScreen.tsx#L172), [227](../../src/features/transfers/TransfersScreen.tsx#L227), [236](../../src/features/transfers/TransfersScreen.tsx#L236), [242](../../src/features/transfers/TransfersScreen.tsx#L242), [244](../../src/features/transfers/TransfersScreen.tsx#L244)
 
-#### `Heading` — component · [line 77](../../src/components/ui/Text.tsx#L77)
+#### `Heading` — component · [line 81](../../src/components/ui/Text.tsx#L81)
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|

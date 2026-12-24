@@ -108,7 +108,7 @@ Joins class names, skipping empty ones.
 | `parts` | `(string \| false \| null \| undefined)[]` | yes |  |
 
 - **Returns:** `string`
-- **Used in** 46 files, 97 places:
+- **Used in** 46 files, 96 places:
   - [src/components/SubjectArt.tsx](../../src/components/SubjectArt.tsx) lines [77](../../src/components/SubjectArt.tsx#L77), [118](../../src/components/SubjectArt.tsx#L118), [184](../../src/components/SubjectArt.tsx#L184)
   - [src/components/editor.tsx](../../src/components/editor.tsx) lines [114](../../src/components/editor.tsx#L114), [124](../../src/components/editor.tsx#L124), [210](../../src/components/editor.tsx#L210), [223](../../src/components/editor.tsx#L223)
   - [src/components/files/FileViewer.tsx](../../src/components/files/FileViewer.tsx) lines [55](../../src/components/files/FileViewer.tsx#L55), [69](../../src/components/files/FileViewer.tsx#L69), [92](../../src/components/files/FileViewer.tsx#L92)
@@ -131,7 +131,7 @@ Joins class names, skipping empty ones.
   - [src/components/ui/Skeleton.tsx](../../src/components/ui/Skeleton.tsx) lines [33](../../src/components/ui/Skeleton.tsx#L33)
   - [src/components/ui/Stepper.tsx](../../src/components/ui/Stepper.tsx) lines [47](../../src/components/ui/Stepper.tsx#L47), [71](../../src/components/ui/Stepper.tsx#L71)
   - [src/components/ui/Switch.tsx](../../src/components/ui/Switch.tsx) lines [37](../../src/components/ui/Switch.tsx#L37), [49](../../src/components/ui/Switch.tsx#L49)
-  - [src/components/ui/Text.tsx](../../src/components/ui/Text.tsx) lines [68](../../src/components/ui/Text.tsx#L68)
+  - [src/components/ui/Text.tsx](../../src/components/ui/Text.tsx) lines [72](../../src/components/ui/Text.tsx#L72)
   - [src/components/ui/TextField.tsx](../../src/components/ui/TextField.tsx) lines [39](../../src/components/ui/TextField.tsx#L39), [45](../../src/components/ui/TextField.tsx#L45)
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [503](../../src/features/accounts/AdmitStudentScreen.tsx#L503)
   - [src/features/chat/ChatAvatar.tsx](../../src/features/chat/ChatAvatar.tsx) lines [42](../../src/features/chat/ChatAvatar.tsx#L42), [50](../../src/features/chat/ChatAvatar.tsx#L50), [51](../../src/features/chat/ChatAvatar.tsx#L51), [60](../../src/features/chat/ChatAvatar.tsx#L60)
@@ -139,7 +139,7 @@ Joins class names, skipping empty ones.
   - [src/features/chat/ChatMediaScreen.tsx](../../src/features/chat/ChatMediaScreen.tsx) lines [76](../../src/features/chat/ChatMediaScreen.tsx#L76), [81](../../src/features/chat/ChatMediaScreen.tsx#L81), [114](../../src/features/chat/ChatMediaScreen.tsx#L114), [120](../../src/features/chat/ChatMediaScreen.tsx#L120)
   - [src/features/chat/ChatMenu.tsx](../../src/features/chat/ChatMenu.tsx) lines [93](../../src/features/chat/ChatMenu.tsx#L93)
   - [src/features/chat/ChatRow.tsx](../../src/features/chat/ChatRow.tsx) lines [47](../../src/features/chat/ChatRow.tsx#L47), [72](../../src/features/chat/ChatRow.tsx#L72), [86](../../src/features/chat/ChatRow.tsx#L86)
-  - [src/features/chat/ChatSearch.tsx](../../src/features/chat/ChatSearch.tsx) lines [65](../../src/features/chat/ChatSearch.tsx#L65), [70](../../src/features/chat/ChatSearch.tsx#L70)
+  - [src/features/chat/ChatSearch.tsx](../../src/features/chat/ChatSearch.tsx) lines [65](../../src/features/chat/ChatSearch.tsx#L65)
   - [src/features/chat/ChatSheet.tsx](../../src/features/chat/ChatSheet.tsx) lines [47](../../src/features/chat/ChatSheet.tsx#L47)
   - [src/features/chat/Composer.tsx](../../src/features/chat/Composer.tsx) lines [112](../../src/features/chat/Composer.tsx#L112), [203](../../src/features/chat/Composer.tsx#L203)
   - [src/features/chat/ConversationView.tsx](../../src/features/chat/ConversationView.tsx) lines [262](../../src/features/chat/ConversationView.tsx#L262)
@@ -1487,7 +1487,7 @@ Follows the system setting unless a preference was set (Settings, Unit 06).
   - [src/components/charts/TrendBarChart.tsx](../../src/components/charts/TrendBarChart.tsx) lines [51](../../src/components/charts/TrendBarChart.tsx#L51)
   - [src/components/ui/AppCalendar.tsx](../../src/components/ui/AppCalendar.tsx) lines [17](../../src/components/ui/AppCalendar.tsx#L17)
   - [src/components/ui/Button.tsx](../../src/components/ui/Button.tsx) lines [70](../../src/components/ui/Button.tsx#L70)
-  - [src/components/ui/Icon.tsx](../../src/components/ui/Icon.tsx) lines [48](../../src/components/ui/Icon.tsx#L48)
+  - [src/components/ui/Icon.tsx](../../src/components/ui/Icon.tsx) lines [52](../../src/components/ui/Icon.tsx#L52)
   - [src/components/ui/Menu.tsx](../../src/components/ui/Menu.tsx) lines [121](../../src/components/ui/Menu.tsx#L121)
   - [src/components/ui/TextField.tsx](../../src/components/ui/TextField.tsx) lines [35](../../src/components/ui/TextField.tsx#L35)
   - [src/features/auth/BrandHero.tsx](../../src/features/auth/BrandHero.tsx) lines [11](../../src/features/auth/BrandHero.tsx#L11)
@@ -1531,7 +1531,7 @@ Follows the system setting unless a preference was set (Settings, Unit 06).
 - **Type:** `"--bg-base" \| "--bg-surface" \| "--bg-subtle" \| "--text-primary" \| "--text-secondary" \| "--text-muted" \| "--accent-primary" \| "--text-on-accent" \| "--accent-pri…`
 - **Used in** 2 files, 2 places:
   - [src/components/ui/Button.tsx](../../src/components/ui/Button.tsx) lines [35](../../src/components/ui/Button.tsx#L35)
-  - [src/components/ui/Icon.tsx](../../src/components/ui/Icon.tsx) lines [25](../../src/components/ui/Icon.tsx#L25)
+  - [src/components/ui/Icon.tsx](../../src/components/ui/Icon.tsx) lines [27](../../src/components/ui/Icon.tsx#L27)
 
 #### `ThemeTokens` — type · [line 43](../../src/theme/tokens.ts#L43)
 

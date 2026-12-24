@@ -48,8 +48,9 @@ module.exports = {
       error: v('state-error'),
       success: v('state-success'),
       warning: v('state-warning'),
-      // Text on an ink background.
-      inverse: v('bg-surface'),
+      // Text and icons on an ink background (shared token set).
+      'on-ink': v('bg-base'),
+      'on-ink-muted': v('border-strong'),
     },
     borderColor: {
       transparent: 'transparent',
