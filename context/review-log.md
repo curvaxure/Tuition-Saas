@@ -92,3 +92,36 @@ two branches rewrite the same constraint.
 OK as built: M5 pins old pgTAP files to the old rules by inserting a
 `centre_policies` row; M3 widens the role check to five roles; specs
 for M1, M2, M4 follow the existing format.
+
+### 2026-12-24 18:50 UTC: M4 chat, ready-to-merge review (1030ac4)
+
+Result: **not signed off**, three blockers.
+
+Passes: `npm run check` (typecheck, functions typecheck, lint, format,
+Jest 80 suites / 430 tests, web export); RLS: members read only their
+chats, messages only between joined/cleared and left; writes through
+definer functions; Realtime broadcast topic per user; screens use repo
+tokens and `src/components/ui` (only safe-area insets inline); new tokens
+(`ink`, `inverse`, bubble/photo sizes) added to `tailwind.config.js` with
+canvas references; tab bars match canvas boards S-Home, A-Dashboard;
+architecture, ui-context, tracker, plan, code map updated. Decisions
+(teachers message only students they teach; students reply to the Centre
+head but can't start) fit the roles doc.
+
+Blockers:
+1. Migration still `20261224180100` (range is `202612241501xx`): at
+   18xx it runs after M3's `1601` migration and would overwrite M3's
+   `chat_parent_children` with the stub, and the hosted project would
+   get versions out of order. Test `59_chat` to `75_chat`; spec file to
+   `M4-chat.md`.
+2. `chat_policy` still reads `app_settings` 'policies' (camelCase keys);
+   must read M5's `centre_policy()` with a fallback until M5 lands.
+3. `chat_report` notifies the Centre head and office staff ("Open the
+   report") but no route or screen shows reports (roles doc:
+   reports reach the Centre head and office staff). Staff Chat reports
+   list and detail to be added.
+
+For the lead's design pass: canvas teacher bar is Today, Timetable,
+Classes, Doubts, Chat, Me (T-Today); chat's nav has no Doubts tab.
+Nobody has looked at the screens by eye yet (no browser in the module or
+review sessions).
