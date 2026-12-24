@@ -141,3 +141,29 @@ review sessions).
 - Base: two older fees tests reported failing after midnight IST (UTC
   date compared with the Indian date). Jest passes in UTC and
   Asia/Kolkata at 00:12 IST, so likely pgTAP. Sent to the lead.
+
+### 2026-12-24 23:30 UTC: M1 website ready-to-merge review (76844f4), shared tokens
+
+- Lead's `af1c264` closes the baseline docs points (SaaS notes on the old
+  rule files, `agent-guide.md`, S02-S04 specs, tracker).
+- M1: `npm run check` passes (83 suites / 455 tests, web export). Not
+  signed off. Blockers: (1) migrations `20261224100100/100200` to
+  `20261224140100/140200`, tests 59/60 to 70/71; (2) plan codes
+  starter/growth in `src/features/site/plans.ts` and the onboarding SQL,
+  while M2 replaces `centres_plan_check` with `plans` (solo, institute,
+  pro, enterprise): switch to M2's codes, then read `public_plans()`
+  once M2 is merged; (3) about 126 arbitrary values (`text-[14px]` and
+  similar) against code-standards Styling; (4) token names (below).
+  Email code in place of SMS and the template download waiting for
+  storage keys are documented decisions: OK.
+- Shared tokens: M1, M2, M3 and M4 each added the canvas "ink" colour
+  and button under different names; `inverse` is a dark background in M1
+  and light text in M2 and M4; `Button.tsx`, `Text.tsx`, `Icon.tsx` and
+  `tailwind.config.js` conflict. One naming set written to
+  `.task-notes/shared/contracts-ui-tokens.md` (bg `ink`, text `on-ink` /
+  `on-ink-muted`, tones `onInk` / `onInkMuted`, Button `ink`,
+  `inkOutline`, `destructive`, size `sm`, type `label` 14/18 and
+  `body-tight` 15/20). Lead asked to add it to the base; modules asked to
+  rename. M2 also has about 66 arbitrary values; M3 has 5 inline font sizes.
+- M2, M3, M5: no pushes since 18:45 UTC; version and support-layer fixes
+  not applied yet.
