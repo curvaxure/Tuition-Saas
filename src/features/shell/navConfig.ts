@@ -8,6 +8,7 @@ import {
   CalendarDays,
   CalendarOff,
   ClipboardCheck,
+  CreditCard,
   FileCheck2,
   FolderOpen,
   GraduationCap,
@@ -72,7 +73,8 @@ export type NavLabel =
   | 'myPay'
   | 'exams'
   | 'enquiries'
-  | 'promotion';
+  | 'promotion'
+  | 'billing';
 
 export interface NavItem {
   /** Route name inside the section folder (file path without extension). */
@@ -186,6 +188,8 @@ const STAFF: NavItem[] = [
     permission: 'accounts',
   }),
   item('staff', 'problems', { label: 'problems', icon: LifeBuoy, superAdminOnly: true }),
+  // The Centre head's plan, usage and invoices (SaaS unit M2).
+  item('staff', 'billing', { label: 'billing', icon: CreditCard, superAdminOnly: true }),
 ];
 
 /** Staff phones get a "More" tab listing the items that are not tabs. */
