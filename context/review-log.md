@@ -229,3 +229,17 @@ review sessions).
   note's plan codes to be corrected (starter/growth).
 
 - M1 sign-off moved to 3e91afb (otp size/tracking and border 1.5 tokens; no inline sizes left).
+
+### 2026-12-25 00:15 UTC: M3 parent signed off
+
+- **M3: SIGNED OFF at 6eeb592** (sent to the lead). Migration
+  `20261224160100_parent_role.sql`, test `80_parent_role` (other family,
+  other centre refused); `chat_parent_children` from `parent_links`; PIN
+  as a salted, stretched SHA-256 on the device, 5 tries then sign-out;
+  spec `M3-parent.md`; docs and code map updated; shared token names.
+  `npm run check`: 84 suites / 442 tests, web export.
+- Follow-ups (not blocking): 5 inline font sizes; `/parent/chats` is a
+  placeholder until M4 is merged, then render M4's `ChatHome`.
+- M1, M3 and M4 reference no M2 or M5 objects in SQL except M4's guarded
+  `centre_policy()` and the base's `has_perm`, so the lead may merge
+  them (M1, M4, M3) before M2 and M5.
