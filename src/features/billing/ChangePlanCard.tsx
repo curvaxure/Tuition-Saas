@@ -19,7 +19,18 @@ function website(path = ''): string {
   return `https://${getClientConfig().appDomain}${path}`;
 }
 
-export function ChangePlanCard({ quote, billing, cycle }: { quote: Quote; billing: Billing; cycle: Cycle }) {
+export function ChangePlanCard({
+  quote,
+  billing,
+  cycle,
+  base = '/staff/billing',
+}: {
+  quote: Quote;
+  billing: Billing;
+  cycle: Cycle;
+  /** Where billing lives: /staff/billing, or /paused for a paused centre. */
+  base?: string;
+}) {
   const { t } = useTranslation();
   const checkout = useCheckout();
   const [coupon, setCoupon] = useState('');
@@ -39,7 +50,7 @@ export function ChangePlanCard({ quote, billing, cycle }: { quote: Quote; billin
         onSuccess: async (result) => {
           if (result.payment_url) {
             await openPaymentPage(result.payment_url);
-            router.push('/staff/billing/return');
+            router.push(`${base}/return` as never);
           } else {
             setDone(result.kind === 'downgrade' ? 'later' : 'now');
           }
@@ -94,7 +105,7 @@ export function ChangePlanCard({ quote, billing, cycle }: { quote: Quote; billin
             label={t('billing.plans.backToBilling')}
             variant="outline"
             align="center"
-            onPress={() => router.replace('/staff/billing')}
+            onPress={() => router.replace(base as never)}
           />
         </View>
       </Tile>

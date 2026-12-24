@@ -37,6 +37,8 @@ const myPlanSchema = z.object({
   state,
   features: z.array(z.string()),
   trial_ends_at: z.string().nullable(),
+  limits: z.object({ students: nullableInt, branches: nullableInt, staff: nullableInt }),
+  usage: z.object({ students: z.number().int(), branches: z.number().int(), staff: z.number().int() }),
   next_plan: z.object({ code: z.string(), name: z.string() }).nullable(),
   feature_plans: z.record(z.string(), z.string().nullable()).nullable(),
 });

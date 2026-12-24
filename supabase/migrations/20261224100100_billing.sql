@@ -283,6 +283,11 @@ as $$
     'state', internal.centre_state(c),
     'features', to_jsonb(p.features),
     'trial_ends_at', c.trial_ends_at,
+    -- Counts only (the "limit reached" page for office staff too).
+    'limits', (select jsonb_build_object('students', l.students, 'branches', l.branches, 'staff', l.staff)
+               from internal.centre_limits(c.id) l),
+    'usage', (select jsonb_build_object('students', u.students, 'branches', u.branches, 'staff', u.staff)
+              from internal.centre_usage(c.id) u),
     'next_plan', (select jsonb_build_object('code', n.code, 'name', n.name)
                   from public.plans n
                   where not n.is_internal and n.sort > case when p.is_internal then 1 else p.sort end

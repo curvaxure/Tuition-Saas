@@ -20,6 +20,7 @@ export function homeFor(role: Role): `/${RoleSection}` {
 }
 
 export const GATE_PATHS = {
+  paused: '/paused',
   change_password: '/change-password',
   consent: '/consent',
 } as const satisfies Record<Exclude<Gate, 'ok'>, string>;

@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 
 import { Button, Text } from '@/components/ui';
+import { useSession } from '@/features/auth/SessionProvider';
 import { checkoutStatus } from '@/services/billingApi';
 
 import { IconTile, Tile } from './parts';
@@ -17,7 +18,7 @@ const PAID = ['active', 'authenticated'];
 const FAILED = ['halted', 'cancelled', 'expired'];
 const GIVE_UP_MS = 2 * 60_000;
 
-export function CheckoutReturnScreen() {
+export function CheckoutReturnScreen({ base = '/staff/billing' }: { base?: string }) {
   const { t } = useTranslation();
   const client = useQueryClient();
   const [startedAt] = useState(() => Date.now());
@@ -39,9 +40,13 @@ export function CheckoutReturnScreen() {
     const timer = setTimeout(() => setSlow(true), GIVE_UP_MS - (Date.now() - startedAt));
     return () => clearTimeout(timer);
   }, [startedAt]);
+  const { refresh } = useSession();
   useEffect(() => {
-    if (paid) void client.invalidateQueries({ queryKey: billingKeys.all });
-  }, [paid, client]);
+    if (!paid) return;
+    void client.invalidateQueries({ queryKey: billingKeys.all });
+    // A paused centre is open again: reload the gate and go to the app.
+    if (base === '/paused') void refresh().then(() => router.replace('/'));
+  }, [paid, client, base, refresh]);
 
   const view = paid
     ? {
@@ -69,14 +74,14 @@ export function CheckoutReturnScreen() {
             <Button
               label={t('billing.checkout.tryAgain')}
               align="center"
-              onPress={() => router.replace('/staff/billing/plans')}
+              onPress={() => router.replace(`${base}/plans` as never)}
             />
           ) : null}
           <Button
             label={t('billing.plans.backToBilling')}
             variant="outline"
             align="center"
-            onPress={() => router.replace('/staff/billing')}
+            onPress={() => router.replace(base as never)}
           />
         </View>
       </Tile>

@@ -28,6 +28,7 @@ import {
   Text,
   type IconTone,
 } from '@/components/ui';
+import { TrialBanner } from '@/features/billing/PlanStates';
 import { cn } from '@/lib/cn';
 import { useBoard } from '@/features/attendance/queries';
 import { useCanHandleEnquiries, useFollowUpsDue } from '@/features/enquiries/queries';
@@ -75,6 +76,7 @@ export function DashboardScreen() {
 
   return (
     <PageBody>
+      <TrialBanner />
       <View className="flex-row flex-wrap items-center justify-between gap-3">
         <Heading variant="title">{t('dashboard.title')}</Heading>
         <ChoiceChips

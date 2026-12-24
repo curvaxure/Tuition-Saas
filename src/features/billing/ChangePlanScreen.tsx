@@ -14,7 +14,7 @@ import { ChangePlanCard } from './ChangePlanCard';
 import { PeriodSwitch, PlanCard, tooSmall } from './ChangePlanParts';
 import { useBilling, usePlans, useQuote } from './queries';
 
-export function ChangePlanScreen() {
+export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string }) {
   const { t } = useTranslation();
   const breakpoint = useBreakpoint();
   const billing = useBilling();
@@ -51,7 +51,7 @@ export function ChangePlanScreen() {
   const { usage } = billing.data;
   const savePct =
     billing.data.yearly_saving_pct === null ? t('billing.savePctUnknown') : String(billing.data.yearly_saving_pct);
-  const back = () => (router.canGoBack() ? router.back() : router.replace('/staff/billing'));
+  const back = () => (router.canGoBack() ? router.back() : router.replace(base as never));
   const phone = breakpoint === 'phone';
   const desktop = breakpoint === 'desktop';
 
@@ -68,7 +68,7 @@ export function ChangePlanScreen() {
     </View>
   ));
   const card = quote.data ? (
-    <ChangePlanCard quote={quote.data} billing={billing.data} cycle={period} />
+    <ChangePlanCard quote={quote.data} billing={billing.data} cycle={period} base={base} />
   ) : (
     <QueryView pending={quote.isPending} error={quote.isError} onRetry={() => void quote.refetch()}>
       {null}

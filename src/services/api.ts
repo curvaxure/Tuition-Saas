@@ -37,7 +37,8 @@ function isAdminPermission(value: string): value is AdminPermission {
   return (ADMIN_PERMISSIONS as readonly string[]).includes(value);
 }
 
-export const GATES = ['change_password', 'consent', 'ok'] as const;
+// paused: the centre's plan ended or the company paused it (SaaS M2).
+export const GATES = ['paused', 'change_password', 'consent', 'ok'] as const;
 export type Gate = (typeof GATES)[number];
 
 function isGate(value: unknown): value is Gate {
