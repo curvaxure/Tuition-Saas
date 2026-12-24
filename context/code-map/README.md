@@ -38,7 +38,7 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Feature: setup](setup.md) | 16 | 58 |
 | [Feature: shell](shell.md) | 15 | 27 |
 | [Feature: signup](signup.md) | 2 | 8 |
-| [Feature: site](site.md) | 15 | 44 |
+| [Feature: site](site.md) | 16 | 47 |
 | [Feature: studentImport](studentImport.md) | 2 | 4 |
 | [Feature: teacherLeave](teacherLeave.md) | 3 | 13 |
 | [Feature: teacherPay](teacherPay.md) | 4 | 21 |
@@ -48,5 +48,5 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Edge Functions (supabase/functions)](edge-functions.md) | 29 | 120 |
 | [Library, stores, theme and types](lib.md) | 23 | 93 |
 | [Routes (app/ folder, Expo Router)](routes.md) | 101 | 117 |
-| [Services (data access: Supabase, Edge Functions, R2)](services.md) | 44 | 505 |
+| [Services (data access: Supabase, Edge Functions, R2)](services.md) | 44 | 507 |
 | [Database functions](database.md) | 71 migrations | 326 |

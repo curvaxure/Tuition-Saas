@@ -1,6 +1,7 @@
-// Plans shown on the website (canvas W-Site-Pricing). Keys match
-// centres.plan. Prices stay placeholders until the owner sets them; plans
-// move to the database with billing (M2).
+// Plans shown on the website (canvas W-Site-Pricing). Keys match the plan
+// codes of public_plans() (unit M2), which gives names, prices and limits
+// when it is in the database (see planFacts.ts); this copy is the
+// placeholder until then, and the source of the ticks and feature rows.
 export type PlanKey = 'starter' | 'growth' | 'pro' | 'enterprise';
 
 export type TickKey =

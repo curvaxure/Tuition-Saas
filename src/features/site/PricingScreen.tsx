@@ -1,5 +1,6 @@
 // Canvas W-Site-Pricing: plans with a monthly / yearly toggle, compare table,
 // add-on card and billing questions.
+import { useQuery } from '@tanstack/react-query';
 import { Link } from 'expo-router';
 import { Check, PackagePlus, Star } from 'lucide-react-native';
 import { useState } from 'react';
@@ -8,6 +9,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 
 import { Button, Icon, Text } from '@/components/ui';
 import { cn } from '@/lib/cn';
+import { getPublicPlans, type PublicPlan } from '@/services/siteApi';
 
 import {
   Band,
@@ -23,6 +25,7 @@ import {
   Tick,
   Wrap,
 } from './parts';
+import { compareCell, planFacts } from './planFacts';
 import { COMPARE, PLANS, type CompareCell, type Plan } from './plans';
 import { SITE_ROUTES } from './routes';
 import { SitePage } from './SitePage';
@@ -67,10 +70,17 @@ function PeriodSwitch({ yearly, onChange }: { yearly: boolean; onChange: (v: boo
   );
 }
 
-function PlanCard({ plan, yearly }: { plan: Plan; yearly: boolean }) {
+function usePublicPlans() {
+  return useQuery({
+    queryKey: ['site', 'plans'],
+    queryFn: getPublicPlans,
+    staleTime: 10 * 60 * 1000,
+  });
+}
+
+function PlanCard({ plan, row, yearly }: { plan: Plan; row?: PublicPlan; yearly: boolean }) {
   const { t } = useTranslation();
-  const p = (key: 'name' | 'for' | 'limit' | 'limitNote') =>
-    t(`site.pricing.plans.${plan.key}.${key}`);
+  const facts = planFacts(t, plan, row, yearly);
   return (
     <SiteCard emphasis={plan.popular} className="gap-3.5">
       {plan.popular ? (
@@ -84,12 +94,12 @@ function PlanCard({ plan, yearly }: { plan: Plan; yearly: boolean }) {
         <Text variant="caption"> </Text>
       )}
       <View>
-        <Text className="font-bold text-plan">{p('name')}</Text>
+        <Text className="font-bold text-plan">{facts.name}</Text>
         <Text variant="small" tone="muted">
-          {p('for')}
+          {facts.audience}
         </Text>
       </View>
-      {plan.custom ? (
+      {facts.custom ? (
         <View className="gap-0.5">
           <Text className="font-bold text-[28px] leading-[34px]">{t('site.pricing.talk')}</Text>
           <Text variant="small" tone="muted">
@@ -99,7 +109,7 @@ function PlanCard({ plan, yearly }: { plan: Plan; yearly: boolean }) {
       ) : (
         <View className="gap-0.5">
           <View className="flex-row flex-wrap items-baseline gap-1.5">
-            <Text className="font-bold text-price tracking-h2">{t('site.pricing.price')}</Text>
+            <Text className="font-bold text-price tracking-h2">{facts.price}</Text>
             <Text variant="small" tone="muted">
               {yearly ? t('site.pricing.perYear') : t('site.pricing.perMonth')}
             </Text>
@@ -110,12 +120,12 @@ function PlanCard({ plan, yearly }: { plan: Plan; yearly: boolean }) {
         </View>
       )}
       <View className="gap-0.5 rounded-card bg-accent-soft p-3">
-        <Text className="font-bold">{p('limit')}</Text>
+        <Text className="font-bold">{facts.limit}</Text>
         <Text variant="small" tone="secondary">
-          {p('limitNote')}
+          {facts.limitNote}
         </Text>
       </View>
-      {plan.custom ? (
+      {facts.custom ? (
         <Link href={SITE_ROUTES.demo} asChild>
           <Button label={t('site.pricing.talkSales')} variant="ink" fullWidth />
         </Link>
@@ -159,11 +169,11 @@ function Cell({ cell }: { cell: CompareCell }) {
   }
 }
 
-function CompareTable() {
+function CompareTable({ rows }: { rows: (PublicPlan | undefined)[] }) {
   const { t } = useTranslation();
   const heads = [
     t('site.pricing.compare.feature'),
-    ...PLANS.map((plan) => t(`site.pricing.plans.${plan.key}.name`)),
+    ...PLANS.map((plan, i) => rows[i]?.name.trim() || t(`site.pricing.plans.${plan.key}.name`)),
   ];
   return (
     <SiteCard padded="none">
@@ -193,7 +203,7 @@ function CompareTable() {
               </View>
               {row.cells.map((cell, i) => (
                 <View key={i} style={{ flex: 1 }} className="justify-center px-3.5 py-3">
-                  <Cell cell={cell} />
+                  <Cell cell={compareCell(row.key, cell, PLANS[i]!, rows[i])} />
                 </View>
               ))}
             </View>
@@ -207,6 +217,8 @@ function CompareTable() {
 export function PricingScreen() {
   const { t } = useTranslation();
   const [yearly, setYearly] = useState(false);
+  const { data: publicPlans = [] } = usePublicPlans();
+  const rows = PLANS.map((plan) => publicPlans.find((p) => p.code === plan.key));
   return (
     <SitePage page="pricing">
       <Wrap className="items-center gap-[18px] pb-6 pt-12">
@@ -222,9 +234,9 @@ export function PricingScreen() {
       </Wrap>
       <Wrap className="pb-14 pt-4">
         <Columns align="start">
-          {PLANS.map((plan) => (
+          {PLANS.map((plan, i) => (
             <Column key={plan.key}>
-              <PlanCard plan={plan} yearly={yearly} />
+              <PlanCard plan={plan} row={rows[i]} yearly={yearly} />
             </Column>
           ))}
         </Columns>
@@ -232,7 +244,7 @@ export function PricingScreen() {
       <Band tone="alt">
         <Wrap className="gap-5">
           <SectionTitle>{t('site.pricing.compare.title')}</SectionTitle>
-          <CompareTable />
+          <CompareTable rows={rows} />
           <SiteCard className="flex-row flex-wrap items-center gap-3.5">
             <IconTile icon={PackagePlus} tone="y" />
             <View style={{ flexGrow: 1, flexBasis: 240 }}>

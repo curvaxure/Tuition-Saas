@@ -11,6 +11,7 @@ import { PricingScreen } from '../PricingScreen';
 const mockPush = jest.fn();
 const mockReplace = jest.fn();
 const mockSubmit = jest.fn();
+const mockPlans = jest.fn();
 
 jest.mock('expo-router', () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -47,6 +48,7 @@ jest.mock('expo-router', () => {
 jest.mock('@/lib/clientConfig', () => ({ getClientConfig: () => ({ appDomain: 'yourapp.in' }) }));
 jest.mock('@/services/siteApi', () => ({
   submitSiteLead: (...args: unknown[]) => mockSubmit(...args),
+  getPublicPlans: () => mockPlans(),
 }));
 
 function wrap(ui: ReactElement) {
@@ -60,6 +62,8 @@ beforeEach(() => {
   mockPush.mockReset();
   mockReplace.mockReset();
   mockSubmit.mockReset();
+  mockPlans.mockReset();
+  mockPlans.mockResolvedValue([]);
 });
 
 describe('Landing page', () => {
@@ -109,6 +113,45 @@ describe('Pricing', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Talk to sales' }));
     expect(mockPush).toHaveBeenCalledWith('/demo');
     expect(screen.getByText('Most popular')).toBeTruthy();
+  });
+
+  it('uses the plan list from billing where it has names, prices and limits', async () => {
+    const plan = (code: string, extra: object) => ({
+      code,
+      name: '',
+      audience: '',
+      monthly_price_paise: null,
+      yearly_price_paise: null,
+      student_limit: null,
+      branch_limit: null,
+      staff_limit: null,
+      storage_gb: null,
+      is_custom: false,
+      ...extra,
+    });
+    mockPlans.mockResolvedValue([
+      plan('starter', {
+        name: 'Solo',
+        monthly_price_paise: 49900,
+        yearly_price_paise: 499000,
+        student_limit: 60,
+        branch_limit: 1,
+        staff_limit: 3,
+        storage_gb: 5,
+      }),
+      plan('growth', { name: 'Coaching', student_limit: 300, branch_limit: 3, staff_limit: 15 }),
+    ]);
+    await wrap(<PricingScreen />);
+    expect(await screen.findByText('₹499')).toBeTruthy();
+    expect(screen.getByText('Up to 60 students')).toBeTruthy();
+    expect(screen.getByText('1 branch · 3 staff logins')).toBeTruthy();
+    expect(screen.getAllByText('Coaching').length).toBeGreaterThan(0);
+    expect(screen.getByText('Up to 3 branches · 15 staff logins')).toBeTruthy();
+    // Plans the list doesn't have keep the placeholder copy.
+    expect(screen.getByText('Up to 1,000 students')).toBeTruthy();
+    expect(screen.getAllByText('[YOUR PRICE]')).toHaveLength(2);
+    await fireEvent.press(screen.getByRole('button', { name: 'Yearly, save [X]%' }));
+    expect(screen.getByText('₹4,990')).toBeTruthy();
   });
 });
 

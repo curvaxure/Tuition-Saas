@@ -58,9 +58,12 @@ be brought in from an Excel sheet, during setup or later from Students.
 - Pricing: Monthly / Yearly toggle changes "a month" / "a year" and the
   billing note. Plans (Solo 50 students, 1 branch, 2 staff; Institute 300,
   3 branches, 15 staff, "Most popular"; Pro 1,000, unlimited; Enterprise
-  custom, talk to us) and the compare table come from
-  `src/features/site/plans.ts` until plans live in the database (M2).
-  Plan keys match `centres.plan`: starter, growth, pro, enterprise.
+  custom, talk to us). Names, audience, prices and limits (cards and the
+  limit rows of the compare table) come from M2's `public_plans()` when it
+  is in the database (`getPublicPlans`, `planFacts.ts`), field by field;
+  until then, or for a plan it doesn't list, the placeholder copy in
+  `src/features/site/plans.ts`. Ticks and feature rows stay copy. Plan
+  codes match M2's: starter, growth, pro, enterprise. No plans table here.
 - FAQ items open and close (accordion, one tap target per question).
 - Book a demo and Contact save a lead with `submit_site_lead()` (anyone may
   call it; table `site_leads`, platform wide, readable only by the
@@ -197,14 +200,17 @@ be brought in from an Excel sheet, during setup or later from Students.
   style). After the import, "N students imported" and the skipped rows
   with their problem.
 
-### Database (migration `20261224100100_m1_onboarding.sql`)
+### Database (migration `20261224140100_m1_onboarding.sql`)
 
-- `centres`: `gstin text` (check: 15 characters, India format),
+- `centres`: `gstin text` (check: 15 characters, India format; M2 adds
+  the same column earlier, so it is `add column if not exists` and the
+  check is added only when no check on it exists),
   `onboarding_status text not null default 'pending'` (existing rows set
   to 'done'), `onboarding_steps text[] not null default '{}'`.
 - `batches`: `usual_days smallint[]`, `usual_starts_at time`,
   `usual_ends_at time` (all optional).
-- `site_leads` (platform wide, no centre): kind demo/contact, name,
+- `site_leads` (platform wide, no centre, so not a tenant table and not
+  made with `internal.tenant_table`): kind demo/contact, name,
   phone, email, centre name, centre kind, size, best time, topic,
   message, created_at. RLS on, no grants to `anon`/`authenticated`;
   written only by `submit_site_lead()`.
@@ -222,7 +228,7 @@ be brought in from an Excel sheet, during setup or later from Students.
 
 ## Verify when done
 
-- pgTAP (`59_onboarding.test.sql`): only the Centre head saves steps;
+- pgTAP (`70_onboarding.test.sql`): only the Centre head saves steps;
   another centre's data is never touched; code change allowed only while
   the owner is alone; branch limit and in-use removal; academics make
   classes and subjects in every branch and keep old ones; first batch
@@ -242,9 +248,9 @@ be brought in from an Excel sheet, during setup or later from Students.
 
 ## Findings (2026-12-24)
 
-- Migrations `20261224100100_m1_onboarding.sql` and
-  `20261224100200_m1_student_import.sql`; pgTAP `59_onboarding` (43
-  checks) and `60_student_import` (4 checks) pass. Not applied to the
+- Migrations `20261224140100_m1_onboarding.sql` and
+  `20261224140200_m1_student_import.sql`; pgTAP `70_onboarding` (43
+  checks) and `71_student_import` (4 checks) pass. Not applied to the
   hosted project (the main build thread applies migrations).
 - Branches can't be deleted (audit rows point at them), so a branch taken
   out in the wizard is set inactive; one with batches, staff or students
@@ -265,10 +271,11 @@ be brought in from an Excel sheet, during setup or later from Students.
 - Fees due in the sheet become the opening due of a fee plan only when
   the batch has fees set; otherwise the student is made and the result
   says the fee was not saved.
-- Checks: typecheck (app and functions), lint, format, 455 Jest tests and
+- Checks: typecheck (app and functions), lint, format, 456 Jest tests and
   the web export pass. No browser could be run on the build machine, so
   the pixel match to the canvas was checked by reading the canvas CSS,
   not by screenshots.
-- Existing pgTAP files `28_late_fines_refunds` (test 24) and
-  `50_net_collections` fail between 18:30 and 24:00 UTC because they
-  compare UTC `current_date` with India dates; not caused by M1.
+- Review (2026-12-24): migrations renumbered to M1's range
+  `202612241401xx` and tests to 70-71 (the first versions clashed with
+  M2, M3 and M5); pricing reads M2's `public_plans()`; `gstin` made safe
+  to run after M2's migration (checked by adding M2's column first).

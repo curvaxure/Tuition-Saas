@@ -1,16 +1,29 @@
 -- SaaS unit M1: website leads, sign up limits, onboarding wizard.
--- See context/specs/M1-website-signup-onboarding.md. Additive only.
+-- See context/specs/M1-website-onboarding.md. Additive only.
 
 -- ---------------------------------------------------------------------
 -- New columns
 -- ---------------------------------------------------------------------
 
+-- gstin is also added by billing (M2, migrated earlier): add it only when
+-- missing, and its format check only when no check on it exists yet.
 alter table public.centres
-  add column gstin text
-    check (gstin is null or gstin ~ '^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$'),
+  add column if not exists gstin text,
   add column onboarding_status text not null default 'pending'
     check (onboarding_status in ('pending', 'skipped', 'done')),
   add column onboarding_steps text[] not null default '{}';
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conrelid = 'public.centres'::regclass and contype = 'c'
+      and pg_get_constraintdef(oid) like '%gstin%'
+  ) then
+    alter table public.centres add constraint centres_gstin_format
+      check (gstin is null or gstin ~ '^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$');
+  end if;
+end $$;
 
 -- Centres made before the wizard existed are already set up.
 update public.centres set onboarding_status = 'done';

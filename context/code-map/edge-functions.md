@@ -31,13 +31,13 @@
 | SQL function | `report_card_targets` ([supabase/migrations/20261214000100_gate_fail_closed.sql:1126](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L1126)) | `p_exam uuid, p_students uuid[] default null` | [supabase/functions/make-report-card/index.ts](../../supabase/functions/make-report-card/index.ts) |
 | SQL function | `require_password_change` ([supabase/migrations/20261214001500_shared_teacher_rights.sql:42](../../supabase/migrations/20261214001500_shared_teacher_rights.sql#L42)) | `p_user uuid` | [supabase/functions/reset-password/index.ts](../../supabase/functions/reset-password/index.ts) |
 | SQL function | `reserve_reset` ([supabase/migrations/20261224000200_centre_signup.sql:175](../../supabase/migrations/20261224000200_centre_signup.sql#L175)) | `p_centre uuid, p_username text, p_limit integer` | [supabase/functions/request-reset/index.ts](../../supabase/functions/request-reset/index.ts) |
-| SQL function | `reserve_signup` ([supabase/migrations/20261224100100_m1_onboarding.sql:141](../../supabase/migrations/20261224100100_m1_onboarding.sql#L141)) | `p_email text` | [supabase/functions/signup-start/index.ts](../../supabase/functions/signup-start/index.ts) |
+| SQL function | `reserve_signup` ([supabase/migrations/20261224140100_m1_onboarding.sql:154](../../supabase/migrations/20261224140100_m1_onboarding.sql#L154)) | `p_email text` | [supabase/functions/signup-start/index.ts](../../supabase/functions/signup-start/index.ts) |
 | SQL function | `reverse_payment` ([supabase/migrations/20261214000400_reversal_refund_cap.sql:5](../../supabase/migrations/20261214000400_reversal_refund_cap.sql#L5)) | `p_payment uuid, p_reason text` | [supabase/functions/reverse-payment/index.ts](../../supabase/functions/reverse-payment/index.ts) |
 | SQL function | `send_fee_reminders` ([supabase/migrations/20261214001200_reminder_per_student.sql:46](../../supabase/migrations/20261214001200_reminder_per_student.sql#L46)) | `p_plans uuid[]` | [supabase/functions/send-fee-reminder/index.ts](../../supabase/functions/send-fee-reminder/index.ts) |
-| SQL function | `signup_email_state` ([supabase/migrations/20261224100100_m1_onboarding.sql:169](../../supabase/migrations/20261224100100_m1_onboarding.sql#L169)) | `p_email text` | [supabase/functions/signup-start/index.ts](../../supabase/functions/signup-start/index.ts) |
+| SQL function | `signup_email_state` ([supabase/migrations/20261224140100_m1_onboarding.sql:182](../../supabase/migrations/20261224140100_m1_onboarding.sql#L182)) | `p_email text` | [supabase/functions/signup-start/index.ts](../../supabase/functions/signup-start/index.ts) |
 | SQL function | `student_data_export` ([supabase/migrations/20261215000200_data_requests.sql:118](../../supabase/migrations/20261215000200_data_requests.sql#L118)) | `p_student uuid` | [supabase/functions/export-student-data/index.ts](../../supabase/functions/export-student-data/index.ts) |
 | SQL function | `username_available` ([supabase/migrations/20261214000100_gate_fail_closed.sql:1077](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L1077)) | `p_username text` | [supabase/functions/change-username/index.ts](../../supabase/functions/change-username/index.ts)<br>[supabase/functions/create-account/index.ts](../../supabase/functions/create-account/index.ts) |
-| SQL function | `usernames_taken` ([supabase/migrations/20261224100200_m1_student_import.sql:6](../../supabase/migrations/20261224100200_m1_student_import.sql#L6)) | `p_names text[]` | [supabase/functions/import-students/index.ts](../../supabase/functions/import-students/index.ts) |
+| SQL function | `usernames_taken` ([supabase/migrations/20261224140200_m1_student_import.sql:6](../../supabase/migrations/20261224140200_m1_student_import.sql#L6)) | `p_names text[]` | [supabase/functions/import-students/index.ts](../../supabase/functions/import-students/index.ts) |
 | table | `academic_years` |  | [supabase/functions/import-students/index.ts](../../supabase/functions/import-students/index.ts) |
 | table | `batch_fees` |  | [supabase/functions/import-students/index.ts](../../supabase/functions/import-students/index.ts) |
 | table | `batches` |  | [supabase/functions/import-students/index.ts](../../supabase/functions/import-students/index.ts) |
@@ -1713,7 +1713,7 @@ The sheet in an uploaded file, by its name (.xlsx or .csv).
 | SQL function | `my_role` ([supabase/migrations/20261209001100_gates.sql:112](../../supabase/migrations/20261209001100_gates.sql#L112)) | [58](../../supabase/functions/import-students/index.ts#L58) |
 | table | `academic_years` | [104](../../supabase/functions/import-students/index.ts#L104) |
 | table | `batches` | [110](../../supabase/functions/import-students/index.ts#L110) |
-| SQL function | `usernames_taken` ([supabase/migrations/20261224100200_m1_student_import.sql:6](../../supabase/migrations/20261224100200_m1_student_import.sql#L6)) | [128](../../supabase/functions/import-students/index.ts#L128) |
+| SQL function | `usernames_taken` ([supabase/migrations/20261224140200_m1_student_import.sql:6](../../supabase/migrations/20261224140200_m1_student_import.sql#L6)) | [128](../../supabase/functions/import-students/index.ts#L128) |
 | SQL function | `my_centre_code` ([supabase/migrations/20261224000200_centre_signup.sql:45](../../supabase/migrations/20261224000200_centre_signup.sql#L45)) | [137](../../supabase/functions/import-students/index.ts#L137) |
 | SQL function | `create_account_rows` ([supabase/migrations/20261210000400_accounts.sql:331](../../supabase/migrations/20261210000400_accounts.sql#L331)) | [157](../../supabase/functions/import-students/index.ts#L157) |
 | table | `batch_fees` | [186](../../supabase/functions/import-students/index.ts#L186) |
@@ -1886,6 +1886,6 @@ The sheet in an uploaded file, by its name (.xlsx or .csv).
 
 | Kind | Name | Line |
 |---|---|---|
-| SQL function | `signup_email_state` ([supabase/migrations/20261224100100_m1_onboarding.sql:169](../../supabase/migrations/20261224100100_m1_onboarding.sql#L169)) | [34](../../supabase/functions/signup-start/index.ts#L34) |
-| SQL function | `reserve_signup` ([supabase/migrations/20261224100100_m1_onboarding.sql:141](../../supabase/migrations/20261224100100_m1_onboarding.sql#L141)) | [38](../../supabase/functions/signup-start/index.ts#L38) |
+| SQL function | `signup_email_state` ([supabase/migrations/20261224140100_m1_onboarding.sql:182](../../supabase/migrations/20261224140100_m1_onboarding.sql#L182)) | [34](../../supabase/functions/signup-start/index.ts#L34) |
+| SQL function | `reserve_signup` ([supabase/migrations/20261224140100_m1_onboarding.sql:154](../../supabase/migrations/20261224140100_m1_onboarding.sql#L154)) | [38](../../supabase/functions/signup-start/index.ts#L38) |
 

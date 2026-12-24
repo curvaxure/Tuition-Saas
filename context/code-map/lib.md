@@ -130,7 +130,7 @@ Joins class names, skipping empty ones.
   - [src/features/shell/ScopePickers.tsx](../../src/features/shell/ScopePickers.tsx) lines [27](../../src/features/shell/ScopePickers.tsx#L27)
   - [src/features/shell/SideNav.tsx](../../src/features/shell/SideNav.tsx) lines [40](../../src/features/shell/SideNav.tsx#L40), [148](../../src/features/shell/SideNav.tsx#L148)
   - [src/features/site/LegalScreen.tsx](../../src/features/site/LegalScreen.tsx) lines [30](../../src/features/site/LegalScreen.tsx#L30), [47](../../src/features/site/LegalScreen.tsx#L47)
-  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [51](../../src/features/site/PricingScreen.tsx#L51)
+  - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [54](../../src/features/site/PricingScreen.tsx#L54)
   - [src/features/site/SiteChrome.tsx](../../src/features/site/SiteChrome.tsx) lines [24](../../src/features/site/SiteChrome.tsx#L24), [51](../../src/features/site/SiteChrome.tsx#L51)
   - [src/features/site/parts.tsx](../../src/features/site/parts.tsx) lines [14](../../src/features/site/parts.tsx#L14), [28](../../src/features/site/parts.tsx#L28), [55](../../src/features/site/parts.tsx#L55), [82](../../src/features/site/parts.tsx#L82), [106](../../src/features/site/parts.tsx#L106), [128](../../src/features/site/parts.tsx#L128), [203](../../src/features/site/parts.tsx#L203), [266](../../src/features/site/parts.tsx#L266)
   - [src/features/timetable/LectureCard.tsx](../../src/features/timetable/LectureCard.tsx) lines [50](../../src/features/timetable/LectureCard.tsx#L50)
@@ -706,7 +706,7 @@ The AppError code for a database hint, if it names one (used for function answer
   - [src/services/rolloverApi.ts](../../src/services/rolloverApi.ts) lines [9](../../src/services/rolloverApi.ts#L9)
   - [src/services/setupApi.ts](../../src/services/setupApi.ts) lines [11](../../src/services/setupApi.ts#L11)
   - [src/services/signupApi.ts](../../src/services/signupApi.ts) lines [22](../../src/services/signupApi.ts#L22), [28](../../src/services/signupApi.ts#L28), [34](../../src/services/signupApi.ts#L34), [41](../../src/services/signupApi.ts#L41)
-  - [src/services/siteApi.ts](../../src/services/siteApi.ts) lines [47](../../src/services/siteApi.ts#L47)
+  - [src/services/siteApi.ts](../../src/services/siteApi.ts) lines [49](../../src/services/siteApi.ts#L49)
   - [src/services/teacherLeaveApi.ts](../../src/services/teacherLeaveApi.ts) lines [11](../../src/services/teacherLeaveApi.ts#L11)
   - [src/services/teacherPayApi.ts](../../src/services/teacherPayApi.ts) lines [10](../../src/services/teacherPayApi.ts#L10)
   - [src/services/timetableApi.ts](../../src/services/timetableApi.ts) lines [11](../../src/services/timetableApi.ts#L11)
@@ -836,7 +836,7 @@ The allowed type of a picked file: the type the picker reported, or else the one
 | `paise` | `number` | yes |  |
 
 - **Returns:** `string`
-- **Used in** 17 files, 74 places:
+- **Used in** 18 files, 75 places:
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [629](../../src/features/accounts/AdmitStudentScreen.tsx#L629), [633](../../src/features/accounts/AdmitStudentScreen.tsx#L633)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [111](../../src/features/accounts/TeachersScreen.tsx#L111)
   - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [49](../../src/features/dashboard/DashboardScreen.tsx#L49)
@@ -850,6 +850,7 @@ The allowed type of a picked file: the type the picker reported, or else the one
   - [src/features/fees/StudentFeesCard.tsx](../../src/features/fees/StudentFeesCard.tsx) lines [123](../../src/features/fees/StudentFeesCard.tsx#L123), [125](../../src/features/fees/StudentFeesCard.tsx#L125), [128](../../src/features/fees/StudentFeesCard.tsx#L128), [131](../../src/features/fees/StudentFeesCard.tsx#L131), [134](../../src/features/fees/StudentFeesCard.tsx#L134), [136](../../src/features/fees/StudentFeesCard.tsx#L136), [139](../../src/features/fees/StudentFeesCard.tsx#L139), [142](../../src/features/fees/StudentFeesCard.tsx#L142), [154](../../src/features/fees/StudentFeesCard.tsx#L154), [182](../../src/features/fees/StudentFeesCard.tsx#L182), [183](../../src/features/fees/StudentFeesCard.tsx#L183), [224](../../src/features/fees/StudentFeesCard.tsx#L224), [455](../../src/features/fees/StudentFeesCard.tsx#L455), [485](../../src/features/fees/StudentFeesCard.tsx#L485), [548](../../src/features/fees/StudentFeesCard.tsx#L548)
   - [src/features/promotion/PromotionScreen.tsx](../../src/features/promotion/PromotionScreen.tsx) lines [266](../../src/features/promotion/PromotionScreen.tsx#L266)
   - [src/features/reports/reportTable.ts](../../src/features/reports/reportTable.ts) lines [150](../../src/features/reports/reportTable.ts#L150), [202](../../src/features/reports/reportTable.ts#L202), [206](../../src/features/reports/reportTable.ts#L206), [218](../../src/features/reports/reportTable.ts#L218), [219](../../src/features/reports/reportTable.ts#L219), [224](../../src/features/reports/reportTable.ts#L224)
+  - [src/features/site/planFacts.ts](../../src/features/site/planFacts.ts) lines [50](../../src/features/site/planFacts.ts#L50)
   - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [54](../../src/features/teacherPay/MyPayScreen.tsx#L54), [59](../../src/features/teacherPay/MyPayScreen.tsx#L59), [101](../../src/features/teacherPay/MyPayScreen.tsx#L101)
   - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [131](../../src/features/teacherPay/TeacherPayScreen.tsx#L131), [132](../../src/features/teacherPay/TeacherPayScreen.tsx#L132), [224](../../src/features/teacherPay/TeacherPayScreen.tsx#L224), [228](../../src/features/teacherPay/TeacherPayScreen.tsx#L228), [270](../../src/features/teacherPay/TeacherPayScreen.tsx#L270), [271](../../src/features/teacherPay/TeacherPayScreen.tsx#L271), [355](../../src/features/teacherPay/TeacherPayScreen.tsx#L355), [365](../../src/features/teacherPay/TeacherPayScreen.tsx#L365), [522](../../src/features/teacherPay/TeacherPayScreen.tsx#L522), [571](../../src/features/teacherPay/TeacherPayScreen.tsx#L571)
   - [src/features/teacherPay/parts.tsx](../../src/features/teacherPay/parts.tsx) lines [31](../../src/features/teacherPay/parts.tsx#L31), [59](../../src/features/teacherPay/parts.tsx#L59), [60](../../src/features/teacherPay/parts.tsx#L60), [63](../../src/features/teacherPay/parts.tsx#L63), [183](../../src/features/teacherPay/parts.tsx#L183)

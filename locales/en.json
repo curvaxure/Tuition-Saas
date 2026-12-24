@@ -2689,6 +2689,16 @@
         "a3": "Yes. Add your GSTIN in billing and every invoice shows it, with CGST and SGST or IGST.",
         "q4": "Can I get a refund?",
         "a4": "See our refund policy. Monthly plans can be cancelled any time; yearly plans follow the refund window in the policy."
+      },
+      "live": {
+        "upToStudents": "Up to {{n}} students",
+        "oneBranch": "1 branch",
+        "upToBranches_one": "Up to {{n}} branch",
+        "upToBranches_other": "Up to {{n}} branches",
+        "unlimitedBranches": "Unlimited branches",
+        "staffLogins_one": "{{n}} staff login",
+        "staffLogins_other": "{{n}} staff logins",
+        "unlimitedStaff": "unlimited staff"
       }
     },
     "kinds": {

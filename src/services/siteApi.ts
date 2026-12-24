@@ -1,4 +1,6 @@
 // Public website (SaaS unit M1a): book-a-demo and contact requests.
+import { z } from 'zod';
+
 import { toAppError } from '@/lib/errors';
 
 import { supabase } from './supabaseClient';
@@ -45,4 +47,37 @@ export async function submitSiteLead(lead: SiteLead): Promise<void> {
     p_website: lead.website,
   });
   if (error) throw toAppError(error);
+}
+
+/** A plan as the billing module's public_plans() gives it (prices in paise, null = not set). */
+const publicPlanSchema = z.object({
+  code: z.string(),
+  name: z.string(),
+  audience: z.string(),
+  monthly_price_paise: z.number().nullable(),
+  yearly_price_paise: z.number().nullable(),
+  student_limit: z.number().nullable(),
+  branch_limit: z.number().nullable(),
+  staff_limit: z.number().nullable(),
+  storage_gb: z.number().nullable(),
+  is_custom: z.boolean(),
+});
+export type PublicPlan = z.infer<typeof publicPlanSchema>;
+
+type PlansRpc = (fn: 'public_plans') => PromiseLike<{ data: unknown; error: unknown }>;
+
+/**
+ * Plans for the pricing page. Read from public_plans() (unit M2); until that
+ * is in the database, or if it fails, the page shows its own placeholder
+ * plans, so this returns an empty list instead of throwing.
+ */
+export async function getPublicPlans(): Promise<PublicPlan[]> {
+  // public_plans() arrives with M2; its type is added when types are regenerated.
+  const rpc = supabase.rpc.bind(supabase) as unknown as PlansRpc;
+  const { data, error } = await rpc('public_plans');
+  if (error || !Array.isArray(data)) return [];
+  return data.flatMap((row) => {
+    const parsed = publicPlanSchema.safeParse(row);
+    return parsed.success ? [parsed.data] : [];
+  });
 }

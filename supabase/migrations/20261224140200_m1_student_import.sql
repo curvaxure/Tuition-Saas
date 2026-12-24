@@ -1,5 +1,5 @@
 -- SaaS unit M1d: student import from Excel. See
--- context/specs/M1-website-signup-onboarding.md. Additive only.
+-- context/specs/M1-website-onboarding.md. Additive only.
 
 -- Which of these usernames are already used at the caller's centre
 -- (lower case). Staff only; the import checks a whole sheet in one call.

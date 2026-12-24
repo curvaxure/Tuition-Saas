@@ -33,7 +33,7 @@ Run at the end of every later migration that adds definer functions.
 
 - **Arguments:** `none`
 - **Returns:** `integer`
-- **Defined:** [supabase/migrations/20261224000100_tenancy.sql:484](../../supabase/migrations/20261224000100_tenancy.sql#L484)
+- **Defined:** [supabase/migrations/20261224000100_tenancy.sql:496](../../supabase/migrations/20261224000100_tenancy.sql#L496)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `announcement_list`
@@ -194,7 +194,7 @@ Everyone a published post reaches (active students and teachers).
 
 - **Arguments:** `none`
 - **Returns:** `trigger`
-- **Defined:** [supabase/migrations/20261224000100_tenancy.sql:346](../../supabase/migrations/20261224000100_tenancy.sql#L346)
+- **Defined:** [supabase/migrations/20261224000100_tenancy.sql:358](../../supabase/migrations/20261224000100_tenancy.sql#L358)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `audit_tables`
@@ -449,7 +449,7 @@ The centre for a new row when no parent says: app.centre_id (set by a backend jo
 
 - **Arguments:** `none`
 - **Returns:** `uuid`
-- **Defined:** [supabase/migrations/20261224000100_tenancy.sql:120](../../supabase/migrations/20261224000100_tenancy.sql#L120)
+- **Defined:** [supabase/migrations/20261224000100_tenancy.sql:132](../../supabase/migrations/20261224000100_tenancy.sql#L132)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `centre_public`
@@ -1013,7 +1013,7 @@ On insert, the first parent that is set (pairs of column:table in the trigger ar
 
 - **Arguments:** `none`
 - **Returns:** `trigger`
-- **Defined:** [supabase/migrations/20261224000100_tenancy.sql:147](../../supabase/migrations/20261224000100_tenancy.sql#L147)
+- **Defined:** [supabase/migrations/20261224000100_tenancy.sql:159](../../supabase/migrations/20261224000100_tenancy.sql#L159)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `find_teacher`
@@ -1038,7 +1038,7 @@ The rule of a branch (defaults when never saved).
 
 - **Arguments:** `none`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:679](../../supabase/migrations/20261224100100_m1_onboarding.sql#L679)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:692](../../supabase/migrations/20261224140100_m1_onboarding.sql#L692)
 - **Called from:** [src/services/onboardingApi.ts:174](../../src/services/onboardingApi.ts#L174)
 
 ## `finish_outbox`
@@ -1334,7 +1334,7 @@ Steps 6 and 7 save through create-account and import-students; the app marks the
 
 - **Arguments:** `p_step text`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:643](../../supabase/migrations/20261224100100_m1_onboarding.sql#L643)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:656](../../supabase/migrations/20261224140100_m1_onboarding.sql#L656)
 - **Called from:** [src/services/onboardingApi.ts:170](../../src/services/onboardingApi.ts#L170)
 
 ## `my_account_role`
@@ -1370,14 +1370,14 @@ A SuperAdmin (Centre head) acts in every branch of their own centre.
 
 - **Arguments:** `none`
 - **Returns:** `uuid[]`
-- **Defined:** [supabase/migrations/20261224000100_tenancy.sql:292](../../supabase/migrations/20261224000100_tenancy.sql#L292)
+- **Defined:** [supabase/migrations/20261224000100_tenancy.sql:304](../../supabase/migrations/20261224000100_tenancy.sql#L304)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `my_centre`
 
 - **Arguments:** `none`
 - **Returns:** `uuid`
-- **Defined:** [supabase/migrations/20261224000100_tenancy.sql:274](../../supabase/migrations/20261224000100_tenancy.sql#L274)
+- **Defined:** [supabase/migrations/20261224000100_tenancy.sql:286](../../supabase/migrations/20261224000100_tenancy.sql#L286)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `my_centre_code`
@@ -1395,7 +1395,7 @@ Everything the wizard shows, for the Centre head (null for anyone else).
 
 - **Arguments:** `none`
 - **Returns:** `jsonb`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:324](../../supabase/migrations/20261224100100_m1_onboarding.sql#L324)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:337](../../supabase/migrations/20261224140100_m1_onboarding.sql#L337)
 - **Called from:** [src/services/onboardingApi.ts:65](../../src/services/onboardingApi.ts#L65)
 
 ## `my_due_work`
@@ -1509,14 +1509,14 @@ Makes the chosen classes and their usual subjects in one branch (kept; never rem
 
 - **Arguments:** `p_branch uuid, p_classes text[]`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:296](../../supabase/migrations/20261224100100_m1_onboarding.sql#L296)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:309](../../supabase/migrations/20261224140100_m1_onboarding.sql#L309)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `onboarding_centre`
 
 - **Arguments:** `none`
 - **Returns:** `uuid`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:235](../../supabase/migrations/20261224100100_m1_onboarding.sql#L235)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:248](../../supabase/migrations/20261224140100_m1_onboarding.sql#L248)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `onboarding_class_order`
@@ -1525,14 +1525,14 @@ Sort order and usual subjects of the classes the wizard offers.
 
 - **Arguments:** `p_class text`
 - **Returns:** `integer`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:264](../../supabase/migrations/20261224100100_m1_onboarding.sql#L264)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:277](../../supabase/migrations/20261224140100_m1_onboarding.sql#L277)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `onboarding_default_subjects`
 
 - **Arguments:** `p_class text`
 - **Returns:** `text[]`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:278](../../supabase/migrations/20261224100100_m1_onboarding.sql#L278)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:291](../../supabase/migrations/20261224140100_m1_onboarding.sql#L291)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `onboarding_step_done`
@@ -1541,7 +1541,7 @@ Adds a step to the centre's saved steps.
 
 - **Arguments:** `p_centre uuid, p_step text`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:251](../../supabase/migrations/20261224100100_m1_onboarding.sql#L251)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:264](../../supabase/migrations/20261224140100_m1_onboarding.sql#L264)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `open_pay_period`
@@ -2053,7 +2053,7 @@ True when another sign up code may be sent to this email: at most 5 an hour per 
 
 - **Arguments:** `p_email text`
 - **Returns:** `boolean`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:141](../../supabase/migrations/20261224100100_m1_onboarding.sql#L141)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:154](../../supabase/migrations/20261224140100_m1_onboarding.sql#L154)
 - **Called from:** [supabase/functions/signup-start/index.ts:38](../../supabase/functions/signup-start/index.ts#L38)
 
 ## `resolve_problem`
@@ -2117,7 +2117,7 @@ Step 2: brand colour and web address. The address can change only while nobody b
 
 - **Arguments:** `p_colour text, p_code text`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:397](../../supabase/migrations/20261224100100_m1_onboarding.sql#L397)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:410](../../supabase/migrations/20261224140100_m1_onboarding.sql#L410)
 - **Called from:** [src/services/onboardingApi.ts:114](../../src/services/onboardingApi.ts#L114)
 
 ## `save_centre_profile`
@@ -2126,7 +2126,7 @@ Step 1: the centre's name, type, city and GSTIN.
 
 - **Arguments:** `p_name text, p_kind text, p_city text default null, p_gstin text default null`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:357](../../supabase/migrations/20261224100100_m1_onboarding.sql#L357)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:370](../../supabase/migrations/20261224140100_m1_onboarding.sql#L370)
 - **Called from:** [src/services/onboardingApi.ts:104](../../src/services/onboardingApi.ts#L104)
 
 ## `save_class_note`
@@ -2205,7 +2205,7 @@ Step 4: board, mediums and classes. Makes them (classes and usual subjects in ev
 
 - **Arguments:** `p_board text, p_mediums text[], p_classes text[]`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:508](../../supabase/migrations/20261224100100_m1_onboarding.sql#L508)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:521](../../supabase/migrations/20261224140100_m1_onboarding.sql#L521)
 - **Called from:** [src/services/onboardingApi.ts:137](../../src/services/onboardingApi.ts#L137)
 
 ## `save_onboarding_batch`
@@ -2214,7 +2214,7 @@ Step 5: the first batch, in the first branch and the current year, with the boar
 
 - **Arguments:** `p_name text, p_class text, p_days smallint[], p_starts time, p_ends time, p_room text default null`
 - **Returns:** `uuid`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:559](../../supabase/migrations/20261224100100_m1_onboarding.sql#L559)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:572](../../supabase/migrations/20261224140100_m1_onboarding.sql#L572)
 - **Called from:** [src/services/onboardingApi.ts:158](../../src/services/onboardingApi.ts#L158)
 
 ## `save_onboarding_branches`
@@ -2223,7 +2223,7 @@ Step 3: the branches, as a list of {id?, name, address?}. Adds and renames; a br
 
 - **Arguments:** `p_branches jsonb`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:432](../../supabase/migrations/20261224100100_m1_onboarding.sql#L432)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:445](../../supabase/migrations/20261224140100_m1_onboarding.sql#L445)
 - **Called from:** [src/services/onboardingApi.ts:125](../../src/services/onboardingApi.ts#L125)
 
 ## `save_quiz`
@@ -2407,7 +2407,7 @@ What sign up may do with this email: 'new' (no login yet), 'pending' (a login wi
 
 - **Arguments:** `p_email text`
 - **Returns:** `text`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:169](../../supabase/migrations/20261224100100_m1_onboarding.sql#L169)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:182](../../supabase/migrations/20261224140100_m1_onboarding.sql#L182)
 - **Called from:** [supabase/functions/signup-start/index.ts:34](../../supabase/functions/signup-start/index.ts#L34)
 
 ## `skip_onboarding`
@@ -2416,7 +2416,7 @@ What sign up may do with this email: 'new' (no login yet), 'pending' (a login wi
 
 - **Arguments:** `none`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:663](../../supabase/migrations/20261224100100_m1_onboarding.sql#L663)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:676](../../supabase/migrations/20261224140100_m1_onboarding.sql#L676)
 - **Called from:** [src/services/signupApi.ts:40](../../src/services/signupApi.ts#L40)
 
 ## `snapshot_month`
@@ -2549,8 +2549,8 @@ Saves a website lead. Anyone may call it. A filled-in hidden field (bots) is acc
 
 - **Arguments:** `p_kind text, p_name text, p_phone text default null, p_email text default null, p_centre_name text default null, p_centre_kind text default null, p_size text default null, p_best_time text default null, p_topic text default null, p_message text default null, p_website text default null`
 - **Returns:** `void`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:72](../../supabase/migrations/20261224100100_m1_onboarding.sql#L72)
-- **Called from:** [src/services/siteApi.ts:34](../../src/services/siteApi.ts#L34)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:85](../../supabase/migrations/20261224140100_m1_onboarding.sql#L85)
+- **Called from:** [src/services/siteApi.ts:36](../../src/services/siteApi.ts#L36)
 
 ## `substitute_options`
 
@@ -2567,7 +2567,7 @@ The first free code made from a centre's name: demotuition, demotuition2 ...
 
 - **Arguments:** `p_name text`
 - **Returns:** `text`
-- **Defined:** [supabase/migrations/20261224100100_m1_onboarding.sql:195](../../supabase/migrations/20261224100100_m1_onboarding.sql#L195)
+- **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:208](../../supabase/migrations/20261224140100_m1_onboarding.sql#L208)
 - **Called from:** [src/services/signupApi.ts:33](../../src/services/signupApi.ts#L33)
 
 ## `teacher_in_my_branches`
@@ -2721,7 +2721,7 @@ Which of these usernames are already used at the caller's centre (lower case). S
 
 - **Arguments:** `p_names text[]`
 - **Returns:** `text[]`
-- **Defined:** [supabase/migrations/20261224100200_m1_student_import.sql:6](../../supabase/migrations/20261224100200_m1_student_import.sql#L6)
+- **Defined:** [supabase/migrations/20261224140200_m1_student_import.sql:6](../../supabase/migrations/20261224140200_m1_student_import.sql#L6)
 - **Called from:** [supabase/functions/import-students/index.ts:128](../../supabase/functions/import-students/index.ts#L128)
 
 ## `waive_fine`
