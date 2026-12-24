@@ -103,9 +103,11 @@ design canvas (`design/canvas/ChatApp.dc.html` and the `Chat-*`,
   (after their clear point). One message per file.
 - **Limits:** 60 messages a minute per person, groups up to 256 members,
   group name 1-60 characters.
-- Error hints (`raise ... using hint`): `not_member`, `not_allowed`,
-  `blocked`, `left`, `pending`, `policy_off`, `members`, `name`, `body`,
-  `file`, `link`; P0429 for the rate limit.
+- Error hints (`raise ... using hint`), prefixed so they never clash with
+  other units: `chat_not_member`, `chat_not_allowed`, `chat_blocked`,
+  `chat_left`, `chat_pending`, `chat_policy_off`, `chat_members`,
+  `chat_name`, `chat_body`, `chat_file`, `chat_link`; P0429 for the rate
+  limit.
 
 ## Verify when done
 

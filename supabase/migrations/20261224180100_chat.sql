@@ -416,12 +416,12 @@ declare
   m public.chat_members;
 begin
   if public.my_role() is null then
-    raise exception 'not allowed' using errcode = '42501', hint = 'not_allowed';
+    raise exception 'not allowed' using errcode = '42501', hint = 'chat_not_allowed';
   end if;
   select * into m from public.chat_members x
    where x.conversation_id = p_conversation and x.user_id = public.current_user_id();
   if m.user_id is null then
-    raise exception 'not a member of this chat' using errcode = '42501', hint = 'not_member';
+    raise exception 'not a member of this chat' using errcode = '42501', hint = 'chat_not_member';
   end if;
   return m;
 end;
@@ -752,7 +752,7 @@ declare
   q text := nullif(btrim(coalesce(p_search, '')), '');
 begin
   if my_role is null then
-    raise exception 'not allowed' using errcode = '42501', hint = 'not_allowed';
+    raise exception 'not allowed' using errcode = '42501', hint = 'chat_not_allowed';
   end if;
   return query
   select p.id, p.full_name, p.role, public.chat_person_detail(p.id), p.avatar_file_id,
@@ -832,24 +832,24 @@ declare
   found_id uuid;
 begin
   if public.my_role() is null or me is null then
-    raise exception 'not allowed' using errcode = '42501', hint = 'not_allowed';
+    raise exception 'not allowed' using errcode = '42501', hint = 'chat_not_allowed';
   end if;
   if p_other is null or p_other = me then
-    raise exception 'pick someone else' using errcode = '22023', hint = 'not_allowed';
+    raise exception 'pick someone else' using errcode = '22023', hint = 'chat_not_allowed';
   end if;
   key := least(me::text, p_other::text) || ':' || greatest(me::text, p_other::text);
   select c.id into found_id from public.chat_conversations c
    where c.direct_key = key and c.centre_id = public.my_centre();
   if found_id is not null then
     if not public.chat_pair_ok(me, p_other) then
-      raise exception 'you cannot message this person' using errcode = '42501', hint = 'not_allowed';
+      raise exception 'you cannot message this person' using errcode = '42501', hint = 'chat_not_allowed';
     end if;
     update public.chat_members set hidden_at = null
      where conversation_id = found_id and user_id = me;
     return found_id;
   end if;
   if not public.chat_can_message(me, p_other) then
-    raise exception 'you cannot message this person' using errcode = '42501', hint = 'not_allowed';
+    raise exception 'you cannot message this person' using errcode = '42501', hint = 'chat_not_allowed';
   end if;
   insert into public.chat_conversations (kind, direct_key, created_by)
   values ('direct', key, me)
@@ -918,30 +918,30 @@ begin
 
   select * into c from public.chat_conversations x where x.id = p_conversation;
   if c.status <> 'active' then
-    raise exception 'this group is not open yet' using errcode = '42501', hint = 'pending';
+    raise exception 'this group is not open yet' using errcode = '42501', hint = 'chat_pending';
   end if;
   if m.left_at is not null then
-    raise exception 'you are no longer in this group' using errcode = '42501', hint = 'left';
+    raise exception 'you are no longer in this group' using errcode = '42501', hint = 'chat_left';
   end if;
   if c.kind = 'direct' then
     select * into other from public.chat_members x
      where x.conversation_id = c.id and x.user_id <> me limit 1;
     if m.has_blocked or other.has_blocked then
-      raise exception 'messages are blocked in this chat' using errcode = '42501', hint = 'blocked';
+      raise exception 'messages are blocked in this chat' using errcode = '42501', hint = 'chat_blocked';
     end if;
     if not public.chat_pair_ok(me, other.user_id) then
-      raise exception 'you cannot message this person' using errcode = '42501', hint = 'not_allowed';
+      raise exception 'you cannot message this person' using errcode = '42501', hint = 'chat_not_allowed';
     end if;
   end if;
 
   if p_kind not in ('text', 'image', 'file', 'link') then
-    raise exception 'unknown message kind' using errcode = '22023', hint = 'body';
+    raise exception 'unknown message kind' using errcode = '22023', hint = 'chat_body';
   end if;
   if p_kind = 'text' and body is null then
-    raise exception 'write a message' using errcode = '23514', hint = 'body';
+    raise exception 'write a message' using errcode = '23514', hint = 'chat_body';
   end if;
   if body is not null and length(body) > 4000 then
-    raise exception 'message too long' using errcode = '23514', hint = 'body';
+    raise exception 'message too long' using errcode = '23514', hint = 'chat_body';
   end if;
   if p_kind in ('image', 'file') then
     if p_file is null or not exists (
@@ -950,14 +950,14 @@ begin
         and f.deleted_at is null
         and (p_kind = 'file' or f.mime_type in ('image/jpeg', 'image/png', 'image/webp'))
     ) or exists (select 1 from public.chat_messages z where z.file_id = p_file) then
-      raise exception 'file not found' using errcode = '23514', hint = 'file';
+      raise exception 'file not found' using errcode = '23514', hint = 'chat_file';
     end if;
   elsif p_file is not null then
-    raise exception 'file not expected' using errcode = '23514', hint = 'file';
+    raise exception 'file not expected' using errcode = '23514', hint = 'chat_file';
   end if;
   if p_kind = 'link' and (p_link_url is null or btrim(p_link_url) !~* '^https?://[^[:space:]]+$'
                           or length(btrim(p_link_url)) > 2000) then
-    raise exception 'enter a web address starting with https://' using errcode = '23514', hint = 'link';
+    raise exception 'enter a web address starting with https://' using errcode = '23514', hint = 'chat_link';
   end if;
 
   if (select count(*) from public.chat_messages z
@@ -1079,7 +1079,7 @@ declare
   m public.chat_members := public.chat_my_membership(p_conversation);
 begin
   if (select c.kind from public.chat_conversations c where c.id = p_conversation) <> 'direct' then
-    raise exception 'only one-to-one chats can be blocked' using errcode = '22023', hint = 'not_allowed';
+    raise exception 'only one-to-one chats can be blocked' using errcode = '22023', hint = 'chat_not_allowed';
   end if;
   update public.chat_members set has_blocked = coalesce(p_blocked, false)
    where conversation_id = p_conversation and user_id = m.user_id;
@@ -1135,7 +1135,7 @@ declare
   v_at timestamptz;
 begin
   if (select c.kind from public.chat_conversations c where c.id = p_conversation) <> 'group' then
-    raise exception 'only groups can be left' using errcode = '22023', hint = 'not_allowed';
+    raise exception 'only groups can be left' using errcode = '22023', hint = 'chat_not_allowed';
   end if;
   if m.left_at is not null then
     return;
@@ -1228,32 +1228,32 @@ declare
   u uuid;
 begin
   if my_role is null or me is null then
-    raise exception 'not allowed' using errcode = '42501', hint = 'not_allowed';
+    raise exception 'not allowed' using errcode = '42501', hint = 'chat_not_allowed';
   end if;
   if my_role in ('super_admin', 'admin') then
     st := 'active';
   elsif my_role = 'teacher' then
     rule := coalesce(public.chat_policy('teacherGroups') #>> '{}', 'approval');
     if rule = 'off' then
-      raise exception 'teachers cannot create groups here' using errcode = '42501', hint = 'policy_off';
+      raise exception 'teachers cannot create groups here' using errcode = '42501', hint = 'chat_policy_off';
     end if;
     st := case when rule = 'allowed' then 'active' else 'pending' end;
   elsif my_role = 'student' and coalesce((public.chat_policy('studentGroups'))::boolean, false) then
     st := 'active';
   else
-    raise exception 'you cannot create groups' using errcode = '42501', hint = 'policy_off';
+    raise exception 'you cannot create groups' using errcode = '42501', hint = 'chat_policy_off';
   end if;
 
   if length(v_name) not between 1 and 60 then
-    raise exception 'name the group (up to 60 characters)' using errcode = '23514', hint = 'name';
+    raise exception 'name the group (up to 60 characters)' using errcode = '23514', hint = 'chat_name';
   end if;
   people := array(select distinct x from unnest(coalesce(p_members, '{}'::uuid[])) x where x is not null and x <> me);
   if cardinality(people) not between 1 and 255 then
-    raise exception 'add 1 to 255 members' using errcode = '23514', hint = 'members';
+    raise exception 'add 1 to 255 members' using errcode = '23514', hint = 'chat_members';
   end if;
   foreach u in array people loop
     if not public.chat_can_message(me, u) then
-      raise exception 'you cannot add one of these people' using errcode = '42501', hint = 'members';
+      raise exception 'you cannot add one of these people' using errcode = '42501', hint = 'chat_members';
     end if;
   end loop;
 
@@ -1302,10 +1302,10 @@ declare
 begin
   select * into c from public.chat_conversations x where x.id = p_conversation and x.kind = 'group';
   if c.id is null or not public.chat_can_decide(c.branch_id) then
-    raise exception 'not allowed' using errcode = '42501', hint = 'not_allowed';
+    raise exception 'not allowed' using errcode = '42501', hint = 'chat_not_allowed';
   end if;
   if c.status <> 'pending' then
-    raise exception 'this request was already decided' using errcode = '23514', hint = 'pending';
+    raise exception 'this request was already decided' using errcode = '23514', hint = 'chat_pending';
   end if;
   update public.chat_conversations
      set status = case when p_approve then 'active' else 'rejected' end,
@@ -1343,7 +1343,7 @@ declare
 begin
   select * into c from public.chat_conversations x where x.id = p_conversation;
   if c.kind <> 'group' or c.status <> 'active' or not m.is_admin or m.left_at is not null then
-    raise exception 'only group admins can do this' using errcode = '42501', hint = 'not_allowed';
+    raise exception 'only group admins can do this' using errcode = '42501', hint = 'chat_not_allowed';
   end if;
   return c;
 end;
@@ -1368,14 +1368,14 @@ begin
       and not exists (select 1 from public.chat_members y
                       where y.conversation_id = c.id and y.user_id = x and y.left_at is null));
   if cardinality(people) = 0 then
-    raise exception 'pick people to add' using errcode = '23514', hint = 'members';
+    raise exception 'pick people to add' using errcode = '23514', hint = 'chat_members';
   end if;
   if cardinality(public.chat_member_ids(c.id)) + cardinality(people) > 256 then
-    raise exception 'a group has at most 256 members' using errcode = '23514', hint = 'members';
+    raise exception 'a group has at most 256 members' using errcode = '23514', hint = 'chat_members';
   end if;
   foreach u in array people loop
     if not public.chat_can_message(me, u) then
-      raise exception 'you cannot add one of these people' using errcode = '42501', hint = 'members';
+      raise exception 'you cannot add one of these people' using errcode = '42501', hint = 'chat_members';
     end if;
   end loop;
   foreach u in array people loop
@@ -1406,7 +1406,7 @@ begin
   if p_user is null or p_user = me or not exists (
     select 1 from public.chat_members y
     where y.conversation_id = c.id and y.user_id = p_user and y.left_at is null) then
-    raise exception 'not a member of this group' using errcode = '23514', hint = 'members';
+    raise exception 'not a member of this group' using errcode = '23514', hint = 'chat_members';
   end if;
   v_at := public.chat_system_line(c.id, me, 'removed', p_user);
   update public.chat_members set left_at = v_at, is_admin = false, is_pinned = false
@@ -1427,7 +1427,7 @@ declare
   v_name text := btrim(coalesce(p_name, ''));
 begin
   if length(v_name) not between 1 and 60 then
-    raise exception 'name the group (up to 60 characters)' using errcode = '23514', hint = 'name';
+    raise exception 'name the group (up to 60 characters)' using errcode = '23514', hint = 'chat_name';
   end if;
   if v_name = c.name then
     return;
@@ -1652,9 +1652,7 @@ begin
                 else coalesce(z.body, '')
               end, 240),
          jsonb_build_object(
-           'screen', '/' || case p.role when 'student' then 'student' when 'teacher' then 'teacher'
-                                        when 'parent' then 'parent' else 'staff' end
-                     || '/chat/' || c.id::text,
+           'screen', '/chat/' || c.id::text,
            'conversationId', c.id),
          array(select pt.token from public.push_tokens pt where pt.user_id = t.user_id
                order by pt.last_seen_at desc)
