@@ -8,7 +8,7 @@ export function chatHomeHref(role: Role | 'parent'): string {
     case 'teacher':
       return '/teacher/chat';
     case 'parent':
-      return '/parent/chat';
+      return '/parent/chats';
     default:
       return '/staff/chat';
   }

@@ -33,7 +33,9 @@ Update this file after every meaningful implementation change.
   tabs; `app/_layout.tsx` (ChatRealtimeBridge); `dispatch-notifications`;
   `tailwind.config.js` (chat tokens); `lib/errors.ts` (chat codes).
 - For M3 (parents): replace `chat_parent_children(uuid)`; the parent
-  rules in `chat_can_message` and the `/parent/chat` home are ready.
+  rules in `chat_can_message` and the `/parent/chats` home are ready.
+- At merge with M3: `ParentChatsScreen` (`/parent/chats`) should render
+  `ChatHome` from `@/features/chat` in place of its "coming soon" note.
 - For M5: chat reads `centre_policy('teacher_chat_groups' |
   'student_chat_groups' | 'students_message_students' |
   'parents_message_parents' | 'parents_message_teachers')`.
