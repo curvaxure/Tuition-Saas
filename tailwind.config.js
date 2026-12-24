@@ -32,6 +32,9 @@ module.exports = {
       'success-soft': v('state-success-soft'),
       'warning-soft': v('state-warning-soft'),
       overlay: v('overlay'),
+      // Website dark band and sign-up side panel (canvas .band.ink): the ink
+      // colour as a background (light in the dark theme, so text flips too).
+      inverse: v('text-primary'),
     },
     textColor: {
       primary: v('text-primary'),
@@ -46,12 +49,15 @@ module.exports = {
       error: v('state-error'),
       success: v('state-success'),
       warning: v('state-warning'),
+      'on-inverse': v('bg-base'),
+      'on-inverse-muted': v('border-strong'),
     },
     borderColor: {
       transparent: 'transparent',
       default: v('border-default'),
       error: v('state-error'),
       strong: v('border-strong'),
+      muted: v('text-muted'),
       // Canvas: a focused field takes the ink colour.
       ink: v('text-primary'),
       focus: v('focus-ring'),
@@ -73,6 +79,17 @@ module.exports = {
       body: ['15px', '22px'],
       small: ['13px', '18px'],
       caption: ['12px', '16px'],
+      // Website (design/canvas/W-Site-*): clamp(34px,5vw,56px) and
+      // clamp(26px,3.4vw,38px) are the -sm / full sizes per breakpoint.
+      'site-hero': ['56px', '60px'],
+      'site-hero-sm': ['36px', '40px'],
+      'site-h2': ['38px', '44px'],
+      'site-h2-sm': ['28px', '32px'],
+      'site-lead': ['18px', '28px'],
+      'site-body': ['16px', '26px'],
+      'site-panel': ['40px', '46px'],
+      plan: ['22px', '28px'],
+      price: ['32px', '38px'],
     },
     // Custom fonts need one family per weight on native, so weight utilities are
     // replaced by family names: font-sans / font-medium / font-semibold / font-bold.
@@ -118,6 +135,14 @@ module.exports = {
       full: '9999px',
     },
     extend: {
+      letterSpacing: {
+        normal: '0px',
+        hero: '-1.2px',
+        h2: '-0.6px',
+        display: '-0.4px',
+        kicker: '0.8px',
+        eyebrow: '0.6px',
+      },
       screens: {
         tablet: '768px',
         desktop: '1200px',
@@ -128,6 +153,14 @@ module.exports = {
         // Lists people read top to bottom, e.g. the notification inbox.
         reading: '720px',
         content: '1200px',
+        // Website and sign-up widths (canvas).
+        site: '1180px',
+        'site-intro': '860px',
+        'site-narrow': '820px',
+        'site-text': '680px',
+        'site-legal': '1060px',
+        signup: '440px',
+        wizard: '640px',
       },
       // Component sizes outside the spacing scale: avatars, image previews
       // (Unit 09: a logo thumbnail and a file preview), menus and columns.
@@ -141,6 +174,9 @@ module.exports = {
         72: '288px',
         thumb: '96px',
         preview: '160px',
+        seg: '320px',
+        'signup-panel': '520px',
+        wizard: '248px',
       },
       height: {
         9: '36px',

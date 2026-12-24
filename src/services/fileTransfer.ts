@@ -2,7 +2,13 @@
 // local file:// URIs on Android (it answers "File not found"), so reading
 // sizes and uploading go through expo-file-system, which streams the file
 // natively and reports progress. The web version is fileTransfer.web.ts.
-import { createUploadTask, FileSystemUploadType, getInfoAsync } from 'expo-file-system/legacy';
+import {
+  createUploadTask,
+  EncodingType,
+  FileSystemUploadType,
+  getInfoAsync,
+  readAsStringAsync,
+} from 'expo-file-system/legacy';
 
 import { AppError } from '@/lib/errors';
 
@@ -36,5 +42,14 @@ export async function putFile(
   }
   if (!result || result.status < 200 || result.status >= 300) {
     throw new AppError('unknown', { cause: new Error(`R2 PUT ${result?.status ?? 'none'}`) });
+  }
+}
+
+/** A local file's bytes as base64 (sheets sent to the import check). */
+export async function readBase64(uri: string): Promise<string> {
+  try {
+    return await readAsStringAsync(uri, { encoding: EncodingType.Base64 });
+  } catch (error) {
+    throw new AppError('not_found', { cause: error });
   }
 }

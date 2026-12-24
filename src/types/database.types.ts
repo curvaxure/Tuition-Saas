@@ -4329,6 +4329,9 @@ isOneToOne: true
 "username_available":
 { Args: { "p_username": string }; Returns: boolean
                            },
+"usernames_taken":
+{ Args: { "p_names": (string)[] }; Returns: (string)[]
+                           },
 "waive_fine":
 { Args: { "p_fine": string,"p_reason": string }; Returns: string
                            },

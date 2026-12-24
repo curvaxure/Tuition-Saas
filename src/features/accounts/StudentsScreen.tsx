@@ -1,11 +1,20 @@
 import { router } from 'expo-router';
-import { GraduationCap } from 'lucide-react-native';
+import { FileSpreadsheet, GraduationCap } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { PageBody, QueryView, SectionHeader } from '@/components/editor';
-import { Banner, Card, EmptyState, ListItem, SearchField, Select, Text } from '@/components/ui';
+import {
+  Banner,
+  Button,
+  Card,
+  EmptyState,
+  ListItem,
+  SearchField,
+  Select,
+  Text,
+} from '@/components/ui';
 import { useWorkingBranch } from '@/features/setup/parts';
 import type { PersonStatus, StudentAccount } from '@/services/accountsApi';
 
@@ -68,15 +77,25 @@ export function StudentsScreen() {
           pageTitle
           title={t('accounts.students.title')}
           extra={
-            <Select
-              label={t('accounts.students.batch')}
-              value={batchId}
-              onChange={setBatchId}
-              options={[
-                { value: ALL, label: t('accounts.students.allBatches') },
-                ...batches.map(([id, name]) => ({ value: id, label: name })),
-              ]}
-            />
+            <>
+              <Select
+                label={t('accounts.students.batch')}
+                value={batchId}
+                onChange={setBatchId}
+                options={[
+                  { value: ALL, label: t('accounts.students.allBatches') },
+                  ...batches.map(([id, name]) => ({ value: id, label: name })),
+                ]}
+              />
+              {rights.manage ? (
+                <Button
+                  label={t('studentImport.pageTitle')}
+                  icon={FileSpreadsheet}
+                  variant="outline"
+                  onPress={() => router.push('/staff/students/import')}
+                />
+              ) : null}
+            </>
           }
           actionLabel={rights.manage ? t('accounts.students.admit') : undefined}
           onAction={() => router.push('/staff/students/admit')}
