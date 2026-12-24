@@ -9,6 +9,41 @@ of the single-client Tuition-App it was ported from.
 
 Update this file after every meaningful implementation change.
 
+### M4 Chat (branch `feat/saas-chat`, 2026-12-24)
+
+- Status: built and checked locally; waiting for the lead session to
+  merge and apply `20261224180100_chat.sql`. Spec `context/specs/m4-chat.md`.
+- Done: tables, `chat_*` functions, who-may-message rules and policies,
+  Broadcast topics, chat file area, push outbox and sending in
+  `dispatch-notifications`; Chat tab for every role, list, conversation,
+  info, media, new group, add members, requests, menus and sheets; wide
+  split view. pgTAP `59_chat` (80 checks), Jest `features/chat` (14).
+- Decisions taken without the owner (owner: "take the recommended
+  option"), open until confirmed: policies read from `app_settings`
+  `policies` with the roles doc defaults; students may not start a chat
+  with the Centre head (canvas) but may answer one; teachers message only
+  students they teach; office staff only students of their branches;
+  group approvers are office staff of the group's branch with the
+  Announcements permission; push text shows the message (like WhatsApp);
+  phone tabs follow the canvas Chat boards (student Updates moves to
+  Home, admin Students/Teachers move under More).
+- Shared code touched (merge with care): `can_upload_file`,
+  `begin_upload`, the `files_select` policy, `files_area_check`,
+  `files_org_logo_branch_check` (area chat added); `navConfig.ts` phone
+  tabs; `app/_layout.tsx` (ChatRealtimeBridge); `dispatch-notifications`;
+  `tailwind.config.js` (chat tokens); `lib/errors.ts` (chat codes).
+- For M3 (parents): replace `chat_parent_children(uuid)`; the parent
+  rules in `chat_can_message` and the `/parent/chat` home are ready.
+- For M5 (policies screen): write `app_settings.policies` keys
+  `teacherGroups`, `studentGroups`, `studentsMessageStudents`,
+  `parentsMessageParents`, `parentsMessageTeachers`.
+- Suggestions (not built): a review screen for chat reports (they reach
+  staff as inbox notifications now), an unread badge on the Chat tab,
+  delete for everyone, typing indicators, push on the web.
+- Not checked: no browser could run in the build session (the network
+  blocks the Chromium download), so the screens were checked by Jest
+  only, not by eye at 360/768/1280 px or in dark mode.
+
 ## Current Phase
 
 - Planning. Requirements and design agreed (2026-12-09); context files

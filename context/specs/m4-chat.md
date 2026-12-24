@@ -126,6 +126,25 @@ design canvas (`design/canvas/ChatApp.dc.html` and the `Chat-*`,
   staff, teacher and student, light and dark, long names.
 - Phone, tablet, desktop widths; `npm run check` passes; code map rerun.
 
-## Findings
+## Findings (2026-12-24)
 
-(Filled in as the unit is built.)
+- Migration `20261224180100_chat.sql`: the five tables (tenant tables),
+  `chat_*` functions, `chat_my_abilities`, the realtime topic policy,
+  file area `chat` (upload rule, key, `files_select` clause, the two
+  `files` checks), push outbox with `claim_chat_push`,
+  `finish_chat_push` and `kick_chat_push` (insert trigger, throttled,
+  plus a pg_cron job). Applied locally; pgTAP `59_chat` 80 checks pass and
+  the whole suite (1,328 checks in 58 files) passes.
+- `realtime.send` from a postgres-owned helper (`chat_broadcast`, listed
+  in `internal.cross_centre_functions`) works on the local stack; a
+  failure never blocks a send.
+- `dispatch-notifications` also sends chat pushes (typecheck passes).
+- App: `src/services/chatApi.ts`, `watchChat` in `realtimeService.ts`,
+  `src/features/chat/*`, routes `app/chat/*` and `app/{student,teacher,
+  staff}/chat.tsx`, Chat phone tabs per the canvas, `ChatRealtimeBridge`
+  in the root layout. Jest: 14 chat tests pass.
+- Not done here: a review screen for reports, a tab badge (suggestions
+  in the tracker). Parents' screens wait for M3 (rules are in place).
+- No browser could run in the build session, so the screens were not
+  looked at by eye; the live check at three widths and in dark mode is
+  still to do.

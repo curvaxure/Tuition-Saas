@@ -573,6 +573,35 @@ Table list is in the requirements doc. Rules that shape every table:
   input with zod, run in one SQL transaction (via an RPC function), write
   the audit log, then enqueue notifications.
 
+## Chat (M4)
+
+Spec: `context/specs/m4-chat.md`. Migration `20261224180100_chat.sql`.
+
+- Tables (tenant tables, centre-scoped by `internal.tenant_table`):
+  `chat_conversations` (direct with one row per pair through
+  `direct_key`, or group with name, status pending/active/rejected and
+  the approving branch), `chat_members` (per person: admin flag, joined,
+  left, last read, cleared, hidden, pin, favourite, mute, block),
+  `chat_messages` (text, image, file, link, system; never updated; one
+  message per file; `client_id` makes sends idempotent),
+  `chat_reports` (copy of the last 5 messages), `chat_push_outbox`.
+- All reads and writes go through `chat_*` SECURITY DEFINER functions
+  (owned by `app_definer`, so the centre policy applies); members may
+  also select their rows directly. Who may message whom is one function,
+  `chat_can_message(a, b)`; centre policies come from `app_settings`
+  key `policies` (M5 writes it).
+- Realtime: Supabase Broadcast from the database (`realtime.send`) to a
+  private topic per person, `chat:<user id>`; a policy on
+  `realtime.messages` lets each person read only their own topic. Events
+  carry ids only; the app refetches (`ChatRealtimeBridge` in the root
+  layout).
+- Push: `chat_push_outbox` (never the inbox or email), sent by
+  `dispatch-notifications` (`claim_chat_push` / `finish_chat_push`),
+  woken at once by an insert (`kick_chat_push`, at most every 2 seconds)
+  and by pg_cron every minute. Already-read or muted rows are skipped.
+- Files: area `chat`, no branch, key `chat/{id}.{ext}`; `files_select`
+  lets the uploader and members of the message's chat see it.
+
 ## Notifications
 
 - Push: on login the app asks for permission (after consent), registers
@@ -692,6 +721,9 @@ Table list is in the requirements doc. Rules that shape every table:
 9. Students do not hold Realtime subscriptions (free tier allows 200
    concurrent, Pro 500); they rely on push plus refetch on focus. Realtime
    is for staff screens such as leave requests and the attendance board.
+   Chat (M4) narrows this: a student or parent holds the one chat
+   subscription (their private Broadcast topic) only while a chat screen
+   is on screen; staff and teachers hold it while signed in.
 10. Schema changes happen only through migrations in
     `supabase/migrations/`; generated types are regenerated in the same
     change.

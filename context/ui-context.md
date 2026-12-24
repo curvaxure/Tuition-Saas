@@ -431,10 +431,10 @@ permission switch is off are removed, not greyed.
 
 | Role | Tabs (phone) | Side nav extra items (wide screens) |
 | --- | --- | --- |
-| Student | Home · Timetable · Classroom · Updates · Me | Exams (P2), Doubts (P2). Fees live inside Me, never on Home or in the main menu |
-| Teacher | Today · Timetable · Classes · Doubts (P2) · Me | Leave (P2), My pay (P2, own pay summary only), Announcements (draft, sent for approval) |
-| Admin | Dashboard · Students · Teachers · Timetable · More | Attendance, Leave requests, Fees, Content, Announcements (incl. approvals), Setup, Audit log, Enquiries (P2), Exams (P2), Teacher pay (P2), Teacher performance (P2), Promotion (P2), Reports (P2) |
-| SuperAdmin | Dashboard · Branches · People · Reports · More | Everything Admin has + Admins, Transfers, Years, Boards, Consent and data requests |
+| Student | Home · Timetable · Classroom · Chat · Me (M4: Updates opens from Home, as in the canvas) | Updates, Exams (P2), Doubts (P2). Fees live inside Me, never on Home or in the main menu |
+| Teacher | Today · Timetable · Classes · Chat · Me (canvas adds Doubts) | Leave (P2), My pay (P2, own pay summary only), Announcements (draft, sent for approval) |
+| Admin | Dashboard · Attendance · Timetable · Chat · More (M4, canvas Chat boards) | Students, Teachers, Leave requests, Fees, Content, Announcements (incl. approvals), Setup, Audit log, Enquiries (P2), Exams (P2), Teacher pay (P2), Teacher performance (P2), Promotion (P2), Reports (P2) |
+| SuperAdmin | Dashboard · Branches · People · Reports · Chat · More | Everything Admin has + Admins, Transfers, Years, Boards, Consent and data requests |
 
 Top bar on every screen: title, notification bell with unread count,
 avatar menu (profile, settings, report a problem, sign out).
@@ -751,6 +751,44 @@ Create admin: name, username, email, branch, preset (Branch manager,
 Front desk, Academic coordinator) then fine-tune `PermissionSwitches`
 (Fees, Teacher pay, Accounts, Academics, Enquiries, Reports,
 Announcements), each with a one-line explanation.
+
+#### All roles: Chat (M4, canvas page "Chat", `design/canvas/ChatApp.dc.html`)
+
+- **List** (`/{student,teacher,staff}/chat`, inside the shell): search
+  pill, filter chips All · Unread n · Favourites · Groups (ink when on),
+  approvers' yellow "n group requests" card, a teacher's own waiting or
+  rejected requests, rows (48 px avatar in role colour or group icon,
+  name, role tag for one-to-one chats, time in accent when unread,
+  preview with "You:" or "Name:", star/mute/pin marks, yellow unread
+  pill, grey when muted), yellow "New chat" button bottom right.
+- **Conversation** (`/chat/[id]`, full screen without tabs on phones):
+  header (back, avatar, title, members or role · branch, ⋮), messages on
+  the subtle background, mine yellow on the right with double ticks (blue
+  when read by everyone), others white on the left (in groups with
+  avatar and "Name · Role"), day dividers, yellow-soft system lines,
+  photo (228 × 152), document card, link card; composer (attach, pill
+  input, yellow send). When sending is not allowed a bar says why
+  (blocked with Unblock, left the group, not allowed).
+- **Menu** (⋮, card under the top-right corner): info, media, favourite,
+  pin, mute, then export, clear, exit/block, report, delete. Destructive
+  ones ask in a bottom sheet first (canvas wording).
+- **Info** (`/chat/[id]/info`): 96 px avatar hero, Media card with up to
+  4 thumbnails, switches (favourite, pin, mute), members with "Group
+  admin" (group admins also get Add members and Rename; tap a member to
+  remove) or groups in common, the danger list in red.
+- **Media** (`/chat/[id]/media`): segmented Media n · Links n · Docs n.
+- **New group** (`/chat/new-group`; `/chat/[id]/add` to add members):
+  who-you-can-add card, picked people strip, people by role with
+  checkboxes (locked rows greyed), Next, then name and members, the
+  approval note for teachers, "Create group" or "Send for approval".
+- **Sheets**: New chat (New group row, people with role tags, locked
+  rows), Group requests (Approve/Reject, Decided), Share (Document,
+  Photo, Link), link entry, confirmations. `ChatSheet` is the canvas
+  bottom sheet on phones and a centred dialog on wide screens.
+- Tablet and desktop: the list (360 px) on the left and the open chat on
+  the right inside the shell; info, media and new group open full screen.
+- Tokens added for chat: `bg-ink`/`text-inverse` (ink chip),
+  `max-w-bubble` 276, `w-chat-list` 360, `w-photo`/`h-photo` 228 × 152.
 
 ### Empty, loading and error states
 

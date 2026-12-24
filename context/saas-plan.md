@@ -126,7 +126,8 @@ Then in parallel (one agent each, own branch, merged into feat/saas-build):
 - M2 Plans and billing (Razorpay), plan limits/states, platform console
   (centres, plans, coupons, revenue, tickets, team, support access log).
 - M3 Parent role, parent/child switch with PIN.
-- M4 Chat.
+- M4 Chat. Built on `feat/saas-chat` (spec `context/specs/m4-chat.md`,
+  migration `20261224180100_chat.sql`), waiting to be merged.
 - M5 Centre policies (12), office staff presets grid, support access
   grant, close centre / export / delete account.
 - M6 Pixel match of student, teacher, staff screens to the canvas.
