@@ -1,9 +1,7 @@
-import { Check } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
 import { cn } from '@/lib/cn';
 
-import { Icon } from './Icon';
 import { Text } from './Text';
 
 export interface RadioOption<T extends string> {
@@ -33,7 +31,7 @@ export function RadioGroup<T extends string>({
 }: RadioGroupProps<T>) {
   return (
     <View className={cn('gap-1', className)}>
-      <Text variant="small" tone="secondary" className="font-semibold">
+      <Text variant="label" tone="secondary">
         {label}
       </Text>
       <View accessibilityRole="radiogroup" accessibilityLabel={label}>
@@ -50,14 +48,14 @@ export function RadioGroup<T extends string>({
               onPress={() => onChange(option.value)}
               className={cn('min-h-12 flex-row items-center gap-3', disabled && 'opacity-50')}
             >
+              {/* Canvas .radio: 22 circle, 2 px --line2; on: ink edge and a 10 px ink dot. */}
               <View
                 className={cn(
-                  'h-6 w-6 items-center justify-center rounded-full border-2',
-                  error ? 'border-error' : 'border-strong',
-                  selected ? 'bg-accent' : 'bg-surface',
+                  'h-5.5 w-5.5 items-center justify-center rounded-full border-2 bg-surface',
+                  error ? 'border-error' : selected ? 'border-ink' : 'border-strong',
                 )}
               >
-                {selected ? <Icon icon={Check} size={16} tone="onAccent" /> : null}
+                {selected ? <View className="h-2.5 w-2.5 rounded-full bg-ink" /> : null}
               </View>
               <Text className="flex-1">{option.label}</Text>
             </Pressable>

@@ -1,8 +1,8 @@
-export { Avatar, initials } from './Avatar';
+export { Avatar, initials, type AvatarSize } from './Avatar';
 export { Badge, badgeText } from './Badge';
 export { Banner, type BannerTone } from './Banner';
 export { Button, type ButtonSize, type ButtonVariant } from './Button';
-export { Card } from './Card';
+export { Card, type CardTone } from './Card';
 export { Checkbox } from './Checkbox';
 export { AppCalendar } from './AppCalendar';
 export { DateField, type DateFieldProps } from './DateField';
@@ -10,6 +10,7 @@ export { EmptyState } from './EmptyState';
 export { ErrorState } from './ErrorState';
 export { Icon, type IconSize, type IconTone } from './Icon';
 export { IconButton } from './IconButton';
+export { IconTile, type IconTileSize, type IconTileTone } from './IconTile';
 export { Image } from './Image';
 export { ListItem } from './ListItem';
 export { Menu, Popover, useMenuAnchor, type MenuAnchor, type MenuItem } from './Menu';

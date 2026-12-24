@@ -32,6 +32,13 @@ module.exports = {
       'success-soft': v('state-success-soft'),
       'warning-soft': v('state-warning-soft'),
       overlay: v('overlay'),
+      // Canvas .btn.ink, .dot (bell count), .bar i (progress fill), .fchip.on,
+      // .radio.on dot: the ink colour as a fill.
+      ink: v('text-primary'),
+      // Canvas .sw (switch track when off) and .grab (sheet handle): --line2.
+      strong: v('border-strong'),
+      // Canvas .card / .row hairlines drawn as a 1 px fill.
+      line: v('border-default'),
     },
     textColor: {
       primary: v('text-primary'),
@@ -46,6 +53,8 @@ module.exports = {
       error: v('state-error'),
       success: v('state-success'),
       warning: v('state-warning'),
+      // Canvas .btn.ink, .dot, .toast, .fchip.on: white text on the ink fill.
+      inverse: v('bg-base'),
     },
     borderColor: {
       transparent: 'transparent',
@@ -73,6 +82,15 @@ module.exports = {
       body: ['15px', '22px'],
       small: ['13px', '18px'],
       caption: ['12px', '16px'],
+      // Canvas web page title (.wtop h1) and phone home greetings: 24/30.
+      page: ['24px', '30px'],
+      // Canvas .btn.lg label and the web side-nav brand name: 16.
+      lead: ['16px', '22px'],
+      // Canvas .field label, .st (status), .btn.sm, .nav, .fchip, .link, .seg: 14/18.
+      label: ['14px', '18px'],
+      // Canvas .dot (badge count), .side .grp (side-nav group label) and the
+      // six-tab bar (.tabs.t6 .tab): 11.
+      micro: ['11px', '16px'],
     },
     // Custom fonts need one family per weight on native, so weight utilities are
     // replaced by family names: font-sans / font-medium / font-semibold / font-bold.
@@ -94,15 +112,33 @@ module.exports = {
       1.5: '6px',
       1: '4px',
       2: '8px',
+      // Canvas .card gap, .toast gap, .sw knob inset.
+      2.5: '10px',
       3: '12px',
       3.5: '14px',
       4: '16px',
+      // Canvas .dot (badge) height, .tabs bottom padding, .sec gaps.
+      4.5: '18px',
       5: '20px',
+      // Canvas .radio and .sw knob: 22.
+      5.5: '22px',
       6: '24px',
+      // Canvas .sw track height: 28.
+      7: '28px',
       8: '32px',
+      // Canvas .fchip and small search chips: 36.
+      9: '36px',
       10: '40px',
+      // Canvas .icon-btn and .nav rows: 44.
+      11: '44px',
       12: '48px',
+      13: '52px',
       14: '56px',
+      // Canvas auth and empty-state icon tiles: 64 and 96.
+      16: '64px',
+      // Canvas .avatar.lg: 72.
+      18: '72px',
+      24: '96px',
     },
     // Canvas radii: fields and buttons 14, small buttons and icon tiles 12,
     // cards 18, sheets 24 (design/canvas/shared.css).
@@ -115,9 +151,19 @@ module.exports = {
       sheet: '24px',
       '2xl': '16px',
       '3xl': '20px',
+      // Canvas .check (checkbox): 7.
+      check: '7px',
+      // Canvas empty and error state tiles (96 x 96): 32.
+      hero: '32px',
       full: '9999px',
     },
     extend: {
+      // Canvas .eyebrow and table headers (.tbl th) letter spacing.
+      letterSpacing: {
+        eyebrow: '0.6px',
+        title: '-0.2px',
+        display: '-0.4px',
+      },
       screens: {
         tablet: '768px',
         desktop: '1200px',
@@ -128,6 +174,8 @@ module.exports = {
         // Lists people read top to bottom, e.g. the notification inbox.
         reading: '720px',
         content: '1200px',
+        // Canvas web search box (.wtop .search): 220.
+        search: '220px',
       },
       // Component sizes outside the spacing scale: avatars, image previews
       // (Unit 09: a logo thumbnail and a file preview), menus and columns.
@@ -137,6 +185,10 @@ module.exports = {
         24: '96px',
         28: '112px',
         36: '144px',
+        // Canvas .tab .pill: 56 (48 in a six-tab bar).
+        14: '56px',
+        // Canvas web side nav (.side): 248.
+        side: '248px',
         64: '256px',
         72: '288px',
         thumb: '96px',

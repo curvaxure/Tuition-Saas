@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react-native';
+import { ChevronDown, type LucideIcon } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -29,6 +29,8 @@ export interface SelectProps<T extends string> {
   /** Shown instead of a value when nothing is chosen (field variant). */
   placeholder?: string;
   error?: string;
+  /** An icon before the value (canvas branch chip: a building). */
+  icon?: LucideIcon;
   className?: string;
 }
 
@@ -42,6 +44,7 @@ export function Select<T extends string>({
   variant = 'compact',
   placeholder,
   error,
+  icon,
   className,
 }: SelectProps<T>) {
   const [open, setOpen] = useState(false);
@@ -68,8 +71,8 @@ export function Select<T extends string>({
 
   if (variant === 'field') {
     return (
-      <View className={cn('gap-1', className)}>
-        <Text variant="small" tone="secondary" className="font-semibold">
+      <View className={cn('gap-1.5', className)}>
+        <Text variant="label" tone="secondary">
           {label}
         </Text>
         <Pressable
@@ -80,12 +83,15 @@ export function Select<T extends string>({
           disabled={disabled}
           ref={ref}
           onPress={show}
+          // Canvas .input: 52 high, radius 14, 1.5 px --line2 border, 14 side padding.
+          style={{ borderWidth: 1.5 }}
           className={cn(
-            'min-h-12 flex-row items-center gap-2 rounded-md border bg-surface px-3 hover:bg-subtle active:bg-subtle',
+            'min-h-13 flex-row items-center gap-2 rounded-xl bg-surface px-3.5 hover:bg-subtle active:bg-subtle',
             error ? 'border-error' : 'border-strong',
             disabled && 'bg-subtle opacity-50',
           )}
         >
+          {icon ? <Icon icon={icon} tone="muted" /> : null}
           <Text numberOfLines={1} tone={current ? 'primary' : 'muted'} className="flex-1">
             {current?.label ?? placeholder ?? ''}
           </Text>
@@ -111,13 +117,16 @@ export function Select<T extends string>({
         disabled={disabled}
         ref={ref}
         onPress={show}
+        // Canvas .fchip: 36 high, fully round, --line2 border, 14 side padding,
+        // 14/18 semibold ink2 label.
         className={cn(
-          'min-h-10 flex-row items-center gap-2 rounded-md border border-default bg-surface px-3 hover:bg-subtle active:bg-subtle',
+          'min-h-9 flex-row items-center gap-1.5 rounded-full border border-strong bg-surface px-3.5 hover:bg-subtle active:bg-subtle',
           disabled && 'opacity-50',
           className,
         )}
       >
-        <Text variant="small" numberOfLines={1} className="shrink font-semibold">
+        {icon ? <Icon icon={icon} size={16} tone="secondary" /> : null}
+        <Text variant="label" tone="secondary" numberOfLines={1} className="shrink">
           {current?.label ?? label}
         </Text>
         <Icon icon={ChevronDown} size={16} tone="secondary" />

@@ -38,10 +38,11 @@ export function Checkbox({
         onPress={() => onChange(!checked)}
         className={cn('min-h-12 flex-row items-center gap-3', disabled && 'opacity-50')}
       >
+        {/* Canvas .check: 24, radius 7, 2 px --line2; checked: yellow with an ink edge. */}
         <View
           className={cn(
-            'h-6 w-6 items-center justify-center rounded-md border-2',
-            error ? 'border-error' : 'border-strong',
+            'h-6 w-6 items-center justify-center rounded-check border-2',
+            error ? 'border-error' : checked ? 'border-ink' : 'border-strong',
             checked ? 'bg-accent' : 'bg-surface',
           )}
         >

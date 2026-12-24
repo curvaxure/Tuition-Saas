@@ -17,7 +17,8 @@ export type IconTone =
   | 'info'
   | 'error'
   | 'success'
-  | 'warning';
+  | 'warning'
+  | 'inverse';
 
 /** 16 inline with text, 20 in buttons and rows, 24 in tab bars and the top bar. */
 export type IconSize = 16 | 20 | 24;
@@ -35,6 +36,8 @@ const toneToken: Record<IconTone, TokenName> = {
   error: '--state-error',
   success: '--state-success',
   warning: '--state-warning',
+  // White on the ink fill (canvas .btn.ink, .toast).
+  inverse: '--bg-base',
 };
 
 export interface IconProps {
