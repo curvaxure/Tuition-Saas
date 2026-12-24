@@ -46,6 +46,13 @@ const toneClass: Record<TextTone, string> = {
 
 const WEIGHT = /(^|\s)font-(sans|medium|semibold|bold|extrabold)(?=\s|$)/;
 const SIZE = /(^|\s)text-(stat|hero|display|title|heading|body|small|caption)(?=\s|$)/;
+const COLOUR =
+  /(^|\s)text-(primary|secondary|muted|on-accent|accent|on-accent2|accent2|accent3|info|error|success|warning|on-ink)(?=\s|$)/;
+
+/** The tone's colour class, unless `className` sets a text colour itself. */
+export function toneClasses(tone: TextTone, className?: string): string {
+  return className && COLOUR.test(className) ? '' : toneClass[tone];
+}
 
 /**
  * The variant's classes, minus its weight or size when `className` sets its
