@@ -64,13 +64,13 @@ Admin → Enquiries: prospective students, their follow-ups and admission.
 - **Parameters:** none
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [app/staff/enquiries.tsx](../../app/staff/enquiries.tsx) lines [4](../../app/staff/enquiries.tsx#L4)
+  - [app/staff/enquiries.tsx](../../app/staff/enquiries.tsx) lines [7](../../app/staff/enquiries.tsx#L7)
 
 #### `EnquiryStatusLabel` — component · [line 151](../../src/features/enquiries/EnquiriesScreen.tsx#L151)
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
-| `status` | `"new" \| "contacted" \| "trial" \| "joined" \| "lost"` | yes |  |
+| `status` | `"trial" \| "new" \| "joined" \| "lost" \| "contacted"` | yes |  |
 
 - **Returns:** `JSX.Element`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
@@ -116,7 +116,7 @@ Enquiries switch (or SuperAdmin), with the client's enquiries feature on.
 - **Returns:** `boolean`
 - **Used in** 3 files, 3 places:
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [140](../../src/features/accounts/AdmitStudentScreen.tsx#L140)
-  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [313](../../src/features/dashboard/DashboardScreen.tsx#L313)
+  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [315](../../src/features/dashboard/DashboardScreen.tsx#L315)
   - [src/features/enquiries/EnquiriesScreen.tsx](../../src/features/enquiries/EnquiriesScreen.tsx) lines [44](../../src/features/enquiries/EnquiriesScreen.tsx#L44)
 
 #### `useEnquiries` — hook · [line 23](../../src/features/enquiries/queries.ts#L23)
@@ -149,7 +149,7 @@ Enquiries switch (or SuperAdmin), with the client's enquiries feature on.
 
 - **Returns:** `UseQueryResult<number, Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [314](../../src/features/dashboard/DashboardScreen.tsx#L314)
+  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [316](../../src/features/dashboard/DashboardScreen.tsx#L316)
 
 #### `useSaveEnquiry` — hook · [line 55](../../src/features/enquiries/queries.ts#L55)
 
@@ -199,7 +199,7 @@ Enquiries switch (or SuperAdmin), with the client's enquiries feature on.
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `status` | `"new" \| "contacted" \| "trial" \| "joined" \| "lost"` | yes |  |
+| `status` | `"trial" \| "new" \| "joined" \| "lost" \| "contacted"` | yes |  |
 
 - **Returns:** `boolean`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
@@ -246,7 +246,7 @@ An open enquiry whose follow-up is today or earlier.
 | `classId` | `string` | yes |  |
 | `schoolName` | `string` | yes |  |
 | `source` | `string` | yes |  |
-| `status` | `"new" \| "contacted" \| "trial" \| "joined" \| "lost"` | yes |  |
+| `status` | `"trial" \| "new" \| "joined" \| "lost" \| "contacted"` | yes |  |
 | `followUpOn` | `string` | yes |  |
 | `notes` | `string` | yes |  |
 

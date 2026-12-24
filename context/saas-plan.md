@@ -124,7 +124,10 @@ Migration `20261224000200_centre_signup.sql`, tests `58_centre_signup`:
 Then in parallel (one agent each, own branch, merged into feat/saas-build):
 - M1 Website, sign up, onboarding wizard, bulk student import.
 - M2 Plans and billing (Razorpay), plan limits/states, platform console
-  (centres, plans, coupons, revenue, tickets, team, support access log).
+  (centres, plans, coupons, revenue, tickets, team, support access log). BUILT on
+  `feat/saas-billing-console` (2026-12-24): migrations 2026122412xxxx,
+  pgTAP 60-62, `/platform` console, Plan and billing screens. Owns the
+  support data layer (grants, sessions, tickets) used by M5.
 - M3 Parent role, parent/child switch with PIN.
 - M4 Chat.
 - M5 Centre policies (12), office staff presets grid, support access

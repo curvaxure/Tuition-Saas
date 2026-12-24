@@ -9,7 +9,8 @@ centre sign up and sign in, design tokens; specs `S02-tenancy.md`,
 parallel threads on their own branches (see saas-plan.md); the lead
 thread merges them, applies migrations to the hosted project and does
 the design pass (M6). Hosted project `wyjnxxubeamuoybmcgmf`: see
-"Hosted database" in saas-plan.md for what is loaded. Everything below this section is the history
+"Hosted database" in saas-plan.md for what is loaded. M2 (plans, billing, owner console) is ready on `feat/saas-billing-console`
+(spec `M2-plans-billing-console.md`; Razorpay keys still to add). Everything below this section is the history
 of the single-client Tuition-App it was ported from.
 
 Update this file after every meaningful implementation change.
