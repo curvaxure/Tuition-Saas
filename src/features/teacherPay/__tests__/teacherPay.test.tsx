@@ -110,7 +110,7 @@ describe('TeacherPayScreen', () => {
   it('opens a month, adds a bonus with a reason and closes it', async () => {
     await wrap(<TeacherPayScreen />);
     await fireEvent.press(await screen.findByText('November 2026'));
-    expect(await screen.findByText('12 lectures × ₹600')).toBeTruthy();
+    expect(await screen.findByText(/^12 lectures × ₹600 · ₹/)).toBeTruthy();
     expect(screen.getByText(/1 lecture this month has no attendance yet/)).toBeTruthy();
     await fireEvent.press(screen.getByText('Rahul Deshmukh'));
     expect(await screen.findByText(/as substitute · not marked/)).toBeTruthy();

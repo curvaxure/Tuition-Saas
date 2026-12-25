@@ -10,13 +10,16 @@ import type { z } from 'zod';
 import { ChoiceChips, PageBody, QueryView } from '@/components/editor';
 import { FormDateField, FormSelect, FormTextField, useSaveError } from '@/components/formFields';
 import {
+  Avatar,
   Banner,
   Button,
   Card,
   EmptyState,
   Heading,
   ListItem,
+  ProgressBar,
   Select,
+  StatusLabel,
   Text,
   TextField,
   useToast,
@@ -58,7 +61,6 @@ export function TeacherPayScreen() {
 
   return (
     <PageBody>
-      <Heading variant="title">{t('teacherPay.title')}</Heading>
       {loading ? null : !branchId ? (
         <EmptyState icon={Building2} message={t('teacherPay.pickBranch')} />
       ) : period ? (
@@ -98,7 +100,9 @@ function PeriodList({
 
   return (
     <View className="w-full gap-4">
-      <Text tone="secondary">{t('teacherPay.intro')}</Text>
+      <Text variant="small" tone="muted">
+        {t('teacherPay.intro')}
+      </Text>
       {adding ? (
         <OpenMonth
           branchId={branchId}
@@ -108,14 +112,6 @@ function PeriodList({
             if (id) onOpen(id);
           }}
         />
-      ) : free.length > 0 ? (
-        <View className="flex-row">
-          <Button
-            label={t('teacherPay.workOut')}
-            icon={Calculator}
-            onPress={() => setAdding(true)}
-          />
-        </View>
       ) : null}
       <QueryView pending={pending} error={error} onRetry={onRetry}>
         {periods.length === 0 ? (
@@ -125,20 +121,33 @@ function PeriodList({
             {periods.map((row, index) => (
               <ListItem
                 key={row.id}
+                icon={Wallet}
+                iconTone="p"
                 title={formatMonth(row.month)}
                 subtitle={[
                   t('teacherPay.teacherCount', { count: row.teachers }),
                   formatRupees(row.totalPaise),
                   t('teacherPay.paidAmount', { amount: formatRupees(row.paidPaise) }),
                 ].join(' · ')}
+                subtitleLines={2}
                 right={<PayStatusLabel status={row.status} />}
                 onPress={() => onOpen(row.id)}
-                className={index < periods.length - 1 ? 'border-b border-default' : undefined}
+                divider={index > 0}
               />
             ))}
           </Card>
         )}
       </QueryView>
+      {/* Canvas: "Work out December" as an outline button under the list. */}
+      {!adding && free.length > 0 ? (
+        <Button
+          label={t('teacherPay.workOut')}
+          icon={Calculator}
+          variant="outline"
+          fullWidth
+          onPress={() => setAdding(true)}
+        />
+      ) : null}
     </View>
   );
 }
@@ -214,30 +223,37 @@ function PeriodView({ period, onBack }: { period: PayPeriod; onBack: () => void 
         <EmptyState icon={Wallet} message={t('teacherPay.noLines')} />
       ) : (
         <Card padded={false} className="gap-0">
-          {rows.map((row, index) => (
-            <ListItem
-              key={row.id}
-              title={row.fullName}
-              subtitle={payBasis(t, row, row.basePaise)}
-              right={
-                <View className="items-end">
-                  <Text variant="bodyStrong">{formatRupees(row.totalPaise)}</Text>
-                  <Text variant="small" tone="secondary">
-                    {row.totalPaise - row.paidPaise > 0
-                      ? t('teacherPay.leftAmount', {
-                          amount: formatRupees(row.totalPaise - row.paidPaise),
-                        })
-                      : t('teacherPay.allPaid')}
-                  </Text>
-                </View>
-              }
-              onPress={() => setLineId(row.id)}
-              className={[
-                index < rows.length - 1 ? 'border-b border-default' : '',
-                row.id === lineId && wide ? 'bg-accent-soft' : '',
-              ].join(' ')}
-            />
-          ))}
+          {rows.map((row, index) => {
+            const left = row.totalPaise - row.paidPaise;
+            return (
+              // Canvas A-TeacherPay row: avatar, name, lectures and amount, Paid or Pay.
+              <ListItem
+                key={row.id}
+                left={<Avatar name={row.fullName} size="sm" tone="soft" />}
+                title={row.fullName}
+                subtitle={`${payBasis(t, row, row.basePaise)} · ${formatRupees(row.totalPaise)}`}
+                subtitleLines={2}
+                right={
+                  left > 0 ? (
+                    <Button
+                      label={t('teacherPay.pay')}
+                      accessibilityLabel={t('teacherPay.leftAmount', {
+                        amount: formatRupees(left),
+                      })}
+                      variant="secondary"
+                      size="sm"
+                      onPress={() => setLineId(row.id)}
+                    />
+                  ) : (
+                    <StatusLabel status="approved" label={t('teacherPay.paid')} />
+                  )
+                }
+                divider={index > 0}
+                onPress={() => setLineId(row.id)}
+                className={row.id === lineId && wide ? 'bg-accent-soft' : undefined}
+              />
+            );
+          })}
         </Card>
       )}
     </QueryView>
@@ -261,16 +277,28 @@ function PeriodView({ period, onBack }: { period: PayPeriod; onBack: () => void 
       </View>
       {shownOnPhone ? null : (
         <>
-          <View className="flex-row flex-wrap items-center justify-between gap-2">
-            <Heading variant="heading">{formatMonth(period.month)}</Heading>
-            <PayStatusLabel status={period.status} />
-          </View>
-          <Text tone="secondary">
-            {[
-              t('teacherPay.totalAmount', { amount: formatRupees(period.totalPaise) }),
-              t('teacherPay.paidAmount', { amount: formatRupees(period.paidPaise) }),
-            ].join(' · ')}
-          </Text>
+          {/* Canvas A-TeacherPay: the month on a yellow card with a paid bar. */}
+          <Card tone="accent" className="gap-1">
+            <Text variant="small" tone="onAccent" className="font-bold">
+              {`${formatMonth(period.month)} · ${t(`teacherPay.status.${period.status}`)}`}
+            </Text>
+            <Text numeric tone="onAccent" className="font-extrabold text-price">
+              {formatRupees(period.totalPaise)}
+            </Text>
+            <Text variant="small" tone="onAccent" className="font-medium">
+              {[
+                t('teacherPay.teacherCount', { count: period.teachers }),
+                t('teacherPay.paidAmount', { amount: formatRupees(period.paidPaise) }),
+                t('teacherPay.leftAmount', {
+                  amount: formatRupees(Math.max(0, period.totalPaise - period.paidPaise)),
+                }),
+              ].join(' · ')}
+            </Text>
+            <ProgressBar
+              label={t('teacherPay.paidAmount', { amount: formatRupees(period.paidPaise) })}
+              value={period.totalPaise > 0 ? period.paidPaise / period.totalPaise : 0}
+            />
+          </Card>
           {isOpen && unmarked > 0 ? (
             <Banner tone="warning" message={t('teacherPay.unmarkedWarning', { count: unmarked })} />
           ) : null}

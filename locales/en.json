@@ -1934,7 +1934,8 @@
     "myIntro": "Your pay for each month and branch, worked out from the lectures you took.",
     "myNone": "No pay worked out yet. It appears here once the admin works out a month.",
     "notFinal": "not final yet",
-    "notFinalHint": "The admin is still working out this month; the amount can change."
+    "notFinalHint": "The admin is still working out this month; the amount can change.",
+    "pay": "Pay"
   },
   "quizzes": {
     "add": "New quiz",
