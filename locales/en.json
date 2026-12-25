@@ -531,7 +531,13 @@
       "capacity": "Seats",
       "capacityValue_one": "{{count}} seat",
       "capacityValue_other": "{{count}} seats",
-      "empty": "No rooms yet."
+      "empty": "No rooms yet.",
+      "search": "Search rooms",
+      "count_one": "{{count}} room",
+      "count_other": "{{count}} rooms",
+      "pickTitle": "Pick a room to see it here",
+      "pickBody": "Or add a new one. Every room can be viewed, edited and made inactive.",
+      "noMatch": "Try another word, or add a new room."
     },
     "classes": {
       "title": "Classes",
@@ -543,7 +549,13 @@
       "sortOrderHint": "Lower numbers come first, e.g. 9 for Class 9.",
       "empty": "No classes yet.",
       "inBranches": "In: {{branches}}",
-      "applyHint": "Ticked branches get this class, or have it changed if they already have one with this name."
+      "applyHint": "Ticked branches get this class, or have it changed if they already have one with this name.",
+      "search": "Search classes",
+      "count_one": "{{count}} class",
+      "count_other": "{{count}} classes",
+      "pickTitle": "Pick a class to see it here",
+      "pickBody": "Or add a new one. Every class can be viewed, edited and made inactive.",
+      "noMatch": "Try another word, or add a new class."
     },
     "subjects": {
       "title": "Subjects",
@@ -557,7 +569,15 @@
       "batchCount_other": "{{count}} batches this year",
       "applyHint": "Ticked branches get this subject, or have it changed if they already have one with this name.",
       "batchesNeedOneBranch": "Pick one branch in the top bar to choose which batches study it.",
-      "searchHint": "Subject name"
+      "searchHint": "Subject name",
+      "search": "Search subjects",
+      "count_one": "{{count}} subject",
+      "count_other": "{{count}} subjects",
+      "pickTitle": "Pick a subject to see it here",
+      "pickBody": "Or add a new one. Every subject can be viewed, edited and made inactive.",
+      "noMatch": "Try another word, or add a new subject.",
+      "batchesHead": "Batches",
+      "noBatches": "No batch studies it this year yet. Use Edit to pick the batches."
     },
     "batches": {
       "title": "Batches",
@@ -586,7 +606,16 @@
       "classStartsHint": "A class can start later than the year. Its batches start then unless a batch has its own date. Students promoted into a batch move on its start date.",
       "withYear": "Starts with the year ({{date}})",
       "classStartLabel": "{{class}} starts on",
-      "useYearStart": "Use the year's start"
+      "useYearStart": "Use the year's start",
+      "search": "Search batches",
+      "count_one": "{{count}} batch",
+      "count_other": "{{count}} batches",
+      "pickTitle": "Pick a batch to see it here",
+      "pickBody": "Or add a new one. Every batch can be viewed, edited and made inactive.",
+      "noMatch": "Try another word, or add a new batch.",
+      "starts": "Starts on",
+      "subjectsIn": "Subjects in this batch",
+      "noSubjects": "None yet. Pick its batches on a subject to add it here."
     },
     "holidays": {
       "title": "Holidays",
@@ -607,7 +636,15 @@
       "days_other": "{{count}} days",
       "batchList": "For: {{batches}}",
       "needBatches": "Add batches first.",
-      "deleted": "Holiday deleted"
+      "deleted": "Holiday deleted",
+      "search": "Search holidays",
+      "count_one": "{{count}} holiday",
+      "count_other": "{{count}} holidays",
+      "pickTitle": "Pick a holiday to see it here",
+      "pickBody": "Or add a new one. Every holiday can be viewed, edited and deleted.",
+      "noMatch": "Try another word, or add a new holiday.",
+      "dates": "Dates",
+      "appliesTo": "Applies to"
     },
     "orgLogo": {
       "title": "Organisation logo",
@@ -636,7 +673,16 @@
       "logoRemoved": "Logo removed.",
       "logoAlt": "{{name}} logo",
       "logoHint": "Optional. Replaces the organisation logo on this branch's receipts and report cards. Saved straight away.",
-      "empty": "No branches yet."
+      "empty": "No branches yet.",
+      "search": "Search branches",
+      "count_one": "{{count}} branch",
+      "count_other": "{{count}} branches",
+      "pickTitle": "Pick a branch to see it here",
+      "pickBody": "Or add a new one. Every branch can be viewed, edited and made inactive.",
+      "noMatch": "Try another word, or add a new branch.",
+      "rooms": "Rooms in this branch",
+      "noRooms": "None yet. Add rooms on Setup > Rooms with this branch picked.",
+      "inactiveBody": "Its students, batches and receipts stay as they are, but it is hidden from new choices. You can make it active again from Edit."
     },
     "years": {
       "title": "Academic years",
@@ -657,21 +703,43 @@
       "copyNoLater": "Add a later year first",
       "copy": "Copy batches, subjects and fees",
       "copyNothing": "That year has no batches to copy.",
-      "copyResult": "{{branch}}: {{copied}} batches copied, {{skipped}} already there, {{fees}} fees copied."
+      "copyResult": "{{branch}}: {{copied}} batches copied, {{skipped}} already there, {{fees}} fees copied.",
+      "search": "Search academic years",
+      "count_one": "{{count}} academic year",
+      "count_other": "{{count}} academic years",
+      "pickTitle": "Pick a year to see it here",
+      "pickBody": "Or add a new one. Every year can be viewed and edited.",
+      "noMatch": "Try another word, or add a new year.",
+      "upcoming": "Upcoming",
+      "closed": "Closed",
+      "currentLock": "{{label}} is the current year, so it can’t be removed. Make another year current first."
     },
     "boards": {
       "title": "Boards",
       "add": "Add board",
       "edit": "Edit board",
       "name": "Board name",
-      "empty": "No boards yet."
+      "empty": "No boards yet.",
+      "listsLabel": "Boards or mediums",
+      "search": "Search boards",
+      "count_one": "{{count}} board",
+      "count_other": "{{count}} boards",
+      "pickTitle": "Pick a board to see it here",
+      "pickBody": "Or add a new one. Every batch picks one board and one medium.",
+      "noMatch": "Try another word, or add a new board."
     },
     "mediums": {
       "title": "Mediums",
       "add": "Add medium",
       "edit": "Edit medium",
       "name": "Medium name",
-      "empty": "No mediums yet."
+      "empty": "No mediums yet.",
+      "search": "Search mediums",
+      "count_one": "{{count}} medium",
+      "count_other": "{{count}} mediums",
+      "pickTitle": "Pick a medium to see it here",
+      "pickBody": "Or add a new one. Every batch picks one board and one medium.",
+      "noMatch": "Try another word, or add a new medium."
     },
     "catalogLabel": "Boards and mediums",
     "errors": {
@@ -687,6 +755,41 @@
       "pickBranch": "Pick at least one branch.",
       "pickBatch": "Pick at least one batch.",
       "pick": "Choose one."
+    },
+    "manage": {
+      "back": "Back",
+      "close": "Close",
+      "closeForm": "Close without saving",
+      "edit": "Edit",
+      "keep": "Keep it",
+      "actions": "Actions",
+      "viewItem": "View {{name}}",
+      "editItem": "Edit {{name}}",
+      "deleteItem": "Delete {{name}}",
+      "nothingMatches": "Nothing matches",
+      "status": "Status",
+      "branches": "Branches",
+      "makeInactive": "Make inactive",
+      "makeInactiveTitle": "Make {{name}} inactive?",
+      "makeInactiveBody": "It stays in old records and reports, but is hidden from new choices. You can make it active again from Edit.",
+      "saveChanges": "Save changes",
+      "deleteTitle": "Delete {{name}}?",
+      "deleteNote": "You can bring it back from Recently deleted for 30 days.",
+      "notSet": "Not set"
+    },
+    "chips": {
+      "classes": "Classes",
+      "subjects": "Subjects",
+      "batches": "Batches",
+      "rooms": "Rooms",
+      "holidays": "Holidays",
+      "fees": "Fee plans",
+      "branding": "Branding"
+    },
+    "branding": {
+      "colourHint": "Buttons, tabs and highlights use this colour for your students and staff.",
+      "address": "Your web address",
+      "addressHint": "Students and staff sign in at this address. Letters, numbers and dashes only."
     }
   },
   "accounts": {

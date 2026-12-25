@@ -1,24 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Users } from 'lucide-react-native';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import type { z } from 'zod';
 
-import { ListSearch } from '@/components/listSearch';
-import {
-  Button,
-  Card,
-  DateField,
-  EmptyState,
-  ListItem,
-  Select,
-  Text,
-  useToast,
-} from '@/components/ui';
+import { Button, Card, DateField, ListItem, Text, useToast } from '@/components/ui';
 import { formatDate } from '@/lib/dates';
-import { matchesText } from '@/lib/search';
 import type { AcademicYear } from '@/services/api';
 import { SHIFTS, type Batch } from '@/services/setupApi';
 
@@ -29,7 +18,7 @@ import {
   FormTextField,
   useSaveError,
 } from '@/components/formFields';
-import { EditorCard, QueryView, SectionHeader } from '@/components/editor';
+import { ManageChildren, ManageForm, ManagePage } from './manage';
 import {
   useBatches,
   useCatalog,
@@ -37,6 +26,7 @@ import {
   useClassStarts,
   useSaveBatch,
   useSaveClassStart,
+  useSubjects,
 } from './queries';
 import { batchSchema, type BatchForm } from './schema';
 
@@ -49,108 +39,139 @@ export function BatchesSection({
   branchId,
   year,
   canEdit,
+  nav,
 }: {
   branchId: string;
   year: AcademicYear;
   canEdit: boolean;
+  nav?: ReactNode;
 }) {
   const { t } = useTranslation();
   const batches = useBatches(branchId, year.id);
+  const subjects = useSubjects([branchId]);
+  const save = useSaveBatch(branchId, year.id);
   const classStarts = useClassStarts(branchId, year.id);
   const classStart = (id: string) =>
     classStarts.data?.find((row) => row.classId === id)?.startsOn ?? null;
   const startOf = (batch: Batch) => batch.startsOn ?? classStart(batch.classId) ?? year.startsOn;
-  const [editing, setEditing] = useState<Batch | 'new' | null>(null);
-  const [query, setQuery] = useState('');
-  const [classId, setClassId] = useState('all');
   const all = batches.data ?? [];
+  const byId = new Map(all.map((batch) => [batch.id, batch]));
+  const subjectName = new Map((subjects.data ?? []).map((row) => [row.id, row.name]));
   const classes = [...new Map(all.map((b) => [b.classId, b.className] as const))];
-  const shown = all.filter(
-    (batch) =>
-      (classId === 'all' || batch.classId === classId) &&
-      matchesText(query, [batch.name, batch.className, batch.boardName, batch.mediumName]),
-  );
+  const shift = (batch: Batch) => t(`setup.batches.${batch.shift}`);
+  const status = (batch: Batch) => t(batch.isActive ? 'setup.active' : 'setup.inactive');
+  const subjectCount = (batch: Batch) =>
+    t('setup.batches.subjectCount', { count: batch.subjectIds.length });
 
   return (
-    <View className="gap-3">
-      <SectionHeader
-        title={t('setup.batches.title')}
-        actionLabel={editing || !canEdit ? undefined : t('setup.batches.add')}
-        onAction={() => setEditing('new')}
-      />
-      {editing ? (
-        <BatchEditor
-          key={editing === 'new' ? 'new' : editing.id}
-          branchId={branchId}
-          year={year}
-          batch={editing === 'new' ? null : editing}
-          onDone={() => setEditing(null)}
-        />
-      ) : null}
-      {all.length > 1 ? (
-        <View className="gap-2">
-          <ListSearch value={query} onChangeText={setQuery} hint={t('setup.batches.searchHint')} />
-          <View className="items-start">
-            <Select
-              label={t('setup.batches.class')}
-              value={classId}
-              onChange={setClassId}
-              options={[
-                { value: 'all', label: t('setup.batches.allClasses') },
-                ...classes.map(([id, name]) => ({ value: id, label: name })),
-              ]}
+    <ManagePage
+      nav={nav}
+      icon={Users}
+      iconTone="y"
+      canEdit={canEdit}
+      labels={{
+        add: t('setup.batches.add'),
+        search: t('setup.batches.search'),
+        count: t('setup.batches.count', { count: all.length }),
+        name: t('setup.batches.name'),
+        pickTitle: t('setup.batches.pickTitle'),
+        pickBody: t('setup.batches.pickBody'),
+        empty: t('setup.batches.empty'),
+        noMatch: t('setup.batches.noMatch'),
+      }}
+      columns={[t('setup.batches.class'), t('setup.batches.shift'), t('setup.subjects.title')]}
+      rows={all.map((batch) => ({
+        key: batch.id,
+        title: batch.name,
+        subtitle: [
+          t('setup.batches.summary', {
+            class: batch.className,
+            board: batch.boardName,
+            medium: batch.mediumName,
+            shift: shift(batch),
+          }),
+          subjectCount(batch),
+          startOf(batch) === year.startsOn
+            ? null
+            : t('setup.batches.startsDate', { date: formatDate(startOf(batch)) }),
+          batch.isActive ? null : t('setup.inactive'),
+        ]
+          .filter(Boolean)
+          .join(' · '),
+        cells: [batch.className, shift(batch), subjectCount(batch)],
+      }))}
+      pending={batches.isPending}
+      error={batches.isError}
+      onRetry={() => void batches.refetch()}
+      detail={(key) => {
+        const batch = byId.get(key);
+        if (!batch) return null;
+        return {
+          title: batch.name,
+          subtitle: `${batch.className} · ${shift(batch)}`,
+          fields: [
+            { label: t('setup.batches.name'), value: batch.name },
+            { label: t('setup.batches.class'), value: batch.className },
+            { label: t('setup.batches.board'), value: batch.boardName },
+            { label: t('setup.batches.medium'), value: batch.mediumName },
+            { label: t('setup.batches.shift'), value: shift(batch) },
+            { label: t('setup.batches.starts'), value: formatDate(startOf(batch)) },
+            { label: t('setup.manage.status'), value: status(batch) },
+          ],
+          extra: (
+            <ManageChildren
+              label={t('setup.batches.subjectsIn')}
+              items={batch.subjectIds.map((id) => subjectName.get(id) ?? '').filter(Boolean)}
+              emptyText={t('setup.batches.noSubjects')}
             />
-          </View>
-        </View>
-      ) : null}
-      <QueryView
-        pending={batches.isPending}
-        error={batches.isError}
-        onRetry={() => void batches.refetch()}
-      >
-        {shown.length ? (
-          <Card padded={false}>
-            {shown.map((batch) => (
-              <ListItem
-                key={batch.id}
-                icon={Users}
-                title={batch.name}
-                subtitle={[
-                  t('setup.batches.summary', {
-                    class: batch.className,
-                    board: batch.boardName,
-                    medium: batch.mediumName,
-                    shift: t(`setup.batches.${batch.shift}`),
-                  }),
-                  t('setup.batches.subjectCount', { count: batch.subjectIds.length }),
-                  startOf(batch) === year.startsOn
-                    ? null
-                    : t('setup.batches.startsDate', { date: formatDate(startOf(batch)) }),
-                  batch.isActive ? null : t('setup.inactive'),
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-                onPress={canEdit ? () => setEditing(batch) : undefined}
-              />
-            ))}
-          </Card>
-        ) : (
-          <EmptyState
-            icon={Users}
-            message={t(all.length ? 'common.noMatch' : 'setup.batches.empty')}
-          />
-        )}
-      </QueryView>
-      {classes.length ? (
-        <ClassStarts
+          ),
+        };
+      }}
+      form={(key, done) => (
+        <BatchEditor
+          key={key ?? 'new'}
           branchId={branchId}
           year={year}
-          classes={classes}
-          startOf={(id) => classStart(id)}
-          canEdit={canEdit}
+          batch={key ? (byId.get(key) ?? null) : null}
+          onDone={done}
         />
-      ) : null}
-    </View>
+      )}
+      danger={(key) => {
+        const batch = byId.get(key);
+        if (!batch?.isActive) return null;
+        return {
+          label: t('setup.manage.makeInactive'),
+          confirmTitle: t('setup.manage.makeInactiveTitle', { name: batch.name }),
+          body: t('setup.manage.makeInactiveBody'),
+          confirmLabel: t('setup.manage.makeInactive'),
+          run: async () => {
+            await save.mutateAsync({
+              id: batch.id,
+              input: {
+                name: batch.name,
+                classId: batch.classId,
+                boardId: batch.boardId,
+                mediumId: batch.mediumId,
+                shift: batch.shift,
+                isActive: false,
+                startsOn: batch.startsOn,
+              },
+            });
+          },
+        };
+      }}
+      footer={
+        classes.length ? (
+          <ClassStarts
+            branchId={branchId}
+            year={year}
+            classes={classes}
+            startOf={(id) => classStart(id)}
+            canEdit={canEdit}
+          />
+        ) : null
+      }
+    />
   );
 }
 
@@ -306,8 +327,9 @@ function BatchEditor({
   const ready = classOptions.length > 0 && (boards.data?.length ?? 0) > 0;
 
   return (
-    <EditorCard
+    <ManageForm
       title={t(batch ? 'setup.batches.edit' : 'setup.batches.add')}
+      saveLabel={t(batch ? 'setup.manage.saveChanges' : 'setup.batches.add')}
       onSave={() => void onSave()}
       onCancel={onDone}
       saving={save.isPending}
@@ -322,7 +344,7 @@ function BatchEditor({
         label={t('setup.batches.name')}
         hint={t('setup.batches.nameHint')}
       />
-      <View className="gap-4 tablet:flex-row">
+      <View className="gap-3.5">
         <View className="flex-1">
           <FormSelect
             control={control}
@@ -340,7 +362,7 @@ function BatchEditor({
           />
         </View>
       </View>
-      <View className="gap-4 tablet:flex-row">
+      <View className="gap-3.5">
         <View className="flex-1">
           <FormSelect
             control={control}
@@ -367,6 +389,6 @@ function BatchEditor({
         max={year.endsOn}
       />
       {batch ? <FormCheckbox control={control} name="isActive" label={t('setup.active')} /> : null}
-    </EditorCard>
+    </ManageForm>
   );
 }

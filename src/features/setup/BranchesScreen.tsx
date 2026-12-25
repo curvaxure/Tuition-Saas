@@ -1,74 +1,121 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Building2 } from 'lucide-react-native';
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import type { z } from 'zod';
 
-import { Card, EmptyState, ListItem, Text, useToast } from '@/components/ui';
+import { Text, useToast } from '@/components/ui';
 import type { BranchDetail } from '@/services/setupApi';
 
 import { FormCheckbox, FormTextField, useSaveError } from '@/components/formFields';
-import { EditorCard, QueryView, SectionHeader, PageBody } from '@/components/editor';
 import { BranchLogo } from './BranchLogo';
-import { OrgLogo } from './OrgLogo';
-import { useBranchDetails, useSaveBranch } from './queries';
+import { ManageChildren, ManageForm, ManagePage } from './manage';
+import { useBranchDetails, useRooms, useSaveBranch } from './queries';
 import { branchSchema, type BranchForm } from './schema';
 
 /**
- * SuperAdmin: branches and their branding (receipt footer and logo). The code is fixed once a branch exists, because receipt
- * numbers carry it (PUNE/2026-27/0001).
+ * Centre head: branches and their receipt details and logo (canvas
+ * SA-Branches, W-SA-Branches). The code is fixed once a branch exists,
+ * because receipt numbers carry it (PUNE/2026-27/0001).
  */
 export function BranchesScreen() {
   const { t } = useTranslation();
   const branches = useBranchDetails();
-  const [editing, setEditing] = useState<BranchDetail | 'new' | null>(null);
+  const save = useSaveBranch();
+  const all = branches.data ?? [];
+  const byId = new Map(all.map((branch) => [branch.id, branch]));
+  const status = (branch: BranchDetail) =>
+    t(branch.isActive ? 'setup.active' : 'setup.inactive');
+  const notSet = t('setup.manage.notSet');
 
   return (
-    <PageBody>
-      <View className="gap-3">
-        <OrgLogo />
-        <SectionHeader
-          pageTitle
-          title={t('setup.branches.title')}
-          actionLabel={editing ? undefined : t('setup.branches.add')}
-          onAction={() => setEditing('new')}
+    <ManagePage
+      icon={Building2}
+      iconTone="n"
+      labels={{
+        add: t('setup.branches.add'),
+        search: t('setup.branches.search'),
+        count: t('setup.branches.count', { count: all.length }),
+        name: t('setup.branches.name'),
+        pickTitle: t('setup.branches.pickTitle'),
+        pickBody: t('setup.branches.pickBody'),
+        empty: t('setup.branches.empty'),
+        noMatch: t('setup.branches.noMatch'),
+      }}
+      columns={[t('setup.branches.code'), t('setup.branches.phone'), t('setup.manage.status')]}
+      rows={all.map((branch) => ({
+        key: branch.id,
+        title: branch.name,
+        subtitle: [branch.code, branch.isActive ? null : t('setup.inactive'), branch.address]
+          .filter(Boolean)
+          .join(' · '),
+        cells: [branch.code, branch.phone ?? notSet, status(branch)],
+      }))}
+      pending={branches.isPending}
+      error={branches.isError}
+      onRetry={() => void branches.refetch()}
+      detail={(key) => {
+        const branch = byId.get(key);
+        if (!branch) return null;
+        return {
+          title: branch.name,
+          subtitle: [branch.code, branch.address].filter(Boolean).join(' · '),
+          fields: [
+            { label: t('setup.branches.name'), value: branch.name },
+            { label: t('setup.branches.code'), value: branch.code },
+            { label: t('setup.branches.address'), value: branch.address ?? notSet },
+            { label: t('setup.branches.phone'), value: branch.phone ?? notSet },
+            { label: t('setup.branches.receiptFooter'), value: branch.receiptFooter ?? notSet },
+            { label: t('setup.manage.status'), value: status(branch) },
+          ],
+          extra: <BranchRooms branchId={branch.id} />,
+        };
+      }}
+      form={(key, done) => (
+        <BranchEditor
+          key={key ?? 'new'}
+          branch={key ? (byId.get(key) ?? null) : null}
+          onDone={done}
         />
-        {editing ? (
-          <BranchEditor
-            key={editing === 'new' ? 'new' : editing.id}
-            branch={editing === 'new' ? null : editing}
-            onDone={() => setEditing(null)}
-          />
-        ) : null}
-        <QueryView
-          pending={branches.isPending}
-          error={branches.isError}
-          onRetry={() => void branches.refetch()}
-        >
-          {branches.data?.length ? (
-            <Card padded={false}>
-              {branches.data.map((branch) => (
-                <ListItem
-                  key={branch.id}
-                  icon={Building2}
-                  title={`${branch.name} (${branch.code})`}
-                  subtitle={
-                    branch.isActive
-                      ? (branch.address ?? undefined)
-                      : [t('setup.inactive'), branch.address].filter(Boolean).join(' · ')
-                  }
-                  onPress={() => setEditing(branch)}
-                />
-              ))}
-            </Card>
-          ) : (
-            <EmptyState icon={Building2} message={t('setup.branches.empty')} />
-          )}
-        </QueryView>
-      </View>
-    </PageBody>
+      )}
+      danger={(key) => {
+        const branch = byId.get(key);
+        if (!branch?.isActive) return null;
+        return {
+          label: t('setup.manage.makeInactive'),
+          confirmTitle: t('setup.manage.makeInactiveTitle', { name: branch.name }),
+          body: t('setup.branches.inactiveBody'),
+          confirmLabel: t('setup.manage.makeInactive'),
+          run: async () => {
+            await save.mutateAsync({
+              id: branch.id,
+              input: {
+                code: branch.code,
+                name: branch.name,
+                address: branch.address,
+                phone: branch.phone,
+                receiptFooter: branch.receiptFooter,
+                isActive: false,
+              },
+            });
+          },
+        };
+      }}
+    />
+  );
+}
+
+/** Canvas "Rooms in this branch": rooms are added on Setup > Rooms. */
+function BranchRooms({ branchId }: { branchId: string }) {
+  const { t } = useTranslation();
+  const rooms = useRooms(branchId);
+  return (
+    <ManageChildren
+      label={t('setup.branches.rooms')}
+      items={(rooms.data ?? []).filter((room) => room.isActive).map((room) => room.name)}
+      emptyText={t('setup.branches.noRooms')}
+    />
   );
 }
 
@@ -100,8 +147,9 @@ function BranchEditor({ branch, onDone }: { branch: BranchDetail | null; onDone:
   });
 
   return (
-    <EditorCard
+    <ManageForm
       title={branch ? t('setup.branches.edit') : t('setup.branches.add')}
+      saveLabel={t(branch ? 'setup.manage.saveChanges' : 'setup.branches.add')}
       onSave={() => void onSave()}
       onCancel={onDone}
       saving={save.isPending}
@@ -146,6 +194,6 @@ function BranchEditor({ branch, onDone }: { branch: BranchDetail | null; onDone:
       />
       <BranchLogo branch={branch} />
       {branch ? <FormCheckbox control={control} name="isActive" label={t('setup.active')} /> : null}
-    </EditorCard>
+    </ManageForm>
   );
 }

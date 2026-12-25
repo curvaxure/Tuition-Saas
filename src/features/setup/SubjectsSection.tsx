@@ -1,20 +1,18 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { BookOpen } from 'lucide-react-native';
-import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import type { z } from 'zod';
 
-import { ListSearch } from '@/components/listSearch';
-import { Card, EmptyState, ListItem, Text, useToast } from '@/components/ui';
-import { matchesText } from '@/lib/search';
+import { Text, useToast } from '@/components/ui';
 import type { AcademicYear, Branch } from '@/services/api';
 import type { Batch, SubjectRow } from '@/services/setupApi';
 
 import { FormCheckbox, FormPickList, FormTextField, useSaveError } from '@/components/formFields';
 import { groupByName, type NameGroup } from './grouping';
-import { EditorCard, QueryView, SectionHeader } from '@/components/editor';
+import { ManageChildren, ManageForm, ManagePage } from './manage';
 import { useApplySubject, useBatches, useSubjects } from './queries';
 import { subjectSchema, type SubjectForm } from './schema';
 
@@ -25,6 +23,9 @@ interface SubjectsSectionProps {
   year: AcademicYear | undefined;
   /** Batch links can be changed (not a past year, unless SuperAdmin). */
   canEditBatches: boolean;
+  nav?: ReactNode;
+  notice?: ReactNode;
+  canEdit?: boolean;
 }
 
 /**
@@ -38,80 +39,120 @@ export function SubjectsSection({
   multiBranch,
   year,
   canEditBatches,
+  nav,
+  notice,
+  canEdit = true,
 }: SubjectsSectionProps) {
   const { t } = useTranslation();
   const subjects = useSubjects(multiBranch ? 'all' : branches.map((branch) => branch.id));
   const batches = useBatches(branchId, year?.id);
-  const [editing, setEditing] = useState<NameGroup<SubjectRow> | 'new' | null>(null);
+  const apply = useApplySubject();
   const branchName = new Map(branches.map((branch) => [branch.id, branch.name]));
   const shown = (subjects.data ?? []).filter((row) => !branchId || row.branchId === branchId);
-  const [query, setQuery] = useState('');
   const groups = groupByName(shown);
-  const matching = groups.filter((group) => matchesText(query, [group.name]));
-  const batchCount = (group: NameGroup<SubjectRow>) =>
+  const byKey = new Map(groups.map((group) => [group.key, group]));
+  const batchesOf = (group: NameGroup<SubjectRow>) =>
     (batches.data ?? []).filter((batch) =>
       group.rows.some((row) => batch.subjectIds.includes(row.id)),
-    ).length;
+    );
+  const inBranches = (group: NameGroup<SubjectRow>) =>
+    group.branchIds.map((id) => branchName.get(id) ?? '').join(', ');
+  const status = (group: NameGroup<SubjectRow>) =>
+    t(group.isActive ? 'setup.active' : 'setup.inactive');
+  const countLine = (group: NameGroup<SubjectRow>) =>
+    branchId && batches.data
+      ? t('setup.subjects.batchCount', { count: batchesOf(group).length })
+      : null;
 
   return (
-    <View className="gap-3">
-      <SectionHeader
-        title={t('setup.subjects.title')}
-        actionLabel={editing ? undefined : t('setup.subjects.add')}
-        onAction={() => setEditing('new')}
-      />
-      {editing ? (
+    <ManagePage
+      nav={nav}
+      notice={notice}
+      icon={BookOpen}
+      iconTone="b"
+      canEdit={canEdit}
+      labels={{
+        add: t('setup.subjects.add'),
+        search: t('setup.subjects.search'),
+        count: t('setup.subjects.count', { count: groups.length }),
+        name: t('setup.subjects.name'),
+        pickTitle: t('setup.subjects.pickTitle'),
+        pickBody: t('setup.subjects.pickBody'),
+        empty: t('setup.subjects.empty'),
+        noMatch: t('setup.subjects.noMatch'),
+      }}
+      columns={[
+        multiBranch ? t('setup.manage.branches') : t('setup.subjects.batchesHead'),
+        t('setup.manage.status'),
+      ]}
+      rows={groups.map((group) => ({
+        key: group.key,
+        title: group.name,
+        subtitle: [
+          multiBranch ? t('setup.classes.inBranches', { branches: inBranches(group) }) : null,
+          countLine(group),
+          group.isActive ? null : t('setup.inactive'),
+        ]
+          .filter(Boolean)
+          .join(' · '),
+        cells: [multiBranch ? inBranches(group) : (countLine(group) ?? ''), status(group)],
+      }))}
+      pending={subjects.isPending}
+      error={subjects.isError}
+      onRetry={() => void subjects.refetch()}
+      detail={(key) => {
+        const group = byKey.get(key);
+        if (!group) return null;
+        const studied = batchesOf(group).map((batch) => batch.name);
+        return {
+          title: group.name,
+          subtitle: countLine(group) ?? status(group),
+          fields: [
+            { label: t('setup.subjects.name'), value: group.name },
+            { label: t('setup.manage.status'), value: status(group) },
+            ...(multiBranch ? [{ label: t('setup.manage.branches'), value: inBranches(group) }] : []),
+          ],
+          extra:
+            branchId && year ? (
+              <ManageChildren
+                label={t('setup.subjects.batches', { year: year.label })}
+                items={studied}
+                emptyText={t('setup.subjects.noBatches')}
+              />
+            ) : undefined,
+        };
+      }}
+      form={(key, done) => (
         <SubjectEditor
-          key={editing === 'new' ? 'new' : editing.key}
-          group={editing === 'new' ? null : editing}
+          key={key ?? 'new'}
+          group={key ? (byKey.get(key) ?? null) : null}
           branches={branches}
           workingBranchId={branchId}
           multiBranch={multiBranch}
           year={year}
           batches={canEditBatches ? (batches.data ?? []) : []}
-          onDone={() => setEditing(null)}
+          onDone={done}
         />
-      ) : null}
-      {groups.length > 1 ? (
-        <ListSearch value={query} onChangeText={setQuery} hint={t('setup.subjects.searchHint')} />
-      ) : null}
-      <QueryView
-        pending={subjects.isPending}
-        error={subjects.isError}
-        onRetry={() => void subjects.refetch()}
-      >
-        {matching.length ? (
-          <Card padded={false}>
-            {matching.map((group) => (
-              <ListItem
-                key={group.key}
-                icon={BookOpen}
-                title={group.name}
-                subtitle={[
-                  multiBranch
-                    ? t('setup.classes.inBranches', {
-                        branches: group.branchIds.map((id) => branchName.get(id) ?? '').join(', '),
-                      })
-                    : null,
-                  branchId && batches.data
-                    ? t('setup.subjects.batchCount', { count: batchCount(group) })
-                    : null,
-                  group.isActive ? null : t('setup.inactive'),
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-                onPress={() => setEditing(group)}
-              />
-            ))}
-          </Card>
-        ) : (
-          <EmptyState
-            icon={BookOpen}
-            message={t(groups.length ? 'common.noMatch' : 'setup.subjects.empty')}
-          />
-        )}
-      </QueryView>
-    </View>
+      )}
+      danger={(key) => {
+        const group = byKey.get(key);
+        if (!group?.isActive) return null;
+        return {
+          label: t('setup.manage.makeInactive'),
+          confirmTitle: t('setup.manage.makeInactiveTitle', { name: group.name }),
+          body: t('setup.manage.makeInactiveBody'),
+          confirmLabel: t('setup.manage.makeInactive'),
+          run: async () => {
+            await apply.mutateAsync({
+              originalName: group.name,
+              name: group.name,
+              isActive: false,
+              branchIds: group.branchIds,
+            });
+          },
+        };
+      }}
+    />
   );
 }
 
@@ -177,8 +218,9 @@ function SubjectEditor({
   });
 
   return (
-    <EditorCard
+    <ManageForm
       title={t(group ? 'setup.subjects.edit' : 'setup.subjects.add')}
+      saveLabel={t(group ? 'setup.manage.saveChanges' : 'setup.subjects.add')}
       onSave={() => void onSave()}
       onCancel={onDone}
       saving={apply.isPending}
@@ -218,6 +260,6 @@ function SubjectEditor({
           {t('setup.subjects.batchesNeedOneBranch')}
         </Text>
       ) : null}
-    </EditorCard>
+    </ManageForm>
   );
 }
