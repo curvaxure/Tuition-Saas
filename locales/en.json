@@ -2570,7 +2570,7 @@
     },
     "warn": {
       "export": "The office prepares a copy of everything stored about the student and gives it to you.",
-      "delete": "The account will be deleted. It can be restored for 30 days by asking the office; after that personal details are removed. Fee and mark records stay, as the law requires.",
+      "delete": "It can be restored for 30 days by asking the office; then personal details are removed. Fee and mark records stay, as the law requires.",
       "withdraw_consent": "Withdrawing consent closes the account: the student can no longer use the app."
     },
     "requestedBy": "Parent’s name",
@@ -2578,8 +2578,8 @@
     "send": "Send request",
     "sent": "Request sent. The office will reply.",
     "requests": "Your requests",
-    "noRequests": "No requests yet.",
-    "onlyParent": "A parent or guardian should send these requests."
+    "onlyParent": "A parent or guardian should send these requests.",
+    "fullName": "Full name"
   },
   "saas": {
     "brandName": "[Your brand]",
