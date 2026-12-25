@@ -84,7 +84,7 @@ export function TeacherQuizScreen() {
         >
           {data ? (
             editing ? (
-              <View className="w-full max-w-reading">
+              <View className="w-full">
                 <QuizEditor
                   target={{
                     branchId: data.branchId,

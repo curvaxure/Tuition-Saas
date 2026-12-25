@@ -413,9 +413,12 @@ export function DeleteRow({
   deleteLabel,
   deleting,
   onDelete,
+  divider = true,
 }: {
   title: string;
   sub: string;
+  /** The hairline above the row (off when it is the card's first row). */
+  divider?: boolean;
   question: string;
   keepLabel: string;
   deleteLabel: string;
@@ -426,7 +429,7 @@ export function DeleteRow({
   return (
     <>
       <ListItem
-        divider
+        divider={divider}
         icon={Trash2}
         iconTone="r"
         title={title}

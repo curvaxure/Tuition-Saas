@@ -80,7 +80,7 @@ export function TeacherAssignmentScreen() {
       >
         {data ? (
           editing ? (
-            <View className="w-full max-w-reading">
+            <View className="w-full">
               <AssignmentEditor
                 target={{
                   branchId: data.branchId,
@@ -88,6 +88,8 @@ export function TeacherAssignmentScreen() {
                   subjectId: data.subjectId,
                 }}
                 row={{ ...data, fileName: null, fileSize: null }}
+                batchName={data.batchName}
+                subjectName={data.subjectName}
                 onDone={() => {
                   setEditing(false);
                   void assignment.refetch();

@@ -1942,7 +1942,6 @@
     "myNone": "No pay worked out yet. It appears here once the admin works out a month.",
     "notFinal": "not final yet",
     "notFinalShort": "Not final yet",
-    "paid": "Paid",
     "months": "Months",
     "howTitle": "How it's worked out",
     "soFar": "{{month}} so far",
@@ -4758,5 +4757,50 @@
       "pick": "Pick a quiz to open it",
       "pickHint": "Or add a new one. Every quiz can be opened, changed and deleted."
     }
+  },
+  "teacherForms": {
+    "assignment": "Assignment",
+    "settings": "Settings",
+    "attachFile": "Attach a file",
+    "replaceFile": "Replace the file",
+    "attachHint": "PDF, photo, Word, PowerPoint or Excel, up to 10 MB",
+    "removeFile": "Remove {{name}}",
+    "due": "Due",
+    "dueAt": "At",
+    "marksOutOf": "Marks out of",
+    "giveTo": "Give to",
+    "takeLate": "Take late answers",
+    "late": {
+      "allowed": "Any time",
+      "until": "Until a date"
+    },
+    "tellsBatch": "Posting tells every student in {{batch}}.",
+    "post": "Post",
+    "keep": "Keep",
+    "deleteAssignment": "Delete assignment",
+    "deleteAssignmentSub": "Removes it and the students' answers",
+    "quiz": "Quiz",
+    "closes": "Closes",
+    "closesAt": "At",
+    "questions": "Questions · {{count}}",
+    "questionCap": "Q{{number}} · {{kind}} · {{marks}} marks",
+    "questionCapOne": "Q{{number}} · {{kind}} · 1 mark",
+    "kind": {
+      "mcq": "Multiple choice",
+      "written": "Written"
+    },
+    "editQuestion": "Change question {{number}}",
+    "doneQuestion": "Done",
+    "noPrompt": "Question not written yet",
+    "addMcq": "Multiple choice",
+    "addWritten": "Written",
+    "marksHint": "Multiple choice is marked for you. You mark written answers from the quiz page.",
+    "saveDraft": "Save draft",
+    "publishTo": "Publish to {{batch}}",
+    "publish": "Publish",
+    "published": "Quiz published. {{batch}} has been told.",
+    "summary": "Summary",
+    "questionsLabel": "Questions",
+    "totalMarks": "Total marks"
   }
 }
