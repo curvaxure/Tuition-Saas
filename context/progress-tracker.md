@@ -13,24 +13,14 @@ unit list. Status 2026-12-25:
   centre, and the design pass part 1 (UI kit, app shell, sign-in pages,
   notifications, settings, report a problem). Checks: 540 Jest tests,
   web export, 1,563 pgTAP tests.
-- In progress: design pass part 2 (student, teacher, office and Centre
-  head screens, specs `M6-*.md`), replacing the remaining arbitrary
-  style values in the sign-in screens.
-- M6 student screens (branch `feat/saas-design-student`): all student boards except S-SwitchChild (shell) matched, plus the Doubts page (W-S-Doubts); waiting on the lead's per-screen header hook and side nav Exams/Doubts; spec `context/specs/M6-design-student.md`.
-- Design pass part 2, teacher (branch `feat/saas-design-teacher`): every
-  teacher board redone, including New assignment, New quiz and the note
-  page, plus new Doubts, Assignments and Quizzes pages (nav entries added by the lead); spec `context/specs/M6-design-teacher.md`.
-- Design pass part 2, office staff screens (`feat/saas-design-office`,
-  spec `M6-design-office.md`): people, attendance, timetable, leave,
-  fees, exams, announcements, content, reports, teacher pay, promotion,
-  enquiries (with the details page), problems, audit, setup (with fee
-  plans) and the new Recently deleted page. Open: chapters (no data yet),
-  the Recently deleted nav item (lead), restoring enquiries and notes
-  (backend). npm run check green on the branch.
+- Design pass part 2 merged 2026-12-25 (student, teacher, office staff,
+  Centre head; specs `M6-*.md`), plus the per-screen top bar
+  (`useShellHeader`), chapters per class subject and Recently deleted
+  with restore. Checks: 575 Jest tests, web export, 1,575 pgTAP tests.
 - Hosted database `wyjnxxubeamuoybmcgmf`: see "Hosted database" in
-  saas-plan.md. Groups `batch11` to `batch14` (billing, policies,
-  onboarding, chat, parent) wait for the owner to answer Supabase's
-  confirmation prompts.
+  saas-plan.md. Loaded up to `batch12` (billing, console, policies);
+  `batch13` (onboarding, chat), `batch14` (parent, tenancy guard) and the
+  chapters step wait for the owner to answer Supabase's prompts.
 - Not checked yet, by anyone: the screens at 360, 768 and 1280 px in
   light and dark, and on a device (no browser could run in the build
   sessions).

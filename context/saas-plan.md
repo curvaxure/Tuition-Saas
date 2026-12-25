@@ -138,8 +138,8 @@ feat/saas-build on 2026-12-25:
   export, delete account, choose centre, the Centre head's Teacher view
   (spec `M5-policies-permissions.md`; migrations `2026122413xxxx`).
   MERGED.
-- M6 Design pass: part 1 (UI kit, shell, shared pages) MERGED; part 2
-  (each role's screens, specs `M6-*.md`) in progress.
+- M6 Design pass: part 1 (UI kit, shell, shared pages) and part 2 (each
+  role's screens, specs `M6-*.md`) MERGED.
 - Missing pages list (from review): parent pages, policies screen, staff
   presets, support access, platform team, choose centre / solo tutor
   mode, parent-child PIN switch, bulk import, checkout and cancel, close
