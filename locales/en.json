@@ -1211,19 +1211,22 @@
       "show": "Show",
       "all": "All dues",
       "overdue": "Overdue",
-      "search": "Search students",
       "clearSearch": "Clear search",
       "none": "Nobody owes fees right now.",
-      "pickAll": "Select all {{count}}",
       "total": "Total due: {{amount}}",
-      "remind_one": "Send reminder to {{count}} student",
-      "remind_other": "Send reminder to {{count}} students",
       "overdueDays_one": "Overdue {{count}} day",
       "overdueDays_other": "Overdue {{count}} days",
       "installments_one": "{{count}} installment due",
       "installments_other": "{{count}} installments due",
       "lastPaid": "Last paid {{date}}",
-      "neverPaid": "No payment yet"
+      "neverPaid": "No payment yet",
+      "recordFor": "Record payment for {{name}}",
+      "col": {
+        "student": "Student",
+        "batch": "Batch",
+        "due": "Due",
+        "amount": "Amount"
+      }
     },
     "remind": {
       "title": "Send fee reminder",
@@ -1231,10 +1234,17 @@
       "sentToday": "Already reminded today; skipped.",
       "nothingDue_one": "{{count}} student has nothing due and is left out.",
       "nothingDue_other": "{{count}} students have nothing due and are left out.",
-      "send_one": "Send to {{count}} student",
-      "send_other": "Send to {{count}} students",
+      "send_one": "Send to {{count}} parent",
+      "send_other": "Send to {{count}} parents",
       "sent_one": "Reminder sent to {{count}} student.",
-      "sent_other": "Reminders sent to {{count}} students."
+      "sent_other": "Reminders sent to {{count}} students.",
+      "open": "Send fee reminder",
+      "note": "Reminders go only when you send them. Students never see a due alert on Home.",
+      "who": "Parents to remind · {{count}}",
+      "all": "Tick all",
+      "none": "Untick all",
+      "message": "Message",
+      "pickFirst": "Tick parents to see the message each one gets."
     },
     "payments": {
       "from": "From",
@@ -1365,6 +1375,26 @@
       "saved": "Refund recorded.",
       "total_one": "{{count}} refund · {{amount}}",
       "total_other": "{{count}} refunds · {{amount}}"
+    },
+    "tiles": {
+      "collected": "Collected this month",
+      "payments_one": "{{count}} payment",
+      "payments_other": "{{count}} payments",
+      "overdue": "Overdue",
+      "students_one": "{{count}} student",
+      "students_other": "{{count}} students",
+      "dueNow": "Due now",
+      "refunds": "Refunds this year",
+      "refundCount_one": "{{count}} refund",
+      "refundCount_other": "{{count}} refunds"
+    },
+    "receipt": {
+      "title": "Fee receipt",
+      "date": "Date",
+      "student": "Student",
+      "mode": "Mode",
+      "receivedBy": "Received by",
+      "amount": "Amount"
     }
   },
   "myFees": {
