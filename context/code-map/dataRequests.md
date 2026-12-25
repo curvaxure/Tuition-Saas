@@ -81,29 +81,31 @@ Consent and data requests (SuperAdmin, or an Admin with the Accounts switch for 
 
 ### src/features/dataRequests/MyDataScreen.tsx
 
-[src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) · 192 lines
+[src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) · 195 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
-| `lucide-react-native` | `Download`, `ShieldOff`, `Trash2` |
+| `lucide-react-native` | `Send`, `ShieldCheck` |
 | `react` | `useState` |
 | `react-i18next` | `useTranslation` |
-| `react-native` | `View` |
-| [src/components/editor.tsx](../../src/components/editor.tsx) | `PageBody`, `QueryView` |
+| `react-native` | `Pressable`, `View` |
+| [src/components/editor.tsx](../../src/components/editor.tsx) | `QueryView` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `useSaveError` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `Heading`, `ListItem`, `StatusLabel`, `Text`, `TextField`, `useToast` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `IconTile`, `StatusLabel`, `Text`, `TextField`, `useToast` |
 | [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) | `useSession` |
+| [src/features/student/parts.tsx](../../src/features/student/parts.tsx) | `Eyebrow`, `PageHeader`, `StudentBody` |
+| [src/lib/cn.ts](../../src/lib/cn.ts) | `cn` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `formatDate` |
 | [src/services/dataRequestsApi.ts](../../src/services/dataRequestsApi.ts) (types) | `DataRequestKind` |
 | [src/features/dataRequests/queries.ts](../../src/features/dataRequests/queries.ts) | `useAskDataRequest`, `useDataRequests`, `useStudentConsents` |
 
 **Exports**
 
-#### `MyDataScreen` — component · [line 36](../../src/features/dataRequests/MyDataScreen.tsx#L36)
+#### `MyDataScreen` — component · [line 27](../../src/features/dataRequests/MyDataScreen.tsx#L27)
 
-Student "My data" (the parent acts): the consent on record, requests to the office (copy of the data, delete the account, withdraw consent) and their answers. The office does the work; self-service is Phase 3.
+Student "My data" (canvas S-MyData; the parent acts): the consent on record, the three requests to the office as radio cards (a copy of the data, delete the account, withdraw consent), the parent's name and Send request, then earlier requests and their answers. The office does the work; self-service is Phase 3.
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -135,7 +137,7 @@ Student "My data" (the parent acts): the consent on record, requests to the offi
 - **Returns:** `UseQueryResult<api.DataRequest[], Error>`
 - **Used in** 2 files, 2 places:
   - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [45](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L45)
-  - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [41](../../src/features/dataRequests/MyDataScreen.tsx#L41)
+  - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [33](../../src/features/dataRequests/MyDataScreen.tsx#L33)
 
 #### `useStudentConsents` — hook · [line 16](../../src/features/dataRequests/queries.ts#L16)
 
@@ -146,7 +148,7 @@ Student "My data" (the parent acts): the consent on record, requests to the offi
 - **Returns:** `UseQueryResult<api.ConsentRecord[], Error>`
 - **Used in** 3 files, 3 places:
   - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [144](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L144)
-  - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [40](../../src/features/dataRequests/MyDataScreen.tsx#L40)
+  - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [32](../../src/features/dataRequests/MyDataScreen.tsx#L32)
   - [src/features/parent/ParentDataScreen.tsx](../../src/features/parent/ParentDataScreen.tsx) lines [34](../../src/features/parent/ParentDataScreen.tsx#L34)
 
 #### `useAskDataRequest` — hook · [line 29](../../src/features/dataRequests/queries.ts#L29)
@@ -154,7 +156,7 @@ Student "My data" (the parent acts): the consent on record, requests to the offi
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, { kind: api.DataRequestKind; requestedBy: string; note: string; }, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [142](../../src/features/dataRequests/MyDataScreen.tsx#L142)
+  - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [34](../../src/features/dataRequests/MyDataScreen.tsx#L34)
 
 #### `useLogDataRequest` — hook · [line 34](../../src/features/dataRequests/queries.ts#L34)
 

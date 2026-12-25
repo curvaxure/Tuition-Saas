@@ -345,7 +345,7 @@ Lays tiles out in rows of `columns` (canvas .grid2 / .g3 / .g4).
 |---|---|
 | `react` | `createElement` |
 | `react-native` | `View` |
-| [src/components/SubjectArt.tsx](../../src/components/SubjectArt.tsx) | `subjectGlyph` |
+| [src/components/SubjectArt.tsx](../../src/components/SubjectArt.tsx) | `subjectIcon` |
 | [src/lib/cn.ts](../../src/lib/cn.ts) | `cn` |
 | [src/theme/subjects.ts](../../src/theme/subjects.ts) | `SUBJECT_INK`, `subjectColour` |
 

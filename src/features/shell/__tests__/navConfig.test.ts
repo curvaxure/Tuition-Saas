@@ -36,10 +36,13 @@ describe('navItemsFor', () => {
       'today',
       'timetable',
       'classes',
+      'doubts',
       'chat',
       'me',
     ]);
     expect(labels(overflowItems('teacher', items))).toEqual([
+      'assignments',
+      'quizzes',
       'exams',
       'announcements',
       'leave',

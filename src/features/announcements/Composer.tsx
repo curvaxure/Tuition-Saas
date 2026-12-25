@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 import type { z } from 'zod';
 
+import { ChoiceChips } from '@/components/editor';
 import { FileUploader } from '@/components/files/FileUploader';
 import { FormDateField, FormSelect, FormTextField, useSaveError } from '@/components/formFields';
 import {
@@ -274,20 +275,29 @@ export function AnnouncementComposer({
         </Text>
       ) : null}
     </View>
-  ) : (
-    <Select
-      variant="field"
-      label={t('announcements.batch')}
-      value={batchId}
-      onChange={(value) => {
-        setBatchId(value);
-        setAudienceError(false);
-      }}
-      options={teacherBatches.map((entry) => ({ value: entry.id, label: entry.name }))}
-      placeholder={t('setup.batches.choose')}
-      error={audienceError ? t('announcements.errors.audience') : undefined}
-    />
-  );
+  ) : teacherBatches.length !== 1 ? (
+    // Canvas T-Announcements / W-T-Announce: the teacher's batches as
+    // filter chips under "To".
+    <View className="gap-1.5">
+      <Text variant="label" tone="secondary">
+        {t('announcements.to_short')}
+      </Text>
+      <ChoiceChips
+        label={t('announcements.batch')}
+        options={teacherBatches.map((entry) => ({ value: entry.id, label: entry.name }))}
+        value={batchId}
+        onChange={(value) => {
+          setBatchId(value);
+          setAudienceError(false);
+        }}
+      />
+      {audienceError ? (
+        <Text variant="small" tone="error" accessibilityRole="alert">
+          {t('announcements.errors.audience')}
+        </Text>
+      ) : null}
+    </View>
+  ) : null;
 
   const textFields = (
     <>
@@ -476,7 +486,7 @@ export function AnnouncementComposer({
 
   const body = (
     <Card className="w-full max-w-reading gap-4">
-      {layout === 'page' ? null : <Text variant="bodyStrong">{title}</Text>}
+      {layout === 'page' ? null : <Text variant={admin ? 'bodyStrong' : 'heading'}>{title}</Text>}
       {fields}
       <View className="flex-row flex-wrap justify-end gap-2.5">
         <Button

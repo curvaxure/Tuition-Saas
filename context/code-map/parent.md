@@ -1330,7 +1330,8 @@ The child the parent screens show: the one picked in the switcher, else the firs
 Phones share the receipt's summary as text (canvas P-Receipt "Share").
 
 - **Type:** `"print" \| "share"`
-- **Used in** 1 file, 2 places:
+- **Used in** 2 files, 4 places:
+  - [src/features/fees/StudentReceiptScreen.tsx](../../src/features/fees/StudentReceiptScreen.tsx) lines [135](../../src/features/fees/StudentReceiptScreen.tsx#L135), [137](../../src/features/fees/StudentReceiptScreen.tsx#L137)
   - [src/features/parent/ParentReceiptScreen.tsx](../../src/features/parent/ParentReceiptScreen.tsx) lines [138](../../src/features/parent/ParentReceiptScreen.tsx#L138), [140](../../src/features/parent/ParentReceiptScreen.tsx#L140)
 
 #### `receiptAction` — function · [line 6](../../src/features/parent/receiptAction.ts#L6)
@@ -1340,7 +1341,8 @@ Phones share the receipt's summary as text (canvas P-Receipt "Share").
 | `text` | `string` | yes |  |
 
 - **Returns:** `Promise<void>`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
+  - [src/features/fees/StudentReceiptScreen.tsx](../../src/features/fees/StudentReceiptScreen.tsx) lines [140](../../src/features/fees/StudentReceiptScreen.tsx#L140)
   - [src/features/parent/ParentReceiptScreen.tsx](../../src/features/parent/ParentReceiptScreen.tsx) lines [143](../../src/features/parent/ParentReceiptScreen.tsx#L143)
 
 ### src/features/parent/receiptAction.web.ts

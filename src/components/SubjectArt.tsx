@@ -189,7 +189,7 @@ export function SubjectBadge({ name, muted = false }: { name: string; muted?: bo
   );
 }
 
-/** The subject's first drawing, for small coloured squares drawn elsewhere (office tables). */
-export function subjectGlyph(name: string): LucideIcon {
+/** The subject's main picture (canvas `.subj` tiles draw it on the subject colour). */
+export function subjectIcon(name: string): LucideIcon {
   return ART[subjectKind(name)][0];
 }

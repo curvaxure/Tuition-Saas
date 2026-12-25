@@ -553,7 +553,7 @@ Shows a logo with Upload/Change and Remove. Used for the organisation logo and e
 | `run` | `() => Promise<void>` | yes |  |
 
 - **Used in** 2 files, 2 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [180](../../src/features/announcements/AnnouncementsScreens.tsx#L180)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [170](../../src/features/announcements/AnnouncementsScreens.tsx#L170)
   - [src/features/exams/StaffExams.tsx](../../src/features/exams/StaffExams.tsx) lines [201](../../src/features/exams/StaffExams.tsx#L201)
 
 #### `ManageLabels` — interface · [line 76](../../src/features/setup/manage.tsx#L76)
@@ -623,7 +623,7 @@ Shows a logo with Upload/Change and Remove. Used for the organisation logo and e
 
 - **Returns:** `JSX.Element`
 - **Used in** 11 files, 11 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [90](../../src/features/announcements/AnnouncementsScreens.tsx#L90)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [80](../../src/features/announcements/AnnouncementsScreens.tsx#L80)
   - [src/features/exams/StaffExams.tsx](../../src/features/exams/StaffExams.tsx) lines [137](../../src/features/exams/StaffExams.tsx#L137)
   - [src/features/setup/BatchesSection.tsx](../../src/features/setup/BatchesSection.tsx) lines [67](../../src/features/setup/BatchesSection.tsx#L67)
   - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [32](../../src/features/setup/BranchesScreen.tsx#L32)
@@ -695,7 +695,7 @@ Canvas .top inside a phone screen: back (or close), title and a line under it.
 - **Returns:** `JSX.Element`
 - **Used in** 7 files, 7 places:
   - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [379](../../src/features/accounts/AdminsScreen.tsx#L379)
-  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [461](../../src/features/announcements/Composer.tsx#L461)
+  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [471](../../src/features/announcements/Composer.tsx#L471)
   - [src/features/enquiries/EnquiriesScreen.tsx](../../src/features/enquiries/EnquiriesScreen.tsx) lines [558](../../src/features/enquiries/EnquiriesScreen.tsx#L558)
   - [src/features/enquiries/EnquiryDetail.tsx](../../src/features/enquiries/EnquiryDetail.tsx) lines [373](../../src/features/enquiries/EnquiryDetail.tsx#L373)
   - [src/features/exams/ExamEditor.tsx](../../src/features/exams/ExamEditor.tsx) lines [346](../../src/features/exams/ExamEditor.tsx#L346)
@@ -713,7 +713,7 @@ Canvas .sticky: the action bar at the foot of a phone screen.
 - **Returns:** `JSX.Element`
 - **Used in** 5 files, 7 places:
   - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [398](../../src/features/accounts/AdminsScreen.tsx#L398)
-  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [469](../../src/features/announcements/Composer.tsx#L469), [472](../../src/features/announcements/Composer.tsx#L472)
+  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [479](../../src/features/announcements/Composer.tsx#L479), [482](../../src/features/announcements/Composer.tsx#L482)
   - [src/features/enquiries/EnquiriesScreen.tsx](../../src/features/enquiries/EnquiriesScreen.tsx) lines [571](../../src/features/enquiries/EnquiriesScreen.tsx#L571)
   - [src/features/exams/ExamEditor.tsx](../../src/features/exams/ExamEditor.tsx) lines [364](../../src/features/exams/ExamEditor.tsx#L364), [367](../../src/features/exams/ExamEditor.tsx#L367)
   - [src/features/setup/YearsScreen.tsx](../../src/features/setup/YearsScreen.tsx) lines [395](../../src/features/setup/YearsScreen.tsx#L395)
@@ -793,7 +793,7 @@ The branch a setup page works on: an Admin's own branch; for the SuperAdmin the 
   - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [242](../../src/features/accounts/StudentProfileScreen.tsx#L242)
   - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [49](../../src/features/accounts/StudentsScreen.tsx#L49)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [90](../../src/features/accounts/TeachersScreen.tsx#L90)
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [54](../../src/features/announcements/AnnouncementsScreens.tsx#L54)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [44](../../src/features/announcements/AnnouncementsScreens.tsx#L44)
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [52](../../src/features/attendance/StaffAttendanceScreen.tsx#L52)
   - [src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) lines [60](../../src/features/audit/AuditLogScreen.tsx#L60)
   - [src/features/content/ContentHomeScreen.tsx](../../src/features/content/ContentHomeScreen.tsx) lines [24](../../src/features/content/ContentHomeScreen.tsx#L24)
@@ -872,7 +872,7 @@ The branch a setup page works on: an Admin's own branch; for the SuperAdmin the 
 - **Used in** 4 files, 4 places:
   - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [111](../../src/features/setup/BranchesScreen.tsx#L111)
   - [src/features/setup/RoomsSection.tsx](../../src/features/setup/RoomsSection.tsx) lines [27](../../src/features/setup/RoomsSection.tsx#L27)
-  - [src/features/timetable/LectureChanges.tsx](../../src/features/timetable/LectureChanges.tsx) lines [218](../../src/features/timetable/LectureChanges.tsx#L218)
+  - [src/features/timetable/LectureChanges.tsx](../../src/features/timetable/LectureChanges.tsx) lines [243](../../src/features/timetable/LectureChanges.tsx#L243)
   - [src/features/timetable/LectureEditor.tsx](../../src/features/timetable/LectureEditor.tsx) lines [290](../../src/features/timetable/LectureEditor.tsx#L290)
 
 #### `useClasses` — hook · [line 48](../../src/features/setup/queries.ts#L48)
@@ -885,7 +885,7 @@ Classes of these branches, or of every visible branch ('all').
 
 - **Returns:** `UseQueryResult<setupApi.ClassRow[], Error>`
 - **Used in** 4 files, 4 places:
-  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [119](../../src/features/announcements/Composer.tsx#L119)
+  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [120](../../src/features/announcements/Composer.tsx#L120)
   - [src/features/enquiries/EnquiriesScreen.tsx](../../src/features/enquiries/EnquiriesScreen.tsx) lines [363](../../src/features/enquiries/EnquiriesScreen.tsx#L363)
   - [src/features/setup/BatchesSection.tsx](../../src/features/setup/BatchesSection.tsx) lines [291](../../src/features/setup/BatchesSection.tsx#L291)
   - [src/features/setup/ClassesSection.tsx](../../src/features/setup/ClassesSection.tsx) lines [40](../../src/features/setup/ClassesSection.tsx#L40)
@@ -917,7 +917,7 @@ Classes of these branches, or of every visible branch ('all').
 - **Returns:** `UseQueryResult<setupApi.Batch[], Error>`
 - **Used in** 10 files, 10 places:
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [123](../../src/features/accounts/AdmitStudentScreen.tsx#L123)
-  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [120](../../src/features/announcements/Composer.tsx#L120)
+  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [121](../../src/features/announcements/Composer.tsx#L121)
   - [src/features/content/StaffContentScreen.tsx](../../src/features/content/StaffContentScreen.tsx) lines [34](../../src/features/content/StaffContentScreen.tsx#L34)
   - [src/features/exams/ExamEditor.tsx](../../src/features/exams/ExamEditor.tsx) lines [60](../../src/features/exams/ExamEditor.tsx#L60)
   - [src/features/promotion/PromotionScreen.tsx](../../src/features/promotion/PromotionScreen.tsx) lines [157](../../src/features/promotion/PromotionScreen.tsx#L157)

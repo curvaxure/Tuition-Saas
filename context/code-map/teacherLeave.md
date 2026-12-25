@@ -56,7 +56,7 @@
 - **Parameters:** none
 - **Returns:** `UseQueryResult<api.TeacherLeave[], Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [37](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L37)
+  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [56](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L56)
 
 #### `useTeacherLeavePreview` — hook · [line 22](../../src/features/teacherLeave/queries.ts#L22)
 
@@ -68,21 +68,21 @@
 
 - **Returns:** `UseQueryResult<api.TeacherLeavePreview[], Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [84](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L84)
+  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [163](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L163)
 
 #### `useRequestTeacherLeave` — hook · [line 30](../../src/features/teacherLeave/queries.ts#L30)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<string, Error, api.TeacherLeaveInput, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [75](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L75)
+  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [154](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L154)
 
 #### `useWithdrawTeacherLeave` — hook · [line 38](../../src/features/teacherLeave/queries.ts#L38)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, string, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [169](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L169)
+  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [296](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L296)
 
 #### `useTeacherLeaves` — hook · [line 46](../../src/features/teacherLeave/queries.ts#L46)
 
@@ -181,32 +181,34 @@ Office leave requests → Teachers (canvas A-TeacherLeave, W-A-TeacherLeave): te
 
 ### src/features/teacherLeave/TeacherLeaveScreen.tsx
 
-[src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) · 230 lines
+[src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) · 369 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
 | `@hookform/resolvers/zod` | `zodResolver` |
-| `lucide-react-native` | `CalendarOff`, `Send` |
+| `lucide-react-native` | `CalendarOff`, `Plus`, `Send` |
 | `react` | `useState` |
 | `react-hook-form` | `useForm`, `useWatch` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `View` |
-| [src/components/editor.tsx](../../src/components/editor.tsx) | `EditorCard`, `PageBody`, `QueryView`, `SectionHeader` |
+| [src/components/editor.tsx](../../src/components/editor.tsx) | `QueryView` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `FormDateField`, `FormTextField`, `useSaveError` |
 | [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `EmptyState`, `Text`, `useToast` |
 | [src/features/leave/schema.ts](../../src/features/leave/schema.ts) | `isRequestableRange`, `leaveSchema`, `LeaveForm` |
 | [src/features/leave/status.tsx](../../src/features/leave/status.tsx) | `LeaveStatusLabel` |
+| [src/features/teacher/parts.tsx](../../src/features/teacher/parts.tsx) | `BackRow`, `Eyebrow`, `Fab`, `PanelCard`, `SubjectSquare`, `TeacherPage`, `TwoColumns`, `useWide` |
+| [src/lib/cn.ts](../../src/lib/cn.ts) | `cn` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `addDays`, `formatDateRange`, `formatDayShort`, `formatIstTime`, `istDate`, `todayIst` |
 | [src/services/teacherLeaveApi.ts](../../src/services/teacherLeaveApi.ts) (types) | `TeacherLeave` |
 | [src/features/teacherLeave/queries.ts](../../src/features/teacherLeave/queries.ts) | `useMyTeacherLeave`, `useRequestTeacherLeave`, `useTeacherLeavePreview`, `useWithdrawTeacherLeave` |
 
 **Exports**
 
-#### `TeacherLeaveScreen` — component · [line 35](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L35)
+#### `TeacherLeaveScreen` — component · [line 53](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L53)
 
-Teacher: their leave. Ask for days off (the lectures it covers show before sending), see the decision, withdraw while it waits. The Admin picks substitutes after approving.
+Teacher: their leave (canvas T-Leave, T-LeaveNew, W-T-Leave). The days taken this year on a yellow card, the requests as cards (web: "My requests" rows beside the form), and Ask for leave: phones open the form on its own page from the yellow button at the foot; the web keeps it open in the main column. The lectures the days cover show before sending; a waiting request can be withdrawn.
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`

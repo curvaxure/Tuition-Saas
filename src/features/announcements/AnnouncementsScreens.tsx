@@ -1,30 +1,23 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useLocalSearchParams } from 'expo-router';
-import { Check, Megaphone, Pencil, Plus, X } from 'lucide-react-native';
+import { Check, Megaphone, Pencil, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { ChoiceChips, PageBody, QueryView } from '@/components/editor';
+import { PageBody, QueryView } from '@/components/editor';
 import { FormTextField, useSaveError } from '@/components/formFields';
 import { FileViewer } from '@/components/files/FileViewer';
-import { Button, EmptyState, Heading, Segmented, Text, useToast } from '@/components/ui';
+import { Button, Card, Heading, ListItem, Segmented, Text, useToast } from '@/components/ui';
 import { ManagePage, type ManageDanger } from '@/features/setup/manage';
 import { useWorkingBranch } from '@/features/setup/parts';
-import { formatMoment } from '@/lib/dates';
+import { Eyebrow, PanelCard, TeacherPage, TwoColumns, useWide } from '@/features/teacher/parts';
+import { formatDate, formatMoment, istDate } from '@/lib/dates';
 import type { Announcement } from '@/services/announcementsApi';
 
 import { AnnouncementComposer } from './Composer';
-import {
-  AnnouncementCard,
-  AnnouncementFeed,
-  matchesAnnouncement,
-  PostFilters,
-  useAudienceText,
-  useMyId,
-  type PostStatusFilter,
-} from './parts';
+import { AnnouncementFeed, AnnouncementStatusLabel, useAudienceText, useMyId } from './parts';
 import {
   useAnnouncements,
   useAnnouncementsRealtime,
@@ -32,9 +25,6 @@ import {
   useDeleteAnnouncement,
 } from './queries';
 import { rejectSchema, type RejectForm } from './schema';
-
-/** What the composer is open for: a new post, a saved one, or nothing. */
-type Editing = { item: Announcement | null } | null;
 
 // ---- Admin ------------------------------------------------------------
 
@@ -287,110 +277,187 @@ function ApprovalActions({ row, onEdit }: { row: Announcement; onEdit: () => voi
 
 // ---- Teacher ----------------------------------------------------------
 
-type TeacherTab = 'feed' | 'mine';
-
 /**
- * Teacher Announcements: the feed (posts to them), and their own posts
- * for their batches with where each one stands. A post waits for an
- * Admin before students see it.
+ * Teacher Announcements (canvas T-Announcements, W-T-Announce): the
+ * composer is always open at the top (title, message, the batch chips,
+ * Send for approval); the teacher's own posts follow with their status
+ * and the office's reason when one was sent back. Published posts from
+ * the centre stay below them ("From your centre").
  */
 export function TeacherAnnouncementsScreen() {
   const { t } = useTranslation();
+  const wide = useWide();
   const me = useMyId();
-  const [tab, setTab] = useState<TeacherTab>('feed');
-  const [editing, setEditing] = useState<Editing>(null);
-  const [query, setQuery] = useState('');
-  const [status, setStatus] = useState<PostStatusFilter>('all');
+  const [editing, setEditing] = useState<Announcement | null>(null);
+  // A fresh composer after each send or cancel.
+  const [round, setRound] = useState(0);
   const list = useAnnouncements(null, null);
   useAnnouncementsRealtime();
   const all = list.data ?? [];
   const feed = all.filter((row) => row.status === 'published' && row.authorId !== me);
-  const allMine = all.filter((row) => row.authorId === me);
-  const mine = allMine.filter(
-    (row) => (status === 'all' || row.status === status) && matchesAnnouncement(row, query),
+  const mine = all.filter((row) => row.authorId === me);
+
+  const composer = (
+    <AnnouncementComposer
+      key={editing?.id ?? `new-${round}`}
+      mode="teacher"
+      item={editing}
+      branchId={null}
+      onDone={() => {
+        setEditing(null);
+        setRound((value) => value + 1);
+      }}
+    />
+  );
+  const posts =
+    mine.length === 0 ? (
+      <Card>
+        <Text variant="small" tone="muted">
+          {t('announcements.noneMine')}
+        </Text>
+      </Card>
+    ) : wide ? (
+      <PanelCard title={t('announcements.teacher.sent')}>
+        {mine.map((row) => (
+          <SentRow
+            key={row.id}
+            row={row}
+            onEdit={row.canEdit ? () => setEditing(row) : undefined}
+          />
+        ))}
+      </PanelCard>
+    ) : (
+      mine.map((row) => (
+        <PostCard key={row.id} row={row} onEdit={row.canEdit ? () => setEditing(row) : undefined} />
+      ))
+    );
+  const fromCentre = (
+    <>
+      <Eyebrow title={t('announcements.teacher.fromCentre')} />
+      <AnnouncementFeed
+        rows={feed}
+        pending={list.isPending}
+        error={list.isError}
+        onRetry={() => void list.refetch()}
+        showAudience
+      />
+    </>
   );
 
   return (
-    <PageBody>
-      <View className="flex-row flex-wrap items-center justify-between gap-3">
-        <Heading variant="title">{t('announcements.title_staff')}</Heading>
-        {editing ? null : (
-          <Button
-            label={t('announcements.write')}
-            icon={Plus}
-            onPress={() => {
-              setTab('mine');
-              setEditing({ item: null });
-            }}
+    <TeacherPage>
+      {wide ? (
+        <>
+          <Text variant="small" tone="muted" className="font-medium">
+            {t('announcements.teacher.approvalNote')}
+          </Text>
+          <TwoColumns
+            main={
+              <>
+                {composer}
+                {fromCentre}
+              </>
+            }
+            side={
+              <QueryView
+                pending={list.isPending}
+                error={list.isError}
+                onRetry={() => void list.refetch()}
+              >
+                {posts}
+              </QueryView>
+            }
           />
-        )}
-      </View>
-      {editing ? (
-        <AnnouncementComposer
-          key={editing.item?.id ?? 'new'}
-          mode="teacher"
-          item={editing.item}
-          branchId={null}
-          onDone={() => setEditing(null)}
-        />
-      ) : null}
-      <ChoiceChips
-        label={t('announcements.show')}
-        oneLine
-        options={[
-          { value: 'feed' as const, label: t('announcements.tabs.feed') },
-          { value: 'mine' as const, label: t('announcements.tabs.mine') },
-        ]}
-        value={tab}
-        onChange={setTab}
-      />
-      {tab === 'feed' ? (
-        <AnnouncementFeed
-          rows={feed}
-          pending={list.isPending}
-          error={list.isError}
-          onRetry={() => void list.refetch()}
-          showAudience
-        />
+        </>
       ) : (
-        <QueryView
-          pending={list.isPending}
-          error={list.isError}
-          onRetry={() => void list.refetch()}
-        >
-          {allMine.length > 1 ? (
-            <PostFilters query={query} onQuery={setQuery} status={status} onStatus={setStatus} />
-          ) : null}
-          {mine.length === 0 ? (
-            <EmptyState
-              icon={Megaphone}
-              message={t(allMine.length ? 'common.noMatch' : 'announcements.noneMine')}
-            />
-          ) : (
-            <View className="gap-4">
-              {mine.map((row) => (
-                <AnnouncementCard key={row.id} row={row} showStatus>
-                  {row.canEdit ? (
-                    <View className="flex-row">
-                      <Button
-                        label={
-                          row.status === 'rejected'
-                            ? t('announcements.fixAndSend')
-                            : t('announcements.change')
-                        }
-                        icon={Pencil}
-                        variant="secondary"
-                        onPress={() => setEditing({ item: row })}
-                      />
-                    </View>
-                  ) : null}
-                </AnnouncementCard>
-              ))}
-            </View>
-          )}
-        </QueryView>
+        <>
+          {composer}
+          <Eyebrow title={t('announcements.teacher.yourPosts')} />
+          <QueryView
+            pending={list.isPending}
+            error={list.isError}
+            onRetry={() => void list.refetch()}
+          >
+            {posts}
+          </QueryView>
+          {fromCentre}
+        </>
       )}
-    </PageBody>
+    </TeacherPage>
+  );
+}
+
+/** "9A Maths · 13 Dec": where a post went and when. */
+function usePostLine(): (row: Announcement) => string {
+  const audience = useAudienceText();
+  return (row) =>
+    `${audience(row).split(' · ')[0] ?? ''} · ${formatDate(istDate(row.publishedAt ?? row.createdAt))}`;
+}
+
+/** Phone: one post as a card (canvas T-Announcements .card). */
+function PostCard({ row, onEdit }: { row: Announcement; onEdit?: () => void }) {
+  const { t } = useTranslation();
+  const line = usePostLine();
+  return (
+    <Card className="gap-1">
+      <View className="flex-row items-center justify-between gap-2">
+        <Text variant="bodyStrong" className="min-w-0 flex-1 font-bold" numberOfLines={2}>
+          {row.title}
+        </Text>
+        <AnnouncementStatusLabel row={row} />
+      </View>
+      <Text variant="small" tone="muted">
+        {line(row)}
+      </Text>
+      {row.status === 'rejected' && row.rejectReason ? (
+        <Text variant="small" tone="secondary">
+          {t('announcements.teacher.officeSaid', { reason: row.rejectReason })}
+        </Text>
+      ) : null}
+      {onEdit ? (
+        <View className="mt-2 flex-row">
+          <Button
+            label={
+              row.status === 'rejected' ? t('announcements.fixAndSend') : t('announcements.change')
+            }
+            icon={Pencil}
+            variant="secondary"
+            size="sm"
+            onPress={onEdit}
+          />
+        </View>
+      ) : null}
+    </Card>
+  );
+}
+
+/** Web: one post as a row of the Sent card (canvas W-T-Announce .row). */
+function SentRow({ row, onEdit }: { row: Announcement; onEdit?: () => void }) {
+  const { t } = useTranslation();
+  const line = usePostLine();
+  return (
+    <View className="border-t border-default">
+      <ListItem
+        icon={Megaphone}
+        iconTone="y"
+        title={row.title}
+        subtitle={line(row)}
+        right={<AnnouncementStatusLabel row={row} />}
+        onPress={onEdit}
+        accessibilityHint={
+          onEdit
+            ? row.status === 'rejected'
+              ? t('announcements.fixAndSend')
+              : t('announcements.change')
+            : undefined
+        }
+      />
+      {row.status === 'rejected' && row.rejectReason ? (
+        <Text variant="small" tone="secondary" className="px-4 pb-3">
+          {t('announcements.teacher.officeSaid', { reason: row.rejectReason })}
+        </Text>
+      ) : null}
+    </View>
   );
 }
 

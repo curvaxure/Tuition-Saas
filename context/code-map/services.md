@@ -911,13 +911,13 @@ Adds an account, replacing an older entry for the same person.
 
 - **Type:** `AudienceRole`
 - **Used in** 1 file, 1 place:
-  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [109](../../src/features/announcements/Composer.tsx#L109)
+  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [110](../../src/features/announcements/Composer.tsx#L110)
 
 #### `AnnouncementAction` — type · [line 18](../../src/services/announcementsApi.ts#L18)
 
 - **Type:** `AnnouncementAction`
 - **Used in** 1 file, 2 places:
-  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [168](../../src/features/announcements/Composer.tsx#L168), [203](../../src/features/announcements/Composer.tsx#L203)
+  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [169](../../src/features/announcements/Composer.tsx#L169), [204](../../src/features/announcements/Composer.tsx#L204)
 
 #### `Announcement` — interface · [line 20](../../src/services/announcementsApi.ts#L20)
 
@@ -946,10 +946,13 @@ Adds an account, replacing an older entry for the same person.
 | `canEdit` | `boolean` | yes |  |
 | `canDecide` | `boolean` | yes |  |
 
-- **Used in** 3 files, 11 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [37](../../src/features/announcements/AnnouncementsScreens.tsx#L37), [43](../../src/features/announcements/AnnouncementsScreens.tsx#L43), [82](../../src/features/announcements/AnnouncementsScreens.tsx#L82), [201](../../src/features/announcements/AnnouncementsScreens.tsx#L201)
-  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [46](../../src/features/announcements/Composer.tsx#L46), [87](../../src/features/announcements/Composer.tsx#L87)
+- **Used in** 6 files, 19 places:
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [33](../../src/features/announcements/AnnouncementsScreens.tsx#L33), [72](../../src/features/announcements/AnnouncementsScreens.tsx#L72), [191](../../src/features/announcements/AnnouncementsScreens.tsx#L191), [291](../../src/features/announcements/AnnouncementsScreens.tsx#L291), [391](../../src/features/announcements/AnnouncementsScreens.tsx#L391), [398](../../src/features/announcements/AnnouncementsScreens.tsx#L398), [435](../../src/features/announcements/AnnouncementsScreens.tsx#L435)
+  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [47](../../src/features/announcements/Composer.tsx#L47), [88](../../src/features/announcements/Composer.tsx#L88)
+  - [src/features/announcements/StudentUpdatesScreen.tsx](../../src/features/announcements/StudentUpdatesScreen.tsx) lines [62](../../src/features/announcements/StudentUpdatesScreen.tsx#L62)
   - [src/features/announcements/parts.tsx](../../src/features/announcements/parts.tsx) lines [23](../../src/features/announcements/parts.tsx#L23), [36](../../src/features/announcements/parts.tsx#L36), [66](../../src/features/announcements/parts.tsx#L66), [121](../../src/features/announcements/parts.tsx#L121), [178](../../src/features/announcements/parts.tsx#L178)
+  - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [288](../../src/features/home/StudentHomeScreen.tsx#L288)
+  - [src/features/student/updates.ts](../../src/features/student/updates.ts) lines [14](../../src/features/student/updates.ts#L14), [29](../../src/features/student/updates.ts#L29), [36](../../src/features/student/updates.ts#L36)
 
 #### `listAnnouncements` — function · [line 51](../../src/services/announcementsApi.ts#L51)
 
@@ -974,7 +977,7 @@ Posts the caller can read, newest first. Students and teachers get published pos
 | `role` | `AudienceRole` | yes |  |
 
 - **Used in** 2 files, 3 places:
-  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [140](../../src/features/announcements/Composer.tsx#L140)
+  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [141](../../src/features/announcements/Composer.tsx#L141)
   - [src/features/announcements/queries.ts](../../src/features/announcements/queries.ts) lines [11](../../src/features/announcements/queries.ts#L11), [35](../../src/features/announcements/queries.ts#L35)
 
 #### `audienceCount` — function · [line 95](../../src/services/announcementsApi.ts#L95)
@@ -1094,7 +1097,7 @@ An Admin approves a waiting post (it goes out now) or rejects it with a reason.
   - [src/features/chat/NewGroupScreen.tsx](../../src/features/chat/NewGroupScreen.tsx) lines [38](../../src/features/chat/NewGroupScreen.tsx#L38)
   - [src/features/chat/routes.ts](../../src/features/chat/routes.ts) lines [4](../../src/features/chat/routes.ts#L4)
   - [src/features/shell/ScopePickers.tsx](../../src/features/shell/ScopePickers.tsx) lines [28](../../src/features/shell/ScopePickers.tsx#L28)
-  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [262](../../src/features/shell/navConfig.ts#L262), [291](../../src/features/shell/navConfig.ts#L291), [360](../../src/features/shell/navConfig.ts#L360), [453](../../src/features/shell/navConfig.ts#L453), [463](../../src/features/shell/navConfig.ts#L463), [483](../../src/features/shell/navConfig.ts#L483), [488](../../src/features/shell/navConfig.ts#L488), [493](../../src/features/shell/navConfig.ts#L493)
+  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [272](../../src/features/shell/navConfig.ts#L272), [300](../../src/features/shell/navConfig.ts#L300), [369](../../src/features/shell/navConfig.ts#L369), [462](../../src/features/shell/navConfig.ts#L462), [472](../../src/features/shell/navConfig.ts#L472), [492](../../src/features/shell/navConfig.ts#L492), [497](../../src/features/shell/navConfig.ts#L497), [502](../../src/features/shell/navConfig.ts#L502)
   - [src/features/shell/useNavKeep.ts](../../src/features/shell/useNavKeep.ts) lines [13](../../src/features/shell/useNavKeep.ts#L13)
   - [src/services/chatApi.ts](../../src/services/chatApi.ts) lines [14](../../src/services/chatApi.ts#L14)
   - [src/services/profileApi.ts](../../src/services/profileApi.ts) lines [28](../../src/services/profileApi.ts#L28), [60](../../src/services/profileApi.ts#L60)
@@ -1114,7 +1117,7 @@ The company's own team (platform owner console, SaaS M2).
   - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [74](../../src/features/platform/PlatformShell.tsx#L74)
   - [src/features/platform/RequirePlatformRole.tsx](../../src/features/platform/RequirePlatformRole.tsx) lines [12](../../src/features/platform/RequirePlatformRole.tsx#L12), [22](../../src/features/platform/RequirePlatformRole.tsx#L22)
   - [src/features/platform/TeamScreen.tsx](../../src/features/platform/TeamScreen.tsx) lines [115](../../src/features/platform/TeamScreen.tsx#L115), [148](../../src/features/platform/TeamScreen.tsx#L148)
-  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [128](../../src/features/shell/navConfig.ts#L128), [418](../../src/features/shell/navConfig.ts#L418)
+  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [134](../../src/features/shell/navConfig.ts#L134), [427](../../src/features/shell/navConfig.ts#L427)
   - [src/services/platformApi.ts](../../src/services/platformApi.ts) lines [474](../../src/services/platformApi.ts#L474), [481](../../src/services/platformApi.ts#L481)
 
 #### `MyProfile` — interface · [line 25](../../src/services/api.ts#L25)
@@ -1145,7 +1148,7 @@ The company's own team (platform owner console, SaaS M2).
 
 - **Type:** `"enquiries" \| "announcements" \| "teacher_pay" \| "reports" \| "fees" \| "accounts" \| "academics"`
 - **Used in** 3 files, 8 places:
-  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [121](../../src/features/shell/navConfig.ts#L121), [454](../../src/features/shell/navConfig.ts#L454), [463](../../src/features/shell/navConfig.ts#L463)
+  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [127](../../src/features/shell/navConfig.ts#L127), [463](../../src/features/shell/navConfig.ts#L463), [472](../../src/features/shell/navConfig.ts#L472)
   - [src/services/accountsApi.ts](../../src/services/accountsApi.ts) lines [24](../../src/services/accountsApi.ts#L24), [148](../../src/services/accountsApi.ts#L148), [177](../../src/services/accountsApi.ts#L177)
   - [src/services/profileApi.ts](../../src/services/profileApi.ts) lines [44](../../src/services/profileApi.ts#L44), [86](../../src/services/profileApi.ts#L86)
 
@@ -1205,7 +1208,7 @@ Branches the user may see (RLS): all for a SuperAdmin, their own for staff.
 | `isCurrent` | `boolean` | yes |  |
 
 - **Used in** 10 files, 23 places:
-  - [src/features/attendance/MyAttendanceScreen.tsx](../../src/features/attendance/MyAttendanceScreen.tsx) lines [32](../../src/features/attendance/MyAttendanceScreen.tsx#L32)
+  - [src/features/attendance/MyAttendanceScreen.tsx](../../src/features/attendance/MyAttendanceScreen.tsx) lines [39](../../src/features/attendance/MyAttendanceScreen.tsx#L39)
   - [src/features/promotion/PromotionScreen.tsx](../../src/features/promotion/PromotionScreen.tsx) lines [151](../../src/features/promotion/PromotionScreen.tsx#L151), [152](../../src/features/promotion/PromotionScreen.tsx#L152)
   - [src/features/setup/BatchesSection.tsx](../../src/features/setup/BatchesSection.tsx) lines [45](../../src/features/setup/BatchesSection.tsx#L45), [187](../../src/features/setup/BatchesSection.tsx#L187), [283](../../src/features/setup/BatchesSection.tsx#L283)
   - [src/features/setup/HolidaysSection.tsx](../../src/features/setup/HolidaysSection.tsx) lines [63](../../src/features/setup/HolidaysSection.tsx#L63), [169](../../src/features/setup/HolidaysSection.tsx#L169)
@@ -1347,8 +1350,10 @@ Records the parent's in-app consent; the server sets the time, student and metho
 | `mySubmittedAt` | `string \| null` | yes | Student only: their answer. |
 | `myMarks` | `number \| null` | yes |  |
 
-- **Used in** 1 file, 7 places:
+- **Used in** 3 files, 10 places:
   - [src/features/assignments/AssignmentsTab.tsx](../../src/features/assignments/AssignmentsTab.tsx) lines [56](../../src/features/assignments/AssignmentsTab.tsx#L56), [62](../../src/features/assignments/AssignmentsTab.tsx#L62), [74](../../src/features/assignments/AssignmentsTab.tsx#L74), [113](../../src/features/assignments/AssignmentsTab.tsx#L113), [118](../../src/features/assignments/AssignmentsTab.tsx#L118), [225](../../src/features/assignments/AssignmentsTab.tsx#L225), [239](../../src/features/assignments/AssignmentsTab.tsx#L239)
+  - [src/features/content/studentRows.tsx](../../src/features/content/studentRows.tsx) lines [172](../../src/features/content/studentRows.tsx#L172)
+  - [src/features/teacher/queries.ts](../../src/features/teacher/queries.ts) lines [88](../../src/features/teacher/queries.ts#L88), [143](../../src/features/teacher/queries.ts#L143)
 
 #### `AssignmentDetail` — interface · [line 40](../../src/services/assignmentsApi.ts#L40)
 
@@ -1371,8 +1376,11 @@ Records the parent's in-app consent; the server sets the time, student and metho
 | `canEdit` | `boolean` | yes |  |
 | `canGrade` | `boolean` | yes |  |
 
-- **Used in** 1 file, 4 places:
+- **Used in** 4 files, 9 places:
   - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [117](../../src/features/assignments/AssignmentScreen.tsx#L117), [191](../../src/features/assignments/AssignmentScreen.tsx#L191), [355](../../src/features/assignments/AssignmentScreen.tsx#L355), [473](../../src/features/assignments/AssignmentScreen.tsx#L473)
+  - [src/features/assignments/StudentAnswer.tsx](../../src/features/assignments/StudentAnswer.tsx) lines [50](../../src/features/assignments/StudentAnswer.tsx#L50), [140](../../src/features/assignments/StudentAnswer.tsx#L140)
+  - [src/features/assignments/StudentAssignmentScreen.tsx](../../src/features/assignments/StudentAssignmentScreen.tsx) lines [46](../../src/features/assignments/StudentAssignmentScreen.tsx#L46)
+  - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [119](../../src/features/assignments/TeacherAssignmentScreen.tsx#L119), [367](../../src/features/assignments/TeacherAssignmentScreen.tsx#L367)
 
 #### `AnswerFile` — interface · [line 59](../../src/services/assignmentsApi.ts#L59)
 
@@ -1383,8 +1391,10 @@ Records the parent's in-app consent; the server sets the time, student and metho
 | `mime` | `"application/pdf" \| "image/jpeg" \| "image/png" \| "image/webp" \| "application/msword" \| "application/vnd.openxmlformats-officedocument.wordprocessingml.document…` | yes |  |
 | `size` | `number` | yes |  |
 
-- **Used in** 1 file, 2 places:
+- **Used in** 3 files, 4 places:
   - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [154](../../src/features/assignments/AssignmentScreen.tsx#L154), [474](../../src/features/assignments/AssignmentScreen.tsx#L474)
+  - [src/features/assignments/StudentAnswer.tsx](../../src/features/assignments/StudentAnswer.tsx) lines [141](../../src/features/assignments/StudentAnswer.tsx#L141)
+  - [src/features/assignments/studentAnswerParts.tsx](../../src/features/assignments/studentAnswerParts.tsx) lines [16](../../src/features/assignments/studentAnswerParts.tsx#L16)
 
 #### `QueueRow` — interface · [line 66](../../src/services/assignmentsApi.ts#L66)
 
@@ -1402,8 +1412,10 @@ Records the parent's in-app consent; the server sets the time, student and metho
 | `gradedAt` | `string \| null` | yes |  |
 | `files` | `AnswerFile[]` | yes |  |
 
-- **Used in** 1 file, 2 places:
+- **Used in** 3 files, 5 places:
   - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [173](../../src/features/assignments/AssignmentScreen.tsx#L173), [261](../../src/features/assignments/AssignmentScreen.tsx#L261)
+  - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [40](../../src/features/assignments/TeacherAssignmentScreen.tsx#L40), [308](../../src/features/assignments/TeacherAssignmentScreen.tsx#L308)
+  - [src/features/assignments/TeacherGradePanel.tsx](../../src/features/assignments/TeacherGradePanel.tsx) lines [37](../../src/features/assignments/TeacherGradePanel.tsx#L37)
 
 #### `MySubmission` — interface · [line 80](../../src/services/assignmentsApi.ts#L80)
 
@@ -1430,7 +1442,8 @@ Records the parent's in-app consent; the server sets the time, student and metho
 | `subjectName` | `string` | yes |  |
 | `waiting` | `number` | yes |  |
 
-- **Used in:** nowhere else (local, tests only, or used by the framework).
+- **Used in** 1 file, 1 place:
+  - [src/features/assignments/ToGradeCard.tsx](../../src/features/assignments/ToGradeCard.tsx) lines [53](../../src/features/assignments/ToGradeCard.tsx#L53)
 
 #### `listAssignments` — function · [line 105](../../src/services/assignmentsApi.ts#L105)
 
@@ -1440,8 +1453,9 @@ Records the parent's in-app consent; the server sets the time, student and metho
 | `subjectId` | `string` | yes |  |
 
 - **Returns:** `Promise<AssignmentRow[]>`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
   - [src/features/assignments/queries.ts](../../src/features/assignments/queries.ts) lines [21](../../src/features/assignments/queries.ts#L21)
+  - [src/features/teacher/queries.ts](../../src/features/teacher/queries.ts) lines [146](../../src/features/teacher/queries.ts#L146)
 
 #### `getAssignment` — function · [line 136](../../src/services/assignmentsApi.ts#L136)
 
@@ -1598,7 +1612,8 @@ The student's draft of an assignment after Undo turn in, if any.
 | `dueAt` | `string` | yes |  |
 | `closesAt` | `string \| null` | yes |  |
 
-- **Used in:** nowhere else (local, tests only, or used by the framework).
+- **Used in** 1 file, 1 place:
+  - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [46](../../src/features/home/StudentHomeScreen.tsx#L46)
 
 #### `listDueWork` — function · [line 313](../../src/services/assignmentsApi.ts#L313)
 
@@ -1726,9 +1741,10 @@ Saves the whole sheet (everyone not absent or late is present). Safe to repeat.
 | `absent` | `number` | yes |  |
 | `onLeave` | `number` | yes | Students on the sheet with approved leave that day. |
 
-- **Used in** 3 files, 11 places:
+- **Used in** 4 files, 18 places:
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [40](../../src/features/attendance/StaffAttendanceScreen.tsx#L40), [67](../../src/features/attendance/StaffAttendanceScreen.tsx#L67), [198](../../src/features/attendance/StaffAttendanceScreen.tsx#L198), [207](../../src/features/attendance/StaffAttendanceScreen.tsx#L207), [209](../../src/features/attendance/StaffAttendanceScreen.tsx#L209), [213](../../src/features/attendance/StaffAttendanceScreen.tsx#L213), [261](../../src/features/attendance/StaffAttendanceScreen.tsx#L261), [264](../../src/features/attendance/StaffAttendanceScreen.tsx#L264), [350](../../src/features/attendance/StaffAttendanceScreen.tsx#L350)
-  - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [135](../../src/features/attendance/TeacherTodayScreen.tsx#L135)
+  - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [339](../../src/features/attendance/TeacherTodayScreen.tsx#L339)
+  - [src/features/attendance/TodayLectures.tsx](../../src/features/attendance/TodayLectures.tsx) lines [25](../../src/features/attendance/TodayLectures.tsx#L25), [35](../../src/features/attendance/TodayLectures.tsx#L35), [43](../../src/features/attendance/TodayLectures.tsx#L43), [82](../../src/features/attendance/TodayLectures.tsx#L82), [109](../../src/features/attendance/TodayLectures.tsx#L109), [185](../../src/features/attendance/TodayLectures.tsx#L185), [235](../../src/features/attendance/TodayLectures.tsx#L235)
   - [src/features/dashboard/TodayLectures.tsx](../../src/features/dashboard/TodayLectures.tsx) lines [24](../../src/features/dashboard/TodayLectures.tsx#L24)
 
 #### `BoardFilter` — interface · [line 78](../../src/services/attendanceApi.ts#L78)
@@ -1765,7 +1781,7 @@ One day's lectures (IST date) with attendance counts.
 | `status` | `AttendanceStatus \| null` | yes | Null: the lecture is not marked yet. |
 
 - **Used in** 2 files, 3 places:
-  - [src/features/attendance/MyAttendanceScreen.tsx](../../src/features/attendance/MyAttendanceScreen.tsx) lines [45](../../src/features/attendance/MyAttendanceScreen.tsx#L45)
+  - [src/features/attendance/MyAttendanceScreen.tsx](../../src/features/attendance/MyAttendanceScreen.tsx) lines [52](../../src/features/attendance/MyAttendanceScreen.tsx#L52)
   - [src/features/parent/logic.ts](../../src/features/parent/logic.ts) lines [51](../../src/features/parent/logic.ts#L51), [91](../../src/features/parent/logic.ts#L91)
 
 #### `listStudentAttendance` — function · [line 122](../../src/services/attendanceApi.ts#L122)
@@ -3091,8 +3107,12 @@ A batch and subject the caller sees content for.
 | `lastPostedAt` | `string \| null` | yes |  |
 | `canPost` | `boolean` | yes |  |
 
-- **Used in** 2 files, 6 places:
+- **Used in** 6 files, 19 places:
   - [src/features/content/StaffContentScreen.tsx](../../src/features/content/StaffContentScreen.tsx) lines [27](../../src/features/content/StaffContentScreen.tsx#L27), [59](../../src/features/content/StaffContentScreen.tsx#L59), [69](../../src/features/content/StaffContentScreen.tsx#L69), [213](../../src/features/content/StaffContentScreen.tsx#L213)
+  - [src/features/content/StudentClassroomScreen.tsx](../../src/features/content/StudentClassroomScreen.tsx) lines [35](../../src/features/content/StudentClassroomScreen.tsx#L35), [64](../../src/features/content/StudentClassroomScreen.tsx#L64), [166](../../src/features/content/StudentClassroomScreen.tsx#L166)
+  - [src/features/content/StudentSubjectContent.tsx](../../src/features/content/StudentSubjectContent.tsx) lines [29](../../src/features/content/StudentSubjectContent.tsx#L29), [47](../../src/features/content/StudentSubjectContent.tsx#L47)
+  - [src/features/content/TeacherClassesScreen.tsx](../../src/features/content/TeacherClassesScreen.tsx) lines [20](../../src/features/content/TeacherClassesScreen.tsx#L20), [40](../../src/features/content/TeacherClassesScreen.tsx#L40), [44](../../src/features/content/TeacherClassesScreen.tsx#L44), [144](../../src/features/content/TeacherClassesScreen.tsx#L144), [207](../../src/features/content/TeacherClassesScreen.tsx#L207)
+  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [58](../../src/features/content/TeacherSubjectBody.tsx#L58), [65](../../src/features/content/TeacherSubjectBody.tsx#L65), [256](../../src/features/content/TeacherSubjectBody.tsx#L256)
   - [src/features/content/parts.tsx](../../src/features/content/parts.tsx) lines [63](../../src/features/content/parts.tsx#L63), [65](../../src/features/content/parts.tsx#L65)
 
 #### `ContentItem` — interface · [line 38](../../src/services/contentApi.ts#L38)
@@ -3115,9 +3135,11 @@ A batch and subject the caller sees content for.
 | `updatedAt` | `string` | yes |  |
 | `canEdit` | `boolean` | yes |  |
 
-- **Used in** 2 files, 13 places:
+- **Used in** 4 files, 24 places:
   - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [54](../../src/features/content/SubjectContentScreen.tsx#L54), [55](../../src/features/content/SubjectContentScreen.tsx#L55), [56](../../src/features/content/SubjectContentScreen.tsx#L56), [107](../../src/features/content/SubjectContentScreen.tsx#L107), [278](../../src/features/content/SubjectContentScreen.tsx#L278), [296](../../src/features/content/SubjectContentScreen.tsx#L296), [297](../../src/features/content/SubjectContentScreen.tsx#L297), [344](../../src/features/content/SubjectContentScreen.tsx#L344), [345](../../src/features/content/SubjectContentScreen.tsx#L345), [393](../../src/features/content/SubjectContentScreen.tsx#L393), [394](../../src/features/content/SubjectContentScreen.tsx#L394)
-  - [src/features/content/editors.tsx](../../src/features/content/editors.tsx) lines [50](../../src/features/content/editors.tsx#L50), [154](../../src/features/content/editors.tsx#L154)
+  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [53](../../src/features/content/TeacherSubjectBody.tsx#L53), [54](../../src/features/content/TeacherSubjectBody.tsx#L54), [55](../../src/features/content/TeacherSubjectBody.tsx#L55), [344](../../src/features/content/TeacherSubjectBody.tsx#L344), [364](../../src/features/content/TeacherSubjectBody.tsx#L364), [407](../../src/features/content/TeacherSubjectBody.tsx#L407), [462](../../src/features/content/TeacherSubjectBody.tsx#L462)
+  - [src/features/content/editors.tsx](../../src/features/content/editors.tsx) lines [50](../../src/features/content/editors.tsx#L50), [160](../../src/features/content/editors.tsx#L160)
+  - [src/features/content/studentRows.tsx](../../src/features/content/studentRows.tsx) lines [39](../../src/features/content/studentRows.tsx#L39), [62](../../src/features/content/studentRows.tsx#L62), [70](../../src/features/content/studentRows.tsx#L70), [137](../../src/features/content/studentRows.tsx#L137)
 
 #### `listContentSubjects` — function · [line 59](../../src/services/contentApi.ts#L59)
 
@@ -3231,8 +3253,9 @@ A lecture's live class note (null when there is none) and its branch.
 | `lectureId` | `string` | yes |  |
 
 - **Returns:** `Promise<LectureClassNote>`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
   - [src/features/content/queries.ts](../../src/features/content/queries.ts) lines [37](../../src/features/content/queries.ts#L37)
+  - [src/features/teacher/queries.ts](../../src/features/teacher/queries.ts) lines [67](../../src/features/teacher/queries.ts#L67)
 
 #### `deleteContent` — function · [line 194](../../src/services/contentApi.ts#L194)
 
@@ -3363,7 +3386,7 @@ The last 7 months or 5 academic years, per branch, oldest first.
 - **Type:** `DataRequestKind`
 - **Used in** 4 files, 10 places:
   - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [34](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L34), [277](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L277)
-  - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [24](../../src/features/dataRequests/MyDataScreen.tsx#L24), [42](../../src/features/dataRequests/MyDataScreen.tsx#L42), [136](../../src/features/dataRequests/MyDataScreen.tsx#L136)
+  - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [17](../../src/features/dataRequests/MyDataScreen.tsx#L17), [36](../../src/features/dataRequests/MyDataScreen.tsx#L36), [161](../../src/features/dataRequests/MyDataScreen.tsx#L161)
   - [src/features/parent/ParentDataScreen.tsx](../../src/features/parent/ParentDataScreen.tsx) lines [19](../../src/features/parent/ParentDataScreen.tsx#L19), [38](../../src/features/parent/ParentDataScreen.tsx#L38)
   - [src/services/parentApi.ts](../../src/services/parentApi.ts) lines [247](../../src/services/parentApi.ts#L247), [263](../../src/services/parentApi.ts#L263), [271](../../src/services/parentApi.ts#L271)
 
@@ -3604,8 +3627,10 @@ Brings a person or a room back.
 | `createdAt` | `string` | yes |  |
 | `lastActivityAt` | `string` | yes |  |
 
-- **Used in** 1 file, 1 place:
+- **Used in** 3 files, 3 places:
+  - [src/features/content/studentRows.tsx](../../src/features/content/studentRows.tsx) lines [224](../../src/features/content/studentRows.tsx#L224)
   - [src/features/doubts/DoubtsTab.tsx](../../src/features/doubts/DoubtsTab.tsx) lines [41](../../src/features/doubts/DoubtsTab.tsx#L41)
+  - [src/features/teacher/queries.ts](../../src/features/teacher/queries.ts) lines [12](../../src/features/teacher/queries.ts#L12)
 
 #### `DoubtReply` — interface · [line 28](../../src/services/doubtsApi.ts#L28)
 
@@ -3620,8 +3645,9 @@ Brings a person or a room back.
 | `createdAt` | `string` | yes |  |
 | `hiddenReason` | `string \| null` | yes | Set when an Admin hid it (staff only see hidden replies). |
 
-- **Used in** 1 file, 1 place:
-  - [src/features/doubts/DoubtScreen.tsx](../../src/features/doubts/DoubtScreen.tsx) lines [247](../../src/features/doubts/DoubtScreen.tsx#L247)
+- **Used in** 2 files, 2 places:
+  - [src/features/doubts/DoubtScreen.tsx](../../src/features/doubts/DoubtScreen.tsx) lines [267](../../src/features/doubts/DoubtScreen.tsx#L267)
+  - [src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) lines [198](../../src/features/doubts/StudentDoubtScreen.tsx#L198)
 
 #### `DoubtDetail` — interface · [line 40](../../src/services/doubtsApi.ts#L40)
 
@@ -3646,8 +3672,9 @@ Brings a person or a room back.
 | `canDelete` | `boolean` | yes |  |
 | `replies` | `DoubtReply[]` | yes |  |
 
-- **Used in** 1 file, 3 places:
-  - [src/features/doubts/DoubtScreen.tsx](../../src/features/doubts/DoubtScreen.tsx) lines [176](../../src/features/doubts/DoubtScreen.tsx#L176), [248](../../src/features/doubts/DoubtScreen.tsx#L248), [296](../../src/features/doubts/DoubtScreen.tsx#L296)
+- **Used in** 2 files, 8 places:
+  - [src/features/doubts/DoubtScreen.tsx](../../src/features/doubts/DoubtScreen.tsx) lines [86](../../src/features/doubts/DoubtScreen.tsx#L86), [196](../../src/features/doubts/DoubtScreen.tsx#L196), [268](../../src/features/doubts/DoubtScreen.tsx#L268), [316](../../src/features/doubts/DoubtScreen.tsx#L316)
+  - [src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) lines [95](../../src/features/doubts/StudentDoubtScreen.tsx#L95), [124](../../src/features/doubts/StudentDoubtScreen.tsx#L124), [198](../../src/features/doubts/StudentDoubtScreen.tsx#L198), [236](../../src/features/doubts/StudentDoubtScreen.tsx#L236)
 
 #### `listDoubts` — function · [line 62](../../src/services/doubtsApi.ts#L62)
 
@@ -3659,8 +3686,9 @@ The doubts of a batch and subject the caller can see, latest activity first.
 | `subjectId` | `string` | yes |  |
 
 - **Returns:** `Promise<DoubtRow[]>`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
   - [src/features/doubts/queries.ts](../../src/features/doubts/queries.ts) lines [15](../../src/features/doubts/queries.ts#L15)
+  - [src/features/teacher/queries.ts](../../src/features/teacher/queries.ts) lines [30](../../src/features/teacher/queries.ts#L30)
 
 #### `toDoubtDetail` — function · [line 83](../../src/services/doubtsApi.ts#L83)
 
@@ -3948,9 +3976,10 @@ Open enquiries with a follow-up due today or earlier (0 without the right).
 | `marksExpected` | `number \| null` | yes |  |
 | `canManage` | `boolean` | yes |  |
 
-- **Used in** 2 files, 2 places:
+- **Used in** 3 files, 3 places:
   - [src/features/exams/ExamsScreen.tsx](../../src/features/exams/ExamsScreen.tsx) lines [220](../../src/features/exams/ExamsScreen.tsx#L220)
   - [src/features/exams/StaffExams.tsx](../../src/features/exams/StaffExams.tsx) lines [133](../../src/features/exams/StaffExams.tsx#L133)
+  - [src/features/exams/TeacherExamsScreen.tsx](../../src/features/exams/TeacherExamsScreen.tsx) lines [141](../../src/features/exams/TeacherExamsScreen.tsx#L141)
 
 #### `ExamSubject` — interface · [line 41](../../src/services/examsApi.ts#L41)
 
@@ -3967,9 +3996,10 @@ Open enquiries with a follow-up due today or earlier (0 without the right).
 | `entered` | `number` | yes |  |
 | `average` | `number \| null` | yes |  |
 
-- **Used in** 2 files, 8 places:
+- **Used in** 3 files, 12 places:
   - [src/features/exams/ExamsScreen.tsx](../../src/features/exams/ExamsScreen.tsx) lines [57](../../src/features/exams/ExamsScreen.tsx#L57), [264](../../src/features/exams/ExamsScreen.tsx#L264), [585](../../src/features/exams/ExamsScreen.tsx#L585), [616](../../src/features/exams/ExamsScreen.tsx#L616)
   - [src/features/exams/StaffExams.tsx](../../src/features/exams/StaffExams.tsx) lines [78](../../src/features/exams/StaffExams.tsx#L78), [254](../../src/features/exams/StaffExams.tsx#L254), [411](../../src/features/exams/StaffExams.tsx#L411), [580](../../src/features/exams/StaffExams.tsx#L580)
+  - [src/features/exams/TeacherExamsScreen.tsx](../../src/features/exams/TeacherExamsScreen.tsx) lines [46](../../src/features/exams/TeacherExamsScreen.tsx#L46), [165](../../src/features/exams/TeacherExamsScreen.tsx#L165), [236](../../src/features/exams/TeacherExamsScreen.tsx#L236), [278](../../src/features/exams/TeacherExamsScreen.tsx#L278)
 
 #### `ExamDetail` — interface · [line 55](../../src/services/examsApi.ts#L55)
 
@@ -3987,10 +4017,11 @@ Open enquiries with a follow-up due today or earlier (0 without the right).
 | `students` | `number` | yes |  |
 | `subjects` | `ExamSubject[]` | yes |  |
 
-- **Used in** 3 files, 6 places:
+- **Used in** 4 files, 9 places:
   - [src/features/exams/ExamEditor.tsx](../../src/features/exams/ExamEditor.tsx) lines [51](../../src/features/exams/ExamEditor.tsx#L51)
   - [src/features/exams/ExamsScreen.tsx](../../src/features/exams/ExamsScreen.tsx) lines [58](../../src/features/exams/ExamsScreen.tsx#L58), [263](../../src/features/exams/ExamsScreen.tsx#L263), [330](../../src/features/exams/ExamsScreen.tsx#L330)
   - [src/features/exams/StaffExams.tsx](../../src/features/exams/StaffExams.tsx) lines [410](../../src/features/exams/StaffExams.tsx#L410), [583](../../src/features/exams/StaffExams.tsx#L583)
+  - [src/features/exams/TeacherExamsScreen.tsx](../../src/features/exams/TeacherExamsScreen.tsx) lines [46](../../src/features/exams/TeacherExamsScreen.tsx#L46), [165](../../src/features/exams/TeacherExamsScreen.tsx#L165), [235](../../src/features/exams/TeacherExamsScreen.tsx#L235)
 
 #### `SheetRow` — interface · [line 69](../../src/services/examsApi.ts#L69)
 
@@ -4003,9 +4034,10 @@ Open enquiries with a follow-up due today or earlier (0 without the right).
 | `absent` | `boolean` | yes |  |
 | `entered` | `boolean` | yes |  |
 
-- **Used in** 2 files, 5 places:
+- **Used in** 3 files, 7 places:
   - [src/features/exams/ExamsScreen.tsx](../../src/features/exams/ExamsScreen.tsx) lines [574](../../src/features/exams/ExamsScreen.tsx#L574), [617](../../src/features/exams/ExamsScreen.tsx#L617)
   - [src/features/exams/StaffExams.tsx](../../src/features/exams/StaffExams.tsx) lines [323](../../src/features/exams/StaffExams.tsx#L323), [412](../../src/features/exams/StaffExams.tsx#L412), [492](../../src/features/exams/StaffExams.tsx#L492)
+  - [src/features/exams/TeacherExamsScreen.tsx](../../src/features/exams/TeacherExamsScreen.tsx) lines [225](../../src/features/exams/TeacherExamsScreen.tsx#L225), [279](../../src/features/exams/TeacherExamsScreen.tsx#L279)
 
 #### `ResultSubject` — interface · [line 78](../../src/services/examsApi.ts#L78)
 
@@ -4033,8 +4065,9 @@ Open enquiries with a follow-up due today or earlier (0 without the right).
 | `reportCardOutdated` | `boolean` | yes | A mark changed after the report card was made. |
 | `subjects` | `ResultSubject[]` | yes |  |
 
-- **Used in** 4 files, 7 places:
-  - [src/features/exams/MyExamsScreen.tsx](../../src/features/exams/MyExamsScreen.tsx) lines [108](../../src/features/exams/MyExamsScreen.tsx#L108)
+- **Used in** 5 files, 10 places:
+  - [src/features/exams/MarksTable.tsx](../../src/features/exams/MarksTable.tsx) lines [21](../../src/features/exams/MarksTable.tsx#L21), [34](../../src/features/exams/MarksTable.tsx#L34)
+  - [src/features/exams/MyExamsScreen.tsx](../../src/features/exams/MyExamsScreen.tsx) lines [120](../../src/features/exams/MyExamsScreen.tsx#L120), [199](../../src/features/exams/MyExamsScreen.tsx#L199)
   - [src/features/exams/schema.ts](../../src/features/exams/schema.ts) lines [20](../../src/features/exams/schema.ts#L20)
   - [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) lines [234](../../src/features/parent/ParentProgressScreen.tsx#L234), [261](../../src/features/parent/ParentProgressScreen.tsx#L261)
   - [src/features/parent/logic.ts](../../src/features/parent/logic.ts) lines [9](../../src/features/parent/logic.ts#L9), [22](../../src/features/parent/logic.ts#L22), [28](../../src/features/parent/logic.ts#L28)
@@ -4354,7 +4387,8 @@ Makes (or makes again) report cards: every student of the exam, or those given.
 | `receivedBy` | `string \| null` | yes |  |
 | `createdAt` | `string` | yes |  |
 
-- **Used in:** nowhere else (local, tests only, or used by the framework).
+- **Used in** 1 file, 1 place:
+  - [src/features/fees/StudentReceiptScreen.tsx](../../src/features/fees/StudentReceiptScreen.tsx) lines [68](../../src/features/fees/StudentReceiptScreen.tsx#L68)
 
 #### `Reminder` — interface · [line 89](../../src/services/feesApi.ts#L89)
 
@@ -4385,7 +4419,7 @@ Makes (or makes again) report cards: every student of the exam, or those given.
 | `reminders` | `Reminder[]` | yes |  |
 
 - **Used in** 7 files, 20 places:
-  - [src/features/fees/MyFeesScreen.tsx](../../src/features/fees/MyFeesScreen.tsx) lines [70](../../src/features/fees/MyFeesScreen.tsx#L70), [104](../../src/features/fees/MyFeesScreen.tsx#L104), [127](../../src/features/fees/MyFeesScreen.tsx#L127), [166](../../src/features/fees/MyFeesScreen.tsx#L166), [184](../../src/features/fees/MyFeesScreen.tsx#L184)
+  - [src/features/fees/MyFeesScreen.tsx](../../src/features/fees/MyFeesScreen.tsx) lines [70](../../src/features/fees/MyFeesScreen.tsx#L70), [114](../../src/features/fees/MyFeesScreen.tsx#L114), [140](../../src/features/fees/MyFeesScreen.tsx#L140), [193](../../src/features/fees/MyFeesScreen.tsx#L193), [216](../../src/features/fees/MyFeesScreen.tsx#L216)
   - [src/features/fees/PaymentForm.tsx](../../src/features/fees/PaymentForm.tsx) lines [81](../../src/features/fees/PaymentForm.tsx#L81), [227](../../src/features/fees/PaymentForm.tsx#L227)
   - [src/features/fees/StudentFeesCard.tsx](../../src/features/fees/StudentFeesCard.tsx) lines [320](../../src/features/fees/StudentFeesCard.tsx#L320)
   - [src/features/fees/StudentFeesParts.tsx](../../src/features/fees/StudentFeesParts.tsx) lines [22](../../src/features/fees/StudentFeesParts.tsx#L22), [56](../../src/features/fees/StudentFeesParts.tsx#L56), [89](../../src/features/fees/StudentFeesParts.tsx#L89), [119](../../src/features/fees/StudentFeesParts.tsx#L119), [166](../../src/features/fees/StudentFeesParts.tsx#L166)
@@ -5175,7 +5209,7 @@ The function's { error: code } as an AppError.
 | `createdAt` | `string` | yes |  |
 
 - **Used in** 1 file, 1 place:
-  - [src/features/leave/MyLeaveScreen.tsx](../../src/features/leave/MyLeaveScreen.tsx) lines [65](../../src/features/leave/MyLeaveScreen.tsx#L65)
+  - [src/features/leave/MyLeaveScreen.tsx](../../src/features/leave/MyLeaveScreen.tsx) lines [62](../../src/features/leave/MyLeaveScreen.tsx#L62)
 
 #### `listMyLeave` — function · [line 27](../../src/services/leaveApi.ts#L27)
 
@@ -5649,20 +5683,25 @@ Opens a link made on demand (an export that downloads as a file).
 | `fileId` | `string` | yes |  |
 
 - **Returns:** `Promise<void>`
-- **Used in** 13 files, 14 places:
+- **Used in** 18 files, 19 places:
   - [src/components/files/FileViewer.tsx](../../src/components/files/FileViewer.tsx) lines [105](../../src/components/files/FileViewer.tsx#L105)
   - [src/features/chat/ChatMediaScreen.tsx](../../src/features/chat/ChatMediaScreen.tsx) lines [112](../../src/features/chat/ChatMediaScreen.tsx#L112)
   - [src/features/chat/MediaThumb.tsx](../../src/features/chat/MediaThumb.tsx) lines [30](../../src/features/chat/MediaThumb.tsx#L30)
   - [src/features/chat/MessageBubble.tsx](../../src/features/chat/MessageBubble.tsx) lines [109](../../src/features/chat/MessageBubble.tsx#L109), [158](../../src/features/chat/MessageBubble.tsx#L158)
   - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [320](../../src/features/content/SubjectContentScreen.tsx#L320)
-  - [src/features/doubts/DoubtScreen.tsx](../../src/features/doubts/DoubtScreen.tsx) lines [90](../../src/features/doubts/DoubtScreen.tsx#L90)
+  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [385](../../src/features/content/TeacherSubjectBody.tsx#L385)
+  - [src/features/content/studentRows.tsx](../../src/features/content/studentRows.tsx) lines [52](../../src/features/content/studentRows.tsx#L52)
+  - [src/features/doubts/DoubtScreen.tsx](../../src/features/doubts/DoubtScreen.tsx) lines [110](../../src/features/doubts/DoubtScreen.tsx#L110)
+  - [src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) lines [189](../../src/features/doubts/StudentDoubtScreen.tsx#L189)
   - [src/features/exams/ExamsScreen.tsx](../../src/features/exams/ExamsScreen.tsx) lines [442](../../src/features/exams/ExamsScreen.tsx#L442)
-  - [src/features/exams/MyExamsScreen.tsx](../../src/features/exams/MyExamsScreen.tsx) lines [152](../../src/features/exams/MyExamsScreen.tsx#L152)
-  - [src/features/fees/MyFeesScreen.tsx](../../src/features/fees/MyFeesScreen.tsx) lines [153](../../src/features/fees/MyFeesScreen.tsx#L153)
+  - [src/features/exams/MarksTable.tsx](../../src/features/exams/MarksTable.tsx) lines [88](../../src/features/exams/MarksTable.tsx#L88)
+  - [src/features/exams/MyExamsScreen.tsx](../../src/features/exams/MyExamsScreen.tsx) lines [254](../../src/features/exams/MyExamsScreen.tsx#L254)
   - [src/features/fees/PaymentForm.tsx](../../src/features/fees/PaymentForm.tsx) lines [299](../../src/features/fees/PaymentForm.tsx#L299)
   - [src/features/fees/PaymentsTab.tsx](../../src/features/fees/PaymentsTab.tsx) lines [220](../../src/features/fees/PaymentsTab.tsx#L220)
   - [src/features/fees/StudentFeesParts.tsx](../../src/features/fees/StudentFeesParts.tsx) lines [150](../../src/features/fees/StudentFeesParts.tsx#L150)
+  - [src/features/fees/StudentReceiptScreen.tsx](../../src/features/fees/StudentReceiptScreen.tsx) lines [126](../../src/features/fees/StudentReceiptScreen.tsx#L126)
   - [src/features/parent/ParentReceiptScreen.tsx](../../src/features/parent/ParentReceiptScreen.tsx) lines [129](../../src/features/parent/ParentReceiptScreen.tsx#L129)
+  - [src/features/timetable/StudentLectureScreen.tsx](../../src/features/timetable/StudentLectureScreen.tsx) lines [195](../../src/features/timetable/StudentLectureScreen.tsx#L195)
 
 ### src/services/openFile.web.ts
 
@@ -7248,9 +7287,11 @@ SuperAdmin: reports, newest first.
 | `subjects` | `string[] \| null` | yes | Teachers only. |
 | `permissions` | `("enquiries" \| "announcements" \| "teacher_pay" \| "reports" \| "fees" \| "accounts" \| "academics")[] \| null` | yes | Admins only. |
 
-- **Used in** 2 files, 4 places:
+- **Used in** 4 files, 8 places:
   - [src/features/profile/EditMyDetails.tsx](../../src/features/profile/EditMyDetails.tsx) lines [15](../../src/features/profile/EditMyDetails.tsx#L15)
   - [src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) lines [64](../../src/features/profile/ProfileScreen.tsx#L64), [180](../../src/features/profile/ProfileScreen.tsx#L180), [208](../../src/features/profile/ProfileScreen.tsx#L208)
+  - [src/features/profile/StudentProfileScreen.tsx](../../src/features/profile/StudentProfileScreen.tsx) lines [73](../../src/features/profile/StudentProfileScreen.tsx#L73), [118](../../src/features/profile/StudentProfileScreen.tsx#L118)
+  - [src/features/student/StudentMeScreen.tsx](../../src/features/student/StudentMeScreen.tsx) lines [99](../../src/features/student/StudentMeScreen.tsx#L99), [565](../../src/features/student/StudentMeScreen.tsx#L565)
 
 #### `getMyDetails` — function · [line 52](../../src/services/profileApi.ts#L52)
 
@@ -7436,8 +7477,10 @@ The notification that opened the app from closed, if any.
 | `mySubmittedAt` | `string \| null` | yes | Student only. |
 | `myMarks` | `number \| null` | yes |  |
 
-- **Used in** 1 file, 2 places:
+- **Used in** 3 files, 5 places:
+  - [src/features/content/studentRows.tsx](../../src/features/content/studentRows.tsx) lines [201](../../src/features/content/studentRows.tsx#L201)
   - [src/features/quizzes/QuizzesTab.tsx](../../src/features/quizzes/QuizzesTab.tsx) lines [59](../../src/features/quizzes/QuizzesTab.tsx#L59), [109](../../src/features/quizzes/QuizzesTab.tsx#L109)
+  - [src/features/teacher/queries.ts](../../src/features/teacher/queries.ts) lines [89](../../src/features/teacher/queries.ts#L89), [152](../../src/features/teacher/queries.ts#L152)
 
 #### `QuizQuestion` — interface · [line 48](../../src/services/quizzesApi.ts#L48)
 
@@ -7451,8 +7494,9 @@ The notification that opened the app from closed, if any.
 | `marks` | `number` | yes |  |
 | `correct` | `number \| null` | yes | 1-based; staff always, students only after the close. |
 
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
   - [src/features/quizzes/QuizScreen.tsx](../../src/features/quizzes/QuizScreen.tsx) lines [329](../../src/features/quizzes/QuizScreen.tsx#L329)
+  - [src/features/quizzes/StudentQuizScreen.tsx](../../src/features/quizzes/StudentQuizScreen.tsx) lines [224](../../src/features/quizzes/StudentQuizScreen.tsx#L224)
 
 #### `QuizDetail` — interface · [line 60](../../src/services/quizzesApi.ts#L60)
 
@@ -7477,9 +7521,11 @@ The notification that opened the app from closed, if any.
 | `attempted` | `number` | yes | Staff: every attempt; a student: 1 once they have submitted. |
 | `questions` | `QuizQuestion[]` | yes |  |
 
-- **Used in** 2 files, 10 places:
+- **Used in** 4 files, 18 places:
   - [src/features/quizzes/QuizScreen.tsx](../../src/features/quizzes/QuizScreen.tsx) lines [51](../../src/features/quizzes/QuizScreen.tsx#L51), [142](../../src/features/quizzes/QuizScreen.tsx#L142), [295](../../src/features/quizzes/QuizScreen.tsx#L295), [413](../../src/features/quizzes/QuizScreen.tsx#L413), [480](../../src/features/quizzes/QuizScreen.tsx#L480), [511](../../src/features/quizzes/QuizScreen.tsx#L511), [611](../../src/features/quizzes/QuizScreen.tsx#L611), [630](../../src/features/quizzes/QuizScreen.tsx#L630), [660](../../src/features/quizzes/QuizScreen.tsx#L660)
   - [src/features/quizzes/QuizzesTab.tsx](../../src/features/quizzes/QuizzesTab.tsx) lines [209](../../src/features/quizzes/QuizzesTab.tsx#L209)
+  - [src/features/quizzes/StudentQuizScreen.tsx](../../src/features/quizzes/StudentQuizScreen.tsx) lines [30](../../src/features/quizzes/StudentQuizScreen.tsx#L30), [75](../../src/features/quizzes/StudentQuizScreen.tsx#L75), [261](../../src/features/quizzes/StudentQuizScreen.tsx#L261), [272](../../src/features/quizzes/StudentQuizScreen.tsx#L272)
+  - [src/features/quizzes/TeacherQuizScreen.tsx](../../src/features/quizzes/TeacherQuizScreen.tsx) lines [40](../../src/features/quizzes/TeacherQuizScreen.tsx#L40), [129](../../src/features/quizzes/TeacherQuizScreen.tsx#L129), [214](../../src/features/quizzes/TeacherQuizScreen.tsx#L214), [418](../../src/features/quizzes/TeacherQuizScreen.tsx#L418)
 
 #### `AttemptRow` — interface · [line 82](../../src/services/quizzesApi.ts#L82)
 
@@ -7495,8 +7541,9 @@ The notification that opened the app from closed, if any.
 | `waiting` | `number` | yes | Written answers waiting for marks. |
 | `gradedAt` | `string \| null` | yes |  |
 
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
   - [src/features/quizzes/QuizScreen.tsx](../../src/features/quizzes/QuizScreen.tsx) lines [397](../../src/features/quizzes/QuizScreen.tsx#L397)
+  - [src/features/quizzes/TeacherQuizScreen.tsx](../../src/features/quizzes/TeacherQuizScreen.tsx) lines [364](../../src/features/quizzes/TeacherQuizScreen.tsx#L364)
 
 #### `AttemptAnswer` — interface · [line 96](../../src/services/quizzesApi.ts#L96)
 
@@ -7529,8 +7576,9 @@ The notification that opened the app from closed, if any.
 | `gradedAt` | `string \| null` | yes |  |
 | `answers` | `AttemptAnswer[]` | yes |  |
 
-- **Used in** 1 file, 2 places:
+- **Used in** 2 files, 3 places:
   - [src/features/quizzes/QuizScreen.tsx](../../src/features/quizzes/QuizScreen.tsx) lines [512](../../src/features/quizzes/QuizScreen.tsx#L512), [630](../../src/features/quizzes/QuizScreen.tsx#L630)
+  - [src/features/quizzes/StudentQuizScreen.tsx](../../src/features/quizzes/StudentQuizScreen.tsx) lines [272](../../src/features/quizzes/StudentQuizScreen.tsx#L272)
 
 #### `listQuizzes` — function · [line 121](../../src/services/quizzesApi.ts#L121)
 
@@ -7540,8 +7588,9 @@ The notification that opened the app from closed, if any.
 | `subjectId` | `string` | yes |  |
 
 - **Returns:** `Promise<QuizRow[]>`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
   - [src/features/quizzes/queries.ts](../../src/features/quizzes/queries.ts) lines [18](../../src/features/quizzes/queries.ts#L18)
+  - [src/features/teacher/queries.ts](../../src/features/teacher/queries.ts) lines [155](../../src/features/teacher/queries.ts#L155)
 
 #### `toQuizDetail` — function · [line 160](../../src/services/quizzesApi.ts#L160)
 
@@ -8991,7 +9040,7 @@ Makes up to IMPORT_BATCH checked rows (rows with problems are left out by the ca
 | `createdAt` | `string` | yes |  |
 
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [166](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L166)
+  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [293](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L293)
 
 #### `listMyTeacherLeave` — function · [line 26](../../src/services/teacherLeaveApi.ts#L26)
 
@@ -9455,8 +9504,8 @@ Teachers of the lecture's branch who could take it; free subject teachers first.
 | `totalPaise` | `number` | yes |  |
 | `paidPaise` | `number` | yes |  |
 
-- **Used in** 1 file, 1 place:
-  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [78](../../src/features/teacherPay/MyPayScreen.tsx#L78)
+- **Used in** 1 file, 3 places:
+  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [127](../../src/features/teacherPay/MyPayScreen.tsx#L127), [169](../../src/features/teacherPay/MyPayScreen.tsx#L169), [189](../../src/features/teacherPay/MyPayScreen.tsx#L189)
 
 #### `listMyPay` — function · [line 201](../../src/services/teacherPayApi.ts#L201)
 
@@ -9627,16 +9676,24 @@ Adds an assignment (no id) or changes its dates.
 | `onHoliday` | `boolean` | yes |  |
 | `holidayReason` | `string \| null` | yes |  |
 
-- **Used in** 9 files, 24 places:
+- **Used in** 17 files, 49 places:
   - [src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) lines [95](../../src/features/attendance/AttendanceSheetScreen.tsx#L95)
   - [src/features/attendance/StaffSheetScreen.tsx](../../src/features/attendance/StaffSheetScreen.tsx) lines [79](../../src/features/attendance/StaffSheetScreen.tsx#L79)
   - [src/features/content/ClassNoteCard.tsx](../../src/features/content/ClassNoteCard.tsx) lines [22](../../src/features/content/ClassNoteCard.tsx#L22)
+  - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [44](../../src/features/home/StudentHomeScreen.tsx#L44)
   - [src/features/policies/LectureRequestCard.tsx](../../src/features/policies/LectureRequestCard.tsx) lines [23](../../src/features/policies/LectureRequestCard.tsx#L23), [97](../../src/features/policies/LectureRequestCard.tsx#L97)
+  - [src/features/student/lectures.tsx](../../src/features/student/lectures.tsx) lines [37](../../src/features/student/lectures.tsx#L37), [48](../../src/features/student/lectures.tsx#L48), [57](../../src/features/student/lectures.tsx#L57), [107](../../src/features/student/lectures.tsx#L107), [122](../../src/features/student/lectures.tsx#L122), [188](../../src/features/student/lectures.tsx#L188)
   - [src/features/timetable/LectureCard.tsx](../../src/features/timetable/LectureCard.tsx) lines [18](../../src/features/timetable/LectureCard.tsx#L18)
-  - [src/features/timetable/LectureChanges.tsx](../../src/features/timetable/LectureChanges.tsx) lines [42](../../src/features/timetable/LectureChanges.tsx#L42), [156](../../src/features/timetable/LectureChanges.tsx#L156), [211](../../src/features/timetable/LectureChanges.tsx#L211)
+  - [src/features/timetable/LectureChanges.tsx](../../src/features/timetable/LectureChanges.tsx) lines [43](../../src/features/timetable/LectureChanges.tsx#L43), [181](../../src/features/timetable/LectureChanges.tsx#L181), [236](../../src/features/timetable/LectureChanges.tsx#L236)
   - [src/features/timetable/LectureEditor.tsx](../../src/features/timetable/LectureEditor.tsx) lines [52](../../src/features/timetable/LectureEditor.tsx#L52), [154](../../src/features/timetable/LectureEditor.tsx#L154), [212](../../src/features/timetable/LectureEditor.tsx#L212), [278](../../src/features/timetable/LectureEditor.tsx#L278)
   - [src/features/timetable/StaffWeek.tsx](../../src/features/timetable/StaffWeek.tsx) lines [26](../../src/features/timetable/StaffWeek.tsx#L26), [27](../../src/features/timetable/StaffWeek.tsx#L27), [47](../../src/features/timetable/StaffWeek.tsx#L47), [148](../../src/features/timetable/StaffWeek.tsx#L148), [149](../../src/features/timetable/StaffWeek.tsx#L149), [187](../../src/features/timetable/StaffWeek.tsx#L187), [188](../../src/features/timetable/StaffWeek.tsx#L188)
+  - [src/features/timetable/StudentLectureScreen.tsx](../../src/features/timetable/StudentLectureScreen.tsx) lines [94](../../src/features/timetable/StudentLectureScreen.tsx#L94), [113](../../src/features/timetable/StudentLectureScreen.tsx#L113)
+  - [src/features/timetable/StudentTimetableScreen.tsx](../../src/features/timetable/StudentTimetableScreen.tsx) lines [28](../../src/features/timetable/StudentTimetableScreen.tsx#L28)
+  - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [164](../../src/features/timetable/TeacherLectureScreen.tsx#L164)
+  - [src/features/timetable/TeacherTimetableScreen.tsx](../../src/features/timetable/TeacherTimetableScreen.tsx) lines [20](../../src/features/timetable/TeacherTimetableScreen.tsx#L20), [24](../../src/features/timetable/TeacherTimetableScreen.tsx#L24)
+  - [src/features/timetable/TeacherWeekGrid.tsx](../../src/features/timetable/TeacherWeekGrid.tsx) lines [15](../../src/features/timetable/TeacherWeekGrid.tsx#L15), [21](../../src/features/timetable/TeacherWeekGrid.tsx#L21), [24](../../src/features/timetable/TeacherWeekGrid.tsx#L24), [25](../../src/features/timetable/TeacherWeekGrid.tsx#L25), [62](../../src/features/timetable/TeacherWeekGrid.tsx#L62), [108](../../src/features/timetable/TeacherWeekGrid.tsx#L108), [109](../../src/features/timetable/TeacherWeekGrid.tsx#L109), [164](../../src/features/timetable/TeacherWeekGrid.tsx#L164)
   - [src/features/timetable/TimetableWeek.tsx](../../src/features/timetable/TimetableWeek.tsx) lines [28](../../src/features/timetable/TimetableWeek.tsx#L28), [29](../../src/features/timetable/TimetableWeek.tsx#L29), [61](../../src/features/timetable/TimetableWeek.tsx#L61), [81](../../src/features/timetable/TimetableWeek.tsx#L81)
+  - [src/features/timetable/WeekGrid.tsx](../../src/features/timetable/WeekGrid.tsx) lines [34](../../src/features/timetable/WeekGrid.tsx#L34), [35](../../src/features/timetable/WeekGrid.tsx#L35), [88](../../src/features/timetable/WeekGrid.tsx#L88), [89](../../src/features/timetable/WeekGrid.tsx#L89)
 
 #### `TimetableFilter` — interface · [line 110](../../src/services/timetableApi.ts#L110)
 

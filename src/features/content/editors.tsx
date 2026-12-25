@@ -10,7 +10,7 @@ import { EditorCard } from '@/components/editor';
 import { FileUploader } from '@/components/files/FileUploader';
 import { FileViewer } from '@/components/files/FileViewer';
 import { FormTextField, useSaveError } from '@/components/formFields';
-import { Button, ListItem, Text, useToast } from '@/components/ui';
+import { Button, Card, Icon, Text, useToast } from '@/components/ui';
 import { toAppError } from '@/lib/errors';
 import { formatBytes } from '@/lib/files';
 import type { ContentItem } from '@/services/contentApi';
@@ -106,7 +106,13 @@ export function NoteEditor({
           {t('content.note.file')}
         </Text>
         {file ? (
-          <ListItem icon={FileText} title={file.name} subtitle={formatBytes(file.size)} />
+          // Canvas T-ContentItem: the file shown large on a warm-grey card.
+          <Card tone="subtle" className="items-center justify-center gap-2 py-8">
+            <Icon icon={FileText} size={44} tone="secondary" />
+            <Text variant="caption" tone="muted" className="text-center">
+              {`${file.name} · ${formatBytes(file.size)}`}
+            </Text>
+          </Card>
         ) : null}
         <FileUploader
           target={{ area: 'content', branchId: target.branchId }}

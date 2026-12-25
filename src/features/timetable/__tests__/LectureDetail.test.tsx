@@ -9,6 +9,7 @@ import { AppError } from '@/lib/errors';
 import type { Lecture } from '@/services/timetableApi';
 
 import { LectureDetailScreen } from '../LectureDetailScreen';
+import { TeacherLectureScreen } from '../TeacherLectureScreen';
 
 const mockGet = jest.fn<Promise<Lecture>, [string]>();
 const mockCanChange = jest.fn<Promise<'off' | 'approval' | 'allowed'>, []>();
@@ -194,6 +195,38 @@ describe('LectureDetailScreen: changing a lecture (Unit 15)', () => {
     await wrap(<LectureDetailScreen section="teacher" />);
     expect(await screen.findByText('Mathematics')).toBeTruthy();
     await waitFor(() => expect(mockCanChange).toHaveBeenCalled());
+    expect(screen.queryByRole('button', { name: 'Cancel lecture' })).toBeNull();
+  });
+});
+
+describe('TeacherLectureScreen (canvas T-Lecture)', () => {
+  beforeEach(() => {
+    mockCanChange.mockResolvedValue('allowed');
+    mockCancel.mockReset().mockResolvedValue(undefined);
+    mockMove.mockReset().mockResolvedValue(undefined);
+  });
+
+  it('shows the batch and subject, and cancels with a reason', async () => {
+    mockGet.mockResolvedValue(upcoming);
+    await wrap(<TeacherLectureScreen />);
+    expect(await screen.findByText('9 State Evening · Mathematics')).toBeTruthy();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Cancel lecture' }));
+    await fireEvent.changeText(await screen.findByLabelText('Reason'), 'Teacher unwell');
+    await fireEvent.press(screen.getByRole('button', { name: 'Cancel lecture' }));
+    await waitFor(() => expect(mockCancel).toHaveBeenCalledWith('l1', 'Teacher unwell'));
+  });
+
+  it('opens Reschedule', async () => {
+    mockGet.mockResolvedValue(upcoming);
+    await wrap(<TeacherLectureScreen />);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Reschedule' }));
+    expect(await screen.findByLabelText('Starts')).toBeTruthy();
+  });
+
+  it("offers no changes on another teacher's lecture", async () => {
+    mockGet.mockResolvedValue({ ...upcoming, teacherId: 't2' });
+    await wrap(<TeacherLectureScreen />);
+    expect(await screen.findByText('Rahul Deshmukh')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Cancel lecture' })).toBeNull();
   });
 });

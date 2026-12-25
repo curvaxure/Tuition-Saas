@@ -1,5 +1,5 @@
-import { MyTimetableScreen } from '@/features/timetable/MyTimetableScreen';
+import { TeacherTimetableScreen } from '@/features/timetable/TeacherTimetableScreen';
 
 export default function TeacherTimetableRoute() {
-  return <MyTimetableScreen section="teacher" />;
+  return <TeacherTimetableScreen />;
 }

@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { View } from 'react-native';
 
-import { subjectGlyph } from '@/components/SubjectArt';
+import { subjectIcon } from '@/components/SubjectArt';
 import { cn } from '@/lib/cn';
 import { SUBJECT_INK, subjectColour } from '@/theme/subjects';
 
@@ -19,7 +19,7 @@ export function SubjectSquare({ name, size = 'md' }: { name: string; size?: 'sm'
       )}
       style={{ backgroundColor: subjectColour(name) }}
     >
-      {createElement(subjectGlyph(name), {
+      {createElement(subjectIcon(name), {
         size: size === 'sm' ? 12 : 17,
         color: SUBJECT_INK,
         strokeWidth: 2,

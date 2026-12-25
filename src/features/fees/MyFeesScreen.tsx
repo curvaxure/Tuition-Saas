@@ -1,23 +1,24 @@
 import { router } from 'expo-router';
-import { ArrowLeft, FileText, IndianRupee } from 'lucide-react-native';
+import { Building2, FileText, IndianRupee, Wallet } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { PageBody, QueryView } from '@/components/editor';
-import { Button, Card, EmptyState, Heading, Text, useToast } from '@/components/ui';
+import { QueryView } from '@/components/editor';
+import { Card, EmptyState, Icon, ListItem, ProgressBar, Text } from '@/components/ui';
 import { useSession } from '@/features/auth/SessionProvider';
-import { formatDate, formatMoment } from '@/lib/dates';
-import { toAppError } from '@/lib/errors';
+import { Eyebrow, PageHeader, StudentBody } from '@/features/student/parts';
+import { formatDate, formatDayShort, formatMoment } from '@/lib/dates';
 import { formatRupees } from '@/lib/money';
 import type { StudentFees } from '@/services/feesApi';
-import { openFile } from '@/services/openFile';
 
 import { useStudentFees } from './queries';
 import { InstallmentStatusLabel } from './status';
 
 /**
- * Me → My fees: the student's own fees for the year. Calm and neutral
- * (ui-context.md "Student: Fees"): no red, no "overdue", nothing on Home.
+ * Me → My fees (canvas S-Fees): the year's summary card with a yellow
+ * bar, the installments, the receipts (each opens its receipt page) and
+ * how to pay. Calm and neutral (ui-context.md "Student: Fees"): no red,
+ * no "overdue", nothing on Home. One reading column on wide screens.
  */
 export function MyFeesScreen() {
   const { t } = useTranslation();
@@ -26,47 +27,46 @@ export function MyFeesScreen() {
   const fees = useStudentFees(studentId);
 
   return (
-    <PageBody>
-      <View className="flex-row">
-        <Button
-          label={t('nav.me')}
-          icon={ArrowLeft}
-          variant="ghost"
-          onPress={() => (router.canGoBack() ? router.back() : router.replace('/student/me'))}
-        />
-      </View>
-      <Heading variant="title">{t('myFees.title')}</Heading>
+    <StudentBody reading>
+      <PageHeader title={t('myFees.title')} fallback="/student/me" />
       <QueryView pending={fees.isPending} error={fees.isError} onRetry={() => void fees.refetch()}>
         {fees.data ? (
-          <View className="w-full max-w-reading gap-4">
+          <>
             <FeeSummaryCard fees={fees.data} />
             <Installments fees={fees.data} />
             <Receipts fees={fees.data} />
             <Refunds fees={fees.data} />
             <Reminders fees={fees.data} />
-          </View>
+            <Card tone="accentSoft" className="flex-row items-center gap-3">
+              <Icon icon={Building2} size={22} tone="secondary" />
+              <Text tone="secondary" className="flex-1 text-label">
+                {t('myFees.payAtDesk')}
+              </Text>
+            </Card>
+          </>
         ) : (
           <EmptyState icon={IndianRupee} message={t('myFees.none')} />
         )}
       </QueryView>
-    </PageBody>
+    </StudentBody>
   );
 }
 
-function Line({ label, value }: { label: string; value: string }) {
+/** Canvas `.grid3` cell: a caption over a 17 px extra-bold amount. */
+function Figure({ label, value }: { label: string; value: string }) {
   return (
-    <View className="flex-row items-center justify-between gap-3">
-      <Text tone="secondary" className="flex-1">
+    <View className="min-w-0 flex-1">
+      <Text variant="caption" tone="muted" numberOfLines={1}>
         {label}
       </Text>
-      <Text variant="bodyStrong" numeric>
+      <Text numeric className="font-extrabold text-heading" numberOfLines={1} adjustsFontSizeToFit>
         {value}
       </Text>
     </View>
   );
 }
 
-/** Year's fee, paid this year, balance, next due date. */
+/** Year's fee, paid this year, balance (canvas `.grid3`), the paid bar and the next due date. */
 export function FeeSummaryCard({ fees }: { fees: StudentFees }) {
   const { t } = useTranslation();
   const x = fees.totals;
@@ -77,23 +77,33 @@ export function FeeSummaryCard({ fees }: { fees: StudentFees }) {
     x.discountsPaise -
     x.scholarshipsPaise -
     x.waiversPaise;
+  const paid = x.paidPaise - x.refundedPaise;
   const next = fees.installments.find((i) => i.status !== 'paid');
   return (
-    <Card className="gap-2">
-      <Text tone="secondary">
+    <Card className="gap-3.5">
+      <Text variant="caption" tone="muted">
         {t('myFees.year', { year: fees.yearLabel, batch: fees.batchName })}
       </Text>
-      <Line label={t('myFees.yearFee')} value={formatRupees(yearFee)} />
-      <Line label={t('myFees.paid')} value={formatRupees(x.paidPaise - x.refundedPaise)} />
+      <View className="flex-row gap-3">
+        <Figure label={t('myFees.yearFee')} value={formatRupees(yearFee)} />
+        <Figure label={t('myFees.paid')} value={formatRupees(paid)} />
+        <Figure label={t('myFees.balance')} value={formatRupees(Math.max(x.outstandingPaise, 0))} />
+      </View>
+      <ProgressBar
+        tone="accent"
+        value={yearFee > 0 ? Math.min(1, Math.max(0, paid / yearFee)) : 0}
+        label={t('myFees.paidBar')}
+      />
       {x.carriedPaise > 0 ? (
-        <Line label={t('myFees.carried')} value={formatRupees(x.carriedPaise)} />
+        <Text variant="small" tone="secondary">
+          {`${t('myFees.carried')}: ${formatRupees(x.carriedPaise)}`}
+        </Text>
       ) : null}
-      <Line label={t('myFees.balance')} value={formatRupees(Math.max(x.outstandingPaise, 0))} />
-      <Text tone="secondary">
+      <Text variant="small" tone="secondary">
         {next
           ? t('myFees.next', {
               amount: formatRupees(next.amountPaise - next.coveredPaise),
-              date: formatDate(next.dueOn),
+              date: formatDayShort(next.dueOn),
             })
           : t('myFees.allPaid')}
       </Text>
@@ -103,63 +113,80 @@ export function FeeSummaryCard({ fees }: { fees: StudentFees }) {
 
 function Installments({ fees }: { fees: StudentFees }) {
   const { t } = useTranslation();
+  if (fees.installments.length === 0) return null;
   return (
-    <Card className="gap-3">
-      <Text variant="bodyStrong">{t('myFees.installments')}</Text>
-      {fees.installments.map((i) => (
-        <View key={i.id} className="flex-row flex-wrap items-center justify-between gap-2">
-          <View className="min-w-0 flex-1">
-            <Text>{t('fees.installment', { number: i.seq })}</Text>
-            <Text variant="small" tone="secondary">
-              {t('fees.card.installmentLine', {
-                amount: formatRupees(i.amountPaise),
-                date: formatDate(i.dueOn),
-              })}
-            </Text>
-          </View>
-          <InstallmentStatusLabel status={i.status} forStudent />
-        </View>
-      ))}
-    </Card>
+    <>
+      <Eyebrow>{t('myFees.installments')}</Eyebrow>
+      <Card padded={false}>
+        {fees.installments.map((i, index) => (
+          <ListItem
+            key={i.id}
+            icon={Wallet}
+            iconTone="n"
+            title={t('fees.installment', { number: i.seq })}
+            subtitle={t('fees.card.installmentLine', {
+              amount: formatRupees(i.amountPaise),
+              date: formatDate(i.dueOn),
+            })}
+            divider={index > 0}
+            right={<InstallmentStatusLabel status={i.status} forStudent />}
+          />
+        ))}
+      </Card>
+    </>
   );
 }
 
 function Receipts({ fees }: { fees: StudentFees }) {
   const { t } = useTranslation();
-  const toast = useToast();
   const receipts = fees.payments.filter((p) => p.amountPaise > 0);
   return (
-    <Card className="gap-3">
-      <Text variant="bodyStrong">{t('myFees.receipts')}</Text>
-      {receipts.length === 0 ? (
-        <Text tone="secondary">{t('myFees.noReceipts')}</Text>
-      ) : (
-        receipts.map((p) => (
-          <View key={p.id} className="flex-row flex-wrap items-center justify-between gap-2">
-            <View className="min-w-0 flex-1">
-              <Text numeric>{formatRupees(p.amountPaise)}</Text>
-              <Text variant="small" tone="secondary">
-                {[formatDate(p.paidOn), p.receiptNumber, p.reversed ? t('myFees.cancelled') : null]
-                  .filter(Boolean)
-                  .join(' · ')}
-              </Text>
-            </View>
-            {p.receiptFileId && !p.reversed ? (
-              <Button
-                label={t('fees.viewPdf')}
+    <>
+      <Eyebrow>{t('myFees.receipts')}</Eyebrow>
+      <Card padded={false}>
+        {receipts.length === 0 ? (
+          <View className="p-4">
+            <Text tone="secondary">{t('myFees.noReceipts')}</Text>
+          </View>
+        ) : (
+          receipts.map((p, index) => {
+            const line = [
+              formatDate(p.paidOn),
+              t(`fees.mode.${p.mode}` as never) as string,
+              formatRupees(p.amountPaise),
+              p.reversed ? t('myFees.cancelled') : null,
+            ]
+              .filter(Boolean)
+              .join(' · ');
+            const open = p.receiptId && !p.reversed;
+            return (
+              <ListItem
+                key={p.id}
                 icon={FileText}
-                variant="ghost"
-                onPress={() =>
-                  openFile(p.receiptFileId ?? '').catch((error: unknown) =>
-                    toast.show(t(toAppError(error).messageKey), 'error'),
+                iconTone="y"
+                title={p.receiptNumber ?? formatRupees(p.amountPaise)}
+                subtitle={line}
+                divider={index > 0}
+                accessibilityLabel={t('myFees.openReceipt', {
+                  number: p.receiptNumber ?? '',
+                  line,
+                })}
+                onPress={open ? () => router.push(`/student/me/receipt/${p.id}`) : undefined}
+                right={
+                  open ? (
+                    <Text variant="label" tone="accent">
+                      {t('fees.viewPdf')}
+                    </Text>
+                  ) : (
+                    <View />
                   )
                 }
               />
-            ) : null}
-          </View>
-        ))
-      )}
-    </Card>
+            );
+          })
+        )}
+      </Card>
+    </>
   );
 }
 
@@ -167,17 +194,22 @@ function Refunds({ fees }: { fees: StudentFees }) {
   const { t } = useTranslation();
   if (fees.refunds.length === 0) return null;
   return (
-    <Card className="gap-3">
-      <Text variant="bodyStrong">{t('myFees.refunds')}</Text>
-      {fees.refunds.map((r) => (
-        <View key={r.id} className="gap-1">
-          <Text numeric>{formatRupees(r.amountPaise)}</Text>
-          <Text variant="small" tone="secondary">
-            {[formatDate(r.refundedOn), t(`fees.mode.${r.mode}`), r.reason].join(' · ')}
-          </Text>
-        </View>
-      ))}
-    </Card>
+    <>
+      <Eyebrow>{t('myFees.refunds')}</Eyebrow>
+      <Card padded={false}>
+        {fees.refunds.map((r, index) => (
+          <ListItem
+            key={r.id}
+            icon={IndianRupee}
+            iconTone="g"
+            title={formatRupees(r.amountPaise)}
+            subtitle={[formatDate(r.refundedOn), t(`fees.mode.${r.mode}`), r.reason].join(' · ')}
+            subtitleLines={2}
+            divider={index > 0}
+          />
+        ))}
+      </Card>
+    </>
   );
 }
 
@@ -185,16 +217,21 @@ function Reminders({ fees }: { fees: StudentFees }) {
   const { t } = useTranslation();
   if (fees.reminders.length === 0) return null;
   return (
-    <Card className="gap-3">
-      <Text variant="bodyStrong">{t('myFees.messages')}</Text>
-      {fees.reminders.map((r) => (
-        <View key={r.id} className="gap-1">
-          <Text>{r.message}</Text>
-          <Text variant="small" tone="secondary">
-            {formatMoment(r.sentAt)}
-          </Text>
-        </View>
-      ))}
-    </Card>
+    <>
+      <Eyebrow>{t('myFees.messages')}</Eyebrow>
+      <Card padded={false}>
+        {fees.reminders.map((r, index) => (
+          <View
+            key={r.id}
+            className={index > 0 ? 'gap-1 border-t border-default p-4' : 'gap-1 p-4'}
+          >
+            <Text>{r.message}</Text>
+            <Text variant="small" tone="muted">
+              {formatMoment(r.sentAt)}
+            </Text>
+          </View>
+        ))}
+      </Card>
+    </>
   );
 }

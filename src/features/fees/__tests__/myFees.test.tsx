@@ -1,11 +1,13 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import type { ReactElement } from 'react';
 
 import { ToastProvider } from '@/components/ui';
 import type { StudentFees } from '@/services/feesApi';
 
 import { MyFeesScreen } from '../MyFeesScreen';
+import { StudentReceiptScreen } from '../StudentReceiptScreen';
 
 const mockFees = jest.fn<Promise<StudentFees | null>, [string]>();
 const mockOpen = jest.fn().mockResolvedValue(undefined);
@@ -20,7 +22,7 @@ jest.mock('@/features/auth/SessionProvider', () => ({
   useSession: () => ({
     state: {
       status: 'signedIn',
-      user: { userId: 's1', profile: { role: 'student', permissions: [] } },
+      user: { userId: 's1', profile: { role: 'student', permissions: [], fullName: 'Aarav' } },
     },
   }),
 }));
@@ -121,7 +123,7 @@ describe('MyFeesScreen', () => {
     await wrap(<MyFeesScreen />);
     expect(await screen.findByText('₹45,000')).toBeTruthy();
     expect(screen.getByText('₹35,000')).toBeTruthy();
-    expect(screen.getByText('Next: ₹15,000 by 15 Jun 2026')).toBeTruthy();
+    expect(screen.getByText(/^Next: ₹15,000 by .*15 Jun$/)).toBeTruthy();
     expect(screen.getByLabelText('Due')).toBeTruthy();
     expect(screen.queryByText(/Overdue/)).toBeNull();
     expect(
@@ -131,8 +133,24 @@ describe('MyFeesScreen', () => {
     expect(screen.getByText('Refunds')).toBeTruthy();
     expect(screen.getByText('8 Dec 2026 · UPI · Dropped the second subject')).toBeTruthy();
 
-    await fireEvent.press(screen.getByRole('button', { name: 'View PDF' }));
+    await fireEvent.press(screen.getByRole('button', { name: /^Receipt PUNE\/2026-27\/0003/ }));
+    expect(router.push).toHaveBeenCalledWith('/student/me/receipt/pay1');
+  });
+
+  it('shows a receipt as a slip and saves its PDF', async () => {
+    mockFees.mockResolvedValue(fees);
+    await wrap(<StudentReceiptScreen id="pay1" />);
+    expect(await screen.findByText('PUNE/2026-27/0003')).toBeTruthy();
+    expect(screen.getByText('2026-27 fee')).toBeTruthy();
+    expect(screen.getByText('Priya')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Save PDF' }));
     await waitFor(() => expect(mockOpen).toHaveBeenCalledWith('f1'));
+  });
+
+  it('says so when the receipt is not there', async () => {
+    mockFees.mockResolvedValue(fees);
+    await wrap(<StudentReceiptScreen id="nope" />);
+    expect(await screen.findByText('This receipt could not be found.')).toBeTruthy();
   });
 
   it('explains when there is no plan yet', async () => {
