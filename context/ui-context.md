@@ -311,6 +311,26 @@ Composite components (`src/components/` and feature folders):
   PDF and Office files as a row opened by the system),
   `ConsentScreen`, `PermissionSwitches`, `ClashWarning`, `PersonHeader`
 
+- SaaS website, sign up and wizard (M1, 2026-12-24): `Chip` and
+  `ChipGroup` (canvas `fchip`, one or many values). Shared names
+  (`/mnt/project-files/.task-notes/shared/contracts-ui-tokens.md`):
+  `bg-ink`, `text-on-ink`, `text-on-ink-muted`, `border-on-ink-muted`;
+  `Text`/`Icon` tones `onInk`, `onInkMuted`; `Button` size `sm` and kinds
+  `ink` and `inkOutline`; font sizes `label` 14/18 and `body-tight` 15/20.
+  M1 module tokens: font sizes `site-hero(-sm)`, `site-h2(-sm)`,
+  `site-lead`, `site-body`, `site-panel`, `site-panel-lead`, `site-small`,
+  `site-link`, `site-foot`, `site-title`, `site-legal-h`, `plan`, `price`, `otp`,
+  `micro`; tracking `hero`, `h2`, `display`, `kicker`, `eyebrow`, `panel`,
+  `tight`, `otp`; border width `1.5`; spacing `7` (28) and `18` (72); widths `max-w-site` 1180,
+  `site-intro` 860, `site-narrow` 820, `site-text` 680, `site-legal` 1060,
+  `site-copy` 640, `signup` 440, `wizard` 640, `w-seg` 320,
+  `w-signup-panel` 520, `w-wizard` 248, `w-18`/`h-18` 72. No arbitrary
+  values. A font size that comes before `body` in the scale (title,
+  display) is set with the `Text` variant, not a class, so the variant's
+  own size can't win. Website parts in `src/features/site/parts.tsx`
+  (Wrap, Band, Kicker, PageTitle, SectionTitle, Lead, SiteCard, Columns,
+  FeatureCard, FaqItem).
+
 ## Layout Patterns
 
 - **Breakpoints**: phone < 768 px; tablet 768-1199; desktop ≥ 1200.
@@ -366,8 +386,14 @@ add to the URL, so two roles' screens would share one address. Only
 ```
 app/
   _layout.tsx                 providers (Query, i18n, theme), session guard
+  index.tsx                   web, signed out, no centre host: website
+                              landing (M1); else sign in or role home
+  (site)/                     M1 website (web only): features, pricing,
+                              demo, contact, terms, privacy, refund
+  onboarding.tsx              M1 setup wizard (Centre head, 8 steps)
   (auth)/
     sign-in.tsx
+    signup.tsx                M1 sign up: email, code, centre, done
     forgot-password.tsx
     change-password.tsx       forced on first login
     consent.tsx               students, after password change
@@ -402,7 +428,7 @@ app/
   staff/                      Admin and SuperAdmin
     _layout.tsx
     index.tsx                 Dashboard (cross-branch for SuperAdmin)
-    students/...  teachers/...  timetable/...  attendance/...
+    students/...  teachers/...  (students/import.tsx: Excel import, M1)  timetable/...  attendance/...
     leave-requests/...  fees/...  content/...  announcements/...
     setup/...                 classes, batches, rooms, subjects
     enquiries/... (P2)  exams/... (P2)  promotion/... (P2)  reports/... (P2)

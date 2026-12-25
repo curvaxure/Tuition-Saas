@@ -32,6 +32,9 @@ module.exports = {
       'success-soft': v('state-success-soft'),
       'warning-soft': v('state-warning-soft'),
       overlay: v('overlay'),
+      // Dark filled (shared name, contracts-ui-tokens.md): canvas .btn.ink,
+      // .fchip.on, website dark band and sign-up side panel.
+      ink: v('text-primary'),
     },
     textColor: {
       primary: v('text-primary'),
@@ -46,12 +49,17 @@ module.exports = {
       error: v('state-error'),
       success: v('state-success'),
       warning: v('state-warning'),
+      // Text and icons on bg-ink (shared names).
+      'on-ink': v('bg-base'),
+      'on-ink-muted': v('border-strong'),
     },
     borderColor: {
       transparent: 'transparent',
       default: v('border-default'),
       error: v('state-error'),
       strong: v('border-strong'),
+      // Outline on the ink band (Button inkOutline, shared name).
+      'on-ink-muted': v('border-strong'),
       // Canvas: a focused field takes the ink colour.
       ink: v('text-primary'),
       focus: v('focus-ring'),
@@ -73,6 +81,36 @@ module.exports = {
       body: ['15px', '22px'],
       small: ['13px', '18px'],
       caption: ['12px', '16px'],
+      // Shared canvas sizes outside the scale (contracts-ui-tokens.md): row
+      // titles, chips, small buttons 14/18; tight body 15/20.
+      label: ['14px', '18px'],
+      'body-tight': ['15px', '20px'],
+      // M1 module sizes. Wizard step numbers in the sidebar (canvas .wz-step
+      // small) 11/14.
+      micro: ['11px', '14px'],
+      // Sign-up code boxes (canvas .otp input): 24/30, spaced digits.
+      otp: ['24px', '30px'],
+      // Website (design/canvas/W-Site-*): clamp(34px,5vw,56px) and
+      // clamp(26px,3.4vw,38px) are the -sm / full sizes per breakpoint.
+      'site-hero': ['56px', '60px'],
+      'site-hero-sm': ['36px', '40px'],
+      'site-h2': ['38px', '44px'],
+      'site-h2-sm': ['28px', '32px'],
+      'site-lead': ['18px', '28px'],
+      'site-body': ['16px', '26px'],
+      'site-panel': ['40px', '46px'],
+      plan: ['22px', '28px'],
+      price: ['32px', '38px'],
+      // Website: small text 14/20 (cards, hero mock rows), links 14/22
+      // (header nav), footer links 14/30 (.foot a), brand and card titles
+      // 18/24 (.logo, .feat h3), legal headings 19/26 (.legal h2), sign-up
+      // panel lead 17/26 (.su-panel p).
+      'site-small': ['14px', '20px'],
+      'site-link': ['14px', '22px'],
+      'site-foot': ['14px', '30px'],
+      'site-title': ['18px', '24px'],
+      'site-legal-h': ['19px', '26px'],
+      'site-panel-lead': ['17px', '26px'],
     },
     // Custom fonts need one family per weight on native, so weight utilities are
     // replaced by family names: font-sans / font-medium / font-semibold / font-bold.
@@ -103,6 +141,10 @@ module.exports = {
       10: '40px',
       12: '48px',
       14: '56px',
+      // Website and wizard (canvas, 4-point multiples): .card.lg padding 28,
+      // .band padding 72.
+      7: '28px',
+      18: '72px',
     },
     // Canvas radii: fields and buttons 14, small buttons and icon tiles 12,
     // cards 18, sheets 24 (design/canvas/shared.css).
@@ -118,6 +160,24 @@ module.exports = {
       full: '9999px',
     },
     extend: {
+      // Canvas fields and the import drop zone use a 1.5 border (.field,
+      // .drop).
+      borderWidth: {
+        1.5: '1.5px',
+      },
+      letterSpacing: {
+        normal: '0px',
+        hero: '-1.2px',
+        h2: '-0.6px',
+        display: '-0.4px',
+        kicker: '0.8px',
+        eyebrow: '0.6px',
+        // Sign-up panel headline (.su-panel h1) and wizard card title (.wz h2).
+        panel: '-0.8px',
+        tight: '-0.2px',
+        // Sign-up code digits (canvas .otp input letter-spacing 10px).
+        otp: '10px',
+      },
       screens: {
         tablet: '768px',
         desktop: '1200px',
@@ -128,6 +188,16 @@ module.exports = {
         // Lists people read top to bottom, e.g. the notification inbox.
         reading: '720px',
         content: '1200px',
+        // Website and sign-up widths (canvas).
+        site: '1180px',
+        'site-intro': '860px',
+        'site-narrow': '820px',
+        'site-text': '680px',
+        'site-legal': '1060px',
+        signup: '440px',
+        wizard: '640px',
+        // Pricing and closing-band lead paragraphs (canvas max-width 640).
+        'site-copy': '640px',
       },
       // Component sizes outside the spacing scale: avatars, image previews
       // (Unit 09: a logo thumbnail and a file preview), menus and columns.
@@ -141,10 +211,16 @@ module.exports = {
         72: '288px',
         thumb: '96px',
         preview: '160px',
+        seg: '320px',
+        // Done badges (sign up done, wizard done): canvas 72.
+        18: '72px',
+        'signup-panel': '520px',
+        wizard: '248px',
       },
       height: {
         9: '36px',
         13: '52px',
+        18: '72px',
         19: '76px',
         24: '96px',
         thumb: '96px',

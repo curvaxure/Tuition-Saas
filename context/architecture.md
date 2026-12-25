@@ -474,6 +474,26 @@ Table list is in the requirements doc. Rules that shape every table:
   data export requests are logged in `data_requests` and handled by an
   Admin in the MVP.
 
+### SaaS website, sign up and onboarding (M1, 2026-12-24)
+
+- `site_leads` (no API reads; `submit_site_lead` for anyone, 5 a day per
+  phone or email, a hidden field drops bots). Read by platform staff in
+  M2's console.
+- Sign up: Edge Function `signup-start` (anon) checks
+  `signup_email_state` and `reserve_signup` (5 an hour per email, 300 a
+  day) and makes the login; the app verifies the emailed code, then
+  `create-centre`. `suggest_centre_code(name)`.
+- Onboarding state on `centres` (`onboarding_status` pending, skipped or
+  done; `onboarding_steps`), `gstin`; batches get `usual_days`,
+  `usual_starts_at`, `usual_ends_at`, `usual_room_id`. Wizard functions:
+  `my_centre_setup`, `save_centre_profile`, `save_centre_brand`,
+  `save_onboarding_branches`, `save_onboarding_academics`,
+  `save_onboarding_batch`, `mark_onboarding_step`, `skip_onboarding`,
+  `finish_onboarding`.
+- Student import: Edge Function `import-students` (staff; actions
+  `template`, `check`, `import` in turns of 25, at most 5,000 rows);
+  `usernames_taken(names)`.
+
 ## Auth and Access Model
 
 - Every person signs in with username + password. Supabase Auth needs an

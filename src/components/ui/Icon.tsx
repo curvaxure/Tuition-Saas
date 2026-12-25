@@ -13,6 +13,8 @@ export type IconTone =
   | 'onAccent'
   | 'accent2'
   | 'onAccent2'
+  | 'onInk'
+  | 'onInkMuted'
   | 'accent3'
   | 'info'
   | 'error'
@@ -30,6 +32,8 @@ const toneToken: Record<IconTone, TokenName> = {
   onAccent: '--text-on-accent',
   accent2: '--accent-secondary-text',
   onAccent2: '--text-on-secondary',
+  onInk: '--bg-base',
+  onInkMuted: '--border-strong',
   accent3: '--accent-tertiary-text',
   info: '--state-info',
   error: '--state-error',

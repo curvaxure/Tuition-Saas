@@ -12,6 +12,20 @@ the design pass (M6). Hosted project `wyjnxxubeamuoybmcgmf`: see
 "Hosted database" in saas-plan.md for what is loaded. Everything below this section is the history
 of the single-client Tuition-App it was ported from.
 
+- M1 (website, sign up, setup wizard, student import) built 2026-12-24
+  on `feat/saas-website-onboarding`: 8 website pages, email sign up with
+  a 14-day trial, 8-step setup wizard, import from Excel or CSV in the
+  wizard and on Students. Checks pass (typecheck, lint, format, 455 Jest
+  tests, web export); pgTAP 1,295 tests pass. Review fixes: migrations
+  renumbered to `202612241401xx`, tests to 70-71, pricing reads M2's
+  `public_plans()` with placeholder fallback, `centres.gstin` shared
+  with M2 (added only if missing). Open questions:
+  sign ups that stop after the email code leave a login with no centre
+  (it can resume; clean-up later); SMS code once a provider is chosen;
+  plan prices and limits come from M2 (website shows placeholders);
+  website copy, brand name and domain are placeholders; no pixel check
+  in a browser was possible from the build machine.
+
 Update this file after every meaningful implementation change.
 
 ## Current Phase
