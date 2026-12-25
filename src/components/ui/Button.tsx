@@ -13,10 +13,10 @@ import { Text, type TextTone } from './Text';
  * tint). outline: neutral (Cancel, Back). ghost: minor, text only. danger:
  * delete, sign out, refund. ink: dark filled (canvas .btn.ink, website "Talk
  * to sales" and "See plans and prices"). inkOutline: outline on the dark
- * website band.
+ * website band. destructive: filled red confirm (cancel plan, delete).
  */
 export type ButtonVariant =
-  'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'ink' | 'inkOutline';
+  'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'ink' | 'inkOutline' | 'destructive';
 /** sm: canvas .btn.sm, 40 high (website header, inline actions). */
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
@@ -28,6 +28,7 @@ const containerClass: Record<ButtonVariant, string> = {
   danger: 'border border-strong bg-surface hover:bg-error-soft active:bg-error-soft',
   ink: 'bg-ink hover:opacity-90 active:opacity-90',
   inkOutline: 'border border-on-ink-muted bg-transparent hover:opacity-90 active:opacity-90',
+  destructive: 'bg-error hover:opacity-90 active:opacity-90',
 };
 
 const labelTone: Record<ButtonVariant, TextTone & IconTone> = {
@@ -38,6 +39,7 @@ const labelTone: Record<ButtonVariant, TextTone & IconTone> = {
   danger: 'error',
   ink: 'onInk',
   inkOutline: 'onInk',
+  destructive: 'onInk',
 };
 
 const spinnerToken: Record<ButtonVariant, TokenName> = {
@@ -48,6 +50,7 @@ const spinnerToken: Record<ButtonVariant, TokenName> = {
   danger: '--state-error',
   ink: '--bg-base',
   inkOutline: '--bg-base',
+  destructive: '--bg-base',
 };
 
 export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
@@ -107,7 +110,7 @@ export function Button({
       <Text
         variant="bodyStrong"
         tone={labelTone[variant]}
-        className={cn('font-bold', size === 'lg' && 'text-[16px]', size === 'sm' && 'text-label')}
+        className={cn('font-bold', size === 'lg' && 'text-button-lg', size === 'sm' && 'text-label')}
       >
         {label}
       </Text>

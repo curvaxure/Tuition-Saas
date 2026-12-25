@@ -84,9 +84,6 @@ module.exports = {
       // Canvas parent page title ("Hi, Meera", P-Home) and receipt amount
       // (P-Receipt): 24/30.
       'stat-sm': ['24px', '30px'],
-      // Shared set (contracts-ui-tokens.md): canvas row titles, chips, small
-      // buttons 14/18.
-      label: ['14px', '18px'],
       // Canvas .dot count badge: 11/18 bold.
       badge: ['11px', '18px'],
       hero: ['26px', '32px'],
@@ -100,6 +97,8 @@ module.exports = {
       // titles, chips, small buttons 14/18; tight body 15/20.
       label: ['14px', '18px'],
       'body-tight': ['15px', '20px'],
+      // Canvas .btn.lg label: 16/20.
+      'button-lg': ['16px', '20px'],
       // M1 module sizes. Wizard step numbers in the sidebar (canvas .wz-step
       // small) 11/14.
       micro: ['11px', '14px'],
