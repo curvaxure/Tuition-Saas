@@ -9,7 +9,16 @@ import { EditorCard, PageBody, QueryView, SectionHeader } from '@/components/edi
 import { FilterButton } from '@/components/filterButton';
 import { FormSelect, FormTextField, useSaveError } from '@/components/formFields';
 import { ListSearch } from '@/components/listSearch';
-import { Card, EmptyState, ListItem, Select, StatusLabel, Text, useToast } from '@/components/ui';
+import {
+  Avatar,
+  Card,
+  EmptyState,
+  ListItem,
+  Select,
+  StatusLabel,
+  Text,
+  useToast,
+} from '@/components/ui';
 import { useBranches } from '@/features/shell/queries';
 import { matchesText } from '@/lib/search';
 import type { AdminAccount, CreatedAccount, PersonStatus } from '@/services/accountsApi';
@@ -156,9 +165,11 @@ export function AdminsScreen() {
                 {t('common.results', { count: shown.length })}
               </Text>
               <Card padded={false}>
-                {shown.map((admin) => (
+                {shown.map((admin, index) => (
                   <ListItem
                     key={admin.id}
+                    left={<Avatar name={admin.fullName} size="sm" tone="soft" />}
+                    divider={index > 0}
                     title={admin.fullName}
                     subtitle={[admin.username, branchName(admin.branchId)]
                       .filter(Boolean)
