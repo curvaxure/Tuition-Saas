@@ -932,7 +932,8 @@
       "enquiryLinking": "Marking the enquiry as joined…",
       "enquiryLinked": "The enquiry is marked as joined.",
       "enquiryLinkFailed": "The student was admitted, but the enquiry was not marked as joined: {{error}}",
-      "enquiryRetry": "Mark the enquiry again"
+      "enquiryRetry": "Mark the enquiry again",
+      "nextTo": "Next: {{step}}"
     },
     "infoNotSaved": "The account was created, but the date of birth and address were not saved. Add them from Edit.",
     "studentSearch": {
