@@ -95,7 +95,7 @@ export function TeacherPerformance({
         <TableCard
           title={title}
           columns={[
-            { key: 'name', label: t('reports.teachers.teacher'), width: 'w-60' },
+            { key: 'name', label: t('reports.teachers.teacher'), width: 'w-64' },
             { key: 'lectures', label: t('reports.teachers.lecturesHead'), width: 'w-28' },
             ...metrics(rows[0] as Row).map((m) => ({ key: m.key, label: m.label })),
           ]}

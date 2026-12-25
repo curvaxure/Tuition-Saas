@@ -497,7 +497,7 @@ function ResultsBody({
       return sum + (row && !row.absent && row.marks !== null ? row.marks : 0);
     }, 0);
   const columns: TableColumn[] = [
-    { key: 'name', label: t('exams.student'), width: 'w-44' },
+    { key: 'name', label: t('exams.student'), width: 'w-36' },
     ...papers.map((p) => ({
       key: p.id,
       label: p.subjectName,

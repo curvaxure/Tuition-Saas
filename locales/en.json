@@ -1467,7 +1467,17 @@
       "youtube": "Paste a YouTube video link, like https://youtu.be/…",
       "body": "Keep the class note under 4,000 characters."
     },
-    "searchHint": "Title, text or file name"
+    "searchHint": "Title, text or file name",
+    "office": {
+      "library": "Content library · office",
+      "shared": "Shared with the subject’s teacher. You and the teacher can both add, edit or delete here, and students see it straight away.",
+      "homeNote": "Notes, class notes and YouTube links are shared with each teacher. Either of you can add them.",
+      "about": "Notes, recordings and class notes per batch and subject",
+      "classes": "Classes",
+      "allClasses": "All classes",
+      "find": "Find a subject or batch",
+      "pick": "Pick a subject to see its content here."
+    }
   },
   "assignments": {
     "due": "Due {{when}}",
