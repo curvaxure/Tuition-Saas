@@ -182,7 +182,7 @@
       "hint": "Click an empty slot to add a lecture. Clashes with a teacher or room, and rooms that are too small, are shown before you save."
     },
     "edit": {
-      "scopeLabel": "What to change",
+      "scopeLabel": "Change",
       "everyWeek": "Every week",
       "onlyThis": "Only this lecture",
       "addTitle": "Add a lecture",
@@ -201,14 +201,20 @@
       "startsAt": "Starts",
       "endsAt": "Ends",
       "timeHint": "24-hour time, e.g. 16:00",
-      "meetLink": "Meet link (optional)",
+      "meetLink": "Meeting link (optional)",
       "meetLinkHint": "For online classes, e.g. https://meet.google.com/abc-defg-hij",
       "startsOn": "From",
       "endsOn": "Until",
       "seriesNote": "Lectures already taken, and lectures changed on their own, stay as they are.",
-      "stop": "Stop this weekly lecture from today",
-      "stopConfirm": "Tap again to stop it from today",
-      "stopped": "Weekly lecture stopped"
+      "stop": "Remove from timetable",
+      "stopped": "Weekly lecture stopped",
+      "stopHint": "Future lectures go. Past attendance stays.",
+      "editTitle": "Edit lecture",
+      "summary": "{{subject}} · {{from}} to {{to}}",
+      "save": "Save lecture",
+      "removeTitle": "Remove {{subject}} on {{day}}s?",
+      "removeBody": "Lectures from today on are removed. Attendance already taken stays in reports.",
+      "remove": "Remove"
     },
     "clash": {
       "title": "Can't save: this clashes with",
@@ -244,7 +250,9 @@
       "moveSave": "Move lecture",
       "moved": "Lecture moved. The batch has been told.",
       "restored": "Lecture restored. The batch has been told.",
-      "restoreHint": "It goes back to its time and room, if they are still free."
+      "restoreHint": "It goes back to its time and room, if they are still free.",
+      "cancelOne": "Cancel one lecture",
+      "cancelOneHint": "Students get a push alert"
     },
     "calendar": {
       "previous": "Previous month",

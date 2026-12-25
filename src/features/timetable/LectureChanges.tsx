@@ -7,7 +7,7 @@ import { View } from 'react-native';
 
 import { QueryView } from '@/components/editor';
 import { FormDateField, FormSelect, FormTextField, useSaveError } from '@/components/formFields';
-import { Button, Card, Text, useToast } from '@/components/ui';
+import { Button, Card, ListItem, Text, useToast } from '@/components/ui';
 import { useRooms } from '@/features/setup/queries';
 import { formatDayShort, istClock, istDate, istInstant, todayIst } from '@/lib/dates';
 import type { Lecture } from '@/services/timetableApi';
@@ -37,10 +37,16 @@ export function LectureChanges({
   lecture,
   allowMove,
   onDone,
+  asRow = false,
 }: {
   lecture: Lecture;
   allowMove: boolean;
   onDone?: () => void;
+  /**
+   * The office lecture editor (canvas A-LectureEdit): a "Cancel one
+   * lecture" row in a flat card instead of the titled card.
+   */
+  asRow?: boolean;
 }) {
   const { t } = useTranslation();
   const toast = useToast();
@@ -73,6 +79,21 @@ export function LectureChanges({
         onClose={() => setMode('idle')}
         onDone={() => finish(t('timetable.change.moved'))}
       />
+    );
+  }
+
+  if (asRow && lecture.status !== 'cancelled') {
+    return (
+      <Card padded={false}>
+        <ListItem
+          icon={XCircle}
+          iconTone="a"
+          title={t('timetable.change.cancelOne')}
+          accessibilityLabel={t('timetable.change.cancelOne')}
+          subtitle={t('timetable.change.cancelOneHint')}
+          onPress={() => setMode('cancel')}
+        />
+      </Card>
     );
   }
 

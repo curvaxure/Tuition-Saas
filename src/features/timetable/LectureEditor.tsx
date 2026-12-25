@@ -1,10 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useState } from 'react';
-import { useForm, useWatch } from 'react-hook-form';
+import { Check, Trash2, X } from 'lucide-react-native';
+import { useState, type ReactNode } from 'react';
+import { Controller, useForm, useWatch, type Control } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { ChoiceChips, EditorCard, QueryView } from '@/components/editor';
+import { QueryView } from '@/components/editor';
 import {
   FormCheckbox,
   FormDateField,
@@ -12,8 +13,20 @@ import {
   FormTextField,
   useSaveError,
 } from '@/components/formFields';
-import { Banner, Button, Text, useToast } from '@/components/ui';
+import {
+  Banner,
+  Button,
+  Card,
+  Heading,
+  IconButton,
+  ListItem,
+  RadioGroup,
+  Segmented,
+  Text,
+  useToast,
+} from '@/components/ui';
 import { useBatchHeadcounts, useTeachers } from '@/features/accounts/queries';
+import { SubjectSquare } from '@/features/office';
 import { useRooms, useSubjects } from '@/features/setup/queries';
 import {
   formatDate,
@@ -26,6 +39,7 @@ import {
   todayIst,
   weekdayName,
 } from '@/lib/dates';
+import { useBreakpoint } from '@/lib/useBreakpoint';
 import type { AcademicYear } from '@/services/api';
 import type { Batch } from '@/services/setupApi';
 import * as timetableApi from '@/services/timetableApi';
@@ -42,7 +56,11 @@ type Scope = 'series' | 'one';
 /**
  * Add a lecture (weekly or one-off) or change one: only this lecture, or
  * its weekly lecture. Clashes are checked before saving and block it;
- * a room too small for the batch is only a warning.
+ * a room too small for the batch is only a warning. Shown in place above
+ * the week (canvas A-LectureEdit, and the W-A-LectureEdit dialog): the
+ * title with a close button, the lecture, "Change" (every week or only
+ * this one), the fields, "Cancel one lecture" and "Remove from
+ * timetable", then Save lecture.
  */
 export function LectureEditor({
   batch,
@@ -63,19 +81,41 @@ export function LectureEditor({
   const series = useSeries(lecture?.seriesId && scope === 'series' ? lecture.seriesId : null);
   // When the editor opened; a lecture that has started cannot be cancelled.
   const [openedAt] = useState(() => Date.now());
+  const day = lecture ? istDate(lecture.startsAt) : target.kind === 'new' ? target.date : '';
+  const cancelRow =
+    scope === 'one' && lecture && new Date(lecture.startsAt).getTime() > openedAt ? (
+      <LectureChanges lecture={lecture} allowMove={false} onDone={onDone} asRow />
+    ) : null;
 
   return (
-    <View className="w-full max-w-reading gap-3">
+    <Card className="w-full gap-3.5 tablet:max-w-panel">
+      <View className="flex-row items-center gap-2">
+        <View className="min-w-0 flex-1 gap-0.5">
+          <Heading variant="heading">
+            {lecture ? t('timetable.edit.editTitle') : t('timetable.edit.addTitle')}
+          </Heading>
+          <Text variant="small" tone="muted">
+            {`${batch.name} · ${weekdayName(isoWeekday(day))}`}
+          </Text>
+        </View>
+        <IconButton icon={X} accessibilityLabel={t('setup.cancel')} onPress={onDone} />
+      </View>
+      {lecture ? <LectureSummary lecture={lecture} /> : null}
       {lecture?.seriesId ? (
-        <ChoiceChips
-          label={t('timetable.edit.scopeLabel')}
-          options={[
-            { value: 'series' as const, label: t('timetable.edit.everyWeek') },
-            { value: 'one' as const, label: t('timetable.edit.onlyThis') },
-          ]}
-          value={scope}
-          onChange={setScope}
-        />
+        <View className="gap-1.5">
+          <Text variant="label" tone="secondary">
+            {t('timetable.edit.scopeLabel')}
+          </Text>
+          <Segmented<Scope>
+            label={t('timetable.edit.scopeLabel')}
+            options={[
+              { value: 'series', label: t('timetable.edit.everyWeek') },
+              { value: 'one', label: t('timetable.edit.onlyThis') },
+            ]}
+            value={scope}
+            onChange={setScope}
+          />
+        </View>
       ) : null}
       {scope === 'series' && lecture ? (
         <QueryView
@@ -103,12 +143,67 @@ export function LectureEditor({
           series={null}
           newDate={target.kind === 'new' ? target.date : undefined}
           onDone={onDone}
+          after={cancelRow}
         />
       )}
-      {scope === 'one' && lecture && new Date(lecture.startsAt).getTime() > openedAt ? (
-        <LectureChanges lecture={lecture} allowMove={false} onDone={onDone} />
-      ) : null}
+    </Card>
+  );
+}
+
+/** Canvas: the lecture's subject square, subject and times, and who and where. */
+function LectureSummary({ lecture }: { lecture: Lecture }) {
+  const { t } = useTranslation();
+  return (
+    <View className="flex-row items-center gap-3 rounded-xl bg-subtle p-3">
+      <SubjectSquare name={lecture.subjectName} />
+      <View className="min-w-0 flex-1">
+        <Text variant="bodyStrong" numberOfLines={1}>
+          {t('timetable.edit.summary', {
+            subject: lecture.subjectName,
+            from: formatIstTime(lecture.startsAt),
+            to: formatIstTime(lecture.endsAt),
+          })}
+        </Text>
+        <Text variant="caption" tone="muted" numberOfLines={1}>
+          {[
+            lecture.teacherName,
+            lecture.roomName ?? t('timetable.online'),
+            lecture.seriesId ? t('timetable.week.weekly') : t('timetable.week.once'),
+          ].join(' · ')}
+        </Text>
+      </View>
     </View>
+  );
+}
+
+/** Canvas field with one .fchip choice (teacher, room). */
+function FormChoiceChips({
+  control,
+  name,
+  label,
+  options,
+}: {
+  control: Control<LectureForm, unknown, LectureValues>;
+  name: 'teacherId' | 'roomId';
+  label: string;
+  options: readonly { value: string; label: string }[];
+}) {
+  const { t } = useTranslation();
+  return (
+    <Controller
+      control={control}
+      name={name}
+      render={({ field, fieldState }) => (
+        <RadioGroup
+          variant="chips"
+          label={label}
+          options={options}
+          value={field.value}
+          onChange={field.onChange}
+          error={fieldState.error?.message ? t(fieldState.error.message as never) : undefined}
+        />
+      )}
+    />
   );
 }
 
@@ -176,6 +271,7 @@ function LectureFields({
   series,
   newDate,
   onDone,
+  after,
 }: {
   batch: Batch;
   year: AcademicYear;
@@ -183,9 +279,12 @@ function LectureFields({
   series: Series | null;
   newDate?: string;
   onDone: () => void;
+  /** Rows under the fields, above the buttons (Cancel one lecture). */
+  after?: ReactNode;
 }) {
   const { t } = useTranslation();
   const toast = useToast();
+  const wide = useBreakpoint() !== 'phone';
   const subjects = useSubjects([batch.branchId]);
   const teachers = useTeachers(batch.branchId);
   const rooms = useRooms(batch.branchId);
@@ -295,119 +394,112 @@ function LectureFields({
     }
   });
 
-  const title = series
-    ? t('timetable.edit.seriesTitle')
-    : lecture
-      ? t('timetable.edit.oneTitle', { day: formatDayShort(istDate(lecture.startsAt)) })
-      : t('timetable.edit.addTitle');
+  const teacherField =
+    subjectId && teacherOptions.length === 0 ? (
+      <Banner tone="info" message={t('timetable.edit.noTeacher')} />
+    ) : (
+      <FormChoiceChips
+        control={control}
+        name="teacherId"
+        label={t('timetable.edit.teacher')}
+        options={teacherOptions}
+      />
+    );
 
   return (
-    <EditorCard
-      title={title}
-      onSave={() => void onSave()}
-      onCancel={onDone}
-      saving={saving}
-      errorMessage={saveError}
+    <QueryView
+      pending={subjects.isPending || teachers.isPending || rooms.isPending || assignments.isPending}
+      error={subjects.isError || teachers.isError || rooms.isError || assignments.isError}
+      onRetry={() => {
+        void subjects.refetch();
+        void teachers.refetch();
+        void rooms.refetch();
+        void assignments.refetch();
+      }}
     >
-      <QueryView
-        pending={
-          subjects.isPending || teachers.isPending || rooms.isPending || assignments.isPending
-        }
-        error={subjects.isError || teachers.isError || rooms.isError || assignments.isError}
-        onRetry={() => {
-          void subjects.refetch();
-          void teachers.refetch();
-          void rooms.refetch();
-          void assignments.refetch();
-        }}
-      >
-        <View className="gap-4">
-          <FormSelect
-            control={control}
-            name="subjectId"
-            label={t('timetable.edit.subject')}
-            options={subjectOptions}
-          />
-          {subjectId && teacherOptions.length === 0 ? (
-            <Banner tone="info" message={t('timetable.edit.noTeacher')} />
-          ) : (
-            <FormSelect
+      <View className="gap-3.5">
+        <FormSelect
+          control={control}
+          name="subjectId"
+          label={t('timetable.edit.subject')}
+          options={subjectOptions}
+        />
+        <View className="gap-3.5 tablet:flex-row">
+          <View className="min-w-0 tablet:flex-1">{teacherField}</View>
+          <View className="min-w-0 tablet:flex-1">
+            <FormChoiceChips
               control={control}
-              name="teacherId"
-              label={t('timetable.edit.teacher')}
-              options={teacherOptions}
+              name="roomId"
+              label={t('timetable.edit.room')}
+              options={roomOptions}
             />
-          )}
-          <FormSelect
-            control={control}
-            name="roomId"
-            label={t('timetable.edit.room')}
-            options={roomOptions}
-          />
-          {room && students > room.capacity ? (
-            <Banner
-              tone="warning"
-              message={t('timetable.edit.capacity', {
-                room: room.name,
-                seats: room.capacity,
-                count: students,
-              })}
-            />
-          ) : null}
-          {!lecture ? (
-            <FormCheckbox control={control} name="weekly" label={t('timetable.edit.weekly')} />
-          ) : null}
-          {weekly ? (
-            <FormSelect
-              control={control}
-              name="weekday"
-              label={t('timetable.edit.weekday')}
-              options={[1, 2, 3, 4, 5, 6, 7].map((day) => ({
-                value: String(day),
-                label: weekdayName(day),
-              }))}
-            />
-          ) : (
-            <FormDateField
-              control={control}
-              name="date"
-              label={t('timetable.edit.date')}
-              min={year.startsOn}
-              max={year.endsOn}
-            />
-          )}
-          <View className="flex-row flex-wrap gap-3">
-            <View className="min-w-0 flex-1">
-              <FormTextField
-                control={control}
-                name="startsAt"
-                label={t('timetable.edit.startsAt')}
-                hint={t('timetable.edit.timeHint')}
-                keyboardType="numbers-and-punctuation"
-                maxLength={5}
-              />
-            </View>
-            <View className="min-w-0 flex-1">
-              <FormTextField
-                control={control}
-                name="endsAt"
-                label={t('timetable.edit.endsAt')}
-                keyboardType="numbers-and-punctuation"
-                maxLength={5}
-              />
-            </View>
           </View>
-          <FormTextField
-            control={control}
-            name="meetLink"
-            label={t('timetable.edit.meetLink')}
-            hint={t('timetable.edit.meetLinkHint')}
-            autoCapitalize="none"
-            keyboardType="url"
+        </View>
+        {room && students > room.capacity ? (
+          <Banner
+            tone="warning"
+            message={t('timetable.edit.capacity', {
+              room: room.name,
+              seats: room.capacity,
+              count: students,
+            })}
           />
-          {weekly ? (
-            <>
-              <View className="flex-row flex-wrap gap-3">
+        ) : null}
+        {!lecture ? (
+          <FormCheckbox control={control} name="weekly" label={t('timetable.edit.weekly')} />
+        ) : null}
+        {weekly ? (
+          <FormSelect
+            control={control}
+            name="weekday"
+            label={t('timetable.edit.weekday')}
+            options={[1, 2, 3, 4, 5, 6, 7].map((day) => ({
+              value: String(day),
+              label: weekdayName(day),
+            }))}
+          />
+        ) : (
+          <FormDateField
+            control={control}
+            name="date"
+            label={t('timetable.edit.date')}
+            min={year.startsOn}
+            max={year.endsOn}
+          />
+        )}
+        <View className="flex-row gap-3">
+          <View className="min-w-0 flex-1">
+            <FormTextField
+              control={control}
+              name="startsAt"
+              label={t('timetable.edit.startsAt')}
+              hint={t('timetable.edit.timeHint')}
+              keyboardType="numbers-and-punctuation"
+              maxLength={5}
+            />
+          </View>
+          <View className="min-w-0 flex-1">
+            <FormTextField
+              control={control}
+              name="endsAt"
+              label={t('timetable.edit.endsAt')}
+              keyboardType="numbers-and-punctuation"
+              maxLength={5}
+            />
+          </View>
+        </View>
+        <FormTextField
+          control={control}
+          name="meetLink"
+          label={t('timetable.edit.meetLink')}
+          hint={t('timetable.edit.meetLinkHint')}
+          autoCapitalize="none"
+          keyboardType="url"
+        />
+        {weekly ? (
+          <>
+            <View className="flex-row gap-3">
+              <View className="min-w-0 flex-1">
                 <FormDateField
                   control={control}
                   name="startsOn"
@@ -415,7 +507,9 @@ function LectureFields({
                   min={year.startsOn}
                   max={year.endsOn}
                 />
-                {untilYearEnd ? null : (
+              </View>
+              {untilYearEnd ? null : (
+                <View className="min-w-0 flex-1">
                   <FormDateField
                     control={control}
                     name="endsOn"
@@ -423,53 +517,107 @@ function LectureFields({
                     min={year.startsOn}
                     max={year.endsOn}
                   />
-                )}
-              </View>
-              <FormCheckbox
-                control={control}
-                name="untilYearEnd"
-                label={t('timetable.assign.untilYearEnd', { date: formatDate(year.endsOn) })}
-              />
-              {series ? <Text tone="secondary">{t('timetable.edit.seriesNote')}</Text> : null}
-            </>
-          ) : null}
-          {clashes.length > 0 ? (
-            <View accessibilityRole="alert" className="gap-1">
-              <Text tone="error" variant="bodyStrong">
-                {t('timetable.clash.title')}
-              </Text>
-              {clashes.slice(0, 3).map((clash, i) => (
-                <Text key={`${clash.kind}-${clash.startsAt}-${i}`} tone="error">
-                  {describe(clash)}
-                </Text>
-              ))}
-              {clashes.length > 3 ? (
-                <Text tone="error">{t('timetable.clash.more', { count: clashes.length - 3 })}</Text>
-              ) : null}
+                </View>
+              )}
             </View>
-          ) : null}
-          {series ? (
-            <Button
-              label={confirmStop ? t('timetable.edit.stopConfirm') : t('timetable.edit.stop')}
-              variant="danger"
-              loading={endSeries.isPending}
-              disabled={saving}
-              onPress={() => {
-                if (!confirmStop) return setConfirmStop(true);
-                endSeries.mutate(
-                  { id: series.id, lastDay: null },
-                  {
-                    onSuccess: () => {
-                      toast.show(t('timetable.edit.stopped'), 'success');
-                      onDone();
-                    },
-                  },
-                );
-              }}
+            <FormCheckbox
+              control={control}
+              name="untilYearEnd"
+              label={t('timetable.assign.untilYearEnd', { date: formatDate(year.endsOn) })}
             />
-          ) : null}
+            {series ? (
+              <Card tone="accentSoft" className="p-3">
+                <Text variant="small" tone="secondary">
+                  {t('timetable.edit.seriesNote')}
+                </Text>
+              </Card>
+            ) : null}
+          </>
+        ) : null}
+        {clashes.length > 0 ? (
+          <Card tone="error" accessibilityRole="alert" className="gap-1 p-3">
+            <Text tone="error" variant="bodyStrong">
+              {t('timetable.clash.title')}
+            </Text>
+            {clashes.slice(0, 3).map((clash, i) => (
+              <Text key={`${clash.kind}-${clash.startsAt}-${i}`} variant="small" tone="secondary">
+                {describe(clash)}
+              </Text>
+            ))}
+            {clashes.length > 3 ? (
+              <Text variant="small" tone="secondary">
+                {t('timetable.clash.more', { count: clashes.length - 3 })}
+              </Text>
+            ) : null}
+          </Card>
+        ) : null}
+        {series ? (
+          confirmStop ? (
+            <Card tone="error" className="gap-3 p-3.5">
+              <Text variant="bodyStrong">
+                {t('timetable.edit.removeTitle', {
+                  subject: lecture?.subjectName ?? '',
+                  day: weekdayName(series.weekday),
+                })}
+              </Text>
+              <Text variant="small" tone="secondary">
+                {t('timetable.edit.removeBody')}
+              </Text>
+              <View className="flex-row justify-end gap-2.5">
+                <Button
+                  label={t('timetable.change.keep')}
+                  variant="outline"
+                  disabled={endSeries.isPending}
+                  onPress={() => setConfirmStop(false)}
+                />
+                <Button
+                  label={t('timetable.edit.remove')}
+                  variant="destructive"
+                  loading={endSeries.isPending}
+                  onPress={() =>
+                    endSeries.mutate(
+                      { id: series.id, lastDay: null },
+                      {
+                        onSuccess: () => {
+                          toast.show(t('timetable.edit.stopped'), 'success');
+                          onDone();
+                        },
+                      },
+                    )
+                  }
+                />
+              </View>
+            </Card>
+          ) : (
+            <Card padded={false}>
+              <ListItem
+                icon={Trash2}
+                iconTone="r"
+                title={t('timetable.edit.stop')}
+                subtitle={t('timetable.edit.stopHint')}
+                disabled={saving}
+                onPress={() => setConfirmStop(true)}
+              />
+            </Card>
+          )
+        ) : null}
+        {after}
+        {saveError ? (
+          <Text tone="error" accessibilityRole="alert" accessibilityLiveRegion="polite">
+            {saveError}
+          </Text>
+        ) : null}
+        <View className="flex-row justify-end gap-2.5">
+          <Button label={t('setup.cancel')} variant="outline" disabled={saving} onPress={onDone} />
+          <Button
+            label={t('timetable.edit.save')}
+            icon={Check}
+            loading={saving}
+            className={wide ? undefined : 'flex-1'}
+            onPress={() => void onSave()}
+          />
         </View>
-      </QueryView>
-    </EditorCard>
+      </View>
+    </QueryView>
   );
 }
