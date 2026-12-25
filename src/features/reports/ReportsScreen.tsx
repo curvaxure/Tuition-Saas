@@ -5,15 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 
 import { ChoiceChips, PageBody, QueryView } from '@/components/editor';
-import {
-  Banner,
-  Button,
-  Card,
-  DateField,
-  EmptyState,
-  Text,
-  useToast,
-} from '@/components/ui';
+import { Banner, Button, Card, DateField, EmptyState, Text, useToast } from '@/components/ui';
 import { useWorkingBranch } from '@/features/setup/parts';
 import { useAcademicYears } from '@/features/shell/queries';
 import { formatDate, todayIst } from '@/lib/dates';
