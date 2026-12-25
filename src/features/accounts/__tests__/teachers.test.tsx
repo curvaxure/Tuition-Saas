@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import { ToastProvider } from '@/components/ui';
+import { formatDate } from '@/lib/dates';
 import { formatRupees, paiseToRupeesText, rupeesToPaise, RUPEES_PATTERN } from '@/lib/money';
 import type { NewAccount, TeacherAccount } from '@/services/accountsApi';
 
@@ -147,7 +148,7 @@ describe('TeachersScreen', () => {
   it('lists teachers with subjects and pay', async () => {
     await renderScreen();
     expect(await screen.findByText('Ravi Joshi')).toBeTruthy();
-    expect(screen.getByText('ravi.joshi · 1 subject · ₹600 a lecture')).toBeTruthy();
+    expect(screen.getByText('Maths · Pune')).toBeTruthy();
     expect(mockList).toHaveBeenCalledWith('b1');
   });
 
@@ -165,10 +166,10 @@ describe('TeachersScreen', () => {
 
     await fireEvent.changeText(screen.getByLabelText('Full name'), 'Meena Rao');
     await fireEvent.changeText(screen.getByLabelText('Username'), 'meena.rao');
-    await fireEvent.press(screen.getByRole('tab', { name: 'Per hour' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Per hour' }));
     await fireEvent.changeText(screen.getByLabelText('Rate (₹)'), '450.5');
-    await fireEvent.press(screen.getByRole('checkbox', { name: 'Science' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Science' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Create account' }));
 
     await waitFor(() => expect(mockCreate).toHaveBeenCalled());
     expect(mockCreate.mock.calls[0]?.[0]).toEqual({
@@ -189,7 +190,7 @@ describe('TeachersScreen', () => {
     await renderScreen();
     await fireEvent.press(await screen.findByRole('button', { name: 'Add teacher' }));
     await fireEvent.changeText(screen.getByLabelText('Rate (₹)'), '12.345');
-    await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Create account' }));
     expect(await screen.findByText('Enter an amount in rupees, like 600 or 600.50.')).toBeTruthy();
     expect(mockCreate).not.toHaveBeenCalled();
   });
@@ -200,7 +201,7 @@ describe('TeachersScreen', () => {
     await fireEvent.press(await screen.findByText('Ravi Joshi'));
     expect(
       await screen.findByText(
-        'Also works in another branch, so only the SuperAdmin can delete this account. You can take them off Pune.',
+        'Also works in another branch, so only the Centre head can delete this account. You can take them off Pune.',
       ),
     ).toBeTruthy();
     expect(mockCanManage).toHaveBeenCalledWith('t1', 'delete');
@@ -217,10 +218,11 @@ describe('TeachersScreen', () => {
   it('saves subjects of the branch for an Admin without touching branches', async () => {
     await renderScreen();
     await fireEvent.press(await screen.findByText('Ravi Joshi'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Edit' }));
     // An Admin sees only their branch's subjects.
     expect(screen.queryByText('Physics')).toBeNull();
-    await fireEvent.press(screen.getByRole('checkbox', { name: 'Science' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Science' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Save changes' }));
     await waitFor(() => expect(mockCalls).toContain('subjects s1 -> s1,s2'));
     // Unchanged details and pay are not saved again.
     expect(mockCalls).toEqual(['subjects s1 -> s1,s2']);
@@ -229,9 +231,11 @@ describe('TeachersScreen', () => {
   it('saves a pay change for this branch from the month picked', async () => {
     await renderScreen();
     await fireEvent.press(await screen.findByText('Ravi Joshi'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Edit' }));
     await fireEvent.changeText(screen.getByLabelText('Rate (₹)'), '700');
-    await fireEvent.press(screen.getByText('Next month'));
-    await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+    await fireEvent.press(screen.getByRole('button', { name: /^From: / }));
+    await fireEvent.press(screen.getByRole('radio', { name: formatDate(payMonth('next')) }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Save changes' }));
     await waitFor(() => expect(mockCalls.some((c) => c.startsWith('pay b1 '))).toBe(true));
     expect(mockCalls[0]).toBe(`pay b1 ${payMonth('next')} per_lecture 70000`);
   });
@@ -265,10 +269,12 @@ describe('TeachersScreen', () => {
     await renderScreen();
     expect(screen.queryByRole('button', { name: 'Add from another branch' })).toBeNull();
     await fireEvent.press(await screen.findByText('Ravi Joshi'));
-    await fireEvent.press(screen.getByRole('checkbox', { name: 'Nashik' }));
-    await fireEvent.press(await screen.findByRole('checkbox', { name: 'Physics' }));
-    await fireEvent.press(screen.getByRole('checkbox', { name: 'Pune' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Edit' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Nashik' }));
+    // With two branches ticked, each subject chip names its branch.
+    await fireEvent.press(await screen.findByRole('button', { name: 'Physics · Nashik' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Pune' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Save changes' }));
     await waitFor(() => expect(mockCalls).toContain('remove b1'));
     expect(mockCalls).toEqual([
       'add b2',
@@ -282,8 +288,9 @@ describe('TeachersScreen', () => {
     mockSuper = true;
     await renderScreen();
     await fireEvent.press(await screen.findByText('Ravi Joshi'));
-    await fireEvent.press(screen.getByRole('checkbox', { name: 'Pune' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Edit' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Pune' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Save changes' }));
     expect(await screen.findByText('Pick at least one branch.')).toBeTruthy();
     expect(mockCalls).toEqual([]);
   });

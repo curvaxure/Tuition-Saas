@@ -134,7 +134,7 @@ describe('StaffLeaveScreen', () => {
     await wrap(<StaffLeaveScreen />);
     await fireEvent.press(await screen.findByText('Aarav Shah'));
     expect(
-      screen.getByText('Only Admins with the Academics switch can approve or reject.'),
+      screen.getByText('Only office staff with the Academics switch can approve or reject.'),
     ).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Approve' })).toBeNull();
   });

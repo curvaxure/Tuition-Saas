@@ -1,6 +1,6 @@
-import { AttendanceSheetScreen } from '@/features/attendance/AttendanceSheetScreen';
+import { StaffSheetScreen } from '@/features/attendance/StaffSheetScreen';
 import { useCanEditTimetable } from '@/features/timetable/StaffTimetableScreen';
 
 export default function StaffAttendanceSheetRoute() {
-  return <AttendanceSheetScreen section="staff" canEdit={useCanEditTimetable()} />;
+  return <StaffSheetScreen canEdit={useCanEditTimetable()} />;
 }

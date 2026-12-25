@@ -19,7 +19,6 @@ import {
   Button,
   Card,
   Checkbox,
-  DateField,
   EmptyState,
   Heading,
   ListItem,
@@ -31,7 +30,6 @@ import {
 } from '@/components/ui';
 import { formatMarks } from '@/features/assignments/schema';
 import { DeleteButton } from '@/features/content/parts';
-import { useBatches, useSubjects } from '@/features/setup/queries';
 import { useWorkingBranch } from '@/features/setup/parts';
 import { useActiveYear } from '@/features/shell/useActiveYear';
 import { formatDate, formatMoment } from '@/lib/dates';
@@ -48,10 +46,10 @@ import {
   useMarksSheet,
   usePublishResults,
   useReportCards,
-  useSaveExam,
   useSaveMarks,
 } from './queries';
-import { defaultPass, marksOk, maxOk } from './schema';
+import { ExamEditor } from './ExamEditor';
+import { marksOk } from './schema';
 
 type View_ =
   | { kind: 'list' }
@@ -245,244 +243,8 @@ function ExamItem({
   );
 }
 
-// ---------------------------------------------------------------------
-// Editor
-// ---------------------------------------------------------------------
-
-interface SubjectDraft {
-  on: boolean;
-  max: string;
-  pass: string;
-  date: string;
-}
-
-/** Set up or change an exam: batch, name, dates and subjects. */
-export function ExamEditor({
-  branchId,
-  yearId,
-  exam,
-  onDone,
-}: {
-  branchId: string | null;
-  yearId: string | undefined;
-  exam: ExamDetail | null;
-  /** The saved exam's id, or null on cancel. */
-  onDone: (id: string | null) => void;
-}) {
-  const { t } = useTranslation();
-  const toast = useToast();
-  const save = useSaveExam();
-  const saveError = useSaveError(save.error);
-  const batches = useBatches(branchId, yearId);
-  const subjects = useSubjects(branchId ? [branchId] : []);
-  const [batchId, setBatchId] = useState(exam?.batchId ?? '');
-  const [name, setName] = useState(exam?.name ?? '');
-  const [startsOn, setStartsOn] = useState(exam?.startsOn ?? '');
-  const [endsOn, setEndsOn] = useState(exam?.endsOn ?? '');
-  const [drafts, setDrafts] = useState<Record<string, SubjectDraft>>(() =>
-    Object.fromEntries(
-      (exam?.subjects ?? []).map((s) => [
-        s.subjectId,
-        { on: true, max: String(s.maxMarks), pass: String(s.passMarks), date: s.examDate ?? '' },
-      ]),
-    ),
-  );
-  const [tried, setTried] = useState(false);
-
-  const batch = (batches.data ?? []).find((b) => b.id === batchId);
-  const subjectName = (id: string) => subjects.data?.find((s) => s.id === id)?.name ?? '';
-  const batchSubjects = (batch?.subjectIds ?? [])
-    .map((id) => ({ id, name: subjectName(id) }))
-    .sort((a, b) => a.name.localeCompare(b.name));
-  const chosen = batchSubjects.filter((s) => drafts[s.id]?.on);
-  const draft = (id: string): SubjectDraft =>
-    drafts[id] ?? { on: false, max: '100', pass: '35', date: '' };
-  const setDraft = (id: string, patch: Partial<SubjectDraft>) =>
-    setDrafts((all) => ({ ...all, [id]: { ...draft(id), ...patch } }));
-
-  const errors = {
-    batch: batchId ? null : t('exams.errors.batch'),
-    name: name.trim().length >= 1 && name.trim().length <= 80 ? null : t('exams.errors.name'),
-    dates: startsOn && endsOn && endsOn >= startsOn ? null : t('exams.errors.dates'),
-    subjects: chosen.length > 0 ? null : t('exams.errors.subjects'),
-  };
-  const subjectError = (id: string) => {
-    const d = draft(id);
-    if (!maxOk(d.max)) return t('exams.errors.max');
-    if (!/^\d{1,4}$/.test(d.pass.trim()) || Number(d.pass) > Number(d.max))
-      return t('exams.errors.pass');
-    if (d.date && (d.date < startsOn || d.date > endsOn)) return t('exams.errors.subjectDate');
-    return null;
-  };
-  const valid =
-    Object.values(errors).every((e) => e === null) &&
-    chosen.every((s) => subjectError(s.id) === null);
-
-  const onSave = () => {
-    setTried(true);
-    if (!valid) return;
-    save.mutate(
-      {
-        id: exam?.id ?? null,
-        batchId,
-        name: name.trim(),
-        startsOn,
-        endsOn,
-        subjects: chosen.map((s) => {
-          const d = draft(s.id);
-          return {
-            subjectId: s.id,
-            maxMarks: Number(d.max),
-            passMarks: Number(d.pass),
-            examDate: d.date || null,
-          };
-        }),
-      },
-      {
-        onSuccess: (id) => {
-          toast.show(exam ? t('exams.saved') : t('exams.created'), 'success');
-          onDone(id);
-        },
-      },
-    );
-  };
-
-  return (
-    <View className="w-full max-w-reading gap-3">
-      <BackButton label={t('exams.title')} onPress={() => onDone(null)} />
-      <Card className="gap-4">
-        <Text variant="heading">{exam ? t('exams.editTitle') : t('exams.newTitle')}</Text>
-        {exam ? (
-          <Text tone="secondary">{exam.batchName}</Text>
-        ) : (
-          <Select
-            variant="field"
-            label={t('exams.batch')}
-            placeholder={t('exams.chooseBatch')}
-            value={batchId}
-            onChange={(value) => {
-              setBatchId(value);
-              setDrafts({});
-            }}
-            options={(batches.data ?? [])
-              .filter((b) => b.isActive)
-              .map((b) => ({ value: b.id, label: b.name }))}
-            error={tried ? (errors.batch ?? undefined) : undefined}
-          />
-        )}
-        <TextField
-          label={t('exams.name')}
-          hint={t('exams.nameHint')}
-          value={name}
-          onChangeText={setName}
-          maxLength={80}
-          error={tried ? (errors.name ?? undefined) : undefined}
-        />
-        <View className="gap-4 tablet:flex-row">
-          <DateField
-            label={t('exams.startsOn')}
-            value={startsOn}
-            onChange={setStartsOn}
-            className="flex-1"
-          />
-          <DateField
-            label={t('exams.endsOn')}
-            value={endsOn}
-            onChange={setEndsOn}
-            min={startsOn || undefined}
-            className="flex-1"
-          />
-        </View>
-        {tried && errors.dates ? (
-          <Text variant="small" tone="error">
-            {errors.dates}
-          </Text>
-        ) : null}
-        <View className="gap-2">
-          <Text variant="bodyStrong">{t('exams.subjects')}</Text>
-          {batch === undefined ? (
-            <Text tone="secondary">{t('exams.pickBatchFirst')}</Text>
-          ) : (
-            batchSubjects.map((s) => {
-              const d = draft(s.id);
-              const error = tried && d.on ? subjectError(s.id) : null;
-              return (
-                <View key={s.id} className="gap-2 rounded-md border border-default p-3">
-                  <Checkbox
-                    label={s.name}
-                    checked={d.on}
-                    onChange={(on) => setDraft(s.id, { on })}
-                  />
-                  {d.on ? (
-                    <View className="gap-3 tablet:flex-row">
-                      <View className="tablet:flex-1">
-                        <TextField
-                          label={t('exams.maxMarks', { subject: s.name })}
-                          value={d.max}
-                          onChangeText={(max) =>
-                            setDraft(
-                              s.id,
-                              maxOk(max) && d.pass === String(defaultPass(Number(d.max)))
-                                ? { max, pass: String(defaultPass(Number(max))) }
-                                : { max },
-                            )
-                          }
-                          keyboardType="number-pad"
-                          maxLength={4}
-                        />
-                      </View>
-                      <View className="tablet:flex-1">
-                        <TextField
-                          label={t('exams.passMarks', { subject: s.name })}
-                          value={d.pass}
-                          onChangeText={(pass) => setDraft(s.id, { pass })}
-                          keyboardType="number-pad"
-                          maxLength={4}
-                        />
-                      </View>
-                      <DateField
-                        label={t('exams.subjectDate', { subject: s.name })}
-                        value={d.date}
-                        onChange={(date) => setDraft(s.id, { date })}
-                        min={startsOn || undefined}
-                        max={endsOn || undefined}
-                        className="tablet:flex-1"
-                      />
-                    </View>
-                  ) : null}
-                  {error ? (
-                    <Text variant="small" tone="error">
-                      {error}
-                    </Text>
-                  ) : null}
-                </View>
-              );
-            })
-          )}
-          {tried && errors.subjects && batch ? (
-            <Text variant="small" tone="error">
-              {errors.subjects}
-            </Text>
-          ) : null}
-        </View>
-        {saveError ? (
-          <Text tone="error" accessibilityRole="alert">
-            {saveError}
-          </Text>
-        ) : null}
-        <View className="flex-row flex-wrap gap-2">
-          <Button label={t('setup.save')} loading={save.isPending} onPress={onSave} />
-          <Button
-            label={t('fees.form.cancel')}
-            variant="ghost"
-            disabled={save.isPending}
-            onPress={() => onDone(null)}
-          />
-        </View>
-      </Card>
-    </View>
-  );
-}
+// The editor lives in ./ExamEditor (canvas A-ExamNew); kept exported here.
+export { ExamEditor };
 
 // ---------------------------------------------------------------------
 // One exam
@@ -683,13 +445,14 @@ export function ReportCards({ examId, readOnly }: { examId: string; readOnly: bo
 
   return (
     <View className="gap-3">
-      <Heading variant="heading">{t('reportCards.title')}</Heading>
       <QueryView
         pending={cards.isPending}
         error={cards.isError}
         onRetry={() => void cards.refetch()}
       >
-        <Card className="gap-3">
+        {/* Canvas A-Results "Report cards" card: help line and a full-width lg button. */}
+        <Card className="gap-3.5">
+          <Heading variant="heading">{t('reportCards.title')}</Heading>
           <Text>{t('reportCards.made', { made, count: rows.length })}</Text>
           {outdated.length > 0 ? (
             <Text tone="warning">{t('reportCards.outdatedCount', { count: outdated.length })}</Text>
@@ -701,10 +464,14 @@ export function ReportCards({ examId, readOnly }: { examId: string; readOnly: bo
                   {makeError}
                 </Text>
               ) : null}
-              <View className="flex-row flex-wrap items-center gap-2">
+              <Text variant="small" tone="muted">
+                {make.isPending ? t('reportCards.making') : t('reportCards.help')}
+              </Text>
+              <View className="gap-2">
                 {outdated.length > 0 ? (
                   <Button
                     label={t('reportCards.makeOutdated')}
+                    size="lg"
                     icon={RefreshCw}
                     loading={make.isPending}
                     onPress={() =>
@@ -729,7 +496,8 @@ export function ReportCards({ examId, readOnly }: { examId: string; readOnly: bo
                 <Button
                   label={made > 0 ? t('reportCards.makeAgain') : t('reportCards.make')}
                   icon={made > 0 ? RefreshCw : FileText}
-                  variant={made > 0 ? 'secondary' : 'primary'}
+                  variant={made > 0 ? 'outline' : 'primary'}
+                  size="lg"
                   loading={make.isPending}
                   disabled={rows.length === 0}
                   onPress={() =>
@@ -751,9 +519,6 @@ export function ReportCards({ examId, readOnly }: { examId: string; readOnly: bo
                   }
                 />
               </View>
-              <Text variant="small" tone="secondary">
-                {make.isPending ? t('reportCards.making') : t('reportCards.help')}
-              </Text>
             </View>
           )}
         </Card>

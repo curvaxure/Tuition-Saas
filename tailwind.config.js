@@ -43,6 +43,8 @@ module.exports = {
       line: v('border-default'),
       // M2: full usage bar (canvas .bar.warn).
       warning: v('state-warning'),
+      // Canvas A-TeacherPerf "Homework graded" bar fill (#6B3FD1).
+      accent3: v('accent-tertiary-text'),
     },
     textColor: {
       primary: v('text-primary'),
@@ -307,6 +309,9 @@ module.exports = {
         'plan-list': '300px',
         search: '280px',
         'switch-row': '220px',
+        // M6 office: Compare with Month / Year (canvas A-Dashboard .seg 180,
+        // W-A-Dashboard 200).
+        compare: '200px',
       },
       height: {
         // Canvas Auth-SignIn yellow hero: 280.

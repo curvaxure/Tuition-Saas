@@ -224,7 +224,7 @@ The Doubts tab of a subject page (flag `doubtForum`). Students ask; staff answer
 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
-  - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [173](../../src/features/content/SubjectContentScreen.tsx#L173)
+  - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [228](../../src/features/content/SubjectContentScreen.tsx#L228)
   - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [149](../../src/features/content/TeacherSubjectBody.tsx#L149)
 
 ### src/features/doubts/myDoubts.ts

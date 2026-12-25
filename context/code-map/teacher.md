@@ -90,7 +90,7 @@ True on tablet and desktop widths (the canvas web boards).
 - **Parameters:** none
 - **Returns:** `boolean`
 - **Used in** 12 files, 12 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [293](../../src/features/announcements/AnnouncementsScreens.tsx#L293)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [289](../../src/features/announcements/AnnouncementsScreens.tsx#L289)
   - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [50](../../src/features/assignments/TeacherAssignmentScreen.tsx#L50)
   - [src/features/assignments/ToGradeCard.tsx](../../src/features/assignments/ToGradeCard.tsx) lines [22](../../src/features/assignments/ToGradeCard.tsx#L22)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [61](../../src/features/attendance/TeacherTodayScreen.tsx#L61)
@@ -114,7 +114,7 @@ The scrolling body of a teacher screen. Phone: canvas .scroll (8 16 28, gap 12).
 
 - **Returns:** `JSX.Element`
 - **Used in** 13 files, 56 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [352](../../src/features/announcements/AnnouncementsScreens.tsx#L352), [390](../../src/features/announcements/AnnouncementsScreens.tsx#L390)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [348](../../src/features/announcements/AnnouncementsScreens.tsx#L348), [386](../../src/features/announcements/AnnouncementsScreens.tsx#L386)
   - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [66](../../src/features/assignments/TeacherAssignmentScreen.tsx#L66), [109](../../src/features/assignments/TeacherAssignmentScreen.tsx#L109)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [149](../../src/features/attendance/TeacherTodayScreen.tsx#L149), [266](../../src/features/attendance/TeacherTodayScreen.tsx#L266), [271](../../src/features/attendance/TeacherTodayScreen.tsx#L271), [334](../../src/features/attendance/TeacherTodayScreen.tsx#L334)
   - [src/features/content/TeacherClassesScreen.tsx](../../src/features/content/TeacherClassesScreen.tsx) lines [71](../../src/features/content/TeacherClassesScreen.tsx#L71), [103](../../src/features/content/TeacherClassesScreen.tsx#L103), [108](../../src/features/content/TeacherClassesScreen.tsx#L108), [130](../../src/features/content/TeacherClassesScreen.tsx#L130)
@@ -140,7 +140,7 @@ Canvas .eyebrow (12/16 bold, upper case, muted), with a link on the right (.sec)
 
 - **Returns:** `JSX.Element`
 - **Used in** 8 files, 12 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [340](../../src/features/announcements/AnnouncementsScreens.tsx#L340), [379](../../src/features/announcements/AnnouncementsScreens.tsx#L379)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [336](../../src/features/announcements/AnnouncementsScreens.tsx#L336), [375](../../src/features/announcements/AnnouncementsScreens.tsx#L375)
   - [src/features/assignments/ToGradeCard.tsx](../../src/features/assignments/ToGradeCard.tsx) lines [43](../../src/features/assignments/ToGradeCard.tsx#L43)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [302](../../src/features/attendance/TeacherTodayScreen.tsx#L302), [306](../../src/features/attendance/TeacherTodayScreen.tsx#L306), [310](../../src/features/attendance/TeacherTodayScreen.tsx#L310), [324](../../src/features/attendance/TeacherTodayScreen.tsx#L324)
   - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [210](../../src/features/content/TeacherSubjectBody.tsx#L210)
@@ -177,7 +177,7 @@ Canvas `.card` holding rows with a heading (`.ph`: 16 16 8, a 17/22 title and a 
 
 - **Returns:** `JSX.Element`
 - **Used in** 10 files, 32 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [324](../../src/features/announcements/AnnouncementsScreens.tsx#L324), [332](../../src/features/announcements/AnnouncementsScreens.tsx#L332)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [320](../../src/features/announcements/AnnouncementsScreens.tsx#L320), [328](../../src/features/announcements/AnnouncementsScreens.tsx#L328)
   - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [252](../../src/features/assignments/TeacherAssignmentScreen.tsx#L252), [271](../../src/features/assignments/TeacherAssignmentScreen.tsx#L271), [400](../../src/features/assignments/TeacherAssignmentScreen.tsx#L400), [425](../../src/features/assignments/TeacherAssignmentScreen.tsx#L425)
   - [src/features/assignments/ToGradeCard.tsx](../../src/features/assignments/ToGradeCard.tsx) lines [33](../../src/features/assignments/ToGradeCard.tsx#L33), [38](../../src/features/assignments/ToGradeCard.tsx#L38)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [198](../../src/features/attendance/TeacherTodayScreen.tsx#L198), [206](../../src/features/attendance/TeacherTodayScreen.tsx#L206), [212](../../src/features/attendance/TeacherTodayScreen.tsx#L212), [229](../../src/features/attendance/TeacherTodayScreen.tsx#L229), [232](../../src/features/attendance/TeacherTodayScreen.tsx#L232), [242](../../src/features/attendance/TeacherTodayScreen.tsx#L242), [245](../../src/features/attendance/TeacherTodayScreen.tsx#L245), [254](../../src/features/attendance/TeacherTodayScreen.tsx#L254)
@@ -284,7 +284,7 @@ Canvas web two-column body (.md): main column and a 380 px side column.
 
 - **Returns:** `JSX.Element`
 - **Used in** 8 files, 9 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [358](../../src/features/announcements/AnnouncementsScreens.tsx#L358)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [354](../../src/features/announcements/AnnouncementsScreens.tsx#L354)
   - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [250](../../src/features/assignments/TeacherAssignmentScreen.tsx#L250)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [194](../../src/features/attendance/TeacherTodayScreen.tsx#L194)
   - [src/features/exams/TeacherExamsScreen.tsx](../../src/features/exams/TeacherExamsScreen.tsx) lines [456](../../src/features/exams/TeacherExamsScreen.tsx#L456)

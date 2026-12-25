@@ -610,7 +610,7 @@ Parent logins on the student's profile (M3): who can sign in as this student's p
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [62](../../src/features/accounts/StudentProfileScreen.tsx#L62)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [106](../../src/features/accounts/StudentProfileScreen.tsx#L106)
 
 ### src/features/parent/ParentMeScreen.tsx
 

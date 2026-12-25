@@ -174,8 +174,9 @@ Where the wizard opens: the first step not saved yet.
 #### `onboardingKeys` — constant · [line 5](../../src/features/onboarding/queries.ts#L5)
 
 - **Type:** `{ all: readonly ["onboarding"]; setup: () => readonly ["onboarding", "setup"]; }`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
   - [src/features/onboarding/steps/BrandStep.tsx](../../src/features/onboarding/steps/BrandStep.tsx) lines [50](../../src/features/onboarding/steps/BrandStep.tsx#L50)
+  - [src/features/setup/BrandingSection.tsx](../../src/features/setup/BrandingSection.tsx) lines [58](../../src/features/setup/BrandingSection.tsx#L58)
 
 #### `useCentreSetup` — hook · [line 11](../../src/features/onboarding/queries.ts#L11)
 
@@ -186,9 +187,10 @@ The wizard's data (Centre head only; null for anyone else).
 | `enabled` | `boolean` | no | default `true` |
 
 - **Returns:** `UseQueryResult<api.CentreSetup \| null, Error>`
-- **Used in** 2 files, 2 places:
+- **Used in** 3 files, 3 places:
   - [app/index.tsx](../../app/index.tsx) lines [40](../../app/index.tsx#L40)
   - [src/features/onboarding/OnboardingScreen.tsx](../../src/features/onboarding/OnboardingScreen.tsx) lines [52](../../src/features/onboarding/OnboardingScreen.tsx#L52)
+  - [src/features/setup/BrandingSection.tsx](../../src/features/setup/BrandingSection.tsx) lines [24](../../src/features/setup/BrandingSection.tsx#L24)
 
 #### `useSaveStep` — hook · [line 16](../../src/features/onboarding/queries.ts#L16)
 
@@ -199,7 +201,7 @@ A step's save; the setup (saved steps, code, limits) is read again after.
 | `save` | `(input: T) => Promise<void>` | yes |  |
 
 - **Returns:** `UseMutationResult<void, Error, T, unknown>`
-- **Used in** 8 files, 8 places:
+- **Used in** 9 files, 9 places:
   - [src/features/onboarding/steps/AcademicsStep.tsx](../../src/features/onboarding/steps/AcademicsStep.tsx) lines [26](../../src/features/onboarding/steps/AcademicsStep.tsx#L26)
   - [src/features/onboarding/steps/BatchStep.tsx](../../src/features/onboarding/steps/BatchStep.tsx) lines [27](../../src/features/onboarding/steps/BatchStep.tsx#L27)
   - [src/features/onboarding/steps/BranchesStep.tsx](../../src/features/onboarding/steps/BranchesStep.tsx) lines [55](../../src/features/onboarding/steps/BranchesStep.tsx#L55)
@@ -208,6 +210,7 @@ A step's save; the setup (saved steps, code, limits) is read again after.
   - [src/features/onboarding/steps/InstituteStep.tsx](../../src/features/onboarding/steps/InstituteStep.tsx) lines [20](../../src/features/onboarding/steps/InstituteStep.tsx#L20)
   - [src/features/onboarding/steps/StaffStep.tsx](../../src/features/onboarding/steps/StaffStep.tsx) lines [45](../../src/features/onboarding/steps/StaffStep.tsx#L45)
   - [src/features/onboarding/steps/StudentsStep.tsx](../../src/features/onboarding/steps/StudentsStep.tsx) lines [12](../../src/features/onboarding/steps/StudentsStep.tsx#L12)
+  - [src/features/setup/BrandingSection.tsx](../../src/features/setup/BrandingSection.tsx) lines [50](../../src/features/setup/BrandingSection.tsx#L50)
 
 ### src/features/onboarding/stepContext.tsx
 
@@ -398,7 +401,8 @@ True for two "HH:MM" times, the end 15 minutes to 4 hours after the start.
 The six canvas swatches.
 
 - **Type:** `string[]`
-- **Used in:** nowhere else (local, tests only, or used by the framework).
+- **Used in** 1 file, 2 places:
+  - [src/features/setup/BrandingSection.tsx](../../src/features/setup/BrandingSection.tsx) lines [53](../../src/features/setup/BrandingSection.tsx#L53), [73](../../src/features/setup/BrandingSection.tsx#L73)
 
 #### `textOn` — function · [line 24](../../src/features/onboarding/steps/BrandStep.tsx#L24)
 

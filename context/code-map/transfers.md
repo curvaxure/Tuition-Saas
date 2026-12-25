@@ -64,7 +64,7 @@
 - **Parameters:** none
 - **Returns:** `UseQueryResult<api.Transfer[], Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) lines [36](../../src/features/transfers/TransfersScreen.tsx#L36)
+  - [src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) lines [43](../../src/features/transfers/TransfersScreen.tsx#L43)
 
 #### `useTransferPreview` — hook · [line 15](../../src/features/transfers/queries.ts#L15)
 
@@ -74,7 +74,7 @@
 
 - **Returns:** `UseQueryResult<api.TransferPreview, Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) lines [139](../../src/features/transfers/TransfersScreen.tsx#L139)
+  - [src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) lines [168](../../src/features/transfers/TransfersScreen.tsx#L168)
 
 #### `useTransferStudent` — hook · [line 24](../../src/features/transfers/queries.ts#L24)
 
@@ -83,11 +83,11 @@ Students, fees and enrolments change in both branches.
 - **Parameters:** none
 - **Returns:** `UseMutationResult<string, Error, { studentId: string; batchId: string; on: string; reason: string; }, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) lines [140](../../src/features/transfers/TransfersScreen.tsx#L140)
+  - [src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) lines [169](../../src/features/transfers/TransfersScreen.tsx#L169)
 
 ### src/features/transfers/TransfersScreen.tsx
 
-[src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) · 264 lines
+[src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) · 303 lines
 
 **Imports**
 
@@ -96,24 +96,25 @@ Students, fees and enrolments change in both branches.
 | `lucide-react-native` | `ArrowRight`, `Repeat` |
 | `react` | `useState` |
 | `react-i18next` | `useTranslation` |
-| `react-native` | `View` |
-| [src/components/editor.tsx](../../src/components/editor.tsx) | `PageBody`, `QueryView`, `SectionHeader` |
+| `react-native` | `ScrollView`, `View` |
+| [src/components/editor.tsx](../../src/components/editor.tsx) | `QueryView` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `useSaveError` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `DateField`, `EmptyState`, `Icon`, `ListItem`, `Select`, `Text`, `TextField`, `useToast` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Avatar`, `Button`, `Card`, `DateField`, `EmptyState`, `Icon`, `ListItem`, `Heading`, `Select`, `StatusLabel`, `Text`, `TextField`, `useToast` |
 | [src/features/accounts/StudentSearch.tsx](../../src/features/accounts/StudentSearch.tsx) | `StudentSearch` |
 | [src/features/setup/queries.ts](../../src/features/setup/queries.ts) | `useBatches` |
 | [src/features/shell/queries.ts](../../src/features/shell/queries.ts) | `useBranches` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `formatDate`, `todayIst` |
 | [src/lib/money.ts](../../src/lib/money.ts) | `formatRupees` |
+| [src/lib/useBreakpoint.ts](../../src/lib/useBreakpoint.ts) | `useBreakpoint` |
 | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) (types) | `StudentAccount` |
 | [src/services/transfersApi.ts](../../src/services/transfersApi.ts) (types) | `Transfer` |
 | [src/features/transfers/queries.ts](../../src/features/transfers/queries.ts) | `useTransferPreview`, `useTransfers`, `useTransferStudent` |
 
 **Exports**
 
-#### `TransfersScreen` — component · [line 34](../../src/features/transfers/TransfersScreen.tsx#L34)
+#### `TransfersScreen` — component · [line 40](../../src/features/transfers/TransfersScreen.tsx#L40)
 
-SuperAdmin: move a student to a batch in another branch, and the list of past transfers. The unpaid fee of the year moves with the student.
+Centre head Transfers (canvas SA-Transfers, W-SA-Transfers): the "Move a student" card (pick the branch and the student, then where to), and the recent transfers. Wide: the card beside the Recent list. The unpaid fee of the year moves with the student.
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`

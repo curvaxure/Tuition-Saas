@@ -1,12 +1,12 @@
-import { ArrowLeft, CalendarOff, Check, UserRoundCheck, X } from 'lucide-react-native';
+import { ArrowLeft, CalendarOff, Check, UserRoundCheck } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { ChoiceChips, QueryView } from '@/components/editor';
+import { QueryView } from '@/components/editor';
 import { useSaveError } from '@/components/formFields';
-import { ListSearch } from '@/components/listSearch';
 import {
+  Avatar,
   Button,
   Card,
   EmptyState,
@@ -18,9 +18,9 @@ import {
   useToast,
 } from '@/components/ui';
 import { LeaveStatusLabel } from '@/features/leave/status';
+import { Eyebrow, SubjectSquare } from '@/features/office';
 import { formatDateRange, formatDayShort, formatIstTime, formatMoment, istDate } from '@/lib/dates';
 import { toAppError } from '@/lib/errors';
-import { matchesText } from '@/lib/search';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 import type { LeaveLectureRow, StaffTeacherLeave as Leave } from '@/services/teacherLeaveApi';
 
@@ -33,120 +33,88 @@ import {
   useTeacherLeaves,
 } from './queries';
 
-type Tab = 'open' | 'decided';
-
 /**
- * Admin, Leave requests → Teachers: teachers' leaves of the branch,
- * waiting or decided. A leave opens its lectures in the branch; each can
- * get a substitute (free subject teachers listed first) or lose one.
+ * Office leave requests → Teachers (canvas A-TeacherLeave,
+ * W-A-TeacherLeave): teachers' leaves of the branch, waiting or decided
+ * (`open`). Phones show each leave with its lectures in place of the
+ * list; wide screens show the list (340) beside the open leave. Each
+ * lecture can get a substitute (free subject teachers listed first) or
+ * lose one; Approve says how many lectures are covered.
  */
 export function StaffTeacherLeave({
   branchId,
   canDecide,
+  open = true,
   initialId,
 }: {
   branchId: string | null;
   canDecide: boolean;
+  open?: boolean;
   initialId?: string;
 }) {
   const { t } = useTranslation();
   const wide = useBreakpoint() !== 'phone';
-  const [tab, setTab] = useState<Tab>('open');
   const [selected, setSelected] = useState<string | null>(initialId ?? null);
-  const [query, setQuery] = useState('');
-  const list = useTeacherLeaves(branchId, tab === 'open');
-  const all = list.data ?? [];
-  const rows = all.filter((row) => matchesText(query, [row.fullName, row.username, row.reason]));
-  const current = all.find((row) => row.id === selected) ?? null;
-  const shownOnPhone = !wide && current !== null;
+  const list = useTeacherLeaves(branchId, open);
+  const rows = list.data ?? [];
+  const current = rows.find((row) => row.id === selected) ?? (wide ? (rows[0] ?? null) : null);
 
-  const listView = (
-    <QueryView pending={list.isPending} error={list.isError} onRetry={() => void list.refetch()}>
-      {rows.length === 0 ? (
-        <EmptyState
-          icon={CalendarOff}
-          message={
-            all.length
-              ? t('common.noMatch')
-              : tab === 'open'
-                ? t('teacherLeave.staff.noneOpen')
-                : t('teacherLeave.staff.noneDecided')
-          }
-        />
-      ) : (
-        <Card padded={false} className="gap-0">
-          {rows.map((row, index) => (
-            <ListItem
-              key={row.id}
-              title={row.fullName}
-              subtitle={[
-                formatDateRange(row.fromDate, row.toDate),
-                row.needsSubstitute > 0
-                  ? t('teacherLeave.staff.needCount', { count: row.needsSubstitute })
-                  : t('teacherLeave.staff.lectureCount', { count: row.lectures }),
-              ].join(' · ')}
-              right={<LeaveStatusLabel status={row.status} />}
-              onPress={() => setSelected(row.id)}
-              className={[
-                index < rows.length - 1 ? 'border-b border-default' : '',
-                row.id === selected && wide ? 'bg-accent-soft' : '',
-              ].join(' ')}
-            />
-          ))}
-        </Card>
-      )}
-    </QueryView>
-  );
+  const listView =
+    rows.length === 0 ? (
+      <EmptyState
+        icon={CalendarOff}
+        message={open ? t('teacherLeave.staff.noneOpen') : t('teacherLeave.staff.noneDecided')}
+      />
+    ) : (
+      <Card padded={false} className={wide ? 'w-console-list' : undefined}>
+        {rows.map((row, index) => (
+          <ListItem
+            key={row.id}
+            left={<Avatar name={row.fullName} size="sm" tone="soft" />}
+            title={row.fullName}
+            subtitle={[
+              formatDateRange(row.fromDate, row.toDate),
+              row.needsSubstitute > 0
+                ? t('teacherLeave.staff.needCount', { count: row.needsSubstitute })
+                : t('teacherLeave.staff.lectureCount', { count: row.lectures }),
+            ].join(' · ')}
+            right={<LeaveStatusLabel status={row.status} />}
+            onPress={() => setSelected(row.id)}
+            divider={index > 0}
+            className={row.id === current?.id && wide ? 'bg-accent-soft' : undefined}
+          />
+        ))}
+      </Card>
+    );
 
   const detail = current ? (
     <LeaveDetail key={current.id} leave={current} branchId={branchId} canDecide={canDecide} />
   ) : null;
 
   return (
-    <View className="w-full gap-4">
-      {shownOnPhone ? (
-        <View className="flex-row">
-          <Button
-            label={t('leaveRequests.backToList')}
-            icon={ArrowLeft}
-            variant="ghost"
-            onPress={() => setSelected(null)}
-          />
-        </View>
-      ) : (
-        <>
-          <ChoiceChips
-            label={t('leaveRequests.show')}
-            oneLine
-            options={[
-              { value: 'open' as const, label: t('leaveRequests.open') },
-              { value: 'decided' as const, label: t('leaveRequests.decided') },
-            ]}
-            value={tab}
-            onChange={(value) => {
-              setTab(value);
-              setSelected(null);
-            }}
-          />
-          <ListSearch
-            value={query}
-            onChangeText={setQuery}
-            hint={t('teacherLeave.staff.searchHint')}
-          />
-        </>
-      )}
+    <QueryView pending={list.isPending} error={list.isError} onRetry={() => void list.refetch()}>
       {wide ? (
-        <View className="w-full flex-row items-start gap-4">
-          <View className="min-w-0 flex-1">{listView}</View>
-          <View className="min-w-0 flex-1">
-            {detail ??
-              (rows.length > 0 ? <Text tone="secondary">{t('leaveRequests.pick')}</Text> : null)}
+        <View className="flex-row items-start gap-4.5">
+          {listView}
+          <View className="min-w-0 flex-1">{detail}</View>
+        </View>
+      ) : current ? (
+        <View className="gap-3">
+          <View className="flex-row">
+            <Button
+              label={t('leaveRequests.backToList')}
+              icon={ArrowLeft}
+              variant="ghost"
+              size="sm"
+              onPress={() => setSelected(null)}
+            />
           </View>
+          {detail}
         </View>
       ) : (
-        (detail ?? listView)
+        listView
       )}
-    </View>
+    </QueryView>
   );
 }
 
@@ -160,12 +128,18 @@ function LeaveDetail({
   canDecide: boolean;
 }) {
   const { t } = useTranslation();
+  const wide = useBreakpoint() !== 'phone';
   const toast = useToast();
   const decide = useDecideTeacherLeave();
+  const lectures = useLeaveLectures(leave.id, branchId);
   const error = useSaveError(decide.error);
   const [note, setNote] = useState('');
   const [noteError, setNoteError] = useState<string | null>(null);
   const showLectures = leave.status === 'pending' || leave.status === 'approved';
+  const rows = lectures.data ?? [];
+  const covered = rows.filter(
+    (row) => row.status === 'cancelled' || row.teacherId !== leave.teacherId,
+  ).length;
 
   const send = (approve: boolean) => {
     if (!approve && !note.trim()) {
@@ -185,67 +159,94 @@ function LeaveDetail({
     );
   };
 
+  const deciding = leave.status === 'pending' && canDecide;
+
   return (
-    <View className="gap-4">
-      <Card className="gap-2">
-        <View className="flex-row flex-wrap items-center justify-between gap-2">
-          <Heading variant="heading">{leave.fullName}</Heading>
+    <View className="gap-3 tablet:gap-4">
+      <Card className="gap-2.5">
+        <View className="flex-row items-center gap-3">
+          <Avatar name={leave.fullName} size="sm" />
+          <View className="min-w-0 flex-1">
+            {wide ? (
+              <Heading variant="heading">{leave.fullName}</Heading>
+            ) : (
+              <Text variant="bodyStrong">{leave.fullName}</Text>
+            )}
+            <Text variant="caption" tone="muted">
+              {t('leaveRequests.asked', { when: formatMoment(leave.createdAt) })}
+            </Text>
+          </View>
           <LeaveStatusLabel status={leave.status} />
         </View>
-        <Text variant="bodyStrong">{formatDateRange(leave.fromDate, leave.toDate)}</Text>
-        <Text tone="secondary">{leave.reason}</Text>
+        <View>
+          <Text variant="bodyStrong">{formatDateRange(leave.fromDate, leave.toDate)}</Text>
+          <Text variant="small" tone="secondary">
+            {[leave.reason, t('teacherLeave.staff.lectureCount', { count: leave.lectures })].join(
+              ' · ',
+            )}
+          </Text>
+        </View>
         {leave.decisionNote ? (
-          <Text tone="secondary">{t('teacherLeave.note', { note: leave.decisionNote })}</Text>
+          <Text variant="small" tone="secondary">
+            {t('teacherLeave.note', { note: leave.decisionNote })}
+          </Text>
         ) : null}
         {leave.decidedAt ? (
-          <Text variant="small" tone="secondary">
+          <Text variant="small" tone="muted">
             {t('leaveRequests.decidedBy', {
               name: leave.decidedByName ?? t('leaveRequests.someone'),
               when: formatMoment(leave.decidedAt),
             })}
           </Text>
         ) : null}
-        {leave.status === 'pending' && canDecide ? (
-          <View className="gap-3 pt-2">
-            <TextField
-              label={t('teacherLeave.staff.noteLabel')}
-              hint={t('teacherLeave.staff.noteHint')}
-              value={note}
-              onChangeText={setNote}
-              maxLength={300}
-              multiline
-              error={noteError ?? undefined}
-            />
-            {error ? (
-              <Text tone="error" accessibilityRole="alert">
-                {error}
-              </Text>
-            ) : null}
-            <View className="flex-row flex-wrap gap-2">
-              <Button
-                label={t('leaveRequests.approve')}
-                icon={Check}
-                loading={decide.isPending && decide.variables?.approve === true}
-                disabled={decide.isPending}
-                onPress={() => send(true)}
-              />
-              <Button
-                label={t('leaveRequests.reject')}
-                icon={X}
-                variant="danger"
-                loading={decide.isPending && decide.variables?.approve === false}
-                disabled={decide.isPending}
-                onPress={() => send(false)}
-              />
-            </View>
-          </View>
-        ) : null}
         {leave.status === 'pending' && !canDecide ? (
-          <Text tone="secondary">{t('leaveRequests.readOnly')}</Text>
+          <Text variant="small" tone="secondary">
+            {t('leaveRequests.readOnly')}
+          </Text>
         ) : null}
       </Card>
       {showLectures ? (
         <LeaveLectures leave={leave} branchId={branchId} canEdit={canDecide} />
+      ) : null}
+      {deciding ? (
+        <View className="gap-3">
+          <TextField
+            label={t('teacherLeave.staff.noteLabel')}
+            hint={t('teacherLeave.staff.noteHint')}
+            value={note}
+            onChangeText={setNote}
+            maxLength={300}
+            multiline
+            error={noteError ?? undefined}
+          />
+          {error ? (
+            <Text tone="error" accessibilityRole="alert">
+              {error}
+            </Text>
+          ) : null}
+          <View className="flex-row justify-end gap-2.5">
+            <Button
+              label={t('leaveRequests.reject')}
+              variant="outline"
+              loading={decide.isPending && decide.variables?.approve === false}
+              disabled={decide.isPending}
+              onPress={() => send(false)}
+            />
+            <Button
+              label={
+                rows.length
+                  ? t('teacherLeave.staff.approveCovered', { covered, count: rows.length })
+                  : t('leaveRequests.approve')
+              }
+              accessibilityLabel={t('leaveRequests.approve')}
+              icon={Check}
+              className={wide ? undefined : 'flex-1'}
+              loading={decide.isPending && decide.variables?.approve === true}
+              disabled={decide.isPending}
+              onPress={() => send(true)}
+            />
+          </View>
+        </View>
       ) : null}
     </View>
   );
@@ -265,7 +266,11 @@ function LeaveLectures({
   const rows = lectures.data ?? [];
   return (
     <View className="gap-2">
-      <Heading variant="heading">{t('teacherLeave.staff.lectures')}</Heading>
+      <Eyebrow flush>
+        {leave.status === 'pending' && canEdit
+          ? t('teacherLeave.staff.pickEach')
+          : t('teacherLeave.staff.lectures')}
+      </Eyebrow>
       <QueryView
         pending={lectures.isPending}
         error={lectures.isError}
@@ -308,11 +313,12 @@ function LectureRow({
   const when = `${formatDayShort(istDate(row.startsAt))} · ${formatIstTime(row.startsAt)}`;
 
   return (
-    <Card className="gap-2">
-      <View className="flex-row flex-wrap items-start justify-between gap-2">
+    <Card className="gap-2.5">
+      <View className="flex-row flex-wrap items-center gap-3">
+        <SubjectSquare name={row.subjectName} />
         <View className="min-w-0 flex-1">
           <Text variant="bodyStrong">{`${when} · ${row.subjectName}`}</Text>
-          <Text variant="small" tone="secondary">
+          <Text variant="caption" tone="muted">
             {[row.batchName, row.roomName ?? t('timetable.online')].join(' · ')}
           </Text>
         </View>

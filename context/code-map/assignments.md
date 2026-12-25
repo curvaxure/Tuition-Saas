@@ -195,7 +195,7 @@ The Assignments tab of a subject page: list, and for posters add and change.
 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
-  - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [169](../../src/features/content/SubjectContentScreen.tsx#L169)
+  - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [224](../../src/features/content/SubjectContentScreen.tsx#L224)
   - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [145](../../src/features/content/TeacherSubjectBody.tsx#L145)
 
 #### `AssignmentEditor` — component · [line 231](../../src/features/assignments/AssignmentsTab.tsx#L231)
@@ -496,15 +496,16 @@ Marks: a number with at most one decimal, in halves (checked against the maximum
 | `marks` | `number` | yes |  |
 
 - **Returns:** `string`
-- **Used in** 15 files, 36 places:
+- **Used in** 16 files, 38 places:
   - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [181](../../src/features/assignments/AssignmentScreen.tsx#L181), [275](../../src/features/assignments/AssignmentScreen.tsx#L275), [343](../../src/features/assignments/AssignmentScreen.tsx#L343), [382](../../src/features/assignments/AssignmentScreen.tsx#L382)
   - [src/features/assignments/AssignmentsTab.tsx](../../src/features/assignments/AssignmentsTab.tsx) lines [82](../../src/features/assignments/AssignmentsTab.tsx#L82)
   - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [318](../../src/features/assignments/TeacherAssignmentScreen.tsx#L318)
   - [src/features/assignments/TeacherGradePanel.tsx](../../src/features/assignments/TeacherGradePanel.tsx) lines [53](../../src/features/assignments/TeacherGradePanel.tsx#L53), [60](../../src/features/assignments/TeacherGradePanel.tsx#L60), [149](../../src/features/assignments/TeacherGradePanel.tsx#L149), [150](../../src/features/assignments/TeacherGradePanel.tsx#L150), [159](../../src/features/assignments/TeacherGradePanel.tsx#L159)
   - [src/features/assignments/studentAnswerParts.tsx](../../src/features/assignments/studentAnswerParts.tsx) lines [73](../../src/features/assignments/studentAnswerParts.tsx#L73)
-  - [src/features/exams/ExamsScreen.tsx](../../src/features/exams/ExamsScreen.tsx) lines [530](../../src/features/exams/ExamsScreen.tsx#L530), [810](../../src/features/exams/ExamsScreen.tsx#L810)
+  - [src/features/exams/ExamsScreen.tsx](../../src/features/exams/ExamsScreen.tsx) lines [292](../../src/features/exams/ExamsScreen.tsx#L292), [575](../../src/features/exams/ExamsScreen.tsx#L575)
   - [src/features/exams/MarksTable.tsx](../../src/features/exams/MarksTable.tsx) lines [72](../../src/features/exams/MarksTable.tsx#L72), [78](../../src/features/exams/MarksTable.tsx#L78)
   - [src/features/exams/MyExamsScreen.tsx](../../src/features/exams/MyExamsScreen.tsx) lines [164](../../src/features/exams/MyExamsScreen.tsx#L164), [207](../../src/features/exams/MyExamsScreen.tsx#L207), [220](../../src/features/exams/MyExamsScreen.tsx#L220), [241](../../src/features/exams/MyExamsScreen.tsx#L241)
+  - [src/features/exams/StaffExams.tsx](../../src/features/exams/StaffExams.tsx) lines [493](../../src/features/exams/StaffExams.tsx#L493), [539](../../src/features/exams/StaffExams.tsx#L539)
   - [src/features/exams/TeacherExamsScreen.tsx](../../src/features/exams/TeacherExamsScreen.tsx) lines [226](../../src/features/exams/TeacherExamsScreen.tsx#L226), [310](../../src/features/exams/TeacherExamsScreen.tsx#L310)
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [105](../../src/features/home/StudentHomeScreen.tsx#L105)
   - [src/features/quizzes/QuizScreen.tsx](../../src/features/quizzes/QuizScreen.tsx) lines [386](../../src/features/quizzes/QuizScreen.tsx#L386), [405](../../src/features/quizzes/QuizScreen.tsx#L405), [522](../../src/features/quizzes/QuizScreen.tsx#L522), [638](../../src/features/quizzes/QuizScreen.tsx#L638)

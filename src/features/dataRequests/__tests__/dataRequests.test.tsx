@@ -107,7 +107,7 @@ describe('consent and data requests (office)', () => {
     mockList.mockResolvedValue([request({ status: 'done', handledBy: 'Priya Kulkarni' })]);
     await wrap(<ConsentRequestsScreen />);
     expect(await screen.findByText('No open requests.')).toBeTruthy();
-    await fireEvent.press(screen.getByRole('tab', { name: 'Handled' }));
+    await fireEvent.press(screen.getByRole('tab', { name: 'Done' }));
     expect(screen.getByText('Handled by Priya Kulkarni')).toBeTruthy();
   });
 });

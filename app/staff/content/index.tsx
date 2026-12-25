@@ -1,5 +1,5 @@
-import { ContentHomeScreen } from '@/features/content/ContentHomeScreen';
+import { StaffContentScreen } from '@/features/content/StaffContentScreen';
 
 export default function StaffContentRoute() {
-  return <ContentHomeScreen section="staff" />;
+  return <StaffContentScreen />;
 }

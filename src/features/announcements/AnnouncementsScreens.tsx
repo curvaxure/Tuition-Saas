@@ -1,32 +1,23 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useLocalSearchParams } from 'expo-router';
-import { Check, Inbox, Megaphone, Pencil, Plus, X } from 'lucide-react-native';
+import { Check, Megaphone, Pencil, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { ChoiceChips, PageBody, QueryView } from '@/components/editor';
+import { PageBody, QueryView } from '@/components/editor';
 import { FormTextField, useSaveError } from '@/components/formFields';
-import { Button, Card, EmptyState, Heading, ListItem, Text, useToast } from '@/components/ui';
-import { DeleteButton } from '@/features/content/parts';
+import { FileViewer } from '@/components/files/FileViewer';
+import { Button, Card, Heading, ListItem, Segmented, Text, useToast } from '@/components/ui';
+import { ManagePage, type ManageDanger } from '@/features/setup/manage';
 import { useWorkingBranch } from '@/features/setup/parts';
 import { Eyebrow, PanelCard, TeacherPage, TwoColumns, useWide } from '@/features/teacher/parts';
-import { formatDate, istDate } from '@/lib/dates';
-import { toAppError } from '@/lib/errors';
+import { formatDate, formatMoment, istDate } from '@/lib/dates';
 import type { Announcement } from '@/services/announcementsApi';
 
 import { AnnouncementComposer } from './Composer';
-import {
-  AnnouncementCard,
-  AnnouncementFeed,
-  AnnouncementStatusLabel,
-  matchesAnnouncement,
-  PostFilters,
-  useAudienceText,
-  useMyId,
-  type PostStatusFilter,
-} from './parts';
+import { AnnouncementFeed, AnnouncementStatusLabel, useAudienceText, useMyId } from './parts';
 import {
   useAnnouncements,
   useAnnouncementsRealtime,
@@ -35,158 +26,163 @@ import {
 } from './queries';
 import { rejectSchema, type RejectForm } from './schema';
 
-/** What the composer is open for: a new post, a saved one, or nothing. */
-type Editing = { item: Announcement | null } | null;
-
 // ---- Admin ------------------------------------------------------------
 
 type StaffTab = 'posts' | 'approvals';
 
+type StaffPage = { kind: 'list'; key?: string } | { kind: 'compose'; item: Announcement | null };
+
 /**
- * Admin Announcements: every post of the branch with its status, and the
- * teachers' posts waiting for approval. Write, schedule, approve, edit
- * then send, reject with a reason.
+ * Office Announcements (canvas A-Announcements, A-Compose and W- boards):
+ * every post of the branch in the manage template (list, details, edit,
+ * delete), and the teachers' posts waiting for approval under their own
+ * tab. Writing or changing a post opens the composer page.
  */
 export function StaffAnnouncementsScreen() {
   const { t } = useTranslation();
   const params = useLocalSearchParams<{ tab?: string }>();
   const { branchId, isSuperAdmin, loading } = useWorkingBranch();
   const [tab, setTab] = useState<StaffTab>(params.tab === 'approvals' ? 'approvals' : 'posts');
-  const [editing, setEditing] = useState<Editing>(null);
-  const [query, setQuery] = useState('');
-  const [status, setStatus] = useState<PostStatusFilter>('all');
+  const [page, setPage] = useState<StaffPage>({ kind: 'list' });
   const list = useAnnouncements(tab === 'approvals' ? 'pending' : null, branchId, !loading);
   const waiting = useAnnouncements('pending', branchId, !loading);
+  const remove = useDeleteAnnouncement();
+  const toast = useToast();
+  const audience = useAudienceText();
   useAnnouncementsRealtime(!loading);
   const all = list.data ?? [];
-  const rows = all.filter(
-    (row) =>
-      (tab === 'approvals' || status === 'all' || row.status === status) &&
-      matchesAnnouncement(row, query),
-  );
   const waitingCount = waiting.data?.length ?? 0;
+  const byId = (id: string) => all.find((row) => row.id === id);
 
-  return (
-    <PageBody>
-      <View className="flex-row flex-wrap items-center justify-between gap-3">
-        <Heading variant="title">{t('announcements.title_staff')}</Heading>
-        {editing ? null : (
-          <Button
-            label={t('announcements.new')}
-            icon={Plus}
-            onPress={() => setEditing({ item: null })}
-          />
-        )}
-      </View>
-      {editing ? (
-        <AnnouncementComposer
-          key={editing.item?.id ?? 'new'}
-          mode="admin"
-          item={editing.item}
-          branchId={branchId}
-          isSuperAdmin={isSuperAdmin}
-          onDone={() => setEditing(null)}
-        />
-      ) : null}
-      <ChoiceChips
-        label={t('announcements.show')}
-        oneLine
-        options={[
-          { value: 'posts' as const, label: t('announcements.tabs.posts') },
-          {
-            value: 'approvals' as const,
-            label:
-              waitingCount > 0
-                ? t('announcements.tabs.approvalsCount', { count: waitingCount })
-                : t('announcements.tabs.approvals'),
-          },
-        ]}
-        value={tab}
-        onChange={setTab}
-      />
-      <PostFilters
-        query={query}
-        onQuery={setQuery}
-        status={tab === 'posts' ? status : undefined}
-        onStatus={tab === 'posts' ? setStatus : undefined}
-      />
-      <QueryView
-        pending={loading || list.isPending}
-        error={list.isError}
-        onRetry={() => void list.refetch()}
-      >
-        {rows.length === 0 ? (
-          <EmptyState
-            icon={tab === 'approvals' ? Inbox : Megaphone}
-            message={
-              all.length
-                ? t('common.noMatch')
-                : tab === 'approvals'
-                  ? t('announcements.noneWaiting')
-                  : t('announcements.noneStaff')
-            }
-          />
-        ) : (
-          <View className="gap-4">
-            {rows.map((row) => (
-              <AnnouncementCard key={row.id} row={row} showStatus>
-                {row.canDecide ? (
-                  <ApprovalActions row={row} onEdit={() => setEditing({ item: row })} />
-                ) : (
-                  <StaffActions
-                    row={row}
-                    canDelete={
-                      row.status === 'published' && (isSuperAdmin || row.branchId !== null)
-                    }
-                    onEdit={() => setEditing({ item: row })}
-                  />
-                )}
-              </AnnouncementCard>
-            ))}
-          </View>
-        )}
-      </QueryView>
-    </PageBody>
-  );
-}
-
-/** Change (unpublished posts) or delete (published ones). */
-function StaffActions({
-  row,
-  canDelete,
-  onEdit,
-}: {
-  row: Announcement;
-  canDelete: boolean;
-  onEdit: () => void;
-}) {
-  const { t } = useTranslation();
-  const toast = useToast();
-  const remove = useDeleteAnnouncement();
-  if (row.canEdit) {
+  if (page.kind === 'compose') {
+    const item = page.item;
     return (
-      <View className="flex-row">
-        <Button
-          label={t('announcements.change')}
-          icon={Pencil}
-          variant="secondary"
-          onPress={onEdit}
-        />
-      </View>
+      <AnnouncementComposer
+        key={item?.id ?? 'new'}
+        mode="admin"
+        layout="page"
+        item={item}
+        branchId={branchId}
+        isSuperAdmin={isSuperAdmin}
+        onDone={() => setPage({ kind: 'list', key: item?.id })}
+      />
     );
   }
-  if (!canDelete) return null;
-  return (
-    <DeleteButton
-      label={t('announcements.delete')}
-      question={t('announcements.deletePublishedConfirm', { title: row.title })}
-      deleting={remove.isPending}
-      onDelete={() =>
-        remove.mutate(row.id, {
-          onSuccess: () => toast.show(t('announcements.deleted')),
-          onError: (error) => toast.show(t(toAppError(error).messageKey), 'error'),
+
+  const statusText = (row: Announcement) =>
+    row.status === 'scheduled'
+      ? t('announcements.status.scheduled', {
+          when: row.publishAt ? formatMoment(row.publishAt) : '',
         })
+      : t(`announcements.status.${row.status}`);
+
+  return (
+    <ManagePage
+      key={tab}
+      labels={{
+        add: t('announcements.add'),
+        search: t('announcements.search'),
+        count: t('announcements.count', { count: all.length }),
+        name: t('announcements.title'),
+        pickTitle: t('announcements.pickTitle'),
+        pickBody: t('announcements.pickBody'),
+        empty: tab === 'approvals' ? t('announcements.noneWaiting') : t('announcements.noneStaff'),
+        noMatch: t('announcements.noMatch'),
+      }}
+      icon={Megaphone}
+      iconTone="y"
+      columns={[t('announcements.sendTo'), t('common.status'), t('announcements.body')]}
+      rows={all.map((row) => ({
+        key: row.id,
+        title: row.title,
+        subtitle: `${audience(row)} · ${statusText(row)}`,
+        cells: [audience(row), statusText(row), row.body.replace(/\s+/g, ' ').slice(0, 60)],
+      }))}
+      pending={loading || list.isPending}
+      error={list.isError}
+      onRetry={() => void list.refetch()}
+      nav={
+        <Segmented
+          label={t('announcements.show')}
+          className="tablet:w-seg"
+          options={[
+            { value: 'posts' as const, label: t('announcements.tabs.posts') },
+            {
+              value: 'approvals' as const,
+              label:
+                waitingCount > 0
+                  ? t('announcements.tabs.approvalsCount', { count: waitingCount })
+                  : t('announcements.tabs.approvals'),
+            },
+          ]}
+          value={tab}
+          onChange={setTab}
+        />
       }
+      initialKey={page.key}
+      onAdd={() => setPage({ kind: 'compose', item: null })}
+      onEdit={(key) => setPage({ kind: 'compose', item: byId(key) ?? null })}
+      detail={(key) => {
+        const row = byId(key);
+        if (!row) return null;
+        return {
+          title: row.title,
+          subtitle: statusText(row),
+          editable: row.canEdit,
+          fields: [
+            { label: t('announcements.sendTo'), value: audience(row) },
+            {
+              label: t('announcements.writtenBy'),
+              value: t('announcements.byLine', {
+                name: row.authorName,
+                when: formatMoment(row.publishedAt ?? row.createdAt),
+              }),
+            },
+            { label: t('announcements.body'), value: row.body },
+          ],
+          extra:
+            row.fileId || (row.status === 'rejected' && row.rejectReason) || row.canDecide ? (
+              <View className="gap-3">
+                {row.fileId ? (
+                  <FileViewer
+                    fileId={row.fileId}
+                    label={row.fileName ?? t('announcements.attachment')}
+                  />
+                ) : null}
+                {row.status === 'rejected' && row.rejectReason ? (
+                  <View className="gap-1">
+                    <Text variant="small" tone="secondary">
+                      {t('announcements.rejectReason')}
+                    </Text>
+                    <Text tone="error">{row.rejectReason}</Text>
+                  </View>
+                ) : null}
+                {row.canDecide ? (
+                  <ApprovalActions
+                    row={row}
+                    onEdit={() => setPage({ kind: 'compose', item: row })}
+                  />
+                ) : null}
+              </View>
+            ) : undefined,
+        };
+      }}
+      danger={(key): ManageDanger | null => {
+        const row = byId(key);
+        if (!row || row.canDecide) return null;
+        const published = row.status === 'published';
+        if (published ? !(isSuperAdmin || row.branchId !== null) : !row.canEdit) return null;
+        return {
+          label: t('announcements.delete'),
+          confirmTitle: t('setup.manage.deleteTitle', { name: row.title }),
+          body: published ? t('announcements.deletePublishedBody') : t('announcements.deleteBody'),
+          confirmLabel: t('announcements.delete'),
+          run: () =>
+            remove.mutateAsync(row.id).then(() => {
+              toast.show(t('announcements.deleted'));
+            }),
+        };
+      }}
     />
   );
 }

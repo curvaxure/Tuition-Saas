@@ -9,6 +9,7 @@ import {
   Button,
   Card,
   EmptyState,
+  Segmented,
   Select,
   StatusLabel,
   Text,
@@ -57,11 +58,17 @@ export function ConsentRequestsScreen() {
         onAction={logging ? undefined : () => setLogging(true)}
       />
       {logging ? <LogRequest onDone={() => setLogging(false)} /> : null}
-      <ChoiceChips
+      {/* Canvas SA-Consent: "Waiting · n" and "Done" as a segmented control. */}
+      <Segmented
         label={t('dataRequests.show')}
-        oneLine
+        className="tablet:w-seg"
         options={[
-          { value: 'open' as const, label: t('dataRequests.open') },
+          {
+            value: 'open' as const,
+            label: t('dataRequests.openCount', {
+              count: (requests.data ?? []).filter((row) => row.status === 'open').length,
+            }),
+          },
           { value: 'handled' as const, label: t('dataRequests.handled') },
         ]}
         value={show}
@@ -78,7 +85,7 @@ export function ConsentRequestsScreen() {
             message={show === 'open' ? t('dataRequests.noneOpen') : t('dataRequests.noneHandled')}
           />
         ) : (
-          <View className="gap-3">
+          <View className="w-full max-w-reading gap-3">
             {rows.map((row) => (
               <RequestCard key={row.id} row={row} />
             ))}

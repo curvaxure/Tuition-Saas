@@ -279,7 +279,7 @@ The Quizzes tab of a subject page (flag `quizzes`).
 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
-  - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [171](../../src/features/content/SubjectContentScreen.tsx#L171)
+  - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [226](../../src/features/content/SubjectContentScreen.tsx#L226)
   - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [147](../../src/features/content/TeacherSubjectBody.tsx#L147)
 
 #### `QuizEditor` — component · [line 202](../../src/features/quizzes/QuizzesTab.tsx#L202)

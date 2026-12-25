@@ -47,7 +47,7 @@
 
 ### src/features/dataRequests/ConsentRequestsScreen.tsx
 
-[src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) · 356 lines
+[src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) · 363 lines
 
 **Imports**
 
@@ -59,7 +59,7 @@
 | `react-native` | `View` |
 | [src/components/editor.tsx](../../src/components/editor.tsx) | `ChoiceChips`, `PageBody`, `QueryView`, `SectionHeader` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `useSaveError` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `EmptyState`, `Select`, `StatusLabel`, `Text`, `TextField`, `useToast` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `EmptyState`, `Segmented`, `Select`, `StatusLabel`, `Text`, `TextField`, `useToast` |
 | [src/features/accounts/StudentSearch.tsx](../../src/features/accounts/StudentSearch.tsx) | `StudentSearch` |
 | [src/features/shell/queries.ts](../../src/features/shell/queries.ts) | `useBranches` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `formatDate` |
@@ -70,7 +70,7 @@
 
 **Exports**
 
-#### `ConsentRequestsScreen` — component · [line 42](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L42)
+#### `ConsentRequestsScreen` — component · [line 43](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L43)
 
 Consent and data requests (SuperAdmin, or an Admin with the Accounts switch for their branch): parents' requests for a copy of the data, deletion, or consent withdrawal. Open ones first; each shows the student's consent records and the action that does what was asked.
 
@@ -136,7 +136,7 @@ Student "My data" (canvas S-MyData; the parent acts): the consent on record, the
 - **Parameters:** none
 - **Returns:** `UseQueryResult<api.DataRequest[], Error>`
 - **Used in** 2 files, 2 places:
-  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [44](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L44)
+  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [45](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L45)
   - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [33](../../src/features/dataRequests/MyDataScreen.tsx#L33)
 
 #### `useStudentConsents` — hook · [line 16](../../src/features/dataRequests/queries.ts#L16)
@@ -147,7 +147,7 @@ Student "My data" (canvas S-MyData; the parent acts): the consent on record, the
 
 - **Returns:** `UseQueryResult<api.ConsentRecord[], Error>`
 - **Used in** 3 files, 3 places:
-  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [137](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L137)
+  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [144](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L144)
   - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [32](../../src/features/dataRequests/MyDataScreen.tsx#L32)
   - [src/features/parent/ParentDataScreen.tsx](../../src/features/parent/ParentDataScreen.tsx) lines [34](../../src/features/parent/ParentDataScreen.tsx#L34)
 
@@ -163,7 +163,7 @@ Student "My data" (canvas S-MyData; the parent acts): the consent on record, the
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, { studentId: string; kind: api.DataRequestKind; requestedBy: string; note: string; }, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [266](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L266)
+  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [273](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L273)
 
 #### `useHandleDataRequest` — hook · [line 40](../../src/features/dataRequests/queries.ts#L40)
 
@@ -172,12 +172,12 @@ Deleting or closing an account changes the people lists too.
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, { id: string; status: "done" \| "rejected"; note: string; }, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [138](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L138)
+  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [145](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L145)
 
 #### `useExportStudentData` — hook · [line 48](../../src/features/dataRequests/queries.ts#L48)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, string, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [139](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L139)
+  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [146](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L146)
 

@@ -153,7 +153,7 @@ The signed-in person's own details and photo.
   - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [43](../../src/features/settings/SettingsScreen.tsx#L43)
   - [src/features/shell/AccountSwitcher.tsx](../../src/features/shell/AccountSwitcher.tsx) lines [28](../../src/features/shell/AccountSwitcher.tsx#L28)
   - [src/features/shell/MoreScreen.tsx](../../src/features/shell/MoreScreen.tsx) lines [38](../../src/features/shell/MoreScreen.tsx#L38)
-  - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [80](../../src/features/shell/TopBar.tsx#L80)
+  - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [96](../../src/features/shell/TopBar.tsx#L96)
   - [src/features/student/StudentMeScreen.tsx](../../src/features/student/StudentMeScreen.tsx) lines [137](../../src/features/student/StudentMeScreen.tsx#L137), [225](../../src/features/student/StudentMeScreen.tsx#L225)
 
 #### `useSetMyAvatar` — hook · [line 16](../../src/features/profile/queries.ts#L16)

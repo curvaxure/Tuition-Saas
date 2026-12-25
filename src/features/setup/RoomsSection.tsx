@@ -1,67 +1,102 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DoorOpen } from 'lucide-react-native';
-import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
 import type { z } from 'zod';
 
-import { Card, EmptyState, ListItem, useToast } from '@/components/ui';
+import { useToast } from '@/components/ui';
 import type { Room } from '@/services/setupApi';
 
 import { FormCheckbox, FormTextField, useSaveError } from '@/components/formFields';
-import { EditorCard, QueryView, SectionHeader } from '@/components/editor';
+import { ManageForm, ManagePage } from './manage';
 import { useRooms, useSaveRoom } from './queries';
 import { roomSchema, type RoomForm } from './schema';
 
 /** Rooms of one branch, with seats (the timetable warns about full rooms). */
-export function RoomsSection({ branchId }: { branchId: string }) {
+export function RoomsSection({
+  branchId,
+  nav,
+  canEdit = true,
+}: {
+  branchId: string;
+  nav?: ReactNode;
+  canEdit?: boolean;
+}) {
   const { t } = useTranslation();
   const rooms = useRooms(branchId);
-  const [editing, setEditing] = useState<Room | 'new' | null>(null);
+  const save = useSaveRoom(branchId);
+  const all = rooms.data ?? [];
+  const byId = new Map(all.map((room) => [room.id, room]));
+  const seats = (room: Room) => t('setup.rooms.capacityValue', { count: room.capacity });
+  const status = (room: Room) => t(room.isActive ? 'setup.active' : 'setup.inactive');
 
   return (
-    <View className="gap-3">
-      <SectionHeader
-        title={t('setup.rooms.title')}
-        actionLabel={editing ? undefined : t('setup.rooms.add')}
-        onAction={() => setEditing('new')}
-      />
-      {editing ? (
+    <ManagePage
+      nav={nav}
+      icon={DoorOpen}
+      iconTone="n"
+      canEdit={canEdit}
+      labels={{
+        add: t('setup.rooms.add'),
+        search: t('setup.rooms.search'),
+        count: t('setup.rooms.count', { count: all.length }),
+        name: t('setup.rooms.name'),
+        pickTitle: t('setup.rooms.pickTitle'),
+        pickBody: t('setup.rooms.pickBody'),
+        empty: t('setup.rooms.empty'),
+        noMatch: t('setup.rooms.noMatch'),
+      }}
+      columns={[t('setup.rooms.capacity'), t('setup.manage.status')]}
+      rows={all.map((room) => ({
+        key: room.id,
+        title: room.name,
+        subtitle: [seats(room), room.isActive ? null : t('setup.inactive')]
+          .filter(Boolean)
+          .join(' · '),
+        cells: [String(room.capacity), status(room)],
+      }))}
+      pending={rooms.isPending}
+      error={rooms.isError}
+      onRetry={() => void rooms.refetch()}
+      detail={(key) => {
+        const room = byId.get(key);
+        if (!room) return null;
+        return {
+          title: room.name,
+          subtitle: seats(room),
+          fields: [
+            { label: t('setup.rooms.name'), value: room.name },
+            { label: t('setup.rooms.capacity'), value: String(room.capacity) },
+            { label: t('setup.manage.status'), value: status(room) },
+          ],
+        };
+      }}
+      form={(key, done) => (
         <RoomEditor
-          key={editing === 'new' ? 'new' : editing.id}
+          key={key ?? 'new'}
           branchId={branchId}
-          room={editing === 'new' ? null : editing}
-          onDone={() => setEditing(null)}
+          room={key ? (byId.get(key) ?? null) : null}
+          onDone={done}
         />
-      ) : null}
-      <QueryView
-        pending={rooms.isPending}
-        error={rooms.isError}
-        onRetry={() => void rooms.refetch()}
-      >
-        {rooms.data?.length ? (
-          <Card padded={false}>
-            {rooms.data.map((room) => (
-              <ListItem
-                key={room.id}
-                icon={DoorOpen}
-                title={room.name}
-                subtitle={[
-                  t('setup.rooms.capacityValue', { count: room.capacity }),
-                  room.isActive ? null : t('setup.inactive'),
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-                onPress={() => setEditing(room)}
-              />
-            ))}
-          </Card>
-        ) : (
-          <EmptyState icon={DoorOpen} message={t('setup.rooms.empty')} />
-        )}
-      </QueryView>
-    </View>
+      )}
+      danger={(key) => {
+        const room = byId.get(key);
+        if (!room?.isActive) return null;
+        return {
+          label: t('setup.manage.makeInactive'),
+          confirmTitle: t('setup.manage.makeInactiveTitle', { name: room.name }),
+          body: t('setup.manage.makeInactiveBody'),
+          confirmLabel: t('setup.manage.makeInactive'),
+          run: async () => {
+            await save.mutateAsync({
+              id: room.id,
+              input: { name: room.name, capacity: room.capacity, isActive: false },
+            });
+          },
+        };
+      }}
+    />
   );
 }
 
@@ -98,8 +133,9 @@ function RoomEditor({
   });
 
   return (
-    <EditorCard
+    <ManageForm
       title={t(room ? 'setup.rooms.edit' : 'setup.rooms.add')}
+      saveLabel={t(room ? 'setup.manage.saveChanges' : 'setup.rooms.add')}
       onSave={() => void onSave()}
       onCancel={onDone}
       saving={save.isPending}
@@ -114,6 +150,6 @@ function RoomEditor({
         maxLength={4}
       />
       {room ? <FormCheckbox control={control} name="isActive" label={t('setup.active')} /> : null}
-    </EditorCard>
+    </ManageForm>
   );
 }

@@ -26,7 +26,7 @@ describe('navItemsFor', () => {
       'chat',
       'me',
     ]);
-    expect(labels(overflowItems('student', items))).toEqual(['updates']);
+    expect(labels(overflowItems('student', items))).toEqual(['updates', 'exams', 'doubts']);
     expect(labels(items)).not.toContain('fees');
   });
 
