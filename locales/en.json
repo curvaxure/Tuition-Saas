@@ -1387,7 +1387,37 @@
       "youtube": "Paste a YouTube video link, like https://youtu.be/…",
       "body": "Keep the class note under 4,000 characters."
     },
-    "searchHint": "Title, text or file name"
+    "searchHint": "Title, text or file name",
+    "student": {
+      "search": "Search subjects",
+      "dueBadge_one": "{{count}} due",
+      "dueBadge_other": "{{count}} due",
+      "resultsOut": "{{name}} results are out",
+      "resultsHint": "Marks and report cards",
+      "notFound": "This subject is not in your Classroom.",
+      "notes": "Notes",
+      "recordings": "Recordings",
+      "recordingsTitle": "Recordings",
+      "classNotes": "Class notes",
+      "assignments": "Assignments",
+      "quizzes": "Quizzes",
+      "doubts": "Doubts",
+      "doubtsHere": "Doubts in this subject",
+      "doubtsLine_one": "{{count}} question · {{answered}} answered",
+      "doubtsLine_other": "{{count}} questions · {{answered}} answered",
+      "emptyTitle": "Nothing here yet",
+      "empty": "Your teacher has not added this yet.",
+      "recorded": "Recorded {{date}}",
+      "watch": "Watch",
+      "close": "Close",
+      "classNoteOf": "Class note, {{date}}",
+      "from": "From {{name}}",
+      "readNote": "Shows the note and the photo of the board",
+      "submitted": "Submitted {{date}}",
+      "due": "Due {{date}}",
+      "quizLine_one": "{{count}} question · open till {{date}}",
+      "quizLine_other": "{{count}} questions · open till {{date}}"
+    }
   },
   "assignments": {
     "due": "Due {{when}}",
