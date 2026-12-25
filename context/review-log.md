@@ -245,3 +245,19 @@ review sessions).
   them (M1, M4, M3) before M2 and M5.
 
 - M3 sign-off moved to 46ea361 (inline sizes replaced by stat-sm, label, badge tokens).
+
+### 2026-12-25 04:30 UTC: M2 billing signed off; design kit token clash
+
+- **M2: SIGNED OFF at 5da7b59.** Shared token set copied from M1 (no
+  `inverse`), arbitrary values replaced by named tokens with canvas
+  comments, contract note corrected (trial, starter, growth, pro,
+  enterprise). `npm run check`: 81 suites / 447 tests, web export. Open
+  by design: closed centres past `delete_after` are logged
+  (`delete_due`), not purged; a purge is a later unit with its own review.
+- **Lead's `feat/saas-design-kit` (eb1582d):** defines textColor
+  `inverse`, tone `inverse` and Button ink label `inverse`, against the
+  shared names all four signed-off modules use (`on-ink`, `onInk`).
+  Asked the lead to rename before merging; also check `danger` (now
+  `bg-error-soft`) beside M2's `destructive`.
+- Signed off and ready: M1 3e91afb, M4 7d4069a, M3 46ea361, M2 5da7b59.
+  Not ready: M5 (still carries M2's old 1001xx migrations).
