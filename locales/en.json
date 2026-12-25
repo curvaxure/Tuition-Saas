@@ -2304,7 +2304,9 @@
     "feePlansMissing_one": "{{count}} student has no fee plan yet: the new batch has no fee. Set the batch fee, then make the plan from the student's profile.",
     "feePlansMissing_other": "{{count}} students have no fee plan yet: the new batch has no fee. Set the batch fee, then make the plans from the students' profiles.",
     "scheduled_one": "{{count}} student moves on the new batch's start date. Until then they stay in this batch.",
-    "scheduled_other": "{{count}} students move on the new batch's start date. Until then they stay in this batch."
+    "scheduled_other": "{{count}} students move on the new batch's start date. Until then they stay in this batch.",
+    "willMove": "{{count}} of {{total}} will move up",
+    "tickAll": "Tick all"
   },
   "reports": {
     "title": "Reports",
