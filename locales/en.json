@@ -871,7 +871,6 @@
       "cardTitle": "Office staff",
       "switchesNote": "What each person can do. Anything set to None is hidden from them, not greyed out.",
       "pickTitle": "Pick someone to see what they can do",
-      "canDo": "What {{name}} can do",
       "role": "Office staff",
       "details": "Details",
       "addAnother": "Add another office staff"

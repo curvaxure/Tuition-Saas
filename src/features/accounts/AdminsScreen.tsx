@@ -588,9 +588,9 @@ function AdminDetailForm({
       <>
         <View className="flex-row items-start justify-between gap-2">
           <View className="min-w-0 flex-1">
-            <Heading variant="heading">{t('accounts.admins.canDo', { name: first })}</Heading>
+            <Heading variant="heading">{admin.fullName}</Heading>
             <Text variant="small" tone="muted">
-              {[admin.fullName, admin.username, branch].filter(Boolean).join(' · ')}
+              {[t('accounts.admins.role'), branch, admin.username].filter(Boolean).join(' · ')}
             </Text>
           </View>
           <PersonStatusLabel status={admin.status} />

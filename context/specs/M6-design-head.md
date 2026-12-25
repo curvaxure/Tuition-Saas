@@ -69,10 +69,25 @@ item's own screen (owner rule, 2026-12-19).
   another highlights their row and swaps the panel.
 - Branches table: Address, Branch manager, Front desk phone, Status.
 
+## Tests
+
+- `accounts/__tests__/admins.test.tsx`: phone list opens a person on a
+  page of their own (subtitle, what they can do, Add another) and Save
+  changes sends their details and levels; wide shows the list beside the
+  picked person and switches on press.
+
 ## Findings
 
-- `npm run check` and the code map were not run on this branch yet: they
-  need the app's packages installed, which waits on the owner's OK.
+- For the lead (needs a migration, not built here): canvas SA-Boards keeps
+  mediums inside a board (a board lists the mediums it teaches in) and a
+  "Results as" choice per board (Marks, Grades, Both). The database has
+  boards and mediums as separate lists and no grading choice.
+
+- `npm run check` and the code map were not run on this branch by this
+  unit (the app's packages are not installed here; that waits on the
+  owner's OK). The reviewer ran check on 8cf3896: all green but prettier
+  on two files, fixed after. Prettier was run here without
+  prettier-plugin-tailwindcss, so class order is unchecked.
 - W-SA-Dashboard (all branches) differs from the office dashboard: four
   cards only (students, attendance this month, collected this month, dues
   now), greeting with "All branches", a Branches table first with "Click a

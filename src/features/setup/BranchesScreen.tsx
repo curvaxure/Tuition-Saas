@@ -82,7 +82,10 @@ export function BranchesScreen() {
             { label: t('setup.branches.name'), value: branch.name },
             { label: t('setup.branches.code'), value: branch.code },
             { label: t('setup.branches.address'), value: branch.address ?? notSet },
-            { label: t('setup.branches.staff'), value: staffOf(branch.id) || t('setup.branches.noStaff') },
+            {
+              label: t('setup.branches.staff'),
+              value: staffOf(branch.id) || t('setup.branches.noStaff'),
+            },
             { label: t('setup.branches.phone'), value: branch.phone ?? notSet },
             { label: t('setup.branches.receiptFooter'), value: branch.receiptFooter ?? notSet },
             { label: t('setup.manage.status'), value: status(branch) },
