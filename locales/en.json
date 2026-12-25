@@ -835,6 +835,27 @@
       "colourHint": "Buttons, tabs and highlights use this colour for your students and staff.",
       "address": "Your web address",
       "addressHint": "Students and staff sign in at this address. Letters, numbers and dashes only."
+    },
+    "feePlans": {
+      "add": "Add fee plan",
+      "edit": "Edit fee of {{batch}}",
+      "search": "Search fee plans",
+      "count_one": "{{count}} fee plan",
+      "count_other": "{{count}} fee plans",
+      "batch": "Batch",
+      "class": "Class",
+      "amount": "Amount for the year",
+      "installments": "Installments",
+      "dueDates": "Due on",
+      "installment": "Installment {{number}}",
+      "installmentValue": "{{amount}} by {{due}}",
+      "subtitle": "{{amount}} · 2 installments",
+      "year": "Fee for {{year}}",
+      "pickTitle": "Pick a fee plan to see it here",
+      "pickBody": "Or add one for a batch that has none. Every fee plan can be viewed and edited.",
+      "empty": "No fee plans yet. Add one for each batch.",
+      "noMatch": "Try another word, or add a new fee plan.",
+      "lock": "A batch's fee can be changed but not removed. New students copy it; plans already made keep what they copied."
     }
   },
   "accounts": {
@@ -1405,7 +1426,6 @@
       "none": "No batches this year.",
       "notSet": "No fee set yet",
       "summary": "{{total}} · {{first}} by {{firstDue}}, {{second}} by {{secondDue}}",
-      "edit": "Fee of {{batch}}",
       "amount": "Installment {{number}} (₹)",
       "dueOn": "Installment {{number}} due on",
       "hint": "Installment 2 must be due after installment 1."

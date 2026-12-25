@@ -10,6 +10,7 @@ import { useActiveYear } from '@/features/shell/useActiveYear';
 import { BatchesSection } from './BatchesSection';
 import { BrandingSection } from './BrandingSection';
 import { ClassesSection } from './ClassesSection';
+import { FeePlansSection } from './FeePlansSection';
 import { HolidaysSection } from './HolidaysSection';
 import { useWorkingBranch } from './parts';
 import { RoomsSection } from './RoomsSection';
@@ -17,10 +18,17 @@ import { SubjectsSection } from './SubjectsSection';
 
 // Canvas A-Setup chip row: Classes, Subjects, (Chapters), Batches, Rooms,
 // Holidays, Fee plans, Branding. Chapters have no data in the app yet (gap,
-// M6 spec); Fee plans open the Fees page's batch fees.
-const SECTIONS = ['classes', 'subjects', 'batches', 'rooms', 'holidays', 'branding'] as const;
+// M6 office spec); Fee plans are each batch's fee (A-Setup-Fees).
+const SECTIONS = [
+  'classes',
+  'subjects',
+  'batches',
+  'rooms',
+  'holidays',
+  'fees',
+  'branding',
+] as const;
 type Section = (typeof SECTIONS)[number];
-type Chip = Section | 'fees';
 
 function isSection(value: unknown): value is Section {
   return typeof value === 'string' && (SECTIONS as readonly string[]).includes(value);
@@ -39,13 +47,18 @@ export function SetupScreen() {
   const canFees = useCanHandleFees();
   const { year, isPastYear } = useActiveYear();
   const requested: Section = isSection(params.section) ? params.section : 'classes';
-  // Branding is the Centre head's (the centre's logo, colour and address).
-  const section: Section = requested === 'branding' && !isSuperAdmin ? 'classes' : requested;
+  // Branding is the Centre head's (the centre's logo, colour and address);
+  // fee plans need the Fees switch.
+  const section: Section =
+    (requested === 'branding' && !isSuperAdmin) || (requested === 'fees' && !canFees)
+      ? 'classes'
+      : requested;
   // Past years are read-only for Office staff (the database refuses too).
   const canEditYear = !isPastYear || isSuperAdmin;
-  const needsBranch = section === 'rooms' || section === 'batches' || section === 'holidays';
+  const needsBranch =
+    section === 'rooms' || section === 'batches' || section === 'holidays' || section === 'fees';
 
-  const chips: Chip[] = [
+  const chips: Section[] = [
     'classes',
     'subjects',
     'batches',
@@ -55,16 +68,12 @@ export function SetupScreen() {
     ...(isSuperAdmin ? (['branding'] as const) : []),
   ];
   const nav = (
-    <ChoiceChips<Chip>
+    <ChoiceChips<Section>
       label={t('setup.sectionsLabel')}
       oneLine
       options={chips.map((value) => ({ value, label: t(`setup.chips.${value}`) }))}
       value={section}
-      onChange={(value) => {
-        if (value === 'fees')
-          router.push({ pathname: '/staff/fees', params: { tab: 'batchFees' } });
-        else router.setParams({ section: value });
-      }}
+      onChange={(value) => router.setParams({ section: value })}
     />
   );
 
@@ -100,6 +109,17 @@ export function SetupScreen() {
   if (section === 'rooms' && branchId) return <RoomsSection nav={nav} branchId={branchId} />;
   if (section === 'batches' && branchId && year) {
     return <BatchesSection nav={nav} branchId={branchId} year={year} canEdit={canEditYear} />;
+  }
+  if (section === 'fees' && branchId && year) {
+    return (
+      <FeePlansSection
+        nav={nav}
+        branchId={branchId}
+        yearId={year.id}
+        yearLabel={year.label}
+        canEdit={canEditYear}
+      />
+    );
   }
   if (section === 'holidays' && branchId && year) {
     return <HolidaysSection nav={nav} branchId={branchId} year={year} canEdit={canEditYear} />;
