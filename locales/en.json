@@ -1040,23 +1040,36 @@
     "withdrawConfirm": "Withdraw this request?",
     "withdrawYes": "Withdraw request",
     "keep": "Keep it",
-    "withdrawn": "Request withdrawn"
+    "withdrawn": "Request withdrawn",
+    "range": "{{from}} to {{to}}"
   },
   "newLeave": {
-    "back": "Leave",
     "title": "I will be absent",
-    "intro": "Choose the days and say why. The centre will call your parent before deciding.",
     "from": "From",
     "to": "To",
     "reason": "Reason",
-    "reasonHint": "For example: family wedding, doctor's appointment.",
     "covers_one": "This covers {{count}} lecture:",
     "covers_other": "This covers {{count}} lectures:",
     "noLectures": "You have no lectures on these days.",
     "more_one": "and {{count}} more",
     "more_other": "and {{count}} more",
     "send": "Send request",
-    "sent": "Request sent. The centre will call your parent."
+    "whichDay": "Which day?",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "otherDays": "Other days",
+    "lectures": "Lectures you'll miss",
+    "reasons": {
+      "notWell": "Not well",
+      "family": "Family",
+      "schoolExam": "School exam",
+      "other": "Other"
+    },
+    "details": "Details",
+    "detailsHint": "Anything else the centre should know",
+    "sentTitle": "Request sent",
+    "sentBody": "The centre will call your parent, then approve or reject. You'll get a notification.",
+    "seeRequests": "See my requests"
   },
   "leaveRequests": {
     "title": "Leave requests",

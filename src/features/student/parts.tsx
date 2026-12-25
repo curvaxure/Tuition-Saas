@@ -3,14 +3,14 @@
 // eyebrow titles, card headers, subject tiles, stat tiles and the lecture
 // time column. Tokens only (ui-context.md); kit components do the rest.
 import { router } from 'expo-router';
-import { ChevronLeft } from 'lucide-react-native';
+import { ChevronLeft, type LucideIcon } from 'lucide-react-native';
 import { createElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
 import { subjectIcon } from '@/components/SubjectArt';
-import { IconButton, Text } from '@/components/ui';
+import { Icon, IconButton, Text } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { formatIstTime } from '@/lib/dates';
 import { SUBJECT_INK, subjectColour } from '@/theme/subjects';
@@ -364,5 +364,34 @@ export function SubjectBar({ name, percent }: { name: string; percent: number })
         }}
       />
     </View>
+  );
+}
+
+/**
+ * Canvas `.fab`: the yellow 56 high action at the bottom right of a page
+ * (radius 18, 20 sides, 16 px bold label with an icon). Put it after the
+ * page body inside a `flex-1` view.
+ */
+export function Fab({
+  label,
+  icon,
+  onPress,
+}: {
+  label: string;
+  icon: LucideIcon;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      className="absolute bottom-4 right-4 h-14 flex-row items-center gap-2 rounded-card bg-accent px-5 hover:bg-accent-strong active:bg-accent-strong tablet:bottom-8 tablet:right-8"
+    >
+      <Icon icon={icon} size={22} tone="onAccent" />
+      <Text tone="onAccent" className="font-bold text-lead">
+        {label}
+      </Text>
+    </Pressable>
   );
 }
