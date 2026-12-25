@@ -1,5 +1,5 @@
-import { LectureDetailScreen } from '@/features/timetable/LectureDetailScreen';
+import { TeacherLectureScreen } from '@/features/timetable/TeacherLectureScreen';
 
 export default function TeacherLectureRoute() {
-  return <LectureDetailScreen section="teacher" />;
+  return <TeacherLectureScreen />;
 }

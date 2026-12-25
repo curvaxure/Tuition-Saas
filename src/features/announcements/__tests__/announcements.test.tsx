@@ -189,11 +189,9 @@ test('a teacher with one batch sends a post for approval', async () => {
     }),
   ]);
   await wrap(<TeacherAnnouncementsScreen />);
-  await fireEvent.press(await screen.findByText('My posts'));
-  expect(await screen.findByText('Add the date.')).toBeTruthy();
+  // Canvas T-Announcements: the composer is open, the post sent back shows why.
+  expect(await screen.findByText('Office: “Add the date.”')).toBeTruthy();
   expect(screen.getByText('Fix and send again')).toBeTruthy();
-
-  await fireEvent.press(screen.getByText('Write a post'));
   expect(await screen.findByText('Reaches 42 people now')).toBeTruthy();
   await fireEvent.changeText(screen.getByLabelText('Title'), 'Test on Monday');
   await fireEvent.changeText(screen.getByLabelText('Message'), 'Chapter 3 and 4.');

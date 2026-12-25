@@ -14,6 +14,8 @@ import {
   BarChart3,
   BookOpen,
   ChartLine,
+  CircleHelp,
+  ClipboardList,
   Building2,
   CalendarCheck,
   CalendarDays,
@@ -28,6 +30,7 @@ import {
   IndianRupee,
   LayoutDashboard,
   LifeBuoy,
+  ListChecks,
   Layers,
   Megaphone,
   Menu as MenuIcon,
@@ -93,6 +96,9 @@ export type NavLabel =
   | 'chat'
   | 'chatReports'
   | 'progress'
+  | 'assignments'
+  | 'quizzes'
+  | 'doubts'
   | 'policies'
   | 'supportAccess'
   | 'contactSupport'
@@ -155,8 +161,12 @@ const TEACHER: NavItem[] = [
   item('teacher', 'index', { label: 'today', icon: CalendarCheck }),
   item('teacher', 'timetable', { label: 'timetable', icon: CalendarDays }),
   item('teacher', 'classes', { label: 'classes', icon: Layers }),
+  // Canvas W-T-Today side nav: Assignments, Quizzes and Doubts across the
+  // teacher's classes (design pass part 2), then Exams, Announcements, Leave.
+  item('teacher', 'assignments', { label: 'assignments', icon: ClipboardList, tone: 'b' }),
+  item('teacher', 'quizzes', { label: 'quizzes', icon: ListChecks, tone: 'p' }),
+  item('teacher', 'doubts', { label: 'doubts', icon: CircleHelp, tone: 'a' }),
   item('teacher', 'chat', { label: 'chat', icon: MessagesSquare }),
-  // Canvas W-T-Today side nav order: Exams, Announcements, Leave, My pay.
   item('teacher', 'exams', { label: 'exams', icon: FileCheck2, tone: 'p' }),
   item('teacher', 'announcements', { label: 'announcements', icon: Megaphone, tone: 'y' }),
   item('teacher', 'leave', { label: 'leave', icon: CalendarOff, tone: 'b' }),
@@ -262,9 +272,8 @@ const STAFF: NavItem[] = [
 const PHONE_TABS: Record<Role, readonly string[]> = {
   // Canvas: Home, Timetable, Classroom, Chat, Me.
   student: ['index', 'timetable', 'classroom', 'chat', 'me'],
-  // Canvas: Today, Timetable, Classes, Doubts, Chat, Me. There is no
-  // teacher doubts list yet (doubts open inside a class), so no Doubts tab.
-  teacher: ['index', 'timetable', 'classes', 'chat', 'me'],
+  // Canvas: Today, Timetable, Classes, Doubts, Chat, Me (six-tab bar).
+  teacher: ['index', 'timetable', 'classes', 'doubts', 'chat', 'me'],
   // Canvas: Dashboard, Attendance, Timetable, Chat, More.
   admin: ['index', 'attendance', 'timetable', 'chat'],
   // Canvas: Dashboard, Branches, People, Reports, Chat, More.

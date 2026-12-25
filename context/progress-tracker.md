@@ -17,6 +17,9 @@ unit list. Status 2026-12-25:
   head screens, specs `M6-*.md`), replacing the remaining arbitrary
   style values in the sign-in screens.
 - M6 student screens (branch `feat/saas-design-student`): all student boards except S-SwitchChild (shell) matched, plus the Doubts page (W-S-Doubts); waiting on the lead's per-screen header hook and side nav Exams/Doubts; spec `context/specs/M6-design-student.md`.
+- Design pass part 2, teacher (branch `feat/saas-design-teacher`): every
+  teacher board redone, plus new Doubts, Assignments and Quizzes pages
+  (need nav entries); spec `context/specs/M6-teacher.md`.
 - Hosted database `wyjnxxubeamuoybmcgmf`: see "Hosted database" in
   saas-plan.md. Groups `batch11` to `batch14` (billing, policies,
   onboarding, chat, parent) wait for the owner to answer Supabase's
