@@ -397,3 +397,15 @@ Sent to the lead:
   14:34 (deleted records page, "not yet checked") that repeats the office
   agent's Recently deleted page, already merged. Not merged anywhere;
   office2 should be treated as closed.
+
+### 2026-12-25 16:50 UTC: hourly pass 2
+
+- No new commits on any branch since 4162d9a; no hosted groups since
+  batch12. The main build stopped at 15:25 waiting for the owner: the 4th
+  and 5th hosted groups (website/onboarding, chat, parent, centre head
+  teaching, tenancy guard) and the chapters step need Supabase's confirm
+  prompts answered.
+- Correction to pass 1: fix 2 is done. The base has no arbitrary style
+  values left in `src/` or `app/`.
+- Still for the main build when it resumes: the three hosted advisor
+  warnings and closing `feat/saas-design-office2` (stale WIP duplicate).
