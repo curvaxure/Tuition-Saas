@@ -18,9 +18,9 @@ unit list. Status 2026-12-25:
   (`useShellHeader`), chapters per class subject and Recently deleted
   with restore. Checks: 575 Jest tests, web export, 1,575 pgTAP tests.
 - Hosted database `wyjnxxubeamuoybmcgmf`: see "Hosted database" in
-  saas-plan.md. Loaded up to `batch12` (billing, console, policies);
-  `batch13` (onboarding, chat), `batch14` (parent, tenancy guard) and the
-  chapters step wait for the owner to answer Supabase's prompts.
+  saas-plan.md. Every migration is loaded (2026-12-25) and the hosted
+  schema hashes the same as a local reset; security advisor shows no
+  errors and only the expected warnings (listed there).
 - Not checked yet, by anyone: the screens at 360, 768 and 1280 px in
   light and dark, and on a device (no browser could run in the build
   sessions).

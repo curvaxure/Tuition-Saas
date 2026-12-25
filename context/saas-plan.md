@@ -174,10 +174,21 @@ a local reset). Hosted history so far (2026-12-24):
   `20261224000400_api_role_table_rights`), `batch11_billing_and_console`
   (`2026122412010*`, `2026122412020*`), `batch12_billing_backend_and_policies`
   (`20261224120300` and `2026122413*`).
-- Still to load (each raises Supabase's confirmation prompt): `batch13`
-  = `2026122414*` and `2026122415*` (onboarding, chat); `batch14` =
-  `2026122416*` and `20261225170100_tenancy_guard`; then
-  `20261225170200_chapters_and_restore`.
+- Then `batch13_onboarding_and_chat` (`2026122414*`, `2026122415*`),
+  `batch14_parent_role_and_tenancy_guard` (`2026122416*` and
+  `20261225170100_tenancy_guard`), `chapters_and_restore` and
+  `advisor_fixes` (2026-12-25). Every migration is now loaded (27 entries).
+- Checked 2026-12-25: functions (485), columns (1,122), policies (338),
+  table grants (291), triggers (551) and constraints (902) in `public` and
+  `internal` hash the same on the hosted project as on a local reset.
+- Supabase security advisor, after `advisor_fixes`: no errors. What is left
+  is expected: `site_leads` has RLS and no policy (only the definer
+  function writes it); `pg_net` lives in `public` (Supabase installs it
+  there); `internal.cross_centre_functions.fn` is `regprocedure` (internal
+  schema, not exposed); 5 public RPCs callable signed out on purpose
+  (`centre_code_available`, `centre_public`, `public_plans`,
+  `submit_site_lead`, `suggest_centre_code`); and 310 definer functions
+  callable signed in, each checking `can_act` or its own rule inside.
 - Local `supabase db push` would see different version numbers for the
   grouped files; repair with `supabase migration repair` from a machine
   that can reach the database, or keep applying through the connector.
