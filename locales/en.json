@@ -2322,7 +2322,38 @@
     "nothingDue": "Nothing to turn in. Well done.",
     "updates": "Latest updates",
     "noUpdates": "No updates yet.",
-    "absent": "I will be absent"
+    "absent": "I will be absent",
+    "attendanceShort": "Attendance",
+    "lastTest": "Last test",
+    "week": "Week",
+    "all": "All",
+    "seeAll": "See all",
+    "seeAllUpdates": "See all updates",
+    "updatesRecent": "Latest updates · {{count}} most recent",
+    "inClass": "In class now",
+    "startsIn_one": "Starts in {{count}} min",
+    "startsIn_other": "Starts in {{count}} min",
+    "over": "Over",
+    "join": "Join",
+    "fromOffice": "Office",
+    "fromCentre": "From the centre",
+    "when": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "days_one": "{{count}} day ago",
+      "days_other": "{{count}} days ago",
+      "weeks_one": "{{count}} week ago",
+      "weeks_other": "{{count}} weeks ago"
+    },
+    "absentSheet": {
+      "title": "Missing class?",
+      "body": "Tell the centre before you miss class. They will call your parent, then approve or reject.",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "pick": "Pick dates",
+      "continue": "Continue",
+      "notNow": "Not now"
+    }
   },
   "transfers": {
     "title": "Transfers",
