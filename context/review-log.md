@@ -312,3 +312,26 @@ Sent to the lead:
    keys, SMS provider, EAS/push keys, Supabase confirm prompts for the
    remaining hosted loads (batch10 applied; modules not yet). Closed-centre
    wipe is logged only (later unit).
+
+### 2026-12-25 14:40 UTC: lead's fixes; design pass part 2 edges
+
+- Lead e9603b0: fix 1 (docs show the merged state) and fix 3 (internal
+  definer helpers listed with reasons; `57_tenancy` checks `internal` and
+  every `centre_id` table's RLS + `centre_isolation`) done. Local reset +
+  pgTAP: 68 files / 1,563 tests PASS. Fix 2 (27 arbitrary values in the
+  sign-in screens, TextField, quizzes, exams) still open.
+- Design pass part 2: four role agents (student, teacher, office, Centre
+  head) on `feat/saas-design-<role>`; ownership table in
+  `.task-notes/shared/design-pass-edges.md`.
+- `feat/saas-design-office2` (fb86527, the lead's earlier design-pass
+  run) overlaps the office and head agents: SA-People, SA-Admins,
+  SA-AddAdmin, SA-YearNew, transfers, consent and nine office screens.
+  Checked: `npm run check` 96 suites / 540 tests; no arbitrary values; the
+  only shared-kit edit is a tailwind `accent3` text colour; in-screen
+  manage pattern. Signed off for merge. Office agent to merge it into
+  `feat/saas-design-office`; head agent to branch off it and fix only gaps.
+  Merge order: office2, office, head; student and teacher independent.
+- Early look at `feat/saas-design-student` (3e6ce40), `-teacher`
+  (332f09e), `-office` (1994a9d): no shared-kit edits except office's one
+  `compare` width token; no arbitrary values; specs `M6-student.md`,
+  `M6-teacher.md`, `M6-office-people.md`; commits clean.
