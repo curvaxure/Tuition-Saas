@@ -1909,7 +1909,6 @@
       "branch": "Branch",
       "students": "Students",
       "attendance": "Attendance today",
-      "collected": "Collected this month",
       "dues": "Dues",
       "overdue": "Overdue",
       "leave": "Leave requests",
@@ -1919,7 +1918,8 @@
       "subject": "Subject",
       "teacher": "Teacher",
       "room": "Room",
-      "marked": "Attendance"
+      "marked": "Attendance",
+      "collectedIn": "Collected {{month}}"
     },
     "branchLine": "{{students}} students · {{attendance}} present today · dues {{dues}} · {{leave}} leave requests",
     "lecturesTitle": "Today's lectures",
@@ -1935,7 +1935,15 @@
     "branchesNote": "Click a branch to open its dashboard",
     "toDecide": "{{count}} to decide",
     "allClear": "All clear",
-    "lowAttendance": "Low attendance"
+    "lowAttendance": "Low attendance",
+    "allBranches": "All branches",
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}"
+    },
+    "changeThisMonth": "{{change}} this month",
+    "changeVs": "{{change}} vs {{period}}"
   },
   "audit": {
     "title": "Audit log",

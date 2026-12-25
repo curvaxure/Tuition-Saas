@@ -15,6 +15,8 @@ const LOW_ATTENDANCE = 80;
 /** From this share present today the bar is green, below it amber. */
 const GOOD_ATTENDANCE = 85;
 
+const SHORT_MONTH = new Intl.DateTimeFormat('en-IN', { month: 'short', timeZone: 'Asia/Kolkata' });
+
 const money = (paise: number | null) => (paise === null ? '–' : formatRupees(paise));
 
 /** What the branch needs: leave to decide, low attendance, or all clear. */
@@ -96,7 +98,11 @@ export function BranchTable({ rows }: { rows: BranchToday[] }) {
     { key: 'branch', label: t('dashboard.col.branch'), grow: 1.4 },
     { key: 'students', label: t('dashboard.col.students'), align: 'right', grow: 0.8 },
     { key: 'attendance', label: t('dashboard.col.attendance'), grow: 1.3 },
-    { key: 'collected', label: t('dashboard.col.collected'), align: 'right' },
+    {
+      key: 'collected',
+      label: t('dashboard.col.collectedIn', { month: SHORT_MONTH.format(new Date()) }),
+      align: 'right',
+    },
     { key: 'dues', label: t('dashboard.col.dues'), align: 'right' },
     { key: 'needs', label: t('dashboard.col.needs'), grow: 1.2 },
   ];

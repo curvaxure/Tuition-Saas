@@ -12,10 +12,12 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { QueryView } from '@/components/editor';
-import { Segmented, Text } from '@/components/ui';
+import { Heading, Segmented, Text } from '@/components/ui';
+import { useSession } from '@/features/auth/SessionProvider';
 import { TrialBanner } from '@/features/billing/PlanStates';
 import { OfficePage, TileGrid, type StatTileProps } from '@/features/office';
 import { useWorkingBranch } from '@/features/setup/parts';
+import { istClock } from '@/lib/dates';
 import { formatRupees } from '@/lib/money';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 import type { Period } from '@/services/dashboardApi';
@@ -69,6 +71,7 @@ export function DashboardScreen() {
   return (
     <OfficePage>
       <TrialBanner centreHead={isSuperAdmin} />
+      {allBranches ? <Greeting /> : null}
       {allBranches ? null : (
         <View className="flex-row items-center gap-2">
           <Text
@@ -121,6 +124,23 @@ export function DashboardScreen() {
         )}
       </QueryView>
     </OfficePage>
+  );
+}
+
+/** W-SA-Dashboard heading: "All branches" and "Good morning, Sanjay" (IST time of day). */
+function Greeting() {
+  const { t } = useTranslation();
+  const { state } = useSession();
+  const name = state.status === 'signedIn' ? (state.user.profile.fullName ?? '') : '';
+  const hour = Number(istClock(new Date()).slice(0, 2));
+  const part = hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening';
+  return (
+    <View>
+      <Heading variant="heading">{t('dashboard.allBranches')}</Heading>
+      <Text variant="small" tone="muted">
+        {t(`dashboard.greeting.${part}`, { name: name.split(' ')[0] ?? name })}
+      </Text>
+    </View>
   );
 }
 
@@ -236,9 +256,23 @@ function Tiles({
     onPress: () => router.push('/staff/leave-requests' as never),
   };
 
-  // W-SA-Dashboard: four tiles in a row; the branch's own: two or three.
+  // W-SA-Dashboard: four tiles in a row, each with its change as a plain
+  // caption ("▲ 21 this month", "▲ 9% vs Nov"); the branch's own: two or three.
+  const plain = (
+    tile: StatTileProps & { key: string },
+    caption: (change: string) => string,
+  ): StatTileProps & { key: string } =>
+    tile.change ? { ...tile, change: null, sub: caption(tile.change.text) } : tile;
   const tiles = allBranches
-    ? [students, attendance, ...money]
+    ? [
+        plain(students, (change) => t('dashboard.changeThisMonth', { change })),
+        plain(attendance, (change) => t('dashboard.changeVs', { change, period: vs })),
+        ...money.map((tile) =>
+          tile.key === 'collected'
+            ? plain(tile, (change) => t('dashboard.changeVs', { change, period: vs }))
+            : { ...tile, change: null },
+        ),
+      ]
     : [students, attendance, lectures, ...money, leave];
   return <TileGrid tiles={tiles} columns={wide ? (allBranches ? 4 : 3) : 2} />;
 }

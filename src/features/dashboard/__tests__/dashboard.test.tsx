@@ -33,6 +33,14 @@ jest.mock('@/stores/scope', () => ({
     pick({ setBranch: mockSetBranch }),
 }));
 jest.mock('@/lib/useBreakpoint', () => ({ useBreakpoint: () => 'desktop' }));
+jest.mock('@/features/auth/SessionProvider', () => ({
+  useSession: () => ({
+    state: {
+      status: 'signedIn',
+      user: { userId: 'u1', profile: { id: 'u1', role: 'super_admin', fullName: 'Sanjay Rao' } },
+    },
+  }),
+}));
 let mockDue = 4;
 jest.mock('@/features/enquiries/queries', () => ({
   useCanHandleEnquiries: () => true,
@@ -144,6 +152,12 @@ test('the SuperAdmin with all branches gets totals and a branch table', async ()
   ]);
   await wrap(<DashboardScreen />);
   expect(await screen.findByText('312')).toBeTruthy();
+  expect(screen.getByText('All branches')).toBeTruthy();
+  expect(screen.getByText(/^Good (morning|afternoon|evening), Sanjay$/)).toBeTruthy();
+  // Changes are plain captions here, and there is no Month / Year choice.
+  expect(screen.getByText('▲ 112 this month')).toBeTruthy();
+  expect(screen.getByText('▲ 1 pt vs Nov 2026')).toBeTruthy();
+  expect(screen.queryByText('Compare with')).toBeNull();
   expect(screen.getByText('Branches')).toBeTruthy();
   await fireEvent.press(screen.getByText('Kothrud'));
   expect(mockSetBranch).toHaveBeenCalledWith('br2');
