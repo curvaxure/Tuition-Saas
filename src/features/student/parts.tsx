@@ -145,16 +145,19 @@ export function timeParts(at: string): [string, string] {
   return [clock, suffix.toUpperCase()];
 }
 
-/** Canvas `.lec .time`: 54 wide, the clock in bold and AM / PM under it. */
-export function TimeColumn({ at }: { at: string }) {
+/**
+ * Canvas `.lec .time`: 54 wide. Home: the clock in bold with AM / PM under
+ * it; the week view: the start ("4:00 PM") with the end clock under it.
+ */
+export function TimeColumn({ at, end }: { at: string; end?: string }) {
   const [clock, suffix] = timeParts(at);
   return (
     <View aria-hidden className="w-14 pt-0.5">
       <Text variant="small" numeric className="font-bold">
-        {clock}
+        {end ? `${clock} ${suffix}` : clock}
       </Text>
-      <Text variant="small" tone="muted" className="font-medium">
-        {suffix}
+      <Text variant="small" tone="muted" numeric className="font-medium">
+        {end ? timeParts(end)[0] : suffix}
       </Text>
     </View>
   );

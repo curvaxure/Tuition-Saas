@@ -143,7 +143,7 @@ export const LectureCard = memo(function LectureCard({
       onPress={onPress}
       className="flex-row items-center gap-3 rounded-card border border-default bg-surface p-4 hover:bg-subtle active:bg-subtle"
     >
-      <TimeColumn at={lecture.startsAt} />
+      <TimeColumn at={lecture.startsAt} end={withStatus ? undefined : lecture.endsAt} />
       <SubjectTile name={lecture.subjectName} size={44} muted={off && !withStatus} />
       <View className="min-w-0 flex-1">
         <Text

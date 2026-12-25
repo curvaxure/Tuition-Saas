@@ -244,6 +244,18 @@
       "day": "{{day}}, {{count}} lectures",
       "more": "+{{count}} more",
       "noLectures": "No lectures on this day."
+    },
+    "student": {
+      "previousWeek": "Previous week",
+      "nextWeek": "Next week",
+      "to": "to",
+      "thisWeek": "This week",
+      "count_one": "{{count}} lecture",
+      "count_other": "{{count}} lectures",
+      "noClasses": "No classes",
+      "sunday": "Enjoy your Sunday.",
+      "noClassesDay": "Nothing on this day.",
+      "noneThisWeek": "No lectures this week."
     }
   },
   "auth": {
