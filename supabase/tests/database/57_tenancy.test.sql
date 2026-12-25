@@ -114,14 +114,14 @@ select cmp_ok(
   (select count(*)::int from pg_proc p
    where p.pronamespace = 'public'::regnamespace and p.prosecdef
      and p.proowner = 'postgres'::regrole
-     and p.oid not in (select c.fn::oid from internal.cross_centre_functions c)),
+     and p.oid not in (select pg_catalog.to_regprocedure(c.fn)::oid from internal.cross_centre_functions c)),
   '=', 0, 'every other definer function is owned by app_definer'
 );
 select cmp_ok(
   (select count(*)::int from pg_proc p
    where p.pronamespace = 'internal'::regnamespace and p.prosecdef
      and p.proowner = 'postgres'::regrole
-     and p.oid not in (select c.fn::oid from internal.cross_centre_functions c)),
+     and p.oid not in (select pg_catalog.to_regprocedure(c.fn)::oid from internal.cross_centre_functions c)),
   '=', 0, 'every postgres-owned definer function in internal is listed with a reason'
 );
 -- Every table with centre_id has RLS on and the restrictive centre policy.

@@ -1,5 +1,14 @@
 -- Unit 21a: assignments, submissions, grading, files and notifications.
 begin;
+-- These helpers are not callable through the API (20261225170400); the
+-- tests below call them directly to check their logic.
+grant execute on function public.batch_starts_on(uuid), public.can_change_lecture(uuid, uuid),
+  public.can_edit_content(uuid, uuid, uuid, uuid), public.can_mark_attendance(uuid, uuid),
+  public.can_post_content(uuid, uuid, uuid), public.can_read_audit_row(text, uuid),
+  public.can_see_library(uuid), public.can_upload_file(text, uuid), public.centre_policy(text),
+  public.has_level(text, integer), public.my_platform_role(), public.plan_feature_enabled(text),
+  public.require_fees_adjust(uuid), public.set_admin_permissions(uuid, text[]),
+  public.staff_level(text, uuid) to authenticated;
 create extension if not exists pgtap with schema extensions;
 select plan(45);
 
