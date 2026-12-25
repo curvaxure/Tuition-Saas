@@ -3,15 +3,25 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import type { ReactElement } from 'react';
 
 import { ToastProvider } from '@/components/ui';
-import type { ExamResult, ExamSubject, ReportCardRow, SheetRow } from '@/services/examsApi';
+import type {
+  ExamDetail,
+  ExamResult,
+  ExamRow,
+  ExamSubject,
+  ReportCardRow,
+  SheetRow,
+} from '@/services/examsApi';
 
 import { ExamEditor, MarksSheet, ReportCards } from '../ExamsScreen';
 import { MyExamsScreen } from '../MyExamsScreen';
+import { TeacherExamsScreen } from '../TeacherExamsScreen';
 import { examTotal } from '../schema';
 
 const mockSave = jest.fn().mockResolvedValue('e1');
 const mockSaveMarks = jest.fn().mockResolvedValue(2);
 const mockSheet = jest.fn<Promise<SheetRow[]>, [string]>();
+const mockList = jest.fn<Promise<ExamRow[]>, []>();
+const mockExam = jest.fn<Promise<ExamDetail | null>, [string]>();
 const mockResults = jest.fn<Promise<ExamResult[]>, []>();
 const mockCards = jest.fn<Promise<ReportCardRow[]>, [string]>();
 const mockMake = jest.fn().mockResolvedValue({ made: 2, failed: [] });
@@ -37,6 +47,8 @@ jest.mock('@/services/examsApi', () => ({
   saveExam: (input: unknown) => mockSave(input),
   saveMarks: (input: unknown) => mockSaveMarks(input),
   getMarksSheet: (id: string) => mockSheet(id),
+  listExams: () => mockList(),
+  getExam: (id: string) => mockExam(id),
   getResults: () => mockResults(),
   listReportCards: (id: string) => mockCards(id),
   makeReportCards: (input: unknown) => mockMake(input),
@@ -119,6 +131,76 @@ const subject: ExamSubject = {
   entered: 1,
   average: 42.5,
 };
+
+describe('TeacherExamsScreen', () => {
+  beforeEach(() => mockSaveMarks.mockClear());
+
+  it('canvas T-Exams: opens an exam, then the subject sheet with roll numbers and saves', async () => {
+    mockList.mockResolvedValue([
+      {
+        id: 'e1',
+        batchId: 'b1',
+        batchName: '9A',
+        branchId: 'br1',
+        name: 'Unit test 3',
+        startsOn: '2027-01-06',
+        endsOn: '2027-01-10',
+        resultsPublishedAt: null,
+        subjects: 1,
+        students: 2,
+        marksEntered: null,
+        marksExpected: null,
+        canManage: false,
+      },
+    ]);
+    mockExam.mockResolvedValue({
+      id: 'e1',
+      batchId: 'b1',
+      batchName: '9A',
+      branchId: 'br1',
+      name: 'Unit test 3',
+      startsOn: '2027-01-06',
+      endsOn: '2027-01-10',
+      resultsPublishedAt: null,
+      canManage: false,
+      students: 2,
+      subjects: [subject, { ...subject, id: 'es2', subjectName: 'Science', canView: false }],
+    });
+    mockSheet.mockResolvedValue([
+      {
+        studentId: 'st1',
+        fullName: 'Aarav Joshi',
+        admissionNo: 'PUNE26001',
+        marks: 40,
+        absent: false,
+        entered: true,
+      },
+      {
+        studentId: 'st2',
+        fullName: 'Diya Shah',
+        admissionNo: 'PUNE26002',
+        marks: null,
+        absent: false,
+        entered: false,
+      },
+    ]);
+    await wrap(<TeacherExamsScreen />);
+    await fireEvent.press(await screen.findByText('Unit test 3'));
+    expect(await screen.findByText('Mathematics')).toBeTruthy();
+    expect(screen.queryByText('Science')).toBeNull();
+    await fireEvent.press(screen.getByText('Mathematics'));
+    expect(await screen.findByText('Unit test 3 · Mathematics')).toBeTruthy();
+    expect(await screen.findByText('1 of 2 entered')).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText('Marks for Diya Shah'), '45');
+    await fireEvent.press(screen.getByRole('button', { name: 'Save marks' }));
+    await waitFor(() =>
+      expect(mockSaveMarks.mock.calls[0]?.[0]).toEqual({
+        examSubjectId: 'es1',
+        rows: [{ studentId: 'st2', absent: false, marks: 45 }],
+      }),
+    );
+  });
+});
 
 describe('MarksSheet', () => {
   beforeEach(() => mockSaveMarks.mockClear());

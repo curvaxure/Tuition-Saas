@@ -2077,6 +2077,17 @@
     "add": "New exam",
     "batch": "Batch",
     "allBatches": "All batches",
+    "teacher": {
+      "sub": "Enter marks for the subjects you teach",
+      "yourSubjects": "Your subjects",
+      "noSubjects": "None of this exam's subjects are yours.",
+      "outOf": "Out of {{max}}",
+      "sheetSub": "{{batch}} · out of {{max}}",
+      "enteredOf": "{{filled}} of {{students}} entered",
+      "average": "Average",
+      "averageSoFar": "Average so far",
+      "enterFor": "{{batch}} · enter marks"
+    },
     "chooseBatch": "Choose a batch",
     "none": "No exams yet.",
     "notFound": "This exam is not available.",
