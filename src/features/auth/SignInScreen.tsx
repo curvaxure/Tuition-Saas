@@ -75,7 +75,7 @@ export function SignInScreen({ mode = 'signIn' }: { mode?: 'signIn' | 'addChild'
     return (
       <View className="flex-1 flex-row bg-base">
         <View
-          className="relative flex-1 justify-end overflow-hidden p-[56px]"
+          className="relative flex-1 justify-end overflow-hidden p-14"
           style={{ backgroundColor: centre?.brandPrimary ?? colors['--accent-primary'] }}
         >
           <View
@@ -90,19 +90,19 @@ export function SignInScreen({ mode = 'signIn' }: { mode?: 'signIn' | 'addChild'
               borderRadius: 260,
             }}
           />
-          <View className="mb-[22px] h-[72px] w-[72px] items-center justify-center rounded-[22px] bg-[#1C1A17]">
+          <View className="mb-5.5 h-18 w-18 items-center justify-center rounded-brand bg-on-accent">
             <Building2 size={36} color={colors['--accent-primary']} strokeWidth={1.8} />
           </View>
-          <Text className="font-extrabold text-[40px] leading-[46px] tracking-[-1px] text-[#1C1A17]">
+          <Text className="font-extrabold text-site-panel tracking-brand text-on-accent">
             {name}
           </Text>
-          <Text className="mt-2 text-[17px] leading-[24px] text-[#45413A]">
+          <Text className="mt-2 text-site-panel-lead text-on-accent opacity-80">
             {t('saas.signIn.tagline')}
           </Text>
         </View>
         <ScrollView
           className="flex-1"
-          contentContainerClassName="flex-grow justify-center gap-[18px] px-[120px] py-10"
+          contentContainerClassName="flex-grow justify-center gap-4.5 px-30 py-10"
           keyboardShouldPersistTaps="handled"
         >
           {content}
@@ -191,14 +191,14 @@ function SignInForm({
   return (
     <>
       <View>
-        <Text className="font-extrabold text-hero tracking-[-0.4px]">
+        <Text className="font-extrabold text-hero tracking-display">
           {adding
             ? expect === 'parent'
               ? t('parent.addParent.title')
               : t('accounts.addChild')
             : t('saas.signIn.welcome')}
         </Text>
-        <Text tone="muted" className="mt-1 text-[15px] leading-[22px]">
+        <Text tone="muted" className="mt-1 text-body">
           {adding
             ? expect === 'parent'
               ? t('parent.addParent.help', { name: currentName })
@@ -282,7 +282,7 @@ function SignInForm({
             onPress={() => router.push('/forgot-password')}
             className="self-center py-1"
           >
-            <Text tone="accent" className="font-semibold text-[14px]">
+            <Text tone="accent" className="font-semibold text-label">
               {t('auth.forgotLink')}
             </Text>
           </Pressable>

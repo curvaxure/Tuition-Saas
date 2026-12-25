@@ -122,7 +122,8 @@ describe('NewLeaveScreen', () => {
     await wrap(<NewLeaveScreen />);
     expect(await screen.findByText('This covers 1 lecture:')).toBeTruthy();
     expect(mockPreview).toHaveBeenCalledWith(todayIst(), todayIst());
-    await fireEvent.changeText(screen.getByLabelText('Reason'), 'Doctor visit');
+    expect(screen.getByText('Mathematics')).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText('Details'), 'Doctor visit');
     await fireEvent.press(screen.getByRole('button', { name: 'Send request' }));
     await waitFor(() =>
       expect(mockRequest).toHaveBeenCalledWith({
@@ -131,7 +132,27 @@ describe('NewLeaveScreen', () => {
         reason: 'Doctor visit',
       }),
     );
-    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/student/me/leave'));
+    expect(await screen.findByText('Request sent')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'See my requests' }));
+    expect(mockReplace).toHaveBeenCalledWith('/student/me/leave');
+  });
+
+  it('fills the reason from a quick choice and asks for tomorrow', async () => {
+    mockRequest.mockResolvedValue('r9');
+    await wrap(<NewLeaveScreen />);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Tomorrow' }));
+    await waitFor(() =>
+      expect(mockPreview).toHaveBeenCalledWith(addDays(todayIst(), 1), addDays(todayIst(), 1)),
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Not well' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Send request' }));
+    await waitFor(() =>
+      expect(mockRequest).toHaveBeenCalledWith({
+        fromDate: addDays(todayIst(), 1),
+        toDate: addDays(todayIst(), 1),
+        reason: 'Not well',
+      }),
+    );
   });
 
   it('asks for a reason and shows the server refusing an overlap', async () => {
@@ -140,7 +161,7 @@ describe('NewLeaveScreen', () => {
     await fireEvent.press(await screen.findByRole('button', { name: 'Send request' }));
     expect(await screen.findByText('Write a short reason (at least 3 letters).')).toBeTruthy();
     expect(mockRequest).not.toHaveBeenCalled();
-    await fireEvent.changeText(screen.getByLabelText('Reason'), 'Doctor visit');
+    await fireEvent.changeText(screen.getByLabelText('Details'), 'Doctor visit');
     await fireEvent.press(screen.getByRole('button', { name: 'Send request' }));
     expect(
       await screen.findByText('You already asked for leave on some of these days.'),

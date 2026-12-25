@@ -1,5 +1,5 @@
-import { ContentHomeScreen } from '@/features/content/ContentHomeScreen';
+import { StudentClassroomScreen } from '@/features/content/StudentClassroomScreen';
 
 export default function StudentClassroomRoute() {
-  return <ContentHomeScreen section="student" />;
+  return <StudentClassroomScreen />;
 }

@@ -1,5 +1,5 @@
-import { DoubtScreen } from '@/features/doubts/DoubtScreen';
+import { StudentDoubtScreen } from '@/features/doubts/StudentDoubtScreen';
 
 export default function StudentClassroomDoubtRoute() {
-  return <DoubtScreen section="student" />;
+  return <StudentDoubtScreen />;
 }
