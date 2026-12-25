@@ -660,7 +660,7 @@
       "codeHint": "4 capital letters, used in receipt numbers (PUNE/2026-27/0001)",
       "name": "Branch name",
       "address": "Address",
-      "phone": "Phone",
+      "phone": "Front desk phone",
       "receiptFooter": "Receipt footer",
       "receiptFooterHint": "Printed at the bottom of receipts",
       "logo": "Logo",
@@ -682,7 +682,9 @@
       "noMatch": "Try another word, or add a new branch.",
       "rooms": "Rooms in this branch",
       "noRooms": "None yet. Add rooms on Setup > Rooms with this branch picked.",
-      "inactiveBody": "Its students, batches and receipts stay as they are, but it is hidden from new choices. You can make it active again from Edit."
+      "inactiveBody": "Its students, batches and receipts stay as they are, but it is hidden from new choices. You can make it active again from Edit.",
+      "staff": "Branch manager",
+      "noStaff": "None yet"
     },
     "years": {
       "title": "Academic years",
@@ -866,7 +868,13 @@
       "searchHint": "Name, username or phone",
       "create": "Create office staff",
       "newHint": "Makes the login and emails it",
-      "cardTitle": "Office staff"
+      "cardTitle": "Office staff",
+      "switchesNote": "What each person can do. Anything set to None is hidden from them, not greyed out.",
+      "pickTitle": "Pick someone to see what they can do",
+      "canDo": "What {{name}} can do",
+      "role": "Office staff",
+      "details": "Details",
+      "addAnother": "Add another office staff"
     },
     "actions": {
       "title": "Account",
