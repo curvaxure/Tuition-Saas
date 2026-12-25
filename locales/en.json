@@ -256,6 +256,17 @@
       "sunday": "Enjoy your Sunday.",
       "noClassesDay": "Nothing on this day.",
       "noneThisWeek": "No lectures this week."
+    },
+    "studentLecture": {
+      "absent": "I'll be absent",
+      "startsIn_one": "Starts in {{count}} minute",
+      "startsIn_other": "Starts in {{count}} minutes",
+      "over": "This lecture is over",
+      "time": "{{from}} to {{to}}",
+      "marked": "Attendance is marked in class",
+      "forThis": "For this lecture",
+      "recording": "Recording on YouTube",
+      "cantCome": "Can't come? Tell the centre from I will be absent on Home."
     }
   },
   "auth": {

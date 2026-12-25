@@ -234,3 +234,41 @@ export function StatTile({
     </Pressable>
   );
 }
+
+/** Canvas `.sticky`: the action bar under a page (12 / 16 / 18, hairline above). */
+export function StickyBar({ children }: { children: ReactNode }) {
+  return (
+    <View className="w-full flex-row gap-2.5 border-t border-default bg-surface px-4 pb-4.5 pt-3">
+      <View className="w-full max-w-reading flex-row gap-2.5 self-center">{children}</View>
+    </View>
+  );
+}
+
+/**
+ * Canvas `.banner`: a block in the subject's colour (radius 20, 18 padding)
+ * with its picture, a 20/26 bold title and a 13 px line, text at the foot.
+ */
+export function SubjectHero({ name, title, sub }: { name: string; title: string; sub?: string }) {
+  return (
+    <View
+      className="min-h-24 justify-end gap-1 rounded-3xl p-4.5"
+      style={{ backgroundColor: subjectColour(name) }}
+    >
+      <View aria-hidden className="mb-1">
+        {createElement(subjectIcon(name), { size: 24, color: SUBJECT_INK, strokeWidth: 2 })}
+      </View>
+      <Text
+        accessibilityRole="header"
+        className="font-bold text-title"
+        style={{ color: SUBJECT_INK }}
+      >
+        {title}
+      </Text>
+      {sub ? (
+        <Text variant="small" style={{ color: SUBJECT_INK }}>
+          {sub}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
