@@ -814,7 +814,18 @@
       "payFrom": "Pay change applies from",
       "payThisMonth": "This month",
       "payNextMonth": "Next month",
-      "payBranchNote": "Pay is set for {{branch}} only. Closed months do not change."
+      "payBranchNote": "Pay is set for {{branch}} only. Closed months do not change.",
+      "call": "Call",
+      "callA11y": "Call {{name}} on {{phone}}",
+      "all": "All teachers",
+      "allTitle": "All teachers",
+      "noneYet": "None yet",
+      "details": "Details",
+      "account": "Account",
+      "col": {
+        "teacher": "Teacher",
+        "pay": "Pay model"
+      }
     },
     "students": {
       "title": "Students",
