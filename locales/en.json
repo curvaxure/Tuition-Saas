@@ -1131,7 +1131,6 @@
     "decided": "Decided",
     "noneOpen": "No requests are waiting.",
     "noneDecided": "No requests decided in the last 90 days.",
-    "pick": "Pick a request to see it.",
     "backToList": "All requests",
     "lectures_one": "{{count}} lecture on these days",
     "lectures_other": "{{count}} lectures on these days",
@@ -1147,11 +1146,13 @@
     "reject": "Reject",
     "approvedToast": "Leave approved. The student has been told.",
     "rejectedToast": "Leave rejected. The student has been told.",
-    "readOnly": "Only Admins with the Academics switch can approve or reject.",
+    "readOnly": "Only office staff with the Academics switch can approve or reject.",
     "withdrawnHint": "The student withdrew this request.",
     "decidedBy": "Decided by {{name}}, {{when}}",
     "someone": "a staff member",
-    "searchHint": "Name, admission no. or batch"
+    "teacherLeave": "Teacher leave",
+    "teacherLeaveCount_one": "{{count}} teacher leave to decide",
+    "teacherLeaveCount_other": "{{count}} teacher leaves to decide"
   },
   "fees": {
     "title": "Fees",
@@ -1806,7 +1807,6 @@
       "teachers": "Teachers",
       "noneOpen": "No teacher leave is waiting.",
       "noneDecided": "No teacher leave decided in the last 90 days.",
-      "searchHint": "Teacher name or reason",
       "needCount_one": "{{count}} lecture needs a substitute",
       "needCount_other": "{{count}} lectures need a substitute",
       "lectureCount_one": "{{count}} lecture",
@@ -1830,7 +1830,9 @@
       "busy": "Has another lecture then",
       "teaches": "Teaches this subject · free",
       "free": "Free",
-      "set": "{{name}} will take this lecture"
+      "set": "{{name}} will take this lecture",
+      "pickEach": "Pick a substitute for each lecture",
+      "approveCovered": "Approve, {{covered}} of {{count}} covered"
     }
   },
   "teacherPay": {
