@@ -19,6 +19,11 @@ the design pass (M6). Hosted project `wyjnxxubeamuoybmcgmf`: see
   parent/child switch with a hashed 4-digit PIN. Chat tab waits for M4's
   `ChatHome`.
 
+- M6 Centre head design pass (`feat/saas-design-head`, spec
+  `M6-design-head.md`, 2026-12-25): built on `feat/saas-design-office2`;
+  office staff person page and side panel (SA-Admins), branch manager
+  column on Branches. Checks not run yet (packages not installed).
+
 Everything below this section is the history
 "Hosted database" in saas-plan.md for what is loaded. M2 (plans, billing, owner console) is ready on `feat/saas-billing-console`
 (spec `M2-plans-billing-console.md`; Razorpay keys still to add).
