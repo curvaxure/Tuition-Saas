@@ -16,8 +16,9 @@
 -- app domain is set per client in Unit 04.
 
 -- The demo centre (SaaS tenancy, unit S02). Every row below inherits it.
+-- Enterprise (no plan limits, M2) so all the seed data fits.
 insert into public.centres (id, code, name, status, plan, kind, owner_name)
-values ('00000000-0000-4000-8000-0000000ce001', 'demo', 'Demo Tuition', 'active', 'growth', 'institute', 'Demo Owner')
+values ('00000000-0000-4000-8000-0000000ce001', 'demo', 'Demo Tuition', 'active', 'enterprise', 'institute', 'Demo Owner')
 on conflict (id) do nothing;
 
 insert into public.org_branding (centre_id) values ('00000000-0000-4000-8000-0000000ce001')

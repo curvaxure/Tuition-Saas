@@ -34,7 +34,6 @@
 | SQL function | `save_series` ([supabase/migrations/20261211000300_timetable.sql:760](../../supabase/migrations/20261211000300_timetable.sql#L760)) | `p_id uuid, p_batch uuid, p_subject uuid, p_teacher uuid, p_room uuid, p_weekday smallint, p_starts_at time, p_ends_at time, p_meet_link text, p_starts_on date, p_ends_on date default null` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | SQL function | `series_clashes` ([supabase/migrations/20261214000500_clash_checks.sql:76](../../supabase/migrations/20261214000500_clash_checks.sql#L76)) | `p_id uuid, p_batch uuid, p_teacher uuid, p_room uuid, p_weekday smallint, p_starts_at time, p_ends_at time, p_starts_on date, p_ends_on date` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | SQL function | `timetable` ([supabase/migrations/20261211000300_timetable.sql:943](../../supabase/migrations/20261211000300_timetable.sql#L943)) | `p_from date, p_to date, p_batch uuid default null, p_teacher uuid default null, p_room uuid default null` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
-| table | `app_settings` |  | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | table | `batches` |  | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | table | `lecture_series` |  | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | table | `lectures` |  | [src/services/timetableApi.ts](../../src/services/timetableApi.ts)<br>[src/services/contentApi.ts](../../src/services/contentApi.ts) |
@@ -83,7 +82,7 @@ The lecture's class note on the lecture page. Teachers write it once the lecture
 
 - **Returns:** `JSX.Element \| null`
 - **Used in** 1 file, 1 place:
-  - [src/features/timetable/LectureDetailScreen.tsx](../../src/features/timetable/LectureDetailScreen.tsx) lines [130](../../src/features/timetable/LectureDetailScreen.tsx#L130)
+  - [src/features/timetable/LectureDetailScreen.tsx](../../src/features/timetable/LectureDetailScreen.tsx) lines [142](../../src/features/timetable/LectureDetailScreen.tsx#L142)
 
 ### src/features/content/ContentHomeScreen.tsx
 

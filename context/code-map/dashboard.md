@@ -25,7 +25,7 @@
 
 ### src/features/dashboard/DashboardScreen.tsx
 
-[src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) · 512 lines
+[src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) · 514 lines
 
 **Imports**
 
@@ -39,6 +39,7 @@
 | [src/components/charts/StatCard.tsx](../../src/components/charts/StatCard.tsx) | `StatChange` |
 | [src/components/editor.tsx](../../src/components/editor.tsx) | `ChoiceChips`, `PageBody`, `QueryView` |
 | [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `EmptyState`, `Heading`, `Icon`, `ListItem`, `StatusLabel`, `Text`, `IconTone` |
+| [src/features/billing/PlanStates.tsx](../../src/features/billing/PlanStates.tsx) | `TrialBanner` |
 | [src/lib/cn.ts](../../src/lib/cn.ts) | `cn` |
 | [src/features/attendance/queries.ts](../../src/features/attendance/queries.ts) | `useBoard` |
 | [src/features/enquiries/queries.ts](../../src/features/enquiries/queries.ts) | `useCanHandleEnquiries`, `useFollowUpsDue` |
@@ -53,7 +54,7 @@
 
 **Exports**
 
-#### `compactRupees` — function · [line 45](../../src/features/dashboard/DashboardScreen.tsx#L45)
+#### `compactRupees` — function · [line 46](../../src/features/dashboard/DashboardScreen.tsx#L46)
 
 Compact rupees for cards and chart ("₹3.4L", "₹1.2Cr"); full amounts below ₹1 lakh.
 
@@ -64,7 +65,7 @@ Compact rupees for cards and chart ("₹3.4L", "₹1.2Cr"); full amounts below �
 - **Returns:** `string`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `DashboardScreen` — component · [line 61](../../src/features/dashboard/DashboardScreen.tsx#L61)
+#### `DashboardScreen` — component · [line 62](../../src/features/dashboard/DashboardScreen.tsx#L62)
 
 Admin Dashboard (their branch) and the SuperAdmin's dashboard (all branches, or the branch picked in the top bar): coloured cards that open their page, compared with last month or year; Needs action, today's lectures, and for all branches a branch comparison. No charts (owner, 2026-12-15).
 
@@ -102,7 +103,7 @@ Today's numbers; refreshed every minute while the dashboard is open.
 
 - **Returns:** `UseQueryResult<api.BranchToday[], Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [65](../../src/features/dashboard/DashboardScreen.tsx#L65)
+  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [66](../../src/features/dashboard/DashboardScreen.tsx#L66)
 
 #### `useTrend` — hook · [line 22](../../src/features/dashboard/queries.ts#L22)
 
@@ -114,7 +115,7 @@ Today's numbers; refreshed every minute while the dashboard is open.
 
 - **Returns:** `UseQueryResult<api.TrendPoint[], Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [66](../../src/features/dashboard/DashboardScreen.tsx#L66)
+  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [67](../../src/features/dashboard/DashboardScreen.tsx#L67)
 
 ### src/features/dashboard/stats.ts
 
@@ -133,13 +134,13 @@ Today's numbers; refreshed every minute while the dashboard is open.
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `students` | `number` | yes |  |
-| `lecturesToday` | `number` | yes |  |
+| `overdueStudents` | `number \| null` | yes |  |
 | `lecturesMarked` | `number` | yes |  |
+| `lecturesToday` | `number` | yes |  |
 | `lecturesUnmarked` | `number` | yes | Ended today without attendance. |
 | `attendanceToday` | `number \| null` | yes | Present or late out of marked today; null when nothing was marked. |
 | `collectedMonthPaise` | `number \| null` | yes |  |
 | `duesPaise` | `number \| null` | yes |  |
-| `overdueStudents` | `number \| null` | yes |  |
 | `openLeave` | `number` | yes |  |
 | `postsWaiting` | `number \| null` | yes |  |
 
@@ -155,7 +156,7 @@ The branches' numbers added up (attendance is the mean of the branches).
 
 - **Returns:** `TodayTotals`
 - **Used in** 1 file, 3 places:
-  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [68](../../src/features/dashboard/DashboardScreen.tsx#L68), [189](../../src/features/dashboard/DashboardScreen.tsx#L189), [310](../../src/features/dashboard/DashboardScreen.tsx#L310)
+  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [69](../../src/features/dashboard/DashboardScreen.tsx#L69), [191](../../src/features/dashboard/DashboardScreen.tsx#L191), [312](../../src/features/dashboard/DashboardScreen.tsx#L312)
 
 #### `PeriodPoint` — interface · [line 36](../../src/features/dashboard/stats.ts#L36)
 
@@ -169,7 +170,7 @@ The branches' numbers added up (attendance is the mean of the branches).
 | `pendingPaise` | `number \| null` | yes |  |
 
 - **Used in** 1 file, 2 places:
-  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [187](../../src/features/dashboard/DashboardScreen.tsx#L187), [188](../../src/features/dashboard/DashboardScreen.tsx#L188)
+  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [189](../../src/features/dashboard/DashboardScreen.tsx#L189), [190](../../src/features/dashboard/DashboardScreen.tsx#L190)
 
 #### `periodSeries` — function · [line 46](../../src/features/dashboard/stats.ts#L46)
 
@@ -181,7 +182,7 @@ One point per month or year, the branches added up, oldest first.
 
 - **Returns:** `PeriodPoint[]`
 - **Used in** 1 file, 1 place:
-  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [69](../../src/features/dashboard/DashboardScreen.tsx#L69)
+  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [70](../../src/features/dashboard/DashboardScreen.tsx#L70)
 
 #### `Direction` — type · [line 63](../../src/features/dashboard/stats.ts#L63)
 
@@ -208,7 +209,7 @@ How the current value moved from the previous one; null when either is unknown.
 
 - **Returns:** `Change \| null`
 - **Used in** 1 file, 1 place:
-  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [203](../../src/features/dashboard/DashboardScreen.tsx#L203)
+  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [205](../../src/features/dashboard/DashboardScreen.tsx#L205)
 
 #### `withLive` — function · [line 85](../../src/features/dashboard/stats.ts#L85)
 

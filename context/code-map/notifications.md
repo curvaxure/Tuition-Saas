@@ -121,7 +121,8 @@ Registers the phone for push once a person is signed in and past the first-login
 - **Parameters:** none
 - **Returns:** `null`
 - **Used in** 1 file, 1 place:
-  - [app/_layout.tsx](../../app/_layout.tsx) lines [48](../../app/_layout.tsx#L48)
+  - [app/_layout.tsx](../../app/_layout.tsx) lines [52](../../app/_layout.tsx#L52)
+  - [app/_layout.tsx](../../app/_layout.tsx) lines [53](../../app/_layout.tsx#L53)
 
 ### src/features/notifications/queries.ts
 
@@ -155,9 +156,11 @@ How often the bell checks for new notifications while the app is open.
 | `enabled` | `boolean` | no | default `true` |
 
 - **Returns:** `UseQueryResult<number, Error>`
-- **Used in** 2 files, 2 places:
+- **Used in** 3 files, 3 places:
   - [src/features/notifications/NotificationsScreen.tsx](../../src/features/notifications/NotificationsScreen.tsx) lines [25](../../src/features/notifications/NotificationsScreen.tsx#L25)
+  - [src/features/parent/parts.tsx](../../src/features/parent/parts.tsx) lines [86](../../src/features/parent/parts.tsx#L86)
   - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [54](../../src/features/shell/TopBar.tsx#L54)
+  - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [68](../../src/features/shell/TopBar.tsx#L68)
 
 #### `useInbox` — hook · [line 24](../../src/features/notifications/queries.ts#L24)
 
@@ -185,7 +188,7 @@ How often the bell checks for new notifications while the app is open.
 - **Parameters:** none
 - **Returns:** `UseQueryResult<notificationsApi.NotificationSettings, Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [43](../../src/features/settings/SettingsScreen.tsx#L43)
+  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [45](../../src/features/settings/SettingsScreen.tsx#L45)
 
 #### `useSetMuteAnnouncements` — hook · [line 55](../../src/features/notifications/queries.ts#L55)
 
@@ -195,5 +198,5 @@ How often the bell checks for new notifications while the app is open.
 
 - **Returns:** `UseMutationResult<void, Error, boolean, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [44](../../src/features/settings/SettingsScreen.tsx#L44)
+  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [46](../../src/features/settings/SettingsScreen.tsx#L46)
 

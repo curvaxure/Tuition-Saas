@@ -25,18 +25,20 @@
 | SQL function | `end_series` ([supabase/migrations/20261211000300_timetable.sql:841](../../supabase/migrations/20261211000300_timetable.sql#L841)) | `p_id uuid, p_last_day date default null` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | SQL function | `give_consent` ([supabase/migrations/20261209001100_gates.sql:174](../../supabase/migrations/20261209001100_gates.sql#L174)) | `p_policy_version_id uuid, p_given_by_name text, p_relation text, p_device text` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `lecture_clashes` ([supabase/migrations/20261214000500_clash_checks.sql:9](../../supabase/migrations/20261214000500_clash_checks.sql#L9)) | `p_batch uuid, p_teacher uuid, p_room uuid, p_ranges tstzrange[], p_ignore_series uuid default null, p_ignore_lecture uuid default null` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
-| SQL function | `my_gate` ([supabase/migrations/20261209001100_gates.sql:75](../../supabase/migrations/20261209001100_gates.sql#L75)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
+| SQL function | `my_gate` ([supabase/migrations/20261224120100_billing.sql:193](../../supabase/migrations/20261224120100_billing.sql#L193)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
+| SQL function | `my_teaching` ([supabase/migrations/20261224130500_centre_head_teaching.sql:79](../../supabase/migrations/20261224130500_centre_head_teaching.sql#L79)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
+| SQL function | `platform_me` ([supabase/migrations/20261224120200_platform_console.sql:118](../../supabase/migrations/20261224120200_platform_console.sql#L118)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `reschedule_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:328](../../supabase/migrations/20261211000400_lecture_changes.sql#L328)) | `p_id uuid, p_starts_at timestamptz, p_ends_at timestamptz, p_room uuid, p_reason text default null` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | SQL function | `restore_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:306](../../supabase/migrations/20261211000400_lecture_changes.sql#L306)) | `p_id uuid` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | SQL function | `save_attendance` ([supabase/migrations/20261214001900_attendance_sheet_audit.sql:5](../../supabase/migrations/20261214001900_attendance_sheet_audit.sql#L5)) | `p_lecture uuid, p_absent uuid[] default '{}', p_late uuid[] default '{}'` | [src/services/attendanceApi.ts](../../src/services/attendanceApi.ts) |
 | SQL function | `save_lecture` ([supabase/migrations/20261211000300_timetable.sql:879](../../supabase/migrations/20261211000300_timetable.sql#L879)) | `p_id uuid, p_batch uuid, p_subject uuid, p_teacher uuid, p_room uuid, p_starts_at timestamptz, p_ends_at timestamptz, p_meet_link text` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | SQL function | `save_series` ([supabase/migrations/20261211000300_timetable.sql:760](../../supabase/migrations/20261211000300_timetable.sql#L760)) | `p_id uuid, p_batch uuid, p_subject uuid, p_teacher uuid, p_room uuid, p_weekday smallint, p_starts_at time, p_ends_at time, p_meet_link text, p_starts_on date, p_ends_on date default null` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | SQL function | `series_clashes` ([supabase/migrations/20261214000500_clash_checks.sql:76](../../supabase/migrations/20261214000500_clash_checks.sql#L76)) | `p_id uuid, p_batch uuid, p_teacher uuid, p_room uuid, p_weekday smallint, p_starts_at time, p_ends_at time, p_starts_on date, p_ends_on date` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
+| SQL function | `staff_levels` ([supabase/migrations/20261224130100_staff_levels.sql:237](../../supabase/migrations/20261224130100_staff_levels.sql#L237)) | `p_user uuid default null` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `student_attendance` ([supabase/migrations/20261214000100_gate_fail_closed.sql:594](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L594)) | `p_student uuid, p_from date, p_to date` | [src/services/attendanceApi.ts](../../src/services/attendanceApi.ts) |
 | SQL function | `timetable` ([supabase/migrations/20261211000300_timetable.sql:943](../../supabase/migrations/20261211000300_timetable.sql#L943)) | `p_from date, p_to date, p_batch uuid default null, p_teacher uuid default null, p_room uuid default null` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | table | `academic_years` |  | [src/services/api.ts](../../src/services/api.ts) |
 | table | `admin_permissions` |  | [src/services/api.ts](../../src/services/api.ts) |
-| table | `app_settings` |  | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | table | `batches` |  | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | table | `branches` |  | [src/services/api.ts](../../src/services/api.ts) |
 | table | `lecture_series` |  | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
@@ -58,7 +60,7 @@
 
 ### src/features/attendance/AttendanceSheetScreen.tsx
 
-[src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) · 259 lines
+[src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) · 261 lines
 
 **Imports**
 
@@ -78,6 +80,7 @@
 | [src/lib/useFeature.ts](../../src/lib/useFeature.ts) | `useFeature` |
 | [src/services/attendanceApi.ts](../../src/services/attendanceApi.ts) (types) | `MarkStatus`, `SheetRow` |
 | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) (types) | `Lecture` |
+| [src/features/policies/useTeacherPolicies.ts](../../src/features/policies/useTeacherPolicies.ts) | `useAttendanceWindow` |
 | [src/features/attendance/queries.ts](../../src/features/attendance/queries.ts) | `useSaveSheet`, `useSheet` |
 | [src/features/attendance/status.ts](../../src/features/attendance/status.ts) | `markStyle` |
 
@@ -170,8 +173,10 @@ Start of the academic year set up for `today` (the one whose dates contain it, e
 | `today` | `string` | yes |  |
 
 - **Returns:** `string`
-- **Used in** 1 file, 1 place:
+- **Used in** 3 files, 3 places:
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [42](../../src/features/home/StudentHomeScreen.tsx#L42)
+  - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [65](../../src/features/parent/ParentHomeScreen.tsx#L65)
+  - [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) lines [77](../../src/features/parent/ParentProgressScreen.tsx#L77)
 
 #### `summarise` — function · [line 45](../../src/features/attendance/MyAttendanceScreen.tsx#L45)
 
@@ -182,8 +187,10 @@ Attended = present + late, out of the lectures already marked. Lectures on appro
 | `marks` | `readonly StudentMark[]` | yes |  |
 
 - **Returns:** `{ marked: number; attended: number; late: number; absent: number; onLeave: number; percent: number \| null; }`
-- **Used in** 1 file, 1 place:
+- **Used in** 3 files, 4 places:
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [47](../../src/features/home/StudentHomeScreen.tsx#L47)
+  - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [74](../../src/features/parent/ParentHomeScreen.tsx#L74)
+  - [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) lines [85](../../src/features/parent/ParentProgressScreen.tsx#L85), [311](../../src/features/parent/ParentProgressScreen.tsx#L311)
 
 #### `MyAttendanceScreen` — component · [line 59](../../src/features/attendance/MyAttendanceScreen.tsx#L59)
 
@@ -396,7 +403,7 @@ A day's lectures with counts; refreshed every minute (the Admin board).
 - **Used in** 3 files, 5 places:
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [39](../../src/features/attendance/StaffAttendanceScreen.tsx#L39)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [39](../../src/features/attendance/TeacherTodayScreen.tsx#L39), [40](../../src/features/attendance/TeacherTodayScreen.tsx#L40), [41](../../src/features/attendance/TeacherTodayScreen.tsx#L41)
-  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [453](../../src/features/dashboard/DashboardScreen.tsx#L453)
+  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [455](../../src/features/dashboard/DashboardScreen.tsx#L455)
 
 #### `useStudentAttendance` — hook · [line 85](../../src/features/attendance/queries.ts#L85)
 
@@ -407,9 +414,11 @@ A day's lectures with counts; refreshed every minute (the Admin board).
 | `to` | `string` | yes |  |
 
 - **Returns:** `UseQueryResult<attendanceApi.StudentMark[], Error>`
-- **Used in** 2 files, 2 places:
+- **Used in** 4 files, 4 places:
   - [src/features/attendance/MyAttendanceScreen.tsx](../../src/features/attendance/MyAttendanceScreen.tsx) lines [68](../../src/features/attendance/MyAttendanceScreen.tsx#L68)
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [40](../../src/features/home/StudentHomeScreen.tsx#L40)
+  - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [63](../../src/features/parent/ParentHomeScreen.tsx#L63)
+  - [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) lines [77](../../src/features/parent/ParentProgressScreen.tsx#L77)
 
 ### src/features/attendance/StaffAttendanceScreen.tsx
 
@@ -468,12 +477,12 @@ The StatusLabel style of an attendance mark.
 
 - **Returns:** `Status`
 - **Used in** 2 files, 2 places:
-  - [src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) lines [219](../../src/features/attendance/AttendanceSheetScreen.tsx#L219)
+  - [src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) lines [221](../../src/features/attendance/AttendanceSheetScreen.tsx#L221)
   - [src/features/attendance/MyAttendanceScreen.tsx](../../src/features/attendance/MyAttendanceScreen.tsx) lines [160](../../src/features/attendance/MyAttendanceScreen.tsx#L160)
 
 ### src/features/attendance/TeacherTodayScreen.tsx
 
-[src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) · 203 lines
+[src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) · 207 lines
 
 **Imports**
 
@@ -494,13 +503,14 @@ The StatusLabel style of an attendance mark.
 | [src/lib/errors.ts](../../src/lib/errors.ts) | `AppError` |
 | [src/lib/useFeature.ts](../../src/lib/useFeature.ts) | `useFeature` |
 | [src/services/attendanceApi.ts](../../src/services/attendanceApi.ts) (types) | `BoardRow` |
+| [src/features/policies/useTeacherPolicies.ts](../../src/features/policies/useTeacherPolicies.ts) | `useAttendanceWindow` |
 | [src/features/attendance/queries.ts](../../src/features/attendance/queries.ts) | `useBoard`, `useDismissFailed`, `useOfflineQueue` |
 
 **Exports**
 
 #### `TeacherTodayScreen` — component · [line 32](../../src/features/attendance/TeacherTodayScreen.tsx#L32)
 
-A teacher's day: today's lectures with "Mark attendance", and lectures of the last two days that still have no attendance (it closes 48 hours after a lecture).
+A teacher's day: today's lectures with "Mark attendance", and lectures of the last two days that still have no attendance, when the centre's attendance policy lets teachers mark (and within its window).
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`

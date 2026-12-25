@@ -419,14 +419,14 @@ isOneToOne: false
                   ]
                 },"batches": {
                   Row: {
-                    "academic_year_id": string,"board_id": string,"branch_id": string,"centre_id": string,"class_id": string,"created_at": string,"id": string,"is_active": boolean,"medium_id": string,"name": string,"shift": string,"starts_on": string | null,"updated_at": string
+                    "academic_year_id": string,"board_id": string,"branch_id": string,"centre_id": string,"class_id": string,"created_at": string,"id": string,"is_active": boolean,"medium_id": string,"name": string,"shift": string,"starts_on": string | null,"updated_at": string,"usual_days": (number)[] | null,"usual_ends_at": string | null,"usual_room_id": string | null,"usual_starts_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "academic_year_id": string,"board_id": string,"branch_id": string,"centre_id"?: string,"class_id": string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"medium_id": string,"name": string,"shift": string,"starts_on"?: string | null,"updated_at"?: string
+                    "academic_year_id": string,"board_id": string,"branch_id": string,"centre_id"?: string,"class_id": string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"medium_id": string,"name": string,"shift": string,"starts_on"?: string | null,"updated_at"?: string,"usual_days"?: (number)[] | null,"usual_ends_at"?: string | null,"usual_room_id"?: string | null,"usual_starts_at"?: string | null
                   }
                   Update: {
-                    "academic_year_id"?: string,"board_id"?: string,"branch_id"?: string,"centre_id"?: string,"class_id"?: string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"medium_id"?: string,"name"?: string,"shift"?: string,"starts_on"?: string | null,"updated_at"?: string
+                    "academic_year_id"?: string,"board_id"?: string,"branch_id"?: string,"centre_id"?: string,"class_id"?: string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"medium_id"?: string,"name"?: string,"shift"?: string,"starts_on"?: string | null,"updated_at"?: string,"usual_days"?: (number)[] | null,"usual_ends_at"?: string | null,"usual_room_id"?: string | null,"usual_starts_at"?: string | null
                   }
                   Relationships: [
                     {
@@ -464,6 +464,12 @@ isOneToOne: false
       columns: ["medium_id"]
 isOneToOne: false
       referencedRelation: "mediums"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "batches_usual_room_id_fkey"
+      columns: ["usual_room_id"]
+isOneToOne: false
+      referencedRelation: "rooms"
       referencedColumns: ["id"]
     }
                   ]
@@ -613,19 +619,313 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"centres": {
+                },"centre_closures": {
                   Row: {
-                    "billing_cycle": string | null,"branch_limit": number | null,"brand_accent": string | null,"brand_primary": string | null,"city": string | null,"closed_at": string | null,"code": string,"created_at": string,"current_period_end": string | null,"id": string,"kind": string,"name": string,"owner_email": string | null,"owner_name": string | null,"owner_phone": string | null,"plan": string,"status": string,"student_limit": number | null,"trial_ends_at": string | null,"updated_at": string
+                    "centre_id": string,"closed_at": string,"closed_by": string,"deactivated_ids": (string)[],"reason": string | null,"reopened_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "billing_cycle"?: string | null,"branch_limit"?: number | null,"brand_accent"?: string | null,"brand_primary"?: string | null,"city"?: string | null,"closed_at"?: string | null,"code": string,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"kind"?: string,"name": string,"owner_email"?: string | null,"owner_name"?: string | null,"owner_phone"?: string | null,"plan"?: string,"status"?: string,"student_limit"?: number | null,"trial_ends_at"?: string | null,"updated_at"?: string
+                    "centre_id"?: string,"closed_at"?: string,"closed_by": string,"deactivated_ids"?: (string)[],"reason"?: string | null,"reopened_at"?: string | null
                   }
                   Update: {
-                    "billing_cycle"?: string | null,"branch_limit"?: number | null,"brand_accent"?: string | null,"brand_primary"?: string | null,"city"?: string | null,"closed_at"?: string | null,"code"?: string,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"kind"?: string,"name"?: string,"owner_email"?: string | null,"owner_name"?: string | null,"owner_phone"?: string | null,"plan"?: string,"status"?: string,"student_limit"?: number | null,"trial_ends_at"?: string | null,"updated_at"?: string
+                    "centre_id"?: string,"closed_at"?: string,"closed_by"?: string,"deactivated_ids"?: (string)[],"reason"?: string | null,"reopened_at"?: string | null
                   }
                   Relationships: [
-                    
+                    {
+      foreignKeyName: "centre_closures_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: true
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "centre_closures_closed_by_fkey"
+      columns: ["closed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"centre_events": {
+                  Row: {
+                    "actor_id": string | null,"centre_id": string,"created_at": string,"detail": NonNullable<Json>,"id": string,"kind": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actor_id"?: string | null,"centre_id"?: string,"created_at"?: string,"detail"?: NonNullable<Json>,"id"?: string,"kind": string
+                  }
+                  Update: {
+                    "actor_id"?: string | null,"centre_id"?: string,"created_at"?: string,"detail"?: NonNullable<Json>,"id"?: string,"kind"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "centre_events_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"centre_notes": {
+                  Row: {
+                    "body": string,"centre_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string,"centre_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "body"?: string,"centre_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "centre_notes_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: true
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"centre_policies": {
+                  Row: {
+                    "attendance_marking": string,"attendance_window_hours": number,"centre_id": string,"doubts_without_names": string,"parents_message_parents": string,"parents_message_teachers": string,"student_chat_groups": string,"student_fee_alerts": string,"student_self_absence": string,"students_message_students": string,"teacher_announcements": string,"teacher_chat_groups": string,"teacher_content_library": string,"teacher_lecture_changes": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attendance_marking"?: string,"attendance_window_hours"?: number,"centre_id"?: string,"doubts_without_names"?: string,"parents_message_parents"?: string,"parents_message_teachers"?: string,"student_chat_groups"?: string,"student_fee_alerts"?: string,"student_self_absence"?: string,"students_message_students"?: string,"teacher_announcements"?: string,"teacher_chat_groups"?: string,"teacher_content_library"?: string,"teacher_lecture_changes"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "attendance_marking"?: string,"attendance_window_hours"?: number,"centre_id"?: string,"doubts_without_names"?: string,"parents_message_parents"?: string,"parents_message_teachers"?: string,"student_chat_groups"?: string,"student_fee_alerts"?: string,"student_self_absence"?: string,"students_message_students"?: string,"teacher_announcements"?: string,"teacher_chat_groups"?: string,"teacher_content_library"?: string,"teacher_lecture_changes"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "centre_policies_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: true
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "centre_policies_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"centres": {
+                  Row: {
+                    "billing_address": string | null,"billing_cycle": string | null,"billing_name": string | null,"billing_state": string | null,"branch_limit": number | null,"brand_accent": string | null,"brand_primary": string | null,"cancel_at": string | null,"city": string | null,"closed_at": string | null,"code": string,"created_at": string,"current_period_end": string | null,"delete_after": string | null,"gstin": string | null,"id": string,"kind": string,"name": string,"onboarding_status": string,"onboarding_steps": (string)[],"owner_email": string | null,"owner_name": string | null,"owner_phone": string | null,"past_due_since": string | null,"paused_at": string | null,"paused_reason": string | null,"payment_method": string | null,"pending_cycle": string | null,"pending_plan": string | null,"plan": string,"razorpay_customer_id": string | null,"razorpay_subscription_id": string | null,"retry_requested_at": string | null,"staff_limit": number | null,"status": string,"storage_gb": number | null,"student_limit": number | null,"trial_ends_at": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "billing_address"?: string | null,"billing_cycle"?: string | null,"billing_name"?: string | null,"billing_state"?: string | null,"branch_limit"?: number | null,"brand_accent"?: string | null,"brand_primary"?: string | null,"cancel_at"?: string | null,"city"?: string | null,"closed_at"?: string | null,"code": string,"created_at"?: string,"current_period_end"?: string | null,"delete_after"?: string | null,"gstin"?: string | null,"id"?: string,"kind"?: string,"name": string,"onboarding_status"?: string,"onboarding_steps"?: (string)[],"owner_email"?: string | null,"owner_name"?: string | null,"owner_phone"?: string | null,"past_due_since"?: string | null,"paused_at"?: string | null,"paused_reason"?: string | null,"payment_method"?: string | null,"pending_cycle"?: string | null,"pending_plan"?: string | null,"plan"?: string,"razorpay_customer_id"?: string | null,"razorpay_subscription_id"?: string | null,"retry_requested_at"?: string | null,"staff_limit"?: number | null,"status"?: string,"storage_gb"?: number | null,"student_limit"?: number | null,"trial_ends_at"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "billing_address"?: string | null,"billing_cycle"?: string | null,"billing_name"?: string | null,"billing_state"?: string | null,"branch_limit"?: number | null,"brand_accent"?: string | null,"brand_primary"?: string | null,"cancel_at"?: string | null,"city"?: string | null,"closed_at"?: string | null,"code"?: string,"created_at"?: string,"current_period_end"?: string | null,"delete_after"?: string | null,"gstin"?: string | null,"id"?: string,"kind"?: string,"name"?: string,"onboarding_status"?: string,"onboarding_steps"?: (string)[],"owner_email"?: string | null,"owner_name"?: string | null,"owner_phone"?: string | null,"past_due_since"?: string | null,"paused_at"?: string | null,"paused_reason"?: string | null,"payment_method"?: string | null,"pending_cycle"?: string | null,"pending_plan"?: string | null,"plan"?: string,"razorpay_customer_id"?: string | null,"razorpay_subscription_id"?: string | null,"retry_requested_at"?: string | null,"staff_limit"?: number | null,"status"?: string,"storage_gb"?: number | null,"student_limit"?: number | null,"trial_ends_at"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "centres_pending_plan_fkey"
+      columns: ["pending_plan"]
+isOneToOne: false
+      referencedRelation: "plans"
+      referencedColumns: ["code"]
+    },{
+      foreignKeyName: "centres_plan_fkey"
+      columns: ["plan"]
+isOneToOne: false
+      referencedRelation: "plans"
+      referencedColumns: ["code"]
+    }
+                  ]
+                },"chat_conversations": {
+                  Row: {
+                    "branch_id": string | null,"centre_id": string,"created_at": string,"created_by": string,"decided_at": string | null,"decided_by": string | null,"direct_key": string | null,"id": string,"kind": string,"last_message_at": string | null,"name": string | null,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "branch_id"?: string | null,"centre_id"?: string,"created_at"?: string,"created_by": string,"decided_at"?: string | null,"decided_by"?: string | null,"direct_key"?: string | null,"id"?: string,"kind": string,"last_message_at"?: string | null,"name"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "branch_id"?: string | null,"centre_id"?: string,"created_at"?: string,"created_by"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"direct_key"?: string | null,"id"?: string,"kind"?: string,"last_message_at"?: string | null,"name"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_conversations_branch_id_fkey"
+      columns: ["branch_id"]
+isOneToOne: false
+      referencedRelation: "branches"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_conversations_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_conversations_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_conversations_decided_by_fkey"
+      columns: ["decided_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"chat_members": {
+                  Row: {
+                    "centre_id": string,"cleared_at": string | null,"conversation_id": string,"has_blocked": boolean,"hidden_at": string | null,"is_admin": boolean,"is_favourite": boolean,"is_muted": boolean,"is_pinned": boolean,"joined_at": string,"last_read_at": string,"left_at": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "centre_id"?: string,"cleared_at"?: string | null,"conversation_id": string,"has_blocked"?: boolean,"hidden_at"?: string | null,"is_admin"?: boolean,"is_favourite"?: boolean,"is_muted"?: boolean,"is_pinned"?: boolean,"joined_at"?: string,"last_read_at"?: string,"left_at"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "centre_id"?: string,"cleared_at"?: string | null,"conversation_id"?: string,"has_blocked"?: boolean,"hidden_at"?: string | null,"is_admin"?: boolean,"is_favourite"?: boolean,"is_muted"?: boolean,"is_pinned"?: boolean,"joined_at"?: string,"last_read_at"?: string,"left_at"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_members_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_members_conversation_id_fkey"
+      columns: ["conversation_id"]
+isOneToOne: false
+      referencedRelation: "chat_conversations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_members_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"chat_messages": {
+                  Row: {
+                    "body": string | null,"centre_id": string,"client_id": string | null,"conversation_id": string,"created_at": string,"event": string | null,"file_id": string | null,"id": string,"kind": string,"link_url": string | null,"sender_id": string | null,"target_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string | null,"centre_id"?: string,"client_id"?: string | null,"conversation_id": string,"created_at"?: string,"event"?: string | null,"file_id"?: string | null,"id"?: string,"kind": string,"link_url"?: string | null,"sender_id"?: string | null,"target_id"?: string | null
+                  }
+                  Update: {
+                    "body"?: string | null,"centre_id"?: string,"client_id"?: string | null,"conversation_id"?: string,"created_at"?: string,"event"?: string | null,"file_id"?: string | null,"id"?: string,"kind"?: string,"link_url"?: string | null,"sender_id"?: string | null,"target_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_messages_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_messages_conversation_id_fkey"
+      columns: ["conversation_id"]
+isOneToOne: false
+      referencedRelation: "chat_conversations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_messages_file_id_fkey"
+      columns: ["file_id"]
+isOneToOne: true
+      referencedRelation: "files"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_messages_sender_id_fkey"
+      columns: ["sender_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_messages_target_id_fkey"
+      columns: ["target_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"chat_push_outbox": {
+                  Row: {
+                    "attempts": number,"centre_id": string,"created_at": string,"id": string,"last_error": string | null,"locked_at": string | null,"message_id": string,"next_attempt_at": string,"sent_at": string | null,"status": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempts"?: number,"centre_id"?: string,"created_at"?: string,"id"?: string,"last_error"?: string | null,"locked_at"?: string | null,"message_id": string,"next_attempt_at"?: string,"sent_at"?: string | null,"status"?: string,"user_id": string
+                  }
+                  Update: {
+                    "attempts"?: number,"centre_id"?: string,"created_at"?: string,"id"?: string,"last_error"?: string | null,"locked_at"?: string | null,"message_id"?: string,"next_attempt_at"?: string,"sent_at"?: string | null,"status"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_push_outbox_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_push_outbox_message_id_fkey"
+      columns: ["message_id"]
+isOneToOne: false
+      referencedRelation: "chat_messages"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_push_outbox_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"chat_reports": {
+                  Row: {
+                    "branch_ids": (string)[],"centre_id": string,"closed_at": string | null,"closed_by": string | null,"conversation_id": string,"created_at": string,"id": string,"messages": NonNullable<Json>,"reported_by": string,"reported_user": string | null,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "branch_ids"?: (string)[],"centre_id"?: string,"closed_at"?: string | null,"closed_by"?: string | null,"conversation_id": string,"created_at"?: string,"id"?: string,"messages": NonNullable<Json>,"reported_by": string,"reported_user"?: string | null,"status"?: string
+                  }
+                  Update: {
+                    "branch_ids"?: (string)[],"centre_id"?: string,"closed_at"?: string | null,"closed_by"?: string | null,"conversation_id"?: string,"created_at"?: string,"id"?: string,"messages"?: NonNullable<Json>,"reported_by"?: string,"reported_user"?: string | null,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_reports_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_reports_closed_by_fkey"
+      columns: ["closed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_reports_conversation_id_fkey"
+      columns: ["conversation_id"]
+isOneToOne: false
+      referencedRelation: "chat_conversations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_reports_reported_by_fkey"
+      columns: ["reported_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_reports_reported_user_fkey"
+      columns: ["reported_user"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"class_notes": {
                   Row: {
@@ -790,6 +1090,46 @@ isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
     }
+                  ]
+                },"coupon_redemptions": {
+                  Row: {
+                    "centre_id": string,"coupon_id": string,"created_at": string,"id": string,"plan_code": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "centre_id"?: string,"coupon_id": string,"created_at"?: string,"id"?: string,"plan_code"?: string | null
+                  }
+                  Update: {
+                    "centre_id"?: string,"coupon_id"?: string,"created_at"?: string,"id"?: string,"plan_code"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "coupon_redemptions_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "coupon_redemptions_coupon_id_fkey"
+      columns: ["coupon_id"]
+isOneToOne: false
+      referencedRelation: "coupons"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"coupons": {
+                  Row: {
+                    "code": string,"created_at": string,"created_by": string | null,"deleted_at": string | null,"id": string,"is_live": boolean,"kind": string,"max_uses": number | null,"plans": (string)[],"razorpay_offer_id": string | null,"updated_at": string,"valid_until": string | null,"value": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"created_at"?: string,"created_by"?: string | null,"deleted_at"?: string | null,"id"?: string,"is_live"?: boolean,"kind": string,"max_uses"?: number | null,"plans"?: (string)[],"razorpay_offer_id"?: string | null,"updated_at"?: string,"valid_until"?: string | null,"value": number
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"created_by"?: string | null,"deleted_at"?: string | null,"id"?: string,"is_live"?: boolean,"kind"?: string,"max_uses"?: number | null,"plans"?: (string)[],"razorpay_offer_id"?: string | null,"updated_at"?: string,"valid_until"?: string | null,"value"?: number
+                  }
+                  Relationships: [
+                    
                   ]
                 },"data_requests": {
                   Row: {
@@ -1467,16 +1807,42 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"leave_requests": {
+                },"invoices": {
                   Row: {
-                    "academic_year_id": string,"batch_id": string,"branch_id": string,"call_note": string | null,"centre_id": string,"created_at": string,"decided_at": string | null,"decided_by": string | null,"from_date": string,"id": string,"reason": string,"status": string,"student_id": string,"to_date": string,"updated_at": string
+                    "billed_to": NonNullable<Json>,"centre_id": string,"cgst_paise": number,"coupon_code": string | null,"created_at": string,"cycle": string | null,"description": string,"discount_paise": number,"id": string,"igst_paise": number,"issued_on": string,"number": string,"paid_via": string | null,"pdf_key": string | null,"period_end": string | null,"period_start": string | null,"plan_code": string | null,"razorpay_invoice_id": string | null,"razorpay_payment_id": string | null,"sgst_paise": number,"status": string,"supplier": NonNullable<Json>,"taxable_paise": number,"total_paise": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "academic_year_id": string,"batch_id": string,"branch_id": string,"call_note"?: string | null,"centre_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"from_date": string,"id"?: string,"reason": string,"status"?: string,"student_id": string,"to_date": string,"updated_at"?: string
+                    "billed_to"?: NonNullable<Json>,"centre_id"?: string,"cgst_paise"?: number,"coupon_code"?: string | null,"created_at"?: string,"cycle"?: string | null,"description": string,"discount_paise"?: number,"id"?: string,"igst_paise"?: number,"issued_on"?: string,"number": string,"paid_via"?: string | null,"pdf_key"?: string | null,"period_end"?: string | null,"period_start"?: string | null,"plan_code"?: string | null,"razorpay_invoice_id"?: string | null,"razorpay_payment_id"?: string | null,"sgst_paise"?: number,"status"?: string,"supplier"?: NonNullable<Json>,"taxable_paise": number,"total_paise": number
                   }
                   Update: {
-                    "academic_year_id"?: string,"batch_id"?: string,"branch_id"?: string,"call_note"?: string | null,"centre_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"from_date"?: string,"id"?: string,"reason"?: string,"status"?: string,"student_id"?: string,"to_date"?: string,"updated_at"?: string
+                    "billed_to"?: NonNullable<Json>,"centre_id"?: string,"cgst_paise"?: number,"coupon_code"?: string | null,"created_at"?: string,"cycle"?: string | null,"description"?: string,"discount_paise"?: number,"id"?: string,"igst_paise"?: number,"issued_on"?: string,"number"?: string,"paid_via"?: string | null,"pdf_key"?: string | null,"period_end"?: string | null,"period_start"?: string | null,"plan_code"?: string | null,"razorpay_invoice_id"?: string | null,"razorpay_payment_id"?: string | null,"sgst_paise"?: number,"status"?: string,"supplier"?: NonNullable<Json>,"taxable_paise"?: number,"total_paise"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "invoices_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "invoices_plan_code_fkey"
+      columns: ["plan_code"]
+isOneToOne: false
+      referencedRelation: "plans"
+      referencedColumns: ["code"]
+    }
+                  ]
+                },"leave_requests": {
+                  Row: {
+                    "academic_year_id": string,"batch_id": string,"branch_id": string,"call_note": string | null,"centre_id": string,"created_at": string,"decided_at": string | null,"decided_by": string | null,"from_date": string,"id": string,"reason": string,"requested_by": string | null,"status": string,"student_id": string,"to_date": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "academic_year_id": string,"batch_id": string,"branch_id": string,"call_note"?: string | null,"centre_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"from_date": string,"id"?: string,"reason": string,"requested_by"?: string | null,"status"?: string,"student_id": string,"to_date": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "academic_year_id"?: string,"batch_id"?: string,"branch_id"?: string,"call_note"?: string | null,"centre_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"from_date"?: string,"id"?: string,"reason"?: string,"requested_by"?: string | null,"status"?: string,"student_id"?: string,"to_date"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1510,10 +1876,66 @@ isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
     },{
+      foreignKeyName: "leave_requests_requested_by_fkey"
+      columns: ["requested_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "leave_requests_student_id_fkey"
       columns: ["student_id"]
 isOneToOne: false
       referencedRelation: "students"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"lecture_change_requests": {
+                  Row: {
+                    "branch_id": string,"centre_id": string,"created_at": string,"decided_at": string | null,"decided_by": string | null,"decision_note": string | null,"id": string,"kind": string,"lecture_id": string,"new_ends_at": string | null,"new_room_id": string | null,"new_starts_at": string | null,"reason": string,"status": string,"teacher_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "branch_id": string,"centre_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"decision_note"?: string | null,"id"?: string,"kind": string,"lecture_id": string,"new_ends_at"?: string | null,"new_room_id"?: string | null,"new_starts_at"?: string | null,"reason": string,"status"?: string,"teacher_id": string
+                  }
+                  Update: {
+                    "branch_id"?: string,"centre_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"decision_note"?: string | null,"id"?: string,"kind"?: string,"lecture_id"?: string,"new_ends_at"?: string | null,"new_room_id"?: string | null,"new_starts_at"?: string | null,"reason"?: string,"status"?: string,"teacher_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "lecture_change_requests_branch_id_fkey"
+      columns: ["branch_id"]
+isOneToOne: false
+      referencedRelation: "branches"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lecture_change_requests_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lecture_change_requests_decided_by_fkey"
+      columns: ["decided_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lecture_change_requests_lecture_id_fkey"
+      columns: ["lecture_id"]
+isOneToOne: false
+      referencedRelation: "lectures"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lecture_change_requests_new_room_id_fkey"
+      columns: ["new_room_id"]
+isOneToOne: false
+      referencedRelation: "rooms"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lecture_change_requests_teacher_id_fkey"
+      columns: ["teacher_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
       referencedColumns: ["id"]
     }
                   ]
@@ -1903,6 +2325,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"parent_links": {
+                  Row: {
+                    "centre_id": string,"created_at": string,"created_by": string | null,"id": string,"parent_id": string,"relation": string,"student_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "centre_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"parent_id": string,"relation": string,"student_id": string
+                  }
+                  Update: {
+                    "centre_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"parent_id"?: string,"relation"?: string,"student_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "parent_links_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parent_links_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parent_links_parent_id_fkey"
+      columns: ["parent_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parent_links_student_id_fkey"
+      columns: ["student_id"]
+isOneToOne: false
+      referencedRelation: "students"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"pay_line_lectures_kept": {
                   Row: {
                     "batch_name": string,"centre_id": string,"ends_at": string,"lecture_id": string,"line_id": string,"marked": boolean,"minutes": number,"starts_at": string,"subject_name": string,"substitute": boolean
@@ -2122,6 +2582,34 @@ isOneToOne: false
       referencedRelation: "teachers"
       referencedColumns: ["id"]
     }
+                  ]
+                },"plans": {
+                  Row: {
+                    "audience": string,"branch_limit": number | null,"code": string,"created_at": string,"features": (string)[],"is_custom": boolean,"is_internal": boolean,"monthly_price_paise": number | null,"name": string,"razorpay_plan_monthly": string | null,"razorpay_plan_yearly": string | null,"show_on_website": boolean,"sort": number,"staff_limit": number | null,"storage_gb": number | null,"student_limit": number | null,"updated_at": string,"yearly_price_paise": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "audience"?: string,"branch_limit"?: number | null,"code": string,"created_at"?: string,"features"?: (string)[],"is_custom"?: boolean,"is_internal"?: boolean,"monthly_price_paise"?: number | null,"name": string,"razorpay_plan_monthly"?: string | null,"razorpay_plan_yearly"?: string | null,"show_on_website"?: boolean,"sort"?: number,"staff_limit"?: number | null,"storage_gb"?: number | null,"student_limit"?: number | null,"updated_at"?: string,"yearly_price_paise"?: number | null
+                  }
+                  Update: {
+                    "audience"?: string,"branch_limit"?: number | null,"code"?: string,"created_at"?: string,"features"?: (string)[],"is_custom"?: boolean,"is_internal"?: boolean,"monthly_price_paise"?: number | null,"name"?: string,"razorpay_plan_monthly"?: string | null,"razorpay_plan_yearly"?: string | null,"show_on_website"?: boolean,"sort"?: number,"staff_limit"?: number | null,"storage_gb"?: number | null,"student_limit"?: number | null,"updated_at"?: string,"yearly_price_paise"?: number | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"platform_settings": {
+                  Row: {
+                    "key": string,"updated_at": string,"value": NonNullable<Json>
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "key": string,"updated_at"?: string,"value": NonNullable<Json>
+                  }
+                  Update: {
+                    "key"?: string,"updated_at"?: string,"value"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    
                   ]
                 },"platform_staff": {
                   Row: {
@@ -2739,6 +3227,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"site_leads": {
+                  Row: {
+                    "best_time": string | null,"centre_kind": string | null,"centre_name": string | null,"created_at": string,"email": string | null,"id": string,"kind": string,"message": string | null,"name": string,"phone": string | null,"size": string | null,"topic": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "best_time"?: string | null,"centre_kind"?: string | null,"centre_name"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"kind": string,"message"?: string | null,"name": string,"phone"?: string | null,"size"?: string | null,"topic"?: string | null
+                  }
+                  Update: {
+                    "best_time"?: string | null,"centre_kind"?: string | null,"centre_name"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"kind"?: string,"message"?: string | null,"name"?: string,"phone"?: string | null,"size"?: string | null,"topic"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"staff_branches": {
                   Row: {
                     "branch_id": string,"centre_id": string,"created_at": string,"user_id": string
@@ -2765,6 +3267,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "staff_branches_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"staff_permission_levels": {
+                  Row: {
+                    "centre_id": string,"level": number,"permission": string,"updated_at": string,"updated_by": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "centre_id"?: string,"level": number,"permission": string,"updated_at"?: string,"updated_by"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "centre_id"?: string,"level"?: number,"permission"?: string,"updated_at"?: string,"updated_by"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "staff_permission_levels_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "staff_permission_levels_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "staff_permission_levels_user_id_fkey"
       columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "profiles"
@@ -3005,6 +3539,90 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"support_access_grants": {
+                  Row: {
+                    "centre_id": string,"created_at": string,"ends_at": string,"granted_by": string,"id": string,"note": string | null,"revoked_at": string | null,"starts_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "centre_id"?: string,"created_at"?: string,"ends_at": string,"granted_by": string,"id"?: string,"note"?: string | null,"revoked_at"?: string | null,"starts_at"?: string
+                  }
+                  Update: {
+                    "centre_id"?: string,"created_at"?: string,"ends_at"?: string,"granted_by"?: string,"id"?: string,"note"?: string | null,"revoked_at"?: string | null,"starts_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "support_access_grants_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "support_access_grants_granted_by_fkey"
+      columns: ["granted_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"support_sessions": {
+                  Row: {
+                    "centre_id": string,"ended_at": string | null,"ends_at": string,"grant_id": string,"id": string,"reason": string,"staff_id": string,"started_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "centre_id"?: string,"ended_at"?: string | null,"ends_at": string,"grant_id": string,"id"?: string,"reason": string,"staff_id": string,"started_at"?: string
+                  }
+                  Update: {
+                    "centre_id"?: string,"ended_at"?: string | null,"ends_at"?: string,"grant_id"?: string,"id"?: string,"reason"?: string,"staff_id"?: string,"started_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "support_sessions_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "support_sessions_grant_id_fkey"
+      columns: ["grant_id"]
+isOneToOne: false
+      referencedRelation: "support_access_grants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "support_sessions_staff_id_fkey"
+      columns: ["staff_id"]
+isOneToOne: false
+      referencedRelation: "platform_staff"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"support_tickets": {
+                  Row: {
+                    "centre_id": string,"created_at": string,"id": string,"priority": string,"raised_by": string | null,"status": string,"subject": string,"updated_at": string,"waiting_since": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "centre_id"?: string,"created_at"?: string,"id"?: string,"priority"?: string,"raised_by"?: string | null,"status"?: string,"subject": string,"updated_at"?: string,"waiting_since"?: string | null
+                  }
+                  Update: {
+                    "centre_id"?: string,"created_at"?: string,"id"?: string,"priority"?: string,"raised_by"?: string | null,"status"?: string,"subject"?: string,"updated_at"?: string,"waiting_since"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "support_tickets_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "support_tickets_raised_by_fkey"
+      columns: ["raised_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"teacher_assignments": {
                   Row: {
                     "academic_year_id": string,"batch_id": string,"branch_id": string,"centre_id": string,"created_at": string,"ends_on": string | null,"id": string,"starts_on": string,"subject_id": string,"teacher_id": string,"updated_at": string
@@ -3189,6 +3807,32 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"ticket_messages": {
+                  Row: {
+                    "author_id": string,"author_name": string,"body": string,"centre_id": string,"created_at": string,"from_centre": boolean,"id": string,"is_private": boolean,"ticket_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id": string,"author_name": string,"body": string,"centre_id"?: string,"created_at"?: string,"from_centre": boolean,"id"?: string,"is_private"?: boolean,"ticket_id": string
+                  }
+                  Update: {
+                    "author_id"?: string,"author_name"?: string,"body"?: string,"centre_id"?: string,"created_at"?: string,"from_centre"?: boolean,"id"?: string,"is_private"?: boolean,"ticket_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ticket_messages_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ticket_messages_ticket_id_fkey"
+      columns: ["ticket_id"]
+isOneToOne: false
+      referencedRelation: "support_tickets"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -3229,6 +3873,9 @@ isOneToOne: true
                            },
 "apply_subject":
 { Args: { "p_academic_year_id"?: string,"p_batch_ids"?: (string)[],"p_branch_ids": (string)[],"p_is_active": boolean,"p_name": string,"p_original_name": string }; Returns: number
+                           },
+"ask_child_data_request":
+{ Args: { "p_kind": string,"p_note"?: string,"p_student": string }; Returns: string
                            },
 "ask_data_request":
 { Args: { "p_kind": string,"p_note"?: string,"p_requested_by": string }; Returns: string
@@ -3286,6 +3933,38 @@ isOneToOne: true
               "id": string,"object_key": string
             }[]
                            },
+"billing_centre_of":
+{ Args: { "p_subscription": string }; Returns: string
+                           },
+"billing_checkout_context":
+{ Args: { "p_centre": string,"p_cycle": string,"p_plan": string }; Returns: Json
+                           },
+"billing_log_event":
+{ Args: { "p_centre": string,"p_event": string,"p_event_id": string,"p_payload": Json }; Returns: boolean
+                           },
+"billing_plan_of":
+{ Args: { "p_razorpay_plan": string }; Returns: {
+              "code": string,"cycle": string
+            }[]
+                           },
+"billing_quote":
+{ Args: { "p_cycle": string,"p_plan": string }; Returns: Json
+                           },
+"billing_redeem_coupon":
+{ Args: { "p_centre": string,"p_coupon": string,"p_plan": string }; Returns: undefined
+                           },
+"billing_set_cancel":
+{ Args: { "p_cancel_at": string,"p_centre": string }; Returns: undefined
+                           },
+"billing_set_subscription":
+{ Args: { "p_centre": string,"p_pending_cycle"?: string,"p_pending_plan"?: string,"p_subscription": string }; Returns: undefined
+                           },
+"billing_subscription_event":
+{ Args: { "p_centre": string,"p_event": string,"p_period_end"?: string,"p_reason"?: string }; Returns: undefined
+                           },
+"billing_tick":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "branch_pay_terms":
 { Args: { "p_branch": string,"p_month"?: string }; Returns: {
               "pay_model": string,"rate_paise": number,"teacher_id": string
@@ -3333,6 +4012,9 @@ isOneToOne: true
 "can_see_lecture":
 { Args: { "p_batch": string,"p_branch": string,"p_subject": string,"p_teacher": string }; Returns: boolean
                            },
+"can_see_library":
+{ Args: { "p_branch": string }; Returns: boolean
+                           },
 "can_see_quiz":
 { Args: { "p_quiz": string }; Returns: boolean
                            },
@@ -3346,6 +4028,9 @@ isOneToOne: true
 { Args: { "p_area": string,"p_branch": string }; Returns: boolean
                            },
 "can_view_announcement_file":
+{ Args: { "p_file": string }; Returns: boolean
+                           },
+"can_view_chat_file":
 { Args: { "p_file": string }; Returns: boolean
                            },
 "can_view_content_file":
@@ -3369,13 +4054,206 @@ isOneToOne: true
 "centre_code_available":
 { Args: { "p_code": string }; Returns: boolean
                            },
+"centre_data_export":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "centre_default":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"centre_policies_get":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"centre_policy":
+{ Args: { "p_key": string }; Returns: string
                            },
 "centre_public":
 { Args: { "p_code": string }; Returns: {
               "brand_accent": string,"brand_primary": string,"code": string,"name": string,"status": string
             }[]
+                           },
+"chat_add_members":
+{ Args: { "p_conversation": string,"p_members": (string)[] }; Returns: number
+                           },
+"chat_approvers":
+{ Args: { "p_branch": string }; Returns: string[]
+                           },
+"chat_broadcast":
+{ Args: { "p_conversation": string,"p_event": string,"p_users": (string)[] }; Returns: undefined
+                           },
+"chat_can_decide":
+{ Args: { "p_branch": string }; Returns: boolean
+                           },
+"chat_can_message":
+{ Args: { "p_from": string,"p_to": string }; Returns: boolean
+                           },
+"chat_can_review":
+{ Args: { "p_branches": (string)[] }; Returns: boolean
+                           },
+"chat_clear":
+{ Args: { "p_conversation": string }; Returns: undefined
+                           },
+"chat_common_groups":
+{ Args: { "p_conversation": string }; Returns: {
+              "id": string,"member_count": number,"name": string
+            }[]
+                           },
+"chat_conversation":
+{ Args: { "p_conversation": string }; Returns: {
+              "blocked_me": boolean,"can_send": boolean,"created_at": string,"created_by": string,"created_by_name": string,"has_blocked": boolean,"has_left": boolean,"id": string,"is_admin": boolean,"is_favourite": boolean,"is_muted": boolean,"is_pinned": boolean,"kind": string,"member_count": number,"member_names": (string)[],"other_avatar_file_id": string,"other_detail": string,"other_id": string,"other_role": string,"status": string,"title": string
+            }[]
+                           },
+"chat_create_group":
+{ Args: { "p_members": (string)[],"p_name": string }; Returns: {
+              "id": string,"status": string
+            }[]
+                           },
+"chat_decide_group":
+{ Args: { "p_approve": boolean,"p_conversation": string }; Returns: undefined
+                           },
+"chat_ensure_admin":
+{ Args: { "p_conversation": string }; Returns: undefined
+                           },
+"chat_group_admin":
+{ Args: { "p_conversation": string }; Returns: {
+              "branch_id": string | null,
+"centre_id": string,
+"created_at": string,
+"created_by": string,
+"decided_at": string | null,
+"decided_by": string | null,
+"direct_key": string | null,
+"id": string,
+"kind": string,
+"last_message_at": string | null,
+"name": string | null,
+"status": string,
+"updated_at": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "chat_conversations"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"chat_group_requests":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "can_decide": boolean,"created_at": string,"created_by": string,"creator_name": string,"decided_at": string,"decided_by_name": string,"id": string,"member_count": number,"members": Json,"mine": boolean,"name": string,"status": string
+            }[]
+                           },
+"chat_hide":
+{ Args: { "p_conversation": string }; Returns: undefined
+                           },
+"chat_leave":
+{ Args: { "p_conversation": string }; Returns: undefined
+                           },
+"chat_list":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "has_blocked": boolean,"has_left": boolean,"id": string,"is_favourite": boolean,"is_muted": boolean,"is_pinned": boolean,"kind": string,"last_at": string,"last_body": string,"last_event": string,"last_file_name": string,"last_kind": string,"last_sender_id": string,"last_sender_name": string,"last_target_name": string,"member_count": number,"other_avatar_file_id": string,"other_id": string,"other_role": string,"title": string,"unread": number
+            }[]
+                           },
+"chat_mark_read":
+{ Args: { "p_conversation": string }; Returns: undefined
+                           },
+"chat_member_ids":
+{ Args: { "p_conversation": string }; Returns: (string)[]
+                           },
+"chat_members_list":
+{ Args: { "p_conversation": string }; Returns: {
+              "avatar_file_id": string,"detail": string,"full_name": string,"is_admin": boolean,"is_me": boolean,"role": string,"user_id": string
+            }[]
+                           },
+"chat_messages_page":
+{ Args: { "p_before"?: string,"p_conversation": string,"p_kinds"?: (string)[],"p_limit"?: number }; Returns: {
+              "body": string,"created_at": string,"event": string,"file_id": string,"file_mime": string,"file_name": string,"file_size": number,"id": string,"kind": string,"link_url": string,"mine": boolean,"read_by_all": boolean,"sender_id": string,"sender_name": string,"sender_role": string,"target_name": string
+            }[]
+                           },
+"chat_my_abilities":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "can_approve": boolean,"can_create_group": boolean,"group_needs_approval": boolean
+            }[]
+                           },
+"chat_my_membership":
+{ Args: { "p_conversation": string }; Returns: {
+              "centre_id": string,
+"cleared_at": string | null,
+"conversation_id": string,
+"has_blocked": boolean,
+"hidden_at": string | null,
+"is_admin": boolean,
+"is_favourite": boolean,
+"is_muted": boolean,
+"is_pinned": boolean,
+"joined_at": string,
+"last_read_at": string,
+"left_at": string | null,
+"user_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "chat_members"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"chat_open_direct":
+{ Args: { "p_other": string }; Returns: string
+                           },
+"chat_pair_ok":
+{ Args: { "p_a": string,"p_b": string }; Returns: boolean
+                           },
+"chat_parent_children":
+{ Args: { "p_parent": string }; Returns: (string)[]
+                           },
+"chat_people":
+{ Args: { "p_search"?: string }; Returns: {
+              "allowed": boolean,"avatar_file_id": string,"detail": string,"full_name": string,"role": string,"user_id": string
+            }[]
+                           },
+"chat_person_branches":
+{ Args: { "p_user": string }; Returns: (string)[]
+                           },
+"chat_person_detail":
+{ Args: { "p_user": string }; Returns: string
+                           },
+"chat_policy":
+{ Args: { "p_key": string }; Returns: string
+                           },
+"chat_queue_push":
+{ Args: { "p_message": string }; Returns: undefined
+                           },
+"chat_remove_member":
+{ Args: { "p_conversation": string,"p_user": string }; Returns: undefined
+                           },
+"chat_rename_group":
+{ Args: { "p_conversation": string,"p_name": string }; Returns: undefined
+                           },
+"chat_report":
+{ Args: { "p_conversation": string }; Returns: string
+                           },
+"chat_report_list":
+{ Args: { "p_id"?: string,"p_status"?: string }; Returns: {
+              "closed_at": string,"closed_by_name": string,"conversation_id": string,"conversation_kind": string,"conversation_name": string,"created_at": string,"id": string,"message_count": number,"messages": Json,"reported_name": string,"reported_role": string,"reporter_name": string,"reporter_role": string,"status": string
+            }[]
+                           },
+"chat_send":
+{ Args: { "p_body"?: string,"p_client_id"?: string,"p_conversation": string,"p_file"?: string,"p_kind": string,"p_link_url"?: string }; Returns: string
+                           },
+"chat_set_block":
+{ Args: { "p_blocked": boolean,"p_conversation": string }; Returns: undefined
+                           },
+"chat_set_flags":
+{ Args: { "p_conversation": string,"p_favourite"?: boolean,"p_muted"?: boolean,"p_pinned"?: boolean }; Returns: undefined
+                           },
+"chat_set_report_status":
+{ Args: { "p_closed": boolean,"p_report": string }; Returns: undefined
+                           },
+"chat_system_line":
+{ Args: { "p_actor": string,"p_body"?: string,"p_conversation": string,"p_event": string,"p_target"?: string }; Returns: string
+                           },
+"chat_teaches":
+{ Args: { "p_student": string,"p_teacher": string }; Returns: boolean
+                           },
+"chat_unread_total":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "check_announcement_file":
 { Args: { "p_file": string }; Returns: undefined
@@ -3395,10 +4273,36 @@ isOneToOne: true
 "check_request":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
+"child_leave_preview":
+{ Args: { "p_from": string,"p_student": string,"p_to": string }; Returns: {
+              "lecture_id": string,"starts_at": string,"subject_name": string
+            }[]
+                           },
+"child_lectures":
+{ Args: { "p_from": string,"p_student": string,"p_to": string }; Returns: {
+              "attendance": string,"ends_at": string,"is_online": boolean,"lecture_id": string,"room_name": string,"starts_at": string,"status": string,"subject_name": string,"teacher_name": string
+            }[]
+                           },
+"child_receipt":
+{ Args: { "p_receipt": string }; Returns: Json
+                           },
+"child_updates":
+{ Args: { "p_limit"?: number,"p_student": string }; Returns: {
+              "author_name": string,"author_role": string,"body": string,"id": string,"published_at": string,"title": string
+            }[]
+                           },
+"claim_chat_push":
+{ Args: { "p_limit"?: number }; Returns: {
+              "body": string,"data": Json,"first_name": string,"id": string,"is_student": boolean,"title": string,"tokens": (string)[],"user_id": string
+            }[]
+                           },
 "claim_outbox":
 { Args: { "p_limit"?: number }; Returns: {
               "body": string,"channel": string,"data": Json,"email": string,"first_name": string,"id": string,"kind": string,"title": string,"tokens": (string)[],"user_id": string
             }[]
+                           },
+"close_centre":
+{ Args: { "p_code": string,"p_reason"?: string }; Returns: string
                            },
 "close_pay_period":
 { Args: { "p_period": string }; Returns: undefined
@@ -3424,6 +4328,9 @@ isOneToOne: true
               "batches_copied": number,"batches_skipped": number,"branch_id": string,"branch_name": string,"fees_copied": number,"subjects_copied": number
             }[]
                            },
+"coupon_quote":
+{ Args: { "p_code": string,"p_plan": string }; Returns: Json
+                           },
 "create_account_rows":
 { Args: { "p_branch_ids": (string)[],"p_details"?: Json,"p_full_name": string,"p_role": string,"p_user_id": string,"p_username": string }; Returns: Json
                            },
@@ -3435,6 +4342,9 @@ isOneToOne: true
                            },
 "create_fee_plan_in":
 { Args: { "p_batch": string,"p_discount"?: number,"p_note"?: string,"p_opening_due"?: number,"p_scholarship"?: number,"p_student": string }; Returns: string
+                           },
+"create_parent_rows":
+{ Args: { "p_email"?: string,"p_full_name": string,"p_phone"?: string,"p_relation": string,"p_student": string,"p_user_id": string,"p_username": string }; Returns: Json
                            },
 "current_user_id":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -3454,6 +4364,9 @@ isOneToOne: true
                            },
 "decide_leave":
 { Args: { "p_approve": boolean,"p_call_note": string,"p_id": string }; Returns: undefined
+                           },
+"decide_lecture_change":
+{ Args: { "p_approve": boolean,"p_id": string,"p_note"?: string }; Returns: undefined
                            },
 "decide_teacher_leave":
 { Args: { "p_approve": boolean,"p_id": string,"p_note": string }; Returns: undefined
@@ -3475,6 +4388,9 @@ isOneToOne: true
                            },
 "delete_exam":
 { Args: { "p_id": string }; Returns: undefined
+                           },
+"delete_my_account":
+{ Args: { "p_reason"?: string }; Returns: string
                            },
 "delete_person":
 { Args: { "p_user": string }; Returns: undefined
@@ -3575,6 +4491,11 @@ isOneToOne: true
 "file_extension":
 { Args: { "p_mime": string }; Returns: string
                            },
+"find_parents":
+{ Args: { "p_query": string }; Returns: {
+              "children": string,"contact_phone": string,"full_name": string,"parent_id": string,"username": string
+            }[]
+                           },
 "find_teacher":
 { Args: { "p_username": string }; Returns: {
               "full_name": string,"id": string
@@ -3584,6 +4505,18 @@ isOneToOne: true
 { Args: { "p_branch": string }; Returns: {
               "amount_paise": number,"enabled": boolean,"grace_days": number,"updated_at": string
             }[]
+                           },
+"finish_account_deletion":
+{ Args: { "p_user": string }; Returns: undefined
+                           },
+"finish_centre_close":
+{ Args: { "p_centre": string }; Returns: undefined
+                           },
+"finish_chat_push":
+{ Args: { "p_error"?: string,"p_id": string,"p_ok": boolean }; Returns: undefined
+                           },
+"finish_onboarding":
+{ Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "finish_outbox":
 { Args: { "p_error"?: string,"p_id": string,"p_ok": boolean }; Returns: undefined
@@ -3608,8 +4541,14 @@ isOneToOne: true
               "admission_no": string,"files": Json,"full_name": string,"graded_at": string,"late": boolean,"marks": number,"note": string,"reply": string,"student_id": string,"submission_id": string,"submitted_at": string
             }[]
                            },
+"grant_support_access":
+{ Args: { "p_minutes": number,"p_note"?: string }; Returns: string
+                           },
 "handle_data_request":
 { Args: { "p_note"?: string,"p_request": string,"p_status": string }; Returns: undefined
+                           },
+"has_level":
+{ Args: { "p_min": number,"p_permission": string }; Returns: boolean
                            },
 "has_perm":
 { Args: { "permission": string }; Returns: boolean
@@ -3623,14 +4562,23 @@ isOneToOne: true
 "in_audience":
 { Args: { "p_batch": string,"p_branch": string,"p_class": string,"p_role": string,"p_user": string }; Returns: boolean
                            },
+"invoice_for_pdf":
+{ Args: { "p_invoice": string }; Returns: Json
+                           },
 "is_backend":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"is_parent_of":
+{ Args: { "p_student": string }; Returns: boolean
                            },
 "is_staff_of":
 { Args: { "branch": string }; Returns: boolean
                            },
 "ist_moment":
 { Args: { "p_at": string }; Returns: string
+                           },
+"kick_chat_push":
+{ Args: { "p_now"?: boolean }; Returns: undefined
                            },
 "kick_dispatch":
 { Args: Record<PropertyKey, never>; Returns: undefined
@@ -3721,8 +4669,19 @@ isOneToOne: true
 "link_enquiry_student":
 { Args: { "p_id": string,"p_student": string }; Returns: undefined
                            },
+"link_parent":
+{ Args: { "p_parent": string,"p_relation": string,"p_student": string }; Returns: undefined
+                           },
+"login_of":
+{ Args: { "p_user": string }; Returns: {
+              "created_at": string,"email": string
+            }[]
+                           },
 "mark_all_read":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"mark_onboarding_step":
+{ Args: { "p_step": string }; Returns: undefined
                            },
 "my_account_role":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -3733,6 +4692,9 @@ isOneToOne: true
 "my_batches":
 { Args: Record<PropertyKey, never>; Returns: (string)[]
                            },
+"my_billing":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "my_branches":
 { Args: Record<PropertyKey, never>; Returns: (string)[]
                            },
@@ -3741,6 +4703,19 @@ isOneToOne: true
                            },
 "my_centre_code":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"my_centre_setup":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"my_centre_state":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "cancel_at": string,"centre_id": string,"code": string,"data_kept_until": string,"name": string,"paused_reason": string,"state": string,"trial_ends_at": string
+            }[]
+                           },
+"my_children":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "admission_no": string,"batch_name": string,"branch_name": string,"class_name": string,"full_name": string,"relation": string,"student_id": string
+            }[]
                            },
 "my_due_work":
 { Args: Record<PropertyKey, never>; Returns: {
@@ -3758,6 +4733,9 @@ isOneToOne: true
               "adjustment_note": string,"adjustment_paise": number,"base_paise": number,"branch_id": string,"branch_name": string,"lectures": number,"line_id": string,"minutes": number,"month": string,"paid_paise": number,"pay_model": string,"period_id": string,"rate_paise": number,"status": string,"total_paise": number
             }[]
                            },
+"my_plan":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "my_platform_role":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
@@ -3771,6 +4749,9 @@ isOneToOne: true
 { Args: { "p_assignment": string }; Returns: {
               "files": Json,"graded_at": string,"late": boolean,"marks": number,"note": string,"reply": string,"submission_id": string,"submitted_at": string
             }[]
+                           },
+"my_teaching":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "next_admission_no":
 { Args: { "p_branch": string,"p_year": string }; Returns: string
@@ -3786,6 +4767,21 @@ isOneToOne: true
                            },
 "on_leave":
 { Args: { "p_starts_at": string,"p_student": string }; Returns: boolean
+                           },
+"onboarding_apply_academics":
+{ Args: { "p_branch": string,"p_classes": (string)[] }; Returns: undefined
+                           },
+"onboarding_centre":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"onboarding_class_order":
+{ Args: { "p_class": string }; Returns: number
+                           },
+"onboarding_default_subjects":
+{ Args: { "p_class": string }; Returns: (string)[]
+                           },
+"onboarding_step_done":
+{ Args: { "p_centre": string,"p_step": string }; Returns: undefined
                            },
 "open_pay_period":
 { Args: { "p_branch": string,"p_month": string }; Returns: string
@@ -3872,6 +4868,106 @@ isOneToOne: true
               "admission_no": string,"amount_paise": number,"created_at": string,"full_name": string,"mode": string,"paid_on": string,"payment_id": string,"reason": string,"receipt_file_id": string,"receipt_id": string,"receipt_number": string,"received_by": string,"reference": string,"reversed": boolean,"reverses_payment_id": string,"student_id": string
             }[]
                            },
+"plan_feature_enabled":
+{ Args: { "p_feature": string }; Returns: boolean
+                           },
+"platform_add_staff":
+{ Args: { "p_name": string,"p_role": string,"p_user": string }; Returns: undefined
+                           },
+"platform_cancel_delete":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"platform_centre":
+{ Args: { "p_id": string }; Returns: Json
+                           },
+"platform_centres":
+{ Args: { "p_filter"?: string,"p_q"?: string }; Returns: {
+              "cancel_at": string,"city": string,"code": string,"created_at": string,"current_period_end": string,"id": string,"kind": string,"name": string,"paused_at": string,"plan": string,"plan_name": string,"retry_requested_at": string,"state": string,"students": number,"trial_ends_at": string
+            }[]
+                           },
+"platform_change_plan":
+{ Args: { "p_cycle"?: string,"p_id": string,"p_plan": string }; Returns: undefined
+                           },
+"platform_coupons":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "code": string,"id": string,"is_live": boolean,"kind": string,"max_uses": number,"plans": (string)[],"razorpay_offer_id": string,"uses": number,"valid_until": string,"value": number
+            }[]
+                           },
+"platform_delete_coupon":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"platform_delete_plan":
+{ Args: { "p_code": string }; Returns: undefined
+                           },
+"platform_end_support":
+{ Args: { "p_session": string }; Returns: undefined
+                           },
+"platform_extend_trial":
+{ Args: { "p_days"?: number,"p_id": string }; Returns: string
+                           },
+"platform_me":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"platform_overview":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"platform_plans":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "audience": string,"branch_limit": number,"centres": number,"code": string,"features": (string)[],"is_custom": boolean,"monthly_price_paise": number,"name": string,"razorpay_plan_monthly": string,"razorpay_plan_yearly": string,"show_on_website": boolean,"sort": number,"staff_limit": number,"storage_gb": number,"student_limit": number,"yearly_price_paise": number
+            }[]
+                           },
+"platform_reply_ticket":
+{ Args: { "p_body": string,"p_id": string,"p_private"?: boolean }; Returns: undefined
+                           },
+"platform_retry_payment":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"platform_revenue":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"platform_save_coupon":
+{ Args: { "p_code": string,"p_id": string,"p_kind": string,"p_max_uses": number,"p_plans": (string)[],"p_razorpay_offer_id"?: string,"p_valid_until": string,"p_value": number }; Returns: string
+                           },
+"platform_save_note":
+{ Args: { "p_body": string,"p_id": string }; Returns: undefined
+                           },
+"platform_save_plan":
+{ Args: { "p_audience": string,"p_branch_limit": number,"p_code": string,"p_features": (string)[],"p_monthly_price_paise": number,"p_name": string,"p_razorpay_plan_monthly"?: string,"p_razorpay_plan_yearly"?: string,"p_show_on_website": boolean,"p_staff_limit": number,"p_storage_gb": number,"p_student_limit": number,"p_yearly_price_paise": number }; Returns: string
+                           },
+"platform_save_staff":
+{ Args: { "p_active": boolean,"p_name": string,"p_role": string,"p_user": string }; Returns: undefined
+                           },
+"platform_schedule_delete":
+{ Args: { "p_confirm": string,"p_id": string }; Returns: string
+                           },
+"platform_set_coupon_live":
+{ Args: { "p_id": string,"p_live": boolean }; Returns: undefined
+                           },
+"platform_set_paused":
+{ Args: { "p_id": string,"p_paused": boolean }; Returns: string
+                           },
+"platform_set_ticket":
+{ Args: { "p_id": string,"p_priority"?: string,"p_status": string }; Returns: undefined
+                           },
+"platform_start_support":
+{ Args: { "p_centre": string,"p_minutes": number,"p_reason": string }; Returns: Json
+                           },
+"platform_support_view":
+{ Args: { "p_session": string }; Returns: Json
+                           },
+"platform_team":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "created_at": string,"email": string,"full_name": string,"is_active": boolean,"last_sign_in_at": string,"role": string,"user_id": string
+            }[]
+                           },
+"platform_ticket":
+{ Args: { "p_id": string }; Returns: Json
+                           },
+"platform_tickets":
+{ Args: { "p_status"?: string }; Returns: {
+              "centre_id": string,"centre_name": string,"created_at": string,"id": string,"priority": string,"status": string,"subject": string,"updated_at": string,"waiting_since": string
+            }[]
+                           },
 "problem_list":
 { Args: { "p_status"?: string }; Returns: {
               "app_version": string,"branch_name": string,"created_at": string,"id": string,"message": string,"platform": string,"reporter_name": string,"reporter_username": string,"resolved_at": string,"role": string,"screen": string,"status": string
@@ -3888,6 +4984,11 @@ isOneToOne: true
 "promotion_candidates":
 { Args: { "p_batch": string,"p_to_year": string }; Returns: {
               "admission_no": string,"full_name": string,"next_batch_id": string,"outstanding_paise": number,"same_batch_id": string,"student_id": string
+            }[]
+                           },
+"public_plans":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "audience": string,"branch_limit": number,"code": string,"features": (string)[],"is_custom": boolean,"monthly_price_paise": number,"name": string,"sort": number,"staff_limit": number,"storage_gb": number,"student_limit": number,"yearly_price_paise": number
             }[]
                            },
 "publish_announcement":
@@ -3921,8 +5022,14 @@ isOneToOne: true
               "attempted": number,"author_name": string,"can_edit": boolean,"closes_at": string,"created_at": string,"id": string,"instructions": string,"my_marks": number,"my_submitted_at": string,"published_at": string,"questions": number,"status": string,"students": number,"title": string,"to_mark": number,"total_marks": number
             }[]
                            },
+"raise_ticket":
+{ Args: { "p_body": string,"p_subject": string }; Returns: string
+                           },
 "receipt_for_pdf":
 { Args: { "p_receipt": string }; Returns: Json
+                           },
+"record_billing_payment":
+{ Args: { "p_centre": string,"p_cycle": string,"p_paid_via": string,"p_payment_id": string,"p_period_end": string,"p_period_start": string,"p_plan": string,"p_razorpay_invoice"?: string,"p_total_paise": number }; Returns: string
                            },
 "record_payment":
 { Args: { "p_amount": number,"p_key"?: string,"p_mode": string,"p_paid_on"?: string,"p_plan": string,"p_reference"?: string }; Returns: {
@@ -3970,6 +5077,9 @@ isOneToOne: true
 "reply_doubt":
 { Args: { "p_body": string,"p_doubt": string,"p_file"?: string }; Returns: string
                            },
+"reply_my_ticket":
+{ Args: { "p_body": string,"p_ticket": string }; Returns: undefined
+                           },
 "report_attendance":
 { Args: { "p_branch": string,"p_from": string,"p_to": string }; Returns: {
               "absent": number,"admission_no": string,"batch_name": string,"branch_name": string,"full_name": string,"late": number,"lectures": number,"on_leave": number,"percent": number,"present": number
@@ -4012,8 +5122,14 @@ isOneToOne: true
 "report_year":
 { Args: { "p_year": string }; Returns: string
                            },
+"request_child_leave":
+{ Args: { "p_from": string,"p_reason": string,"p_student": string,"p_to": string }; Returns: string
+                           },
 "request_leave":
 { Args: { "p_from": string,"p_reason": string,"p_to": string }; Returns: string
+                           },
+"request_lecture_change":
+{ Args: { "p_ends_at"?: string,"p_kind": string,"p_lecture": string,"p_reason": string,"p_room"?: string,"p_starts_at"?: string }; Returns: string
                            },
 "request_teacher_leave":
 { Args: { "p_from": string,"p_reason": string,"p_to": string }; Returns: string
@@ -4022,6 +5138,9 @@ isOneToOne: true
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "require_enquiries":
+{ Args: { "p_branch": string }; Returns: undefined
+                           },
+"require_fees_adjust":
 { Args: { "p_branch": string }; Returns: undefined
                            },
 "require_password_change":
@@ -4039,6 +5158,9 @@ isOneToOne: true
 "reserve_reset":
 { Args: { "p_centre": string,"p_limit": number,"p_username": string }; Returns: boolean
                            },
+"reserve_signup":
+{ Args: { "p_email": string }; Returns: boolean
+                           },
 "resolve_problem":
 { Args: { "p_id": string,"p_resolved": boolean }; Returns: undefined
                            },
@@ -4051,6 +5173,9 @@ isOneToOne: true
 "reverse_payment":
 { Args: { "p_payment": string,"p_reason": string }; Returns: string
                            },
+"revoke_support_access":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
 "save_announcement":
 { Args: { "p_action": string,"p_batch": string,"p_body": string,"p_branch": string,"p_class": string,"p_file": string,"p_id": string,"p_publish_at": string,"p_role": string,"p_title": string }; Returns: string
                            },
@@ -4059,6 +5184,15 @@ isOneToOne: true
                            },
 "save_attendance":
 { Args: { "p_absent"?: (string)[],"p_late"?: (string)[],"p_lecture": string }; Returns: number
+                           },
+"save_billing_details":
+{ Args: { "p_address": string,"p_gstin": string,"p_name": string,"p_state": string }; Returns: undefined
+                           },
+"save_centre_brand":
+{ Args: { "p_code": string,"p_colour": string }; Returns: undefined
+                           },
+"save_centre_profile":
+{ Args: { "p_city"?: string,"p_gstin"?: string,"p_kind": string,"p_name": string }; Returns: undefined
                            },
 "save_class_note":
 { Args: { "p_body": string,"p_file": string,"p_lecture": string }; Returns: string
@@ -4083,6 +5217,15 @@ isOneToOne: true
                            },
 "save_note":
 { Args: { "p_batch": string,"p_description": string,"p_file": string,"p_id": string,"p_subject": string,"p_title": string }; Returns: string
+                           },
+"save_onboarding_academics":
+{ Args: { "p_board": string,"p_classes": (string)[],"p_mediums": (string)[] }; Returns: undefined
+                           },
+"save_onboarding_batch":
+{ Args: { "p_class": string,"p_days": (number)[],"p_ends": string,"p_name": string,"p_room"?: string,"p_starts": string }; Returns: string
+                           },
+"save_onboarding_branches":
+{ Args: { "p_branches": Json }; Returns: undefined
                            },
 "save_quiz":
 { Args: { "p_batch": string,"p_closes_at": string,"p_id": string,"p_instructions": string,"p_questions": Json,"p_subject": string,"p_title": string }; Returns: string
@@ -4114,11 +5257,17 @@ isOneToOne: true
 "set_branch_logo":
 { Args: { "p_branch": string,"p_file": string }; Returns: undefined
                            },
+"set_centre_policies":
+{ Args: { "p_policies": Json }; Returns: Json
+                           },
 "set_current_year":
 { Args: { "p_year_id": string }; Returns: undefined
                            },
 "set_my_avatar":
 { Args: { "p_file": string }; Returns: undefined
+                           },
+"set_my_teaching":
+{ Args: { "p_subjects": (string)[] }; Returns: Json
                            },
 "set_org_logo":
 { Args: { "p_file": string }; Returns: undefined
@@ -4132,6 +5281,9 @@ isOneToOne: true
 "set_person_info":
 { Args: { "p_address"?: string,"p_date_of_birth"?: string,"p_user": string }; Returns: undefined
                            },
+"set_staff_levels":
+{ Args: { "p_levels": Json,"p_user": string }; Returns: undefined
+                           },
 "set_substitute":
 { Args: { "p_lecture": string,"p_teacher": string }; Returns: undefined
                            },
@@ -4141,11 +5293,29 @@ isOneToOne: true
 "settle_assignment":
 { Args: { "p_assignment": string }; Returns: number
                            },
+"signup_email_state":
+{ Args: { "p_email": string }; Returns: string
+                           },
+"skip_onboarding":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "snapshot_month":
 { Args: { "p_month": string }; Returns: number
                            },
 "snapshot_stats":
 { Args: Record<PropertyKey, never>; Returns: number
+                           },
+"staff_legacy_covers":
+{ Args: { "p_switch": string }; Returns: (string)[]
+                           },
+"staff_legacy_switch_on":
+{ Args: { "p_switch": string,"p_user": string }; Returns: boolean
+                           },
+"staff_level":
+{ Args: { "p_permission": string,"p_user"?: string }; Returns: number
+                           },
+"staff_levels":
+{ Args: { "p_user"?: string }; Returns: Json
                            },
 "stat_attendance":
 { Args: { "p_branch": string,"p_from": string,"p_to": string }; Returns: number
@@ -4181,16 +5351,30 @@ isOneToOne: true
 "student_fees":
 { Args: { "p_student": string,"p_year"?: string }; Returns: Json
                            },
+"student_parents":
+{ Args: { "p_student": string }; Returns: {
+              "children": number,"contact_email": string,"contact_phone": string,"full_name": string,"is_active": boolean,"must_change_password": boolean,"parent_id": string,"relation": string,"username": string
+            }[]
+                           },
 "submit_assignment":
 { Args: { "p_assignment": string,"p_files": (string)[],"p_note": string }; Returns: string
                            },
 "submit_quiz":
 { Args: { "p_answers": Json,"p_quiz": string }; Returns: string
                            },
+"submit_site_lead":
+{ Args: { "p_best_time"?: string,"p_centre_kind"?: string,"p_centre_name"?: string,"p_email"?: string,"p_kind": string,"p_message"?: string,"p_name": string,"p_phone"?: string,"p_size"?: string,"p_topic"?: string,"p_website"?: string }; Returns: undefined
+                           },
 "substitute_options":
 { Args: { "p_lecture": string }; Returns: {
               "busy": boolean,"full_name": string,"on_leave": boolean,"teacher_id": string,"teaches_subject": boolean
             }[]
+                           },
+"suggest_centre_code":
+{ Args: { "p_name": string }; Returns: string
+                           },
+"support_access_status":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "teacher_in_my_branches":
 { Args: { "p_teacher": string }; Returns: boolean
@@ -4249,16 +5433,28 @@ isOneToOne: true
 "undo_turn_in":
 { Args: { "p_assignment": string }; Returns: Json
                            },
+"unlink_parent":
+{ Args: { "p_parent": string,"p_student": string }; Returns: undefined
+                           },
 "update_person_details":
 { Args: { "p_contact_email"?: string,"p_contact_phone"?: string,"p_full_name": string,"p_user": string }; Returns: undefined
                            },
 "username_available":
 { Args: { "p_username": string }; Returns: boolean
                            },
+"usernames_taken":
+{ Args: { "p_names": (string)[] }; Returns: (string)[]
+                           },
 "waive_fine":
 { Args: { "p_fine": string,"p_reason": string }; Returns: string
                            },
+"withdraw_child_leave":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
 "withdraw_leave":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"withdraw_lecture_change":
 { Args: { "p_id": string }; Returns: undefined
                            },
 "withdraw_teacher_leave":

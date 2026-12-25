@@ -13,11 +13,23 @@ import { useActiveYear } from './useActiveYear';
 const ALL = 'all';
 
 /**
- * Staff filters (ui-context.md): the SuperAdmin picks "All branches" or
- * one branch; an Admin sees their branch as a fixed chip. The year
- * picker defaults to the current academic year.
+ * Staff filters (ui-context.md): the Centre head picks "All branches" or
+ * one branch; Office staff see their branch as a fixed chip. The year
+ * picker defaults to the current academic year. Canvas .fchip chips:
+ * 36 high on wide screens, 32 with 13 px text in the phone top bar
+ * (A-Dashboard, W-A-Dashboard). `only` shows one of the two.
  */
-export function ScopePickers({ role, className }: { role: Role; className?: string }) {
+export function ScopePickers({
+  role,
+  className,
+  size = 'md',
+  only,
+}: {
+  role: Role;
+  className?: string;
+  size?: 'sm' | 'md';
+  only?: 'branch' | 'year';
+}) {
   const { t } = useTranslation();
   const branches = useBranches();
   const { branchId, setBranch, setYear } = useScope();
@@ -25,8 +37,10 @@ export function ScopePickers({ role, className }: { role: Role; className?: stri
 
   return (
     <View className={cn('flex-row items-center gap-2', className)}>
-      {role === 'super_admin' ? (
+      {only === 'year' ? null : role === 'super_admin' ? (
         <Select
+          icon={Building2}
+          size={size}
           label={t('shell.branch')}
           value={branchId ?? ALL}
           onChange={(value) => setBranch(value === ALL ? null : value)}
@@ -39,16 +53,25 @@ export function ScopePickers({ role, className }: { role: Role; className?: stri
       ) : branches.data?.[0] ? (
         <View
           accessibilityLabel={`${t('shell.branch')}: ${branches.data[0].name}`}
-          className="min-h-10 shrink flex-row items-center gap-2 rounded-md bg-subtle px-3"
+          className={cn(
+            'shrink flex-row items-center gap-1.5 rounded-full border border-strong bg-surface',
+            size === 'sm' ? 'min-h-8 px-2.5' : 'min-h-9 px-3.5',
+          )}
         >
           <Icon icon={Building2} size={16} tone="secondary" />
-          <Text variant="small" numberOfLines={1} className="shrink font-semibold">
+          <Text
+            variant={size === 'sm' ? 'small' : 'label'}
+            tone="secondary"
+            numberOfLines={1}
+            className="shrink font-semibold"
+          >
             {branches.data[0].name}
           </Text>
         </View>
       ) : null}
-      {year ? (
+      {year && only !== 'branch' ? (
         <Select
+          size={size}
           label={t('shell.year')}
           value={year.id}
           onChange={setYear}

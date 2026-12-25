@@ -73,8 +73,8 @@ Exams (staff: Admins of the branch, Academics switch to manage; teachers: the ba
 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
-  - [app/staff/exams.tsx](../../app/staff/exams.tsx) lines [4](../../app/staff/exams.tsx#L4)
-  - [app/teacher/exams.tsx](../../app/teacher/exams.tsx) lines [4](../../app/teacher/exams.tsx#L4)
+  - [app/staff/exams.tsx](../../app/staff/exams.tsx) lines [7](../../app/staff/exams.tsx#L7)
+  - [app/teacher/exams.tsx](../../app/teacher/exams.tsx) lines [7](../../app/teacher/exams.tsx#L7)
 
 #### `ExamEditor` — component · [line 260](../../src/features/exams/ExamsScreen.tsx#L260)
 
@@ -222,8 +222,10 @@ Own results (studentId null) or, for staff, a student's.
 | `enabled` | `boolean` | no | default `true` |
 
 - **Returns:** `UseQueryResult<api.ExamResult[], Error>`
-- **Used in** 1 file, 1 place:
+- **Used in** 3 files, 4 places:
   - [src/features/exams/MyExamsScreen.tsx](../../src/features/exams/MyExamsScreen.tsx) lines [39](../../src/features/exams/MyExamsScreen.tsx#L39)
+  - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [69](../../src/features/parent/ParentHomeScreen.tsx#L69)
+  - [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) lines [207](../../src/features/parent/ParentProgressScreen.tsx#L207), [310](../../src/features/parent/ParentProgressScreen.tsx#L310)
 
 #### `useReportCards` — hook · [line 59](../../src/features/exams/queries.ts#L59)
 

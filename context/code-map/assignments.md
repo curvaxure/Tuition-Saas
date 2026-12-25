@@ -193,7 +193,8 @@ Set or change an assignment.
 | Prop | Type | Required | Notes |
 |---|---|---|---|
 | `target` | `Target` | yes |  |
-| `row` | `Pick<AssignmentRow, "id" \| "title" \| "instructions" \| "maxMarks" \| "fileSize" \| "fileId" \| "closesAt" \| "dueAt" \| "fileName"> \| null` | yes | Null sets a new one. |
+| `row` | `Pick<AssignmentRow, "id" \| "title" \| "instructions" \| "maxMarks" \| "fileName" \| "fileId" \| "fileSize" \| "closesAt" \| "dueAt"> \| null` | yes | Null sets a new one. |
+| `row` | `Pick<AssignmentRow, "title" \| "id" \| "instructions" \| "maxMarks" \| "fileSize" \| "fileId" \| "closesAt" \| "dueAt" \| "fileName"> \| null` | yes | Null sets a new one. |
 | `onDone` | `() => void` | yes |  |
 
 - **Returns:** `JSX.Element`
@@ -494,5 +495,5 @@ Teacher's Today: answers waiting for a grade, per assignment. Hidden when none.
 - **Parameters:** none
 - **Returns:** `JSX.Element \| null`
 - **Used in** 1 file, 1 place:
-  - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [122](../../src/features/attendance/TeacherTodayScreen.tsx#L122)
+  - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [124](../../src/features/attendance/TeacherTodayScreen.tsx#L124)
 

@@ -11,15 +11,18 @@ export interface StatusLabelProps {
   label?: string;
 }
 
-/** Style B: icon + coloured word, no background. The only way to show a status. */
+/**
+ * Style B: icon + coloured word, no background. The only way to show a
+ * status. Canvas .st: 16 px icon, 6 gap, 14/18 semibold word.
+ */
 export function StatusLabel({ status, label }: StatusLabelProps) {
   const { t } = useTranslation();
   const { tone, icon } = STATUS_STYLES[status];
   const word = label ?? t(`status.${status}`);
   return (
-    <View accessible accessibilityLabel={word} className="flex-row items-center gap-1">
+    <View accessible accessibilityLabel={word} className="flex-row items-center gap-1.5">
       <Icon icon={icon} size={16} tone={tone} />
-      <Text variant="small" tone={tone} className="font-semibold" numberOfLines={1}>
+      <Text variant="label" tone={tone} numberOfLines={1}>
         {word}
       </Text>
     </View>

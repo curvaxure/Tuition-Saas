@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Bell, CalendarCheck, FileText, Plus, Wallet } from 'lucide-react-native';
+import { Bell, CalendarCheck, Check, FileText, Megaphone, Plus, Wallet } from 'lucide-react-native';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -11,9 +11,12 @@ import {
   EmptyState,
   ErrorState,
   IconButton,
+  IconTile,
   ListItem,
   PasswordField,
+  Segmented,
   Skeleton,
+  SkeletonList,
   STATUS_STYLES,
   StatusLabel,
   Text,
@@ -35,6 +38,12 @@ export function TextSection() {
       </Text>
       <Text variant="title">{t('sampleTitle')}</Text>
       <Text variant="heading">{t('sampleHeading')}</Text>
+      <Text variant="eyebrow" tone="muted">
+        {t('sampleCaption')}
+      </Text>
+      <Text variant="label" tone="secondary">
+        {t('sampleSmall')}
+      </Text>
       <Text>{t('sampleBody')}</Text>
       <Text variant="bodyStrong">{t('sampleBody')}</Text>
       <Text variant="small" tone="muted">
@@ -58,6 +67,13 @@ export function ButtonSection() {
         <Button label={t('cancel')} variant="outline" onPress={noop} />
         <Button label={t('addNote')} variant="ghost" icon={Plus} onPress={noop} />
         <Button label={t('remove')} variant="danger" onPress={noop} />
+        <Button label={t('markAttendance')} variant="secondary" size="sm" onPress={noop} />
+        <Button label={t('saving')} variant="ink" icon={Check} onPress={noop} />
+      </View>
+      <View className="flex-row flex-wrap gap-2">
+        {(['y', 'b', 'p', 'g', 'r', 'a', 'n'] as const).map((tone) => (
+          <IconTile key={tone} icon={Megaphone} tone={tone} />
+        ))}
       </View>
       <View className="flex-row flex-wrap gap-2">
         <Button label={t('saving')} loading onPress={noop} />
@@ -178,6 +194,24 @@ export function LoadingSection() {
         <Skeleton />
         <Skeleton className="w-3/4" />
       </Card>
+      <SkeletonList />
+      <SegmentedSample />
     </GallerySection>
+  );
+}
+
+function SegmentedSample() {
+  const { t } = useTranslation(undefined, { keyPrefix: 'dev' });
+  const [value, setValue] = useState<'a' | 'b'>('a');
+  return (
+    <Segmented
+      label={t('loading')}
+      options={[
+        { value: 'a', label: t('cancel') },
+        { value: 'b', label: t('saving') },
+      ]}
+      value={value}
+      onChange={setValue}
+    />
   );
 }

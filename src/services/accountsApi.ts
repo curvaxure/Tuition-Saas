@@ -7,24 +7,6 @@ import type { AdminPermission } from './api';
 import { invokeFunction as invoke } from './functions';
 import { supabase } from './supabaseClient';
 
-/**
- * Starting points for an Admin's switches (ui-context.md "Create admin");
- * the SuperAdmin fine-tunes them after picking one.
- */
-export const PERMISSION_PRESETS = {
-  branchManager: [
-    'fees',
-    'teacher_pay',
-    'accounts',
-    'academics',
-    'enquiries',
-    'reports',
-    'announcements',
-  ],
-  frontDesk: ['enquiries', 'accounts', 'announcements'],
-  academicCoordinator: ['academics', 'reports'],
-} as const satisfies Record<string, readonly AdminPermission[]>;
-
 export type PayModel = 'fixed_monthly' | 'per_lecture' | 'per_hour';
 
 type StaffContact = {
@@ -196,21 +178,6 @@ export async function listAdmins(): Promise<AdminAccount[]> {
   }));
 }
 
-/** SuperAdmin: sets an Admin's switches to exactly this list (one transaction). */
-export async function setAdminPermissions(
-  userId: string,
-  current: readonly AdminPermission[],
-  next: readonly AdminPermission[],
-): Promise<void> {
-  const same = current.length === next.length && current.every((p) => next.includes(p));
-  if (same) return;
-  const { error } = await supabase.rpc('set_admin_permissions', {
-    p_user: userId,
-    p_permissions: [...next],
-  });
-  if (error) throw toAppError(error);
-}
-
 export interface TeacherAccount {
   id: string;
   username: string;
@@ -227,6 +194,8 @@ export interface TeacherAccount {
   branchIds: string[];
   /** Subjects in those branches. */
   subjects: TeacherSubject[];
+  /** SaaS M5: a Centre head who also teaches (picked in lessons, not edited on Teachers). */
+  isCentreHead: boolean;
 }
 
 /** Teachers who work in the branch, by name. Anonymised people are left out. */
@@ -234,9 +203,10 @@ export async function listTeachers(branchId: string): Promise<TeacherAccount[]> 
   const people = await supabase
     .from('profiles')
     .select(
-      'id, username, full_name, contact_email, contact_phone, date_of_birth, address, is_active, deleted_at, staff_branches!inner(branch_id)',
+      'id, role, username, full_name, contact_email, contact_phone, date_of_birth, address, is_active, deleted_at, staff_branches!inner(branch_id)',
     )
-    .eq('role', 'teacher')
+    // A Centre head only has branch rows once they add their own teaching subjects.
+    .in('role', ['teacher', 'super_admin'])
     .eq('staff_branches.branch_id', branchId)
     .is('anonymised_at', null)
     .order('full_name');
@@ -272,6 +242,7 @@ export async function listTeachers(branchId: string): Promise<TeacherAccount[]> 
     subjects: subjects.data
       .filter((s) => s.teacher_id === row.id)
       .map((s) => ({ id: s.subject_id, branchId: s.branch_id })),
+    isCentreHead: row.role === 'super_admin',
   }));
 }
 

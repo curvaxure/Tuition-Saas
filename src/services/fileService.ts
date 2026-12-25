@@ -9,7 +9,7 @@ import { invokeFunction } from './functions';
 
 /** Where a file belongs; each later unit adds its own. */
 export type FileArea =
-  'logo' | 'org_logo' | 'content' | 'submission' | 'announcement' | 'doubt' | 'avatar';
+  'logo' | 'org_logo' | 'content' | 'submission' | 'announcement' | 'doubt' | 'avatar' | 'chat';
 
 export interface LocalFile {
   /** file://, content://, blob: or data: URI from a picker. */

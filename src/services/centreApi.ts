@@ -38,6 +38,8 @@ export type CreateCentreInput = {
 };
 
 /** Step 3 of sign up: makes the centre for the signed-in (email-verified) owner. */
-export async function createCentre(input: CreateCentreInput): Promise<{ centre_id: string }> {
+export async function createCentre(
+  input: CreateCentreInput,
+): Promise<{ centre_id: string; code: string }> {
   return invokeFunction<{ centre_id: string; code: string }>('create-centre', input);
 }

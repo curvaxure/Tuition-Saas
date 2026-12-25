@@ -122,13 +122,29 @@ Migration `20261224000200_centre_signup.sql`, tests `58_centre_signup`:
   radii (lg 12, xl 14, card 18, sheet 24), hero/display type, Inter 800,
   field and button specs added. DONE. Reference: design/canvas/shared.css.
 Then in parallel (one agent each, own branch, merged into feat/saas-build):
-- M1 Website, sign up, onboarding wizard, bulk student import.
+- M1 Website, sign up, onboarding wizard, bulk student import. BUILT
+  2026-12-24 on feat/saas-website-onboarding (spec
+  `context/specs/M1-website-onboarding.md`; migrations
+  `20261224140100_m1_onboarding.sql`, `20261224140200_m1_student_import.sql`;
+  Edge Functions `signup-start`, `import-students`). Waiting to merge.
 - M2 Plans and billing (Razorpay), plan limits/states, platform console
-  (centres, plans, coupons, revenue, tickets, team, support access log).
+  (centres, plans, coupons, revenue, tickets, team, support access log). BUILT on
+  `feat/saas-billing-console` (2026-12-24): migrations 2026122412xxxx,
+  pgTAP 60-62, `/platform` console, Plan and billing screens. Owns the
+  support data layer (grants, sessions, tickets) used by M5.
 - M3 Parent role, parent/child switch with PIN.
+- M4 Chat. Built on `feat/saas-chat` (spec `context/specs/M4-chat.md`,
+  migration `20261224150100_chat.sql`), waiting to be merged.
+- M3 Parent role, parent/child switch with PIN. BUILT on
+  `feat/saas-parent`, waiting for merge (spec `M3-parent.md`).
 - M4 Chat.
 - M5 Centre policies (12), office staff presets grid, support access
-  grant, close centre / export / delete account.
+  grant, close centre / export / delete account. BUILT on
+  `feat/saas-policies` (2026-12-25): migrations 2026122413xxxx, pgTAP
+  65-68, Centre policies, Office staff levels, Support access and
+  Contact support (on M2's data layer), Close centre, Delete my account,
+  Choose centre and the Centre head's Teacher view. Spec
+  `M5-policies-permissions.md`.
 - M6 Pixel match of student, teacher, staff screens to the canvas.
 - Missing pages list (from review): parent pages, policies screen, staff
   presets, support access, platform team, choose centre / solo tutor
@@ -147,3 +163,25 @@ Then in parallel (one agent each, own branch, merged into feat/saas-build):
 - Parallel agents each use their own database cloned from `agent_tmpl`
   (see `context/agent-guide.md`).
 - `npm run check` (typecheck, lint, format, Jest 413 tests, web export).
+
+## Hosted database (wyjnxxubeamuoybmcgmf)
+
+Applied through the Supabase connector by the lead thread only. Comments
+and blank lines are stripped before sending (same schema; checked against
+a local reset). Hosted history so far (2026-12-24):
+
+- One per file: `default_privileges` through `username_formats` (the
+  first 11 files) and `person_info`.
+- Grouped (Supabase asks the owner to confirm drops, so files were sent in
+  groups to cut the prompts): `batch01_gates_to_notifications` to
+  `batch08_report_card_to_due_work` = every file from
+  `20261209001100_gates` to `20261214003100_my_due_work`.
+- Still to load: `20261215000100_branch_transfers`,
+  `20261215000200_data_requests`, `20261224000100_tenancy`,
+  `20261224000200_centre_signup`, `20261224000300_tenant_helper`,
+  `20261224000400_api_role_table_rights`, then each merged module. Most of
+  these drop and re-add a constraint or policy, which raises Supabase's
+  confirmation prompt, so they wait for a time the owner can answer.
+- Local `supabase db push` would see different version numbers for the
+  grouped files; repair with `supabase migration repair` from a machine
+  that can reach the database, or keep applying through the connector.

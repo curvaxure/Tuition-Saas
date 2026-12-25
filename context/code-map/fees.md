@@ -485,10 +485,12 @@ A student's fees for the current year (or yearId); null when there is no plan ye
 | `enabled` | `boolean` | no | default `true` |
 
 - **Returns:** `UseQueryResult<feesApi.StudentFees \| null, Error>`
-- **Used in** 3 files, 3 places:
+- **Used in** 5 files, 5 places:
   - [src/features/fees/MyFeesScreen.tsx](../../src/features/fees/MyFeesScreen.tsx) lines [26](../../src/features/fees/MyFeesScreen.tsx#L26)
   - [src/features/fees/PaymentForm.tsx](../../src/features/fees/PaymentForm.tsx) lines [42](../../src/features/fees/PaymentForm.tsx#L42)
   - [src/features/fees/StudentFeesCard.tsx](../../src/features/fees/StudentFeesCard.tsx) lines [49](../../src/features/fees/StudentFeesCard.tsx#L49)
+  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [37](../../src/features/parent/ParentFeesScreen.tsx#L37)
+  - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [68](../../src/features/parent/ParentHomeScreen.tsx#L68)
 
 #### `usePlanYear` — hook · [line 42](../../src/features/fees/queries.ts#L42)
 
@@ -827,9 +829,10 @@ An installment's status. Staff see "Overdue" in amber; students never do (ui-con
 | `forStudent` | `boolean \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 2 files, 2 places:
+- **Used in** 3 files, 3 places:
   - [src/features/fees/MyFeesScreen.tsx](../../src/features/fees/MyFeesScreen.tsx) lines [120](../../src/features/fees/MyFeesScreen.tsx#L120)
   - [src/features/fees/StudentFeesCard.tsx](../../src/features/fees/StudentFeesCard.tsx) lines [159](../../src/features/fees/StudentFeesCard.tsx#L159)
+  - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [123](../../src/features/parent/ParentFeesScreen.tsx#L123)
 
 ### src/features/fees/StudentFeesCard.tsx
 
@@ -872,7 +875,7 @@ The student's fees on their profile (Fees switch, or SuperAdmin): set up the yea
 
 - **Returns:** `JSX.Element \| null`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [61](../../src/features/accounts/StudentProfileScreen.tsx#L61)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [69](../../src/features/accounts/StudentProfileScreen.tsx#L69)
 
 #### `PlanFields` — component · [line 309](../../src/features/fees/StudentFeesCard.tsx#L309)
 

@@ -29,6 +29,18 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ id: 'l1' }),
 }));
 jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
+jest.mock('@/services/policiesApi', () => ({
+  ...jest.requireActual('@/services/policiesApi'),
+  // The rules these tests were written for: teachers mark their own
+  // lectures for 48 hours and change their own lectures.
+  getCentrePolicies: () =>
+    Promise.resolve({
+      ...jest.requireActual('@/services/policiesApi').POLICY_DEFAULTS,
+      attendance_marking: 'teacher_window',
+      attendance_window_hours: 48,
+      teacher_lecture_changes: 'allowed',
+    }),
+}));
 jest.mock('@/services/timetableApi', () => ({ getLecture: (id: string) => mockGetLecture(id) }));
 jest.mock('@/services/attendanceApi', () => ({
   getSheet: (id: string) => mockGetSheet(id),
@@ -37,7 +49,9 @@ jest.mock('@/services/attendanceApi', () => ({
 }));
 jest.mock('@/lib/useFeature', () => ({ useFeature: () => true }));
 jest.mock('@/features/auth/SessionProvider', () => ({
-  useSession: () => ({ state: { status: 'signedIn', user: { userId: 't1' } } }),
+  useSession: () => ({
+    state: { status: 'signedIn', user: { userId: 't1', profile: { role: 'teacher' } } },
+  }),
 }));
 
 const HOUR = 60 * 60 * 1000;

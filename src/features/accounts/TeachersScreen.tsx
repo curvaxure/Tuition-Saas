@@ -84,6 +84,8 @@ export function TeachersScreen() {
   const { branchId, branches, isSuperAdmin } = useWorkingBranch();
   const rights = useAccountRights();
   const teachers = useTeachers(branchId);
+  // A Centre head who teaches is chosen in lessons but managed on their own profile.
+  const staffTeachers = (teachers.data ?? []).filter((teacher) => !teacher.isCentreHead);
   const [editing, setEditing] = useState<Editing>(null);
   const [created, setCreated] = useState<{ name: string; account: CreatedAccount } | null>(null);
   const branchSubjects = useSubjects(branchId ? [branchId] : []);
@@ -113,7 +115,7 @@ export function TeachersScreen() {
       : '';
 
   const subjectOptions = (branchSubjects.data ?? []).filter((s) => s.branchId === branch.id);
-  const all = teachers.data ?? [];
+  const all = staffTeachers;
   const shown = all.filter(
     (teacher) =>
       (status === 'all' || teacher.status === status) &&
@@ -177,7 +179,7 @@ export function TeachersScreen() {
         ) : editing === 'existing' ? (
           <ExistingTeacherEditor
             branch={branch}
-            listed={teachers.data ?? []}
+            listed={staffTeachers}
             onDone={() => setEditing(null)}
           />
         ) : editing ? (

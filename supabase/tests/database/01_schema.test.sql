@@ -53,8 +53,8 @@ select throws_ok(
 
 select throws_ok(
   $$ insert into public.profiles (id, role, username, full_name)
-     values ('10000000-0000-4000-8000-000000000001', 'parent', 'x-parent', 'X') $$,
-  '23514', null, 'role must be one of the four roles'
+     values ('10000000-0000-4000-8000-000000000001', 'guardian', 'x-parent', 'X') $$,
+  '23514', null, 'role must be one of the five roles'
 );
 
 select throws_ok(

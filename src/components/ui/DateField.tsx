@@ -60,8 +60,8 @@ export function DateField({
   const current = hasValue ? value : startDate(min, max);
 
   return (
-    <View className={cn('gap-1', className)}>
-      <Text variant="small" tone="secondary" className="font-semibold">
+    <View className={cn('gap-1.5', className)}>
+      <Text variant="label" tone="secondary">
         {label}
       </Text>
       <View ref={ref} collapsable={false}>
@@ -76,16 +76,18 @@ export function DateField({
             measure();
             setOpen(true);
           }}
+          // Canvas .input: 52 high, radius 14, 1.5 px border; ink while open.
+          style={{ borderWidth: 1.5 }}
           className={cn(
-            'min-h-12 flex-row items-center gap-2 rounded-md border bg-surface px-3',
-            error ? 'border-error' : open ? 'border-focus' : 'border-strong',
+            'min-h-13 flex-row items-center gap-2 rounded-xl bg-surface px-3.5',
+            error ? 'border-error' : open ? 'border-ink' : 'border-strong',
             disabled && 'bg-subtle opacity-50',
           )}
         >
           <Text className="flex-1" tone={hasValue ? 'primary' : 'muted'}>
             {shown}
           </Text>
-          <Icon icon={CalendarDays} tone="secondary" />
+          <Icon icon={CalendarDays} tone="muted" />
         </Pressable>
       </View>
       <Popover

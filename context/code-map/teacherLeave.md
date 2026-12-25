@@ -210,5 +210,5 @@ Teacher: their leave. Ask for days off (the lectures it covers show before sendi
 - **Parameters:** none
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [app/teacher/leave.tsx](../../app/teacher/leave.tsx) lines [4](../../app/teacher/leave.tsx#L4)
+  - [app/teacher/leave.tsx](../../app/teacher/leave.tsx) lines [7](../../app/teacher/leave.tsx#L7)
 

@@ -39,6 +39,13 @@ insert into public.academic_years (label, starts_on, ends_on)
   values ('2089-90', '2089-06-01', '2090-05-31');
 -- end fixtures
 
+-- These tests pin the rules from before centre policies (SaaS M5b):
+-- teachers mark their own lectures for 48 hours, change their own
+-- lectures, students ask for absence, classmates' doubts show names.
+insert into public.centre_policies (attendance_marking, attendance_window_hours, student_self_absence,
+                                    teacher_lecture_changes, doubts_without_names)
+values ('teacher_window', 48, 'approval', 'allowed', 'off');
+
 -- Unit 07 fixtures: Admin A also has the Academics switch (Admin B has no
 -- switches); a past year; setup rows in both branches.
 insert into public.admin_permissions (user_id, permission) values

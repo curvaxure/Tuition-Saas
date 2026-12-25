@@ -5,6 +5,7 @@ import { Pressable, View } from 'react-native';
 import { cn } from '@/lib/cn';
 
 import { Icon } from './Icon';
+import { IconTile, type IconTileTone } from './IconTile';
 import { Text } from './Text';
 
 export interface ListItemProps {
@@ -13,6 +14,12 @@ export interface ListItemProps {
   /** Lines the subtitle may take before it is cut (default 1). */
   subtitleLines?: number;
   icon?: LucideIcon;
+  /** Shows the icon on a coloured 40 px tile (canvas .row .ico) instead of bare. */
+  iconTone?: IconTileTone;
+  /** Left side content instead of an icon, e.g. an Avatar or a subject badge. */
+  left?: ReactNode;
+  /** Draws the hairline above the row (canvas .row + .row), for rows stacked in a card. */
+  divider?: boolean;
   /** Right side content, e.g. a StatusLabel or Badge. A chevron shows if none and pressable. */
   right?: ReactNode;
   onPress?: () => void;
@@ -23,12 +30,15 @@ export interface ListItemProps {
   className?: string;
 }
 
-/** One row, at least 56 high. */
+/** One row (canvas .row): at least 56 high, 12/16 padding, 12 gap. */
 export function ListItem({
   title,
   subtitle,
   subtitleLines = 1,
   icon,
+  iconTone,
+  left,
+  divider = false,
   right,
   onPress,
   disabled = false,
@@ -45,14 +55,22 @@ export function ListItem({
       disabled={disabled || !onPress}
       onPress={onPress}
       className={cn(
-        'min-h-14 flex-row items-center gap-3 px-4 py-2',
+        'min-h-14 flex-row items-center gap-3 px-4 py-3',
+        divider && 'border-t border-default',
         onPress && 'hover:bg-subtle active:bg-subtle',
         disabled && 'opacity-50',
         className,
       )}
     >
-      {icon ? <Icon icon={icon} size={20} tone="muted" /> : null}
-      <View className="flex-1 gap-1">
+      {left ??
+        (icon ? (
+          iconTone ? (
+            <IconTile icon={icon} tone={iconTone} />
+          ) : (
+            <Icon icon={icon} size={20} tone="muted" />
+          )
+        ) : null)}
+      <View className="min-w-0 flex-1">
         <Text variant="bodyStrong" numberOfLines={1}>
           {title}
         </Text>

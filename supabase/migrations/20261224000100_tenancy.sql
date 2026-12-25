@@ -100,7 +100,19 @@ $$;
 grant app_definer to postgres with set true;
 grant usage on schema public to app_definer;
 grant usage on schema extensions to app_definer;
-grant execute on all functions in schema extensions to app_definer;
+-- Only the extension functions this role may pass on (hosted projects keep
+-- some, such as apply_pg_net_grants, for supabase_admin alone).
+do $$
+declare f regprocedure;
+begin
+  for f in
+    select p.oid::regprocedure from pg_proc p
+    where p.pronamespace = 'extensions'::regnamespace
+      and has_function_privilege(current_user, p.oid, 'EXECUTE WITH GRANT OPTION')
+  loop
+    execute format('grant execute on function %s to app_definer', f);
+  end loop;
+end $$;
 
 -- Definer functions that must keep postgres as owner (they read only the
 -- caller's own rows, or touch auth/net/vault). Not exposed to the API.
