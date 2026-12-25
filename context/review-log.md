@@ -279,3 +279,36 @@ review sessions).
   merges, then a review pass over the merged `feat/saas-build`.
 - Not checked by anyone: the screens by eye on a device or browser (no
   browser in the module or review sessions).
+
+### 2026-12-25 10:40 UTC: full review of merged feat/saas-build (37baa72)
+
+Owner asked for everything to be checked.
+
+- Checks: `npm run check` 96 suites / 540 tests, web export; local
+  `supabase db reset` + pgTAP 68 files / 1,561 tests PASS.
+- Merges: all five signed-off heads are ancestors of the base; no module
+  file missing; no migration, pgTAP or Edge Function file changed after
+  sign-off. Parent Chat tab renders M4's `ChatHome`.
+- Data separation (local DB): all 95 tables with `centre_id` have RLS and
+  the restrictive `centre_isolation` policy; the 7 platform tables
+  (`centres`, `platform_staff`, `plans`, `platform_settings`, `coupons`,
+  `site_leads`, `policy_versions`) have RLS.
+- Commits: curvaxure only, no Claude lines.
+
+Sent to the lead:
+1. Docs stale: `saas-plan.md` Units lists M3/M4 twice and "waiting to be
+   merged"; tracker status still pre-merge.
+2. 27 arbitrary values, mostly in S03 sign-in screens (`SignInScreen`,
+   `BrandHero`, `FindCentreForm`, `TextField`) and three old quiz/exam lines.
+3. Tenancy guard gap: the definer-owner check in `57_tenancy` covers only
+   `public`; 12 M2 definer functions in `internal` are owned by postgres
+   and not in `internal.cross_centre_functions`. No leak found (no usage
+   on `internal` for clients; the public callers that take a centre id
+   call `platform_check` first). Asked: list them, extend the check to
+   `internal`, add a schema-wide assert for RLS + `centre_isolation`.
+4. Screen checks at 360/768/1280, light/dark, on a device: open in every
+   module spec; no session has a browser (headless download blocked here).
+5. Owner hand-over items: Razorpay keys (and later live), prices, R2
+   keys, SMS provider, EAS/push keys, Supabase confirm prompts for the
+   remaining hosted loads (batch10 applied; modules not yet). Closed-centre
+   wipe is logged only (later unit).
