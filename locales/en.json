@@ -4733,5 +4733,30 @@
       "saved": "Your teaching subjects are saved",
       "stopped": "You no longer teach any subject"
     }
+  },
+  "teacherWork": {
+    "noMatch": "Nothing matches",
+    "forClass": "For which class?",
+    "noClasses": "You have no classes to post in yet.",
+    "assignments": {
+      "count_one": "{{count}} assignment",
+      "count_other": "{{count}} assignments",
+      "search": "Search assignments",
+      "none": "No assignments yet",
+      "noneHint": "Try another word, or add a new assignment.",
+      "add": "Add assignment",
+      "pick": "Pick an assignment to open it",
+      "pickHint": "Or add a new one. Every assignment can be opened, changed and deleted."
+    },
+    "quizzes": {
+      "count_one": "{{count}} quiz",
+      "count_other": "{{count}} quizzes",
+      "search": "Search quizzes",
+      "none": "No quizzes yet",
+      "noneHint": "Try another word, or add a new quiz.",
+      "add": "Add quiz",
+      "pick": "Pick a quiz to open it",
+      "pickHint": "Or add a new one. Every quiz can be opened, changed and deleted."
+    }
   }
 }
