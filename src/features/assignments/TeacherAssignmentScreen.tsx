@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { ChevronRight, Pencil, Trash2, X } from 'lucide-react-native';
+import { ChevronRight, Pencil, X } from 'lucide-react-native';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -8,7 +8,6 @@ import { QueryView } from '@/components/editor';
 import { FileViewer } from '@/components/files/FileViewer';
 import {
   Avatar,
-  Button,
   Card,
   EmptyState,
   Icon,
@@ -17,9 +16,16 @@ import {
   StatusLabel,
   Text,
   useToast,
-  type CardTone,
 } from '@/components/ui';
-import { BackRow, PanelCard, TeacherPage, TwoColumns, useWide } from '@/features/teacher/parts';
+import {
+  BackRow,
+  CountTile,
+  DeleteRow,
+  PanelCard,
+  TeacherPage,
+  TwoColumns,
+  useWide,
+} from '@/features/teacher/parts';
 import { cn } from '@/lib/cn';
 import { toAppError } from '@/lib/errors';
 import type { AssignmentDetail, QueueRow } from '@/services/assignmentsApi';
@@ -202,22 +208,26 @@ function Answers({
 
   const stats = (
     <View className="flex-row gap-3 tablet:gap-3.5">
-      <Count
+      <CountTile
         tone={wide ? 'info' : 'default'}
-        value={submitted.length}
+        value={String(submitted.length)}
         label={t('assignments.teacher.turnedIn')}
       />
-      <Count
+      <CountTile
         tone={wide ? 'success' : 'default'}
-        value={graded.length}
+        value={String(graded.length)}
         label={t('assignments.teacher.graded')}
       />
       {wide ? (
-        <Count tone="accentSoft" value={waiting.length} label={t('assignments.teacher.toGrade')} />
+        <CountTile
+          tone="accentSoft"
+          value={String(waiting.length)}
+          label={t('assignments.teacher.toGrade')}
+        />
       ) : null}
-      <Count
+      <CountTile
         tone={wide ? 'subtle' : 'default'}
-        value={missing.length}
+        value={String(missing.length)}
         label={t('assignments.teacher.missing')}
       />
     </View>
@@ -283,26 +293,6 @@ function Answers({
         </>
       )}
     </QueryView>
-  );
-}
-
-/** Canvas count tile (.grid3 .card on phones, tinted .g4 cards on the web). */
-function Count({ value, label, tone }: { value: number; label: string; tone: CardTone }) {
-  return (
-    <Card
-      tone={tone}
-      padded={false}
-      accessible
-      accessibilityLabel={`${label}: ${value}`}
-      className="min-w-0 flex-1 gap-0.5 p-3 tablet:p-4"
-    >
-      <Text variant="title" numeric className="font-bold tablet:text-page">
-        {String(value)}
-      </Text>
-      <Text variant="caption" tone="muted" numberOfLines={1}>
-        {label}
-      </Text>
-    </Card>
   );
 }
 
@@ -382,7 +372,6 @@ function Details({
   const { t } = useTranslation();
   const toast = useToast();
   const remove = useDeleteAssignment();
-  const [asking, setAsking] = useState(false);
   const note = closeNote(assignment, t);
   return (
     <>
@@ -416,44 +405,23 @@ function Details({
             subtitle={t('assignments.teacher.editSub')}
             onPress={onEdit}
           />
-          <ListItem
-            divider
-            icon={Trash2}
-            iconTone="r"
+          <DeleteRow
             title={t('assignments.teacher.deleteTitle')}
-            subtitle={t('assignments.teacher.deleteSub')}
-            onPress={() => setAsking(true)}
+            sub={t('assignments.teacher.deleteSub')}
+            question={t('assignments.deleteConfirm', { title: assignment.title })}
+            keepLabel={t('assignments.teacher.keep')}
+            deleteLabel={t('content.deleteYes')}
+            deleting={remove.isPending}
+            onDelete={() =>
+              remove.mutate(assignment.id, {
+                onSuccess: () => {
+                  toast.show(t('content.deleted'));
+                  onDeleted();
+                },
+                onError: (error) => toast.show(t(toAppError(error).messageKey), 'error'),
+              })
+            }
           />
-          {asking ? (
-            <View accessibilityRole="alert" className="gap-2.5 border-t border-default px-4 py-3">
-              <Text variant="heading">
-                {t('assignments.deleteConfirm', { title: assignment.title })}
-              </Text>
-              <View className="flex-row gap-2.5">
-                <Button
-                  label={t('assignments.teacher.keep')}
-                  variant="outline"
-                  className="flex-1"
-                  onPress={() => setAsking(false)}
-                />
-                <Button
-                  label={t('content.deleteYes')}
-                  variant="destructive"
-                  className="flex-1"
-                  loading={remove.isPending}
-                  onPress={() =>
-                    remove.mutate(assignment.id, {
-                      onSuccess: () => {
-                        toast.show(t('content.deleted'));
-                        onDeleted();
-                      },
-                      onError: (error) => toast.show(t(toAppError(error).messageKey), 'error'),
-                    })
-                  }
-                />
-              </View>
-            </View>
-          ) : null}
         </PanelCard>
       ) : null}
     </>

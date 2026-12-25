@@ -292,7 +292,7 @@ function OptionLine({
   );
 }
 
-function QuestionsPreview({ quiz }: { quiz: QuizDetail }) {
+export function QuestionsPreview({ quiz }: { quiz: QuizDetail }) {
   const { t } = useTranslation();
   if (quiz.questions.length === 0)
     return (
@@ -471,7 +471,7 @@ function AttemptsPanel({ quiz }: { quiz: QuizDetail }) {
   );
 }
 
-function MarkCard({
+export function MarkCard({
   quiz,
   attemptId,
   onClose,
@@ -556,7 +556,7 @@ function MarkForm({
         <View key={answer.questionId} className="gap-2 border-b border-default pb-3">
           <AnswerBlock answer={answer} />
           {quiz.canGrade && answer.kind === 'written' && answer.text ? (
-            <View className="tablet:max-w-[240px]">
+            <View className="tablet:w-64">
               <TextField
                 label={t('quizzes.marksFor', { number: answer.position, max: answer.maxMarks })}
                 value={marks[answer.questionId] ?? ''}

@@ -1,5 +1,5 @@
-import { QuizScreen } from '@/features/quizzes/QuizScreen';
+import { TeacherQuizScreen } from '@/features/quizzes/TeacherQuizScreen';
 
 export default function TeacherClassesQuizRoute() {
-  return <QuizScreen section="teacher" />;
+  return <TeacherQuizScreen />;
 }

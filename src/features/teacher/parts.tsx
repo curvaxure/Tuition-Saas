@@ -3,16 +3,19 @@
 // eyebrow titles with a link, cards of rows with a heading (.ph), subject
 // squares (.subj), the time column of a lecture (.lec .time) and the stat
 // tiles of Today. Tokens only (ui-context.md).
-import { ChevronLeft, type LucideIcon } from 'lucide-react-native';
+import { ChevronLeft, Trash2, type LucideIcon } from 'lucide-react-native';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  Button,
   Card,
   Icon,
   IconButton,
+  ListItem,
   Text,
   type CardTone,
   type IconTileTone,
@@ -359,5 +362,94 @@ export function StickyBar({ children }: { children: ReactNode }) {
     >
       {children}
     </View>
+  );
+}
+
+/**
+ * Count tile of a teacher list page (canvas T-Submissions / T-QuizResults
+ * .grid3 .card: 12 padding, the number 22 bold, a caption; web .g4 cards
+ * tinted, 16 padding, the number 24+).
+ */
+export function CountTile({
+  value,
+  label,
+  tone = 'default',
+}: {
+  value: string;
+  label: string;
+  tone?: CardTone;
+}) {
+  return (
+    <Card
+      tone={tone}
+      padded={false}
+      accessible
+      accessibilityLabel={`${label}: ${value}`}
+      className="min-w-0 flex-1 gap-0.5 p-3 tablet:p-4"
+    >
+      <Text variant="title" numeric className="font-bold tablet:text-page">
+        {value}
+      </Text>
+      <Text variant="caption" tone="muted" numberOfLines={1}>
+        {label}
+      </Text>
+    </Card>
+  );
+}
+
+/**
+ * The red Delete row of an Actions card (canvas .row with .ico r) that asks
+ * first in place (the canvas "Delete …?" sheet: the question, Keep and a
+ * filled red Delete).
+ */
+export function DeleteRow({
+  title,
+  sub,
+  question,
+  keepLabel,
+  deleteLabel,
+  deleting,
+  onDelete,
+}: {
+  title: string;
+  sub: string;
+  question: string;
+  keepLabel: string;
+  deleteLabel: string;
+  deleting: boolean;
+  onDelete: () => void;
+}) {
+  const [asking, setAsking] = useState(false);
+  return (
+    <>
+      <ListItem
+        divider
+        icon={Trash2}
+        iconTone="r"
+        title={title}
+        subtitle={sub}
+        onPress={() => setAsking(true)}
+      />
+      {asking ? (
+        <View accessibilityRole="alert" className="gap-2.5 border-t border-default px-4 py-3">
+          <Text variant="heading">{question}</Text>
+          <View className="flex-row gap-2.5">
+            <Button
+              label={keepLabel}
+              variant="outline"
+              className="flex-1"
+              onPress={() => setAsking(false)}
+            />
+            <Button
+              label={deleteLabel}
+              variant="destructive"
+              className="flex-1"
+              loading={deleting}
+              onPress={onDelete}
+            />
+          </View>
+        </View>
+      ) : null}
+    </>
   );
 }
