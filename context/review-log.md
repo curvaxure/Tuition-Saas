@@ -261,3 +261,21 @@ review sessions).
   `bg-error-soft`) beside M2's `destructive`.
 - Signed off and ready: M1 3e91afb, M4 7d4069a, M3 46ea361, M2 5da7b59.
   Not ready: M5 (still carries M2's old 1001xx migrations).
+
+### 2026-12-25 04:45 UTC: M5 policies signed off; all modules signed off
+
+- **M5: SIGNED OFF at e3d1675.** Contains M2 at 5da7b59 (old `1001xx`
+  copies removed); own migrations `20261224130100`-`130500`, pgTAP 65-68.
+  Shared UI files identical to M2's. Support screens on M2's functions;
+  `close_centre` (Centre head, typed centre code) sets `delete_after`
+  and ends M2's grants and sessions; `set_centre_policies` and
+  `set_staff_levels` Centre head only, never one's own permissions,
+  levels for office staff only; finishing jobs service-role only. Solo
+  tutor ("I teach too", Teacher view switch) and choose centre added.
+  Spec `M5-policies-permissions.md`. `npm run check`: 82 suites / 452
+  tests, web export.
+- Signed-off heads: M1 3e91afb, M2 5da7b59, M3 46ea361, M4 7d4069a,
+  M5 e3d1675. Next: lead renames `inverse` in `feat/saas-design-kit`,
+  merges, then a review pass over the merged `feat/saas-build`.
+- Not checked by anyone: the screens by eye on a device or browser (no
+  browser in the module or review sessions).
