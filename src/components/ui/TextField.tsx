@@ -39,7 +39,7 @@ export function TextField({
 
   return (
     <View className={cn('gap-1.5', className)}>
-      <Text tone="secondary" className="font-semibold text-[14px] leading-[18px]">
+      <Text tone="secondary" className="font-semibold text-label">
         {label}
       </Text>
       <View
@@ -49,7 +49,7 @@ export function TextField({
           multiline ? 'min-h-24 items-stretch' : 'min-h-13 items-center',
           right ? 'pr-0' : 'pr-3.5',
           error ? 'border-error' : focused ? 'border-ink' : 'border-strong',
-          focused && !error && 'web:shadow-[0_0_0_4px_var(--accent-primary-soft)]',
+          focused && !error && 'web:shadow-focus',
           disabled && 'bg-subtle opacity-50',
         )}
       >

@@ -32,6 +32,8 @@ module.exports = {
       'success-soft': v('state-success-soft'),
       'warning-soft': v('state-warning-soft'),
       overlay: v('overlay'),
+      // Dark tiles on the always-yellow sign-in panel (canvas W-SignIn .logo).
+      'on-accent': v('text-on-accent'),
       // Canvas .btn.ink, .dot (bell count), .bar i (progress fill), .fchip.on,
       // .radio.on dot: the ink colour as a fill.
       ink: v('text-primary'),
@@ -188,6 +190,8 @@ module.exports = {
       // Canvas .avatar.lg: 72.
       18: '72px',
       24: '96px',
+      // Canvas W-SignIn form column side padding: 120.
+      30: '120px',
     },
     // Canvas radii: fields and buttons 14, small buttons and icon tiles 12,
     // cards 18, sheets 24 (design/canvas/shared.css).
@@ -198,6 +202,8 @@ module.exports = {
       xl: '14px',
       card: '18px',
       sheet: '24px',
+      // Canvas W-SignIn brand tile (.su-logo) radius 22.
+      brand: '22px',
       '2xl': '16px',
       '3xl': '20px',
       // Canvas .check (checkbox): 7.
@@ -224,6 +230,8 @@ module.exports = {
         kicker: '0.8px',
         // Sign-up panel headline (.su-panel h1) and wizard card title (.wz h2).
         panel: '-0.8px',
+        // Canvas W-SignIn panel headline: -1.
+        brand: '-1px',
         tight: '-0.2px',
         // Sign-up code digits (canvas .otp input letter-spacing 10px).
         otp: '10px',
@@ -267,6 +275,8 @@ module.exports = {
       // (Unit 09: a logo thumbnail and a file preview), menus and columns.
       // A size not listed here silently does nothing.
       width: {
+        // Canvas Auth-SignIn brand tile: 76.
+        19: '76px',
         9: '36px',
         24: '96px',
         28: '112px',
@@ -299,6 +309,8 @@ module.exports = {
         'switch-row': '220px',
       },
       height: {
+        // Canvas Auth-SignIn yellow hero: 280.
+        hero: '280px',
         9: '36px',
         13: '52px',
         18: '72px',
@@ -313,6 +325,10 @@ module.exports = {
       minWidth: { 36: '144px', 48: '192px' },
       // M2: console nav rows (.snav a) 44.
       minHeight: { 11: '44px', 24: '96px' },
+      // Menus and sheets cap their height (canvas .menu, .sheet).
+      maxHeight: { menu: '70%', sheet: '90%' },
+      // Web focus ring on fields (canvas .field:focus).
+      boxShadow: { focus: '0 0 0 4px var(--accent-primary-soft)' },
       // M2: two cards to a row with a gap (usage bars, plan cards).
       flexBasis: { pair: '45%' },
       // M2: wide billing layout, main column twice the side (.md).

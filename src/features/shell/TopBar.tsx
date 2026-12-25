@@ -45,6 +45,12 @@ interface TopBarProps {
   right?: ReactNode;
   /** Adds the status-bar inset (phones, where the bar is at the very top). */
   insetTop?: boolean;
+  /** A small line above the title (canvas S-Home date). */
+  caption?: string;
+  /** A large greeting title (canvas S-Home "Hi, Aarav"). */
+  big?: boolean;
+  hideAvatar?: boolean;
+  hideBell?: boolean;
 }
 
 const STANDALONE_PAGES = [
@@ -65,7 +71,17 @@ function isStandalonePage(path: string): boolean {
  * rule under it). Tablet and desktop: canvas .wtop at the head of the page
  * (24/30 bold title, 24/32 padding, chips and the bell on the right).
  */
-export function TopBar({ title, subtitle, onBack, right, insetTop = false }: TopBarProps) {
+export function TopBar({
+  title,
+  subtitle,
+  onBack,
+  right,
+  insetTop = false,
+  caption,
+  big = false,
+  hideAvatar = false,
+  hideBell = false,
+}: TopBarProps) {
   const { t } = useTranslation();
   const wide = useBreakpoint() !== 'phone';
   const toast = useToast();
@@ -161,7 +177,16 @@ export function TopBar({ title, subtitle, onBack, right, insetTop = false }: Top
           />
         ) : null}
         <View className="min-w-0 flex-1">
-          <Heading variant={wide ? 'page' : 'title'} numberOfLines={1}>
+          {caption ? (
+            <Text variant="caption" tone="muted" numberOfLines={1} className="font-medium">
+              {caption}
+            </Text>
+          ) : null}
+          <Heading
+            variant={wide ? 'page' : 'title'}
+            numberOfLines={1}
+            className={big && !wide ? 'text-stat-sm' : undefined}
+          >
             {title}
           </Heading>
           {subtitle ? (
@@ -171,31 +196,33 @@ export function TopBar({ title, subtitle, onBack, right, insetTop = false }: Top
           ) : null}
         </View>
         {right}
-        <View>
-          <IconButton
-            icon={Bell}
-            size={22}
-            accessibilityLabel={
-              unread > 0
-                ? t('notifications.bellUnread', { count: unread })
-                : t('shell.notifications')
-            }
-            onPress={() => openPage('/notifications')}
-          />
-          {unread > 0 ? (
-            // Canvas .dot: 8 px in from the top right of the 44 px button.
-            <View
-              pointerEvents="none"
-              className="absolute right-2 top-2"
-              aria-hidden
-              accessibilityElementsHidden
-              importantForAccessibility="no-hide-descendants"
-            >
-              <Badge count={unread} />
-            </View>
-          ) : null}
-        </View>
-        {student ? (
+        {hideBell ? null : (
+          <View>
+            <IconButton
+              icon={Bell}
+              size={22}
+              accessibilityLabel={
+                unread > 0
+                  ? t('notifications.bellUnread', { count: unread })
+                  : t('shell.notifications')
+              }
+              onPress={() => openPage('/notifications')}
+            />
+            {unread > 0 ? (
+              // Canvas .dot: 8 px in from the top right of the 44 px button.
+              <View
+                pointerEvents="none"
+                className="absolute right-2 top-2"
+                aria-hidden
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+              >
+                <Badge count={unread} />
+              </View>
+            ) : null}
+          </View>
+        )}
+        {hideAvatar ? null : student ? (
           <AccountSwitcher extraItems={commonItems} />
         ) : (
           <Pressable

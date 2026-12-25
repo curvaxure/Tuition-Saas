@@ -12,7 +12,7 @@ export function BrandHero({ name, accent }: { name: string; accent?: string | nu
   const ink = colors['--text-primary'];
   const yellow = accent ?? colors['--accent-primary'];
   return (
-    <View className="relative h-[280px] w-full overflow-hidden" aria-hidden={false}>
+    <View className="relative h-hero w-full overflow-hidden" aria-hidden={false}>
       <View
         importantForAccessibility="no-hide-descendants"
         style={{
@@ -48,9 +48,9 @@ export function BrandHero({ name, accent }: { name: string; accent?: string | nu
       >
         <Sparkles size={22} color={ink} strokeWidth={1.8} />
       </View>
-      <View className="absolute left-0 right-0 top-[64px] items-center gap-3">
+      <View className="absolute left-0 right-0 top-16 items-center gap-3">
         <View
-          className="h-19 w-[76px] items-center justify-center rounded-sheet bg-[#1C1A17]"
+          className="h-19 w-19 items-center justify-center rounded-sheet bg-on-accent"
           style={{
             shadowColor: '#1C1A17',
             shadowOpacity: 0.25,
@@ -63,7 +63,7 @@ export function BrandHero({ name, accent }: { name: string; accent?: string | nu
         </View>
         <Text
           accessibilityRole="header"
-          className="text-center font-extrabold text-[22px] leading-[28px] tracking-[-0.3px]"
+          className="text-center font-extrabold text-plan tracking-page"
         >
           {name}
         </Text>

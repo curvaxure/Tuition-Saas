@@ -145,7 +145,7 @@ export function Popover({
             'absolute border border-default bg-surface',
             phone
               ? // Canvas .sheet: radius 24 on top, 10 top and 24 bottom padding, soft shadow.
-                'bottom-0 left-0 right-0 max-h-[70%] rounded-t-sheet pb-6 pt-2.5 shadow-lg'
+                'bottom-0 left-0 right-0 max-h-menu rounded-t-sheet pb-6 pt-2.5 shadow-lg'
               : anchored
                 ? 'rounded-xl py-1 shadow-lg'
                 : cn('w-72 rounded-card py-2', placement === 'top-right' ? 'right-4' : 'left-4'),

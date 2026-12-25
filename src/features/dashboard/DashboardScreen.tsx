@@ -388,7 +388,7 @@ function BranchTable({ rows }: { rows: BranchToday[] }) {
       <Card padded={false} className="gap-0">
         {wide ? (
           <View className="flex-row gap-2 border-b border-default px-4 py-2">
-            <Text variant="caption" tone="secondary" className="min-w-0 flex-[2]">
+            <Text variant="caption" tone="secondary" className="min-w-0 flex-2">
               {t('dashboard.col.branch')}
             </Text>
             {(['students', 'attendance', 'collected', 'dues', 'overdue', 'leave'] as const).map(
@@ -413,7 +413,7 @@ function BranchTable({ rows }: { rows: BranchToday[] }) {
           >
             {wide ? (
               <View className="flex-row items-center gap-2">
-                <Text variant="bodyStrong" className="min-w-0 flex-[2]">
+                <Text variant="bodyStrong" className="min-w-0 flex-2">
                   {row.branchName}
                 </Text>
                 <Text className={cell}>{String(row.students)}</Text>

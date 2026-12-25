@@ -47,7 +47,7 @@ export function ChatSheet({
           className={cn(
             'gap-4 bg-surface px-5',
             phone
-              ? 'absolute bottom-0 left-0 right-0 max-h-[90%] rounded-t-sheet pt-2'
+              ? 'absolute bottom-0 left-0 right-0 max-h-sheet rounded-t-sheet pt-2'
               : 'm-auto w-full max-w-form rounded-sheet py-6',
           )}
         >

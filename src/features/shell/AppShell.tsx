@@ -1,4 +1,4 @@
-import { Redirect, usePathname } from 'expo-router';
+import { Redirect, router, usePathname } from 'expo-router';
 import { TabList, TabSlot, TabTrigger, Tabs } from 'expo-router/ui';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -19,6 +19,7 @@ import {
   sideNavSections,
 } from './navConfig';
 import { ScopePickers } from './ScopePickers';
+import { useCurrentShellHeader } from './shellHeader';
 import { SideNav } from './SideNav';
 import { TopBar } from './TopBar';
 import { useActiveYear } from './useActiveYear';
@@ -43,6 +44,7 @@ export function AppShell({ section }: { section: RoleSection }) {
   const staff = section === 'staff';
   const { isPastYear } = useActiveYear();
   const keep = useNavKeep(profile?.role ?? null);
+  const header = useCurrentShellHeader();
 
   if (!profile) return null;
 
@@ -59,7 +61,16 @@ export function AppShell({ section }: { section: RoleSection }) {
   if (blocked) return <Redirect href={`/${section}`} />;
 
   const wide = breakpoint !== 'phone';
-  const title = active ? t(`nav.${active.label}`) : '';
+  const title = header?.title ?? (active ? t(`nav.${active.label}`) : '');
+  const back = header?.back;
+  const onBack =
+    back === undefined || back === false
+      ? undefined
+      : () => {
+          if (typeof back === 'string') router.replace(back as never);
+          else if (router.canGoBack()) router.back();
+          else router.replace(`/${section}` as never);
+        };
   // Branch and year do not apply to your own profile.
   // Pages about the whole organisation have no branch or year picker.
   const scoped =
@@ -76,6 +87,12 @@ export function AppShell({ section }: { section: RoleSection }) {
       <View className="flex-1">
         <TopBar
           title={title}
+          subtitle={header?.subtitle}
+          caption={header?.caption}
+          big={header?.big}
+          onBack={onBack}
+          hideAvatar={header?.hideAvatar}
+          hideBell={header?.hideBell}
           insetTop
           right={
             scoped ? (
@@ -105,7 +122,9 @@ export function AppShell({ section }: { section: RoleSection }) {
               stops screens from scrolling on web; keep it to the space left. */}
           <TabSlot style={{ flex: 1, minHeight: 0 }} />
         </View>
-        {wide ? null : <BottomTabBar tabs={phoneTabsFor(navRole, items)} active={active} />}
+        {wide || header?.hideTabs ? null : (
+          <BottomTabBar tabs={phoneTabsFor(navRole, items)} active={active} />
+        )}
       </View>
     </Tabs>
   );
