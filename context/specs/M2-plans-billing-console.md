@@ -22,7 +22,7 @@ with the centre's grant, and their own team.
 
 Split:
 
-- **M2a (backend):** migration `20261224100100_billing.sql`, pgTAP
+- **M2a (backend):** migration `20261224120100_billing.sql`, pgTAP
   `60_billing`, `61_platform_console`.
 - **M2b (payments):** Edge Functions `billing-checkout`,
   `razorpay-webhook`, `invoice-pdf`; shared `_shared/razorpay.ts`,
@@ -113,7 +113,7 @@ Split:
   `RAZORPAY_WEBHOOK_SECRET` (Edge Function secrets) and each plan's
   `razorpay_plan_monthly` / `razorpay_plan_yearly` (console). None exist
   yet: without keys `billing-checkout` answers `payments_not_set_up` and
-  the screen says so. Test mode only until the owner says live.
+  the screen says so. Test mode only: `rzp_live_` keys are refused (treated as not set up) unless `RAZORPAY_ALLOW_LIVE=true` is also set, which is the owner's call when going live.
 - **Company roles** (`platform_staff.role`): owner (everything, team),
   support (centres read, tickets, support sign-in), sales (centres,
   extend trials, notes), billing (revenue, invoices, coupons, plan
@@ -133,6 +133,14 @@ Split:
   plan (from today, no charge; the owner pays the difference at renewal
   or a coupon covers it), pause / resume, delete (closes now, data
   deleted after 30 days; can be undone until then), private notes.
+- **Deletion due:** the hourly `billing_tick` logs a `delete_due` event
+  once for every closed centre past `delete_after`, whoever closed it
+  (the console, or M5's `close_centre`). The actual purge (rows, R2
+  files, sign-ins) is a follow-up job; nothing is hard-deleted yet.
+- **Support data layer** (grants, sessions, tickets) is owned here; M5
+  builds the centre screens on `grant_support_access`,
+  `revoke_support_access`, `support_access_status`, `raise_ticket` and
+  `reply_my_ticket`, whose names stay stable.
 - **Tickets:** centres raise them from Help (M5 adds the centre form; the
   `raise_ticket` function is here); statuses Open, Waiting on them,
   Solved; priority Normal or High; replies by email and in the app.
@@ -141,7 +149,7 @@ Split:
 
 ## Verify when done
 
-- [ ] pgTAP 60_billing and 61_platform_console pass with every other test.
+- [x] pgTAP 60_billing, 61_platform_console and 62_billing_backend pass with every other test (60 files, 1,323 tests, 2026-12-24).
 - [ ] Centre head: Plan and billing at 360, 768 and 1280 px, light and
       dark: plan, usage, payment, GST edit, invoices, cancel and keep.
 - [ ] Change plan: monthly/yearly, plan cards, too small warning,
@@ -152,9 +160,49 @@ Split:
       paused page (owner) and "not available" page (others).
 - [ ] Console: sign in as platform staff opens /platform; every page at
       1280 px and usable at 360 px; role limits respected.
-- [ ] `npm run check` passes; new strings in `locales/en.json`;
-      code map regenerated; progress tracker updated.
+- [x] `npm run check` passes (81 suites, 447 tests, web export); new
+      strings in `locales/en.json`; code map regenerated; progress
+      tracker updated.
 
 ## Findings
 
-(Filled in as the unit is built.)
+- Migrations (in this branch only, never applied to the hosted project):
+  `20261224120100_billing`, `20261224120200_platform_console`,
+  `20261224120300_billing_backend`. Tests `60`-`62` (range 60-64).
+- `public.my_gate()` is replaced so `paused` comes first; a merge with
+  another module that also replaces it must keep that line.
+- Demo centre in `seed.sql` moves from `growth` to `enterprise` so its
+  four branches stay inside the plan limit (03_rls_core relies on them).
+- Plan limit triggers are AFTER triggers (`zzz_plan_limit*`) so RLS
+  refuses first and a centre never sees another centre's count; backend
+  calls (no JWT, service role) skip them.
+- FKs from tenant tables to `plans` / `coupons` are added after
+  `internal.tenant_table()`, which reads single-column FKs at call time.
+- Support sessions write the audit row from a postgres-owned trigger
+  (`internal.audit_support_session`), because `app_definer` cannot insert
+  into `audit_log` for another centre.
+- The support data layer (grants, sessions, tickets) is owned here; M5's
+  duplicate tables were dropped in favour of these functions.
+- Razorpay: `rzp_live_` keys are refused unless `RAZORPAY_ALLOW_LIVE=true`.
+- Deletion: `billing_tick` logs `delete_due`; the purge job (rows, R2
+  files, auth users) is still to build. Tenant FKs are `on delete
+  restrict`, so the purge must delete child rows first.
+- Shared UI added: `Dialog`, `Tile`, `Row` (with `iconTone`),
+  `Switch labelHidden`, Button variants `ink` / `destructive` and size
+  `sm`, Text/Icon tone `inverse`, tokens `bg-ink`, `bg-warning`,
+  `text-inverse`, `border-accent-soft`, `border-error-soft`,
+  `border-subtle`.
+- Team page has no canvas board; it reuses the Coupons layout.
+- Not checked by hand yet: the screens at 360 / 768 / 1280 px in light
+  and dark mode (the boxes above stay open for the design pass).
+
+### What the owner must add before real checkout
+
+- Edge Function secrets `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`,
+  `RAZORPAY_WEBHOOK_SECRET` (test keys first).
+- Each plan's Razorpay plan ids (monthly, yearly) in Console > Plans.
+- Real prices in Console > Plans (placeholders until then).
+- R2 bucket secrets for invoice PDFs (same as the files unit).
+- Deploy `razorpay-webhook` with `--no-verify-jwt` and add its URL in the
+  Razorpay dashboard (events: subscription.*, payment.failed).
+- `RAZORPAY_ALLOW_LIVE=true` only when going live.

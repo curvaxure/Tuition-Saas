@@ -1,0 +1,143 @@
+# Review log (SaaS build)
+
+Reviewer for the parallel module branches (owner request, 2026-12-24):
+check each branch as commits land, send corrections to the agent that
+drifts, and sign off a branch before the lead merges it into
+`feat/saas-build`. Branch for this file: `feat/saas-review` (the lead
+merges it with the next module).
+
+## What every branch is checked for
+
+1. **Scope:** work stays in the branch's own module (see Units in
+   `saas-plan.md`); nothing duplicated from another module; extra
+   screens are fine when the module needs them.
+2. **Screens:** match the SaaS canvas (`design/canvas/`, Parent boards
+   too), built only from the repo's tokens (`tailwind.config.js`,
+   `ui-context.md`) and `src/components/ui`; add/view/edit/delete for an
+   item lives inside that item's own screen, never on a Manage page.
+3. **Docs:** a spec in `context/specs/` in the existing format (owner
+   request, Rules, Tests, Verify when done), `progress-tracker.md` and
+   `saas-plan.md` updated, `architecture.md` / `ui-context.md` /
+   `code-standards.md` when the change touches them, code map rerun.
+4. **Correctness and safety:** new tables go through
+   `internal.tenant_table` (restrictive `centre_isolation`), definer
+   functions end with `adopt_definer_functions()`, pgTAP covers
+   cross-centre reads and writes; migrations are new, additive files
+   (no edits to applied ones) and only the lead applies them to the
+   hosted project; no secrets; commits authored as curvaxure with no
+   Claude author or Co-Authored-By lines; Razorpay test mode only.
+5. **Roles doc:** fixed roles and policies as in the roles doc
+   (copy in `context/roles-and-permissions.md`); buyers are tuitions
+   only (solo tutors, coaching centres), never schools.
+6. **Checks:** `npm run check` and local pgTAP pass on the branch.
+
+## Log
+
+### 2026-12-24: baseline on feat/saas-build (d284997)
+
+- Commits: all authored curvaxure, no Claude lines. OK.
+- Module branches not pushed yet.
+- Docs drift (sent to the lead): `CLAUDE.md`, `ai-workflow-rules.md`,
+  `project-overview.md` and `architecture.md` still describe the
+  single-client white-label model (one backend per client,
+  `clients/<id>` builds, "4 to 10 branches", "stop and ask", "do not
+  add screens the spec does not ask for", the old requirements doc as
+  source of truth). Module agents read these first. Asked for a short
+  SaaS note at the top of each that points to `saas-plan.md` and says
+  which old rules no longer hold (owner gave full autonomy; agents may
+  add screens their module needs).
+- `saas-plan.md` points to `context/agent-guide.md` (per-agent
+  database from `agent_tmpl`); the file is not in the repo. Asked the
+  lead to push it.
+- `progress-tracker.md` SaaS status still says "S02 tenancy schema
+  next"; S02-S04 are done. Asked the lead to update it.
+- Spec naming for SaaS units not set; proposed
+  `context/specs/S02-tenancy.md`, `M1-website-onboarding.md` and so on.
+
+### 2026-12-24 18:25 UTC: first pass on all five module branches
+
+Heads: M1 bf6d60b, M2 0205f04, M3 2cc520d, M4 41ba195, M5 e726dd7.
+Database layers only so far (M3 also has API, hooks and nav); no screens
+yet. Commits: all curvaxure, no Claude lines; no secrets found.
+
+Blockers sent:
+- **Migration versions clash:** M1, M2, M3 and M5 all start at
+  `20261224100100`; pgTAP 59/60/61 reused. Ranges assigned in
+  dependency order: M2 `202612241201xx` (tests 60-64), M5
+  `202612241301xx` (65-69), M1 `202612241401xx` (70-74), M4
+  `202612241501xx` (75-79), M3 `202612241601xx` (80-84). Lead's later
+  migrations after `2026122417xxxx`. Merge order: M2, M5, M1, M4, M3.
+- **M5 duplicates M2's support layer:** both create
+  `public.support_tickets` and `grant_support_access`, plus parallel
+  grant/visit/message tables. M2 owns the data layer (contract in
+  `.task-notes/shared/contracts-billing.md`); M5 drops its copies, merges
+  M2's branch and builds the centre-side screens on M2's functions.
+  M5's `close_centre` sets M2's `centres.delete_after` (one deletion job).
+- **M4 policies:** chat read `app_settings` 'policies' with camelCase
+  keys; switched to M5's `centre_policy(key)` (snake_case), with a
+  fallback to defaults until M5 is merged.
+- **M3 / M4 edge:** M4's `chat_parent_children` stub is replaced by M3's
+  later migration reading `parent_links`; M4 must not recreate it.
+
+Fixes sent:
+- M2: refuse `rzp_live_` keys unless the owner turns live on (env flag).
+- M3, M5: no spec yet. M4: spec file name `M4-chat.md`.
+
+Notes for the lead's merges: regenerate `database.types.ts` (every
+branch edits it); union the `functions:deploy` line; M2, M3 and M4
+drop-and-re-add check constraints (`centres_status`, `profiles_role`,
+`files_area`), which raise Supabase's confirm prompt when applied. No
+two branches rewrite the same constraint.
+
+OK as built: M5 pins old pgTAP files to the old rules by inserting a
+`centre_policies` row; M3 widens the role check to five roles; specs
+for M1, M2, M4 follow the existing format.
+
+### 2026-12-24 18:50 UTC: M4 chat, ready-to-merge review (1030ac4)
+
+Result: **not signed off**, three blockers.
+
+Passes: `npm run check` (typecheck, functions typecheck, lint, format,
+Jest 80 suites / 430 tests, web export); RLS: members read only their
+chats, messages only between joined/cleared and left; writes through
+definer functions; Realtime broadcast topic per user; screens use repo
+tokens and `src/components/ui` (only safe-area insets inline); new tokens
+(`ink`, `inverse`, bubble/photo sizes) added to `tailwind.config.js` with
+canvas references; tab bars match canvas boards S-Home, A-Dashboard;
+architecture, ui-context, tracker, plan, code map updated. Decisions
+(teachers message only students they teach; students reply to the Centre
+head but can't start) fit the roles doc.
+
+Blockers:
+1. Migration still `20261224180100` (range is `202612241501xx`): at
+   18xx it runs after M3's `1601` migration and would overwrite M3's
+   `chat_parent_children` with the stub, and the hosted project would
+   get versions out of order. Test `59_chat` to `75_chat`; spec file to
+   `M4-chat.md`.
+2. `chat_policy` still reads `app_settings` 'policies' (camelCase keys);
+   must read M5's `centre_policy()` with a fallback until M5 lands.
+3. `chat_report` notifies the Centre head and office staff ("Open the
+   report") but no route or screen shows reports (roles doc:
+   reports reach the Centre head and office staff). Staff Chat reports
+   list and detail to be added.
+
+For the lead's design pass: canvas teacher bar is Today, Timetable,
+Classes, Doubts, Chat, Me (T-Today); chat's nav has no Doubts tab.
+Nobody has looked at the screens by eye yet (no browser in the module or
+review sessions).
+
+### 2026-12-24 19:00 UTC: M4 re-check (bf347ef) and status of the others
+
+- M4: blockers 1 and 2 fixed (migration `20261224150100_chat.sql`, test
+  `75_chat`, spec `M4-chat.md`; `chat_policy` is plpgsql, reads
+  `centre_policy()` when present, roles-doc defaults otherwise). Blocker 3
+  (staff Chat reports screen) open. The parent chat page is M3's route
+  `/parent/chats` rendering M4's `ChatHome` (no second chat UI).
+- M1 08bfc73, M2 f39cb89, M3 d0ccd6a, M5 c4808e6: still on the clashing
+  `20261224100100` versions; M5 still creates `support_grants`,
+  `support_visits`, `support_tickets`, `support_ticket_messages` and does
+  not contain M2's branch. The 18:25 notes had queued behind long turns;
+  re-sent as interrupting messages.
+- Base: two older fees tests reported failing after midnight IST (UTC
+  date compared with the Indian date). Jest passes in UTC and
+  Asia/Kolkata at 00:12 IST, so likely pgTAP. Sent to the lead.

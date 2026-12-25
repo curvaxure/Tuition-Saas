@@ -507,7 +507,7 @@ create table public.centre_events (
   centre_id uuid not null references public.centres (id) on delete restrict,
   kind text not null check (kind in ('signed_up', 'paid', 'payment_failed', 'plan_changed',
     'cancel_scheduled', 'cancel_undone', 'paused', 'resumed', 'trial_extended',
-    'support_session', 'delete_scheduled', 'delete_cancelled', 'imported')),
+    'support_session', 'delete_scheduled', 'delete_cancelled', 'delete_due', 'imported')),
   detail jsonb not null default '{}',
   actor_id uuid,
   created_at timestamptz not null default now()
@@ -1007,6 +1007,16 @@ begin
   insert into public.centre_events (centre_id, kind, detail)
   select m.id, 'paused', jsonb_build_object('reason', m.paused_reason) from moved m;
   get diagnostics n = row_count;
+  -- Closed centres past their delete date, whoever closed them (the
+  -- console, or the centre itself): logged once as due, so the company
+  -- purges data, files and sign-ins (the purge job is a follow-up).
+  insert into public.centre_events (centre_id, kind, detail)
+  select c.id, 'delete_due', jsonb_build_object('delete_after', c.delete_after)
+  from public.centres c
+  where c.status = 'closed' and c.delete_after is not null and c.delete_after <= now()
+    and not exists (select 1 from public.centre_events e
+                    where e.centre_id = c.id and e.kind = 'delete_due'
+                      and e.created_at >= c.delete_after);
   return n;
 end;
 $$;

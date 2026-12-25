@@ -1,7 +1,7 @@
 -- Plans, billing and plan states (unit M2a).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(30);
+select plan(32);
 
 insert into public.centres (id, code, name, status, plan, trial_ends_at, billing_state) values
   ('c6000000-0000-4000-8000-00000000000a', 'bill-alpha', 'Bill Alpha', 'trial', 'trial', now() + interval '3 days', 'Maharashtra'),
@@ -40,6 +40,15 @@ select is(internal.centre_state_of('c6000000-0000-4000-8000-00000000000b'), 'pau
 select cmp_ok(public.billing_tick(), '>=', 2, 'billing_tick pauses both centres');
 select is((select status || '/' || paused_reason from public.centres where code = 'bill-alpha'),
   'paused/trial_ended', 'with the reason');
+insert into public.centres (id, code, name, status, plan, closed_at, delete_after) values
+  ('c6000000-0000-4000-8000-00000000000c', 'bill-gone', 'Bill Gone', 'closed', 'starter', now() - interval '31 days',
+   now() - interval '1 day');
+select public.billing_tick();
+select public.billing_tick();
+select is((select count(*)::int from public.centre_events
+           where centre_id = 'c6000000-0000-4000-8000-00000000000c' and kind = 'delete_due'), 1,
+  'a closed centre past its delete date is logged as due once');
+select is((select count(*)::int from public.centres where code = 'bill-gone'), 1, 'and nothing is hard-deleted');
 
 -- The paused gate
 set local role authenticated;
