@@ -844,7 +844,7 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
   - [src/features/chat/ChatRealtimeBridge.tsx](../../src/features/chat/ChatRealtimeBridge.tsx) lines [17](../../src/features/chat/ChatRealtimeBridge.tsx#L17)
   - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [32](../../src/features/chat/ChatReportsScreen.tsx#L32)
   - [src/features/chat/useMe.ts](../../src/features/chat/useMe.ts) lines [9](../../src/features/chat/useMe.ts#L9)
-  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [67](../../src/features/content/TeacherSubjectBody.tsx#L67)
+  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [68](../../src/features/content/TeacherSubjectBody.tsx#L68)
   - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [133](../../src/features/dashboard/DashboardScreen.tsx#L133)
   - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [30](../../src/features/dataRequests/MyDataScreen.tsx#L30)
   - [src/features/deleted/queries.ts](../../src/features/deleted/queries.ts) lines [17](../../src/features/deleted/queries.ts#L17)

@@ -632,7 +632,8 @@ Sets the top bar for this screen while it is focused (tab screens stay mounted, 
 | `header` | `ShellHeader` | yes |  |
 
 - **Returns:** `void`
-- **Used in:** nowhere else (local, tests only, or used by the framework).
+- **Used in** 1 file, 1 place:
+  - [src/features/teacher/parts.tsx](../../src/features/teacher/parts.tsx) lines [324](../../src/features/teacher/parts.tsx#L324)
 
 #### `useCurrentShellHeader` — hook · [line 78](../../src/features/shell/shellHeader.ts#L78)
 

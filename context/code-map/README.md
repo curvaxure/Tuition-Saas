@@ -13,13 +13,13 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 |---|---|---|
 | [Feature: accounts](accounts.md) | 19 | 79 |
 | [Feature: announcements](announcements.md) | 6 | 25 |
-| [Feature: assignments](assignments.md) | 10 | 43 |
+| [Feature: assignments](assignments.md) | 11 | 45 |
 | [Feature: attendance](attendance.md) | 10 | 37 |
 | [Feature: audit](audit.md) | 2 | 6 |
 | [Feature: auth](auth.md) | 21 | 47 |
 | [Feature: billing](billing.md) | 19 | 61 |
 | [Feature: chat](chat.md) | 27 | 94 |
-| [Feature: content](content.md) | 17 | 47 |
+| [Feature: content](content.md) | 18 | 48 |
 | [Feature: dashboard](dashboard.md) | 6 | 17 |
 | [Feature: dataRequests](dataRequests.md) | 3 | 9 |
 | [Feature: deleted](deleted.md) | 2 | 5 |
@@ -40,7 +40,7 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Feature: problems](problems.md) | 3 | 6 |
 | [Feature: profile](profile.md) | 5 | 8 |
 | [Feature: promotion](promotion.md) | 2 | 8 |
-| [Feature: quizzes](quizzes.md) | 6 | 25 |
+| [Feature: quizzes](quizzes.md) | 7 | 26 |
 | [Feature: reports](reports.md) | 4 | 20 |
 | [Feature: settings](settings.md) | 1 | 1 |
 | [Feature: setup](setup.md) | 21 | 77 |
@@ -49,7 +49,7 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Feature: site](site.md) | 16 | 47 |
 | [Feature: student](student.md) | 4 | 31 |
 | [Feature: studentImport](studentImport.md) | 2 | 4 |
-| [Feature: teacher](teacher.md) | 4 | 29 |
+| [Feature: teacher](teacher.md) | 5 | 40 |
 | [Feature: teacherLeave](teacherLeave.md) | 3 | 13 |
 | [Feature: teacherPay](teacherPay.md) | 4 | 21 |
 | [Feature: timetable](timetable.md) | 18 | 50 |

@@ -1350,8 +1350,9 @@ Records the parent's in-app consent; the server sets the time, student and metho
 | `mySubmittedAt` | `string \| null` | yes | Student only: their answer. |
 | `myMarks` | `number \| null` | yes |  |
 
-- **Used in** 3 files, 10 places:
-  - [src/features/assignments/AssignmentsTab.tsx](../../src/features/assignments/AssignmentsTab.tsx) lines [56](../../src/features/assignments/AssignmentsTab.tsx#L56), [62](../../src/features/assignments/AssignmentsTab.tsx#L62), [74](../../src/features/assignments/AssignmentsTab.tsx#L74), [113](../../src/features/assignments/AssignmentsTab.tsx#L113), [118](../../src/features/assignments/AssignmentsTab.tsx#L118), [225](../../src/features/assignments/AssignmentsTab.tsx#L225), [239](../../src/features/assignments/AssignmentsTab.tsx#L239)
+- **Used in** 4 files, 10 places:
+  - [src/features/assignments/AssignmentEditor.tsx](../../src/features/assignments/AssignmentEditor.tsx) lines [45](../../src/features/assignments/AssignmentEditor.tsx#L45), [61](../../src/features/assignments/AssignmentEditor.tsx#L61)
+  - [src/features/assignments/AssignmentsTab.tsx](../../src/features/assignments/AssignmentsTab.tsx) lines [36](../../src/features/assignments/AssignmentsTab.tsx#L36), [42](../../src/features/assignments/AssignmentsTab.tsx#L42), [54](../../src/features/assignments/AssignmentsTab.tsx#L54), [93](../../src/features/assignments/AssignmentsTab.tsx#L93), [98](../../src/features/assignments/AssignmentsTab.tsx#L98)
   - [src/features/content/studentRows.tsx](../../src/features/content/studentRows.tsx) lines [172](../../src/features/content/studentRows.tsx#L172)
   - [src/features/teacher/queries.ts](../../src/features/teacher/queries.ts) lines [88](../../src/features/teacher/queries.ts#L88), [143](../../src/features/teacher/queries.ts#L143)
 
@@ -1380,7 +1381,7 @@ Records the parent's in-app consent; the server sets the time, student and metho
   - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [117](../../src/features/assignments/AssignmentScreen.tsx#L117), [191](../../src/features/assignments/AssignmentScreen.tsx#L191), [355](../../src/features/assignments/AssignmentScreen.tsx#L355), [473](../../src/features/assignments/AssignmentScreen.tsx#L473)
   - [src/features/assignments/StudentAnswer.tsx](../../src/features/assignments/StudentAnswer.tsx) lines [50](../../src/features/assignments/StudentAnswer.tsx#L50), [140](../../src/features/assignments/StudentAnswer.tsx#L140)
   - [src/features/assignments/StudentAssignmentScreen.tsx](../../src/features/assignments/StudentAssignmentScreen.tsx) lines [46](../../src/features/assignments/StudentAssignmentScreen.tsx#L46)
-  - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [119](../../src/features/assignments/TeacherAssignmentScreen.tsx#L119), [367](../../src/features/assignments/TeacherAssignmentScreen.tsx#L367)
+  - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [118](../../src/features/assignments/TeacherAssignmentScreen.tsx#L118), [366](../../src/features/assignments/TeacherAssignmentScreen.tsx#L366)
 
 #### `AnswerFile` — interface · [line 59](../../src/services/assignmentsApi.ts#L59)
 
@@ -1414,7 +1415,7 @@ Records the parent's in-app consent; the server sets the time, student and metho
 
 - **Used in** 3 files, 5 places:
   - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [173](../../src/features/assignments/AssignmentScreen.tsx#L173), [261](../../src/features/assignments/AssignmentScreen.tsx#L261)
-  - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [40](../../src/features/assignments/TeacherAssignmentScreen.tsx#L40), [308](../../src/features/assignments/TeacherAssignmentScreen.tsx#L308)
+  - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [40](../../src/features/assignments/TeacherAssignmentScreen.tsx#L40), [307](../../src/features/assignments/TeacherAssignmentScreen.tsx#L307)
   - [src/features/assignments/TeacherGradePanel.tsx](../../src/features/assignments/TeacherGradePanel.tsx) lines [37](../../src/features/assignments/TeacherGradePanel.tsx#L37)
 
 #### `MySubmission` — interface · [line 80](../../src/services/assignmentsApi.ts#L80)
@@ -3112,7 +3113,7 @@ A batch and subject the caller sees content for.
   - [src/features/content/StudentClassroomScreen.tsx](../../src/features/content/StudentClassroomScreen.tsx) lines [35](../../src/features/content/StudentClassroomScreen.tsx#L35), [64](../../src/features/content/StudentClassroomScreen.tsx#L64), [166](../../src/features/content/StudentClassroomScreen.tsx#L166)
   - [src/features/content/StudentSubjectContent.tsx](../../src/features/content/StudentSubjectContent.tsx) lines [29](../../src/features/content/StudentSubjectContent.tsx#L29), [47](../../src/features/content/StudentSubjectContent.tsx#L47)
   - [src/features/content/TeacherClassesScreen.tsx](../../src/features/content/TeacherClassesScreen.tsx) lines [20](../../src/features/content/TeacherClassesScreen.tsx#L20), [40](../../src/features/content/TeacherClassesScreen.tsx#L40), [44](../../src/features/content/TeacherClassesScreen.tsx#L44), [144](../../src/features/content/TeacherClassesScreen.tsx#L144), [207](../../src/features/content/TeacherClassesScreen.tsx#L207)
-  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [58](../../src/features/content/TeacherSubjectBody.tsx#L58), [65](../../src/features/content/TeacherSubjectBody.tsx#L65), [256](../../src/features/content/TeacherSubjectBody.tsx#L256)
+  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [59](../../src/features/content/TeacherSubjectBody.tsx#L59), [66](../../src/features/content/TeacherSubjectBody.tsx#L66), [263](../../src/features/content/TeacherSubjectBody.tsx#L263)
   - [src/features/content/parts.tsx](../../src/features/content/parts.tsx) lines [63](../../src/features/content/parts.tsx#L63), [65](../../src/features/content/parts.tsx#L65)
 
 #### `ContentItem` — interface · [line 38](../../src/services/contentApi.ts#L38)
@@ -3135,9 +3136,10 @@ A batch and subject the caller sees content for.
 | `updatedAt` | `string` | yes |  |
 | `canEdit` | `boolean` | yes |  |
 
-- **Used in** 4 files, 24 places:
+- **Used in** 5 files, 25 places:
   - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [54](../../src/features/content/SubjectContentScreen.tsx#L54), [55](../../src/features/content/SubjectContentScreen.tsx#L55), [56](../../src/features/content/SubjectContentScreen.tsx#L56), [107](../../src/features/content/SubjectContentScreen.tsx#L107), [278](../../src/features/content/SubjectContentScreen.tsx#L278), [296](../../src/features/content/SubjectContentScreen.tsx#L296), [297](../../src/features/content/SubjectContentScreen.tsx#L297), [344](../../src/features/content/SubjectContentScreen.tsx#L344), [345](../../src/features/content/SubjectContentScreen.tsx#L345), [393](../../src/features/content/SubjectContentScreen.tsx#L393), [394](../../src/features/content/SubjectContentScreen.tsx#L394)
-  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [53](../../src/features/content/TeacherSubjectBody.tsx#L53), [54](../../src/features/content/TeacherSubjectBody.tsx#L54), [55](../../src/features/content/TeacherSubjectBody.tsx#L55), [344](../../src/features/content/TeacherSubjectBody.tsx#L344), [364](../../src/features/content/TeacherSubjectBody.tsx#L364), [407](../../src/features/content/TeacherSubjectBody.tsx#L407), [462](../../src/features/content/TeacherSubjectBody.tsx#L462)
+  - [src/features/content/TeacherNoteEditor.tsx](../../src/features/content/TeacherNoteEditor.tsx) lines [49](../../src/features/content/TeacherNoteEditor.tsx#L49)
+  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [54](../../src/features/content/TeacherSubjectBody.tsx#L54), [55](../../src/features/content/TeacherSubjectBody.tsx#L55), [56](../../src/features/content/TeacherSubjectBody.tsx#L56), [351](../../src/features/content/TeacherSubjectBody.tsx#L351), [371](../../src/features/content/TeacherSubjectBody.tsx#L371), [414](../../src/features/content/TeacherSubjectBody.tsx#L414), [469](../../src/features/content/TeacherSubjectBody.tsx#L469)
   - [src/features/content/editors.tsx](../../src/features/content/editors.tsx) lines [50](../../src/features/content/editors.tsx#L50), [160](../../src/features/content/editors.tsx#L160)
   - [src/features/content/studentRows.tsx](../../src/features/content/studentRows.tsx) lines [39](../../src/features/content/studentRows.tsx#L39), [62](../../src/features/content/studentRows.tsx#L62), [70](../../src/features/content/studentRows.tsx#L70), [137](../../src/features/content/studentRows.tsx#L137)
 
@@ -4904,10 +4906,11 @@ Null when the person cancels.
 | `types` | `readonly ("application/pdf" \| "image/jpeg" \| "image/png" \| "image/webp" \| "application/msword" \| "application/vnd.openxmlformats-officedocument.wordprocessingm…` | yes |  |
 
 - **Returns:** `Promise<LocalFile \| null>`
-- **Used in** 3 files, 3 places:
+- **Used in** 4 files, 4 places:
   - [src/components/files/FileUploader.tsx](../../src/components/files/FileUploader.tsx) lines [59](../../src/components/files/FileUploader.tsx#L59)
   - [src/features/chat/Composer.tsx](../../src/features/chat/Composer.tsx) lines [45](../../src/features/chat/Composer.tsx#L45)
   - [src/features/profile/useAvatarUpload.ts](../../src/features/profile/useAvatarUpload.ts) lines [19](../../src/features/profile/useAvatarUpload.ts#L19)
+  - [src/features/teacher/formParts.tsx](../../src/features/teacher/formParts.tsx) lines [216](../../src/features/teacher/formParts.tsx#L216)
 
 ### src/services/fileService.ts
 
@@ -4948,8 +4951,9 @@ Where a file belongs; each later unit adds its own.
 | `mimeType` | `string \| null \| undefined` | no | What the picker reported; checked again from the name. |
 | `size` | `number` | yes |  |
 
-- **Used in** 2 files, 8 places:
+- **Used in** 3 files, 11 places:
   - [src/components/files/FileUploader.tsx](../../src/components/files/FileUploader.tsx) lines [19](../../src/components/files/FileUploader.tsx#L19), [28](../../src/components/files/FileUploader.tsx#L28), [43](../../src/components/files/FileUploader.tsx#L43), [57](../../src/components/files/FileUploader.tsx#L57)
+  - [src/features/teacher/formParts.tsx](../../src/features/teacher/formParts.tsx) lines [167](../../src/features/teacher/formParts.tsx#L167), [200](../../src/features/teacher/formParts.tsx#L200), [214](../../src/features/teacher/formParts.tsx#L214)
   - [src/services/filePicker.ts](../../src/services/filePicker.ts) lines [21](../../src/services/filePicker.ts#L21), [23](../../src/services/filePicker.ts#L23), [51](../../src/services/filePicker.ts#L51), [80](../../src/services/filePicker.ts#L80)
 
 #### `UploadTarget` — interface · [line 23](../../src/services/fileService.ts#L23)
@@ -4999,10 +5003,11 @@ Uploads a file and returns its id once R2 holds it and the row is ready.
 | `onProgress` | `((fraction: number) => void) \| undefined` | no |  |
 
 - **Returns:** `Promise<string>`
-- **Used in** 3 files, 3 places:
+- **Used in** 4 files, 4 places:
   - [src/components/files/FileUploader.tsx](../../src/components/files/FileUploader.tsx) lines [46](../../src/components/files/FileUploader.tsx#L46)
   - [src/features/chat/Composer.tsx](../../src/features/chat/Composer.tsx) lines [48](../../src/features/chat/Composer.tsx#L48)
   - [src/features/profile/useAvatarUpload.ts](../../src/features/profile/useAvatarUpload.ts) lines [22](../../src/features/profile/useAvatarUpload.ts#L22)
+  - [src/features/teacher/formParts.tsx](../../src/features/teacher/formParts.tsx) lines [203](../../src/features/teacher/formParts.tsx#L203)
 
 #### `getFileLink` — function · [line 77](../../src/services/fileService.ts#L77)
 
@@ -5691,7 +5696,7 @@ Opens a link made on demand (an export that downloads as a file).
   - [src/features/chat/MediaThumb.tsx](../../src/features/chat/MediaThumb.tsx) lines [30](../../src/features/chat/MediaThumb.tsx#L30)
   - [src/features/chat/MessageBubble.tsx](../../src/features/chat/MessageBubble.tsx) lines [109](../../src/features/chat/MessageBubble.tsx#L109), [158](../../src/features/chat/MessageBubble.tsx#L158)
   - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [320](../../src/features/content/SubjectContentScreen.tsx#L320)
-  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [385](../../src/features/content/TeacherSubjectBody.tsx#L385)
+  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [392](../../src/features/content/TeacherSubjectBody.tsx#L392)
   - [src/features/content/studentRows.tsx](../../src/features/content/studentRows.tsx) lines [52](../../src/features/content/studentRows.tsx#L52)
   - [src/features/doubts/DoubtScreen.tsx](../../src/features/doubts/DoubtScreen.tsx) lines [110](../../src/features/doubts/DoubtScreen.tsx#L110)
   - [src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) lines [211](../../src/features/doubts/StudentDoubtScreen.tsx#L211)
@@ -7481,7 +7486,7 @@ The notification that opened the app from closed, if any.
 
 - **Used in** 3 files, 5 places:
   - [src/features/content/studentRows.tsx](../../src/features/content/studentRows.tsx) lines [201](../../src/features/content/studentRows.tsx#L201)
-  - [src/features/quizzes/QuizzesTab.tsx](../../src/features/quizzes/QuizzesTab.tsx) lines [59](../../src/features/quizzes/QuizzesTab.tsx#L59), [109](../../src/features/quizzes/QuizzesTab.tsx#L109)
+  - [src/features/quizzes/QuizzesTab.tsx](../../src/features/quizzes/QuizzesTab.tsx) lines [36](../../src/features/quizzes/QuizzesTab.tsx#L36), [86](../../src/features/quizzes/QuizzesTab.tsx#L86)
   - [src/features/teacher/queries.ts](../../src/features/teacher/queries.ts) lines [89](../../src/features/teacher/queries.ts#L89), [152](../../src/features/teacher/queries.ts#L152)
 
 #### `QuizQuestion` — interface · [line 48](../../src/services/quizzesApi.ts#L48)
@@ -7524,10 +7529,10 @@ The notification that opened the app from closed, if any.
 | `questions` | `QuizQuestion[]` | yes |  |
 
 - **Used in** 4 files, 18 places:
+  - [src/features/quizzes/QuizEditor.tsx](../../src/features/quizzes/QuizEditor.tsx) lines [63](../../src/features/quizzes/QuizEditor.tsx#L63)
   - [src/features/quizzes/QuizScreen.tsx](../../src/features/quizzes/QuizScreen.tsx) lines [51](../../src/features/quizzes/QuizScreen.tsx#L51), [142](../../src/features/quizzes/QuizScreen.tsx#L142), [295](../../src/features/quizzes/QuizScreen.tsx#L295), [413](../../src/features/quizzes/QuizScreen.tsx#L413), [480](../../src/features/quizzes/QuizScreen.tsx#L480), [511](../../src/features/quizzes/QuizScreen.tsx#L511), [611](../../src/features/quizzes/QuizScreen.tsx#L611), [630](../../src/features/quizzes/QuizScreen.tsx#L630), [660](../../src/features/quizzes/QuizScreen.tsx#L660)
-  - [src/features/quizzes/QuizzesTab.tsx](../../src/features/quizzes/QuizzesTab.tsx) lines [209](../../src/features/quizzes/QuizzesTab.tsx#L209)
   - [src/features/quizzes/StudentQuizScreen.tsx](../../src/features/quizzes/StudentQuizScreen.tsx) lines [30](../../src/features/quizzes/StudentQuizScreen.tsx#L30), [75](../../src/features/quizzes/StudentQuizScreen.tsx#L75), [261](../../src/features/quizzes/StudentQuizScreen.tsx#L261), [272](../../src/features/quizzes/StudentQuizScreen.tsx#L272)
-  - [src/features/quizzes/TeacherQuizScreen.tsx](../../src/features/quizzes/TeacherQuizScreen.tsx) lines [40](../../src/features/quizzes/TeacherQuizScreen.tsx#L40), [129](../../src/features/quizzes/TeacherQuizScreen.tsx#L129), [214](../../src/features/quizzes/TeacherQuizScreen.tsx#L214), [418](../../src/features/quizzes/TeacherQuizScreen.tsx#L418)
+  - [src/features/quizzes/TeacherQuizScreen.tsx](../../src/features/quizzes/TeacherQuizScreen.tsx) lines [40](../../src/features/quizzes/TeacherQuizScreen.tsx#L40), [126](../../src/features/quizzes/TeacherQuizScreen.tsx#L126), [211](../../src/features/quizzes/TeacherQuizScreen.tsx#L211), [415](../../src/features/quizzes/TeacherQuizScreen.tsx#L415)
 
 #### `AttemptRow` — interface · [line 82](../../src/services/quizzesApi.ts#L82)
 
@@ -7545,7 +7550,7 @@ The notification that opened the app from closed, if any.
 
 - **Used in** 2 files, 2 places:
   - [src/features/quizzes/QuizScreen.tsx](../../src/features/quizzes/QuizScreen.tsx) lines [397](../../src/features/quizzes/QuizScreen.tsx#L397)
-  - [src/features/quizzes/TeacherQuizScreen.tsx](../../src/features/quizzes/TeacherQuizScreen.tsx) lines [364](../../src/features/quizzes/TeacherQuizScreen.tsx#L364)
+  - [src/features/quizzes/TeacherQuizScreen.tsx](../../src/features/quizzes/TeacherQuizScreen.tsx) lines [361](../../src/features/quizzes/TeacherQuizScreen.tsx#L361)
 
 #### `AttemptAnswer` — interface · [line 96](../../src/services/quizzesApi.ts#L96)
 
@@ -9691,7 +9696,7 @@ Adds an assignment (no id) or changes its dates.
   - [src/features/timetable/StaffWeek.tsx](../../src/features/timetable/StaffWeek.tsx) lines [26](../../src/features/timetable/StaffWeek.tsx#L26), [27](../../src/features/timetable/StaffWeek.tsx#L27), [47](../../src/features/timetable/StaffWeek.tsx#L47), [148](../../src/features/timetable/StaffWeek.tsx#L148), [149](../../src/features/timetable/StaffWeek.tsx#L149), [187](../../src/features/timetable/StaffWeek.tsx#L187), [188](../../src/features/timetable/StaffWeek.tsx#L188)
   - [src/features/timetable/StudentLectureScreen.tsx](../../src/features/timetable/StudentLectureScreen.tsx) lines [94](../../src/features/timetable/StudentLectureScreen.tsx#L94), [113](../../src/features/timetable/StudentLectureScreen.tsx#L113)
   - [src/features/timetable/StudentTimetableScreen.tsx](../../src/features/timetable/StudentTimetableScreen.tsx) lines [28](../../src/features/timetable/StudentTimetableScreen.tsx#L28)
-  - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [164](../../src/features/timetable/TeacherLectureScreen.tsx#L164)
+  - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [163](../../src/features/timetable/TeacherLectureScreen.tsx#L163)
   - [src/features/timetable/TeacherTimetableScreen.tsx](../../src/features/timetable/TeacherTimetableScreen.tsx) lines [20](../../src/features/timetable/TeacherTimetableScreen.tsx#L20), [24](../../src/features/timetable/TeacherTimetableScreen.tsx#L24)
   - [src/features/timetable/TeacherWeekGrid.tsx](../../src/features/timetable/TeacherWeekGrid.tsx) lines [15](../../src/features/timetable/TeacherWeekGrid.tsx#L15), [21](../../src/features/timetable/TeacherWeekGrid.tsx#L21), [24](../../src/features/timetable/TeacherWeekGrid.tsx#L24), [25](../../src/features/timetable/TeacherWeekGrid.tsx#L25), [62](../../src/features/timetable/TeacherWeekGrid.tsx#L62), [108](../../src/features/timetable/TeacherWeekGrid.tsx#L108), [109](../../src/features/timetable/TeacherWeekGrid.tsx#L109), [164](../../src/features/timetable/TeacherWeekGrid.tsx#L164)
   - [src/features/timetable/TimetableWeek.tsx](../../src/features/timetable/TimetableWeek.tsx) lines [28](../../src/features/timetable/TimetableWeek.tsx#L28), [29](../../src/features/timetable/TimetableWeek.tsx#L29), [61](../../src/features/timetable/TimetableWeek.tsx#L61), [81](../../src/features/timetable/TimetableWeek.tsx#L81)
