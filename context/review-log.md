@@ -381,3 +381,19 @@ Sent to the lead:
   conflicts; merged result 104 suites / 571 tests, web export.
 
 - Teacher sign-off moved to 7843f39 (d9f5066 merged in): 105 suites / 573 tests, web export.
+
+### 2026-12-25 15:50 UTC: hourly pass 1
+
+- All four design branches merged into the base (teacher 7843f39, head
+  beba7a8). Base 4162d9a: `npm run check` 106 suites / 575 tests, web export.
+- Hosted database: batch11 (billing and console) and batch12 (billing
+  backend and policies) applied since the last pass. Security advisor on
+  the hosted project, no errors; warnings: `internal.default_features`
+  without a fixed search_path; `pg_net` in the public schema;
+  `internal.cross_centre_functions.fn` uses `regprocedure` (blocks
+  pg_upgrade); 3 anon and 253 authenticated definer RPCs (by design:
+  look-ups and the RPC model).
+- Double work: `feat/saas-design-office2` got a WIP commit 192e436 at
+  14:34 (deleted records page, "not yet checked") that repeats the office
+  agent's Recently deleted page, already merged. Not merged anywhere;
+  office2 should be treated as closed.
