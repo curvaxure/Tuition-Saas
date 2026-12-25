@@ -50,7 +50,7 @@ export function UsageBar({
   return (
     <View className="gap-1.5">
       <View className="flex-row items-center justify-between gap-2">
-        <Text className="font-bold text-[14px] leading-[20px]">{label}</Text>
+        <Text className="font-bold text-label">{label}</Text>
         <Text variant="small" tone="muted" numeric>
           {text}
         </Text>
@@ -59,10 +59,10 @@ export function UsageBar({
         accessibilityRole="progressbar"
         accessibilityLabel={`${label}: ${text}`}
         accessibilityValue={{ min: 0, max: 100, now: Math.round(share * 100) }}
-        className="h-2 overflow-hidden rounded-[4px] bg-subtle"
+        className="h-2 overflow-hidden rounded-full bg-subtle"
       >
         <View
-          className={cn('h-full rounded-[4px]', full ? 'bg-warning' : 'bg-ink')}
+          className={cn('h-full rounded-full', full ? 'bg-warning' : 'bg-ink')}
           style={{ width: `${Math.round(share * 100)}%` }}
         />
       </View>
@@ -139,7 +139,7 @@ export function UsageBars({
   return (
     <View className={cn(columns === 2 ? 'flex-row flex-wrap gap-x-6 gap-y-3.5' : 'gap-3')}>
       {items.map((item) => (
-        <View key={item.key} className={columns === 2 ? 'min-w-48 flex-1 basis-[45%]' : undefined}>
+        <View key={item.key} className={columns === 2 ? 'min-w-48 flex-1 basis-pair' : undefined}>
           <UsageBar label={item.label} used={item.used} limit={item.limit} text={item.text} />
         </View>
       ))}
@@ -162,11 +162,7 @@ export function PlanStateLabel({ state, label }: { state: CentreState; label: st
   return (
     <View accessible accessibilityLabel={label} className="flex-row items-center gap-1.5">
       <Icon icon={style.icon} size={16} tone={style.tone} />
-      <Text
-        tone={style.tone}
-        className="font-semibold text-[14px] leading-[18px]"
-        numberOfLines={1}
-      >
+      <Text tone={style.tone} className="font-semibold text-label" numberOfLines={1}>
         {label}
       </Text>
     </View>
@@ -206,7 +202,7 @@ export function IconTile({
       aria-hidden
       className={cn(
         'items-center justify-center',
-        size === 72 ? 'h-[72px] w-[72px] rounded-3xl' : 'h-10 w-10 rounded-lg',
+        size === 72 ? 'h-18 w-18 rounded-3xl' : 'h-10 w-10 rounded-lg',
         box[tone],
       )}
     >
@@ -241,7 +237,7 @@ export function Row({
     <>
       {icon ? <IconTile icon={icon} tone={iconTone} /> : null}
       <View className="min-w-0 flex-1">
-        <Text numberOfLines={1} mono={mono} className={cn('font-semibold', mono && 'text-[14px]')}>
+        <Text numberOfLines={1} mono={mono} className={cn('font-semibold', mono && 'text-label')}>
           {title}
         </Text>
         {subtitle ? (
@@ -276,7 +272,7 @@ export function Eyebrow({ children }: { children: string }) {
     <Text
       accessibilityRole="header"
       tone="muted"
-      className="mt-2.5 mx-0.5 font-bold text-[12px] uppercase leading-[16px] tracking-[0.6px]"
+      className="mt-2.5 mx-0.5 font-bold text-caption uppercase tracking-eyebrow"
     >
       {children}
     </Text>
@@ -347,7 +343,7 @@ export function DangerTextButton({
         full ? 'min-h-12 w-full rounded-xl' : 'min-h-10 rounded-lg px-3.5',
       )}
     >
-      <Text tone="error" className={cn('font-bold', !full && 'text-[14px]')}>
+      <Text tone="error" className={cn('font-bold', !full && 'text-label')}>
         {label}
       </Text>
     </Pressable>

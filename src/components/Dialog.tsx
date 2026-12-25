@@ -63,7 +63,7 @@ export function Dialog({
             'gap-3.5 bg-surface',
             phone
               ? 'pt-2.5 w-full rounded-t-sheet px-5'
-              : 'w-full max-w-form rounded-3xl p-6 shadow-lg desktop:max-w-[440px]',
+              : 'w-full max-w-form rounded-3xl p-6 shadow-lg desktop:max-w-dialog',
           )}
         >
           {phone ? (

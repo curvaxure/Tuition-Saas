@@ -61,10 +61,7 @@ function InvoiceBody({ invoice }: { invoice: Invoice }) {
       <View className="flex-row flex-wrap items-start justify-between gap-4">
         <View className="gap-1">
           <View className="flex-row items-center gap-2">
-            <View
-              className="h-10 w-10 items-center justify-center rounded-[10px] bg-ink"
-              aria-hidden
-            >
+            <View className="h-10 w-10 items-center justify-center rounded-lg bg-ink" aria-hidden>
               <Icon icon={GraduationCap} size={20} tone="onInk" />
             </View>
             <Text className="font-bold">{supplier.name ?? ''}</Text>
@@ -75,9 +72,7 @@ function InvoiceBody({ invoice }: { invoice: Invoice }) {
           <Text variant="small" tone="muted">{`GSTIN ${supplier.gstin ?? ''}`}</Text>
         </View>
         <View className={phone ? 'gap-0.5' : 'items-end gap-0.5'}>
-          <Text className="font-bold text-[20px] leading-[26px]">
-            {t('billing.invoicePage.taxInvoice')}
-          </Text>
+          <Text className="font-bold text-title">{t('billing.invoicePage.taxInvoice')}</Text>
           <Text variant="small" tone="muted">
             {invoice.number}
           </Text>
@@ -128,15 +123,15 @@ function InvoiceBody({ invoice }: { invoice: Invoice }) {
 
       <View>
         <View className="py-2.5 flex-row border-b border-default">
-          <Text tone="muted" className="flex-1 font-bold text-[12px] uppercase tracking-[0.5px]">
+          <Text tone="muted" className="flex-1 font-bold text-caption uppercase tracking-eyebrow">
             {t('billing.invoicePage.item')}
           </Text>
-          <Text tone="muted" className="w-28 font-bold text-[12px] uppercase tracking-[0.5px]">
+          <Text tone="muted" className="w-28 font-bold text-caption uppercase tracking-eyebrow">
             {t('billing.invoicePage.sac')}
           </Text>
           <Text
             tone="muted"
-            className="w-28 text-right font-bold text-[12px] uppercase tracking-[0.5px]"
+            className="w-28 text-right font-bold text-caption uppercase tracking-eyebrow"
           >
             {t('billing.invoicePage.amount')}
           </Text>
@@ -200,9 +195,7 @@ export function InvoiceScreen({ id }: { id: string }) {
   return (
     <ScrollView
       contentContainerClassName={
-        phone
-          ? 'gap-3 px-4 pb-7 pt-2'
-          : 'w-full max-w-content self-center gap-[18px] px-8 pb-10 pt-6'
+        phone ? 'gap-3 px-4 pb-7 pt-2' : 'w-full max-w-content self-center gap-5 px-8 pb-10 pt-6'
       }
     >
       <View className="gap-2.5 flex-row flex-wrap items-center">
@@ -212,9 +205,7 @@ export function InvoiceScreen({ id }: { id: string }) {
           onPress={back}
         />
         <Text
-          className={
-            phone ? 'flex-1 font-bold text-[20px]' : 'flex-1 font-bold text-[24px] leading-[30px]'
-          }
+          className={phone ? 'flex-1 font-bold text-title' : 'flex-1 font-bold text-page-title'}
         >
           {invoice.data ? t('billing.invoicePage.title', { number: invoice.data.number }) : ''}
         </Text>
@@ -228,7 +219,7 @@ export function InvoiceScreen({ id }: { id: string }) {
           onPress={download}
         />
       </View>
-      <View className="w-full max-w-[760px]">
+      <View className="w-full max-w-invoice">
         {invoice.data ? (
           <InvoiceBody invoice={invoice.data} />
         ) : (

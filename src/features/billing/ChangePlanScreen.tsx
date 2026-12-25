@@ -59,7 +59,7 @@ export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string })
   const desktop = breakpoint === 'desktop';
 
   const cards = list.map((plan) => (
-    <View key={plan.code} className={phone ? undefined : 'min-w-48 flex-1 basis-[45%]'}>
+    <View key={plan.code} className={phone ? undefined : 'min-w-48 flex-1 basis-pair'}>
       <PlanCard
         plan={plan}
         cycle={period}
@@ -88,7 +88,7 @@ export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string })
             onPress={back}
           />
           <View className="min-w-0 flex-1">
-            <Text className="font-bold text-[20px] leading-[26px]">{t('billing.plans.title')}</Text>
+            <Text className="font-bold text-title">{t('billing.plans.title')}</Text>
             <Text variant="small" tone="muted" className="font-medium">
               {t('billing.plans.today', { students: usage.students, branches: usage.branches })}
             </Text>
@@ -102,7 +102,7 @@ export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string })
   }
 
   return (
-    <ScrollView contentContainerClassName="w-full max-w-content self-center gap-[18px] px-8 pb-10 pt-6">
+    <ScrollView contentContainerClassName="w-full max-w-content self-center gap-5 px-8 pb-10 pt-6">
       <View className="gap-2.5 flex-row flex-wrap items-center">
         <IconButton
           icon={ArrowLeft}
@@ -110,7 +110,7 @@ export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string })
           onPress={back}
         />
         <View className="min-w-0 flex-1">
-          <Text className="font-bold text-[24px] leading-[30px]">{t('billing.plans.title')}</Text>
+          <Text className="font-bold text-page-title">{t('billing.plans.title')}</Text>
           <Text variant="small" tone="muted">
             {t('billing.plans.todayLong', { students: usage.students, branches: usage.branches })}
           </Text>
@@ -119,11 +119,11 @@ export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string })
           <PeriodSwitch value={period} onChange={setCycle} savePct={savePct} />
         </View>
       </View>
-      <View className={desktop ? 'flex-row items-start gap-[18px]' : 'gap-[18px]'}>
+      <View className={desktop ? 'flex-row items-start gap-5' : 'gap-5'}>
         <View className={desktop ? 'flex-1 flex-row flex-wrap gap-4' : 'flex-row flex-wrap gap-4'}>
           {cards}
         </View>
-        <View className={desktop ? 'w-[380px]' : undefined}>{card}</View>
+        <View className={desktop ? 'w-console-side' : undefined}>{card}</View>
       </View>
     </ScrollView>
   );

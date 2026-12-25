@@ -742,7 +742,7 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [32](../../src/features/home/StudentHomeScreen.tsx#L32)
   - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [30](../../src/features/leave/StaffLeaveScreen.tsx#L30)
   - [src/features/notifications/PushBridge.tsx](../../src/features/notifications/PushBridge.tsx) lines [15](../../src/features/notifications/PushBridge.tsx#L15)
-  - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [82](../../src/features/platform/PlatformShell.tsx#L82)
+  - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [79](../../src/features/platform/PlatformShell.tsx#L79)
   - [src/features/platform/RequirePlatformRole.tsx](../../src/features/platform/RequirePlatformRole.tsx) lines [15](../../src/features/platform/RequirePlatformRole.tsx#L15), [23](../../src/features/platform/RequirePlatformRole.tsx#L23)
   - [src/features/platform/TeamScreen.tsx](../../src/features/platform/TeamScreen.tsx) lines [42](../../src/features/platform/TeamScreen.tsx#L42)
   - [src/features/problems/ProblemsScreen.tsx](../../src/features/problems/ProblemsScreen.tsx) lines [21](../../src/features/problems/ProblemsScreen.tsx#L21)

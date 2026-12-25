@@ -204,7 +204,7 @@ The save input, or which field is wrong.
 
 ### src/features/platform/InstituteScreen.tsx
 
-[src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) · 629 lines
+[src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) · 626 lines
 
 **Imports**
 
@@ -292,7 +292,7 @@ One activity line in words (canvas: "Paid invoice INV-2026-0012").
 
 - **Returns:** `string`
 - **Used in** 1 file, 1 place:
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [179](../../src/features/platform/InstituteScreen.tsx#L179)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [176](../../src/features/platform/InstituteScreen.tsx#L176)
 
 #### `nextText` — function · [line 30](../../src/features/platform/InstitutesScreen.tsx#L30)
 
@@ -345,7 +345,7 @@ The "Next" column: what happens next to this centre.
 
 ### src/features/platform/parts.tsx
 
-[src/features/platform/parts.tsx](../../src/features/platform/parts.tsx) · 277 lines
+[src/features/platform/parts.tsx](../../src/features/platform/parts.tsx) · 271 lines
 
 **Imports**
 
@@ -376,7 +376,7 @@ Canvas .main + .wtop: title (24 px), one line under it, actions on the right.
 - **Returns:** `JSX.Element`
 - **Used in** 9 files, 18 places:
   - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [98](../../src/features/platform/CouponsScreen.tsx#L98), [141](../../src/features/platform/CouponsScreen.tsx#L141)
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [159](../../src/features/platform/InstituteScreen.tsx#L159), [234](../../src/features/platform/InstituteScreen.tsx#L234)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [156](../../src/features/platform/InstituteScreen.tsx#L156), [231](../../src/features/platform/InstituteScreen.tsx#L231)
   - [src/features/platform/InstitutesScreen.tsx](../../src/features/platform/InstitutesScreen.tsx) lines [191](../../src/features/platform/InstitutesScreen.tsx#L191), [230](../../src/features/platform/InstitutesScreen.tsx#L230)
   - [src/features/platform/OverviewScreen.tsx](../../src/features/platform/OverviewScreen.tsx) lines [236](../../src/features/platform/OverviewScreen.tsx#L236), [258](../../src/features/platform/OverviewScreen.tsx#L258)
   - [src/features/platform/PlansScreen.tsx](../../src/features/platform/PlansScreen.tsx) lines [102](../../src/features/platform/PlansScreen.tsx#L102), [112](../../src/features/platform/PlansScreen.tsx#L112)
@@ -385,7 +385,7 @@ Canvas .main + .wtop: title (24 px), one line under it, actions on the right.
   - [src/features/platform/TeamScreen.tsx](../../src/features/platform/TeamScreen.tsx) lines [29](../../src/features/platform/TeamScreen.tsx#L29), [35](../../src/features/platform/TeamScreen.tsx#L35)
   - [src/features/platform/TicketsScreen.tsx](../../src/features/platform/TicketsScreen.tsx) lines [38](../../src/features/platform/TicketsScreen.tsx#L38), [63](../../src/features/platform/TicketsScreen.tsx#L63)
 
-#### `StatCard` — component · [line 59](../../src/features/platform/parts.tsx#L59)
+#### `StatCard` — component · [line 53](../../src/features/platform/parts.tsx#L53)
 
 Canvas stat card: caption, big number, small line.
 
@@ -397,12 +397,12 @@ Canvas stat card: caption, big number, small line.
 
 - **Returns:** `JSX.Element`
 - **Used in** 4 files, 18 places:
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [338](../../src/features/platform/InstituteScreen.tsx#L338), [345](../../src/features/platform/InstituteScreen.tsx#L345), [350](../../src/features/platform/InstituteScreen.tsx#L350), [355](../../src/features/platform/InstituteScreen.tsx#L355)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [335](../../src/features/platform/InstituteScreen.tsx#L335), [342](../../src/features/platform/InstituteScreen.tsx#L342), [347](../../src/features/platform/InstituteScreen.tsx#L347), [352](../../src/features/platform/InstituteScreen.tsx#L352)
   - [src/features/platform/OverviewScreen.tsx](../../src/features/platform/OverviewScreen.tsx) lines [117](../../src/features/platform/OverviewScreen.tsx#L117), [122](../../src/features/platform/OverviewScreen.tsx#L122), [127](../../src/features/platform/OverviewScreen.tsx#L127), [140](../../src/features/platform/OverviewScreen.tsx#L140)
   - [src/features/platform/RevenueScreen.tsx](../../src/features/platform/RevenueScreen.tsx) lines [73](../../src/features/platform/RevenueScreen.tsx#L73), [78](../../src/features/platform/RevenueScreen.tsx#L78), [85](../../src/features/platform/RevenueScreen.tsx#L85), [90](../../src/features/platform/RevenueScreen.tsx#L90)
   - [src/features/platform/SupportScreen.tsx](../../src/features/platform/SupportScreen.tsx) lines [249](../../src/features/platform/SupportScreen.tsx#L249), [253](../../src/features/platform/SupportScreen.tsx#L253), [257](../../src/features/platform/SupportScreen.tsx#L257), [258](../../src/features/platform/SupportScreen.tsx#L258), [264](../../src/features/platform/SupportScreen.tsx#L264), [265](../../src/features/platform/SupportScreen.tsx#L265)
 
-#### `StatRow` — component · [line 88](../../src/features/platform/parts.tsx#L88)
+#### `StatRow` — component · [line 82](../../src/features/platform/parts.tsx#L82)
 
 A row of stat cards (canvas .g4): wraps on narrow screens.
 
@@ -412,12 +412,12 @@ A row of stat cards (canvas .g4): wraps on narrow screens.
 
 - **Returns:** `JSX.Element`
 - **Used in** 4 files, 10 places:
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [337](../../src/features/platform/InstituteScreen.tsx#L337), [360](../../src/features/platform/InstituteScreen.tsx#L360)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [334](../../src/features/platform/InstituteScreen.tsx#L334), [357](../../src/features/platform/InstituteScreen.tsx#L357)
   - [src/features/platform/OverviewScreen.tsx](../../src/features/platform/OverviewScreen.tsx) lines [116](../../src/features/platform/OverviewScreen.tsx#L116), [145](../../src/features/platform/OverviewScreen.tsx#L145)
   - [src/features/platform/RevenueScreen.tsx](../../src/features/platform/RevenueScreen.tsx) lines [72](../../src/features/platform/RevenueScreen.tsx#L72), [95](../../src/features/platform/RevenueScreen.tsx#L95)
   - [src/features/platform/SupportScreen.tsx](../../src/features/platform/SupportScreen.tsx) lines [248](../../src/features/platform/SupportScreen.tsx#L248), [262](../../src/features/platform/SupportScreen.tsx#L262), [263](../../src/features/platform/SupportScreen.tsx#L263), [266](../../src/features/platform/SupportScreen.tsx#L266)
 
-#### `MainAndSide` — component · [line 93](../../src/features/platform/parts.tsx#L93)
+#### `MainAndSide` — component · [line 87](../../src/features/platform/parts.tsx#L87)
 
 Canvas .md: main column and a 380 px side column on desktop.
 
@@ -433,7 +433,7 @@ Canvas .md: main column and a 380 px side column on desktop.
   - [src/features/platform/RevenueScreen.tsx](../../src/features/platform/RevenueScreen.tsx) lines [96](../../src/features/platform/RevenueScreen.tsx#L96)
   - [src/features/platform/TeamScreen.tsx](../../src/features/platform/TeamScreen.tsx) lines [32](../../src/features/platform/TeamScreen.tsx#L32)
 
-#### `Column` — interface · [line 103](../../src/features/platform/parts.tsx#L103)
+#### `Column` — interface · [line 97](../../src/features/platform/parts.tsx#L97)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -443,7 +443,7 @@ Canvas .md: main column and a 380 px side column on desktop.
 
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `Table` — component · [line 111](../../src/features/platform/parts.tsx#L111)
+#### `Table` — component · [line 105](../../src/features/platform/parts.tsx#L105)
 
 Canvas .tbl: uppercase heads, hairline rows; scrolls sideways on phones.
 
@@ -455,12 +455,12 @@ Canvas .tbl: uppercase heads, hairline rows; scrolls sideways on phones.
 - **Returns:** `JSX.Element`
 - **Used in** 5 files, 5 places:
   - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [211](../../src/features/platform/CouponsScreen.tsx#L211)
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [307](../../src/features/platform/InstituteScreen.tsx#L307)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [304](../../src/features/platform/InstituteScreen.tsx#L304)
   - [src/features/platform/InstitutesScreen.tsx](../../src/features/platform/InstitutesScreen.tsx) lines [141](../../src/features/platform/InstitutesScreen.tsx#L141)
   - [src/features/platform/RevenueScreen.tsx](../../src/features/platform/RevenueScreen.tsx) lines [109](../../src/features/platform/RevenueScreen.tsx#L109)
   - [src/features/platform/TeamScreen.tsx](../../src/features/platform/TeamScreen.tsx) lines [62](../../src/features/platform/TeamScreen.tsx#L62)
 
-#### `FilterChip` — component · [line 142](../../src/features/platform/parts.tsx#L142)
+#### `FilterChip` — component · [line 136](../../src/features/platform/parts.tsx#L136)
 
 Canvas .fchip: a pill filter; on = ink.
 
@@ -474,12 +474,12 @@ Canvas .fchip: a pill filter; on = ink.
 - **Returns:** `JSX.Element`
 - **Used in** 5 files, 6 places:
   - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [373](../../src/features/platform/CouponsScreen.tsx#L373), [407](../../src/features/platform/CouponsScreen.tsx#L407)
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [516](../../src/features/platform/InstituteScreen.tsx#L516)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [513](../../src/features/platform/InstituteScreen.tsx#L513)
   - [src/features/platform/InstitutesScreen.tsx](../../src/features/platform/InstitutesScreen.tsx) lines [106](../../src/features/platform/InstitutesScreen.tsx#L106)
   - [src/features/platform/SupportScreen.tsx](../../src/features/platform/SupportScreen.tsx) lines [148](../../src/features/platform/SupportScreen.tsx#L148)
   - [src/features/platform/TicketsScreen.tsx](../../src/features/platform/TicketsScreen.tsx) lines [189](../../src/features/platform/TicketsScreen.tsx#L189)
 
-#### `SearchPill` — component · [line 176](../../src/features/platform/parts.tsx#L176)
+#### `SearchPill` — component · [line 170](../../src/features/platform/parts.tsx#L170)
 
 Canvas .search: subtle pill with a magnifier.
 
@@ -494,7 +494,7 @@ Canvas .search: subtle pill with a magnifier.
 - **Used in** 1 file, 1 place:
   - [src/features/platform/InstitutesScreen.tsx](../../src/features/platform/InstitutesScreen.tsx) lines [116](../../src/features/platform/InstitutesScreen.tsx#L116)
 
-#### `Segmented` — component · [line 206](../../src/features/platform/parts.tsx#L206)
+#### `Segmented` — component · [line 200](../../src/features/platform/parts.tsx#L200)
 
 Canvas .seg: segments on the subtle track (console tabs).
 
@@ -507,9 +507,9 @@ Canvas .seg: segments on the subtle track (console tabs).
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [197](../../src/features/platform/InstituteScreen.tsx#L197)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [194](../../src/features/platform/InstituteScreen.tsx#L194)
 
-#### `FactCard` — component · [line 249](../../src/features/platform/parts.tsx#L249)
+#### `FactCard` — component · [line 243](../../src/features/platform/parts.tsx#L243)
 
 A caption, a bold line and a small line (canvas .card with .cap / b / .small).
 
@@ -522,7 +522,7 @@ A caption, a bold line and a small line (canvas .card with .cap / b / .small).
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 4 places:
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [261](../../src/features/platform/InstituteScreen.tsx#L261), [262](../../src/features/platform/InstituteScreen.tsx#L262), [267](../../src/features/platform/InstituteScreen.tsx#L267), [282](../../src/features/platform/InstituteScreen.tsx#L282)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [258](../../src/features/platform/InstituteScreen.tsx#L258), [259](../../src/features/platform/InstituteScreen.tsx#L259), [264](../../src/features/platform/InstituteScreen.tsx#L264), [279](../../src/features/platform/InstituteScreen.tsx#L279)
 
 ### src/features/platform/PlansScreen.tsx
 
@@ -592,7 +592,7 @@ Whole number or empty (null); undefined when the text is not a number.
 
 ### src/features/platform/PlatformShell.tsx
 
-[src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) · 183 lines
+[src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) · 180 lines
 
 **Imports**
 
@@ -613,13 +613,13 @@ Whole number or empty (null); undefined when the text is not a number.
 
 **Exports**
 
-#### `BrandTile` — component · [line 67](../../src/features/platform/PlatformShell.tsx#L67)
+#### `BrandTile` — component · [line 64](../../src/features/platform/PlatformShell.tsx#L64)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `PlatformShell` — component · [line 77](../../src/features/platform/PlatformShell.tsx#L77)
+#### `PlatformShell` — component · [line 74](../../src/features/platform/PlatformShell.tsx#L74)
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
@@ -679,7 +679,7 @@ Whole number or empty (null); undefined when the text is not a number.
 - **Returns:** `UseQueryResult<{ code: string; name: string; audience: string; sort: number; monthly_price_paise: number \| null; yearly_price_paise: number \| null; student_lim…`
 - **Used in** 3 files, 3 places:
   - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [95](../../src/features/platform/CouponsScreen.tsx#L95)
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [480](../../src/features/platform/InstituteScreen.tsx#L480)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [477](../../src/features/platform/InstituteScreen.tsx#L477)
   - [src/features/platform/PlansScreen.tsx](../../src/features/platform/PlansScreen.tsx) lines [100](../../src/features/platform/PlansScreen.tsx#L100)
 
 #### `useRevenue` — hook · [line 27](../../src/features/platform/queries.ts#L27)
@@ -741,7 +741,7 @@ A console change: refreshes the console's lists (centre, revenue, overview).
 - **Returns:** `UseMutationResult<TResult, Error, TArgs, unknown>`
 - **Used in** 7 files, 18 places:
   - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [257](../../src/features/platform/CouponsScreen.tsx#L257), [274](../../src/features/platform/CouponsScreen.tsx#L274), [324](../../src/features/platform/CouponsScreen.tsx#L324)
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [397](../../src/features/platform/InstituteScreen.tsx#L397), [445](../../src/features/platform/InstituteScreen.tsx#L445), [485](../../src/features/platform/InstituteScreen.tsx#L485), [532](../../src/features/platform/InstituteScreen.tsx#L532), [565](../../src/features/platform/InstituteScreen.tsx#L565), [613](../../src/features/platform/InstituteScreen.tsx#L613)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [394](../../src/features/platform/InstituteScreen.tsx#L394), [442](../../src/features/platform/InstituteScreen.tsx#L442), [482](../../src/features/platform/InstituteScreen.tsx#L482), [529](../../src/features/platform/InstituteScreen.tsx#L529), [562](../../src/features/platform/InstituteScreen.tsx#L562), [610](../../src/features/platform/InstituteScreen.tsx#L610)
   - [src/features/platform/PlansScreen.tsx](../../src/features/platform/PlansScreen.tsx) lines [200](../../src/features/platform/PlansScreen.tsx#L200), [201](../../src/features/platform/PlansScreen.tsx#L201)
   - [src/features/platform/RevenueScreen.tsx](../../src/features/platform/RevenueScreen.tsx) lines [174](../../src/features/platform/RevenueScreen.tsx#L174)
   - [src/features/platform/SupportScreen.tsx](../../src/features/platform/SupportScreen.tsx) lines [100](../../src/features/platform/SupportScreen.tsx#L100), [205](../../src/features/platform/SupportScreen.tsx#L205)

@@ -1006,7 +1006,7 @@ The company's own team (platform owner console, SaaS M2).
 
 - **Type:** `"owner" \| "support" \| "sales" \| "billing"`
 - **Used in** 5 files, 9 places:
-  - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [77](../../src/features/platform/PlatformShell.tsx#L77)
+  - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [74](../../src/features/platform/PlatformShell.tsx#L74)
   - [src/features/platform/RequirePlatformRole.tsx](../../src/features/platform/RequirePlatformRole.tsx) lines [12](../../src/features/platform/RequirePlatformRole.tsx#L12), [22](../../src/features/platform/RequirePlatformRole.tsx#L22)
   - [src/features/platform/TeamScreen.tsx](../../src/features/platform/TeamScreen.tsx) lines [115](../../src/features/platform/TeamScreen.tsx#L115), [148](../../src/features/platform/TeamScreen.tsx#L148)
   - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [111](../../src/features/shell/navConfig.ts#L111), [253](../../src/features/shell/navConfig.ts#L253)
@@ -4804,7 +4804,7 @@ Opens a link made on demand (an export that downloads as a file).
 | `grant` | `{ id: string; ends_at: string; } \| null` | yes |  |
 
 - **Used in** 2 files, 10 places:
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [54](../../src/features/platform/InstituteScreen.tsx#L54), [81](../../src/features/platform/InstituteScreen.tsx#L81), [238](../../src/features/platform/InstituteScreen.tsx#L238), [294](../../src/features/platform/InstituteScreen.tsx#L294), [333](../../src/features/platform/InstituteScreen.tsx#L333), [364](../../src/features/platform/InstituteScreen.tsx#L364), [393](../../src/features/platform/InstituteScreen.tsx#L393), [428](../../src/features/platform/InstituteScreen.tsx#L428), [610](../../src/features/platform/InstituteScreen.tsx#L610)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [54](../../src/features/platform/InstituteScreen.tsx#L54), [81](../../src/features/platform/InstituteScreen.tsx#L81), [235](../../src/features/platform/InstituteScreen.tsx#L235), [291](../../src/features/platform/InstituteScreen.tsx#L291), [330](../../src/features/platform/InstituteScreen.tsx#L330), [361](../../src/features/platform/InstituteScreen.tsx#L361), [390](../../src/features/platform/InstituteScreen.tsx#L390), [425](../../src/features/platform/InstituteScreen.tsx#L425), [607](../../src/features/platform/InstituteScreen.tsx#L607)
   - [src/features/platform/SupportScreen.tsx](../../src/features/platform/SupportScreen.tsx) lines [93](../../src/features/platform/SupportScreen.tsx#L93)
 
 #### `getCentre` — function · [line 150](../../src/services/platformApi.ts#L150)
@@ -4826,7 +4826,7 @@ Opens a link made on demand (an export that downloads as a file).
 
 - **Returns:** `Promise<string>`
 - **Used in** 1 file, 1 place:
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [445](../../src/features/platform/InstituteScreen.tsx#L445)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [442](../../src/features/platform/InstituteScreen.tsx#L442)
 
 #### `changeCentrePlan` — function · [line 158](../../src/services/platformApi.ts#L158)
 
@@ -4838,7 +4838,7 @@ Opens a link made on demand (an export that downloads as a file).
 
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 1 place:
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [486](../../src/features/platform/InstituteScreen.tsx#L486)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [483](../../src/features/platform/InstituteScreen.tsx#L483)
 
 #### `setPaused` — function · [line 166](../../src/services/platformApi.ts#L166)
 
@@ -4849,7 +4849,7 @@ Opens a link made on demand (an export that downloads as a file).
 
 - **Returns:** `Promise<"cancelled" \| "paused" \| "active" \| "trial" \| "past_due" \| "closed">`
 - **Used in** 1 file, 1 place:
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [532](../../src/features/platform/InstituteScreen.tsx#L532)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [529](../../src/features/platform/InstituteScreen.tsx#L529)
 
 #### `scheduleDelete` — function · [line 170](../../src/services/platformApi.ts#L170)
 
@@ -4860,7 +4860,7 @@ Opens a link made on demand (an export that downloads as a file).
 
 - **Returns:** `Promise<string>`
 - **Used in** 1 file, 1 place:
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [565](../../src/features/platform/InstituteScreen.tsx#L565)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [562](../../src/features/platform/InstituteScreen.tsx#L562)
 
 #### `cancelDelete` — function · [line 174](../../src/services/platformApi.ts#L174)
 
@@ -4870,7 +4870,7 @@ Opens a link made on demand (an export that downloads as a file).
 
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 1 place:
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [613](../../src/features/platform/InstituteScreen.tsx#L613)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [610](../../src/features/platform/InstituteScreen.tsx#L610)
 
 #### `saveNote` — function · [line 178](../../src/services/platformApi.ts#L178)
 
@@ -4881,7 +4881,7 @@ Opens a link made on demand (an export that downloads as a file).
 
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 1 place:
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [397](../../src/features/platform/InstituteScreen.tsx#L397)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [394](../../src/features/platform/InstituteScreen.tsx#L394)
 
 #### `PlatformPlan` — type · [line 204](../../src/services/platformApi.ts#L204)
 

@@ -120,7 +120,7 @@ function PlansBody({ plans }: { plans: PlatformPlan[] }) {
   const plan = picked === NEW ? null : (plans.find((p) => p.code === picked) ?? null);
 
   const list = (
-    <View className={desktop ? 'w-[300px]' : undefined}>
+    <View className={desktop ? 'w-plan-list' : undefined}>
       <Tile gap={0} className="overflow-hidden">
         {plans.map((p, index) => {
           const on = p.code === picked;
@@ -163,7 +163,7 @@ function PlansBody({ plans }: { plans: PlatformPlan[] }) {
   );
 
   return (
-    <View className={desktop ? 'flex-row items-start gap-[18px]' : 'gap-[18px]'}>
+    <View className={desktop ? 'flex-row items-start gap-5' : 'gap-5'}>
       {list}
       <View className="min-w-0 flex-1">
         <PlanEditor
@@ -251,10 +251,10 @@ function PlanEditor({
       {owner ? null : <Banner tone="info" message={t('platform.plans.ownerOnly')} />}
       <Tile gap={3.5}>
         <View className="flex-row flex-wrap items-center justify-between gap-3">
-          <Text accessibilityRole="header" className="font-bold text-[18px] leading-[24px]">
+          <Text accessibilityRole="header" className="font-bold text-card-title">
             {t('platform.plans.planTitle', { name: draft.name || t('platform.plans.newPlanName') })}
           </Text>
-          <View className="w-[220px]">
+          <View className="w-switch-row">
             <Switch
               label={t('platform.plans.showOnWebsite')}
               value={draft.show}
@@ -320,7 +320,7 @@ function PlanEditor({
 
       <Tile gap={3}>
         <View>
-          <Text accessibilityRole="header" className="font-bold text-[18px] leading-[24px]">
+          <Text accessibilityRole="header" className="font-bold text-card-title">
             {t('platform.plans.features')}
           </Text>
           <Text variant="small" tone="muted">
@@ -329,7 +329,7 @@ function PlanEditor({
         </View>
         <View className="flex-row flex-wrap gap-x-6 gap-y-1">
           {PLAN_FEATURES.map((feature) => (
-            <View key={feature} className="min-w-56 flex-1 basis-[45%]">
+            <View key={feature} className="min-w-56 flex-1 basis-pair">
               <Switch
                 label={t(`platform.plans.featureNames.${feature}`)}
                 value={draft.features.includes(feature)}

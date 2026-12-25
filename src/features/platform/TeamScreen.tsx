@@ -154,7 +154,7 @@ function InviteForm() {
   const ok = name.trim().length > 0 && EMAIL.test(email.trim());
   return (
     <Tile gap={3.5}>
-      <Text accessibilityRole="header" className="font-bold text-[18px] leading-[24px]">
+      <Text accessibilityRole="header" className="font-bold text-card-title">
         {t('platform.team.add')}
       </Text>
       <TextField

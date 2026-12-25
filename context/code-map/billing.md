@@ -290,7 +290,7 @@ Canvas .seg: two segments on the subtle track.
 
 - **Returns:** `string`
 - **Used in** 1 file, 1 place:
-  - [src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) lines [149](../../src/features/billing/InvoiceScreen.tsx#L149)
+  - [src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) lines [144](../../src/features/billing/InvoiceScreen.tsx#L144)
 
 #### `tooSmall` — function · [line 80](../../src/features/billing/ChangePlanParts.tsx#L80)
 
@@ -431,7 +431,7 @@ True when the centre has more students or branches than the plan allows.
 
 ### src/features/billing/InvoiceScreen.tsx
 
-[src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) · 247 lines
+[src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) · 238 lines
 
 **Imports**
 
@@ -455,7 +455,7 @@ True when the centre has more students or branches than the plan allows.
 
 **Exports**
 
-#### `InvoiceScreen` — component · [line 190](../../src/features/billing/InvoiceScreen.tsx#L190)
+#### `InvoiceScreen` — component · [line 185](../../src/features/billing/InvoiceScreen.tsx#L185)
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
@@ -467,7 +467,7 @@ True when the centre has more students or branches than the plan allows.
 
 ### src/features/billing/parts.tsx
 
-[src/features/billing/parts.tsx](../../src/features/billing/parts.tsx) · 356 lines
+[src/features/billing/parts.tsx](../../src/features/billing/parts.tsx) · 352 lines
 
 **Imports**
 
@@ -499,7 +499,7 @@ True when the centre has more students or branches than the plan allows.
   - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [41](../../src/features/billing/ChangePlanCard.tsx#L41)
   - [src/features/billing/ChangePlanParts.tsx](../../src/features/billing/ChangePlanParts.tsx) lines [105](../../src/features/billing/ChangePlanParts.tsx#L105)
   - [src/features/billing/summary.ts](../../src/features/billing/summary.ts) lines [45](../../src/features/billing/summary.ts#L45)
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [320](../../src/features/platform/InstituteScreen.tsx#L320)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [317](../../src/features/platform/InstituteScreen.tsx#L317)
 
 #### `formatMomentDate` — function · [line 21](../../src/features/billing/parts.tsx#L21)
 
@@ -516,7 +516,7 @@ True when the centre has more students or branches than the plan allows.
   - [src/features/billing/summary.ts](../../src/features/billing/summary.ts) lines [37](../../src/features/billing/summary.ts#L37), [49](../../src/features/billing/summary.ts#L49), [61](../../src/features/billing/summary.ts#L61), [108](../../src/features/billing/summary.ts#L108)
   - [src/features/billing/useBillingActions.ts](../../src/features/billing/useBillingActions.ts) lines [26](../../src/features/billing/useBillingActions.ts#L26)
   - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [166](../../src/features/platform/CouponsScreen.tsx#L166)
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [99](../../src/features/platform/InstituteScreen.tsx#L99), [192](../../src/features/platform/InstituteScreen.tsx#L192), [248](../../src/features/platform/InstituteScreen.tsx#L248), [251](../../src/features/platform/InstituteScreen.tsx#L251), [318](../../src/features/platform/InstituteScreen.tsx#L318), [378](../../src/features/platform/InstituteScreen.tsx#L378), [453](../../src/features/platform/InstituteScreen.tsx#L453)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [99](../../src/features/platform/InstituteScreen.tsx#L99), [189](../../src/features/platform/InstituteScreen.tsx#L189), [245](../../src/features/platform/InstituteScreen.tsx#L245), [248](../../src/features/platform/InstituteScreen.tsx#L248), [315](../../src/features/platform/InstituteScreen.tsx#L315), [375](../../src/features/platform/InstituteScreen.tsx#L375), [450](../../src/features/platform/InstituteScreen.tsx#L450)
   - [src/features/platform/InstitutesScreen.tsx](../../src/features/platform/InstitutesScreen.tsx) lines [42](../../src/features/platform/InstitutesScreen.tsx#L42)
   - [src/features/platform/OverviewScreen.tsx](../../src/features/platform/OverviewScreen.tsx) lines [178](../../src/features/platform/OverviewScreen.tsx#L178)
   - [src/features/platform/RevenueScreen.tsx](../../src/features/platform/RevenueScreen.tsx) lines [124](../../src/features/platform/RevenueScreen.tsx#L124), [175](../../src/features/platform/RevenueScreen.tsx#L175)
@@ -596,7 +596,7 @@ Students, branches, staff logins and storage against the plan.
 - **Used in** 3 files, 3 places:
   - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [95](../../src/features/billing/BillingPhone.tsx#L95)
   - [src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) lines [114](../../src/features/billing/BillingWide.tsx#L114)
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [288](../../src/features/platform/InstituteScreen.tsx#L288)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [285](../../src/features/platform/InstituteScreen.tsx#L285)
 
 #### `PlanStateLabel` — component · [line 160](../../src/features/billing/parts.tsx#L160)
 
@@ -611,14 +611,14 @@ Canvas .st: icon and coloured word (Active, On trial, Payment failed…).
 - **Used in** 8 files, 10 places:
   - [src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) lines [78](../../src/features/billing/BillingWide.tsx#L78)
   - [src/features/billing/InvoiceList.tsx](../../src/features/billing/InvoiceList.tsx) lines [21](../../src/features/billing/InvoiceList.tsx#L21)
-  - [src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) lines [88](../../src/features/billing/InvoiceScreen.tsx#L88)
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [179](../../src/features/platform/InstituteScreen.tsx#L179), [322](../../src/features/platform/InstituteScreen.tsx#L322)
+  - [src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) lines [83](../../src/features/billing/InvoiceScreen.tsx#L83)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [176](../../src/features/platform/InstituteScreen.tsx#L176), [319](../../src/features/platform/InstituteScreen.tsx#L319)
   - [src/features/platform/InstitutesScreen.tsx](../../src/features/platform/InstitutesScreen.tsx) lines [134](../../src/features/platform/InstitutesScreen.tsx#L134), [165](../../src/features/platform/InstitutesScreen.tsx#L165)
   - [src/features/platform/PlansScreen.tsx](../../src/features/platform/PlansScreen.tsx) lines [361](../../src/features/platform/PlansScreen.tsx#L361)
   - [src/features/platform/RevenueScreen.tsx](../../src/features/platform/RevenueScreen.tsx) lines [186](../../src/features/platform/RevenueScreen.tsx#L186)
   - [src/features/platform/TeamScreen.tsx](../../src/features/platform/TeamScreen.tsx) lines [126](../../src/features/platform/TeamScreen.tsx#L126)
 
-#### `IconTile` — component · [line 177](../../src/features/billing/parts.tsx#L177)
+#### `IconTile` — component · [line 173](../../src/features/billing/parts.tsx#L173)
 
 Canvas .ico: a 40 px rounded tile with an icon.
 
@@ -639,7 +639,7 @@ Canvas .ico: a 40 px rounded tile with an icon.
   - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [116](../../src/features/platform/CouponsScreen.tsx#L116)
   - [src/features/platform/SupportScreen.tsx](../../src/features/platform/SupportScreen.tsx) lines [127](../../src/features/platform/SupportScreen.tsx#L127)
 
-#### `Row` — component · [line 219](../../src/features/billing/parts.tsx#L219)
+#### `Row` — component · [line 215](../../src/features/billing/parts.tsx#L215)
 
 Canvas .row inside a flat card: tile, title and subtitle, right side.
 
@@ -660,13 +660,13 @@ Canvas .row inside a flat card: tile, title and subtitle, right side.
   - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [114](../../src/features/billing/BillingPhone.tsx#L114), [125](../../src/features/billing/BillingPhone.tsx#L125)
   - [src/features/billing/InvoiceList.tsx](../../src/features/billing/InvoiceList.tsx) lines [40](../../src/features/billing/InvoiceList.tsx#L40)
   - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [201](../../src/features/platform/CouponsScreen.tsx#L201)
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [380](../../src/features/platform/InstituteScreen.tsx#L380)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [377](../../src/features/platform/InstituteScreen.tsx#L377)
   - [src/features/platform/InstitutesScreen.tsx](../../src/features/platform/InstitutesScreen.tsx) lines [129](../../src/features/platform/InstitutesScreen.tsx#L129)
   - [src/features/platform/OverviewScreen.tsx](../../src/features/platform/OverviewScreen.tsx) lines [60](../../src/features/platform/OverviewScreen.tsx#L60), [71](../../src/features/platform/OverviewScreen.tsx#L71), [85](../../src/features/platform/OverviewScreen.tsx#L85), [207](../../src/features/platform/OverviewScreen.tsx#L207)
   - [src/features/platform/RevenueScreen.tsx](../../src/features/platform/RevenueScreen.tsx) lines [179](../../src/features/platform/RevenueScreen.tsx#L179)
   - [src/features/platform/TeamScreen.tsx](../../src/features/platform/TeamScreen.tsx) lines [53](../../src/features/platform/TeamScreen.tsx#L53)
 
-#### `Eyebrow` — component · [line 274](../../src/features/billing/parts.tsx#L274)
+#### `Eyebrow` — component · [line 270](../../src/features/billing/parts.tsx#L270)
 
 Canvas .eyebrow: small caps section label.
 
@@ -678,7 +678,7 @@ Canvas .eyebrow: small caps section label.
 - **Used in** 1 file, 2 places:
   - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [112](../../src/features/billing/BillingPhone.tsx#L112), [145](../../src/features/billing/BillingPhone.tsx#L145)
 
-#### `Tile` — component · [line 308](../../src/features/billing/parts.tsx#L308)
+#### `Tile` — component · [line 304](../../src/features/billing/parts.tsx#L304)
 
 Canvas .card in its tints (.card.y, .card.ys): 18 radius, 16 padding.
 
@@ -695,10 +695,10 @@ Canvas .card in its tints (.card.y, .card.ys): 18 radius, 16 padding.
   - [src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) lines [41](../../src/features/billing/BillingWide.tsx#L41), [56](../../src/features/billing/BillingWide.tsx#L56), [60](../../src/features/billing/BillingWide.tsx#L60), [65](../../src/features/billing/BillingWide.tsx#L65), [70](../../src/features/billing/BillingWide.tsx#L70), [96](../../src/features/billing/BillingWide.tsx#L96), [112](../../src/features/billing/BillingWide.tsx#L112), [118](../../src/features/billing/BillingWide.tsx#L118), [122](../../src/features/billing/BillingWide.tsx#L122), [145](../../src/features/billing/BillingWide.tsx#L145), [147](../../src/features/billing/BillingWide.tsx#L147), [169](../../src/features/billing/BillingWide.tsx#L169)
   - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [98](../../src/features/billing/ChangePlanCard.tsx#L98), [116](../../src/features/billing/ChangePlanCard.tsx#L116), [121](../../src/features/billing/ChangePlanCard.tsx#L121), [125](../../src/features/billing/ChangePlanCard.tsx#L125), [136](../../src/features/billing/ChangePlanCard.tsx#L136), [200](../../src/features/billing/ChangePlanCard.tsx#L200), [215](../../src/features/billing/ChangePlanCard.tsx#L215), [219](../../src/features/billing/ChangePlanCard.tsx#L219)
   - [src/features/billing/CheckoutReturnScreen.tsx](../../src/features/billing/CheckoutReturnScreen.tsx) lines [81](../../src/features/billing/CheckoutReturnScreen.tsx#L81), [102](../../src/features/billing/CheckoutReturnScreen.tsx#L102)
-  - [src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) lines [60](../../src/features/billing/InvoiceScreen.tsx#L60), [186](../../src/features/billing/InvoiceScreen.tsx#L186)
+  - [src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) lines [60](../../src/features/billing/InvoiceScreen.tsx#L60), [181](../../src/features/billing/InvoiceScreen.tsx#L181)
   - [src/features/billing/PlanStates.tsx](../../src/features/billing/PlanStates.tsx) lines [50](../../src/features/billing/PlanStates.tsx#L50), [61](../../src/features/billing/PlanStates.tsx#L61), [65](../../src/features/billing/PlanStates.tsx#L65), [82](../../src/features/billing/PlanStates.tsx#L82), [114](../../src/features/billing/PlanStates.tsx#L114), [121](../../src/features/billing/PlanStates.tsx#L121), [179](../../src/features/billing/PlanStates.tsx#L179), [192](../../src/features/billing/PlanStates.tsx#L192), [194](../../src/features/billing/PlanStates.tsx#L194), [205](../../src/features/billing/PlanStates.tsx#L205), [213](../../src/features/billing/PlanStates.tsx#L213), [220](../../src/features/billing/PlanStates.tsx#L220)
   - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [115](../../src/features/platform/CouponsScreen.tsx#L115), [128](../../src/features/platform/CouponsScreen.tsx#L128), [170](../../src/features/platform/CouponsScreen.tsx#L170), [174](../../src/features/platform/CouponsScreen.tsx#L174), [198](../../src/features/platform/CouponsScreen.tsx#L198), [249](../../src/features/platform/CouponsScreen.tsx#L249), [354](../../src/features/platform/CouponsScreen.tsx#L354), [444](../../src/features/platform/CouponsScreen.tsx#L444)
-  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [173](../../src/features/platform/InstituteScreen.tsx#L173), [195](../../src/features/platform/InstituteScreen.tsx#L195), [284](../../src/features/platform/InstituteScreen.tsx#L284), [289](../../src/features/platform/InstituteScreen.tsx#L289), [298](../../src/features/platform/InstituteScreen.tsx#L298), [302](../../src/features/platform/InstituteScreen.tsx#L302), [306](../../src/features/platform/InstituteScreen.tsx#L306), [329](../../src/features/platform/InstituteScreen.tsx#L329), [368](../../src/features/platform/InstituteScreen.tsx#L368), [372](../../src/features/platform/InstituteScreen.tsx#L372), [376](../../src/features/platform/InstituteScreen.tsx#L376), [389](../../src/features/platform/InstituteScreen.tsx#L389), [400](../../src/features/platform/InstituteScreen.tsx#L400), [423](../../src/features/platform/InstituteScreen.tsx#L423)
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [170](../../src/features/platform/InstituteScreen.tsx#L170), [192](../../src/features/platform/InstituteScreen.tsx#L192), [281](../../src/features/platform/InstituteScreen.tsx#L281), [286](../../src/features/platform/InstituteScreen.tsx#L286), [295](../../src/features/platform/InstituteScreen.tsx#L295), [299](../../src/features/platform/InstituteScreen.tsx#L299), [303](../../src/features/platform/InstituteScreen.tsx#L303), [326](../../src/features/platform/InstituteScreen.tsx#L326), [365](../../src/features/platform/InstituteScreen.tsx#L365), [369](../../src/features/platform/InstituteScreen.tsx#L369), [373](../../src/features/platform/InstituteScreen.tsx#L373), [386](../../src/features/platform/InstituteScreen.tsx#L386), [397](../../src/features/platform/InstituteScreen.tsx#L397), [420](../../src/features/platform/InstituteScreen.tsx#L420)
   - [src/features/platform/InstitutesScreen.tsx](../../src/features/platform/InstitutesScreen.tsx) lines [127](../../src/features/platform/InstitutesScreen.tsx#L127), [138](../../src/features/platform/InstitutesScreen.tsx#L138), [140](../../src/features/platform/InstitutesScreen.tsx#L140), [187](../../src/features/platform/InstitutesScreen.tsx#L187), [213](../../src/features/platform/InstitutesScreen.tsx#L213), [217](../../src/features/platform/InstitutesScreen.tsx#L217)
   - [src/features/platform/OverviewScreen.tsx](../../src/features/platform/OverviewScreen.tsx) lines [24](../../src/features/platform/OverviewScreen.tsx#L24), [52](../../src/features/platform/OverviewScreen.tsx#L52), [96](../../src/features/platform/OverviewScreen.tsx#L96), [107](../../src/features/platform/OverviewScreen.tsx#L107), [149](../../src/features/platform/OverviewScreen.tsx#L149), [192](../../src/features/platform/OverviewScreen.tsx#L192), [197](../../src/features/platform/OverviewScreen.tsx#L197), [222](../../src/features/platform/OverviewScreen.tsx#L222)
   - [src/features/platform/PlansScreen.tsx](../../src/features/platform/PlansScreen.tsx) lines [124](../../src/features/platform/PlansScreen.tsx#L124), [161](../../src/features/platform/PlansScreen.tsx#L161), [252](../../src/features/platform/PlansScreen.tsx#L252), [319](../../src/features/platform/PlansScreen.tsx#L319), [321](../../src/features/platform/PlansScreen.tsx#L321), [342](../../src/features/platform/PlansScreen.tsx#L342)
@@ -706,9 +706,9 @@ Canvas .card in its tints (.card.y, .card.ys): 18 radius, 16 padding.
   - [src/features/platform/SupportScreen.tsx](../../src/features/platform/SupportScreen.tsx) lines [60](../../src/features/platform/SupportScreen.tsx#L60), [72](../../src/features/platform/SupportScreen.tsx#L72), [105](../../src/features/platform/SupportScreen.tsx#L105), [109](../../src/features/platform/SupportScreen.tsx#L109), [125](../../src/features/platform/SupportScreen.tsx#L125), [161](../../src/features/platform/SupportScreen.tsx#L161), [168](../../src/features/platform/SupportScreen.tsx#L168), [189](../../src/features/platform/SupportScreen.tsx#L189), [208](../../src/features/platform/SupportScreen.tsx#L208), [236](../../src/features/platform/SupportScreen.tsx#L236), [237](../../src/features/platform/SupportScreen.tsx#L237), [270](../../src/features/platform/SupportScreen.tsx#L270)
   - [src/features/platform/TeamScreen.tsx](../../src/features/platform/TeamScreen.tsx) lines [50](../../src/features/platform/TeamScreen.tsx#L50), [84](../../src/features/platform/TeamScreen.tsx#L84), [156](../../src/features/platform/TeamScreen.tsx#L156), [209](../../src/features/platform/TeamScreen.tsx#L209)
   - [src/features/platform/TicketsScreen.tsx](../../src/features/platform/TicketsScreen.tsx) lines [46](../../src/features/platform/TicketsScreen.tsx#L46), [50](../../src/features/platform/TicketsScreen.tsx#L50), [79](../../src/features/platform/TicketsScreen.tsx#L79), [120](../../src/features/platform/TicketsScreen.tsx#L120), [161](../../src/features/platform/TicketsScreen.tsx#L161), [199](../../src/features/platform/TicketsScreen.tsx#L199), [214](../../src/features/platform/TicketsScreen.tsx#L214), [243](../../src/features/platform/TicketsScreen.tsx#L243)
-  - [src/features/platform/parts.tsx](../../src/features/platform/parts.tsx) lines [70](../../src/features/platform/parts.tsx#L70), [82](../../src/features/platform/parts.tsx#L82), [262](../../src/features/platform/parts.tsx#L262), [273](../../src/features/platform/parts.tsx#L273)
+  - [src/features/platform/parts.tsx](../../src/features/platform/parts.tsx) lines [64](../../src/features/platform/parts.tsx#L64), [76](../../src/features/platform/parts.tsx#L76), [256](../../src/features/platform/parts.tsx#L256), [267](../../src/features/platform/parts.tsx#L267)
 
-#### `DangerTextButton` — component · [line 331](../../src/features/billing/parts.tsx#L331)
+#### `DangerTextButton` — component · [line 327](../../src/features/billing/parts.tsx#L327)
 
 Canvas .btn.g with the bad colour (Cancel plan): text only, red.
 
@@ -929,7 +929,7 @@ Plan and billing (Centre head only).
 
 - **Returns:** `UseQueryResult<{ id: string; number: string; issued_on: string; period_start: string \| null; period_end: string \| null; plan_code: string \| null; cycle: "month…`
 - **Used in** 1 file, 1 place:
-  - [src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) lines [193](../../src/features/billing/InvoiceScreen.tsx#L193)
+  - [src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) lines [188](../../src/features/billing/InvoiceScreen.tsx#L188)
 
 #### `useQuote` — hook · [line 34](../../src/features/billing/queries.ts#L34)
 
@@ -1003,7 +1003,7 @@ True while loading (no flash of the lock), false when the plan lacks it.
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, string, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) lines [194](../../src/features/billing/InvoiceScreen.tsx#L194)
+  - [src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) lines [189](../../src/features/billing/InvoiceScreen.tsx#L189)
 
 ### src/features/billing/RequireCentreHead.tsx
 

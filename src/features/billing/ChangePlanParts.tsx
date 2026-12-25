@@ -41,14 +41,14 @@ export function PeriodSwitch({
             aria-pressed={on}
             onPress={() => onChange(option.value)}
             className={cn(
-              'h-[38px] flex-1 items-center justify-center rounded-[10px] px-1.5',
+              'h-10 flex-1 items-center justify-center rounded-lg px-1.5',
               on && 'bg-surface shadow-sm',
             )}
           >
             <Text
               tone={on ? 'primary' : 'muted'}
               numberOfLines={1}
-              className="font-semibold text-[14px] leading-[18px]"
+              className="font-semibold text-label"
             >
               {option.label}
             </Text>
@@ -124,11 +124,11 @@ export function PlanCard({
       )}
     >
       <View className="flex-row items-center justify-between gap-2">
-        <Text className="font-bold text-[18px] leading-[24px]">{plan.name}</Text>
+        <Text className="font-bold text-card-title">{plan.name}</Text>
         {current ? (
           <View className="flex-row items-center gap-1.5">
             <Icon icon={Info} size={16} tone="info" />
-            <Text tone="info" className="font-semibold text-[13px]">
+            <Text tone="info" className="font-semibold text-small">
               {t('billing.plans.yourPlan')}
             </Text>
           </View>
@@ -138,7 +138,7 @@ export function PlanCard({
         {plan.audience}
       </Text>
       <View className="flex-row items-baseline gap-1.5">
-        <Text className="font-bold text-[20px] leading-[26px]">{price}</Text>
+        <Text className="font-bold text-title">{price}</Text>
         <Text variant="small" tone="muted">
           {per}
         </Text>
@@ -149,7 +149,7 @@ export function PlanCard({
       {small ? (
         <View className="flex-row items-center gap-1.5">
           <Icon icon={CircleAlert} size={16} tone="warning" />
-          <Text tone="warning" className="font-semibold text-[13px]">
+          <Text tone="warning" className="font-semibold text-small">
             {t('billing.plans.tooSmall')}
           </Text>
         </View>

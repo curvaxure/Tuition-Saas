@@ -99,14 +99,11 @@ function Institute({ centre }: { centre: CentreDetail }) {
   const joined = formatMomentDate(centre.created_at);
 
   const title = (
-    <Text
-      accessibilityRole="header"
-      className="font-bold text-[24px] leading-[30px] tracking-[-0.3px]"
-    >
+    <Text accessibilityRole="header" className="font-bold text-page-title tracking-page">
       <Text
         accessibilityRole="link"
         onPress={() => router.push('/platform/institutes')}
-        className="font-bold text-[24px] leading-[30px] underline"
+        className="font-bold text-page-title underline"
       >
         {t('platform.institutes.title')}
       </Text>
@@ -175,7 +172,7 @@ function Institute({ centre }: { centre: CentreDetail }) {
           <Avatar name={centre.name} className="h-14 w-14" />
           <View className="min-w-0 flex-1 gap-0.5">
             <View className="flex-row flex-wrap items-center gap-2">
-              <Text className="font-bold text-[18px] leading-[24px]">{centre.name}</Text>
+              <Text className="font-bold text-card-title">{centre.name}</Text>
               <PlanStateLabel state={centre.state} label={stateText(centre.state, t)} />
             </View>
             <Text variant="small" tone="muted" mono>{`${centre.code}.${domain}`}</Text>
@@ -282,7 +279,7 @@ function OverviewTab({ centre }: { centre: CentreDetail }) {
         </FactCard>
       </View>
       <Tile gap={3}>
-        <Text accessibilityRole="header" className="font-bold text-[18px] leading-[24px]">
+        <Text accessibilityRole="header" className="font-bold text-card-title">
           {t('platform.institute.usage')}
         </Text>
         <UsageBars usage={centre.usage} limits={centre.limits} columns={2} />
@@ -406,7 +403,7 @@ function NotesTab({ centre }: { centre: CentreDetail }) {
         multiline
         numberOfLines={4}
         error={error ?? undefined}
-        className="min-h-[96px]"
+        className="min-h-24"
       />
       <View className="flex-row">
         <Button

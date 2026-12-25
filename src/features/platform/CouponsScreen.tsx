@@ -352,7 +352,7 @@ function CouponForm({
 
   return (
     <Tile gap={3.5}>
-      <Text accessibilityRole="header" className="font-bold text-[18px] leading-[24px]">
+      <Text accessibilityRole="header" className="font-bold text-card-title">
         {coupon
           ? t('platform.coupons.editTitle', { code: coupon.code })
           : t('platform.coupons.new')}

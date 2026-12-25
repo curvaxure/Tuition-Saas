@@ -29,7 +29,7 @@ export function BillingWide({
   const details = billing.billing;
 
   return (
-    <ScrollView contentContainerClassName="w-full max-w-content self-center gap-[18px] px-8 pb-10 pt-6">
+    <ScrollView contentContainerClassName="w-full max-w-content self-center gap-5 px-8 pb-10 pt-6">
       <View className="gap-2.5 flex-row flex-wrap items-center">
         <Text variant="small" tone="muted" className="min-w-0 flex-1">
           {t('billing.ownerOnlyLong')}
@@ -66,7 +66,7 @@ export function BillingWide({
       ) : null}
 
       <View className={desktop ? 'flex-row items-start gap-4' : 'gap-4'}>
-        <View className={desktop ? 'flex-[2]' : undefined}>
+        <View className={desktop ? 'flex-2' : undefined}>
           <Tile gap={3.5}>
             <View className="flex-row flex-wrap items-start justify-between gap-2">
               <View>
@@ -74,13 +74,13 @@ export function BillingWide({
                   {t('billing.currentPlan')}
                 </Text>
                 <View className="gap-2.5 flex-row items-center">
-                  <Text className="font-bold text-[24px] leading-[30px]">{summary.planName}</Text>
+                  <Text className="font-bold text-page-title">{summary.planName}</Text>
                   <PlanStateLabel state={summary.state} label={summary.stateLabel} />
                 </View>
               </View>
               {summary.price ? (
                 <View className="items-end">
-                  <Text className="font-bold text-[22px] leading-[28px]">{summary.price}</Text>
+                  <Text className="font-bold text-plan">{summary.price}</Text>
                   <Text variant="small" tone="muted">
                     {summary.perWide}
                   </Text>
@@ -96,7 +96,7 @@ export function BillingWide({
               <Tile tone="soft" gap={3} className="flex-row items-center p-3">
                 <IconTile icon={Tag} tone="white" />
                 <View className="flex-1">
-                  <Text className="font-bold text-[14px]">
+                  <Text className="font-bold text-label">
                     {t('billing.switchYearlyLong', { pct: summary.savePct })}
                   </Text>
                   <Text variant="small" tone="secondary">
@@ -124,7 +124,7 @@ export function BillingWide({
             <View className="flex-row items-center gap-2">
               <IconTile icon={CreditCard} />
               <View className="flex-1">
-                <Text className="font-bold text-[14px]">
+                <Text className="font-bold text-label">
                   {billing.payment_method ?? t('billing.noPaymentMethod')}
                 </Text>
                 {billing.payment_method ? null : (

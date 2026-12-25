@@ -37,14 +37,14 @@ function NavRow({
       aria-current={active ? 'page' : undefined}
       onPress={onPress}
       className={cn(
-        'min-h-[44px] flex-row items-center gap-3 rounded-lg px-3',
+        'min-h-11 flex-row items-center gap-3 rounded-lg px-3',
         active ? 'bg-accent' : 'hover:bg-subtle active:bg-subtle',
       )}
     >
       <Icon icon={icon} size={20} tone={active ? 'onAccent' : 'secondary'} />
       <Text
         tone={active ? 'onAccent' : 'secondary'}
-        className="font-semibold text-[14px]"
+        className="font-semibold text-label"
         numberOfLines={1}
       >
         {label}
@@ -55,10 +55,7 @@ function NavRow({
 
 function GroupLabel({ children }: { children: string }) {
   return (
-    <Text
-      tone="muted"
-      className="px-3 pb-1 pt-3.5 font-bold text-[11px] uppercase tracking-[0.6px]"
-    >
+    <Text tone="muted" className="px-3 pb-1 pt-3.5 font-bold text-micro uppercase tracking-eyebrow">
       {children}
     </Text>
   );
@@ -133,12 +130,12 @@ export function PlatformShell({ role }: { role: PlatformRole }) {
       <View
         accessibilityRole="menu"
         style={{ paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20 }}
-        className="w-[248px] gap-1 border-r border-default px-3.5"
+        className="w-console-nav gap-1 border-r border-default px-3.5"
       >
         <View className="gap-2.5 flex-row items-center px-1.5 pb-3.5">
           <BrandTile />
           <View className="flex-1">
-            <Text className="font-bold text-[15px]" numberOfLines={1}>
+            <Text className="font-bold text-body-tight" numberOfLines={1}>
               {t('saas.brandName')}
             </Text>
             <Text variant="caption" tone="muted">

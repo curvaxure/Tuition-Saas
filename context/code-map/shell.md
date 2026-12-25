@@ -298,7 +298,7 @@ One menu entry: a bottom-bar tab on phones, a side-nav row on wide screens.
 | `group` | `"public" \| "platform" \| undefined` | no | Console: the side nav group it sits under. |
 
 - **Used in** 6 files, 6 places:
-  - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [85](../../src/features/platform/PlatformShell.tsx#L85)
+  - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [82](../../src/features/platform/PlatformShell.tsx#L82)
   - [src/features/shell/BottomTabBar.tsx](../../src/features/shell/BottomTabBar.tsx) lines [9](../../src/features/shell/BottomTabBar.tsx#L9)
   - [src/features/shell/MoreScreen.tsx](../../src/features/shell/MoreScreen.tsx) lines [52](../../src/features/shell/MoreScreen.tsx#L52)
   - [src/features/shell/NavButton.tsx](../../src/features/shell/NavButton.tsx) lines [11](../../src/features/shell/NavButton.tsx#L11)
@@ -320,7 +320,7 @@ Console items a company role may open (owner: all; team: owner only).
 
 - **Returns:** `NavItem[]`
 - **Used in** 1 file, 1 place:
-  - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [83](../../src/features/platform/PlatformShell.tsx#L83)
+  - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [80](../../src/features/platform/PlatformShell.tsx#L80)
 
 #### `PLATFORM_WEBSITE_ICON` — function · [line 260](../../src/features/shell/navConfig.ts#L260)
 
@@ -330,7 +330,7 @@ Console items a company role may open (owner: all; team: owner only).
 
 - **Returns:** `ReactNode`
 - **Used in** 1 file, 1 place:
-  - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [163](../../src/features/platform/PlatformShell.tsx#L163)
+  - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [160](../../src/features/platform/PlatformShell.tsx#L160)
 
 #### `MORE_ITEM` — constant · [line 263](../../src/features/shell/navConfig.ts#L263)
 
@@ -409,7 +409,7 @@ The item whose page is showing, by longest matching href.
 
 - **Returns:** `NavItem \| undefined`
 - **Used in** 2 files, 3 places:
-  - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [84](../../src/features/platform/PlatformShell.tsx#L84)
+  - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [81](../../src/features/platform/PlatformShell.tsx#L81)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [50](../../src/features/shell/AppShell.tsx#L50), [54](../../src/features/shell/AppShell.tsx#L54)
 
 ### src/features/shell/OverflowList.tsx

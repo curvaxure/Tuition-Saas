@@ -59,7 +59,7 @@ function Cell({ children, wide = false }: { children: ReactNode; wide?: boolean 
 function HeadCell({ label, wide = false }: { label: string; wide?: boolean }) {
   return (
     <Cell wide={wide}>
-      <Text tone="muted" className="font-bold text-[12px] uppercase tracking-[0.5px]">
+      <Text tone="muted" className="font-bold text-caption uppercase tracking-eyebrow">
         {label}
       </Text>
     </Cell>

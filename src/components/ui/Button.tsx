@@ -11,10 +11,13 @@ import { Text, type TextTone } from './Text';
 /**
  * primary: the main action (yellow, filled). secondary: other actions (blue
  * tint). outline: neutral (Cancel, Back). ghost: minor, text only. danger:
- * delete, sign out, refund.
+ * delete, sign out, refund. ink: dark filled (canvas .btn.ink, website "Talk
+ * to sales" and "See plans and prices"). inkOutline: outline on the dark
+ * website band. destructive: filled red confirm (cancel plan, delete).
  */
 export type ButtonVariant =
   'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'ink' | 'inkOutline' | 'destructive';
+/** sm: canvas .btn.sm, 40 high (website header, inline actions). */
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const containerClass: Record<ButtonVariant, string> = {
@@ -23,11 +26,8 @@ const containerClass: Record<ButtonVariant, string> = {
   outline: 'border border-strong bg-surface hover:bg-subtle active:bg-subtle',
   ghost: 'bg-transparent hover:bg-subtle active:bg-subtle',
   danger: 'border border-strong bg-surface hover:bg-error-soft active:bg-error-soft',
-  // Canvas .btn.ink: dark filled (Change plan, Talk to us).
   ink: 'bg-ink hover:opacity-90 active:opacity-90',
-  // Outline on the ink band (canvas dark website band).
   inkOutline: 'border border-on-ink-muted bg-transparent hover:opacity-90 active:opacity-90',
-  // Canvas confirm buttons for cancel and delete: filled red.
   destructive: 'bg-error hover:opacity-90 active:opacity-90',
 };
 
@@ -91,8 +91,7 @@ export function Button({
       aria-busy={loading}
       disabled={inactive}
       className={cn(
-        // Canvas .btn: radius 14, 48 high (lg 56), 20 side padding;
-        // .btn.sm: radius 12, 40 high, 14 side padding, 14 px text.
+        // Canvas .btn: radius 14, 48 high (lg 56), 20 side padding.
         'flex-row items-center justify-center gap-2',
         size === 'sm' ? 'min-h-10 rounded-lg px-3.5' : 'rounded-xl px-5',
         size === 'lg' ? 'min-h-14' : size === 'md' ? 'min-h-12' : null,
@@ -111,11 +110,7 @@ export function Button({
       <Text
         variant="bodyStrong"
         tone={labelTone[variant]}
-        className={cn(
-          'font-bold',
-          size === 'lg' && 'text-[16px]',
-          size === 'sm' && 'text-[14px] leading-[18px]',
-        )}
+        className={cn('font-bold', size === 'lg' && 'text-[16px]', size === 'sm' && 'text-label')}
       >
         {label}
       </Text>
