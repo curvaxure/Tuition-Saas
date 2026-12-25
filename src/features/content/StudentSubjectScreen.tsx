@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { QueryView } from '@/components/editor';
 import { EmptyState } from '@/components/ui';
-import { StudentBody } from '@/features/student/parts';
+import { PageHeader, StudentBody } from '@/features/student/parts';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 
 import { useSubjectTeachers } from './StudentClassroomScreen';
@@ -26,6 +26,10 @@ export function StudentSubjectScreen() {
   );
   return (
     <StudentBody reading={!wide}>
+      <PageHeader
+        title={subject?.subjectName ?? t('content.home.student')}
+        fallback="/student/classroom"
+      />
       <QueryView
         pending={subjects.isPending}
         error={subjects.isError}

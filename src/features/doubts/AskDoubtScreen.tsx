@@ -22,7 +22,7 @@ import {
 } from '@/components/ui';
 import { useContentSubjects } from '@/features/content/queries';
 import { useSubjectTeachers } from '@/features/content/StudentClassroomScreen';
-import { CardHead, Eyebrow, StickyBar, StudentBody } from '@/features/student/parts';
+import { CardHead, Eyebrow, PageHeader, StickyBar, StudentBody } from '@/features/student/parts';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 import { useFeature } from '@/lib/useFeature';
 
@@ -84,6 +84,8 @@ export function AskDoubtScreen() {
       </StudentBody>
     );
   }
+
+  const header = <PageHeader title={t('doubts.ask')} fallback="/student/classroom" />;
 
   const form = (
     <View className="gap-3.5">
@@ -177,6 +179,7 @@ export function AskDoubtScreen() {
     >
       {wide ? (
         <StudentBody>
+          {header}
           <View className="flex-row items-start gap-4.5">
             <Card className="min-w-0 flex-1 gap-3.5">
               <Text accessibilityRole="header" variant="heading">
@@ -201,6 +204,7 @@ export function AskDoubtScreen() {
       ) : (
         <View className="flex-1">
           <StudentBody reading>
+            {header}
             {form}
             {alreadyAsked ? (
               <>

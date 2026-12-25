@@ -7,7 +7,7 @@ import { QueryView } from '@/components/editor';
 import { FileViewer } from '@/components/files/FileViewer';
 import { Card, EmptyState, Icon, Text } from '@/components/ui';
 import { useSubjectTeachers } from '@/features/content/StudentClassroomScreen';
-import { StudentBody, SubjectTile } from '@/features/student/parts';
+import { PageHeader, StudentBody, SubjectTile } from '@/features/student/parts';
 import type { AssignmentDetail } from '@/services/assignmentsApi';
 
 import { closeNote } from './AssignmentsTab';
@@ -50,6 +50,7 @@ function Header({ data }: { data: AssignmentDetail }) {
   const close = closeNote(data, t);
   return (
     <>
+      <PageHeader title={t('assignments.student.title')} fallback="/student/classroom" />
       <View>
         <View className="flex-row items-center gap-2">
           <SubjectTile name={data.subjectName} size={36} />

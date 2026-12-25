@@ -266,7 +266,8 @@
       "marked": "Attendance is marked in class",
       "forThis": "For this lecture",
       "recording": "Recording on YouTube",
-      "cantCome": "Can't come? Tell the centre from I will be absent on Home."
+      "cantCome": "Can't come? Tell the centre from I will be absent on Home.",
+      "title": "Lecture"
     }
   },
   "auth": {
@@ -1514,7 +1515,8 @@
       "files_one": "{{count}} file",
       "files_other": "{{count}} files",
       "notGraded": "Not graded yet",
-      "gradeLater": "{{name}} will grade this after the due date."
+      "gradeLater": "{{name}} will grade this after the due date.",
+      "title": "Assignment"
     }
   },
   "announcements": {
@@ -1988,7 +1990,8 @@
       "progress": "Questions done",
       "skip": "Skip",
       "next": "Next",
-      "back": "Back"
+      "back": "Back",
+      "title": "Quiz"
     }
   },
   "myExams": {
@@ -2143,7 +2146,10 @@
     "alreadyAsked": "Already asked",
     "answeredLine_one": "Answered · {{count}} reply",
     "answeredLine_other": "Answered · {{count}} replies",
-    "whoSees": "Your teachers and the other students in {{batch}} can read your doubt and its answers."
+    "whoSees": "Your teachers and the other students in {{batch}} can read your doubt and its answers.",
+    "student": {
+      "title": "Doubt"
+    }
   },
   "enquiries": {
     "title": "Enquiries",

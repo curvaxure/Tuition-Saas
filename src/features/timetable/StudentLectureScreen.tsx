@@ -22,7 +22,14 @@ import {
   useNow,
   type LectureState,
 } from '@/features/student/lectures';
-import { Eyebrow, StickyBar, StudentBody, SubjectHero, timeParts } from '@/features/student/parts';
+import {
+  Eyebrow,
+  PageHeader,
+  StickyBar,
+  StudentBody,
+  SubjectHero,
+  timeParts,
+} from '@/features/student/parts';
 import { formatDayShort, istDate } from '@/lib/dates';
 import { formatBytes } from '@/lib/files';
 import { toAppError } from '@/lib/errors';
@@ -55,6 +62,7 @@ export function StudentLectureScreen() {
   return (
     <View className="flex-1">
       <StudentBody reading>
+        <PageHeader title={t('timetable.studentLecture.title')} fallback="/student/timetable" />
         <QueryView
           pending={lecture.isPending}
           error={lecture.isError}
@@ -83,11 +91,7 @@ export function StudentLectureScreen() {
   );
 }
 
-function whenTitle(
-  t: TFunction,
-  lecture: Lecture,
-  state: LectureState,
-) {
+function whenTitle(t: TFunction, lecture: Lecture, state: LectureState) {
   switch (state.kind) {
     case 'off':
       return lecture.cancelReason

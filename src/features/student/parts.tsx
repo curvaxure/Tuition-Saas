@@ -2,14 +2,19 @@
 // (design/canvas/S-*.dc.html and W-S-*.dc.html, shared.css): the page body,
 // eyebrow titles, card headers, subject tiles, stat tiles and the lecture
 // time column. Tokens only (ui-context.md); kit components do the rest.
+import { router } from 'expo-router';
+import { ChevronLeft } from 'lucide-react-native';
 import { createElement, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
+import Svg, { Circle } from 'react-native-svg';
 
 import { subjectIcon } from '@/components/SubjectArt';
-import { Text } from '@/components/ui';
+import { IconButton, Text } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { formatIstTime } from '@/lib/dates';
 import { SUBJECT_INK, subjectColour } from '@/theme/subjects';
+import { useTheme } from '@/theme/ThemeProvider';
 
 /**
  * The scrolling page (canvas `.scroll`: 8 / 16 / 28 padding, 12 gap; web
@@ -33,6 +38,44 @@ export function StudentBody({
         {children}
       </View>
     </ScrollView>
+  );
+}
+
+/**
+ * A sub-page's head (canvas `.top` with `.back`): the back arrow, the page
+ * title (20/26 bold) and a muted line under it. Back goes to `fallback`
+ * when there is no history (a link opened straight).
+ */
+export function PageHeader({
+  title,
+  sub,
+  fallback,
+}: {
+  title: string;
+  sub?: string;
+  fallback: string;
+}) {
+  const { t } = useTranslation();
+  return (
+    <View className="-mt-1 flex-row items-center gap-2.5">
+      <IconButton
+        icon={ChevronLeft}
+        size={22}
+        accessibilityLabel={t('shell.back')}
+        onPress={() => (router.canGoBack() ? router.back() : router.replace(fallback as never))}
+        className="-ml-3"
+      />
+      <View className="min-w-0 flex-1">
+        <Text accessibilityRole="header" variant="title" numberOfLines={2}>
+          {title}
+        </Text>
+        {sub ? (
+          <Text variant="small" tone="muted" className="font-medium" numberOfLines={1}>
+            {sub}
+          </Text>
+        ) : null}
+      </View>
+    </View>
   );
 }
 
@@ -269,6 +312,57 @@ export function SubjectHero({ name, title, sub }: { name: string; title: string;
           {sub}
         </Text>
       ) : null}
+    </View>
+  );
+}
+
+const RING = 76;
+const STROKE = 9;
+
+/** Canvas `.ring` (76 px, stroke 9) on the yellow card: an ink arc on a pale track. */
+export function Ring({ percent }: { percent: number }) {
+  const { colors } = useTheme();
+  const r = (RING - STROKE) / 2;
+  const length = 2 * Math.PI * r;
+  return (
+    <View aria-hidden>
+      <Svg width={RING} height={RING}>
+        <Circle
+          cx={RING / 2}
+          cy={RING / 2}
+          r={r}
+          stroke={colors['--bg-surface']}
+          strokeWidth={STROKE}
+          fill="none"
+          opacity={0.6}
+        />
+        <Circle
+          cx={RING / 2}
+          cy={RING / 2}
+          r={r}
+          stroke={colors['--text-primary']}
+          strokeWidth={STROKE}
+          strokeLinecap="round"
+          fill="none"
+          strokeDasharray={`${(length * Math.min(100, Math.max(0, percent))) / 100} ${length}`}
+          transform={`rotate(-90 ${RING / 2} ${RING / 2})`}
+        />
+      </Svg>
+    </View>
+  );
+}
+
+/** Canvas `.bar` filled in the subject's colour (attendance by subject). */
+export function SubjectBar({ name, percent }: { name: string; percent: number }) {
+  return (
+    <View aria-hidden className="h-2 overflow-hidden rounded-full bg-subtle">
+      <View
+        className="h-full rounded-full"
+        style={{
+          width: `${Math.min(100, Math.max(0, percent))}%`,
+          backgroundColor: subjectColour(name),
+        }}
+      />
     </View>
   );
 }

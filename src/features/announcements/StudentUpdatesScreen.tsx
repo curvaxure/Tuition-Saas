@@ -6,7 +6,7 @@ import { ScrollView, View } from 'react-native';
 import { QueryView } from '@/components/editor';
 import { FileViewer } from '@/components/files/FileViewer';
 import { Card, Chip, EmptyState, IconTile, Text } from '@/components/ui';
-import { StudentBody } from '@/features/student/parts';
+import { PageHeader, StudentBody } from '@/features/student/parts';
 import { daysAgo, fromTeacher, postIcon } from '@/features/student/updates';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 import type { Announcement } from '@/services/announcementsApi';
@@ -30,6 +30,7 @@ export function StudentUpdatesScreen() {
   );
   return (
     <StudentBody reading>
+      <PageHeader title={t('announcements.title_student')} fallback="/student" />
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <View className="flex-row gap-2 py-0.5" accessibilityRole="radiogroup">
           {(['all', 'office', 'teachers'] as const).map((value) => (

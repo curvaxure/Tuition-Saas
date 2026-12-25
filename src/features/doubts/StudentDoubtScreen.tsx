@@ -21,7 +21,7 @@ import {
 } from '@/components/ui';
 import { askDoubtPath } from '@/features/content/StudentSubjectContent';
 import { DeleteButton } from '@/features/content/parts';
-import { StickyBar, StudentBody, SubjectTile } from '@/features/student/parts';
+import { PageHeader, StickyBar, StudentBody, SubjectTile } from '@/features/student/parts';
 import { cn } from '@/lib/cn';
 import { formatDate, istDate } from '@/lib/dates';
 import { toAppError } from '@/lib/errors';
@@ -69,6 +69,11 @@ export function StudentDoubtScreen() {
   return (
     <View className="flex-1">
       <StudentBody reading={!wide}>
+        <PageHeader
+          title={t('doubts.student.title')}
+          sub={data?.subjectName}
+          fallback="/student/classroom"
+        />
         {wide && data ? (
           <View className="flex-row items-start gap-4.5">
             <SubjectDoubts doubt={data} />

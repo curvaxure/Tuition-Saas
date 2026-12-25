@@ -19,7 +19,7 @@ import {
 } from '@/components/ui';
 import { dueWhen } from '@/features/assignments/AssignmentsTab';
 import { formatMarks } from '@/features/assignments/schema';
-import { StickyBar, StudentBody } from '@/features/student/parts';
+import { PageHeader, StickyBar, StudentBody } from '@/features/student/parts';
 import { cn } from '@/lib/cn';
 import { useFeature } from '@/lib/useFeature';
 import type { AttemptView, QuizDetail, QuizQuestion } from '@/services/quizzesApi';
@@ -58,9 +58,11 @@ export function StudentQuizScreen() {
         <Submitted quiz={data} />
       ) : data.closed ? (
         <StudentBody reading>
-          <Text accessibilityRole="header" variant="title">
-            {data.title}
-          </Text>
+          <PageHeader
+            title={t('quizzes.student.title')}
+            sub={data.title}
+            fallback="/student/classroom"
+          />
           <Banner tone="info" message={t('quizzes.closedMissed')} />
         </StudentBody>
       ) : (
@@ -112,9 +114,11 @@ function TakeQuiz({ quiz }: { quiz: QuizDetail }) {
     <View className="flex-1">
       <StudentBody reading>
         <View>
-          <Text accessibilityRole="header" variant="heading">
-            {quiz.title}
-          </Text>
+          <PageHeader
+            title={t('quizzes.student.title')}
+            sub={quiz.title}
+            fallback="/student/classroom"
+          />
           <View className="mt-1 flex-row items-center justify-between gap-2">
             <Text variant="caption" tone="muted">
               {t('quizzes.student.questionOf', { number: index + 1, count })}
@@ -270,9 +274,11 @@ function Result({ quiz, attempt }: { quiz: QuizDetail; attempt: AttemptView }) {
   const total = totalOf(quiz);
   return (
     <>
-      <Text accessibilityRole="header" variant="title">
-        {quiz.title}
-      </Text>
+      <PageHeader
+        title={t('quizzes.student.title')}
+        sub={quiz.title}
+        fallback="/student/classroom"
+      />
       <Card tone={attempt.marks !== null ? 'success' : 'default'}>
         <Text variant="heading">
           {attempt.marks !== null
