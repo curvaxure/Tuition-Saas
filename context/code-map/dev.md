@@ -39,68 +39,68 @@
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 14 places:
-  - [src/features/dev/gallerySections.tsx](../../src/features/dev/gallerySections.tsx) lines [32](../../src/features/dev/gallerySections.tsx#L32), [47](../../src/features/dev/gallerySections.tsx#L47), [54](../../src/features/dev/gallerySections.tsx#L54), [71](../../src/features/dev/gallerySections.tsx#L71), [80](../../src/features/dev/gallerySections.tsx#L80), [92](../../src/features/dev/gallerySections.tsx#L92), [99](../../src/features/dev/gallerySections.tsx#L99), [116](../../src/features/dev/gallerySections.tsx#L116), [124](../../src/features/dev/gallerySections.tsx#L124), [130](../../src/features/dev/gallerySections.tsx#L130), [138](../../src/features/dev/gallerySections.tsx#L138), [168](../../src/features/dev/gallerySections.tsx#L168), [175](../../src/features/dev/gallerySections.tsx#L175), [181](../../src/features/dev/gallerySections.tsx#L181)
+  - [src/features/dev/gallerySections.tsx](../../src/features/dev/gallerySections.tsx) lines [35](../../src/features/dev/gallerySections.tsx#L35), [56](../../src/features/dev/gallerySections.tsx#L56), [63](../../src/features/dev/gallerySections.tsx#L63), [87](../../src/features/dev/gallerySections.tsx#L87), [96](../../src/features/dev/gallerySections.tsx#L96), [108](../../src/features/dev/gallerySections.tsx#L108), [115](../../src/features/dev/gallerySections.tsx#L115), [132](../../src/features/dev/gallerySections.tsx#L132), [140](../../src/features/dev/gallerySections.tsx#L140), [146](../../src/features/dev/gallerySections.tsx#L146), [154](../../src/features/dev/gallerySections.tsx#L154), [184](../../src/features/dev/gallerySections.tsx#L184), [191](../../src/features/dev/gallerySections.tsx#L191), [199](../../src/features/dev/gallerySections.tsx#L199)
 
 ### src/features/dev/gallerySections.tsx
 
-[src/features/dev/gallerySections.tsx](../../src/features/dev/gallerySections.tsx) · 184 lines
+[src/features/dev/gallerySections.tsx](../../src/features/dev/gallerySections.tsx) · 218 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
 | `react-i18next` | `useTranslation` |
-| `lucide-react-native` | `Bell`, `CalendarCheck`, `FileText`, `Plus`, `Wallet` |
+| `lucide-react-native` | `Bell`, `CalendarCheck`, `Check`, `FileText`, `Megaphone`, `Plus`, `Wallet` |
 | `react` | `useState` |
 | `react-native` | `View` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Badge`, `Banner`, `Button`, `Card`, `EmptyState`, `ErrorState`, `IconButton`, `ListItem`, `PasswordField`, `Skeleton`, `STATUS_STYLES`, `StatusLabel`, `Text`, `TextField`, `useToast`, `Status` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Badge`, `Banner`, `Button`, `Card`, `EmptyState`, `ErrorState`, `IconButton`, `IconTile`, `ListItem`, `PasswordField`, `Segmented`, `Skeleton`, `SkeletonList`, `STATUS_STYLES`, `StatusLabel`, `Text`, `TextField`, `useToast`, `Status` |
 | [src/features/dev/GallerySection.tsx](../../src/features/dev/GallerySection.tsx) | `GallerySection` |
 
 **Exports**
 
-#### `TextSection` — component · [line 29](../../src/features/dev/gallerySections.tsx#L29)
+#### `TextSection` — component · [line 32](../../src/features/dev/gallerySections.tsx#L32)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
   - [src/features/dev/UiGalleryScreen.tsx](../../src/features/dev/UiGalleryScreen.tsx) lines [46](../../src/features/dev/UiGalleryScreen.tsx#L46)
 
-#### `ButtonSection` — component · [line 51](../../src/features/dev/gallerySections.tsx#L51)
+#### `ButtonSection` — component · [line 60](../../src/features/dev/gallerySections.tsx#L60)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
   - [src/features/dev/UiGalleryScreen.tsx](../../src/features/dev/UiGalleryScreen.tsx) lines [47](../../src/features/dev/UiGalleryScreen.tsx#L47)
 
-#### `FieldSection` — component · [line 75](../../src/features/dev/gallerySections.tsx#L75)
+#### `FieldSection` — component · [line 91](../../src/features/dev/gallerySections.tsx#L91)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
   - [src/features/dev/UiGalleryScreen.tsx](../../src/features/dev/UiGalleryScreen.tsx) lines [48](../../src/features/dev/UiGalleryScreen.tsx#L48)
 
-#### `CardSection` — component · [line 96](../../src/features/dev/gallerySections.tsx#L96)
+#### `CardSection` — component · [line 112](../../src/features/dev/gallerySections.tsx#L112)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
   - [src/features/dev/UiGalleryScreen.tsx](../../src/features/dev/UiGalleryScreen.tsx) lines [49](../../src/features/dev/UiGalleryScreen.tsx#L49)
 
-#### `StatusSection` — component · [line 120](../../src/features/dev/gallerySections.tsx#L120)
+#### `StatusSection` — component · [line 136](../../src/features/dev/gallerySections.tsx#L136)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
   - [src/features/dev/UiGalleryScreen.tsx](../../src/features/dev/UiGalleryScreen.tsx) lines [50](../../src/features/dev/UiGalleryScreen.tsx#L50)
 
-#### `FeedbackSection` — component · [line 134](../../src/features/dev/gallerySections.tsx#L134)
+#### `FeedbackSection` — component · [line 150](../../src/features/dev/gallerySections.tsx#L150)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
   - [src/features/dev/UiGalleryScreen.tsx](../../src/features/dev/UiGalleryScreen.tsx) lines [51](../../src/features/dev/UiGalleryScreen.tsx#L51)
 
-#### `LoadingSection` — component · [line 172](../../src/features/dev/gallerySections.tsx#L172)
+#### `LoadingSection` — component · [line 188](../../src/features/dev/gallerySections.tsx#L188)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`

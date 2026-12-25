@@ -61,11 +61,11 @@ Icon and colour for a notification kind, so the inbox reads at a glance.
 
 - **Returns:** `KindStyle`
 - **Used in** 1 file, 1 place:
-  - [src/features/notifications/NotificationsScreen.tsx](../../src/features/notifications/NotificationsScreen.tsx) lines [136](../../src/features/notifications/NotificationsScreen.tsx#L136)
+  - [src/features/notifications/NotificationsScreen.tsx](../../src/features/notifications/NotificationsScreen.tsx) lines [167](../../src/features/notifications/NotificationsScreen.tsx#L167)
 
 ### src/features/notifications/NotificationsScreen.tsx
 
-[src/features/notifications/NotificationsScreen.tsx](../../src/features/notifications/NotificationsScreen.tsx) · 174 lines
+[src/features/notifications/NotificationsScreen.tsx](../../src/features/notifications/NotificationsScreen.tsx) · 212 lines
 
 **Imports**
 
@@ -76,13 +76,14 @@ Icon and colour for a notification kind, so the inbox reads at a glance.
 | `react` | `useState` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `Pressable`, `View` |
-| [src/components/filterButton.tsx](../../src/components/filterButton.tsx) | `FilterButton` |
+| [src/components/editor.tsx](../../src/components/editor.tsx) | `ChoiceChips` |
 | [src/components/listSearch.tsx](../../src/components/listSearch.tsx) | `ListSearch` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `EmptyState`, `ErrorState`, `Icon`, `Skeleton`, `Text`, `useToast` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `EmptyState`, `ErrorState`, `Icon`, `Segmented`, `SkeletonList`, `Text`, `useToast` |
 | [src/features/shell/StandaloneScreen.tsx](../../src/features/shell/StandaloneScreen.tsx) | `StandaloneScreen` |
 | [src/lib/cn.ts](../../src/lib/cn.ts) | `cn` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `formatMoment` |
 | [src/lib/errors.ts](../../src/lib/errors.ts) | `toAppError` |
+| [src/lib/useBreakpoint.ts](../../src/lib/useBreakpoint.ts) | `useBreakpoint` |
 | [src/lib/search.ts](../../src/lib/search.ts) | `matchesText` |
 | [src/services/notificationsApi.ts](../../src/services/notificationsApi.ts) (types) | `InboxItem` |
 | [src/features/notifications/kindStyle.ts](../../src/features/notifications/kindStyle.ts) | `kindStyle` |
@@ -90,9 +91,9 @@ Icon and colour for a notification kind, so the inbox reads at a glance.
 
 **Exports**
 
-#### `NotificationsScreen` — component · [line 21](../../src/features/notifications/NotificationsScreen.tsx#L21)
+#### `NotificationsScreen` — component · [line 37](../../src/features/notifications/NotificationsScreen.tsx#L37)
 
-Inbox: newest first; tapping a row marks it read and opens its screen.
+Inbox (canvas X-Notifications, W-Notifications): newest first; tapping a row marks it read and opens its screen. All / Unread as chips on phones and a segmented control on wide screens; "Mark all read" in the phone top bar and beside the filter on wide screens.
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -121,7 +122,6 @@ Registers the phone for push once a person is signed in and past the first-login
 - **Parameters:** none
 - **Returns:** `null`
 - **Used in** 1 file, 1 place:
-  - [app/_layout.tsx](../../app/_layout.tsx) lines [52](../../app/_layout.tsx#L52)
   - [app/_layout.tsx](../../app/_layout.tsx) lines [53](../../app/_layout.tsx#L53)
 
 ### src/features/notifications/queries.ts
@@ -157,38 +157,37 @@ How often the bell checks for new notifications while the app is open.
 
 - **Returns:** `UseQueryResult<number, Error>`
 - **Used in** 3 files, 3 places:
-  - [src/features/notifications/NotificationsScreen.tsx](../../src/features/notifications/NotificationsScreen.tsx) lines [25](../../src/features/notifications/NotificationsScreen.tsx#L25)
+  - [src/features/notifications/NotificationsScreen.tsx](../../src/features/notifications/NotificationsScreen.tsx) lines [42](../../src/features/notifications/NotificationsScreen.tsx#L42)
   - [src/features/parent/parts.tsx](../../src/features/parent/parts.tsx) lines [86](../../src/features/parent/parts.tsx#L86)
-  - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [54](../../src/features/shell/TopBar.tsx#L54)
-  - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [68](../../src/features/shell/TopBar.tsx#L68)
+  - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [79](../../src/features/shell/TopBar.tsx#L79)
 
 #### `useInbox` — hook · [line 24](../../src/features/notifications/queries.ts#L24)
 
 - **Parameters:** none
 - **Returns:** `UseInfiniteQueryResult<InfiniteData<notificationsApi.InboxPage, unknown>, Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/notifications/NotificationsScreen.tsx](../../src/features/notifications/NotificationsScreen.tsx) lines [24](../../src/features/notifications/NotificationsScreen.tsx#L24)
+  - [src/features/notifications/NotificationsScreen.tsx](../../src/features/notifications/NotificationsScreen.tsx) lines [41](../../src/features/notifications/NotificationsScreen.tsx#L41)
 
 #### `useMarkRead` — hook · [line 38](../../src/features/notifications/queries.ts#L38)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, string, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/notifications/NotificationsScreen.tsx](../../src/features/notifications/NotificationsScreen.tsx) lines [26](../../src/features/notifications/NotificationsScreen.tsx#L26)
+  - [src/features/notifications/NotificationsScreen.tsx](../../src/features/notifications/NotificationsScreen.tsx) lines [43](../../src/features/notifications/NotificationsScreen.tsx#L43)
 
 #### `useMarkAllRead` — hook · [line 43](../../src/features/notifications/queries.ts#L43)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, void, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/notifications/NotificationsScreen.tsx](../../src/features/notifications/NotificationsScreen.tsx) lines [27](../../src/features/notifications/NotificationsScreen.tsx#L27)
+  - [src/features/notifications/NotificationsScreen.tsx](../../src/features/notifications/NotificationsScreen.tsx) lines [44](../../src/features/notifications/NotificationsScreen.tsx#L44)
 
 #### `useNotificationSettings` — hook · [line 48](../../src/features/notifications/queries.ts#L48)
 
 - **Parameters:** none
 - **Returns:** `UseQueryResult<notificationsApi.NotificationSettings, Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [45](../../src/features/settings/SettingsScreen.tsx#L45)
+  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [136](../../src/features/settings/SettingsScreen.tsx#L136)
 
 #### `useSetMuteAnnouncements` — hook · [line 55](../../src/features/notifications/queries.ts#L55)
 
@@ -198,5 +197,5 @@ How often the bell checks for new notifications while the app is open.
 
 - **Returns:** `UseMutationResult<void, Error, boolean, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [46](../../src/features/settings/SettingsScreen.tsx#L46)
+  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [137](../../src/features/settings/SettingsScreen.tsx#L137)
 

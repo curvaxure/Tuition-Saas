@@ -91,6 +91,28 @@ export function StudentDoubtScreen() {
   );
 }
 
+/**
+ * One doubt's thread with the reply box under it, for the wide Doubts page
+ * (W-S-Doubts right column), where the list sits beside it.
+ */
+export function DoubtPane({ id, onDeleted }: { id: string; onDeleted: () => void }) {
+  const { t } = useTranslation();
+  const doubt = useDoubt(id);
+  const data = doubt.data;
+  return (
+    <QueryView pending={doubt.isPending} error={doubt.isError} onRetry={() => void doubt.refetch()}>
+      {data ? (
+        <View className="gap-3.5">
+          <Thread doubt={data} onDeleted={onDeleted} />
+          {data.canReply ? <ReplyBar doubt={data} inline /> : null}
+        </View>
+      ) : (
+        <EmptyState icon={X} message={t('doubts.notFound')} />
+      )}
+    </QueryView>
+  );
+}
+
 /** W-S-Doubts left column: "Ask a doubt" and the subject's doubts. */
 function SubjectDoubts({ doubt }: { doubt: DoubtDetail }) {
   const { t } = useTranslation();

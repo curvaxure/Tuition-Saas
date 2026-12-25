@@ -2358,7 +2358,9 @@
     "answeredLine_other": "Answered · {{count}} replies",
     "whoSees": "Your teachers and the other students in {{batch}} can read your doubt and its answers.",
     "student": {
-      "title": "Doubt"
+      "title": "Doubt",
+      "listTitle": "Doubts",
+      "listSub": "Ask your subject teacher"
     },
     "teacher": {
       "notAnswered": "Not answered",

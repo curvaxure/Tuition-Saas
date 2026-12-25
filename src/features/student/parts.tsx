@@ -44,7 +44,8 @@ export function StudentBody({
 /**
  * A sub-page's head (canvas `.top` with `.back`): the back arrow, the page
  * title (20/26 bold) and a muted line under it. Back goes to `fallback`
- * when there is no history (a link opened straight).
+ * when there is no history (a link opened straight). Without `fallback`
+ * (a page of the side nav) there is no back arrow.
  */
 export function PageHeader({
   title,
@@ -53,18 +54,20 @@ export function PageHeader({
 }: {
   title: string;
   sub?: string;
-  fallback: string;
+  fallback?: string;
 }) {
   const { t } = useTranslation();
   return (
     <View className="-mt-1 flex-row items-center gap-2.5">
-      <IconButton
-        icon={ChevronLeft}
-        size={22}
-        accessibilityLabel={t('shell.back')}
-        onPress={() => (router.canGoBack() ? router.back() : router.replace(fallback as never))}
-        className="-ml-3"
-      />
+      {fallback ? (
+        <IconButton
+          icon={ChevronLeft}
+          size={22}
+          accessibilityLabel={t('shell.back')}
+          onPress={() => (router.canGoBack() ? router.back() : router.replace(fallback as never))}
+          className="-ml-3"
+        />
+      ) : null}
       <View className="min-w-0 flex-1">
         <Text accessibilityRole="header" variant="title" numberOfLines={2}>
           {title}

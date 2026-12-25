@@ -82,7 +82,7 @@ SuperAdmin: problems people reported, open or resolved.
 - **Parameters:** none
 - **Returns:** `UseMutationResult<string, Error, api.ProblemInput, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/problems/ReportProblemScreen.tsx](../../src/features/problems/ReportProblemScreen.tsx) lines [31](../../src/features/problems/ReportProblemScreen.tsx#L31)
+  - [src/features/problems/ReportProblemScreen.tsx](../../src/features/problems/ReportProblemScreen.tsx) lines [36](../../src/features/problems/ReportProblemScreen.tsx#L36)
 
 #### `useProblems` — hook · [line 14](../../src/features/problems/queries.ts#L14)
 
@@ -104,7 +104,7 @@ SuperAdmin: problems people reported, open or resolved.
 
 ### src/features/problems/ReportProblemScreen.tsx
 
-[src/features/problems/ReportProblemScreen.tsx](../../src/features/problems/ReportProblemScreen.tsx) · 91 lines
+[src/features/problems/ReportProblemScreen.tsx](../../src/features/problems/ReportProblemScreen.tsx) · 122 lines
 
 **Imports**
 
@@ -113,21 +113,22 @@ SuperAdmin: problems people reported, open or resolved.
 | `@hookform/resolvers/zod` | `zodResolver` |
 | `expo-constants` | `default as Constants` |
 | `expo-router` | `router`, `useLocalSearchParams` |
-| `lucide-react-native` | `Send` |
+| `lucide-react-native` | `Check`, `Send` |
+| `react` | `useState` |
 | `react-hook-form` | `useForm` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `Platform`, `View` |
 | `zod` | `z` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `FormTextField`, `useSaveError` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Text`, `useToast` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Heading`, `Icon`, `Text` |
 | [src/features/shell/StandaloneScreen.tsx](../../src/features/shell/StandaloneScreen.tsx) | `StandaloneScreen` |
 | [src/features/problems/queries.ts](../../src/features/problems/queries.ts) | `useReportProblem` |
 
 **Exports**
 
-#### `ReportProblemScreen` — component · [line 27](../../src/features/problems/ReportProblemScreen.tsx#L27)
+#### `ReportProblemScreen` — component · [line 32](../../src/features/problems/ReportProblemScreen.tsx#L32)
 
-Anyone signed in: describe what went wrong; the screen, device and version go with it.
+Anyone signed in: describe what went wrong; the screen, device and version go with it. Canvas X-ReportProblem: the intro, the text box, Send report; then "Thanks, it's sent" with Done.
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`

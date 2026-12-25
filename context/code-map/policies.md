@@ -193,7 +193,7 @@ Centre head: download everything, then close the centre (type the code to confir
 - **Parameters:** none
 - **Returns:** `JSX.Element \| null`
 - **Used in** 1 file, 1 place:
-  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [35](../../src/features/settings/SettingsScreen.tsx#L35)
+  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [126](../../src/features/settings/SettingsScreen.tsx#L126)
 
 ### src/features/policies/LectureRequestCard.tsx
 
@@ -227,8 +227,9 @@ Policy "Teachers cancel or move their own lecture: needs approval". The teacher 
 | `lecture` | `Lecture` | yes |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
   - [src/features/timetable/LectureDetailScreen.tsx](../../src/features/timetable/LectureDetailScreen.tsx) lines [148](../../src/features/timetable/LectureDetailScreen.tsx#L148)
+  - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [132](../../src/features/timetable/TeacherLectureScreen.tsx#L132)
 
 ### src/features/policies/LectureRequestsQueue.tsx
 
@@ -377,7 +378,7 @@ None / View / Edit / Full for one office staff permission.
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
 | `branchId` | `string \| undefined` | yes |  |
-| `status` | `"pending" \| "all"` | yes |  |
+| `status` | `"all" \| "pending"` | yes |  |
 
 - **Returns:** `UseQueryResult<api.LectureChangeRequest[], Error>`
 - **Used in** 2 files, 2 places:
@@ -643,10 +644,12 @@ Whether the signed-in teacher may mark their own lectures, and for how long afte
 
 - **Parameters:** none
 - **Returns:** `{ allowed: boolean; closesAfterMs: number; }`
-- **Used in** 3 files, 4 places:
+- **Used in** 5 files, 6 places:
   - [src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) lines [118](../../src/features/attendance/AttendanceSheetScreen.tsx#L118)
-  - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [51](../../src/features/attendance/TeacherTodayScreen.tsx#L51), [141](../../src/features/attendance/TeacherTodayScreen.tsx#L141)
+  - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [74](../../src/features/attendance/TeacherTodayScreen.tsx#L74)
+  - [src/features/attendance/TodayLectures.tsx](../../src/features/attendance/TodayLectures.tsx) lines [24](../../src/features/attendance/TodayLectures.tsx#L24), [48](../../src/features/attendance/TodayLectures.tsx#L48)
   - [src/features/timetable/LectureDetailScreen.tsx](../../src/features/timetable/LectureDetailScreen.tsx) lines [42](../../src/features/timetable/LectureDetailScreen.tsx#L42)
+  - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [45](../../src/features/timetable/TeacherLectureScreen.tsx#L45)
 
 #### `useLectureChangePolicy` — hook · [line 27](../../src/features/policies/useTeacherPolicies.ts#L27)
 
@@ -654,8 +657,9 @@ The policy "Teachers cancel or move their own lecture".
 
 - **Parameters:** none
 - **Returns:** `"off" \| "approval" \| "allowed" \| undefined`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
   - [src/features/timetable/LectureDetailScreen.tsx](../../src/features/timetable/LectureDetailScreen.tsx) lines [41](../../src/features/timetable/LectureDetailScreen.tsx#L41)
+  - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [44](../../src/features/timetable/TeacherLectureScreen.tsx#L44)
 
 #### `useStaffPermissionsNotInPlan` — hook · [line 39](../../src/features/policies/useTeacherPolicies.ts#L39)
 

@@ -1,5 +1,7 @@
 # Unit M6 (student): design pass part 2, student screens
 
+## Goal
+
 Design pass part 2, student area. Branch `feat/saas-design-student` off
 `feat/saas-build`. Owner request (2026-12-24): every screen "pixel
 perfect" to the SaaS design canvas
@@ -8,7 +10,7 @@ perfect" to the SaaS design canvas
 of design pass part 1. Boards compared by reading their HTML and
 `shared.css` (no browser could run here).
 
-## Scope
+### Scope
 
 Phone boards S-Home, S-Timetable, S-Lecture, S-Classroom, S-Subject,
 S-Chapter, S-Assignment, S-Quiz, S-Doubt, S-DoubtNew, S-Updates, S-Me,
@@ -106,14 +108,24 @@ with back), `Eyebrow`, `SectionHead` (`.sec`), `TextLink` (`.link`),
   updates, profile rows, my data rows.
 - **QuizScreen:** the marks field's `max-w-[240px]` is now
   `max-w-search`.
+- **Doubts (W-S-Doubts), new route `app/student/classroom/doubts.tsx`,
+  `StudentDoubtsScreen`:** "Doubts" with "Ask your subject teacher",
+  Ask a doubt, and every doubt the student asked in all subjects (read
+  per subject with the existing `doubt_list` and merged, latest activity
+  first). Wide: the picked doubt's thread and reply box beside the list
+  (`DoubtPane`, exported from `StudentDoubtScreen`); phone: rows open the
+  thread page.
+- **Back arrow:** `PageHeader` without `fallback` draws no back arrow;
+  Exams on wide uses that (it is a side nav page there).
 
 ## Decisions
 
 - Student-only screens instead of changing shared ones (profile, Me),
   so the teacher, office and parent passes are not affected.
 - Exams on wide also appear as a Me section because the student side nav
-  has no Exams entry (the canvas side nav has one; `navConfig.ts` is not
-  this pass's).
+  has no Exams entry yet (the canvas side nav has Exams and Doubts;
+  `navConfig.ts` is the lead's). Asked the lead (2026-12-25) for student
+  items pointing at `me/exams` and `classroom/doubts`, desktop only.
 - The receipt page is built from the student's own fees read
   (`student_fees`), because `child_receipt` is parent-only and the
   database is not this pass's.
@@ -123,7 +135,19 @@ with back), `Eyebrow`, `SectionHead` (`.sec`), `TextLink` (`.link`),
 - The profile photo is 72 px (`size="lg"`) rather than the board's 96
   px, because the kit's Avatar draws initials small at other sizes.
 
-## Gaps (canvas shows, app has no data or feature)
+## Verify when done
+
+- `npm run check` green (typecheck, lint, format, jest, web export).
+- Every route in `app/student/**` opens its student screen; teacher,
+  office and parent screens unchanged (shared screens untouched except
+  `QuizScreen`'s width token).
+- No raw colours or arbitrary values in the changed files (subject
+  colours come from `subjectColour()` at run time, as elsewhere).
+- Commits by curvaxure with no Claude lines.
+
+## Findings
+
+### Gaps (canvas shows, app has no data or feature)
 
 - Leave: lecture counts per request ("2 lectures"), and choosing single
   lectures to miss (leave is by whole days).
@@ -139,7 +163,18 @@ with back), `Eyebrow`, `SectionHead` (`.sec`), `TextLink` (`.link`),
 - The receipt number is not in monospace in the fees list (ListItem
   titles have one style).
 
-## Not checked
+### Shell asks (lead, 2026-12-25)
+
+- One header per screen: the shell's top bar still shows the nav label
+  ("Me", "Home") above the student page head, and the phone tab bar shows
+  on sub-pages, where the boards have one head (back, title, sub) and no
+  tabs. S-Home's head is the date over "Hi, Aarav" (24/30), bell and
+  avatar. Asked for a shell hook (title, sub, caption, back, hide tabs);
+  once merged, the student screens move to it and `PageHeader` goes.
+- Side nav Exams and Doubts entries (above). Until then the Doubts page
+  has no link in the app.
+
+### Not checked
 
 - Nothing was seen in a browser or on a device: 360, 768 and 1280 px, in
   light and dark, are still to be looked at.

@@ -69,7 +69,7 @@ export function MyExamsScreen() {
       <PageHeader
         title={t('myExams.title')}
         sub={wide ? t('myExams.marksOnly') : undefined}
-        fallback="/student/me"
+        fallback={wide ? undefined : '/student/me'}
       />
       {started.length > 1 && yearId ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
