@@ -170,7 +170,16 @@
     "cancelled": "Cancelled",
     "holiday": "Holiday: {{reason}}",
     "week": {
-      "add": "Add lecture"
+      "add": "Add lecture",
+      "previous": "Previous week",
+      "next": "Next week",
+      "of": "Week of {{day}}",
+      "days": "Day",
+      "noLectures": "No lectures on this day.",
+      "weekly": "weekly",
+      "once": "once",
+      "addOn": "Add a lecture on {{day}}",
+      "hint": "Click an empty slot to add a lecture. Clashes with a teacher or room, and rooms that are too small, are shown before you save."
     },
     "edit": {
       "scopeLabel": "What to change",
