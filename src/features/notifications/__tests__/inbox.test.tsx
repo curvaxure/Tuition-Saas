@@ -157,11 +157,12 @@ describe('NotificationsScreen', () => {
     expect(await screen.findByText(/No notifications yet/)).toBeTruthy();
   });
 
-  it('shows the unread count on the bell', async () => {
+  it('shows the unread count under the title (phones: no bell, canvas X-Notifications)', async () => {
     mockList.mockResolvedValue({ items: [item('a')], nextBefore: null });
     mockCount.mockResolvedValue(3);
     await wrap(<NotificationsScreen />);
-    expect(await screen.findByRole('button', { name: 'Notifications, 3 unread' })).toBeTruthy();
+    expect(await screen.findByText('3 unread')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Notifications, 3 unread' })).toBeNull();
   });
 });
 
