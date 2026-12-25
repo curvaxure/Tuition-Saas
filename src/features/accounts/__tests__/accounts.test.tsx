@@ -3,9 +3,14 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
-import type { AdminPermission } from '@/services/api';
+import { StaffLevelsGrid } from '@/features/policies/StaffLevelsGrid';
+import {
+  noLevels,
+  STAFF_PERMISSIONS,
+  type StaffLevels,
+  type StaffPermission,
+} from '@/lib/staffLevels';
 
-import { PermissionSwitches } from '../PermissionSwitches';
 import { newAdminSchema, personDetailsSchema } from '../schema';
 import { FormUsernameField } from '../UsernameField';
 
@@ -51,22 +56,29 @@ describe('account forms', () => {
   });
 });
 
-function Switches({ initial }: { initial: AdminPermission[] }) {
+function Levels({ initial }: { initial: StaffLevels }) {
   const [value, setValue] = useState(initial);
-  return <PermissionSwitches value={value} onChange={setValue} />;
+  return <StaffLevelsGrid name="Priya" value={value} onChange={setValue} />;
 }
 
-describe('PermissionSwitches', () => {
-  it('a preset sets its switches; changing one makes it custom', async () => {
-    await render(<Switches initial={[]} />);
+/** The level control of one permission (rows follow STAFF_PERMISSIONS). */
+function level(permission: StaffPermission, label: string) {
+  return screen.getAllByRole('radio', { name: label })[STAFF_PERMISSIONS.indexOf(permission)];
+}
+
+describe('StaffLevelsGrid', () => {
+  it('a preset sets every level; changing one makes it custom', async () => {
+    await render(<Levels initial={noLevels()} />);
+    expect(screen.getByRole('tab', { name: 'Custom' })).toBeSelected();
     await fireEvent.press(screen.getByRole('tab', { name: 'Front desk' }));
-    expect(screen.getByRole('switch', { name: 'Accounts' })).toBeChecked();
-    expect(screen.getByRole('switch', { name: 'Fees' })).not.toBeChecked();
+    expect(level('fees_record', 'Edit')).toBeChecked();
+    expect(level('fees_adjust', 'View')).toBeChecked();
     expect(screen.getByRole('tab', { name: 'Front desk' })).toBeSelected();
 
-    await fireEvent.press(screen.getByRole('switch', { name: 'Fees' }));
-    expect(screen.getByRole('switch', { name: 'Fees' })).toBeChecked();
+    await fireEvent.press(level('fees_adjust', 'Full'));
+    expect(level('fees_adjust', 'Full')).toBeChecked();
     expect(screen.getByRole('tab', { name: 'Custom' })).toBeSelected();
+    expect(screen.getByText('What Priya can do')).toBeTruthy();
   });
 });
 

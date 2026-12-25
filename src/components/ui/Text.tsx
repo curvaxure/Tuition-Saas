@@ -3,7 +3,16 @@ import { Text as RNText, type TextProps as RNTextProps } from 'react-native';
 import { cn } from '@/lib/cn';
 
 export type TextVariant =
-  'display' | 'title' | 'heading' | 'body' | 'bodyStrong' | 'small' | 'caption';
+  | 'display'
+  | 'page'
+  | 'title'
+  | 'heading'
+  | 'body'
+  | 'bodyStrong'
+  | 'label'
+  | 'small'
+  | 'caption'
+  | 'eyebrow';
 
 export type TextTone =
   | 'primary'
@@ -13,20 +22,30 @@ export type TextTone =
   | 'onAccent'
   | 'accent2'
   | 'onAccent2'
+  | 'onInk'
+  | 'onInkMuted'
   | 'accent3'
   | 'info'
   | 'error'
   | 'success'
-  | 'warning';
+  | 'warning'
+  | 'onInk'
+  | 'onInkMuted';
 
+// Canvas type (design/canvas/shared.css): .display 28/34 700, web .wtop h1
+// 24/30 700, .top h1 20/26 700, .h2 17/22 600, body 15/22, .field label and
+// .st 14/18 600, .small 13/18, .cap 12/16 500, .eyebrow 12/16 700 uppercase.
 const variantClass: Record<TextVariant, string> = {
-  display: 'text-display font-bold',
-  title: 'text-title font-semibold',
+  display: 'text-display font-bold tracking-display',
+  page: 'text-page font-bold tracking-title',
+  title: 'text-title font-bold tracking-title',
   heading: 'text-heading font-semibold',
   body: 'text-body font-sans',
   bodyStrong: 'text-body font-semibold',
+  label: 'text-label font-semibold',
   small: 'text-small font-sans',
   caption: 'text-caption font-medium',
+  eyebrow: 'text-caption font-bold uppercase tracking-eyebrow',
 };
 
 const toneClass: Record<TextTone, string> = {
@@ -37,12 +56,36 @@ const toneClass: Record<TextTone, string> = {
   onAccent: 'text-on-accent',
   accent2: 'text-accent2',
   onAccent2: 'text-on-accent2',
+  onInk: 'text-on-ink',
+  onInkMuted: 'text-on-ink-muted',
   accent3: 'text-accent3',
   info: 'text-info',
   error: 'text-error',
   success: 'text-success',
   warning: 'text-warning',
 };
+
+const WEIGHT = /(^|\s)font-(sans|medium|semibold|bold|extrabold)(?=\s|$)/;
+const SIZE = /(^|\s)text-(stat|hero|display|title|heading|body|small|caption)(?=\s|$)/;
+const COLOUR =
+  /(^|\s)text-(primary|secondary|muted|on-accent|accent|on-accent2|accent2|accent3|info|error|success|warning|on-ink)(?=\s|$)/;
+
+/** The tone's colour class, unless `className` sets a text colour itself. */
+export function toneClasses(tone: TextTone, className?: string): string {
+  return className && COLOUR.test(className) ? '' : toneClass[tone];
+}
+
+/**
+ * The variant's classes, minus its weight or size when `className` sets its
+ * own. NativeWind orders utilities alphabetically, so a variant's
+ * `font-sans` would otherwise beat a `font-bold` passed in (found in M3).
+ */
+export function variantClasses(variant: TextVariant, className?: string): string {
+  let classes = variantClass[variant];
+  if (className && WEIGHT.test(className)) classes = classes.replace(WEIGHT, '');
+  if (className && SIZE.test(className)) classes = classes.replace(SIZE, '');
+  return classes.trim();
+}
 
 export interface TextProps extends RNTextProps {
   variant?: TextVariant;
@@ -65,7 +108,12 @@ export function Text({
 }: TextProps) {
   return (
     <RNText
-      className={cn(variantClass[variant], toneClass[tone], mono && 'font-mono', className)}
+      className={cn(
+        variantClasses(variant, className),
+        toneClass[tone],
+        mono && 'font-mono',
+        className,
+      )}
       style={[numeric ? { fontVariant: ['tabular-nums'] } : null, style]}
       // Phones set to large text still grow it, but not past what the layouts hold.
       maxFontSizeMultiplier={1.2}

@@ -1,5 +1,18 @@
 ## Application Building Context
 
+> **SaaS build (2026-12-24 on).** This repo is now a multi-centre SaaS:
+> one shared app and one shared Supabase project for every tuition centre
+> (solo tutors and coaching institutes), branded at runtime per centre.
+> `context/saas-plan.md` is the source of truth and wins over anything
+> below. Old rules that no longer hold: one backend per client and
+> `clients/<id>` builds (branding is per centre at runtime); "4 to 10
+> branches" (any number, by plan); the old requirements doc as the source
+> of truth (now the SaaS canvas, `design/`, and
+> `context/roles-and-permissions.md`); "stop and ask" and "do not add
+> screens the spec does not ask for" (the owner gave full autonomy: make
+> the best choice, note it in the spec, and add the screens a module
+> needs). Parallel agents: read `context/agent-guide.md`.
+
 This repository is the Tuition App: one Expo (React Native) codebase that
 ships to web, Android and iOS for a tuition business with 4 to 10 branches.
 Backend is Supabase (Postgres + RLS, Auth, Edge Functions, Realtime), files

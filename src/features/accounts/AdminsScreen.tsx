@@ -1,21 +1,38 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ShieldCheck } from 'lucide-react-native';
+import { Check, ChevronLeft, Plus, ShieldCheck } from 'lucide-react-native';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
-import { EditorCard, PageBody, QueryView, SectionHeader } from '@/components/editor';
+import { PageBody, QueryView } from '@/components/editor';
 import { FilterButton } from '@/components/filterButton';
-import { FormSelect, FormTextField, useSaveError } from '@/components/formFields';
+import { FormTextField, useSaveError } from '@/components/formFields';
 import { ListSearch } from '@/components/listSearch';
-import { Card, EmptyState, ListItem, Select, StatusLabel, Text, useToast } from '@/components/ui';
+import {
+  Avatar,
+  Button,
+  Card,
+  ChipGroup,
+  EmptyState,
+  Heading,
+  IconTile,
+  ListItem,
+  Select,
+  StatusLabel,
+  Text,
+  useToast,
+} from '@/components/ui';
 import { useBranches } from '@/features/shell/queries';
 import { matchesText } from '@/lib/search';
+import { useBreakpoint } from '@/lib/useBreakpoint';
+import { Fab, StickyBar, SubHeader } from '@/features/setup/manage';
 import type { AdminAccount, CreatedAccount, PersonStatus } from '@/services/accountsApi';
-import type { AdminPermission } from '@/services/api';
+import { StaffLevelsGrid } from '@/features/policies/StaffLevelsGrid';
+import { useStaffLevels } from '@/features/policies/queries';
+import { useStaffPermissionsNotInPlan } from '@/features/policies/useTeacherPolicies';
+import { legacySwitches, presetLevels, type StaffLevels } from '@/lib/staffLevels';
 
-import { PermissionSwitches } from './PermissionSwitches';
 import { PersonActions } from './PersonActions';
 import { PersonInfoFields } from './PersonInfoFields';
 import { useAdmins, useCreateStaff, useSaveAdmin } from './queries';
@@ -65,16 +82,19 @@ export function PersonStatusButton({
 }
 
 /**
- * SuperAdmin: Admin accounts (ui-context.md "SuperAdmin: Admin account and
- * permissions"). Add an Admin with a preset and switches; tap one to edit
- * details and switches, change username, reset password, deactivate or
- * delete.
+ * Centre head: office staff (canvas SA-Admins, W-SA-Admins). Phones: the
+ * list with a search and an Add button (canvas .fab); a person opens on a
+ * page of their own with what they can do, their details and the account
+ * actions. Tablet and desktop: the list beside the picked person's panel
+ * (canvas .md2). Adding opens a page of its own (canvas SA-AddAdmin).
  */
 export function AdminsScreen() {
   const { t } = useTranslation();
+  const wide = useBreakpoint() !== 'phone';
   const admins = useAdmins();
   const branches = useBranches();
-  const [editing, setEditing] = useState<AdminAccount | 'new' | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [pickedId, setPickedId] = useState<string | null>(null);
   const [created, setCreated] = useState<{ name: string; account: CreatedAccount } | null>(null);
   const [query, setQuery] = useState('');
   const [branchId, setBranchId] = useState('all');
@@ -93,97 +113,157 @@ export function AdminsScreen() {
         branchName(admin.branchId),
       ]),
   );
+  // Wide screens show the first person until another is picked (canvas W-SA-Admins).
+  const picked =
+    all.find((admin) => admin.id === pickedId) ?? (wide && !created ? shown[0] : undefined);
+  const startAdding = () => {
+    setCreated(null);
+    setPickedId(null);
+    setAdding(true);
+  };
+
+  if (adding) {
+    return (
+      <NewAdminEditor
+        onCreated={(name, account) => {
+          setAdding(false);
+          setCreated({ name, account });
+        }}
+        onCancel={() => setAdding(false)}
+      />
+    );
+  }
+
+  if (!wide && picked) {
+    return (
+      <AdminDetail
+        key={picked.id}
+        admin={picked}
+        branch={branchName(picked.branchId)}
+        onClose={() => setPickedId(null)}
+        onAdd={startAdding}
+      />
+    );
+  }
+
+  const createdCard = created ? (
+    <TemporaryPasswordCard
+      name={created.name}
+      username={created.account.username}
+      password={created.account.temporary_password}
+      emailedTo={created.account.emailed_to}
+      onDone={() => setCreated(null)}
+    />
+  ) : null;
+
+  const list = (
+    <QueryView
+      pending={admins.isPending}
+      error={admins.isError}
+      onRetry={() => void admins.refetch()}
+    >
+      {shown.length ? (
+        <View className="gap-2">
+          <Text variant="small" tone="secondary" accessibilityLiveRegion="polite">
+            {t('common.results', { count: shown.length })}
+          </Text>
+          <Card padded={false}>
+            {shown.map((admin, index) => (
+              <ListItem
+                key={admin.id}
+                left={<Avatar name={admin.fullName} size="sm" tone="soft" />}
+                divider={index > 0}
+                title={admin.fullName}
+                subtitle={branchName(admin.branchId) || admin.username}
+                className={wide && picked?.id === admin.id ? 'bg-accent-soft' : undefined}
+                onPress={() => {
+                  setCreated(null);
+                  setPickedId(admin.id);
+                }}
+                right={<PersonStatusLabel status={admin.status} />}
+              />
+            ))}
+          </Card>
+        </View>
+      ) : (
+        <EmptyState
+          icon={ShieldCheck}
+          message={t(all.length ? 'common.noMatch' : 'accounts.admins.empty')}
+        />
+      )}
+    </QueryView>
+  );
+
+  const filters = (
+    <>
+      <Select
+        label={t('common.branch')}
+        value={branchId}
+        onChange={setBranchId}
+        options={[
+          { value: 'all', label: t('common.allBranches') },
+          ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name })),
+        ]}
+      />
+      <ListSearch
+        value={query}
+        onChangeText={setQuery}
+        hint={t('accounts.admins.searchHint')}
+        filter={<PersonStatusButton value={status} onChange={setStatus} />}
+      />
+    </>
+  );
+
+  if (wide) {
+    return (
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerClassName="w-full max-w-content self-center gap-4 px-8 pb-10 pt-2"
+      >
+        <Text variant="small" tone="muted">
+          {t('accounts.admins.switchesNote')}
+        </Text>
+        {createdCard}
+        <View className="flex-row items-start gap-4.5">
+          <View className="w-aside gap-3">
+            {filters}
+            {list}
+          </View>
+          <View className="min-w-0 flex-1 gap-3.5">
+            {picked ? (
+              <AdminDetail
+                key={picked.id}
+                admin={picked}
+                branch={branchName(picked.branchId)}
+                onClose={() => setPickedId(null)}
+                onAdd={startAdding}
+              />
+            ) : (
+              <Card className="items-center px-2 py-6">
+                <IconTile icon={ShieldCheck} tone="n" />
+                <Text variant="bodyStrong" className="text-center">
+                  {t('accounts.admins.pickTitle')}
+                </Text>
+                <Button label={t('accounts.admins.add')} icon={Plus} onPress={startAdding} />
+              </Card>
+            )}
+          </View>
+        </View>
+      </ScrollView>
+    );
+  }
 
   return (
-    <PageBody>
-      <View className="gap-3">
-        <SectionHeader
-          pageTitle
-          title={t('accounts.admins.title')}
-          extra={
-            <Select
-              label={t('common.branch')}
-              value={branchId}
-              onChange={setBranchId}
-              options={[
-                { value: 'all', label: t('common.allBranches') },
-                ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name })),
-              ]}
-            />
-          }
-          actionLabel={editing ? undefined : t('accounts.admins.add')}
-          onAction={() => {
-            setCreated(null);
-            setEditing('new');
-          }}
-        />
-        {created ? (
-          <TemporaryPasswordCard
-            name={created.name}
-            username={created.account.username}
-            password={created.account.temporary_password}
-            emailedTo={created.account.emailed_to}
-            onDone={() => setCreated(null)}
-          />
-        ) : null}
-        {editing === 'new' ? (
-          <NewAdminEditor
-            onCreated={(name, account) => {
-              setEditing(null);
-              setCreated({ name, account });
-            }}
-            onCancel={() => setEditing(null)}
-          />
-        ) : editing ? (
-          <AdminEditor key={editing.id} admin={editing} onDone={() => setEditing(null)} />
-        ) : null}
-        <ListSearch
-          value={query}
-          onChangeText={setQuery}
-          hint={t('accounts.admins.searchHint')}
-          filter={<PersonStatusButton value={status} onChange={setStatus} />}
-        />
-        <QueryView
-          pending={admins.isPending}
-          error={admins.isError}
-          onRetry={() => void admins.refetch()}
-        >
-          {shown.length ? (
-            <View className="gap-2">
-              <Text variant="small" tone="secondary" accessibilityLiveRegion="polite">
-                {t('common.results', { count: shown.length })}
-              </Text>
-              <Card padded={false}>
-                {shown.map((admin) => (
-                  <ListItem
-                    key={admin.id}
-                    title={admin.fullName}
-                    subtitle={[
-                      admin.username,
-                      branchName(admin.branchId),
-                      t('accounts.admins.switchCount', { count: admin.permissions.length }),
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                    subtitleLines={2}
-                    onPress={() => {
-                      setCreated(null);
-                      setEditing(admin);
-                    }}
-                    right={<PersonStatusLabel status={admin.status} />}
-                  />
-                ))}
-              </Card>
-            </View>
-          ) : (
-            <EmptyState
-              icon={ShieldCheck}
-              message={t(all.length ? 'common.noMatch' : 'accounts.admins.empty')}
-            />
-          )}
-        </QueryView>
-      </View>
-    </PageBody>
+    <View className="flex-1">
+      <PageBody>
+        <View className="pb-20 gap-3">
+          {createdCard}
+          {filters}
+          {list}
+        </View>
+      </PageBody>
+      <Fab label={t('accounts.admins.add')} onPress={startAdding} />
+    </View>
   );
 }
 
@@ -195,11 +275,12 @@ function NewAdminEditor({
   onCancel: () => void;
 }) {
   const { t } = useTranslation();
-  const create = useCreateStaff();
+  const create_ = useCreateStaff();
   const toast = useToast();
   const branches = useBranches();
-  const error = useSaveError(create.error);
-  const [permissions, setPermissions] = useState<AdminPermission[]>([]);
+  const error = useSaveError(create_.error);
+  const [levels, setLevels] = useState<StaffLevels>(() => presetLevels('frontDesk'));
+  const notInPlan = useStaffPermissionsNotInPlan();
   const { control, handleSubmit } = useForm<NewAdminForm>({
     resolver: zodResolver(newAdminSchema),
     defaultValues: {
@@ -214,17 +295,20 @@ function NewAdminEditor({
     },
   });
 
+  const fullName = useWatch({ control, name: 'fullName' });
+
   const onSave = handleSubmit(async (values) => {
     let result;
     try {
-      result = await create.mutateAsync({
+      result = await create_.mutateAsync({
+        levels,
         info: { dateOfBirth: values.dateOfBirth, address: values.address },
         account: {
           role: 'admin',
           username: values.username.trim(),
           full_name: values.fullName.trim(),
           branch_id: values.branchId,
-          permissions,
+          permissions: legacySwitches(levels),
           contact_email: values.contactEmail.trim(),
           contact_phone: values.contactPhone.trim(),
         },
@@ -236,48 +320,206 @@ function NewAdminEditor({
     onCreated(values.fullName.trim(), result.account);
   });
 
+  const wide = useBreakpoint() !== 'phone';
+  const branchField = (
+    <Controller
+      control={control}
+      name="branchId"
+      render={({ field, fieldState }) => (
+        <View className="gap-1">
+          <ChipGroup
+            label={t('accounts.fields.branch')}
+            value={field.value}
+            onChange={field.onChange}
+            options={(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))}
+          />
+          {fieldState.error?.message ? (
+            <Text variant="caption" tone="error" accessibilityRole="alert">
+              {t(fieldState.error.message as never)}
+            </Text>
+          ) : null}
+        </View>
+      )}
+    />
+  );
+  const name = (
+    <FormTextField control={control} name="fullName" label={t('accounts.fields.fullName')} />
+  );
+  const username = <FormUsernameField control={control} name="username" />;
+  const phone = (
+    <FormTextField
+      control={control}
+      name="contactPhone"
+      label={t('accounts.fields.phone')}
+      keyboardType="phone-pad"
+    />
+  );
+  const email = (
+    <FormTextField
+      control={control}
+      name="contactEmail"
+      label={t('accounts.fields.email')}
+      hint={t('accounts.fields.emailHint')}
+      keyboardType="email-address"
+      autoCapitalize="none"
+    />
+  );
+  const grid = (
+    <StaffLevelsGrid
+      name={fullName.trim() || t('policies.staff.thisPerson')}
+      value={levels}
+      onChange={setLevels}
+      notInPlan={notInPlan}
+    />
+  );
+  const errorLine = error ? (
+    <Text tone="error" accessibilityRole="alert">
+      {error}
+    </Text>
+  ) : null;
+  const create = (
+    <Button
+      label={t('accounts.admins.create')}
+      icon={Check}
+      size="lg"
+      className="flex-1"
+      loading={create_.isPending}
+      onPress={() => void onSave()}
+    />
+  );
+
+  if (wide) {
+    return (
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerClassName="w-full max-w-content self-center gap-4 px-8 pb-10 pt-2"
+      >
+        <View className="flex-row items-center gap-2">
+          <Button
+            label={t('accounts.admins.title')}
+            icon={ChevronLeft}
+            variant="ghost"
+            size="sm"
+            onPress={onCancel}
+          />
+        </View>
+        <View>
+          <Heading variant="page">{t('accounts.admins.new')}</Heading>
+          <Text variant="small" tone="muted">
+            {t('accounts.admins.newHint')}
+          </Text>
+        </View>
+        <View className="flex-row items-start gap-4.5">
+          <View className="min-w-0 flex-1 gap-4">
+            <Card className="gap-3.5">
+              <Heading variant="heading">{t('accounts.admins.cardTitle')}</Heading>
+              <View className="flex-row gap-3.5">
+                <View className="min-w-0 flex-1">{name}</View>
+                <View className="min-w-0 flex-1">{username}</View>
+              </View>
+              <View className="flex-row gap-3.5">
+                <View className="min-w-0 flex-1">{phone}</View>
+                <View className="min-w-0 flex-1">{email}</View>
+              </View>
+              {branchField}
+              <PersonInfoFields control={control} />
+            </Card>
+          </View>
+          <View className="w-aside gap-4">
+            <Card className="gap-3.5">{grid}</Card>
+            {errorLine}
+            <View className="flex-row">{create}</View>
+          </View>
+        </View>
+      </ScrollView>
+    );
+  }
+
   return (
-    <EditorCard
-      title={t('accounts.admins.new')}
-      onSave={() => void onSave()}
-      onCancel={onCancel}
-      saving={create.isPending}
-      errorMessage={error}
-    >
-      <FormTextField control={control} name="fullName" label={t('accounts.fields.fullName')} />
-      <FormUsernameField control={control} name="username" />
-      <FormSelect
-        control={control}
-        name="branchId"
-        label={t('accounts.fields.branch')}
-        options={(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))}
+    <View className="flex-1">
+      <SubHeader
+        title={t('accounts.admins.new')}
+        icon={ChevronLeft}
+        backLabel={t('setup.manage.back')}
+        onBack={onCancel}
       />
-      <FormTextField
-        control={control}
-        name="contactEmail"
-        label={t('accounts.fields.email')}
-        hint={t('accounts.fields.emailHint')}
-        keyboardType="email-address"
-        autoCapitalize="none"
-      />
-      <FormTextField
-        control={control}
-        name="contactPhone"
-        label={t('accounts.fields.phone')}
-        keyboardType="phone-pad"
-      />
-      <PersonInfoFields control={control} />
-      <PermissionSwitches value={permissions} onChange={setPermissions} />
-    </EditorCard>
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerClassName="w-full gap-4 px-4 pb-7 pt-2"
+      >
+        {name}
+        {username}
+        {phone}
+        {email}
+        {branchField}
+        <PersonInfoFields control={control} />
+        {grid}
+        {errorLine}
+      </ScrollView>
+      <StickyBar>{create}</StickyBar>
+    </View>
   );
 }
 
-function AdminEditor({ admin, onDone }: { admin: AdminAccount; onDone: () => void }) {
+/** Loads the person's levels before the panel opens, so nothing is saved over them. */
+function AdminDetail({
+  admin,
+  branch,
+  onClose,
+  onAdd,
+}: {
+  admin: AdminAccount;
+  branch: string;
+  onClose: () => void;
+  onAdd: () => void;
+}) {
+  const levels = useStaffLevels(admin.id);
+  return (
+    <QueryView
+      pending={levels.isPending}
+      error={levels.isError}
+      onRetry={() => void levels.refetch()}
+    >
+      {levels.data ? (
+        <AdminDetailForm
+          admin={admin}
+          branch={branch}
+          initial={levels.data}
+          onClose={onClose}
+          onAdd={onAdd}
+        />
+      ) : null}
+    </QueryView>
+  );
+}
+
+/**
+ * One office staff member (canvas SA-Admins): what they can do (a preset,
+ * then a level per permission; the roles doc's levels stand in for the
+ * canvas on/off switches), their details, Add another and the account
+ * actions (reset password, deactivate). Phones: a page with a sticky Save;
+ * wide: the panel beside the list.
+ */
+function AdminDetailForm({
+  admin,
+  branch,
+  initial,
+  onClose,
+  onAdd,
+}: {
+  admin: AdminAccount;
+  branch: string;
+  initial: StaffLevels;
+  onClose: () => void;
+  onAdd: () => void;
+}) {
   const { t } = useTranslation();
+  const wide = useBreakpoint() !== 'phone';
   const toast = useToast();
   const save = useSaveAdmin();
   const error = useSaveError(save.error);
-  const [permissions, setPermissions] = useState<AdminPermission[]>(admin.permissions);
+  const [levels, setLevels] = useState<StaffLevels>(initial);
+  const notInPlan = useStaffPermissionsNotInPlan();
   const { control, handleSubmit } = useForm<StaffDetailsForm>({
     resolver: zodResolver(staffDetailsSchema),
     defaultValues: {
@@ -288,6 +530,7 @@ function AdminEditor({ admin, onDone }: { admin: AdminAccount; onDone: () => voi
       address: admin.address ?? '',
     },
   });
+  const first = admin.fullName.split(' ')[0] || admin.fullName;
 
   const onSave = handleSubmit(async (values) => {
     try {
@@ -295,23 +538,19 @@ function AdminEditor({ admin, onDone }: { admin: AdminAccount; onDone: () => voi
         id: admin.id,
         details: values,
         info: { dateOfBirth: values.dateOfBirth, address: values.address },
-        permissions: { current: admin.permissions, next: permissions },
+        levels,
       });
     } catch {
       return;
     }
     toast.show(t('setup.saved'));
-    onDone();
   });
 
-  return (
-    <EditorCard
-      title={t('accounts.admins.edit', { name: admin.fullName })}
-      onSave={() => void onSave()}
-      onCancel={onDone}
-      saving={save.isPending}
-      errorMessage={error}
-    >
+  const grid = (
+    <StaffLevelsGrid name={first} value={levels} onChange={setLevels} notInPlan={notInPlan} />
+  );
+  const details = (
+    <View className="gap-3.5">
       <FormTextField control={control} name="fullName" label={t('accounts.fields.fullName')} />
       <FormTextField
         control={control}
@@ -327,8 +566,82 @@ function AdminEditor({ admin, onDone }: { admin: AdminAccount; onDone: () => voi
         keyboardType="phone-pad"
       />
       <PersonInfoFields control={control} />
-      <PermissionSwitches value={permissions} onChange={setPermissions} />
-      <PersonActions person={admin} onDeleted={onDone} />
-    </EditorCard>
+    </View>
+  );
+  const errorLine = error ? (
+    <Text tone="error" accessibilityRole="alert" accessibilityLiveRegion="polite">
+      {error}
+    </Text>
+  ) : null;
+  const saveButton = (
+    <Button
+      label={t('setup.manage.saveChanges')}
+      icon={Check}
+      className="flex-1"
+      loading={save.isPending}
+      onPress={() => void onSave()}
+    />
+  );
+
+  if (wide) {
+    return (
+      <>
+        <View className="flex-row items-start justify-between gap-2">
+          <View className="min-w-0 flex-1">
+            <Heading variant="heading">{admin.fullName}</Heading>
+            <Text variant="small" tone="muted">
+              {[t('accounts.admins.role'), branch, admin.username].filter(Boolean).join(' · ')}
+            </Text>
+          </View>
+          <PersonStatusLabel status={admin.status} />
+        </View>
+        <Card className="gap-3.5">{grid}</Card>
+        <Card className="gap-3.5">
+          <Heading variant="heading">{t('accounts.admins.details')}</Heading>
+          {details}
+        </Card>
+        {errorLine}
+        <View className="flex-row gap-2">
+          <Button label={t('accounts.admins.add')} icon={Plus} variant="outline" onPress={onAdd} />
+          {saveButton}
+        </View>
+        <Card className="gap-3.5">
+          <PersonActions person={admin} onDeleted={onClose} />
+        </Card>
+      </>
+    );
+  }
+
+  return (
+    <View className="flex-1">
+      <SubHeader
+        title={admin.fullName}
+        subtitle={[t('accounts.admins.role'), branch].filter(Boolean).join(' · ')}
+        icon={ChevronLeft}
+        backLabel={t('setup.manage.back')}
+        onBack={onClose}
+      />
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerClassName="w-full gap-4 px-4 pb-7 pt-2"
+      >
+        {grid}
+        <Text variant="eyebrow" tone="muted">
+          {t('accounts.admins.details')}
+        </Text>
+        {details}
+        {errorLine}
+        <Button
+          label={t('accounts.admins.addAnother')}
+          icon={Plus}
+          variant="outline"
+          onPress={onAdd}
+        />
+        <Card className="gap-3.5">
+          <PersonActions person={admin} onDeleted={onClose} />
+        </Card>
+      </ScrollView>
+      <StickyBar>{saveButton}</StickyBar>
+    </View>
   );
 }

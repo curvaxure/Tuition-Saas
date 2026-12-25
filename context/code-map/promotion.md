@@ -16,10 +16,13 @@
 |---|---|---|---|
 | SQL function | `copy_year_setup` ([supabase/migrations/20261213000800_rollover.sql:18](../../supabase/migrations/20261213000800_rollover.sql#L18)) | `p_from uuid, p_to uuid, p_branch uuid default null` | [src/services/rolloverApi.ts](../../src/services/rolloverApi.ts) |
 | SQL function | `give_consent` ([supabase/migrations/20261209001100_gates.sql:174](../../supabase/migrations/20261209001100_gates.sql#L174)) | `p_policy_version_id uuid, p_given_by_name text, p_relation text, p_device text` | [src/services/api.ts](../../src/services/api.ts) |
-| SQL function | `my_gate` ([supabase/migrations/20261209001100_gates.sql:75](../../supabase/migrations/20261209001100_gates.sql#L75)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
+| SQL function | `my_gate` ([supabase/migrations/20261224120100_billing.sql:193](../../supabase/migrations/20261224120100_billing.sql#L193)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
+| SQL function | `my_teaching` ([supabase/migrations/20261224130500_centre_head_teaching.sql:79](../../supabase/migrations/20261224130500_centre_head_teaching.sql#L79)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
+| SQL function | `platform_me` ([supabase/migrations/20261224120200_platform_console.sql:118](../../supabase/migrations/20261224120200_platform_console.sql#L118)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `promote_students` ([supabase/migrations/20261215000100_branch_transfers.sql:324](../../supabase/migrations/20261215000100_branch_transfers.sql#L324)) | `p_from_batch uuid, p_to_year uuid, p_moves jsonb` | [src/services/rolloverApi.ts](../../src/services/rolloverApi.ts) |
 | SQL function | `promotion_batches` ([supabase/migrations/20261214002700_class_start_dates.sql:473](../../supabase/migrations/20261214002700_class_start_dates.sql#L473)) | `p_branch uuid, p_year uuid` | [src/services/rolloverApi.ts](../../src/services/rolloverApi.ts) |
 | SQL function | `promotion_candidates` ([supabase/migrations/20261214002700_class_start_dates.sql:405](../../supabase/migrations/20261214002700_class_start_dates.sql#L405)) | `p_batch uuid, p_to_year uuid` | [src/services/rolloverApi.ts](../../src/services/rolloverApi.ts) |
+| SQL function | `staff_levels` ([supabase/migrations/20261224130100_staff_levels.sql:237](../../supabase/migrations/20261224130100_staff_levels.sql#L237)) | `p_user uuid default null` | [src/services/api.ts](../../src/services/api.ts) |
 | table | `academic_years` |  | [src/services/api.ts](../../src/services/api.ts) |
 | table | `admin_permissions` |  | [src/services/api.ts](../../src/services/api.ts) |
 | table | `branches` |  | [src/services/api.ts](../../src/services/api.ts) |
@@ -33,19 +36,19 @@
 
 ### src/features/promotion/PromotionScreen.tsx
 
-[src/features/promotion/PromotionScreen.tsx](../../src/features/promotion/PromotionScreen.tsx) · 345 lines
+[src/features/promotion/PromotionScreen.tsx](../../src/features/promotion/PromotionScreen.tsx) · 366 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
-| `lucide-react-native` | `ArrowLeft`, `ArrowUpRight`, `CheckCircle2` |
+| `lucide-react-native` | `ArrowLeft`, `ArrowUpRight`, `CheckCircle2`, `GraduationCap`, `Users` |
 | `react` | `useMemo`, `useState` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `View` |
 | [src/components/editor.tsx](../../src/components/editor.tsx) | `ChoiceChips`, `PageBody`, `QueryView` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `useSaveError` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Banner`, `Button`, `Card`, `Checkbox`, `EmptyState`, `Heading`, `ListItem`, `Select`, `StatusLabel`, `Text` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Banner`, `Button`, `Card`, `Checkbox`, `EmptyState`, `Icon`, `ListItem`, `Select`, `StatusLabel`, `Text` |
 | [src/features/setup/parts.tsx](../../src/features/setup/parts.tsx) | `useWorkingBranch` |
 | [src/features/setup/queries.ts](../../src/features/setup/queries.ts) | `useBatches` |
 | [src/features/shell/useActiveYear.ts](../../src/features/shell/useActiveYear.ts) | `useActiveYear` |
@@ -65,7 +68,7 @@ Admin → Promotion: at the change of year, move each batch's students into the 
 - **Used in** 1 file, 1 place:
   - [app/staff/promotion.tsx](../../app/staff/promotion.tsx) lines [4](../../app/staff/promotion.tsx#L4)
 
-#### `movesOf` — function · [line 123](../../src/features/promotion/PromotionScreen.tsx#L123)
+#### `movesOf` — function · [line 126](../../src/features/promotion/PromotionScreen.tsx#L126)
 
 What happens to each student, from the ticks and choices.
 
@@ -127,7 +130,7 @@ Academics switch, or SuperAdmin.
 
 - **Returns:** `UseQueryResult<api.Candidate[], Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/promotion/PromotionScreen.tsx](../../src/features/promotion/PromotionScreen.tsx) lines [153](../../src/features/promotion/PromotionScreen.tsx#L153)
+  - [src/features/promotion/PromotionScreen.tsx](../../src/features/promotion/PromotionScreen.tsx) lines [156](../../src/features/promotion/PromotionScreen.tsx#L156)
 
 #### `usePromoteStudents` — hook · [line 39](../../src/features/promotion/queries.ts#L39)
 
@@ -136,12 +139,12 @@ Moving students changes batches, enrolments and fees everywhere: refresh it all.
 - **Parameters:** none
 - **Returns:** `UseMutationResult<api.PromotionResult, Error, { fromBatchId: string; toYearId: string; moves: api.Move[]; }, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/promotion/PromotionScreen.tsx](../../src/features/promotion/PromotionScreen.tsx) lines [155](../../src/features/promotion/PromotionScreen.tsx#L155)
+  - [src/features/promotion/PromotionScreen.tsx](../../src/features/promotion/PromotionScreen.tsx) lines [158](../../src/features/promotion/PromotionScreen.tsx#L158)
 
 #### `useCopyYearSetup` — hook · [line 47](../../src/features/promotion/queries.ts#L47)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<api.CopyResult[], Error, { fromYearId: string; toYearId: string; }, unknown>`
-- **Used in** 1 file, 1 place:
-  - [src/features/setup/YearsScreen.tsx](../../src/features/setup/YearsScreen.tsx) lines [164](../../src/features/setup/YearsScreen.tsx#L164)
+- **Used in** 1 file, 2 places:
+  - [src/features/setup/YearsScreen.tsx](../../src/features/setup/YearsScreen.tsx) lines [200](../../src/features/setup/YearsScreen.tsx#L200), [407](../../src/features/setup/YearsScreen.tsx#L407)
 

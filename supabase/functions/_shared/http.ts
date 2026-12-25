@@ -14,6 +14,8 @@ export type ErrorCode =
   | 'not_found'
   | 'conflict'
   | 'rate_limited'
+  // Payments (Razorpay) have no keys yet (unit M2b).
+  | 'not_set_up'
   | 'unknown';
 
 const STATUS: Record<ErrorCode, number> = {
@@ -23,6 +25,7 @@ const STATUS: Record<ErrorCode, number> = {
   not_found: 404,
   conflict: 409,
   rate_limited: 429,
+  not_set_up: 503,
   unknown: 500,
 };
 

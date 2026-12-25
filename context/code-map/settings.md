@@ -16,25 +16,35 @@
 
 ### src/features/settings/SettingsScreen.tsx
 
-[src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) · 68 lines
+[src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) · 162 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
+| `expo-constants` | `default as Constants` |
+| `expo-router` | `router` |
+| `lucide-react-native` | `Globe`, `LifeBuoy`, `LogOut` |
 | `react-i18next` | `useTranslation` |
-| `react-native` | `View` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Heading`, `RadioGroup`, `Skeleton`, `Switch`, `useToast`, `RadioOption` |
+| `react-native` | `Pressable`, `View` |
+| [src/components/files/PersonAvatar.tsx](../../src/components/files/PersonAvatar.tsx) | `PersonAvatar` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `Heading`, `ListItem`, `Segmented`, `Skeleton`, `Switch`, `Text`, `useToast` |
+| [src/features/auth/roleHome.ts](../../src/features/auth/roleHome.ts) | `sectionFor` |
 | [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) | `useSession` |
+| [src/features/policies/DeleteAccountCard.tsx](../../src/features/policies/DeleteAccountCard.tsx) | `DeleteAccountCard` |
 | [src/features/notifications/queries.ts](../../src/features/notifications/queries.ts) | `useNotificationSettings`, `useSetMuteAnnouncements` |
+| [src/features/profile/queries.ts](../../src/features/profile/queries.ts) | `useMyDetails` |
 | [src/features/shell/StandaloneScreen.tsx](../../src/features/shell/StandaloneScreen.tsx) | `StandaloneScreen` |
 | [src/lib/errors.ts](../../src/lib/errors.ts) | `toAppError` |
+| [src/stores/centre.ts](../../src/stores/centre.ts) | `useCentre` |
 | [src/stores/themePreference.ts](../../src/stores/themePreference.ts) | `useThemePreference` |
 | [src/theme/ThemeProvider.tsx](../../src/theme/ThemeProvider.tsx) (types) | `ThemePreference` |
 
 **Exports**
 
-#### `SettingsScreen` — component · [line 14](../../src/features/settings/SettingsScreen.tsx#L14)
+#### `SettingsScreen` — component · [line 37](../../src/features/settings/SettingsScreen.tsx#L37)
+
+Canvas X-Settings / W-Settings: who you are (with View profile), Look (theme as a segmented control), Notifications (switch rows), Help (Report a problem, Language), Sign out, and the app version.
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`

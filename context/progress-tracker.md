@@ -3,11 +3,123 @@
 ## SaaS build (current)
 
 See `context/saas-plan.md` for the plan, decisions, tenancy design and
-unit list. Status 2026-12-24: S01 done (scaffold + port, checks pass);
-S02 tenancy schema next. Everything below this section is the history
+unit list. Status 2026-12-25:
+
+- Done and merged into `feat/saas-build`: S01-S04 (scaffold and port,
+  tenancy, centre sign up and sign in, design tokens), M1 website, sign
+  up, onboarding wizard and student import, M2 plans, billing and the
+  platform owner console, M3 parent role and PIN switch, M4 chat, M5
+  centre policies, office staff levels, support access and closing a
+  centre, and the design pass part 1 (UI kit, app shell, sign-in pages,
+  notifications, settings, report a problem). Checks: 540 Jest tests,
+  web export, 1,563 pgTAP tests.
+- Design pass part 2 merged 2026-12-25 (student, teacher, office staff,
+  Centre head; specs `M6-*.md`), plus the per-screen top bar
+  (`useShellHeader`), chapters per class subject and Recently deleted
+  with restore. Checks: 575 Jest tests, web export, 1,575 pgTAP tests.
+- Hosted database `wyjnxxubeamuoybmcgmf`: see "Hosted database" in
+  saas-plan.md. Every migration is loaded (2026-12-25) and the hosted
+  schema hashes the same as a local reset; security advisor shows no
+  errors and only the expected warnings (listed there).
+- Not checked yet, by anyone: the screens at 360, 768 and 1280 px in
+  light and dark, and on a device (no browser could run in the build
+  sessions).
+- Owner set-up before launch: Razorpay test keys (then
+  `RAZORPAY_ALLOW_LIVE`), real plan prices, R2 storage keys (files,
+  import template), an SMS provider (sign up uses an email code for
+  now), EAS and push keys, `APP_DOMAIN`, brand name and domain.
+- Later units: the 30-day wipe of closed centres (only logged as
+  `delete_due` now); teachers browsing other batches' content.
+unit list. Status 2026-12-24: S01-S04 done (scaffold and port, tenancy,
+centre sign up and sign in, design tokens; specs `S02-tenancy.md`,
+`S03-centre-signup.md`, `S04-design-tokens.md`). Modules M1-M5 are built in
+parallel threads on their own branches (see saas-plan.md); the lead
+thread merges them, applies migrations to the hosted project and does
+the design pass (M6). Hosted project `wyjnxxubeamuoybmcgmf`: see
+"Hosted database" in saas-plan.md for what is loaded.
+
+- M3 Parent role (`feat/saas-parent`, spec `M3-parent.md`): built
+  2026-12-24 and waiting for merge. Migration
+  `20261224160100_parent_role.sql`, pgTAP `80_parent_role` (46), Edge
+  Function `create-parent-login`, parent screens on phone and web
+  (`app/parent/*`), office "Parent logins" card on the student profile,
+  parent/child switch with a hashed 4-digit PIN. Chat tab waits for M4's
+  `ChatHome`.
+
+- M6 Centre head design pass (`feat/saas-design-head`, spec
+  `M6-design-head.md`, 2026-12-25): built on `feat/saas-design-office2`;
+  office staff person page and side panel (SA-Admins), branch manager
+  column on Branches. Checks not run yet (packages not installed).
+
+Everything below this section is the history
+"Hosted database" in saas-plan.md for what is loaded. M2 (plans, billing, owner console) is ready on `feat/saas-billing-console`
+(spec `M2-plans-billing-console.md`; Razorpay keys still to add).
+M5 (centre policies, office staff levels, support access screens, close
+centre / export / delete account, choose centre, solo tutor Teacher view)
+is ready on `feat/saas-policies` (spec `M5-policies-permissions.md`; it
+already merges M2; migrations 20261224130100-130500 for the lead to apply). Everything below this section is the history
 of the single-client Tuition-App it was ported from.
 
+- M1 (website, sign up, setup wizard, student import) built 2026-12-24
+  on `feat/saas-website-onboarding`: 8 website pages, email sign up with
+  a 14-day trial, 8-step setup wizard, import from Excel or CSV in the
+  wizard and on Students. Checks pass (typecheck, lint, format, 455 Jest
+  tests, web export); pgTAP 1,295 tests pass. Review fixes: migrations
+  renumbered to `202612241401xx`, tests to 70-71, pricing reads M2's
+  `public_plans()` with placeholder fallback, `centres.gstin` shared
+  with M2 (added only if missing). Open questions:
+  sign ups that stop after the email code leave a login with no centre
+  (it can resume; clean-up later); SMS code once a provider is chosen;
+  plan prices and limits come from M2 (website shows placeholders);
+  website copy, brand name and domain are placeholders; no pixel check
+  in a browser was possible from the build machine.
+
 Update this file after every meaningful implementation change.
+
+### M4 Chat (branch `feat/saas-chat`, 2026-12-24)
+
+- Status: built and checked locally; waiting for the lead session to
+  merge and apply `20261224150100_chat.sql`. Spec `context/specs/M4-chat.md`.
+- Done: tables, `chat_*` functions, who-may-message rules and policies,
+  Broadcast topics, chat file area, push outbox and sending in
+  `dispatch-notifications`; Chat tab for every role, list, conversation,
+  info, media, new group, add members, requests, menus and sheets; wide
+  split view; staff Chat reports list and detail (More, and the report
+  notification opens it). pgTAP `75_chat` (87 checks), Jest
+  `features/chat` (19).
+- Decisions taken without the owner (owner: "take the recommended
+  option"), open until confirmed: policies read from M5's `centre_policy()` with the roles doc defaults
+  until M5 is merged; students may not start a chat
+  with the Centre head (canvas) but may answer one; teachers message only
+  students they teach; office staff only students of their branches;
+  group approvers are office staff of the group's branch with the
+  Announcements permission; push text shows the message (like WhatsApp);
+  phone tabs follow the canvas Chat boards (student Updates moves to
+  Home, admin Students/Teachers move under More).
+- Shared code touched (merge with care): `can_upload_file`,
+  `begin_upload`, the `files_select` policy, `files_area_check`,
+  `files_org_logo_branch_check` (area chat added); `navConfig.ts` phone
+  tabs; `app/_layout.tsx` (ChatRealtimeBridge); `dispatch-notifications`;
+  `tailwind.config.js` (chat tokens); `lib/errors.ts` (chat codes).
+- For M3 (parents): replace `chat_parent_children(uuid)`; the parent
+  rules in `chat_can_message` and the `/parent/chats` home are ready.
+- At merge with M3: `ParentChatsScreen` (`/parent/chats`) should render
+  `ChatHome` from `@/features/chat` in place of its "coming soon" note.
+- For M5: chat reads `centre_policy('teacher_chat_groups' |
+  'student_chat_groups' | 'students_message_students' |
+  'parents_message_parents' | 'parents_message_teachers')`.
+- Review fixes (2026-12-24): migration renamed `20261224150100_chat.sql`,
+  pgTAP `75_chat`, spec `M4-chat.md`; policies from M5; M3 replaces
+  `chat_parent_children`, no later chat migration recreates it. Chat
+  reports screen added (list, detail with the copied messages, mark
+  handled/reopen), reached from the notification and from More.
+  Ink text renamed to the shared `text-on-ink` (tones `onInk`,
+  `onInkMuted` in Text and Icon), per the reviewer's token set.
+- Suggestions (not built): an unread badge on the Chat tab,
+  delete for everyone, typing indicators, push on the web.
+- Not checked: no browser could run in the build session (the network
+  blocks the Chromium download), so the screens were checked by Jest
+  only, not by eye at 360/768/1280 px or in dark mode.
 
 ## Current Phase
 

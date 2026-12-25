@@ -1,35 +1,48 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CalendarDays } from 'lucide-react-native';
+import {
+  ArrowRight,
+  CalendarCheck,
+  CalendarDays,
+  Check,
+  ChevronLeft,
+  Info,
+  X,
+} from 'lucide-react-native';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import type { z } from 'zod';
 
 import {
   Button,
   Card,
-  EmptyState,
+  Checkbox,
+  Heading,
+  Icon,
   ListItem,
   Select,
-  StatusLabel,
+  Stepper,
   Text,
   useToast,
 } from '@/components/ui';
 import { useCopyYearSetup } from '@/features/promotion/queries';
 import { useAcademicYears } from '@/features/shell/queries';
-import { formatDate } from '@/lib/dates';
+import { formatDate, todayIst } from '@/lib/dates';
+import { useBreakpoint } from '@/lib/useBreakpoint';
 import type { AcademicYear } from '@/services/api';
 import type { CopyResult } from '@/services/rolloverApi';
 
 import { FormDateField, FormTextField, useSaveError } from '@/components/formFields';
-import { EditorCard, QueryView, SectionHeader, PageBody } from '@/components/editor';
+import { ManageForm, ManagePage, StickyBar, SubHeader } from './manage';
 import { useSaveYear, useSetCurrentYear } from './queries';
 import { yearSchema, type YearForm } from './schema';
 
 /**
- * SuperAdmin: academic years (June to May, shared by every branch). One
- * is current; staff screens open on it, and past years are read-only.
+ * Centre head: academic years (June to May, shared by every branch),
+ * canvas SA-Years. One is current; staff screens open on it, and past
+ * years are read-only. Years are never deleted, so the current one shows
+ * the canvas lock note and others offer "Make current".
  */
 export function YearsScreen() {
   const { t } = useTranslation();
@@ -37,7 +50,20 @@ export function YearsScreen() {
   const years = useAcademicYears();
   const makeCurrent = useSetCurrentYear();
   const makeCurrentError = useSaveError(makeCurrent.error);
-  const [editing, setEditing] = useState<AcademicYear | 'new' | null>(null);
+  const all = years.data ?? [];
+  const byId = new Map(all.map((year) => [year.id, year]));
+  const today = todayIst();
+  const status = (year: AcademicYear) =>
+    t(
+      year.isCurrent
+        ? 'setup.years.current'
+        : year.startsOn > today
+          ? 'setup.years.upcoming'
+          : 'setup.years.closed',
+    );
+
+  const [adding, setAdding] = useState(false);
+  if (adding) return <NewYearWizard years={all} onDone={() => setAdding(false)} />;
 
   const onMakeCurrent = async (year: AcademicYear) => {
     try {
@@ -49,61 +75,66 @@ export function YearsScreen() {
   };
 
   return (
-    <PageBody>
-      <View className="gap-3">
-        <SectionHeader
-          pageTitle
-          title={t('setup.years.title')}
-          actionLabel={editing ? undefined : t('setup.years.add')}
-          onAction={() => setEditing('new')}
-        />
-        {editing ? (
-          <YearEditor
-            key={editing === 'new' ? 'new' : editing.id}
-            year={editing === 'new' ? null : editing}
-            onDone={() => setEditing(null)}
-          />
-        ) : null}
-        {makeCurrentError ? (
-          <Text tone="error" accessibilityRole="alert">
-            {makeCurrentError}
-          </Text>
-        ) : null}
-        <QueryView
-          pending={years.isPending}
-          error={years.isError}
-          onRetry={() => void years.refetch()}
-        >
-          {years.data?.length ? (
-            <Card padded={false}>
-              {years.data.map((year) => (
-                <ListItem
-                  key={year.id}
-                  title={year.label}
-                  subtitle={`${formatDate(year.startsOn)} – ${formatDate(year.endsOn)}`}
-                  onPress={() => setEditing(year)}
-                  right={
-                    year.isCurrent ? (
-                      <StatusLabel status="approved" label={t('setup.years.current')} />
-                    ) : (
-                      <Button
-                        label={t('setup.years.makeCurrent')}
-                        variant="ghost"
-                        loading={makeCurrent.isPending && makeCurrent.variables === year.id}
-                        onPress={() => void onMakeCurrent(year)}
-                      />
-                    )
-                  }
-                />
-              ))}
-            </Card>
-          ) : (
-            <EmptyState icon={CalendarDays} message={t('setup.years.empty')} />
-          )}
-        </QueryView>
-        {(years.data?.length ?? 0) > 1 ? <CopySetupCard years={years.data ?? []} /> : null}
-      </View>
-    </PageBody>
+    <ManagePage
+      icon={CalendarDays}
+      iconTone="y"
+      labels={{
+        add: t('setup.years.add'),
+        search: t('setup.years.search'),
+        count: t('setup.years.count', { count: all.length }),
+        name: t('setup.years.label'),
+        pickTitle: t('setup.years.pickTitle'),
+        pickBody: t('setup.years.pickBody'),
+        empty: t('setup.years.empty'),
+        noMatch: t('setup.years.noMatch'),
+      }}
+      columns={[t('setup.years.startsOn'), t('setup.years.endsOn'), t('setup.manage.status')]}
+      rows={all.map((year) => ({
+        key: year.id,
+        title: year.label,
+        subtitle: `${formatDate(year.startsOn)} · ${status(year)}`,
+        cells: [formatDate(year.startsOn), formatDate(year.endsOn), status(year)],
+      }))}
+      pending={years.isPending}
+      error={years.isError}
+      onRetry={() => void years.refetch()}
+      detail={(key) => {
+        const year = byId.get(key);
+        if (!year) return null;
+        return {
+          title: year.label,
+          subtitle: `${formatDate(year.startsOn)} – ${formatDate(year.endsOn)}`,
+          fields: [
+            { label: t('setup.years.label'), value: year.label },
+            { label: t('setup.years.startsOn'), value: formatDate(year.startsOn) },
+            { label: t('setup.years.endsOn'), value: formatDate(year.endsOn) },
+            { label: t('setup.manage.status'), value: status(year) },
+          ],
+          lock: year.isCurrent ? t('setup.years.currentLock', { label: year.label }) : undefined,
+          extra: year.isCurrent ? undefined : (
+            <View className="gap-2">
+              {makeCurrentError ? (
+                <Text tone="error" accessibilityRole="alert">
+                  {makeCurrentError}
+                </Text>
+              ) : null}
+              <Button
+                label={t('setup.years.makeCurrent')}
+                icon={CalendarCheck}
+                variant="secondary"
+                loading={makeCurrent.isPending && makeCurrent.variables === year.id}
+                onPress={() => void onMakeCurrent(year)}
+              />
+            </View>
+          ),
+        };
+      }}
+      onAdd={() => setAdding(true)}
+      form={(key, done) => (
+        <YearEditor key={key ?? 'new'} year={key ? (byId.get(key) ?? null) : null} onDone={done} />
+      )}
+      footer={all.length > 1 ? <CopySetupCard years={all} /> : null}
+    />
   );
 }
 
@@ -132,8 +163,9 @@ function YearEditor({ year, onDone }: { year: AcademicYear | null; onDone: () =>
   });
 
   return (
-    <EditorCard
+    <ManageForm
       title={t(year ? 'setup.years.edit' : 'setup.years.add')}
+      saveLabel={t(year ? 'setup.manage.saveChanges' : 'setup.years.add')}
       onSave={() => void onSave()}
       onCancel={onDone}
       saving={save.isPending}
@@ -146,11 +178,222 @@ function YearEditor({ year, onDone }: { year: AcademicYear | null; onDone: () =>
         hint={t('setup.years.labelHint')}
         maxLength={7}
       />
-      <View className="gap-4 tablet:flex-row">
+      <View className="gap-3.5">
         <FormDateField control={control} name="startsOn" label={t('setup.years.startsOn')} />
         <FormDateField control={control} name="endsOn" label={t('setup.years.endsOn')} />
       </View>
-    </EditorCard>
+    </ManageForm>
+  );
+}
+
+/**
+ * Canvas SA-YearNew: start a new academic year in three steps. Dates (name,
+ * start and end, with a note that the current year stays open until
+ * promotion); Copy (the current year's batches with their subjects and
+ * fees, ticked by default); Check (what happens, then Promotion next).
+ */
+function NewYearWizard({ years, onDone }: { years: AcademicYear[]; onDone: () => void }) {
+  const { t } = useTranslation();
+  const toast = useToast();
+  const wide = useBreakpoint() !== 'phone';
+  const save = useSaveYear();
+  const copy = useCopyYearSetup();
+  const list = useAcademicYears();
+  const saveError = useSaveError(save.error ?? copy.error);
+  const current = years.find((y) => y.isCurrent);
+  const [step, setStep] = useState(0);
+  const [copyOn, setCopyOn] = useState(current !== undefined);
+  const { control, handleSubmit, trigger, getValues } = useForm<
+    YearForm,
+    unknown,
+    z.output<typeof yearSchema>
+  >({
+    resolver: zodResolver(yearSchema),
+    defaultValues: { label: '', startsOn: '', endsOn: '' },
+  });
+  const steps = [t('setup.years.new.dates'), t('setup.years.new.copy'), t('setup.years.new.check')];
+  const values = getValues();
+  const title = values.label
+    ? t('setup.years.new.titleNamed', { label: values.label })
+    : t('setup.years.new.title');
+
+  const finish = handleSubmit(async (input) => {
+    try {
+      await save.mutateAsync({ id: null, input });
+      if (copyOn && current) {
+        const fresh = await list.refetch();
+        const made = (fresh.data ?? []).find((y) => y.label === input.label);
+        if (made) await copy.mutateAsync({ fromYearId: current.id, toYearId: made.id });
+      }
+    } catch {
+      return;
+    }
+    toast.show(t('setup.years.new.done', { label: input.label }), 'success');
+    onDone();
+  });
+  const next = async () => {
+    if (step === 0) {
+      if (await trigger()) setStep(1);
+    } else if (step === 1) setStep(2);
+    else void finish();
+  };
+  const back = () => (step === 0 ? onDone() : setStep(step - 1));
+
+  const body = (
+    <>
+      <Stepper
+        steps={steps}
+        current={step}
+        progressLabel={t('setup.years.new.progress', { step: step + 1, count: steps.length })}
+      />
+      {step === 0 ? (
+        <>
+          <FormTextField
+            control={control}
+            name="label"
+            label={t('setup.years.label')}
+            hint={t('setup.years.labelHint')}
+            maxLength={7}
+          />
+          <View className="flex-row gap-3">
+            <View className="min-w-0 flex-1">
+              <FormDateField
+                control={control}
+                name="startsOn"
+                label={t('setup.years.new.starts')}
+              />
+            </View>
+            <View className="min-w-0 flex-1">
+              <FormDateField control={control} name="endsOn" label={t('setup.years.new.ends')} />
+            </View>
+          </View>
+          {current ? (
+            <Card tone="accentSoft" className="flex-row items-center gap-2.5">
+              <Icon icon={Info} size={18} tone="warning" />
+              <Text variant="small" tone="secondary" className="flex-1">
+                {t('setup.years.new.stillOpen', { label: current.label })}
+              </Text>
+            </Card>
+          ) : null}
+        </>
+      ) : step === 1 ? (
+        current ? (
+          <>
+            <Text variant="eyebrow" tone="muted" className="mx-0.5 mt-2.5">
+              {t('setup.years.new.copyFrom', { label: current.label })}
+            </Text>
+            <Card padded={false} className="px-4 py-1">
+              <Checkbox
+                label={t('setup.years.new.copyBatches')}
+                checked={copyOn}
+                onChange={setCopyOn}
+              />
+            </Card>
+            <Text variant="small" tone="muted">
+              {t('setup.years.new.copyHint')}
+            </Text>
+          </>
+        ) : (
+          <Text tone="secondary">{t('setup.years.new.nothingToCopy')}</Text>
+        )
+      ) : (
+        <Card padded={false}>
+          <ListItem
+            icon={CalendarDays}
+            iconTone="y"
+            title={t('setup.years.new.dates')}
+            subtitle={
+              values.startsOn && values.endsOn
+                ? t('setup.years.new.range', {
+                    from: formatDate(values.startsOn),
+                    to: formatDate(values.endsOn),
+                  })
+                : undefined
+            }
+          />
+          <ListItem
+            icon={Check}
+            iconTone="g"
+            divider
+            title={t('setup.years.new.copied')}
+            subtitle={
+              copyOn && current ? t('setup.years.new.copiedList') : t('setup.years.new.none')
+            }
+          />
+          <ListItem
+            icon={X}
+            iconTone="n"
+            divider
+            title={t('setup.years.new.notCopied')}
+            subtitle={t('setup.years.new.notCopiedList')}
+          />
+          <ListItem
+            icon={ArrowRight}
+            iconTone="b"
+            divider
+            title={t('setup.years.new.next')}
+            subtitle={t('setup.years.new.nextHint', { label: current?.label ?? '' })}
+          />
+        </Card>
+      )}
+      {saveError ? (
+        <Text tone="error" accessibilityRole="alert">
+          {saveError}
+        </Text>
+      ) : null}
+    </>
+  );
+  const buttons = (
+    <>
+      <Button
+        label={step === 0 ? t('setup.cancel') : t('setup.years.new.back')}
+        variant="outline"
+        disabled={save.isPending || copy.isPending}
+        onPress={back}
+      />
+      <Button
+        label={step === 2 ? t('setup.years.new.start') : t('setup.years.new.nextStep')}
+        className={wide ? undefined : 'flex-1'}
+        loading={save.isPending || copy.isPending}
+        onPress={() => void next()}
+      />
+    </>
+  );
+
+  if (wide) {
+    return (
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerClassName="w-full max-w-reading self-center gap-4 px-8 pb-10 pt-2"
+      >
+        <View>
+          <Heading variant="page">{title}</Heading>
+          <Text variant="small" tone="muted">
+            {t('setup.years.new.sub')}
+          </Text>
+        </View>
+        <Card className="gap-3.5">{body}</Card>
+        <View className="flex-row justify-end gap-2.5">{buttons}</View>
+      </ScrollView>
+    );
+  }
+  return (
+    <View className="flex-1">
+      <SubHeader
+        title={title}
+        subtitle={t('setup.years.new.sub')}
+        icon={ChevronLeft}
+        backLabel={t('setup.manage.back')}
+        onBack={onDone}
+      />
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerClassName="w-full gap-3.5 px-4 pb-7 pt-2"
+      >
+        {body}
+      </ScrollView>
+      <StickyBar>{buttons}</StickyBar>
+    </View>
   );
 }
 

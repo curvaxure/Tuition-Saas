@@ -6,9 +6,9 @@ import { Controller, useForm, useWatch, type Control } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
-import { ChoiceChips, PageBody, QueryView } from '@/components/editor';
+import { ChoiceChips, QueryView } from '@/components/editor';
 import { FormCheckbox, FormTextField, useSaveError } from '@/components/formFields';
-import { Button, Card, EmptyState, Heading, RadioGroup, Stepper, Text } from '@/components/ui';
+import { Button, EmptyState, Heading, RadioGroup, Text } from '@/components/ui';
 import {
   useCanHandleEnquiries,
   useEnquiry,
@@ -21,6 +21,8 @@ import { useWorkingBranch } from '@/features/setup/parts';
 import { useBatches } from '@/features/setup/queries';
 import { useActiveYear } from '@/features/shell/useActiveYear';
 import { cn } from '@/lib/cn';
+import { useBreakpoint } from '@/lib/useBreakpoint';
+import { OfficePage } from '@/features/office';
 import { formatDate } from '@/lib/dates';
 import { toAppError } from '@/lib/errors';
 import { formatRupees } from '@/lib/money';
@@ -36,7 +38,8 @@ import {
   type AdmissionForm,
   type StudentForm,
 } from './schema';
-import { ParentFields, StudentFields } from './StudentProfileScreen';
+import { ParentFields, StudentFields } from './StudentEditor';
+import { AdmitProgress, RadioDot, StepBody } from './AdmitParts';
 import { TemporaryPasswordCard } from './TemporaryPasswordCard';
 import { FormUsernameField } from './UsernameField';
 
@@ -90,7 +93,7 @@ export function AdmitStudentScreen() {
   else if (!year || isPastYear) blocked = t('accounts.admit.pastYear');
 
   return (
-    <PageBody>
+    <OfficePage>
       <View className="gap-4">
         {back}
         <Heading>{t('accounts.admit.title')}</Heading>
@@ -100,7 +103,7 @@ export function AdmitStudentScreen() {
           <Admission branchId={branchId} yearId={year.id} yearLabel={year.label} />
         )}
       </View>
-    </PageBody>
+    </OfficePage>
   );
 }
 
@@ -114,6 +117,7 @@ function Admission({
   yearLabel: string;
 }) {
   const { t } = useTranslation();
+  const wide = useBreakpoint() !== 'phone';
   const create = useCreateAccount();
   const error = useSaveError(create.error);
   const batches = useBatches(branchId, yearId);
@@ -302,12 +306,8 @@ function Admission({
       {enquiry ? (
         <Text tone="secondary">{t('enquiries.admitFrom', { name: enquiry.studentName })}</Text>
       ) : null}
-      <Stepper
-        steps={steps}
-        current={step}
-        progressLabel={t('accounts.admit.progress', { current: step + 1, total: steps.length })}
-      />
-      <Card className="gap-4">
+      <AdmitProgress steps={steps} current={step} />
+      <StepBody title={steps[step] ?? ''}>
         {step === 0 ? <StudentStep control={control} /> : null}
         {step === 1 ? (
           <QueryView
@@ -340,26 +340,35 @@ function Admission({
             {error}
           </Text>
         ) : null}
-        <View className="flex-row flex-wrap gap-2">
-          {step < steps.length - 1 ? (
-            <Button label={t('accounts.admit.next')} onPress={() => void next()} />
-          ) : (
-            <Button
-              label={t('accounts.admit.create')}
-              loading={create.isPending}
-              onPress={() => void onCreate()}
-            />
-          )}
-          {step > 0 ? (
-            <Button
-              label={t('accounts.admit.back')}
-              variant="ghost"
-              disabled={create.isPending}
-              onPress={() => setStep(step - 1)}
-            />
-          ) : null}
-        </View>
-      </Card>
+      </StepBody>
+      <View className={wide ? 'flex-row justify-end gap-2.5' : 'flex-row gap-2.5'}>
+        <Button
+          label={t('accounts.admit.back')}
+          variant="outline"
+          disabled={step === 0 || create.isPending}
+          onPress={() => setStep(step - 1)}
+        />
+        {step < steps.length - 1 ? (
+          <Button
+            label={
+              wide
+                ? t('accounts.admit.nextTo', { step: steps[step + 1] ?? '' })
+                : t('accounts.admit.next')
+            }
+            size={wide ? 'lg' : 'md'}
+            className={wide ? undefined : 'flex-1'}
+            onPress={() => void next()}
+          />
+        ) : (
+          <Button
+            label={t('accounts.admit.create')}
+            size={wide ? 'lg' : 'md'}
+            className={wide ? undefined : 'flex-1'}
+            loading={create.isPending}
+            onPress={() => void onCreate()}
+          />
+        )}
+      </View>
     </View>
   );
 }
@@ -500,17 +509,22 @@ function BatchStep({
                   accessibilityLabel={batch.name}
                   aria-checked={selected}
                   onPress={() => field.onChange(batch.id)}
+                  // Canvas A-Admit batch card: radius 18, a 2 px edge (ink when
+                  // picked, on the yellow tint), a radio dot, name and line.
                   className={cn(
-                    'min-h-14 gap-1 rounded-md border-2 px-4 py-3',
-                    selected ? 'border-strong bg-accent-soft' : 'border-default bg-surface',
+                    'min-h-14 flex-row items-center gap-3 rounded-card border-2 p-4',
+                    selected ? 'border-ink bg-accent-soft' : 'border-default bg-surface',
                   )}
                 >
-                  <Text variant="bodyStrong">{batch.name}</Text>
-                  <Text variant="small" tone="secondary">
-                    {[
-                      batchLine(batch, t as (key: string) => string),
-                      t('accounts.admit.headcount', { count: headcounts.data?.[batch.id] ?? 0 }),
-                    ].join(' · ')}
+                  <RadioDot selected={selected} />
+                  <View className="min-w-0 flex-1">
+                    <Text className="font-bold">{batch.name}</Text>
+                    <Text variant="small" tone="muted">
+                      {batchLine(batch, t as (key: string) => string)}
+                    </Text>
+                  </View>
+                  <Text variant="caption" tone="muted" numeric>
+                    {t('accounts.admit.headcount', { count: headcounts.data?.[batch.id] ?? 0 })}
                   </Text>
                 </Pressable>
               );

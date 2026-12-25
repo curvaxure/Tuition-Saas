@@ -73,6 +73,9 @@ test('a report needs 10 characters and goes with the screen, platform and versio
       appVersion: '1.0.0',
     }),
   );
+  // Canvas X-ReportProblem: a "Thanks, it's sent" page, then Done goes back.
+  expect(await screen.findByText("Thanks, it's sent")).toBeTruthy();
+  await fireEvent.press(screen.getByRole('button', { name: 'Done' }));
   await waitFor(() => expect(mockBack).toHaveBeenCalled());
 });
 
@@ -94,9 +97,11 @@ test('the SuperAdmin lists open reports and resolves one', async () => {
     },
   ]);
   await wrap(<ProblemsScreen />);
-  expect(await screen.findByText('Ishaan Patil (PUNE26003)')).toBeTruthy();
+  // Canvas A-Problems: the problem is the card's title, the person under it.
+  expect(await screen.findByText('The timetable is empty on Monday.')).toBeTruthy();
+  expect(screen.getByText(/^Ishaan Patil \(PUNE26003\) · Student/)).toBeTruthy();
   expect(screen.getByText('From /student/timetable · android · 1.0.0')).toBeTruthy();
-  await fireEvent.press(screen.getByText('Mark resolved'));
+  await fireEvent.press(screen.getByText('Mark fixed'));
   await waitFor(() => expect(mockResolve).toHaveBeenCalledWith('p1', true));
 });
 
@@ -128,10 +133,10 @@ test('the search narrows reports by person or message', async () => {
     },
   ]);
   await wrap(<ProblemsScreen />);
-  expect(await screen.findByText('Aarav Shah (PUNE26001)')).toBeTruthy();
+  expect(await screen.findByText('The receipt will not open.')).toBeTruthy();
   await fireEvent.changeText(screen.getByLabelText('Search'), 'receipt');
-  expect(screen.queryByText('Ishaan Patil (PUNE26003)')).toBeNull();
-  expect(screen.getByText('Aarav Shah (PUNE26001)')).toBeTruthy();
+  expect(screen.queryByText('The timetable is empty on Monday.')).toBeNull();
+  expect(screen.getByText('The receipt will not open.')).toBeTruthy();
   await fireEvent.changeText(screen.getByLabelText('Search'), 'nobody');
   expect(screen.getByText('Nothing matches. Try other words or change the filters.')).toBeTruthy();
 });
@@ -139,6 +144,6 @@ test('the search narrows reports by person or message', async () => {
 test('others are told only the owner reads reports', async () => {
   mockRole.role = 'admin';
   await wrap(<ProblemsScreen />);
-  expect(screen.getByText('Only the owner (SuperAdmin) reads problem reports.')).toBeTruthy();
+  expect(screen.getByText('Only the Centre head reads problem reports.')).toBeTruthy();
   expect(mockList).not.toHaveBeenCalled();
 });

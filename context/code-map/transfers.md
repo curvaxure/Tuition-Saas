@@ -16,12 +16,11 @@
 |---|---|---|---|
 | SQL function | `add_teacher_branch` ([supabase/migrations/20261210000600_teacher_branches.sql:30](../../supabase/migrations/20261210000600_teacher_branches.sql#L30)) | `p_user uuid, p_branch uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `branch_pay_terms` ([supabase/migrations/20261214002500_branch_pay_terms.sql:120](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L120)) | `p_branch uuid, p_month date default null` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
-| SQL function | `can_manage_person` ([supabase/migrations/20261214001500_shared_teacher_rights.sql:7](../../supabase/migrations/20261214001500_shared_teacher_rights.sql#L7)) | `p_user uuid, p_action text default 'edit'` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
+| SQL function | `can_manage_person` ([supabase/migrations/20261224130400_close_centre.sql:207](../../supabase/migrations/20261224130400_close_centre.sql#L207)) | `p_user uuid, p_action text default 'edit'` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `delete_person` ([supabase/migrations/20261210000400_accounts.sql:508](../../supabase/migrations/20261210000400_accounts.sql#L508)) | `p_user uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `find_teacher` ([supabase/migrations/20261214000100_gate_fail_closed.sql:1101](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L1101)) | `p_username text` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `remove_teacher_branch` ([supabase/migrations/20261214000200_teacher_branch_removal.sql:102](../../supabase/migrations/20261214000200_teacher_branch_removal.sql#L102)) | `p_user uuid, p_branch uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `restore_person` ([supabase/migrations/20261210000400_accounts.sql:525](../../supabase/migrations/20261210000400_accounts.sql#L525)) | `p_user uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
-| SQL function | `set_admin_permissions` ([supabase/migrations/20261214001100_replace_sets.sql:7](../../supabase/migrations/20261214001100_replace_sets.sql#L7)) | `p_user uuid, p_permissions text[]` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `set_pay_terms` ([supabase/migrations/20261214002500_branch_pay_terms.sql:75](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L75)) | `p_teacher uuid, p_branch uuid, p_month date, p_model text, p_rate bigint` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `set_person_active` ([supabase/migrations/20261210000400_accounts.sql:490](../../supabase/migrations/20261210000400_accounts.sql#L490)) | `p_user uuid, p_active boolean` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `set_person_info` ([supabase/migrations/20261214003200_person_info.sql:46](../../supabase/migrations/20261214003200_person_info.sql#L46)) | `p_user uuid, p_date_of_birth date default null, p_address text default null` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
@@ -65,7 +64,7 @@
 - **Parameters:** none
 - **Returns:** `UseQueryResult<api.Transfer[], Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) lines [36](../../src/features/transfers/TransfersScreen.tsx#L36)
+  - [src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) lines [43](../../src/features/transfers/TransfersScreen.tsx#L43)
 
 #### `useTransferPreview` — hook · [line 15](../../src/features/transfers/queries.ts#L15)
 
@@ -75,7 +74,7 @@
 
 - **Returns:** `UseQueryResult<api.TransferPreview, Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) lines [139](../../src/features/transfers/TransfersScreen.tsx#L139)
+  - [src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) lines [168](../../src/features/transfers/TransfersScreen.tsx#L168)
 
 #### `useTransferStudent` — hook · [line 24](../../src/features/transfers/queries.ts#L24)
 
@@ -84,11 +83,11 @@ Students, fees and enrolments change in both branches.
 - **Parameters:** none
 - **Returns:** `UseMutationResult<string, Error, { studentId: string; batchId: string; on: string; reason: string; }, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) lines [140](../../src/features/transfers/TransfersScreen.tsx#L140)
+  - [src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) lines [169](../../src/features/transfers/TransfersScreen.tsx#L169)
 
 ### src/features/transfers/TransfersScreen.tsx
 
-[src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) · 264 lines
+[src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) · 303 lines
 
 **Imports**
 
@@ -97,24 +96,25 @@ Students, fees and enrolments change in both branches.
 | `lucide-react-native` | `ArrowRight`, `Repeat` |
 | `react` | `useState` |
 | `react-i18next` | `useTranslation` |
-| `react-native` | `View` |
-| [src/components/editor.tsx](../../src/components/editor.tsx) | `PageBody`, `QueryView`, `SectionHeader` |
+| `react-native` | `ScrollView`, `View` |
+| [src/components/editor.tsx](../../src/components/editor.tsx) | `QueryView` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `useSaveError` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `DateField`, `EmptyState`, `Icon`, `ListItem`, `Select`, `Text`, `TextField`, `useToast` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Avatar`, `Button`, `Card`, `DateField`, `EmptyState`, `Icon`, `ListItem`, `Heading`, `Select`, `StatusLabel`, `Text`, `TextField`, `useToast` |
 | [src/features/accounts/StudentSearch.tsx](../../src/features/accounts/StudentSearch.tsx) | `StudentSearch` |
 | [src/features/setup/queries.ts](../../src/features/setup/queries.ts) | `useBatches` |
 | [src/features/shell/queries.ts](../../src/features/shell/queries.ts) | `useBranches` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `formatDate`, `todayIst` |
 | [src/lib/money.ts](../../src/lib/money.ts) | `formatRupees` |
+| [src/lib/useBreakpoint.ts](../../src/lib/useBreakpoint.ts) | `useBreakpoint` |
 | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) (types) | `StudentAccount` |
 | [src/services/transfersApi.ts](../../src/services/transfersApi.ts) (types) | `Transfer` |
 | [src/features/transfers/queries.ts](../../src/features/transfers/queries.ts) | `useTransferPreview`, `useTransfers`, `useTransferStudent` |
 
 **Exports**
 
-#### `TransfersScreen` — component · [line 34](../../src/features/transfers/TransfersScreen.tsx#L34)
+#### `TransfersScreen` — component · [line 40](../../src/features/transfers/TransfersScreen.tsx#L40)
 
-SuperAdmin: move a student to a batch in another branch, and the list of past transfers. The unpaid fee of the year moves with the student.
+Centre head Transfers (canvas SA-Transfers, W-SA-Transfers): the "Move a student" card (pick the branch and the student, then where to), and the recent transfers. Wide: the card beside the Recent list. The unpaid fee of the year moves with the student.
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`

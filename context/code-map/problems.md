@@ -27,7 +27,7 @@
 
 ### src/features/problems/ProblemsScreen.tsx
 
-[src/features/problems/ProblemsScreen.tsx](../../src/features/problems/ProblemsScreen.tsx) · 141 lines
+[src/features/problems/ProblemsScreen.tsx](../../src/features/problems/ProblemsScreen.tsx) · 211 lines
 
 **Imports**
 
@@ -36,23 +36,24 @@
 | `lucide-react-native` | `CircleCheck`, `RotateCcw` |
 | `react` | `useState` |
 | `react-i18next` | `useTranslation` |
-| `react-native` | `View` |
-| [src/components/editor.tsx](../../src/components/editor.tsx) | `PageBody`, `QueryView` |
-| [src/components/filterButton.tsx](../../src/components/filterButton.tsx) | `FilterButton` |
+| `react-native` | `ScrollView`, `View` |
+| [src/components/editor.tsx](../../src/components/editor.tsx) | `QueryView` |
 | [src/components/listSearch.tsx](../../src/components/listSearch.tsx) | `ListSearch` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `EmptyState`, `Heading`, `StatusLabel`, `Text`, `useToast` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `EmptyState`, `Segmented`, `StatusLabel`, `Text`, `useToast` |
 | [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) | `useSession` |
 | [src/lib/errors.ts](../../src/lib/errors.ts) | `toAppError` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `formatMoment` |
 | [src/lib/search.ts](../../src/lib/search.ts) | `matchesText` |
+| [src/lib/useBreakpoint.ts](../../src/lib/useBreakpoint.ts) | `useBreakpoint` |
 | [src/services/problemsApi.ts](../../src/services/problemsApi.ts) (types) | `Problem`, `ProblemStatus` |
+| [src/features/setup/tableCard.tsx](../../src/features/setup/tableCard.tsx) | `TableCard` |
 | [src/features/problems/queries.ts](../../src/features/problems/queries.ts) | `useProblems`, `useResolveProblem` |
 
 **Exports**
 
-#### `ProblemsScreen` — component · [line 19](../../src/features/problems/ProblemsScreen.tsx#L19)
+#### `ProblemsScreen` — component · [line 24](../../src/features/problems/ProblemsScreen.tsx#L24)
 
-SuperAdmin: problems people reported, open or resolved.
+Centre head: problems people reported, open or fixed (canvas A-Problems, W-A-Problems). Phones: a card per report; wide: one table.
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -82,7 +83,7 @@ SuperAdmin: problems people reported, open or resolved.
 - **Parameters:** none
 - **Returns:** `UseMutationResult<string, Error, api.ProblemInput, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/problems/ReportProblemScreen.tsx](../../src/features/problems/ReportProblemScreen.tsx) lines [31](../../src/features/problems/ReportProblemScreen.tsx#L31)
+  - [src/features/problems/ReportProblemScreen.tsx](../../src/features/problems/ReportProblemScreen.tsx) lines [36](../../src/features/problems/ReportProblemScreen.tsx#L36)
 
 #### `useProblems` — hook · [line 14](../../src/features/problems/queries.ts#L14)
 
@@ -92,19 +93,19 @@ SuperAdmin: problems people reported, open or resolved.
 | `enabled` | `boolean` | no | default `true` |
 
 - **Returns:** `UseQueryResult<api.Problem[], Error>`
-- **Used in** 1 file, 1 place:
-  - [src/features/problems/ProblemsScreen.tsx](../../src/features/problems/ProblemsScreen.tsx) lines [24](../../src/features/problems/ProblemsScreen.tsx#L24)
+- **Used in** 1 file, 2 places:
+  - [src/features/problems/ProblemsScreen.tsx](../../src/features/problems/ProblemsScreen.tsx) lines [30](../../src/features/problems/ProblemsScreen.tsx#L30), [31](../../src/features/problems/ProblemsScreen.tsx#L31)
 
 #### `useResolveProblem` — hook · [line 22](../../src/features/problems/queries.ts#L22)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, { id: string; resolved: boolean; }, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/problems/ProblemsScreen.tsx](../../src/features/problems/ProblemsScreen.tsx) lines [94](../../src/features/problems/ProblemsScreen.tsx#L94)
+  - [src/features/problems/ProblemsScreen.tsx](../../src/features/problems/ProblemsScreen.tsx) lines [122](../../src/features/problems/ProblemsScreen.tsx#L122)
 
 ### src/features/problems/ReportProblemScreen.tsx
 
-[src/features/problems/ReportProblemScreen.tsx](../../src/features/problems/ReportProblemScreen.tsx) · 91 lines
+[src/features/problems/ReportProblemScreen.tsx](../../src/features/problems/ReportProblemScreen.tsx) · 122 lines
 
 **Imports**
 
@@ -113,21 +114,22 @@ SuperAdmin: problems people reported, open or resolved.
 | `@hookform/resolvers/zod` | `zodResolver` |
 | `expo-constants` | `default as Constants` |
 | `expo-router` | `router`, `useLocalSearchParams` |
-| `lucide-react-native` | `Send` |
+| `lucide-react-native` | `Check`, `Send` |
+| `react` | `useState` |
 | `react-hook-form` | `useForm` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `Platform`, `View` |
 | `zod` | `z` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `FormTextField`, `useSaveError` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Text`, `useToast` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Heading`, `Icon`, `Text` |
 | [src/features/shell/StandaloneScreen.tsx](../../src/features/shell/StandaloneScreen.tsx) | `StandaloneScreen` |
 | [src/features/problems/queries.ts](../../src/features/problems/queries.ts) | `useReportProblem` |
 
 **Exports**
 
-#### `ReportProblemScreen` — component · [line 27](../../src/features/problems/ReportProblemScreen.tsx#L27)
+#### `ReportProblemScreen` — component · [line 32](../../src/features/problems/ReportProblemScreen.tsx#L32)
 
-Anyone signed in: describe what went wrong; the screen, device and version go with it.
+Anyone signed in: describe what went wrong; the screen, device and version go with it. Canvas X-ReportProblem: the intro, the text box, Send report; then "Thanks, it's sent" with Done.
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`

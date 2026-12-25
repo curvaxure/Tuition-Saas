@@ -121,15 +121,25 @@ Migration `20261224000200_centre_signup.sql`, tests `58_centre_signup`:
 - S04 Design tokens from the canvas stylesheet: colours already matched;
   radii (lg 12, xl 14, card 18, sheet 24), hero/display type, Inter 800,
   field and button specs added. DONE. Reference: design/canvas/shared.css.
-Then in parallel (one agent each, own branch, merged into feat/saas-build):
-- M1 Website, sign up, onboarding wizard, bulk student import.
-- M2 Plans and billing (Razorpay), plan limits/states, platform console
-  (centres, plans, coupons, revenue, tickets, team, support access log).
-- M3 Parent role, parent/child switch with PIN.
-- M4 Chat.
-- M5 Centre policies (12), office staff presets grid, support access
-  grant, close centre / export / delete account.
-- M6 Pixel match of student, teacher, staff screens to the canvas.
+Then in parallel (one agent each, own branch), all merged into
+feat/saas-build on 2026-12-25:
+- M1 Website, sign up, onboarding wizard, bulk student import (spec
+  `M1-website-onboarding.md`; migrations `2026122414xxxx`; Edge Functions
+  `signup-start`, `import-students`). MERGED.
+- M2 Plans and billing (Razorpay), plan limits and states, platform
+  console (centres, plans, coupons, revenue, tickets, team, support log)
+  (spec `M2-plans-billing-console.md`; migrations `2026122412xxxx`). Owns
+  the support data layer used by M5. MERGED.
+- M3 Parent role, parent/child switch with PIN (spec `M3-parent.md`;
+  migration `20261224160100_parent_role.sql`). MERGED.
+- M4 Chat (spec `M4-chat.md`; migration `20261224150100_chat.sql`).
+  MERGED.
+- M5 Centre policies, office staff levels, support access, close centre,
+  export, delete account, choose centre, the Centre head's Teacher view
+  (spec `M5-policies-permissions.md`; migrations `2026122413xxxx`).
+  MERGED.
+- M6 Design pass: part 1 (UI kit, shell, shared pages) and part 2 (each
+  role's screens, specs `M6-*.md`) MERGED.
 - Missing pages list (from review): parent pages, policies screen, staff
   presets, support access, platform team, choose centre / solo tutor
   mode, parent-child PIN switch, bulk import, checkout and cancel, close
@@ -147,3 +157,38 @@ Then in parallel (one agent each, own branch, merged into feat/saas-build):
 - Parallel agents each use their own database cloned from `agent_tmpl`
   (see `context/agent-guide.md`).
 - `npm run check` (typecheck, lint, format, Jest 413 tests, web export).
+
+## Hosted database (wyjnxxubeamuoybmcgmf)
+
+Applied through the Supabase connector by the lead thread only. Comments
+and blank lines are stripped before sending (same schema; checked against
+a local reset). Hosted history so far (2026-12-24):
+
+- One per file: `default_privileges` through `username_formats` (the
+  first 11 files) and `person_info`.
+- Grouped (Supabase asks the owner to confirm drops, so files were sent in
+  groups to cut the prompts): `batch01_gates_to_notifications` to
+  `batch08_report_card_to_due_work` = every file from
+  `20261209001100_gates` to `20261214003100_my_due_work`.
+- Also grouped: `batch10_transfers_to_tenancy` (branch transfers to
+  `20261224000400_api_role_table_rights`), `batch11_billing_and_console`
+  (`2026122412010*`, `2026122412020*`), `batch12_billing_backend_and_policies`
+  (`20261224120300` and `2026122413*`).
+- Then `batch13_onboarding_and_chat` (`2026122414*`, `2026122415*`),
+  `batch14_parent_role_and_tenancy_guard` (`2026122416*` and
+  `20261225170100_tenancy_guard`), `chapters_and_restore` and
+  `advisor_fixes` (2026-12-25). Every migration is now loaded (27 entries).
+- Checked 2026-12-25: functions (485), columns (1,122), policies (338),
+  table grants (291), triggers (551) and constraints (902) in `public` and
+  `internal` hash the same on the hosted project as on a local reset.
+- Supabase security advisor, after `advisor_fixes`: no errors. What is left
+  is expected: `site_leads` has RLS and no policy (only the definer
+  function writes it); `pg_net` lives in `public` (Supabase installs it
+  there); `internal.cross_centre_functions.fn` is `regprocedure` (internal
+  schema, not exposed); 5 public RPCs callable signed out on purpose
+  (`centre_code_available`, `centre_public`, `public_plans`,
+  `submit_site_lead`, `suggest_centre_code`); and 310 definer functions
+  callable signed in, each checking `can_act` or its own rule inside.
+- Local `supabase db push` would see different version numbers for the
+  grouped files; repair with `supabase migration repair` from a machine
+  that can reach the database, or keep applying through the connector.

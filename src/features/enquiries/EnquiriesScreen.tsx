@@ -1,14 +1,24 @@
-import { router } from 'expo-router';
-import { Phone, PhoneCall, Plus, UserPlus } from 'lucide-react-native';
+import {
+  Check,
+  ChevronLeft,
+  GraduationCap,
+  Phone,
+  PhoneCall,
+  Plus,
+  Star,
+  Users,
+} from 'lucide-react-native';
 import { useMemo, useState } from 'react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
-import { Linking, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { ChoiceChips, PageBody, QueryView } from '@/components/editor';
 import { FilterButton } from '@/components/filterButton';
 import { useSaveError } from '@/components/formFields';
 import { ListSearch } from '@/components/listSearch';
 import {
+  Avatar,
   Button,
   Card,
   DateField,
@@ -21,13 +31,13 @@ import {
   TextField,
   useToast,
 } from '@/components/ui';
-import { useAccountRights } from '@/features/accounts/rights';
-import { DeleteButton } from '@/features/content/parts';
 import { useClasses } from '@/features/setup/queries';
+import { Fab, StickyBar, SubHeader } from '@/features/setup/manage';
 import { useWorkingBranch } from '@/features/setup/parts';
-import { addDays, formatDate, todayIst } from '@/lib/dates';
-import { toAppError } from '@/lib/errors';
+import { StatRow, type Stat } from '@/features/setup/stats';
+import { addDays, formatDate, formatDayShort, istDate, todayIst } from '@/lib/dates';
 import { matchesText } from '@/lib/search';
+import { useBreakpoint } from '@/lib/useBreakpoint';
 import {
   ENQUIRY_SOURCES,
   ENQUIRY_STATUSES,
@@ -35,26 +45,42 @@ import {
   type EnquiryStatus,
 } from '@/services/enquiriesApi';
 
-import { useCanHandleEnquiries, useDeleteEnquiry, useEnquiries, useSaveEnquiry } from './queries';
+import { EnquiryDetail } from './EnquiryDetail';
+import { useCanHandleEnquiries, useEnquiries, useSaveEnquiry } from './queries';
 import { checkDraft, isDue, matchesFilter, type EnquiryDraft, type EnquiryFilter } from './schema';
 
-/** Admin → Enquiries: prospective students, their follow-ups and admission. */
+/**
+ * Office staff → Enquiries: prospective students, their follow-ups and
+ * admission (canvas A-Enquiries, W-A-Enquiries). Phones: three stat cards,
+ * a list and the add button; wide: four tinted stats and a board with a
+ * column per status. Opening one shows it in place (A-EnquiryDetail).
+ */
 export function EnquiriesScreen() {
   const { t } = useTranslation();
+  const wide = useBreakpoint() !== 'phone';
   const allowed = useCanHandleEnquiries();
   const { branchId, isSuperAdmin } = useWorkingBranch();
   const list = useEnquiries(branchId, allowed);
   const [editing, setEditing] = useState<Enquiry | 'new' | null>(null);
+  // An opened enquiry shows its details (canvas A-EnquiryDetail); Edit
+  // details opens the full form.
+  const [form, setForm] = useState(false);
   const [filter, setFilter] = useState<EnquiryFilter>('open');
   const [query, setQuery] = useState('');
   const today = todayIst();
   const all = useMemo(() => list.data ?? [], [list.data]);
   const count = (f: EnquiryFilter) => all.filter((row) => matchesFilter(row, f, today)).length;
-  const rows = all.filter(
-    (row) =>
-      matchesFilter(row, filter, today) &&
-      matchesText(query, [row.studentName, row.parentName, row.phone, row.className, row.notes]),
+  const found = all.filter((row) =>
+    matchesText(query, [row.studentName, row.parentName, row.phone, row.className, row.notes]),
   );
+  const rows = found.filter((row) => matchesFilter(row, filter, today));
+  const month = today.slice(0, 7);
+  const thisMonth = all.filter((row) => istDate(row.createdAt).startsWith(month)).length;
+  const joined = count('joined');
+  const sources = ENQUIRY_SOURCES.map(
+    (source) => [source, all.filter((row) => row.source === source).length] as const,
+  ).sort((a, b) => b[1] - a[1]);
+  const top = sources[0] && sources[0][1] > 0 ? sources[0] : null;
 
   if (!allowed)
     return (
@@ -63,88 +89,235 @@ export function EnquiriesScreen() {
       </PageBody>
     );
 
+  // The opened enquiry as the list has it now (details save at once).
+  const opened =
+    editing && editing !== 'new' ? (all.find((row) => row.id === editing.id) ?? editing) : null;
+  const close = () => {
+    setForm(false);
+    setEditing(null);
+  };
+  if (editing === 'new' || (opened && form)) {
+    return (
+      <EnquiryEditor
+        enquiry={opened}
+        branchId={opened ? opened.branchId : branchId}
+        onDone={() => (opened ? setForm(false) : close())}
+      />
+    );
+  }
+  if (opened) {
+    return (
+      <EnquiryDetail
+        enquiry={opened}
+        onBack={close}
+        onEdit={() => setForm(true)}
+        onNew={branchId ? () => setEditing('new') : undefined}
+        list={
+          wide ? (
+            <Card padded={false}>
+              {found.map((row, index) => (
+                <ListItem
+                  key={row.id}
+                  left={<Avatar name={row.studentName} size="sm" tone="soft" />}
+                  title={row.studentName}
+                  subtitle={enquiryLine(row, branchId === null, t)}
+                  right={<EnquiryState row={row} today={today} />}
+                  divider={index > 0}
+                  className={row.id === opened.id ? 'bg-accent-soft' : undefined}
+                  onPress={() => setEditing(row)}
+                />
+              ))}
+            </Card>
+          ) : undefined
+        }
+      />
+    );
+  }
+
+  const stats: Stat[] = [
+    {
+      key: 'due',
+      value: String(count('due')),
+      label: t('enquiries.stats.due'),
+      icon: Phone,
+      tone: 'b',
+    },
+    {
+      key: 'month',
+      value: String(thisMonth),
+      label: t('enquiries.stats.month'),
+      icon: Users,
+      tone: 'y',
+    },
+    {
+      key: 'joined',
+      value: String(joined),
+      label: t('enquiries.stats.joined'),
+      caption: all.length
+        ? t('enquiries.stats.joinedShare', { percent: Math.round((joined / all.length) * 100) })
+        : undefined,
+      icon: GraduationCap,
+      tone: 'g',
+    },
+    ...(wide
+      ? [
+          {
+            key: 'source',
+            value: top ? t(`enquiries.source.${top[0]}`) : '–',
+            label: t('enquiries.stats.topSource'),
+            caption: top
+              ? t('enquiries.stats.topShare', { count: top[1], total: all.length })
+              : undefined,
+            icon: Star,
+            tone: 'p' as const,
+          },
+        ]
+      : []),
+  ];
+
+  const search = (
+    <ListSearch
+      value={query}
+      onChangeText={setQuery}
+      hint={t('enquiries.searchHint')}
+      filter={
+        wide ? undefined : (
+          <FilterButton
+            title={t('enquiries.show')}
+            resting="open"
+            value={filter}
+            onChange={setFilter}
+            options={(['due', 'open', 'joined', 'lost', 'all'] as const).map((value) => ({
+              value,
+              label: t(`enquiries.filter.${value}`, { count: count(value) }),
+            }))}
+          />
+        )
+      }
+    />
+  );
+
   return (
-    <PageBody>
-      <Heading>{t('enquiries.title')}</Heading>
-      {editing ? (
-        <EnquiryEditor
-          enquiry={editing === 'new' ? null : editing}
-          branchId={editing === 'new' ? branchId : editing.branchId}
-          onDone={() => setEditing(null)}
-        />
-      ) : (
-        <>
-          <View className="flex-row flex-wrap gap-2">
+    <View className="flex-1">
+      <ScrollView contentContainerClassName="w-full max-w-content self-center gap-3 px-4 pb-24 pt-2 tablet:gap-4.5 tablet:px-8 tablet:pb-10">
+        {wide ? (
+          <View className="flex-row items-center gap-2.5">
+            <View className="flex-1">{search}</View>
             <Button
               label={t('enquiries.add')}
               icon={Plus}
-              variant="secondary"
               disabled={!branchId}
               onPress={() => setEditing('new')}
             />
           </View>
-          {isSuperAdmin && !branchId ? (
-            <Text tone="secondary">{t('enquiries.pickBranchToAdd')}</Text>
-          ) : null}
-          <ListSearch
-            value={query}
-            onChangeText={setQuery}
-            hint={t('enquiries.searchHint')}
-            filter={
-              <FilterButton
-                title={t('enquiries.show')}
-                resting="open"
-                value={filter}
-                onChange={setFilter}
-                options={(['due', 'open', 'joined', 'lost', 'all'] as const).map((value) => ({
-                  value,
-                  label: t(`enquiries.filter.${value}`, { count: count(value) }),
-                }))}
-              />
-            }
-          />
-          <QueryView
-            pending={list.isPending}
-            error={list.isError}
-            onRetry={() => void list.refetch()}
-          >
-            {rows.length === 0 ? (
-              <EmptyState
-                icon={PhoneCall}
-                message={t(all.length ? 'enquiries.noneHere' : 'enquiries.none')}
-              />
-            ) : (
-              <Card padded={false} className="w-full max-w-reading gap-0">
-                {rows.map((row, index) => (
-                  <ListItem
-                    key={row.id}
-                    icon={PhoneCall}
-                    title={row.studentName}
-                    subtitle={[
-                      row.className,
-                      row.phone,
-                      t(`enquiries.source.${row.source}`),
-                      row.followUpOn && row.status !== 'joined' && row.status !== 'lost'
-                        ? t(isDue(row, today) ? 'enquiries.followUpDue' : 'enquiries.followUpOn', {
-                            date: formatDate(row.followUpOn),
-                          })
-                        : null,
-                      branchId ? null : row.branchName,
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                    subtitleLines={2}
-                    right={<EnquiryStatusLabel status={row.status} />}
-                    onPress={() => setEditing(row)}
-                    className={index < rows.length - 1 ? 'border-b border-default' : undefined}
-                  />
-                ))}
-              </Card>
-            )}
-          </QueryView>
-        </>
+        ) : null}
+        {isSuperAdmin && !branchId ? (
+          <Text tone="secondary">{t('enquiries.pickBranchToAdd')}</Text>
+        ) : null}
+        <StatRow stats={stats} wide={wide} />
+        {wide ? null : search}
+        <QueryView
+          pending={list.isPending}
+          error={list.isError}
+          onRetry={() => void list.refetch()}
+        >
+          {all.length === 0 ? (
+            <EmptyState icon={PhoneCall} message={t('enquiries.none')} />
+          ) : wide ? (
+            <EnquiryBoard rows={found} today={today} onOpen={setEditing} />
+          ) : rows.length === 0 ? (
+            <EmptyState icon={PhoneCall} message={t('enquiries.noneHere')} />
+          ) : (
+            <Card padded={false}>
+              {rows.map((row, index) => (
+                <ListItem
+                  key={row.id}
+                  left={<Avatar name={row.studentName} size="sm" tone="soft" />}
+                  title={row.studentName}
+                  subtitle={enquiryLine(row, branchId === null, t)}
+                  right={<EnquiryState row={row} today={today} />}
+                  divider={index > 0}
+                  onPress={() => setEditing(row)}
+                />
+              ))}
+            </Card>
+          )}
+        </QueryView>
+      </ScrollView>
+      {wide || !branchId ? null : (
+        <Fab label={t('enquiries.add')} onPress={() => setEditing('new')} />
       )}
-    </PageBody>
+    </View>
+  );
+}
+
+/** "Class 9 · Walk-in 12 Dec" (canvas row subtitle). */
+function enquiryLine(row: Enquiry, withBranch: boolean, t: TFunction): string {
+  return [
+    row.className,
+    `${t(`enquiries.source.${row.source}`)} ${formatDate(istDate(row.createdAt))}`,
+    withBranch ? row.branchName : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
+/** Canvas row status: follow up today (amber), a later follow-up (blue), or the status. */
+function EnquiryState({ row, today }: { row: Enquiry; today: string }) {
+  const { t } = useTranslation();
+  const open = row.status !== 'joined' && row.status !== 'lost';
+  if (open && row.followUpOn && isDue(row, today)) {
+    return <StatusLabel status="pending" label={t('enquiries.followUpToday')} />;
+  }
+  if (open && row.followUpOn) {
+    return (
+      <StatusLabel
+        status="upcoming"
+        label={t('enquiries.followUpShort', { date: formatDayShort(row.followUpOn) })}
+      />
+    );
+  }
+  return <EnquiryStatusLabel status={row.status} />;
+}
+
+/** Canvas W-A-Enquiries board: a column per status (moving a card is done in its form). */
+function EnquiryBoard({
+  rows,
+  today,
+  onOpen,
+}: {
+  rows: readonly Enquiry[];
+  today: string;
+  onOpen: (row: Enquiry) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <ScrollView horizontal contentContainerClassName="min-w-full gap-3.5">
+      {ENQUIRY_STATUSES.map((status) => {
+        const inColumn = rows.filter((row) => row.status === status);
+        return (
+          <View key={status} className="w-64 flex-1 gap-2 rounded-card bg-subtle p-2.5">
+            <View className="flex-row items-center justify-between px-1.5 py-1">
+              <Text variant="label">{t(`enquiries.status.${status}`)}</Text>
+              <Text variant="caption" tone="muted" numeric>
+                {String(inColumn.length)}
+              </Text>
+            </View>
+            {inColumn.map((row) => (
+              <Card key={row.id} padded={false} onPress={() => onOpen(row)} className="gap-1 p-3">
+                <Text variant="label" numberOfLines={1}>
+                  {row.studentName}
+                </Text>
+                <Text variant="caption" tone="muted" numberOfLines={1}>
+                  {enquiryLine(row, false, t)}
+                </Text>
+                <EnquiryState row={row} today={today} />
+              </Card>
+            ))}
+          </View>
+        );
+      })}
+    </ScrollView>
   );
 }
 
@@ -173,7 +346,7 @@ const draftOf = (row: Enquiry | null): EnquiryDraft => ({
   notes: row?.notes ?? '',
 });
 
-/** Add or change an enquiry; call, admit as a student, delete. */
+/** Add an enquiry, or change its details (Edit details on the enquiry's page). */
 export function EnquiryEditor({
   enquiry,
   branchId,
@@ -186,9 +359,7 @@ export function EnquiryEditor({
   const { t } = useTranslation();
   const toast = useToast();
   const save = useSaveEnquiry();
-  const remove = useDeleteEnquiry();
   const saveError = useSaveError(save.error);
-  const rights = useAccountRights();
   const classes = useClasses(branchId ? [branchId] : []);
   const [draft, setDraft] = useState<EnquiryDraft>(() => draftOf(enquiry));
   const [errors, setErrors] = useState<Partial<Record<keyof EnquiryDraft, string>>>({});
@@ -229,38 +400,34 @@ export function EnquiryEditor({
     );
   };
 
-  return (
-    <Card className="w-full max-w-reading gap-4">
-      <Text variant="heading">{enquiry ? enquiry.studentName : t('enquiries.add')}</Text>
+  const wide = useBreakpoint() !== 'phone';
+  const title = enquiry ? enquiry.studentName : t('enquiries.add');
+  const subtitle = enquiry
+    ? [t('enquiries.detailSub'), enquiry.className].filter(Boolean).join(' · ')
+    : undefined;
+  const actions = (
+    <>
+      <Button
+        label={t('fees.form.cancel')}
+        variant="ghost"
+        disabled={save.isPending}
+        onPress={onDone}
+      />
+      <Button
+        label={t('enquiries.save')}
+        icon={Check}
+        loading={save.isPending}
+        className={wide ? undefined : 'flex-1'}
+        onPress={submit}
+      />
+    </>
+  );
+  const body = (
+    <>
       {enquiry?.convertedStudentName ? (
         <Text tone="secondary">
           {t('enquiries.joinedAs', { name: enquiry.convertedStudentName })}
         </Text>
-      ) : null}
-      {enquiry ? (
-        <View className="flex-row flex-wrap gap-2">
-          <Button
-            label={t('enquiries.call')}
-            accessibilityLabel={t('enquiries.callNumber', { phone: enquiry.phone })}
-            icon={Phone}
-            variant="secondary"
-            onPress={() =>
-              void Linking.openURL(`tel:${enquiry.phone.replace(/ /g, '')}`).catch(() => undefined)
-            }
-          />
-          {rights.manage && enquiry.status !== 'joined' ? (
-            <Button
-              label={t('enquiries.admit')}
-              icon={UserPlus}
-              onPress={() =>
-                router.push({
-                  pathname: '/staff/students/admit',
-                  params: { enquiry: enquiry.id },
-                } as never)
-              }
-            />
-          ) : null}
-        </View>
       ) : null}
       <TextField
         label={t('enquiries.fields.studentName')}
@@ -365,31 +532,43 @@ export function EnquiryEditor({
           {saveError}
         </Text>
       ) : null}
-      <View className="flex-row flex-wrap gap-2">
-        <Button label={t('enquiries.save')} loading={save.isPending} onPress={submit} />
-        <Button
-          label={t('fees.form.cancel')}
-          variant="ghost"
-          disabled={save.isPending}
-          onPress={onDone}
-        />
-      </View>
-      {enquiry ? (
-        <DeleteButton
-          label={t('content.delete')}
-          question={t('enquiries.deleteConfirm', { name: enquiry.studentName })}
-          deleting={remove.isPending}
-          onDelete={() =>
-            remove.mutate(enquiry.id, {
-              onSuccess: () => {
-                toast.show(t('content.deleted'));
-                onDone();
-              },
-              onError: (error) => toast.show(t(toAppError(error).messageKey), 'error'),
-            })
-          }
-        />
-      ) : null}
-    </Card>
+    </>
+  );
+
+  if (wide) {
+    return (
+      <ScrollView contentContainerClassName="w-full max-w-content self-center gap-4.5 px-8 pb-10 pt-2">
+        <Card className="w-full max-w-reading gap-4">
+          <View>
+            <Heading variant="heading">{title}</Heading>
+            {subtitle ? (
+              <Text variant="small" tone="muted">
+                {subtitle}
+              </Text>
+            ) : null}
+          </View>
+          {body}
+          <View className="flex-row gap-2">{actions}</View>
+        </Card>
+      </ScrollView>
+    );
+  }
+  return (
+    <View className="flex-1">
+      <SubHeader
+        title={title}
+        subtitle={subtitle}
+        icon={ChevronLeft}
+        backLabel={t('setup.manage.back')}
+        onBack={onDone}
+      />
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerClassName="w-full gap-3 px-4 pb-7 pt-2"
+      >
+        {body}
+      </ScrollView>
+      <StickyBar>{actions}</StickyBar>
+    </View>
   );
 }

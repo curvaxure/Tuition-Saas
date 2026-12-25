@@ -34,19 +34,22 @@ export function TextField({
 }: TextFieldProps) {
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
+  // Canvas textarea.input: 96 high, text from the top.
+  const multiline = Boolean(rest.multiline);
 
   return (
     <View className={cn('gap-1.5', className)}>
-      <Text tone="secondary" className="font-semibold text-[14px] leading-[18px]">
+      <Text tone="secondary" className="font-semibold text-label">
         {label}
       </Text>
       <View
         style={{ borderWidth: 1.5 }}
         className={cn(
-          'min-h-13 flex-row items-center gap-2 rounded-xl bg-surface pl-3.5',
+          'flex-row gap-2 rounded-xl bg-surface pl-3.5',
+          multiline ? 'min-h-24 items-stretch' : 'min-h-13 items-center',
           right ? 'pr-0' : 'pr-3.5',
           error ? 'border-error' : focused ? 'border-ink' : 'border-strong',
-          focused && !error && 'web:shadow-[0_0_0_4px_var(--accent-primary-soft)]',
+          focused && !error && 'web:shadow-focus',
           disabled && 'bg-subtle opacity-50',
         )}
       >
@@ -62,6 +65,7 @@ export function TextField({
           aria-disabled={disabled}
           editable={!disabled}
           placeholderTextColor={colors['--text-muted']}
+          style={multiline ? { textAlignVertical: 'top' } : undefined}
           className="flex-1 py-3 font-sans text-body text-primary web:outline-none"
           onFocus={(e) => {
             setFocused(true);

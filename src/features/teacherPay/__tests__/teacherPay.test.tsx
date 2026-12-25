@@ -110,7 +110,7 @@ describe('TeacherPayScreen', () => {
   it('opens a month, adds a bonus with a reason and closes it', async () => {
     await wrap(<TeacherPayScreen />);
     await fireEvent.press(await screen.findByText('November 2026'));
-    expect(await screen.findByText('12 lectures × ₹600')).toBeTruthy();
+    expect(await screen.findByText(/^12 lectures × ₹600 · ₹/)).toBeTruthy();
     expect(screen.getByText(/1 lecture this month has no attendance yet/)).toBeTruthy();
     await fireEvent.press(screen.getByText('Rahul Deshmukh'));
     expect(await screen.findByText(/as substitute · not marked/)).toBeTruthy();
@@ -195,8 +195,12 @@ describe('MyPayScreen', () => {
       },
     ]);
     await wrap(<MyPayScreen />);
-    expect(await screen.findByText('₹2,000 · not final yet')).toBeTruthy();
-    await fireEvent.press(screen.getByText('November 2026 · Pune Central'));
+    // Canvas T-Pay: the open month on the yellow card, then each month.
+    expect(await screen.findByText('December so far')).toBeTruthy();
+    expect(screen.getByText('4 lectures · 4 h · ₹2,000')).toBeTruthy();
+    expect(screen.getByText('Not final yet')).toBeTruthy();
+    expect(screen.getByText('₹2,150 left')).toBeTruthy();
+    await fireEvent.press(screen.getByText('November 2026'));
     expect(await screen.findByText('10 h 30 min × ₹500 an hour')).toBeTruthy();
     expect(screen.getByText(/Deduction: Late twice/)).toBeTruthy();
     expect(await screen.findByText('Recorded by Priya Kulkarni')).toBeTruthy();

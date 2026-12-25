@@ -1,4 +1,4 @@
-import { Redirect, usePathname } from 'expo-router';
+import { Redirect, router, usePathname } from 'expo-router';
 import { TabList, TabSlot, TabTrigger, Tabs } from 'expo-router/ui';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -16,8 +16,10 @@ import {
   phoneTabsFor,
   PROFILE_ITEMS,
   SECTION_ROUTES,
+  sideNavSections,
 } from './navConfig';
 import { ScopePickers } from './ScopePickers';
+import { useCurrentShellHeader } from './shellHeader';
 import { SideNav } from './SideNav';
 import { TopBar } from './TopBar';
 import { useActiveYear } from './useActiveYear';
@@ -35,14 +37,20 @@ export function AppShell({ section }: { section: RoleSection }) {
   const pathname = usePathname();
   const breakpoint = useBreakpoint();
   const { state } = useSession();
-  const profile = state.status === 'signedIn' ? state.user.profile : null;
+  const signedIn = state.status === 'signedIn' ? state.user.profile : null;
+  // The company's team has its own console shell (/platform).
+  const profile =
+    signedIn && signedIn.role !== 'platform' ? { ...signedIn, role: signedIn.role } : null;
   const staff = section === 'staff';
   const { isPastYear } = useActiveYear();
   const keep = useNavKeep(profile?.role ?? null);
+  const header = useCurrentShellHeader();
 
   if (!profile) return null;
 
-  const items = navItemsFor(profile.role, profile.permissions, keep);
+  // A Centre head who teaches opens the teacher section with teacher menus.
+  const navRole = section === 'teacher' ? 'teacher' : profile.role;
+  const items = navItemsFor(navRole, profile.permissions, keep);
   const allowed = [...items, PROFILE_ITEMS[section], ...(staff ? [MORE_ITEM] : [])];
   const active = activeItem(pathname, allowed);
   // A route this person may not open (switch off, SuperAdmin only): go home.
@@ -53,32 +61,62 @@ export function AppShell({ section }: { section: RoleSection }) {
   if (blocked) return <Redirect href={`/${section}`} />;
 
   const wide = breakpoint !== 'phone';
-  const title = active ? t(`nav.${active.label}`) : '';
+  const title = header?.title ?? (active ? t(`nav.${active.label}`) : '');
+  const back = header?.back;
+  const onBack =
+    back === undefined || back === false
+      ? undefined
+      : () => {
+          if (typeof back === 'string') router.replace(back as never);
+          else if (router.canGoBack()) router.back();
+          else router.replace(`/${section}` as never);
+        };
   // Branch and year do not apply to your own profile.
   // Pages about the whole organisation have no branch or year picker.
   const scoped =
-    staff && !['profile', 'transfers', 'consentRequests'].includes(active?.label ?? '');
+    staff && !['profile', 'transfers', 'consentRequests', 'billing'].includes(active?.label ?? '');
 
   return (
     <Tabs style={{ flex: 1, flexDirection: wide ? 'row' : 'column' }}>
       <TabList style={{ display: 'none' }}>
-        {SECTION_ROUTES[section].map((route) => (
-          <TabTrigger key={route.name} name={route.name} href={route.href as never} />
-        ))}
+        {SECTION_ROUTES[section]
+          .filter((route) => !route.nested)
+          .map((route) => (
+            <TabTrigger key={route.name} name={route.name} href={route.href as never} />
+          ))}
       </TabList>
-      {wide ? <SideNav items={items} active={active} /> : null}
+      {wide ? <SideNav sections={sideNavSections(profile.role, items)} active={active} /> : null}
       <View className="flex-1">
         <TopBar
           title={title}
+          subtitle={header?.subtitle}
+          caption={header?.caption}
+          big={header?.big}
+          onBack={onBack}
+          hideAvatar={header?.hideAvatar}
+          hideBell={header?.hideBell}
           insetTop
-          right={wide && scoped ? <ScopePickers role={profile.role} className="mr-2" /> : null}
+          right={
+            scoped ? (
+              wide ? (
+                <ScopePickers role={profile.role} className="mr-1" />
+              ) : (
+                // Canvas A-Dashboard: the branch chip sits in the phone top bar.
+                <ScopePickers role={profile.role} size="sm" only="branch" className="shrink" />
+              )
+            ) : null
+          }
         />
         {!wide && scoped ? (
-          <View className="border-b border-default bg-surface px-4 py-2">
-            <ScopePickers role={profile.role} />
+          // The canvas phone boards show no year chip; the app keeps it (past
+          // years are read only), on a slim row under the top bar.
+          <View className="flex-row justify-end px-4 pb-2">
+            <ScopePickers role={profile.role} size="sm" only="year" />
           </View>
         ) : null}
-        {scoped && isPastYear ? <Banner tone="warning" message={t('shell.pastYear')} /> : null}
+        {scoped && isPastYear ? (
+          <Banner tone="warning" message={t('shell.pastYear')} className="mx-4 mb-2 tablet:mx-8" />
+        ) : null}
         {/* Full width, so the scrollbar sits at the window edge; each screen
             centres its own content (max 1200 px). */}
         <View className="w-full flex-1">
@@ -86,7 +124,9 @@ export function AppShell({ section }: { section: RoleSection }) {
               stops screens from scrolling on web; keep it to the space left. */}
           <TabSlot style={{ flex: 1, minHeight: 0 }} />
         </View>
-        {wide ? null : <BottomTabBar tabs={phoneTabsFor(profile.role, items)} active={active} />}
+        {wide || header?.hideTabs ? null : (
+          <BottomTabBar tabs={phoneTabsFor(navRole, items)} active={active} />
+        )}
       </View>
     </Tabs>
   );

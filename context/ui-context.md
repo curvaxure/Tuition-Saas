@@ -309,7 +309,37 @@ Composite components (`src/components/` and feature folders):
   `SubmissionRow`, `GradeForm`, `FileUploader` (pick, shrink images to
   1600 px, progress bar, retry; Unit 09), `FileViewer` (image inline;
   PDF and Office files as a row opened by the system),
-  `ConsentScreen`, `PermissionSwitches`, `ClashWarning`, `PersonHeader`
+  `ConsentScreen`, `ClashWarning`, `PersonHeader`
+- Policies (SaaS M5, `src/features/policies/`): `StaffLevelsGrid`
+  (preset chips, then a None/View/Edit/Full `LevelPicker` per permission;
+  plan-locked rows), `SegmentedChoice` (canvas `.seg`),
+  `CentrePoliciesScreen`, `LectureRequestCard` (teacher asks to cancel or
+  move), `LectureRequestsQueue` (office approve/decline, top of
+  Timetable), `SupportAccessScreen`, `SupportTicketsScreen`,
+  `CloseCentreScreen`, `DeleteAccountCard` (Settings), `MyTeachingCard`
+  (Centre head profile), `ChooseCentreScreen` (`/choose-centre`). The
+  staff account menu adds "Switch centre" and, for a Centre head who
+  teaches, "Switch to Teacher view" / "Switch to Centre head view".
+
+- SaaS website, sign up and wizard (M1, 2026-12-24): `Chip` and
+  `ChipGroup` (canvas `fchip`, one or many values). Shared names
+  (`/mnt/project-files/.task-notes/shared/contracts-ui-tokens.md`):
+  `bg-ink`, `text-on-ink`, `text-on-ink-muted`, `border-on-ink-muted`;
+  `Text`/`Icon` tones `onInk`, `onInkMuted`; `Button` size `sm` and kinds
+  `ink` and `inkOutline`; font sizes `label` 14/18 and `body-tight` 15/20.
+  M1 module tokens: font sizes `site-hero(-sm)`, `site-h2(-sm)`,
+  `site-lead`, `site-body`, `site-panel`, `site-panel-lead`, `site-small`,
+  `site-link`, `site-foot`, `site-title`, `site-legal-h`, `plan`, `price`, `otp`,
+  `micro`; tracking `hero`, `h2`, `display`, `kicker`, `eyebrow`, `panel`,
+  `tight`, `otp`; border width `1.5`; spacing `7` (28) and `18` (72); widths `max-w-site` 1180,
+  `site-intro` 860, `site-narrow` 820, `site-text` 680, `site-legal` 1060,
+  `site-copy` 640, `signup` 440, `wizard` 640, `w-seg` 320,
+  `w-signup-panel` 520, `w-wizard` 248, `w-18`/`h-18` 72. No arbitrary
+  values. A font size that comes before `body` in the scale (title,
+  display) is set with the `Text` variant, not a class, so the variant's
+  own size can't win. Website parts in `src/features/site/parts.tsx`
+  (Wrap, Band, Kicker, PageTitle, SectionTitle, Lead, SiteCard, Columns,
+  FeatureCard, FaqItem).
 
 ## Layout Patterns
 
@@ -366,8 +396,14 @@ add to the URL, so two roles' screens would share one address. Only
 ```
 app/
   _layout.tsx                 providers (Query, i18n, theme), session guard
+  index.tsx                   web, signed out, no centre host: website
+                              landing (M1); else sign in or role home
+  (site)/                     M1 website (web only): features, pricing,
+                              demo, contact, terms, privacy, refund
+  onboarding.tsx              M1 setup wizard (Centre head, 8 steps)
   (auth)/
     sign-in.tsx
+    signup.tsx                M1 sign up: email, code, centre, done
     forgot-password.tsx
     change-password.tsx       forced on first login
     consent.tsx               students, after password change
@@ -402,11 +438,11 @@ app/
   staff/                      Admin and SuperAdmin
     _layout.tsx
     index.tsx                 Dashboard (cross-branch for SuperAdmin)
-    students/...  teachers/...  timetable/...  attendance/...
+    students/...  teachers/...  (students/import.tsx: Excel import, M1)  timetable/...  attendance/...
     leave-requests/...  fees/...  content/...  announcements/...
     setup/...                 classes, batches, rooms, subjects
     enquiries/... (P2)  exams/... (P2)  promotion/... (P2)  reports/... (P2)
-    audit-log.tsx  problems.tsx
+    audit-log.tsx  problems.tsx  chat.tsx  chat-reports/... (M4)
     super/                    SuperAdmin only (guarded)
       branches/...  admins/...  transfers/...  years/...  boards/...
       consent-requests/...  backups.tsx (P3)
@@ -431,10 +467,15 @@ permission switch is off are removed, not greyed.
 
 | Role | Tabs (phone) | Side nav extra items (wide screens) |
 | --- | --- | --- |
+| Student | Home · Timetable · Classroom · Chat · Me (M4: Updates opens from Home, as in the canvas) | Updates, Exams (P2), Doubts (P2). Fees live inside Me, never on Home or in the main menu |
+| Teacher | Today · Timetable · Classes · Chat · Me (canvas adds Doubts) | Leave (P2), My pay (P2, own pay summary only), Announcements (draft, sent for approval) |
+| Admin | Dashboard · Attendance · Timetable · Chat · More (M4, canvas Chat boards) | Students, Teachers, Leave requests, Fees, Content, Announcements (incl. approvals), Setup, Audit log, Enquiries (P2), Exams (P2), Teacher pay (P2), Teacher performance (P2), Promotion (P2), Reports (P2) |
+| SuperAdmin | Dashboard · Branches · People · Reports · Chat · More | Everything Admin has + Admins, Transfers, Years, Boards, Consent and data requests |
 | Student | Home · Timetable · Classroom · Updates · Me | Exams (P2), Doubts (P2). Fees live inside Me, never on Home or in the main menu |
 | Teacher | Today · Timetable · Classes · Doubts (P2) · Me | Leave (P2), My pay (P2, own pay summary only), Announcements (draft, sent for approval) |
 | Admin | Dashboard · Students · Teachers · Timetable · More | Attendance, Leave requests, Fees, Content, Announcements (incl. approvals), Setup, Audit log, Enquiries (P2), Exams (P2), Teacher pay (P2), Teacher performance (P2), Promotion (P2), Reports (P2) |
 | SuperAdmin | Dashboard · Branches · People · Reports · More | Everything Admin has + Admins, Transfers, Years, Boards, Consent and data requests |
+| Parent (M3) | Home · Progress · Fees · Chat · Me | Same five in the side nav; the active child is a chip in the header. Leave, data request and PIN open from Me |
 
 Top bar on every screen: title, notification bell with unread count,
 avatar menu (profile, settings, report a problem, sign out).
@@ -442,6 +483,12 @@ Students with more than one child signed in on the device see the
 `AccountSwitcher` in place of the avatar: the active child's initials and
 first name; tapping opens a sheet listing each child (name, class, unread
 count) plus "Add another child". One tap switches.
+A parent saved on the same phone shows in that sheet with a lock: moving
+from a child to the parent asks the parent's 4-digit PIN (M3,
+`app/(auth)/pin-switch.tsx`); a child with no parent saved sees "Add my
+parent". Parent screens use `text-stat` (34/38) for big numbers, `text-stat-sm` (24/30) for page titles and the receipt amount, `text-label` (14/18), `text-badge` (11/18),
+`bg-ink` / `text-on-ink` for the selected filter chip, size `18` (72 px)
+tiles and width `aside` (380 px) for the web side column.
 SuperAdmin also gets a branch picker ("All branches" or one branch) that
 filters every list and dashboard; Admin sees their branch name as a
 static chip. Year picker appears on staff screens and defaults to the
@@ -751,6 +798,52 @@ Create admin: name, username, email, branch, preset (Branch manager,
 Front desk, Academic coordinator) then fine-tune `PermissionSwitches`
 (Fees, Teacher pay, Accounts, Academics, Enquiries, Reports,
 Announcements), each with a one-line explanation.
+
+#### All roles: Chat (M4, canvas page "Chat", `design/canvas/ChatApp.dc.html`)
+
+- **List** (`/{student,teacher,staff}/chat`, inside the shell): search
+  pill, filter chips All · Unread n · Favourites · Groups (ink when on),
+  approvers' yellow "n group requests" card, a teacher's own waiting or
+  rejected requests, rows (48 px avatar in role colour or group icon,
+  name, role tag for one-to-one chats, time in accent when unread,
+  preview with "You:" or "Name:", star/mute/pin marks, yellow unread
+  pill, grey when muted), yellow "New chat" button bottom right.
+- **Conversation** (`/chat/[id]`, full screen without tabs on phones):
+  header (back, avatar, title, members or role · branch, ⋮), messages on
+  the subtle background, mine yellow on the right with double ticks (blue
+  when read by everyone), others white on the left (in groups with
+  avatar and "Name · Role"), day dividers, yellow-soft system lines,
+  photo (228 × 152), document card, link card; composer (attach, pill
+  input, yellow send). When sending is not allowed a bar says why
+  (blocked with Unblock, left the group, not allowed).
+- **Menu** (⋮, card under the top-right corner): info, media, favourite,
+  pin, mute, then export, clear, exit/block, report, delete. Destructive
+  ones ask in a bottom sheet first (canvas wording).
+- **Info** (`/chat/[id]/info`): 96 px avatar hero, Media card with up to
+  4 thumbnails, switches (favourite, pin, mute), members with "Group
+  admin" (group admins also get Add members and Rename; tap a member to
+  remove) or groups in common, the danger list in red.
+- **Media** (`/chat/[id]/media`): segmented Media n · Links n · Docs n.
+- **Chat reports** (staff, More → Chat reports, `/staff/chat-reports`;
+  no canvas board, so it follows Problem reports): search with an
+  Open/Handled filter, cards (avatar, "Name reported a chat with …",
+  last copied message, time, status label). One report
+  (`/staff/chat-reports/[id]`, opened by the `chat_report` notification):
+  back, a card with reported by / chat with or group / when, the copied
+  messages (avatar, name, role tag, time, text), the note that it is a
+  copy, and Mark handled or Reopen.
+- **New group** (`/chat/new-group`; `/chat/[id]/add` to add members):
+  who-you-can-add card, picked people strip, people by role with
+  checkboxes (locked rows greyed), Next, then name and members, the
+  approval note for teachers, "Create group" or "Send for approval".
+- **Sheets**: New chat (New group row, people with role tags, locked
+  rows), Group requests (Approve/Reject, Decided), Share (Document,
+  Photo, Link), link entry, confirmations. `ChatSheet` is the canvas
+  bottom sheet on phones and a centred dialog on wide screens.
+- Tablet and desktop: the list (360 px) on the left and the open chat on
+  the right inside the shell; info, media and new group open full screen.
+- Tokens added for chat: `bg-ink`/`text-on-ink` (ink chip; shared token set, with `text-on-ink-muted` and the `onInk`/`onInkMuted` tones),
+  `max-w-bubble` 276, `w-chat-list` 360, `w-photo`/`h-photo` 228 × 152.
 
 ### Empty, loading and error states
 

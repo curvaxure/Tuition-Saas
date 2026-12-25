@@ -144,17 +144,19 @@ export function Popover({
           className={cn(
             'absolute border border-default bg-surface',
             phone
-              ? 'bottom-0 left-0 right-0 max-h-[70%] rounded-t-3xl pt-2'
+              ? // Canvas .sheet: radius 24 on top, 10 top and 24 bottom padding, soft shadow.
+                'bottom-0 left-0 right-0 max-h-menu rounded-t-sheet pb-6 pt-2.5 shadow-lg'
               : anchored
-                ? 'rounded-md py-1 shadow-lg'
-                : cn('w-72 rounded-2xl py-2', placement === 'top-right' ? 'right-4' : 'left-4'),
+                ? 'rounded-xl py-1 shadow-lg'
+                : cn('w-72 rounded-card py-2', placement === 'top-right' ? 'right-4' : 'left-4'),
             padded && 'px-2 pb-2',
           )}
         >
           {phone ? (
             <>
-              <View aria-hidden className="mb-2 h-1 w-10 self-center rounded-full bg-subtle" />
-              <Text variant="bodyStrong" accessibilityRole="header" className="px-4 pb-2">
+              {/* Canvas .grab: 40 wide, --line2. */}
+              <View aria-hidden className="mb-3 h-1 w-10 self-center rounded-full bg-strong" />
+              <Text variant="heading" accessibilityRole="header" className="px-5 pb-2">
                 {title}
               </Text>
             </>
@@ -197,12 +199,16 @@ export function Menu({
               onClose();
               item.onPress();
             }}
-            className="min-h-12 flex-row items-center gap-3 px-4 hover:bg-subtle active:bg-subtle"
+            className="min-h-12 flex-row items-center gap-3 px-5 hover:bg-subtle active:bg-subtle"
           >
             {item.icon ? (
               <Icon icon={item.icon} tone={item.tone === 'danger' ? 'error' : 'secondary'} />
             ) : null}
-            <Text tone={item.tone === 'danger' ? 'error' : 'primary'} className="flex-1">
+            <Text
+              variant="bodyStrong"
+              tone={item.tone === 'danger' ? 'error' : 'primary'}
+              className="flex-1"
+            >
               {item.label}
             </Text>
             {item.selected ? <Icon icon={Check} tone="primary" /> : null}

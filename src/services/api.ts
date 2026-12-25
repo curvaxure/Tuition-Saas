@@ -1,25 +1,67 @@
 // Typed reads and writes. Every Supabase error leaves this file as an
 // AppError. Table helpers are added by the units that need them.
 import { AppError, toAppError } from '@/lib/errors';
+import {
+  fullLevels,
+  levelsFromSwitches,
+  noLevels,
+  parseLevels,
+  type StaffLevels,
+} from '@/lib/staffLevels';
 
 import { supabase } from './supabaseClient';
 
-export const ROLES = ['super_admin', 'admin', 'teacher', 'student'] as const;
+export const ROLES = ['super_admin', 'admin', 'teacher', 'student', 'parent'] as const;
 export type Role = (typeof ROLES)[number];
 
 function isRole(value: string): value is Role {
   return (ROLES as readonly string[]).includes(value);
 }
 
+/** The company's own team (platform owner console, SaaS M2). */
+export const PLATFORM_ROLES = ['owner', 'support', 'sales', 'billing'] as const;
+export type PlatformRole = (typeof PLATFORM_ROLES)[number];
+
 export interface MyProfile {
   id: string;
-  role: Role;
+  /** A centre role, or 'platform' for the company's team (no centre). */
+  role: Role | 'platform';
+  /** Set for the company's team only. */
+  platformRole?: PlatformRole;
   username: string;
   fullName: string;
   /** Next first-login gate; 'ok' once the password is changed and (students) consent given. */
   gate: Gate;
   /** Admin switches that are on. A SuperAdmin has every switch; other roles none. */
   permissions: AdminPermission[];
+  /**
+   * Office staff permission levels (0 none - 3 full); every level Full for a
+   * SuperAdmin, None for other roles. The server applies the same rules.
+   */
+  levels: StaffLevels;
+  /** A Centre head who also teaches (has subjects); they can open the Teacher view. */
+  teaches: boolean;
+}
+
+async function loadTeaches(): Promise<boolean> {
+  try {
+    const { data, error } = await supabase.rpc('my_teaching');
+    if (error || !data || typeof data !== 'object') return false;
+    return (data as { teaching?: unknown }).teaching === true;
+  } catch {
+    return false;
+  }
+}
+
+/** Levels from the server, or worked out from the old switches if that read fails. */
+async function loadLevels(switches: AdminPermission[]): Promise<StaffLevels> {
+  try {
+    const { data, error } = await supabase.rpc('staff_levels');
+    if (!error && data && typeof data === 'object') return parseLevels(data);
+  } catch {
+    // fall through
+  }
+  return levelsFromSwitches(switches);
 }
 
 export const ADMIN_PERMISSIONS = [
@@ -37,7 +79,8 @@ function isAdminPermission(value: string): value is AdminPermission {
   return (ADMIN_PERMISSIONS as readonly string[]).includes(value);
 }
 
-export const GATES = ['change_password', 'consent', 'ok'] as const;
+// paused: the centre's plan ended or the company paused it (SaaS M2).
+export const GATES = ['paused', 'change_password', 'consent', 'ok'] as const;
 export type Gate = (typeof GATES)[number];
 
 function isGate(value: unknown): value is Gate {
@@ -61,22 +104,58 @@ export async function getMyProfile(userId: string): Promise<MyProfile> {
   if (profile.error) throw toAppError(profile.error);
   if (gate.error) throw toAppError(gate.error);
   if (switches.error) throw toAppError(switches.error);
+  // No centre profile: the company's own team signs in to the console.
+  if (!profile.data) {
+    const platform = await getPlatformProfile(userId);
+    if (platform) return platform;
+  }
   // my_gate() is null for a deactivated or deleted account.
   if (!profile.data || gate.data === null) throw new AppError('account_inactive');
   if (!isRole(profile.data.role) || !isGate(gate.data)) throw new AppError('unknown');
   const role = profile.data.role;
+  const permissions =
+    role === 'super_admin'
+      ? [...ADMIN_PERMISSIONS]
+      : role === 'admin'
+        ? switches.data.map((row) => row.permission).filter(isAdminPermission)
+        : [];
   return {
     id: profile.data.id,
     role,
     username: profile.data.username,
     fullName: profile.data.full_name,
     gate: gate.data,
-    permissions:
+    permissions,
+    levels:
       role === 'super_admin'
-        ? [...ADMIN_PERMISSIONS]
+        ? fullLevels()
         : role === 'admin'
-          ? switches.data.map((row) => row.permission).filter(isAdminPermission)
-          : [],
+          ? await loadLevels(permissions)
+          : noLevels(),
+    teaches: role === 'super_admin' ? await loadTeaches() : false,
+  };
+}
+
+function isPlatformRole(value: unknown): value is PlatformRole {
+  return typeof value === 'string' && (PLATFORM_ROLES as readonly string[]).includes(value);
+}
+
+/** The company's team member signed in, or null (platform_me, SaaS M2). */
+async function getPlatformProfile(userId: string): Promise<MyProfile | null> {
+  const { data, error } = await supabase.rpc('platform_me');
+  if (error) throw toAppError(error);
+  const me = data as { role?: unknown; name?: unknown } | null;
+  if (!me || !isPlatformRole(me.role)) return null;
+  return {
+    id: userId,
+    role: 'platform',
+    platformRole: me.role,
+    username: '',
+    fullName: typeof me.name === 'string' ? me.name : '',
+    gate: 'ok',
+    permissions: [],
+    levels: noLevels(),
+    teaches: false,
   };
 }
 

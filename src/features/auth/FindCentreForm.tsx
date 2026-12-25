@@ -59,10 +59,10 @@ export function FindCentreForm({ onDone, onEmail }: { onDone: () => void; onEmai
   return (
     <>
       <View>
-        <Text className="font-extrabold text-hero tracking-[-0.4px]">
+        <Text className="font-extrabold text-hero tracking-display">
           {t('saas.findCentre.title')}
         </Text>
-        <Text tone="muted" className="mt-1 text-[15px] leading-[22px]">
+        <Text tone="muted" className="mt-1 text-body">
           {t('saas.findCentre.help')}
         </Text>
       </View>
@@ -94,7 +94,7 @@ export function FindCentreForm({ onDone, onEmail }: { onDone: () => void; onEmai
           onPress={() => router.push('/signup')}
           className="self-center py-1"
         >
-          <Text tone="accent" className="font-semibold text-[14px]">
+          <Text tone="accent" className="font-semibold text-label">
             {t('saas.findCentre.startTrial')}
           </Text>
         </Pressable>

@@ -11,12 +11,15 @@ export interface SwitchProps {
   value: boolean;
   onValueChange: (value: boolean) => void;
   disabled?: boolean;
+  /** Only the track shows (a table cell); the label stays for screen readers. */
+  labelHidden?: boolean;
 }
 
 /**
- * An on/off row: label (and description) with a track on the right. On is
- * a yellow track; the knob keeps a strong outline so the state does not
- * rest on yellow alone (same reason as Checkbox).
+ * An on/off row: label (and description) with a track on the right.
+ * Canvas .sw: a 48 x 28 track, --line2 when off and yellow when on, with a
+ * 22 px white knob 3 px from the edge; on, the knob gets a 1.5 px ink ring
+ * so the state does not rest on yellow alone (same reason as Checkbox).
  */
 export function Switch({
   label,
@@ -24,6 +27,7 @@ export function Switch({
   value,
   onValueChange,
   disabled = false,
+  labelHidden = false,
 }: SwitchProps) {
   return (
     <Pressable
@@ -36,22 +40,27 @@ export function Switch({
       onPress={() => onValueChange(!value)}
       className={cn('min-h-12 flex-row items-center gap-3 py-1', disabled && 'opacity-50')}
     >
-      <View className="flex-1 gap-1">
-        <Text>{label}</Text>
-        {description ? (
-          <Text variant="caption" tone="secondary">
-            {description}
-          </Text>
-        ) : null}
-      </View>
+      {labelHidden ? null : (
+        <View className="flex-1 gap-1">
+          <Text variant="bodyStrong">{label}</Text>
+          {description ? (
+            <Text variant="small" tone="muted">
+              {description}
+            </Text>
+          ) : null}
+        </View>
+      )}
       <View
         aria-hidden
         className={cn(
-          'h-8 w-14 flex-row items-center rounded-full border-2 border-strong px-1',
-          value ? 'justify-end bg-accent' : 'justify-start bg-subtle',
+          'h-7 w-12 flex-row items-center rounded-full px-0.5',
+          value ? 'justify-end bg-accent' : 'justify-start bg-strong',
         )}
       >
-        <View className="h-5 w-5 rounded-full border-2 border-strong bg-surface" />
+        <View
+          style={value ? { borderWidth: 1.5 } : undefined}
+          className={cn('h-5.5 w-5.5 rounded-full bg-surface', value && 'border-ink')}
+        />
       </View>
     </Pressable>
   );

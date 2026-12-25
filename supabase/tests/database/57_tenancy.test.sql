@@ -2,7 +2,7 @@
 -- the API and through SECURITY DEFINER functions.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(24);
+select plan(26);
 
 -- Two centres. The seed's demo centre exists too, so every row names its centre.
 insert into public.centres (id, code, name) values
@@ -116,6 +116,24 @@ select cmp_ok(
      and p.proowner = 'postgres'::regrole
      and p.oid not in (select c.fn::oid from internal.cross_centre_functions c)),
   '=', 0, 'every other definer function is owned by app_definer'
+);
+select cmp_ok(
+  (select count(*)::int from pg_proc p
+   where p.pronamespace = 'internal'::regnamespace and p.prosecdef
+     and p.proowner = 'postgres'::regrole
+     and p.oid not in (select c.fn::oid from internal.cross_centre_functions c)),
+  '=', 0, 'every postgres-owned definer function in internal is listed with a reason'
+);
+-- Every table with centre_id has RLS on and the restrictive centre policy.
+select is(
+  (select coalesce(array_agg(c.relname::text order by c.relname), '{}')
+   from pg_class c
+   join pg_attribute a on a.attrelid = c.oid and a.attname = 'centre_id' and not a.attisdropped
+   where c.relnamespace = 'public'::regnamespace and c.relkind = 'r'
+     and (not c.relrowsecurity or not exists (
+       select 1 from pg_policy pol
+       where pol.polrelid = c.oid and pol.polname = 'centre_isolation' and not pol.polpermissive))),
+  '{}'::text[], 'every table with centre_id has RLS and the restrictive centre_isolation policy'
 );
 
 select * from finish();

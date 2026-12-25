@@ -37,3 +37,13 @@ export async function putFile(
     xhr.send(body);
   });
 }
+
+/** A picked file's bytes as base64 (sheets sent to the import check). */
+export async function readBase64(uri: string): Promise<string> {
+  const bytes = new Uint8Array(await (await readBlob(uri)).arrayBuffer());
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary);
+}

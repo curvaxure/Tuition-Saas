@@ -26,6 +26,18 @@ jest.mock('expo-router', () => ({
   },
 }));
 jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
+jest.mock('@/services/policiesApi', () => ({
+  ...jest.requireActual('@/services/policiesApi'),
+  // The rules these tests were written for: teachers mark their own
+  // lectures for 48 hours and change their own lectures.
+  getCentrePolicies: () =>
+    Promise.resolve({
+      ...jest.requireActual('@/services/policiesApi').POLICY_DEFAULTS,
+      attendance_marking: 'teacher_window',
+      attendance_window_hours: 48,
+      teacher_lecture_changes: 'allowed',
+    }),
+}));
 jest.mock('@/features/shell/queries', () => ({
   useAcademicYears: () => ({ data: [] }),
 }));
@@ -34,7 +46,9 @@ jest.mock('@/services/attendanceApi', () => ({
   getBoard: (day: string, filter: unknown) => mockBoard(day, filter),
 }));
 jest.mock('@/features/auth/SessionProvider', () => ({
-  useSession: () => ({ state: { status: 'signedIn', user: { userId: 'st1' } } }),
+  useSession: () => ({
+    state: { status: 'signedIn', user: { userId: 'st1', profile: { role: 'teacher' } } },
+  }),
 }));
 jest.mock('@/features/setup/parts', () => ({
   useWorkingBranch: () => ({ branchId: 'br1', loading: false }),
@@ -161,19 +175,19 @@ describe('StaffAttendanceScreen', () => {
     expect(screen.getByText('30 of 32')).toBeTruthy();
     expect(screen.getByText('Not marked')).toBeTruthy();
     expect(mockBoard).toHaveBeenCalledWith(expect.any(String), { branchId: 'br1' });
-    await fireEvent.press(screen.getByText(/Science · 9 State Evening/));
+    await fireEvent.press(screen.getByText(/9 State Evening · Science/));
     expect(mockPush).toHaveBeenCalledWith({
       pathname: '/staff/attendance/[id]',
       params: { id: 'l2' },
     });
     await fireEvent.press(screen.getByLabelText('Filter: All'));
     await fireEvent.press(screen.getByRole('radio', { name: 'Still to mark' }));
-    expect(screen.queryByText(/Mathematics · 9 State Evening/)).toBeNull();
-    expect(screen.getByText(/Science · 9 State Evening/)).toBeTruthy();
+    expect(screen.queryByText(/9 State Evening · Mathematics/)).toBeNull();
+    expect(screen.getByText(/9 State Evening · Science/)).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Filter: Still to mark'));
     await fireEvent.press(screen.getByRole('radio', { name: 'All' }));
     await fireEvent.changeText(screen.getByLabelText('Search'), 'english');
-    expect(screen.getByText(/English · 9 State Evening/)).toBeTruthy();
-    expect(screen.queryByText(/Science · 9 State Evening/)).toBeNull();
+    expect(screen.getByText(/9 State Evening · English/)).toBeTruthy();
+    expect(screen.queryByText(/9 State Evening · Science/)).toBeNull();
   });
 });

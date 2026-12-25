@@ -11,6 +11,7 @@ import type { BoardRow, SheetRow } from '@/services/attendanceApi';
 import type { Lecture } from '@/services/timetableApi';
 
 import { AttendanceSheetScreen } from '../AttendanceSheetScreen';
+import { StaffSheetScreen } from '../StaffSheetScreen';
 import { TeacherTodayScreen } from '../TeacherTodayScreen';
 
 const mockGetLecture = jest.fn<Promise<Lecture>, [string]>();
@@ -29,6 +30,18 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ id: 'l1' }),
 }));
 jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
+jest.mock('@/services/policiesApi', () => ({
+  ...jest.requireActual('@/services/policiesApi'),
+  // The rules these tests were written for: teachers mark their own
+  // lectures for 48 hours and change their own lectures.
+  getCentrePolicies: () =>
+    Promise.resolve({
+      ...jest.requireActual('@/services/policiesApi').POLICY_DEFAULTS,
+      attendance_marking: 'teacher_window',
+      attendance_window_hours: 48,
+      teacher_lecture_changes: 'allowed',
+    }),
+}));
 jest.mock('@/services/timetableApi', () => ({ getLecture: (id: string) => mockGetLecture(id) }));
 jest.mock('@/services/attendanceApi', () => ({
   getSheet: (id: string) => mockGetSheet(id),
@@ -37,7 +50,9 @@ jest.mock('@/services/attendanceApi', () => ({
 }));
 jest.mock('@/lib/useFeature', () => ({ useFeature: () => true }));
 jest.mock('@/features/auth/SessionProvider', () => ({
-  useSession: () => ({ state: { status: 'signedIn', user: { userId: 't1' } } }),
+  useSession: () => ({
+    state: { status: 'signedIn', user: { userId: 't1', profile: { role: 'teacher' } } },
+  }),
 }));
 
 const HOUR = 60 * 60 * 1000;
@@ -208,6 +223,40 @@ describe('AttendanceSheetScreen', () => {
     });
     await wrap(<AttendanceSheetScreen section="staff" />);
     expect(await screen.findByRole('button', { name: 'Save attendance' })).toBeTruthy();
+  });
+});
+
+describe('StaffSheetScreen', () => {
+  beforeEach(() => {
+    mockSave.mockReset().mockResolvedValue(3);
+    mockGetSheet.mockResolvedValue(rows);
+  });
+
+  it('marks with P / A / Late chips, counts them and saves', async () => {
+    mockGetLecture.mockResolvedValue({
+      ...lecture,
+      startsAt: iso(-50 * HOUR),
+      endsAt: iso(-49 * HOUR),
+    });
+    await wrap(<StaffSheetScreen />);
+    expect(await screen.findByText('9 State Evening · Mathematics')).toBeTruthy();
+    expect(screen.getByText('3 P')).toBeTruthy();
+    await fireEvent.press(screen.getAllByRole('radio', { name: 'Absent' })[1]!);
+    await fireEvent.press(screen.getAllByRole('radio', { name: 'Late' })[2]!);
+    expect(screen.getByText('1 P')).toBeTruthy();
+    expect(screen.getByText('1 A')).toBeTruthy();
+    expect(screen.getByText('1 Late')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Save attendance' }));
+    await waitFor(() => expect(mockSave).toHaveBeenCalled());
+    expect(mockSave.mock.calls[0]?.[0]).toEqual({ lectureId: 'l1', absent: ['s2'], late: ['s3'] });
+  });
+
+  it('is read only without the Academics switch', async () => {
+    mockGetLecture.mockResolvedValue(lecture);
+    await wrap(<StaffSheetScreen canEdit={false} />);
+    expect(await screen.findByText('9 State Evening · Mathematics')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Save attendance' })).toBeNull();
+    expect(screen.queryByRole('radio', { name: 'Absent' })).toBeNull();
   });
 });
 

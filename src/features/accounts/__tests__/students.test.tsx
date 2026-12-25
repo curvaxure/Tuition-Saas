@@ -289,9 +289,8 @@ describe('AdmitStudentScreen', () => {
     // Step 2: batch (inactive batches are not offered)
     expect(await screen.findByLabelText('Step 2 of 5: Batch')).toBeTruthy();
     expect(screen.queryByText('Old batch')).toBeNull();
-    expect(
-      await screen.findByText('Class 9 · CBSE · English · Morning · 12 students'),
-    ).toBeTruthy();
+    expect(await screen.findByText('Class 9 · CBSE · English · Morning')).toBeTruthy();
+    expect(await screen.findByText('12 students')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Next' }));
     expect(await screen.findByText('Choose a batch.')).toBeTruthy();
     await fireEvent.press(screen.getByRole('tab', { name: 'Class 10' }));

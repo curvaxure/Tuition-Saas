@@ -10,19 +10,51 @@ export const MAX_CHILDREN = 4;
 
 const KEY = 'tuition.savedAccounts';
 
+/**
+ * Who a saved login is: a child, (M3) a parent sharing the phone, or (M5) a
+ * staff login at another centre.
+ */
+export type SavedRole = 'student' | 'parent' | 'teacher' | 'admin' | 'super_admin';
+
+const SAVED_ROLES: readonly string[] = ['student', 'parent', 'teacher', 'admin', 'super_admin'];
+
 export interface SavedAccount {
   userId: string;
   username: string;
   fullName: string;
   accessToken: string;
   refreshToken: string;
+  /** Missing on logins saved before the parent role: a student. */
+  role?: SavedRole;
+  /** Staff and teachers (SaaS M5): the centre this login belongs to. */
+  centre?: SavedCentre;
+}
+
+/** The centre summary saved with a staff login (same shape as the centre store). */
+export interface SavedCentre {
+  code: string;
+  name: string;
+  brandPrimary: string | null;
+  brandAccent: string | null;
+  status: string;
+}
+
+/** Parent logins per device (M3): one parent shares the phone with the children. */
+export const MAX_PARENTS = 1;
+
+export function roleOf(account: Pick<SavedAccount, 'role'>): SavedRole {
+  return account.role ?? 'student';
 }
 
 function isSavedAccount(value: unknown): value is SavedAccount {
   if (typeof value !== 'object' || value === null) return false;
   const v = value as Record<string, unknown>;
-  return ['userId', 'username', 'fullName', 'accessToken', 'refreshToken'].every(
-    (field) => typeof v[field] === 'string' && v[field] !== '',
+  return (
+    ['userId', 'username', 'fullName', 'accessToken', 'refreshToken'].every(
+      (field) => typeof v[field] === 'string' && v[field] !== '',
+    ) &&
+    (v.role === undefined || (typeof v.role === 'string' && SAVED_ROLES.includes(v.role))) &&
+    (v.centre === undefined || (typeof v.centre === 'object' && v.centre !== null))
   );
 }
 

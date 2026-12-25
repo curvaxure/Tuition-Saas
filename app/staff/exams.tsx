@@ -1,5 +1,10 @@
-import { ExamsScreen } from '@/features/exams/ExamsScreen';
+import { RequirePlanFeature } from '@/features/billing/PlanStates';
+import { StaffExamsScreen } from '@/features/exams/StaffExams';
 
 export default function StaffExamsRoute() {
-  return <ExamsScreen section="staff" />;
+  return (
+    <RequirePlanFeature feature="exams">
+      <StaffExamsScreen />
+    </RequirePlanFeature>
+  );
 }

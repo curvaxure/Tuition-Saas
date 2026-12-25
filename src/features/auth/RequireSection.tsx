@@ -24,7 +24,10 @@ export function RequireSection({
   if (
     state.status !== 'signedIn' ||
     state.user.profile.gate !== 'ok' ||
-    (section !== 'any' && sectionFor(state.user.profile.role) !== section)
+    (section !== 'any' &&
+      sectionFor(state.user.profile.role) !== section &&
+      // A Centre head who teaches may also open the Teacher view (SaaS M5).
+      !(section === 'teacher' && state.user.profile.teaches))
   ) {
     return <Redirect href="/" />;
   }

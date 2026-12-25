@@ -1,38 +1,67 @@
 import { router } from 'expo-router';
-import { CalendarCheck, ClipboardCheck } from 'lucide-react-native';
+import {
+  CalendarCheck,
+  CalendarDays,
+  ClipboardCheck,
+  FileCheck,
+  Upload,
+} from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { StatCard } from '@/components/charts/StatCard';
-import { PageBody, QueryView } from '@/components/editor';
-import { Banner, Button, Card, EmptyState, Heading, StatusLabel, Text } from '@/components/ui';
+import { QueryView } from '@/components/editor';
+import { Banner, Button, EmptyState, ListItem, Text } from '@/components/ui';
 import { useToGrade } from '@/features/assignments/queries';
 import { ToGradeCard } from '@/features/assignments/ToGradeCard';
 import { useSession } from '@/features/auth/SessionProvider';
-import { addDays, formatDayShort, formatIstTime, istDate, todayIst } from '@/lib/dates';
+import { DoubtsWaitingPanel } from '@/features/doubts/TeacherDoubtsScreen';
+import {
+  Eyebrow,
+  greetingPart,
+  MiniStat,
+  PanelCard,
+  SubjectSquare,
+  TeacherPage,
+  TwoColumns,
+  useWide,
+  WideStat,
+  LinkText,
+} from '@/features/teacher/parts';
+import { useLecturesWithoutNotes } from '@/features/teacher/queries';
+import { addDays, formatDayLong, formatDayShort, formatIstTime, todayIst } from '@/lib/dates';
 import { AppError } from '@/lib/errors';
+import { firstName } from '@/lib/names';
 import { useFeature } from '@/lib/useFeature';
 import type { BoardRow } from '@/services/attendanceApi';
 
+import { useAttendanceWindow } from '@/features/policies/useTeacherPolicies';
+
 import { useBoard, useDismissFailed, useOfflineQueue } from './queries';
-
-const CLOSES_AFTER_MS = 48 * 60 * 60 * 1000;
-
-const openSheet = (lectureId: string) =>
-  router.push({ pathname: '/teacher/timetable/attendance/[id]', params: { id: lectureId } });
-const openDetail = (lectureId: string) =>
-  router.push({ pathname: '/teacher/timetable/lecture/[id]', params: { id: lectureId } });
+import {
+  LecturePanelRow,
+  LectureRowCard,
+  lectureName,
+  NowCard,
+  openDetail,
+  openSheet,
+  useCanMark,
+  useSinceLine,
+} from './TodayLectures';
 
 /**
- * A teacher's day: today's lectures with "Mark attendance", and lectures
- * of the last two days that still have no attendance (it closes 48 hours
- * after a lecture).
+ * A teacher's day (canvas T-Today, W-T-Today): counts, the lecture that
+ * needs them now (attendance, or class notes once it has ended), the rest
+ * of today, lectures of the last two days still to mark (when the centre's
+ * attendance policy lets teachers mark, and within its window), answers to
+ * grade and, on wide screens, doubts waiting.
  */
 export function TeacherTodayScreen() {
   const { t } = useTranslation();
+  const wide = useWide();
   const { state } = useSession();
   const teacherId = state.status === 'signedIn' ? state.user.userId : '';
+  const name = state.status === 'signedIn' ? firstName(state.user.profile.fullName ?? '') : '';
   const [now] = useState(() => Date.now());
   const today = todayIst();
   const filter = { teacherId };
@@ -42,9 +71,14 @@ export function TeacherTodayScreen() {
   const queue = useOfflineQueue(teacherId, useFeature('offlineAttendance'));
   const dismiss = useDismissFailed(teacherId);
   const toGrade = useToGrade(true);
-  const lecturesToday = (todays.data ?? []).filter(
-    (row) => row.status === 'scheduled' && !row.onHoliday,
-  ).length;
+  const window = useAttendanceWindow();
+  const canMark = useCanMark();
+  const since = useSinceLine();
+
+  const rows = todays.data ?? [];
+  const live = rows.filter((row) => row.status === 'scheduled' && !row.onHoliday);
+  const ended = live.filter((row) => Date.parse(row.endsAt) <= now);
+  const notes = useLecturesWithoutNotes(ended.map((row) => row.lectureId));
   const grading = (toGrade.data ?? []).reduce((sum, row) => sum + row.waiting, 0);
   const waiting = new Set(queue.data?.pending.map((sheet) => sheet.lectureId));
   const failed = queue.data?.failed ?? [];
@@ -56,147 +90,267 @@ export function TeacherTodayScreen() {
       !row.marked &&
       !waiting.has(row.lectureId) &&
       row.students > 0 &&
-      Date.parse(row.endsAt) + CLOSES_AFTER_MS > now,
+      window.allowed &&
+      Date.parse(row.endsAt) + window.closesAfterMs > now,
   );
 
-  return (
-    <PageBody>
-      <Heading variant="title">{t('today.title', { day: formatDayShort(today) })}</Heading>
-      <View className="w-full max-w-reading flex-row gap-3">
-        <StatCard
-          label={t('today.stats.lectures')}
-          value={todays.data ? String(lecturesToday) : '–'}
-        />
-        <StatCard
-          label={t('today.stats.toMark')}
-          value={yesterday.data && dayBefore.data ? String(toMark.length) : '–'}
-        />
-        <StatCard label={t('today.stats.toGrade')} value={toGrade.data ? String(grading) : '–'} />
-      </View>
-      {failed.length > 0 ? (
-        <View className="w-full max-w-reading">
-          <Banner
-            tone="warning"
-            message={failed
-              .map((sheet) =>
-                t('today.notSent', {
-                  lecture: sheet.label,
-                  reason: t(new AppError(sheet.code).messageKey),
-                }),
-              )
-              .join('\n')}
-            actionLabel={t('today.dismiss')}
-            onAction={() => dismiss.mutate()}
+  // The lecture that needs them now: the latest started one whose
+  // attendance is open and unsaved, else the latest ended one with no
+  // class note.
+  const started = live.filter((row) => Date.parse(row.startsAt) <= now).reverse();
+  const markNow = started.find(
+    (row) => canMark(row, now) && !row.marked && !waiting.has(row.lectureId),
+  );
+  const notesNow = markNow
+    ? undefined
+    : [...ended].reverse().find((row) => notes.missing.has(row.lectureId));
+  const focus = markNow ?? notesNow ?? null;
+  const later = rows.filter((row) => Date.parse(row.startsAt) > now);
+  const done = rows.filter(
+    (row) => Date.parse(row.startsAt) <= now && row.lectureId !== focus?.lectureId,
+  );
+  const next = later.find((row) => row.status === 'scheduled' && !row.onHoliday);
+
+  const greeting = t(`today.greeting.${greetingPart()}`, { name });
+  const stats = {
+    lectures: todays.data ? String(live.length) : '–',
+    second: window.allowed
+      ? yesterday.data && dayBefore.data
+        ? String(toMark.length + (markNow ? 1 : 0))
+        : '–'
+      : notes.ready
+        ? String(notes.missing.size)
+        : '–',
+    grading: toGrade.data ? String(grading) : '–',
+  };
+  const secondLabel = window.allowed ? t('today.stats.toMark') : t('today.stats.notes');
+
+  const banner =
+    failed.length > 0 ? (
+      <Banner
+        tone="warning"
+        message={failed
+          .map((sheet) =>
+            t('today.notSent', {
+              lecture: sheet.label,
+              reason: t(new AppError(sheet.code).messageKey),
+            }),
+          )
+          .join('\n')}
+        actionLabel={t('today.dismiss')}
+        onAction={() => dismiss.mutate()}
+      />
+    ) : null;
+
+  const focusTitle = markNow ? t('today.markNow') : t('today.notesNow');
+
+  if (wide) {
+    return (
+      <TeacherPage>
+        <View>
+          <Text variant="page" accessibilityRole="header">
+            {greeting}
+          </Text>
+          <Text variant="small" tone="muted" className="mt-0.5">
+            {formatDayLong(today)}
+          </Text>
+        </View>
+        <View className="flex-row gap-4">
+          <WideStat
+            icon={CalendarDays}
+            tone="b"
+            value={stats.lectures}
+            label={t('today.stats.lectures')}
+            sub={next ? t('today.nextAt', { time: formatIstTime(next.startsAt) }) : undefined}
+          />
+          <WideStat
+            icon={ClipboardCheck}
+            tone="a"
+            value={stats.second}
+            label={secondLabel}
+            sub={focus ? `${lectureName(focus)} · ${since(focus, now)}` : undefined}
+          />
+          <WideStat
+            icon={FileCheck}
+            tone="p"
+            value={stats.grading}
+            label={t('today.stats.toGrade')}
+            sub={
+              toGrade.data && toGrade.data.length > 0
+                ? toGrade.data
+                    .slice(0, 2)
+                    .map((row) => row.title)
+                    .join(', ')
+                : undefined
+            }
           />
         </View>
-      ) : null}
+        {banner}
+        <QueryView
+          pending={todays.isPending}
+          error={todays.isError}
+          onRetry={() => void todays.refetch()}
+        >
+          <TwoColumns
+            main={
+              <>
+                {focus ? (
+                  <PanelCard title={focusTitle}>
+                    <ListItem
+                      left={<SubjectSquare name={focus.subjectName} />}
+                      title={`${formatIstTime(focus.startsAt)} · ${lectureName(focus)}`}
+                      subtitle={since(focus, now)}
+                      onPress={() => void openDetail(focus.lectureId)}
+                      right={<FocusButton row={focus} mark={Boolean(markNow)} />}
+                    />
+                  </PanelCard>
+                ) : null}
+                {rows.length === 0 ? (
+                  <EmptyState icon={CalendarCheck} message={t('today.none')} />
+                ) : null}
+                {later.length > 0 ? (
+                  <PanelCard
+                    title={t('today.next')}
+                    right={
+                      <LinkText
+                        label={t('today.week')}
+                        onPress={() => router.push('/teacher/timetable')}
+                      />
+                    }
+                  >
+                    {later.map((row, index) => (
+                      <LecturePanelRow
+                        key={row.lectureId}
+                        row={row}
+                        now={now}
+                        divider={index > 0}
+                      />
+                    ))}
+                  </PanelCard>
+                ) : null}
+                {done.length > 0 ? (
+                  <PanelCard title={t('today.done')}>
+                    {done.map((row, index) => (
+                      <LecturePanelRow
+                        key={row.lectureId}
+                        row={row}
+                        now={now}
+                        divider={index > 0}
+                        waiting={waiting.has(row.lectureId)}
+                      />
+                    ))}
+                  </PanelCard>
+                ) : null}
+                {toMark.length > 0 ? (
+                  <PanelCard title={t('today.toMark')}>
+                    {toMark.map((row, index) => (
+                      <LecturePanelRow
+                        key={row.lectureId}
+                        row={row}
+                        now={now}
+                        divider={index > 0}
+                      />
+                    ))}
+                  </PanelCard>
+                ) : null}
+              </>
+            }
+            side={
+              <>
+                <DoubtsWaitingPanel />
+                <ToGradeCard />
+              </>
+            }
+          />
+        </QueryView>
+      </TeacherPage>
+    );
+  }
+
+  return (
+    <TeacherPage>
+      <Text variant="caption" tone="muted">
+        {`${greeting} · ${formatDayShort(today)}`}
+      </Text>
+      <View className="flex-row gap-3">
+        <MiniStat
+          icon={CalendarDays}
+          tone="b"
+          value={stats.lectures}
+          label={t('today.stats.lectures')}
+        />
+        <MiniStat icon={ClipboardCheck} tone="a" value={stats.second} label={secondLabel} />
+        <MiniStat
+          icon={FileCheck}
+          tone="p"
+          value={stats.grading}
+          label={t('today.stats.toGrade')}
+        />
+      </View>
+      {banner}
       <QueryView
         pending={todays.isPending}
         error={todays.isError}
         onRetry={() => void todays.refetch()}
       >
-        <View className="w-full max-w-reading gap-3">
-          {todays.data?.length === 0 ? (
-            <EmptyState icon={CalendarCheck} message={t('today.none')} />
-          ) : (
-            todays.data?.map((row) => (
-              <TodayCard
+        {rows.length === 0 ? (
+          <EmptyState icon={CalendarCheck} message={t('today.none')} />
+        ) : (
+          <>
+            {focus ? (
+              <>
+                <Eyebrow title={focusTitle} />
+                <NowCard row={focus} now={now} action={markNow ? 'mark' : 'notes'} />
+              </>
+            ) : null}
+            {later.length > 0 ? <Eyebrow title={t('today.later')} /> : null}
+            {later.map((row) => (
+              <LectureRowCard key={row.lectureId} row={row} now={now} />
+            ))}
+            {done.length > 0 ? <Eyebrow title={t('today.done')} /> : null}
+            {done.map((row) => (
+              <LectureRowCard
                 key={row.lectureId}
                 row={row}
                 now={now}
                 waiting={waiting.has(row.lectureId)}
               />
-            ))
-          )}
-        </View>
+            ))}
+          </>
+        )}
       </QueryView>
       {toMark.length > 0 ? (
-        <View className="w-full max-w-reading gap-3">
-          <Heading variant="heading">{t('today.toMark')}</Heading>
-          <Text tone="secondary">{t('today.toMarkHint')}</Text>
+        <>
+          <Eyebrow title={t('today.toMark')} />
+          <Text variant="small" tone="muted" className="mx-0.5">
+            {t('today.toMarkHint')}
+          </Text>
           {toMark.map((row) => (
-            <TodayCard key={row.lectureId} row={row} now={now} showDay />
+            <LectureRowCard key={row.lectureId} row={row} now={now} showDay />
           ))}
-        </View>
+        </>
       ) : null}
       <ToGradeCard />
-    </PageBody>
+    </TeacherPage>
   );
 }
 
-function TodayCard({
-  row,
-  now,
-  showDay,
-  waiting,
-}: {
-  row: BoardRow;
-  now: number;
-  showDay?: boolean;
-  waiting?: boolean;
-}) {
+/** The main action on the web "now" row: mark attendance or add class notes. */
+function FocusButton({ row, mark }: { row: BoardRow; mark: boolean }) {
   const { t } = useTranslation();
-  const started = Date.parse(row.startsAt) <= now;
-  const open =
-    row.status === 'scheduled' &&
-    !row.onHoliday &&
-    started &&
-    Date.parse(row.endsAt) + CLOSES_AFTER_MS > now &&
-    row.students > 0;
-  const time = `${formatIstTime(row.startsAt)} – ${formatIstTime(row.endsAt)}`;
-
-  const status =
-    row.status === 'cancelled' ? (
-      <StatusLabel status="cancelled" />
-    ) : row.onHoliday ? (
-      <StatusLabel status="cancelled" label={t('today.holiday')} />
-    ) : waiting ? (
-      <StatusLabel status="pending" label={t('today.waiting')} />
-    ) : row.marked ? (
-      <StatusLabel
-        status="marked"
-        label={t('today.marked', { present: row.present + row.late, count: row.students })}
-      />
-    ) : started ? (
-      <StatusLabel status="notYet" label={t('today.notMarked')} />
-    ) : (
-      <StatusLabel
-        status="upcoming"
-        label={t('today.opensAt', { time: formatIstTime(row.startsAt) })}
-      />
-    );
-
-  return (
-    <Card className="gap-3">
-      <View className="gap-1">
-        <Text variant="bodyStrong">
-          {showDay ? `${formatDayShort(istDate(row.startsAt))} · ${time}` : time}
-        </Text>
-        <Text>{`${row.subjectName} · ${row.batchName}`}</Text>
-        <Text tone="secondary">
-          {t('today.where', {
-            room: row.roomName ?? t('timetable.online'),
-            count: row.students,
-          })}
-          {row.onLeave > 0 ? ` · ${t('attendance.onLeaveCount', { count: row.onLeave })}` : ''}
-        </Text>
-      </View>
-      {status}
-      <View className="flex-row flex-wrap gap-2">
-        {open ? (
-          <Button
-            label={row.marked ? t('today.change') : t('today.mark')}
-            icon={ClipboardCheck}
-            variant={row.marked ? 'secondary' : 'primary'}
-            onPress={() => openSheet(row.lectureId)}
-          />
-        ) : null}
-        <Button
-          label={t('today.details')}
-          variant="ghost"
-          onPress={() => openDetail(row.lectureId)}
-        />
-      </View>
-    </Card>
+  return mark ? (
+    <Button
+      label={t('today.mark')}
+      size="sm"
+      icon={ClipboardCheck}
+      onPress={() => void openSheet(row.lectureId)}
+    />
+  ) : (
+    <Button
+      label={t('today.addNotesShort')}
+      size="sm"
+      icon={Upload}
+      onPress={() => void openDetail(row.lectureId)}
+    />
   );
 }

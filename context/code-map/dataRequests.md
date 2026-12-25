@@ -19,13 +19,12 @@
 | SQL function | `add_teacher_branch` ([supabase/migrations/20261210000600_teacher_branches.sql:30](../../supabase/migrations/20261210000600_teacher_branches.sql#L30)) | `p_user uuid, p_branch uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `ask_data_request` ([supabase/migrations/20261215000200_data_requests.sql:23](../../supabase/migrations/20261215000200_data_requests.sql#L23)) | `p_kind text, p_requested_by text, p_note text default null` | [src/services/dataRequestsApi.ts](../../src/services/dataRequestsApi.ts) |
 | SQL function | `branch_pay_terms` ([supabase/migrations/20261214002500_branch_pay_terms.sql:120](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L120)) | `p_branch uuid, p_month date default null` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
-| SQL function | `can_manage_person` ([supabase/migrations/20261214001500_shared_teacher_rights.sql:7](../../supabase/migrations/20261214001500_shared_teacher_rights.sql#L7)) | `p_user uuid, p_action text default 'edit'` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
+| SQL function | `can_manage_person` ([supabase/migrations/20261224130400_close_centre.sql:207](../../supabase/migrations/20261224130400_close_centre.sql#L207)) | `p_user uuid, p_action text default 'edit'` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `delete_person` ([supabase/migrations/20261210000400_accounts.sql:508](../../supabase/migrations/20261210000400_accounts.sql#L508)) | `p_user uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `find_teacher` ([supabase/migrations/20261214000100_gate_fail_closed.sql:1101](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L1101)) | `p_username text` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `handle_data_request` ([supabase/migrations/20261215000200_data_requests.sql:181](../../supabase/migrations/20261215000200_data_requests.sql#L181)) | `p_request uuid, p_status text, p_note text default null` | [src/services/dataRequestsApi.ts](../../src/services/dataRequestsApi.ts) |
 | SQL function | `remove_teacher_branch` ([supabase/migrations/20261214000200_teacher_branch_removal.sql:102](../../supabase/migrations/20261214000200_teacher_branch_removal.sql#L102)) | `p_user uuid, p_branch uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `restore_person` ([supabase/migrations/20261210000400_accounts.sql:525](../../supabase/migrations/20261210000400_accounts.sql#L525)) | `p_user uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
-| SQL function | `set_admin_permissions` ([supabase/migrations/20261214001100_replace_sets.sql:7](../../supabase/migrations/20261214001100_replace_sets.sql#L7)) | `p_user uuid, p_permissions text[]` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `set_pay_terms` ([supabase/migrations/20261214002500_branch_pay_terms.sql:75](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L75)) | `p_teacher uuid, p_branch uuid, p_month date, p_model text, p_rate bigint` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `set_person_active` ([supabase/migrations/20261210000400_accounts.sql:490](../../supabase/migrations/20261210000400_accounts.sql#L490)) | `p_user uuid, p_active boolean` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `set_person_info` ([supabase/migrations/20261214003200_person_info.sql:46](../../supabase/migrations/20261214003200_person_info.sql#L46)) | `p_user uuid, p_date_of_birth date default null, p_address text default null` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
@@ -48,7 +47,7 @@
 
 ### src/features/dataRequests/ConsentRequestsScreen.tsx
 
-[src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) · 356 lines
+[src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) · 363 lines
 
 **Imports**
 
@@ -60,7 +59,7 @@
 | `react-native` | `View` |
 | [src/components/editor.tsx](../../src/components/editor.tsx) | `ChoiceChips`, `PageBody`, `QueryView`, `SectionHeader` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `useSaveError` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `EmptyState`, `Select`, `StatusLabel`, `Text`, `TextField`, `useToast` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `EmptyState`, `Segmented`, `Select`, `StatusLabel`, `Text`, `TextField`, `useToast` |
 | [src/features/accounts/StudentSearch.tsx](../../src/features/accounts/StudentSearch.tsx) | `StudentSearch` |
 | [src/features/shell/queries.ts](../../src/features/shell/queries.ts) | `useBranches` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `formatDate` |
@@ -71,7 +70,7 @@
 
 **Exports**
 
-#### `ConsentRequestsScreen` — component · [line 42](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L42)
+#### `ConsentRequestsScreen` — component · [line 43](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L43)
 
 Consent and data requests (SuperAdmin, or an Admin with the Accounts switch for their branch): parents' requests for a copy of the data, deletion, or consent withdrawal. Open ones first; each shows the student's consent records and the action that does what was asked.
 
@@ -82,29 +81,31 @@ Consent and data requests (SuperAdmin, or an Admin with the Accounts switch for 
 
 ### src/features/dataRequests/MyDataScreen.tsx
 
-[src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) · 192 lines
+[src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) · 195 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
-| `lucide-react-native` | `Download`, `ShieldOff`, `Trash2` |
+| `lucide-react-native` | `Send`, `ShieldCheck` |
 | `react` | `useState` |
 | `react-i18next` | `useTranslation` |
-| `react-native` | `View` |
-| [src/components/editor.tsx](../../src/components/editor.tsx) | `PageBody`, `QueryView` |
+| `react-native` | `Pressable`, `View` |
+| [src/components/editor.tsx](../../src/components/editor.tsx) | `QueryView` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `useSaveError` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `Heading`, `ListItem`, `StatusLabel`, `Text`, `TextField`, `useToast` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `IconTile`, `StatusLabel`, `Text`, `TextField`, `useToast` |
 | [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) | `useSession` |
+| [src/features/student/parts.tsx](../../src/features/student/parts.tsx) | `Eyebrow`, `PageHeader`, `StudentBody` |
+| [src/lib/cn.ts](../../src/lib/cn.ts) | `cn` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `formatDate` |
 | [src/services/dataRequestsApi.ts](../../src/services/dataRequestsApi.ts) (types) | `DataRequestKind` |
 | [src/features/dataRequests/queries.ts](../../src/features/dataRequests/queries.ts) | `useAskDataRequest`, `useDataRequests`, `useStudentConsents` |
 
 **Exports**
 
-#### `MyDataScreen` — component · [line 36](../../src/features/dataRequests/MyDataScreen.tsx#L36)
+#### `MyDataScreen` — component · [line 27](../../src/features/dataRequests/MyDataScreen.tsx#L27)
 
-Student "My data" (the parent acts): the consent on record, requests to the office (copy of the data, delete the account, withdraw consent) and their answers. The office does the work; self-service is Phase 3.
+Student "My data" (canvas S-MyData; the parent acts): the consent on record, the three requests to the office as radio cards (a copy of the data, delete the account, withdraw consent), the parent's name and Send request, then earlier requests and their answers. The office does the work; self-service is Phase 3.
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -135,8 +136,8 @@ Student "My data" (the parent acts): the consent on record, requests to the offi
 - **Parameters:** none
 - **Returns:** `UseQueryResult<api.DataRequest[], Error>`
 - **Used in** 2 files, 2 places:
-  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [44](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L44)
-  - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [41](../../src/features/dataRequests/MyDataScreen.tsx#L41)
+  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [45](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L45)
+  - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [33](../../src/features/dataRequests/MyDataScreen.tsx#L33)
 
 #### `useStudentConsents` — hook · [line 16](../../src/features/dataRequests/queries.ts#L16)
 
@@ -145,23 +146,24 @@ Student "My data" (the parent acts): the consent on record, requests to the offi
 | `studentId` | `string \| null` | yes |  |
 
 - **Returns:** `UseQueryResult<api.ConsentRecord[], Error>`
-- **Used in** 2 files, 2 places:
-  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [137](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L137)
-  - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [40](../../src/features/dataRequests/MyDataScreen.tsx#L40)
+- **Used in** 3 files, 3 places:
+  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [144](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L144)
+  - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [32](../../src/features/dataRequests/MyDataScreen.tsx#L32)
+  - [src/features/parent/ParentDataScreen.tsx](../../src/features/parent/ParentDataScreen.tsx) lines [34](../../src/features/parent/ParentDataScreen.tsx#L34)
 
 #### `useAskDataRequest` — hook · [line 29](../../src/features/dataRequests/queries.ts#L29)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, { kind: api.DataRequestKind; requestedBy: string; note: string; }, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [142](../../src/features/dataRequests/MyDataScreen.tsx#L142)
+  - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [34](../../src/features/dataRequests/MyDataScreen.tsx#L34)
 
 #### `useLogDataRequest` — hook · [line 34](../../src/features/dataRequests/queries.ts#L34)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, { studentId: string; kind: api.DataRequestKind; requestedBy: string; note: string; }, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [266](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L266)
+  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [273](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L273)
 
 #### `useHandleDataRequest` — hook · [line 40](../../src/features/dataRequests/queries.ts#L40)
 
@@ -170,12 +172,12 @@ Deleting or closing an account changes the people lists too.
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, { id: string; status: "done" \| "rejected"; note: string; }, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [138](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L138)
+  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [145](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L145)
 
 #### `useExportStudentData` — hook · [line 48](../../src/features/dataRequests/queries.ts#L48)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, string, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [139](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L139)
+  - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [146](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L146)
 

@@ -28,15 +28,21 @@ interface ToastApi {
 
 const ToastContext = createContext<ToastApi>({ show: () => undefined });
 
+// The toast is ink with white text (canvas .toast), so icons stay white too;
+// the word carries the meaning, the icon only hints at it.
 const toneIcon: Record<ToastTone, { icon: LucideIcon; tone: IconTone }> = {
-  default: { icon: Info, tone: 'muted' },
-  success: { icon: Check, tone: 'success' },
-  error: { icon: CircleAlert, tone: 'error' },
+  default: { icon: Info, tone: 'onInk' },
+  success: { icon: Check, tone: 'onInk' },
+  error: { icon: CircleAlert, tone: 'onInk' },
 };
 
 export const TOAST_DURATION_MS = 3000;
 
-/** One toast at a time, floating near the bottom, hidden after 3 seconds. */
+/**
+ * One toast at a time, floating near the bottom, hidden after 3 seconds.
+ * Canvas .toast: 16 from the sides, 96 from the bottom (clear of the tab
+ * bar), ink fill, radius 16, 14/16 padding, 10 gap, white semibold text.
+ */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const nextId = useRef(1);
@@ -57,14 +63,16 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext.Provider value={api}>
       {children}
       {toast ? (
-        <View pointerEvents="box-none" className="absolute bottom-8 left-4 right-4 items-center">
+        <View pointerEvents="box-none" className="absolute bottom-24 left-4 right-4 items-center">
           <View
             accessibilityRole="alert"
             accessibilityLiveRegion="polite"
-            className="max-w-full flex-row items-center gap-2 rounded-2xl border border-default bg-surface px-4 py-3 shadow-md"
+            className="w-full max-w-form flex-row items-center gap-2.5 rounded-2xl bg-ink px-4 py-3.5 shadow-md"
           >
             <Icon icon={toneIcon[toast.tone].icon} size={20} tone={toneIcon[toast.tone].tone} />
-            <Text variant="small">{toast.message}</Text>
+            <Text variant="bodyStrong" tone="onInk" className="flex-1">
+              {toast.message}
+            </Text>
           </View>
         </View>
       ) : null}

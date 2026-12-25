@@ -7,6 +7,7 @@ import type { AttemptRow, AttemptView, QuizDetail } from '@/services/quizzesApi'
 
 import { QuizScreen } from '../QuizScreen';
 import { QuizEditor } from '../QuizzesTab';
+import { TeacherQuizScreen } from '../TeacherQuizScreen';
 
 const mockDetail = jest.fn<Promise<QuizDetail | null>, [string]>();
 const mockAttempts = jest.fn<Promise<AttemptRow[]>, [string]>();
@@ -108,9 +109,12 @@ describe('QuizEditor', () => {
     await fireEvent.changeText(screen.getByLabelText('Option A'), '3');
     await fireEvent.changeText(screen.getByLabelText('Option B'), '4');
     await fireEvent.press(screen.getByRole('radio', { name: 'B' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Add written question' }));
-    await fireEvent.changeText(screen.getAllByLabelText('Question')[1], 'Why?');
-    expect(screen.getByText('2 questions · 6 marks')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Written' }));
+    // The new question opens; the first closes to its canvas card.
+    await fireEvent.changeText(screen.getByLabelText('Question'), 'Why?');
+    expect(screen.getByText('Questions · 2')).toBeTruthy();
+    expect(screen.getByText('Q1 · Multiple choice · 1 mark')).toBeTruthy();
+    expect(screen.getByText('2 + 2 = ?')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Save draft' }));
     await waitFor(() =>
       expect(mockSave.mock.calls[0]?.[0]).toMatchObject({
@@ -302,5 +306,74 @@ describe('QuizScreen', () => {
       }),
     );
     expect(mockAttempt).toHaveBeenCalledWith('q1', 'att1');
+  });
+
+  it('teacher page (canvas T-QuizResults): counts, scores, and marking from the to-mark card', async () => {
+    mockGrade.mockClear();
+    mockDetail.mockResolvedValue(quiz({ canGrade: true, canEdit: true, attempted: 1 }));
+    mockAttempts.mockResolvedValue([
+      {
+        studentId: 'st1',
+        fullName: 'Ishaan Kulkarni',
+        admissionNo: 'PUNE26003',
+        attemptId: 'att1',
+        submittedAt: '2026-12-14T06:00:00Z',
+        marks: null,
+        marksSoFar: 2,
+        waiting: 1,
+        gradedAt: null,
+      },
+      {
+        studentId: 'st2',
+        fullName: 'Diya Shah',
+        admissionNo: 'PUNE26004',
+        attemptId: null,
+        submittedAt: null,
+        marks: null,
+        marksSoFar: null,
+        waiting: 0,
+        gradedAt: null,
+      },
+    ]);
+    mockAttempt.mockResolvedValue({
+      attemptId: 'att1',
+      studentId: 'st1',
+      fullName: 'Ishaan Kulkarni',
+      submittedAt: '2026-12-14T06:00:00Z',
+      marks: null,
+      reply: null,
+      gradedAt: null,
+      answers: [
+        {
+          questionId: 'x2',
+          position: 2,
+          kind: 'written',
+          prompt: 'State Pythagoras theorem.',
+          options: [],
+          maxMarks: 5,
+          correct: null,
+          choice: null,
+          text: 'a² + b² = c²',
+          marks: null,
+        },
+      ],
+    });
+    await wrap(<TeacherQuizScreen />);
+    expect(await screen.findByLabelText('Took it: 1')).toBeTruthy();
+    expect(screen.getByLabelText('To mark: 1')).toBeTruthy();
+    expect(screen.getByText('2 + ? / 7')).toBeTruthy();
+    expect(screen.getByText('Not taken')).toBeTruthy();
+    expect(screen.getByText('Delete quiz')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: '1 written answer to mark' }));
+    const field = await screen.findByLabelText('Marks for Q2 (out of 5)');
+    await fireEvent.changeText(field, '4');
+    await fireEvent.press(screen.getByRole('button', { name: 'Save marks and next' }));
+    await waitFor(() =>
+      expect(mockGrade.mock.calls[0]?.[0]).toEqual({
+        attemptId: 'att1',
+        marks: [{ questionId: 'x2', marks: 4 }],
+        reply: '',
+      }),
+    );
   });
 });

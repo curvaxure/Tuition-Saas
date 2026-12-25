@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import * as accountsApi from '@/services/accountsApi';
-import type { AdminPermission } from '@/services/api';
+import type { StaffLevels } from '@/lib/staffLevels';
+import { setStaffLevels } from '@/services/policiesApi';
 
 import { USERNAME_PATTERN } from './schema';
 
@@ -99,9 +100,16 @@ export function useCreateStaff() {
     mutationFn: async (input: {
       account: Parameters<typeof accountsApi.createAccount>[0];
       info: accountsApi.PersonInfo;
+      /** Office staff only: their permission levels, saved right after. */
+      levels?: StaffLevels;
     }) => {
       const account = await accountsApi.createAccount(input.account);
       let infoSaved = true;
+      if (input.levels) {
+        await setStaffLevels(account.user_id, input.levels).catch(() => {
+          infoSaved = false;
+        });
+      }
       if (input.info.dateOfBirth || input.info.address.trim()) {
         await accountsApi.setPersonInfo(account.user_id, input.info).catch(() => {
           infoSaved = false;
@@ -115,22 +123,22 @@ export function useCreateStaff() {
 
 export function useSaveAdmin() {
   const invalidate = useInvalidateAccounts();
+  const client = useQueryClient();
   return useMutation({
     mutationFn: async (input: {
       id: string;
       details: { fullName: string; contactEmail: string; contactPhone: string };
       info: accountsApi.PersonInfo;
-      permissions: { current: AdminPermission[]; next: AdminPermission[] };
+      levels: StaffLevels;
     }) => {
       await accountsApi.updatePersonDetails(input.id, input.details);
       await accountsApi.setPersonInfo(input.id, input.info);
-      await accountsApi.setAdminPermissions(
-        input.id,
-        input.permissions.current,
-        input.permissions.next,
-      );
+      await setStaffLevels(input.id, input.levels);
     },
-    onSuccess: invalidate,
+    onSuccess: () => {
+      void invalidate();
+      void client.invalidateQueries({ queryKey: ['policies', 'staffLevels'] });
+    },
   });
 }
 

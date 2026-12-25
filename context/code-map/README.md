@@ -11,38 +11,52 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 
 | Page | Files | Exports |
 |---|---|---|
-| [Feature: accounts](accounts.md) | 14 | 61 |
-| [Feature: announcements](announcements.md) | 5 | 24 |
-| [Feature: assignments](assignments.md) | 5 | 34 |
-| [Feature: attendance](attendance.md) | 8 | 26 |
+| [Feature: accounts](accounts.md) | 19 | 79 |
+| [Feature: announcements](announcements.md) | 6 | 25 |
+| [Feature: assignments](assignments.md) | 11 | 45 |
+| [Feature: attendance](attendance.md) | 10 | 37 |
 | [Feature: audit](audit.md) | 2 | 6 |
-| [Feature: auth](auth.md) | 17 | 39 |
-| [Feature: content](content.md) | 9 | 28 |
-| [Feature: dashboard](dashboard.md) | 3 | 13 |
+| [Feature: auth](auth.md) | 21 | 47 |
+| [Feature: billing](billing.md) | 19 | 61 |
+| [Feature: chat](chat.md) | 27 | 94 |
+| [Feature: content](content.md) | 18 | 48 |
+| [Feature: dashboard](dashboard.md) | 6 | 17 |
 | [Feature: dataRequests](dataRequests.md) | 3 | 9 |
+| [Feature: deleted](deleted.md) | 2 | 5 |
 | [Feature: dev](dev.md) | 3 | 9 |
-| [Feature: doubts](doubts.md) | 3 | 14 |
-| [Feature: enquiries](enquiries.md) | 3 | 19 |
-| [Feature: exams](exams.md) | 4 | 22 |
-| [Feature: fees](fees.md) | 13 | 54 |
-| [Feature: home](home.md) | 1 | 1 |
-| [Feature: leave](leave.md) | 6 | 19 |
+| [Feature: doubts](doubts.md) | 8 | 23 |
+| [Feature: enquiries](enquiries.md) | 4 | 23 |
+| [Feature: exams](exams.md) | 8 | 30 |
+| [Feature: fees](fees.md) | 15 | 61 |
+| [Feature: home](home.md) | 2 | 3 |
+| [Feature: leave](leave.md) | 6 | 20 |
 | [Feature: notifications](notifications.md) | 4 | 12 |
+| [Feature: office](office.md) | 6 | 28 |
+| [Feature: onboarding](onboarding.md) | 12 | 26 |
+| [Feature: parent](parent.md) | 23 | 69 |
+| [Feature: people](people.md) | 1 | 1 |
+| [Feature: platform](platform.md) | 16 | 48 |
+| [Feature: policies](policies.md) | 14 | 36 |
 | [Feature: problems](problems.md) | 3 | 6 |
-| [Feature: profile](profile.md) | 4 | 7 |
+| [Feature: profile](profile.md) | 5 | 8 |
 | [Feature: promotion](promotion.md) | 2 | 8 |
-| [Feature: quizzes](quizzes.md) | 4 | 21 |
-| [Feature: reports](reports.md) | 3 | 19 |
+| [Feature: quizzes](quizzes.md) | 7 | 26 |
+| [Feature: reports](reports.md) | 4 | 20 |
 | [Feature: settings](settings.md) | 1 | 1 |
-| [Feature: setup](setup.md) | 16 | 58 |
-| [Feature: shell](shell.md) | 15 | 27 |
+| [Feature: setup](setup.md) | 21 | 77 |
+| [Feature: shell](shell.md) | 16 | 38 |
+| [Feature: signup](signup.md) | 2 | 8 |
+| [Feature: site](site.md) | 16 | 47 |
+| [Feature: student](student.md) | 4 | 31 |
+| [Feature: studentImport](studentImport.md) | 2 | 4 |
+| [Feature: teacher](teacher.md) | 5 | 40 |
 | [Feature: teacherLeave](teacherLeave.md) | 3 | 13 |
 | [Feature: teacherPay](teacherPay.md) | 4 | 21 |
-| [Feature: timetable](timetable.md) | 11 | 39 |
+| [Feature: timetable](timetable.md) | 18 | 50 |
 | [Feature: transfers](transfers.md) | 2 | 5 |
-| [Shared components](components.md) | 41 | 157 |
-| [Edge Functions (supabase/functions)](edge-functions.md) | 23 | 88 |
-| [Library, stores, theme and types](lib.md) | 22 | 89 |
-| [Routes (app/ folder, Expo Router)](routes.md) | 90 | 104 |
-| [Services (data access: Supabase, Edge Functions, R2)](services.md) | 39 | 465 |
-| [Database functions](database.md) | 68 migrations | 297 |
+| [Shared components](components.md) | 45 | 183 |
+| [Edge Functions (supabase/functions)](edge-functions.md) | 40 | 151 |
+| [Library, stores, theme and types](lib.md) | 28 | 114 |
+| [Routes (app/ folder, Expo Router)](routes.md) | 160 | 184 |
+| [Services (data access: Supabase, Edge Functions, R2)](services.md) | 53 | 705 |
+| [Database functions](database.md) | 82 migrations | 467 |

@@ -7,6 +7,7 @@ import { View } from 'react-native';
 
 import {
   Button,
+  Card,
   Checkbox,
   ErrorState,
   Heading,
@@ -31,9 +32,11 @@ import { PolicySectionItem } from './PolicySectionItem';
 import { useCurrentPolicy } from './queries';
 import { useSession } from './SessionProvider';
 
-// ui-context.md "Student: Consent (gate)": the parent reads what data is
-// kept and why, gives their name and relation and agrees. Cannot be
-// skipped; the database refuses data until consent is stored.
+// ui-context.md "Student: Consent (gate)", canvas Auth-Consent: the parent
+// reads what data is kept and why (a card of expandable rows), gives their
+// name and relation (chips) and agrees (a tick card); I agree and Sign out
+// are pinned to the bottom. Cannot be skipped; the database refuses data
+// until consent is stored.
 export function ConsentScreen() {
   const { t } = useTranslation();
   const { refresh, signOut } = useSession();
@@ -86,17 +89,41 @@ export function ConsentScreen() {
   }
 
   return (
-    <AuthScreenLayout>
+    <AuthScreenLayout
+      width="panel"
+      footer={
+        <>
+          <Button
+            label={t('consent.submit')}
+            size="lg"
+            fullWidth
+            loading={isSubmitting}
+            disabled={!policy.data}
+            onPress={() => void onSubmit()}
+          />
+          <Button
+            label={t('scaffold.signOut')}
+            variant="ghost"
+            size="sm"
+            fullWidth
+            disabled={isSubmitting}
+            onPress={() => void signOut().catch(() => undefined)}
+          />
+        </>
+      }
+    >
       {policy.data ? (
-        <View className="gap-2">
-          <Heading>{fillCentre(policy.data.title, centre)}</Heading>
-          <Text variant="small" tone="muted">
+        <View className="gap-1">
+          <Text variant="caption" tone="muted">
             {t('consent.versionLine', {
               version: policy.data.version,
               date: formatPolicyDate(policy.data.publishedAt),
             })}
           </Text>
-          <Text tone="secondary">{t('consent.intro')}</Text>
+          <Heading variant="display">{fillCentre(policy.data.title, centre)}</Heading>
+          <Text tone="muted" className="mt-0.5">
+            {t('consent.intro')}
+          </Text>
         </View>
       ) : (
         <View className="gap-3" accessibilityLabel={t('common.loading')}>
@@ -107,85 +134,69 @@ export function ConsentScreen() {
       )}
 
       {policy.data ? (
-        <View className="border-t border-default">
+        <Card padded={false}>
           {policy.data.sections.map((section, index) => (
             <PolicySectionItem
               key={section.heading}
               heading={fillCentre(section.heading, centre)}
               body={fillCentre(section.body, centre)}
               initiallyOpen={index === 0}
+              divider={index > 0}
             />
           ))}
-        </View>
+        </Card>
       ) : null}
 
-      <View className="gap-4">
-        <Controller
-          control={control}
-          name="givenByName"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <TextField
-              label={t('consent.parentName')}
-              error={fieldError(errors.givenByName?.message)}
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              autoCapitalize="words"
-              autoComplete="name"
-              textContentType="name"
-            />
-          )}
-        />
-        <Controller
-          control={control}
-          name="relation"
-          render={({ field: { onChange, value } }) => (
-            <RadioGroup
-              label={t('consent.relation')}
-              options={relationOptions}
-              value={value}
-              onChange={onChange}
-              error={fieldError(errors.relation?.message)}
-            />
-          )}
-        />
-        <Controller
-          control={control}
-          name="agreed"
-          render={({ field: { onChange, value } }) => (
-            <Checkbox
-              label={t('consent.agree')}
-              checked={value}
-              onChange={onChange}
-              error={fieldError(errors.agreed?.message)}
-            />
-          )}
-        />
-      </View>
+      <Controller
+        control={control}
+        name="givenByName"
+        render={({ field: { onChange, onBlur, value } }) => (
+          <TextField
+            label={t('consent.parentName')}
+            placeholder={t('consent.parentNamePlaceholder')}
+            error={fieldError(errors.givenByName?.message)}
+            value={value}
+            onChangeText={onChange}
+            onBlur={onBlur}
+            autoCapitalize="words"
+            autoComplete="name"
+            textContentType="name"
+          />
+        )}
+      />
+      <Controller
+        control={control}
+        name="relation"
+        render={({ field: { onChange, value } }) => (
+          <RadioGroup
+            variant="chips"
+            label={t('consent.relation')}
+            options={relationOptions}
+            value={value}
+            onChange={onChange}
+            error={fieldError(errors.relation?.message)}
+          />
+        )}
+      />
+      <Controller
+        control={control}
+        name="agreed"
+        render={({ field: { onChange, value } }) => (
+          <Checkbox
+            variant="card"
+            label={t('consent.agree')}
+            checked={value}
+            onChange={onChange}
+            error={fieldError(errors.agreed?.message)}
+          />
+        )}
+      />
 
       {errorKey ? (
         <Text tone="error" accessibilityRole="alert" accessibilityLiveRegion="polite">
           {t(errorKey)}
         </Text>
       ) : null}
-
-      <View className="gap-2">
-        <Button
-          label={t('consent.submit')}
-          size="lg"
-          fullWidth
-          loading={isSubmitting}
-          disabled={!policy.data}
-          onPress={() => void onSubmit()}
-        />
-        <Button
-          label={t('scaffold.signOut')}
-          variant="ghost"
-          fullWidth
-          disabled={isSubmitting}
-          onPress={() => void signOut().catch(() => undefined)}
-        />
-      </View>
     </AuthScreenLayout>
   );
 }

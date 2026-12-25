@@ -1,5 +1,18 @@
 # Architecture Context
 
+> **SaaS build (2026-12-24 on).** This repo is now a multi-centre SaaS:
+> one shared app and one shared Supabase project for every tuition centre
+> (solo tutors and coaching institutes), branded at runtime per centre.
+> `context/saas-plan.md` is the source of truth and wins over anything
+> below. Old rules that no longer hold: one backend per client and
+> `clients/<id>` builds (branding is per centre at runtime); "4 to 10
+> branches" (any number, by plan); the old requirements doc as the source
+> of truth (now the SaaS canvas, `design/`, and
+> `context/roles-and-permissions.md`); "stop and ask" and "do not add
+> screens the spec does not ask for" (the owner gave full autonomy: make
+> the best choice, note it in the spec, and add the screens a module
+> needs). Parallel agents: read `context/agent-guide.md`.
+
 Items marked **(guess)** are my choices or assumptions and are not yet
 confirmed by the owner. Versions were checked on 2026-12-09: Expo SDK 58
 (React Native 0.88, released 2026-10-15) is current. Pin exact versions in
@@ -461,6 +474,26 @@ Table list is in the requirements doc. Rules that shape every table:
   data export requests are logged in `data_requests` and handled by an
   Admin in the MVP.
 
+### SaaS website, sign up and onboarding (M1, 2026-12-24)
+
+- `site_leads` (no API reads; `submit_site_lead` for anyone, 5 a day per
+  phone or email, a hidden field drops bots). Read by platform staff in
+  M2's console.
+- Sign up: Edge Function `signup-start` (anon) checks
+  `signup_email_state` and `reserve_signup` (5 an hour per email, 300 a
+  day) and makes the login; the app verifies the emailed code, then
+  `create-centre`. `suggest_centre_code(name)`.
+- Onboarding state on `centres` (`onboarding_status` pending, skipped or
+  done; `onboarding_steps`), `gstin`; batches get `usual_days`,
+  `usual_starts_at`, `usual_ends_at`, `usual_room_id`. Wizard functions:
+  `my_centre_setup`, `save_centre_profile`, `save_centre_brand`,
+  `save_onboarding_branches`, `save_onboarding_academics`,
+  `save_onboarding_batch`, `mark_onboarding_step`, `skip_onboarding`,
+  `finish_onboarding`.
+- Student import: Edge Function `import-students` (staff; actions
+  `template`, `check`, `import` in turns of 25, at most 5,000 rows);
+  `usernames_taken(names)`.
+
 ## Auth and Access Model
 
 - Every person signs in with username + password. Supabase Auth needs an
@@ -573,6 +606,56 @@ Table list is in the requirements doc. Rules that shape every table:
   input with zod, run in one SQL transaction (via an RPC function), write
   the audit log, then enqueue notifications.
 
+## Chat (M4)
+
+Spec: `context/specs/M4-chat.md`. Migration `20261224150100_chat.sql`.
+
+- Tables (tenant tables, centre-scoped by `internal.tenant_table`):
+  `chat_conversations` (direct with one row per pair through
+  `direct_key`, or group with name, status pending/active/rejected and
+  the approving branch), `chat_members` (per person: admin flag, joined,
+  left, last read, cleared, hidden, pin, favourite, mute, block),
+  `chat_messages` (text, image, file, link, system; never updated; one
+  message per file; `client_id` makes sends idempotent),
+  `chat_reports` (copy of the last 5 messages, the reporter's branches,
+  open or handled; read by the Centre head and those branches' office
+  staff through `chat_can_review`), `chat_push_outbox`.
+- All reads and writes go through `chat_*` SECURITY DEFINER functions
+  (owned by `app_definer`, so the centre policy applies); members may
+  also select their rows directly. Who may message whom is one function,
+  `chat_can_message(a, b)`; centre policies come from M5's
+  `centre_policy(key)` (roles doc defaults until it exists).
+- Realtime: Supabase Broadcast from the database (`realtime.send`) to a
+  private topic per person, `chat:<user id>`; a policy on
+  `realtime.messages` lets each person read only their own topic. Events
+  carry ids only; the app refetches (`ChatRealtimeBridge` in the root
+  layout).
+- Push: `chat_push_outbox` (never the inbox or email), sent by
+  `dispatch-notifications` (`claim_chat_push` / `finish_chat_push`),
+  woken at once by an insert (`kick_chat_push`, at most every 2 seconds)
+  and by pg_cron every minute. Already-read or muted rows are skipped.
+- Files: area `chat`, no branch, key `chat/{id}.{ext}`; `files_select`
+  lets the uploader and members of the message's chat see it.
+### Parent role (SaaS M3)
+
+- Parent logins are optional; the student login stays main. The office
+  (Centre head, or admin with Accounts for the student's branch) creates
+  one from the student's profile (`create-parent-login` Edge Function)
+  or links an existing parent to a sibling. `parent_links` (parent,
+  student, relation) is the only link; every parent read goes through
+  `is_parent_of(student)` or functions that check it, and the restrictive
+  centre policy still applies. Spec: `context/specs/M3-parent.md`.
+- A parent reads what their child sees (attendance, published results,
+  fees and receipts, lectures, updates) but not content, students rows or
+  other people. They may ask for and withdraw a child's leave and send a
+  data request; they never pay in the app.
+- Shared phone: the device vault keeps at most one parent beside the
+  saved children. Child to parent needs the parent's 4-digit PIN, kept on
+  the device as a salted SHA-256 (2,000 rounds), five wrong tries remove
+  the parent's saved login. Parent to child needs no PIN.
+- Chat (M4) reads a parent's children through the internal
+  `chat_parent_children(parent)`.
+
 ## Notifications
 
 - Push: on login the app asks for permission (after consent), registers
@@ -670,6 +753,64 @@ Table list is in the requirements doc. Rules that shape every table:
   audio uploads; lecture recordings go to YouTube. Max 10 MB, images
   compressed on device first.
 
+## SaaS: plans, billing and platform console (M2)
+
+- `plans` (codes `trial`, `starter`=Solo, `growth`=Institute, `pro`,
+  `enterprise`; limits and feature keys) and `platform_settings` are
+  platform tables: everyone reads plans through functions, only the
+  platform owner writes them (`platform_save_plan`).
+- Centre state comes from the dates (`internal.centre_state`): trial,
+  active, past_due (grace 7 days), cancelled (runs to `cancel_at`),
+  paused, closed. `my_gate()` returns `paused` first, so every gated
+  policy refuses a paused centre; the app sends it to `/paused`.
+- Limits: AFTER triggers on branches and profiles raise `plan_limit`;
+  features: `plan_feature_enabled()` and the app's `RequirePlanFeature`.
+- Billing: Razorpay subscriptions (web only) through `billing-checkout`;
+  `razorpay-webhook` verifies the HMAC signature and records payments
+  idempotently into `invoices` (GST split CGST/SGST or IGST,
+  `INV-YYYY-NNNN`); `invoice-pdf` writes the PDF to R2. Live keys are
+  refused unless `RAZORPAY_ALLOW_LIVE=true`.
+- Hourly cron `billing-tick` writes paused states and logs closed centres
+  due for deletion.
+- Platform console `/platform` for `platform_staff` (owner, support,
+  sales, billing). Cross-centre `platform_*` functions are postgres-owned,
+  listed in `internal.cross_centre_functions`, check the role, and return
+  counts and the owner's contact, never students' or staff names.
+- Support sign-in needs the Centre head's live grant
+  (`support_access_grants`); each visit (`support_sessions`, 15-60
+  minutes, reason required) is audited in the centre's audit log. v1
+  shows a read-only summary, not the owner's login.
+
+## SaaS: centre policies, staff levels and closing a centre (M5)
+
+- Office staff levels: `staff_permission_levels` (user, one of 13
+  permissions, level 0-3 = None/View/Edit/Full). `staff_level(perm)`
+  falls back to the old `admin_permissions` switches (counted as Full)
+  for staff with no rows; `has_perm()` takes old names, new names (Edit
+  or more) and `:view` / `:full`. Only the Centre head writes levels
+  (`set_staff_levels`, never their own). Fee changes need `fees_adjust`
+  (`require_fees_adjust`); recording needs `fees_record`.
+  `can_manage_person` needs Full to delete or deactivate.
+- Centre policies: one `centre_policies` row per centre, read through
+  `centre_policies_get()` (defaults merged in) and `centre_policy(key)`;
+  written by the Centre head (`set_centre_policies`). Attendance marking,
+  the window, self absence, lecture changes, teacher announcements,
+  anonymous doubts and the content library are checked inside the
+  existing functions. Lecture change requests:
+  `lecture_change_requests` with `request_lecture_change`,
+  `decide_lecture_change`, `withdraw_lecture_change`.
+- Support access and tickets use M2's functions (see above).
+- Closing: `centre_closures`, `centre_data_export()`, `close_centre(code,
+  reason)` (sets `closed`, `delete_after` +30 days, switches logins off),
+  finished by the `close-centre` Edge Function as the service role
+  (`finish_centre_close`). `delete_my_account()` plus
+  `finish_account_deletion()` in `delete-my-account`; students raise a
+  delete data request instead.
+- Solo tutor: `set_my_teaching(subjects)` / `my_teaching()`; a Centre head
+  may hold `staff_branches` rows for teaching. Staff who work at several
+  centres keep one login per centre in the device vault, with the centre
+  saved beside it (Choose centre).
+
 ## Invariants
 
 1. Every business table has RLS enabled with explicit policies. A table
@@ -692,6 +833,9 @@ Table list is in the requirements doc. Rules that shape every table:
 9. Students do not hold Realtime subscriptions (free tier allows 200
    concurrent, Pro 500); they rely on push plus refetch on focus. Realtime
    is for staff screens such as leave requests and the attendance board.
+   Chat (M4) narrows this: a student or parent holds the one chat
+   subscription (their private Broadcast topic) only while a chat screen
+   is on screen; staff and teachers hold it while signed in.
 10. Schema changes happen only through migrations in
     `supabase/migrations/`; generated types are regenerated in the same
     change.
