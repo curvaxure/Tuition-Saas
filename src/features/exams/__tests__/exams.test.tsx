@@ -255,13 +255,18 @@ describe('results', () => {
     mockResults.mockResolvedValue(results);
     await wrap(<MyExamsScreen />);
     expect(await screen.findByText('Exams and results')).toBeTruthy();
-    expect(await screen.findByText('159.5 / 200 · 79.8%')).toBeTruthy();
+    expect(await screen.findByText('Mid-term · 79.8%')).toBeTruthy();
+    expect(screen.getByText('159.5 / 200')).toBeTruthy();
     expect(screen.getByText('Absent')).toBeTruthy();
     expect(
       screen.getByLabelText('Percentage per exam: Unit test 1 80%, Mid-term 79.8%'),
     ).toBeTruthy();
-    const cards = screen.getAllByText(/^(Unit test 1|Mid-term)$/).map((n) => n.props.children);
-    expect(cards.indexOf('Mid-term')).toBeLessThan(cards.lastIndexOf('Unit test 1'));
+    const heads = screen
+      .getAllByText(/^(Unit test 1|Mid-term) · /)
+      .map((n) => String(n.props.children));
+    expect(heads.findIndex((h) => h.startsWith('Mid-term'))).toBeLessThan(
+      heads.findIndex((h) => h.startsWith('Unit test 1')),
+    );
   });
 
   it('lets the student open a report card once it is made', async () => {

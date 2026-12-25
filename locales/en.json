@@ -1997,17 +1997,23 @@
   "myExams": {
     "title": "Exams and results",
     "none": "No results yet. They appear here once your tuition publishes them.",
-    "chartTitle": "Your progress (percentage per exam)",
     "chartLabel": "Percentage per exam: {{list}}",
-    "showTable": "Show as table",
-    "showChart": "Show as chart",
     "notYet": "Not entered",
     "total": "Total",
     "reportCard": "Report card (PDF)",
     "reportCardFor": "Report card of {{name}} (PDF)",
     "year": "Academic year",
     "noneThatYear": "No published results for that year.",
-    "reportCardOutdated": "A mark changed after this report card was made. Your tuition will make a new one."
+    "reportCardOutdated": "A mark changed after this report card was made. Your tuition will make a new one.",
+    "marksOnly": "Marks only, no grades",
+    "progressTitle": "Your progress",
+    "progressSub": "Percent in each test",
+    "publishedShort": "Published",
+    "marks": "Marks",
+    "exam": "Exam",
+    "reportCardHead": "Report card",
+    "comingIn": "Marks coming in",
+    "pdf": "PDF"
   },
   "exams": {
     "title": "Exams",
