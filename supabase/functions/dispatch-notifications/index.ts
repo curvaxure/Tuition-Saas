@@ -2,6 +2,8 @@
 // minute by pg_cron (kick_dispatch) with the shared x-dispatch-secret
 // header; nobody else can call it. Each row is claimed, sent (email via
 // Resend, push via Expo) and finished: sent, or retried later.
+// M4: also sends chat pushes (chat_push_outbox, push only), woken at once
+// by a new chat push (kick_chat_push) and every minute for retries.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 import { mailerFromEnv, notificationEmail } from '../_shared/email.ts';
@@ -36,6 +38,17 @@ function firstKey(map: string | undefined): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+interface ChatPushRow {
+  id: string;
+  user_id: string;
+  first_name: string;
+  is_student: boolean;
+  title: string;
+  body: string;
+  data: Record<string, unknown>;
+  tokens: string[] | null;
 }
 
 const BATCH = 50;
@@ -132,6 +145,44 @@ Deno.serve(async (req) => {
     }
     if (rows.length < BATCH) break;
   }
+  // Chat pushes (M4): one claim at a time, as above.
+  while (Date.now() - started < TIME_BUDGET_MS) {
+    const claimed = await admin.rpc('claim_chat_push', { p_limit: BATCH });
+    if (claimed.error) {
+      console.error('claim_chat_push', claimed.error.code);
+      break;
+    }
+    const rows = (claimed.data ?? []) as ChatPushRow[];
+    if (rows.length === 0) break;
+    for (const row of rows) {
+      const tokens = (row.tokens ?? []).filter(isExpoToken);
+      let ok = true;
+      let error: string | null = null;
+      if (tokens.length > 0) {
+        const result = await sendExpoPush(
+          tokens.map((to) => ({
+            to,
+            title: pushTitle(row.title, row.first_name, row.is_student),
+            body: row.body,
+            data: { ...row.data, userId: row.user_id, kind: 'chat_message' },
+          })),
+        );
+        if (result.dead.length) await admin.rpc('drop_push_tokens', { p_tokens: result.dead });
+        ok = result.delivered || result.dead.length === tokens.length;
+        error = result.error;
+      }
+      const finished = await admin.rpc('finish_chat_push', {
+        p_id: row.id,
+        p_ok: ok,
+        p_error: error ?? undefined,
+      });
+      if (finished.error) console.error('finish_chat_push', finished.error.code);
+      if (ok) sent++;
+      else failed++;
+    }
+    if (rows.length < BATCH) break;
+  }
+
   // Ids and counts only; no names, addresses or message text in logs.
   console.log(`dispatch: sent ${sent}, failed ${failed}`);
   return json({ sent, failed });

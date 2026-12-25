@@ -122,6 +122,7 @@ Registers the phone for push once a person is signed in and past the first-login
 - **Returns:** `null`
 - **Used in** 1 file, 1 place:
   - [app/_layout.tsx](../../app/_layout.tsx) lines [52](../../app/_layout.tsx#L52)
+  - [app/_layout.tsx](../../app/_layout.tsx) lines [53](../../app/_layout.tsx#L53)
 
 ### src/features/notifications/queries.ts
 

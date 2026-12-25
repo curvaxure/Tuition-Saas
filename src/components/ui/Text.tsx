@@ -19,7 +19,9 @@ export type TextTone =
   | 'info'
   | 'error'
   | 'success'
-  | 'warning';
+  | 'warning'
+  | 'onInk'
+  | 'onInkMuted';
 
 const variantClass: Record<TextVariant, string> = {
   display: 'text-display font-bold',

@@ -34,6 +34,7 @@ module.exports = {
       overlay: v('overlay'),
       // Dark filled (shared name, contracts-ui-tokens.md): canvas .btn.ink,
       // .fchip.on, website dark band and sign-up side panel.
+      // Canvas `.fchip.on`: an ink chip with white text (chat filters).
       ink: v('text-primary'),
     },
     textColor: {
@@ -50,6 +51,7 @@ module.exports = {
       success: v('state-success'),
       warning: v('state-warning'),
       // Text and icons on bg-ink (shared names).
+      // Text and icons on an ink background (shared token set).
       'on-ink': v('bg-base'),
       'on-ink-muted': v('border-strong'),
     },
@@ -198,6 +200,8 @@ module.exports = {
         wizard: '640px',
         // Pricing and closing-band lead paragraphs (canvas max-width 640).
         'site-copy': '640px',
+        // Chat (M4): message bubbles (canvas 276 px).
+        bubble: '276px',
       },
       // Component sizes outside the spacing scale: avatars, image previews
       // (Unit 09: a logo thumbnail and a file preview), menus and columns.
@@ -216,6 +220,9 @@ module.exports = {
         18: '72px',
         'signup-panel': '520px',
         wizard: '248px',
+        // Chat (M4): the chat list beside an open chat; a photo in a bubble.
+        'chat-list': '360px',
+        photo: '228px',
       },
       height: {
         9: '36px',
@@ -225,6 +232,7 @@ module.exports = {
         24: '96px',
         thumb: '96px',
         preview: '160px',
+        photo: '152px',
       },
       minWidth: { 36: '144px', 48: '192px' },
       minHeight: { 24: '96px' },

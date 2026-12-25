@@ -16,9 +16,11 @@ import {
   IndianRupee,
   LayoutDashboard,
   LifeBuoy,
+  MessageSquareWarning,
   Layers,
   Megaphone,
   Menu as MenuIcon,
+  MessagesSquare,
   Repeat,
   Settings2,
   ShieldCheck,
@@ -72,7 +74,9 @@ export type NavLabel =
   | 'myPay'
   | 'exams'
   | 'enquiries'
-  | 'promotion';
+  | 'promotion'
+  | 'chat'
+  | 'chatReports';
 
 export interface NavItem {
   /** Route name inside the section folder (file path without extension). */
@@ -105,7 +109,9 @@ const STUDENT: NavItem[] = [
   item('student', 'index', { label: 'home', icon: House, phoneTab: true }),
   item('student', 'timetable', { label: 'timetable', icon: CalendarDays, phoneTab: true }),
   item('student', 'classroom', { label: 'classroom', icon: BookOpen, phoneTab: true }),
-  item('student', 'announcements', { label: 'updates', icon: Megaphone, phoneTab: true }),
+  // Canvas: Updates opens from Home; the Chat tab takes its place (M4).
+  item('student', 'chat', { label: 'chat', icon: MessagesSquare, phoneTab: true }),
+  item('student', 'announcements', { label: 'updates', icon: Megaphone }),
   item('student', 'me', { label: 'me', icon: User, phoneTab: true }),
 ];
 
@@ -113,6 +119,7 @@ const TEACHER: NavItem[] = [
   item('teacher', 'index', { label: 'today', icon: CalendarCheck, phoneTab: true }),
   item('teacher', 'timetable', { label: 'timetable', icon: CalendarDays, phoneTab: true }),
   item('teacher', 'classes', { label: 'classes', icon: Layers, phoneTab: true }),
+  item('teacher', 'chat', { label: 'chat', icon: MessagesSquare, phoneTab: true }),
   item('teacher', 'me', { label: 'me', icon: User, phoneTab: true }),
   item('teacher', 'announcements', { label: 'announcements', icon: Megaphone }),
   item('teacher', 'leave', { label: 'leave', icon: CalendarOff }),
@@ -141,11 +148,13 @@ const STAFF: NavItem[] = [
     phoneTab: 'super',
     permission: 'reports',
   }),
-  // SuperAdmin: these two under More, for the branch picked in the top bar.
-  item('staff', 'students', { label: 'students', icon: GraduationCap, phoneTab: 'admin' }),
-  item('staff', 'teachers', { label: 'teachers', icon: Users, phoneTab: 'admin' }),
+  // Canvas (Chat boards): Admin phones show Dashboard, Attendance,
+  // Timetable, Chat, More; Students and Teachers move under More (M4).
+  item('staff', 'students', { label: 'students', icon: GraduationCap }),
+  item('staff', 'teachers', { label: 'teachers', icon: Users }),
+  item('staff', 'attendance', { label: 'attendance', icon: ClipboardCheck, phoneTab: 'admin' }),
   item('staff', 'timetable', { label: 'timetable', icon: CalendarDays, phoneTab: 'admin' }),
-  item('staff', 'attendance', { label: 'attendance', icon: ClipboardCheck }),
+  item('staff', 'chat', { label: 'chat', icon: MessagesSquare, phoneTab: true }),
   // With student leave switched off, kept only while requests still wait.
   item('staff', 'leave-requests', {
     label: 'leaveRequests',
@@ -185,6 +194,8 @@ const STAFF: NavItem[] = [
     icon: FileCheck2,
     permission: 'accounts',
   }),
+  // Chats people reported: the Centre head and the branch's office staff.
+  item('staff', 'chat-reports', { label: 'chatReports', icon: MessageSquareWarning }),
   item('staff', 'problems', { label: 'problems', icon: LifeBuoy, superAdminOnly: true }),
 ];
 

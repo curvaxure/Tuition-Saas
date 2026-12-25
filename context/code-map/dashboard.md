@@ -133,13 +133,13 @@ Today's numbers; refreshed every minute while the dashboard is open.
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `students` | `number` | yes |  |
-| `lecturesToday` | `number` | yes |  |
+| `overdueStudents` | `number \| null` | yes |  |
 | `lecturesMarked` | `number` | yes |  |
+| `lecturesToday` | `number` | yes |  |
 | `lecturesUnmarked` | `number` | yes | Ended today without attendance. |
 | `attendanceToday` | `number \| null` | yes | Present or late out of marked today; null when nothing was marked. |
 | `collectedMonthPaise` | `number \| null` | yes |  |
 | `duesPaise` | `number \| null` | yes |  |
-| `overdueStudents` | `number \| null` | yes |  |
 | `openLeave` | `number` | yes |  |
 | `postsWaiting` | `number \| null` | yes |  |
 

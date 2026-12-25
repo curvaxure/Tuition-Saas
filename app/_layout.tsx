@@ -17,6 +17,7 @@ import { useEffect } from 'react';
 
 import { ToastProvider } from '@/components/ui';
 import { SessionProvider } from '@/features/auth/SessionProvider';
+import { ChatRealtimeBridge } from '@/features/chat';
 import { PushBridge } from '@/features/notifications/PushBridge';
 import { queryClient } from '@/lib/queryClient';
 import { ThemeProvider } from '@/theme/ThemeProvider';
@@ -50,6 +51,7 @@ export default function RootLayout() {
           <SessionProvider>
             <Stack screenOptions={{ headerShown: false }} />
             <PushBridge />
+            <ChatRealtimeBridge />
           </SessionProvider>
         </ToastProvider>
       </QueryClientProvider>

@@ -20,6 +20,7 @@
 | `/forgot-password` | [app/(auth)/forgot-password.tsx](../../app/(auth)/forgot-password.tsx) | `ForgotPasswordScreen`, `useSession` |
 | `/reset-password` | [app/(auth)/reset-password.tsx](../../app/(auth)/reset-password.tsx) | `ResetPasswordScreen` |
 | `/sign-in` | [app/(auth)/sign-in.tsx](../../app/(auth)/sign-in.tsx) | `SignInScreen`, `useSession` |
+| `/chat (layout)` | [app/chat/_layout.tsx](../../app/chat/_layout.tsx) | `RequireSection` |
 | `/staff (layout)` | [app/staff/_layout.tsx](../../app/staff/_layout.tsx) | `RequireSection` |
 | `/student (layout)` | [app/student/_layout.tsx](../../app/student/_layout.tsx) | `RequireSection` |
 | `/teacher (layout)` | [app/teacher/_layout.tsx](../../app/teacher/_layout.tsx) | `RequireSection` |
@@ -566,7 +567,8 @@ Lets only signed-in users of this role section who have passed the first-login g
 | `children` | `ReactNode` | yes |  |
 
 - **Returns:** `string \| number \| bigint \| boolean \| JSX.Element \| Iterable<ReactNode> \| Promise<string \| number \| bigint \| boolean \| ReactPortal \| ReactElement<unknown, strin…`
-- **Used in** 6 files, 12 places:
+- **Used in** 7 files, 14 places:
+  - [app/chat/_layout.tsx](../../app/chat/_layout.tsx) lines [12](../../app/chat/_layout.tsx#L12), [14](../../app/chat/_layout.tsx#L14)
   - [app/notifications.tsx](../../app/notifications.tsx) lines [6](../../app/notifications.tsx#L6), [8](../../app/notifications.tsx#L8)
   - [app/report-problem.tsx](../../app/report-problem.tsx) lines [6](../../app/report-problem.tsx#L6), [8](../../app/report-problem.tsx#L8)
   - [app/settings.tsx](../../app/settings.tsx) lines [6](../../app/settings.tsx#L6), [8](../../app/settings.tsx#L8)
@@ -625,7 +627,7 @@ Where the reset email's link lands (Unit 12): the one-time token signs the perso
 - **Used in** 3 files, 5 places:
   - [src/features/auth/RequireSection.tsx](../../src/features/auth/RequireSection.tsx) lines [19](../../src/features/auth/RequireSection.tsx#L19)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [33](../../src/features/shell/AppShell.tsx#L33)
-  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [95](../../src/features/shell/navConfig.ts#L95), [195](../../src/features/shell/navConfig.ts#L195), [202](../../src/features/shell/navConfig.ts#L202)
+  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [99](../../src/features/shell/navConfig.ts#L99), [206](../../src/features/shell/navConfig.ts#L206), [213](../../src/features/shell/navConfig.ts#L213)
 
 #### `sectionFor` — function · [line 6](../../src/features/auth/roleHome.ts#L6)
 
@@ -702,12 +704,14 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 2 places:
   - [app/_layout.tsx](../../app/_layout.tsx) lines [50](../../app/_layout.tsx#L50), [53](../../app/_layout.tsx#L53)
+  - [app/_layout.tsx](../../app/_layout.tsx) lines [51](../../app/_layout.tsx#L51), [55](../../app/_layout.tsx#L55)
 
 #### `useSession` — hook · [line 152](../../src/features/auth/SessionProvider.tsx#L152)
 
 - **Parameters:** none
 - **Returns:** `SessionContextValue`
 - **Used in** 37 files, 38 places:
+- **Used in** 38 files, 39 places:
   - [app/(auth)/add-child.tsx](../../app/(auth)/add-child.tsx) lines [10](../../app/(auth)/add-child.tsx#L10)
   - [app/(auth)/forgot-password.tsx](../../app/(auth)/forgot-password.tsx) lines [7](../../app/(auth)/forgot-password.tsx#L7)
   - [app/(auth)/sign-in.tsx](../../app/(auth)/sign-in.tsx) lines [7](../../app/(auth)/sign-in.tsx#L7)
@@ -724,6 +728,9 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
   - [src/features/auth/RequireGate.tsx](../../src/features/auth/RequireGate.tsx) lines [17](../../src/features/auth/RequireGate.tsx#L17)
   - [src/features/auth/RequireSection.tsx](../../src/features/auth/RequireSection.tsx) lines [22](../../src/features/auth/RequireSection.tsx#L22)
   - [src/features/auth/SignInScreen.tsx](../../src/features/auth/SignInScreen.tsx) lines [153](../../src/features/auth/SignInScreen.tsx#L153)
+  - [src/features/chat/ChatRealtimeBridge.tsx](../../src/features/chat/ChatRealtimeBridge.tsx) lines [17](../../src/features/chat/ChatRealtimeBridge.tsx#L17)
+  - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [32](../../src/features/chat/ChatReportsScreen.tsx#L32)
+  - [src/features/chat/useMe.ts](../../src/features/chat/useMe.ts) lines [6](../../src/features/chat/useMe.ts#L6)
   - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [38](../../src/features/dataRequests/MyDataScreen.tsx#L38)
   - [src/features/enquiries/queries.ts](../../src/features/enquiries/queries.ts) lines [16](../../src/features/enquiries/queries.ts#L16)
   - [src/features/exams/queries.ts](../../src/features/exams/queries.ts) lines [19](../../src/features/exams/queries.ts#L19)
@@ -856,4 +863,5 @@ On the web, a centre's own address ({code}.{app domain}) picks the centre, so it
 - **Returns:** `void`
 - **Used in** 1 file, 1 place:
   - [app/_layout.tsx](../../app/_layout.tsx) lines [38](../../app/_layout.tsx#L38)
+  - [app/_layout.tsx](../../app/_layout.tsx) lines [39](../../app/_layout.tsx#L39)
 

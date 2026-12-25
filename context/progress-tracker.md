@@ -28,6 +28,51 @@ of the single-client Tuition-App it was ported from.
 
 Update this file after every meaningful implementation change.
 
+### M4 Chat (branch `feat/saas-chat`, 2026-12-24)
+
+- Status: built and checked locally; waiting for the lead session to
+  merge and apply `20261224150100_chat.sql`. Spec `context/specs/M4-chat.md`.
+- Done: tables, `chat_*` functions, who-may-message rules and policies,
+  Broadcast topics, chat file area, push outbox and sending in
+  `dispatch-notifications`; Chat tab for every role, list, conversation,
+  info, media, new group, add members, requests, menus and sheets; wide
+  split view; staff Chat reports list and detail (More, and the report
+  notification opens it). pgTAP `75_chat` (87 checks), Jest
+  `features/chat` (19).
+- Decisions taken without the owner (owner: "take the recommended
+  option"), open until confirmed: policies read from M5's `centre_policy()` with the roles doc defaults
+  until M5 is merged; students may not start a chat
+  with the Centre head (canvas) but may answer one; teachers message only
+  students they teach; office staff only students of their branches;
+  group approvers are office staff of the group's branch with the
+  Announcements permission; push text shows the message (like WhatsApp);
+  phone tabs follow the canvas Chat boards (student Updates moves to
+  Home, admin Students/Teachers move under More).
+- Shared code touched (merge with care): `can_upload_file`,
+  `begin_upload`, the `files_select` policy, `files_area_check`,
+  `files_org_logo_branch_check` (area chat added); `navConfig.ts` phone
+  tabs; `app/_layout.tsx` (ChatRealtimeBridge); `dispatch-notifications`;
+  `tailwind.config.js` (chat tokens); `lib/errors.ts` (chat codes).
+- For M3 (parents): replace `chat_parent_children(uuid)`; the parent
+  rules in `chat_can_message` and the `/parent/chats` home are ready.
+- At merge with M3: `ParentChatsScreen` (`/parent/chats`) should render
+  `ChatHome` from `@/features/chat` in place of its "coming soon" note.
+- For M5: chat reads `centre_policy('teacher_chat_groups' |
+  'student_chat_groups' | 'students_message_students' |
+  'parents_message_parents' | 'parents_message_teachers')`.
+- Review fixes (2026-12-24): migration renamed `20261224150100_chat.sql`,
+  pgTAP `75_chat`, spec `M4-chat.md`; policies from M5; M3 replaces
+  `chat_parent_children`, no later chat migration recreates it. Chat
+  reports screen added (list, detail with the copied messages, mark
+  handled/reopen), reached from the notification and from More.
+  Ink text renamed to the shared `text-on-ink` (tones `onInk`,
+  `onInkMuted` in Text and Icon), per the reviewer's token set.
+- Suggestions (not built): an unread badge on the Chat tab,
+  delete for everyone, typing indicators, push on the web.
+- Not checked: no browser could run in the build session (the network
+  blocks the Chromium download), so the screens were checked by Jest
+  only, not by eye at 360/768/1280 px or in dark mode.
+
 ## Current Phase
 
 - Planning. Requirements and design agreed (2026-12-09); context files

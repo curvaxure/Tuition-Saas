@@ -58,6 +58,11 @@ export type AppErrorCode =
   | 'transfer_other_year'
   | 'transfer_date'
   | 'reference_required'
+  | 'chat_blocked'
+  | 'chat_left'
+  | 'chat_pending'
+  | 'chat_policy_off'
+  | 'chat_members'
   | 'payment_date'
   | 'payment_reversed'
   | 'content_file'
@@ -227,6 +232,11 @@ const MESSAGE_KEYS = {
   onboarding_order: 'errors.onboardingOrder',
   import_file: 'errors.importFile',
   import_headings: 'errors.importHeadings',
+  chat_blocked: 'errors.chatBlocked',
+  chat_left: 'errors.chatLeft',
+  chat_pending: 'errors.chatPending',
+  chat_policy_off: 'errors.chatPolicyOff',
+  chat_members: 'errors.chatMembers',
   unknown: 'errors.somethingWentWrong',
 } as const;
 
@@ -400,6 +410,18 @@ const HINTS: Record<string, AppErrorCode> = {
   import_headings: 'import_headings',
   lecture_cancelled: 'lecture_changed',
   lecture_started: 'lecture_past',
+  // Chat (M4).
+  chat_not_member: 'not_allowed',
+  chat_not_allowed: 'not_allowed',
+  chat_blocked: 'chat_blocked',
+  chat_left: 'chat_left',
+  chat_pending: 'chat_pending',
+  chat_policy_off: 'chat_policy_off',
+  chat_members: 'chat_members',
+  chat_name: 'validation',
+  chat_body: 'validation',
+  chat_file: 'file_type',
+  chat_link: 'validation',
 };
 
 const CONSTRAINTS: Record<string, AppErrorCode> = {
