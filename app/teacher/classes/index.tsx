@@ -1,5 +1,5 @@
-import { ContentHomeScreen } from '@/features/content/ContentHomeScreen';
+import { TeacherClassesScreen } from '@/features/content/TeacherClassesScreen';
 
 export default function TeacherClassesRoute() {
-  return <ContentHomeScreen section="teacher" />;
+  return <TeacherClassesScreen />;
 }
