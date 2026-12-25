@@ -494,5 +494,5 @@ Teacher's Today: answers waiting for a grade, per assignment. Hidden when none.
 - **Parameters:** none
 - **Returns:** `JSX.Element \| null`
 - **Used in** 1 file, 1 place:
-  - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [122](../../src/features/attendance/TeacherTodayScreen.tsx#L122)
+  - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [124](../../src/features/attendance/TeacherTodayScreen.tsx#L124)
 

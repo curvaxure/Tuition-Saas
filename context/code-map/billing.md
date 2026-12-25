@@ -685,7 +685,7 @@ Canvas .card in its tints (.card.y, .card.ys): 18 radius, 16 padding.
 | Prop | Type | Required | Notes |
 |---|---|---|---|
 | `tone` | `"danger" \| "yellow" \| "plain" \| "soft" \| "subtle" \| undefined` | no |  |
-| `gap` | `0 \| 1 \| 2 \| 4 \| 5 \| 3 \| 0.5 \| 1.5 \| 2.5 \| 3.5 \| undefined` | no | Space between children (canvas cards set their own gap). |
+| `gap` | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 0.5 \| 1.5 \| 2.5 \| 3.5 \| undefined` | no | Space between children (canvas cards set their own gap). |
 | `className` | `string \| undefined` | no | Layout extras only (padding, direction); never colour, radius or gap. |
 | `children` | `ReactNode` | yes |  |
 
@@ -816,7 +816,7 @@ The "upgrade to unlock" page for a feature the plan lacks.
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
-| `feature` | `"enquiries" \| "attendance" \| "exams" \| "fees" \| "content" \| "chat" \| "teacherPayLeave" \| "customDomain" \| "auditExport" \| "prioritySupport"` | yes |  |
+| `feature` | `"enquiries" \| "attendance" \| "content" \| "fees" \| "exams" \| "chat" \| "teacherPayLeave" \| "customDomain" \| "auditExport" \| "prioritySupport"` | yes |  |
 
 - **Returns:** `JSX.Element`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
@@ -827,7 +827,7 @@ Shows the screen only when the plan has the feature; else the lock.
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
-| `feature` | `"enquiries" \| "attendance" \| "exams" \| "fees" \| "content" \| "chat" \| "teacherPayLeave" \| "customDomain" \| "auditExport" \| "prioritySupport"` | yes |  |
+| `feature` | `"enquiries" \| "attendance" \| "content" \| "fees" \| "exams" \| "chat" \| "teacherPayLeave" \| "customDomain" \| "auditExport" \| "prioritySupport"` | yes |  |
 | `children` | `ReactNode` | yes |  |
 
 - **Returns:** `JSX.Element`
@@ -845,7 +845,7 @@ Shows the screen only when the plan has the feature; else the lock.
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
-| `what` | `"branches" \| "students" \| "staff"` | yes |  |
+| `what` | `"students" \| "branches" \| "staff"` | yes |  |
 | `limit` | `number` | yes |  |
 | `onMarkLeft` | `(() => void) \| undefined` | no | Students only: the list where old students are marked as left. |
 
@@ -867,7 +867,7 @@ Shows the form unless the plan's limit is reached (adding students).
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
-| `what` | `"branches" \| "students" \| "staff"` | yes |  |
+| `what` | `"students" \| "branches" \| "staff"` | yes |  |
 | `onMarkLeft` | `(() => void) \| undefined` | no |  |
 | `children` | `ReactNode` | yes |  |
 
@@ -957,11 +957,13 @@ True while loading (no flash of the lock), false when the plan lacks it.
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `feature` | `"enquiries" \| "attendance" \| "exams" \| "fees" \| "content" \| "chat" \| "teacherPayLeave" \| "customDomain" \| "auditExport" \| "prioritySupport"` | yes |  |
+| `feature` | `"enquiries" \| "attendance" \| "content" \| "fees" \| "exams" \| "chat" \| "teacherPayLeave" \| "customDomain" \| "auditExport" \| "prioritySupport"` | yes |  |
 
 - **Returns:** `{ enabled: boolean; loading: boolean; }`
-- **Used in** 1 file, 1 place:
+- **Used in** 3 files, 4 places:
   - [src/features/billing/PlanStates.tsx](../../src/features/billing/PlanStates.tsx) lines [157](../../src/features/billing/PlanStates.tsx#L157)
+  - [src/features/policies/CentrePoliciesScreen.tsx](../../src/features/policies/CentrePoliciesScreen.tsx) lines [86](../../src/features/policies/CentrePoliciesScreen.tsx#L86)
+  - [src/features/policies/useTeacherPolicies.ts](../../src/features/policies/useTeacherPolicies.ts) lines [40](../../src/features/policies/useTeacherPolicies.ts#L40), [41](../../src/features/policies/useTeacherPolicies.ts#L41)
 
 #### `useCentreState` — hook · [line 54](../../src/features/billing/queries.ts#L54)
 

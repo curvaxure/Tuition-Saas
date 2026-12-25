@@ -9,6 +9,7 @@
 | Route | File | Renders |
 |---|---|---|
 | ` (layout)` | [app/_layout.tsx](../../app/_layout.tsx) | `useCentreFromHost`, `SessionProvider` |
+| `/choose-centre` | [app/choose-centre.tsx](../../app/choose-centre.tsx) | `RequireSection` |
 | `/` | [app/index.tsx](../../app/index.tsx) | `startFor`, `useSession` |
 | `/notifications` | [app/notifications.tsx](../../app/notifications.tsx) | `RequireSection` |
 | `/report-problem` | [app/report-problem.tsx](../../app/report-problem.tsx) | `RequireSection` |
@@ -37,9 +38,11 @@
 | SQL function | `centre_public` ([supabase/migrations/20261224000200_centre_signup.sql:16](../../supabase/migrations/20261224000200_centre_signup.sql#L16)) | `p_code text` | [src/services/centreApi.ts](../../src/services/centreApi.ts) |
 | SQL function | `give_consent` ([supabase/migrations/20261209001100_gates.sql:174](../../supabase/migrations/20261209001100_gates.sql#L174)) | `p_policy_version_id uuid, p_given_by_name text, p_relation text, p_device text` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `my_gate` ([supabase/migrations/20261224120100_billing.sql:193](../../supabase/migrations/20261224120100_billing.sql#L193)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
+| SQL function | `my_teaching` ([supabase/migrations/20261224130500_centre_head_teaching.sql:79](../../supabase/migrations/20261224130500_centre_head_teaching.sql#L79)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `platform_me` ([supabase/migrations/20261224120200_platform_console.sql:118](../../supabase/migrations/20261224120200_platform_console.sql#L118)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `register_push_token` ([supabase/migrations/20261214000600_small_limits.sql:31](../../supabase/migrations/20261214000600_small_limits.sql#L31)) | `p_token text, p_platform text, p_device text default null` | [src/services/pushService.ts](../../src/services/pushService.ts) |
 | SQL function | `remove_push_token` ([supabase/migrations/20261211000200_notifications.sql:343](../../supabase/migrations/20261211000200_notifications.sql#L343)) | `p_token text` | [src/services/pushService.ts](../../src/services/pushService.ts) |
+| SQL function | `staff_levels` ([supabase/migrations/20261224130100_staff_levels.sql:237](../../supabase/migrations/20261224130100_staff_levels.sql#L237)) | `p_user uuid default null` | [src/services/api.ts](../../src/services/api.ts) |
 | table | `academic_years` |  | [src/services/api.ts](../../src/services/api.ts) |
 | table | `admin_permissions` |  | [src/services/api.ts](../../src/services/api.ts) |
 | table | `branches` |  | [src/services/api.ts](../../src/services/api.ts) |
@@ -342,7 +345,8 @@ Messages are i18n keys; the screen translates them.
 | `appDomain` | `string` | yes |  |
 
 - **Returns:** `string`
-- **Used in:** nowhere else (local, tests only, or used by the framework).
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/ChooseCentreScreen.tsx](../../src/features/policies/ChooseCentreScreen.tsx) lines [97](../../src/features/policies/ChooseCentreScreen.tsx#L97)
 
 #### `FindCentreForm` — component · [line 27](../../src/features/auth/FindCentreForm.tsx#L27)
 
@@ -550,7 +554,7 @@ Shows a gate screen only to a signed-in person who is at that gate.
 
 ### src/features/auth/RequireSection.tsx
 
-[src/features/auth/RequireSection.tsx](../../src/features/auth/RequireSection.tsx) · 33 lines
+[src/features/auth/RequireSection.tsx](../../src/features/auth/RequireSection.tsx) · 36 lines
 
 **Imports**
 
@@ -573,7 +577,8 @@ Lets only signed-in users of this role section who have passed the first-login g
 | `children` | `ReactNode` | yes |  |
 
 - **Returns:** `string \| number \| bigint \| boolean \| JSX.Element \| Iterable<ReactNode> \| Promise<string \| number \| bigint \| boolean \| ReactPortal \| ReactElement<unknown, strin…`
-- **Used in** 6 files, 12 places:
+- **Used in** 7 files, 14 places:
+  - [app/choose-centre.tsx](../../app/choose-centre.tsx) lines [6](../../app/choose-centre.tsx#L6), [8](../../app/choose-centre.tsx#L8)
   - [app/notifications.tsx](../../app/notifications.tsx) lines [6](../../app/notifications.tsx#L6), [8](../../app/notifications.tsx#L8)
   - [app/report-problem.tsx](../../app/report-problem.tsx) lines [6](../../app/report-problem.tsx#L6), [8](../../app/report-problem.tsx#L8)
   - [app/settings.tsx](../../app/settings.tsx) lines [6](../../app/settings.tsx#L6), [8](../../app/settings.tsx#L8)
@@ -632,7 +637,7 @@ Where the reset email's link lands (Unit 12): the one-time token signs the perso
 - **Used in** 3 files, 5 places:
   - [src/features/auth/RequireSection.tsx](../../src/features/auth/RequireSection.tsx) lines [19](../../src/features/auth/RequireSection.tsx#L19)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [33](../../src/features/shell/AppShell.tsx#L33)
-  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [117](../../src/features/shell/navConfig.ts#L117), [266](../../src/features/shell/navConfig.ts#L266), [274](../../src/features/shell/navConfig.ts#L274)
+  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [125](../../src/features/shell/navConfig.ts#L125), [282](../../src/features/shell/navConfig.ts#L282), [290](../../src/features/shell/navConfig.ts#L290)
 
 #### `sectionFor` — function · [line 6](../../src/features/auth/roleHome.ts#L6)
 
@@ -644,9 +649,9 @@ URL folder for each role (ui-context.md route map). Admins and the SuperAdmin sh
 
 - **Returns:** `RoleSection`
 - **Used in** 3 files, 3 places:
-  - [src/features/auth/RequireSection.tsx](../../src/features/auth/RequireSection.tsx) lines [27](../../src/features/auth/RequireSection.tsx#L27)
+  - [src/features/auth/RequireSection.tsx](../../src/features/auth/RequireSection.tsx) lines [28](../../src/features/auth/RequireSection.tsx#L28)
   - [src/features/shell/MoreScreen.tsx](../../src/features/shell/MoreScreen.tsx) lines [61](../../src/features/shell/MoreScreen.tsx#L61)
-  - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [68](../../src/features/shell/TopBar.tsx#L68)
+  - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [82](../../src/features/shell/TopBar.tsx#L82)
 
 #### `homeFor` — function · [line 20](../../src/features/auth/roleHome.ts#L20)
 
@@ -655,7 +660,8 @@ URL folder for each role (ui-context.md route map). Admins and the SuperAdmin sh
 | `role` | `"platform" \| "super_admin" \| "admin" \| "teacher" \| "student"` | yes |  |
 
 - **Returns:** `"/platform" \| "/teacher" \| "/student" \| "/staff"`
-- **Used in:** nowhere else (local, tests only, or used by the framework).
+- **Used in** 1 file, 2 places:
+  - [src/features/policies/ChooseCentreScreen.tsx](../../src/features/policies/ChooseCentreScreen.tsx) lines [48](../../src/features/policies/ChooseCentreScreen.tsx#L48), [126](../../src/features/policies/ChooseCentreScreen.tsx#L126)
 
 #### `GATE_PATHS` — constant · [line 24](../../src/features/auth/roleHome.ts#L24)
 
@@ -676,7 +682,7 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
 
 ### src/features/auth/SessionProvider.tsx
 
-[src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) · 157 lines
+[src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) · 198 lines
 
 **Imports**
 
@@ -686,13 +692,14 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
 | [src/lib/errors.ts](../../src/lib/errors.ts) | `AppError`, `toAppError` |
 | [src/lib/queryClient.ts](../../src/lib/queryClient.ts) | `queryClient` |
 | [src/stores/scope.ts](../../src/stores/scope.ts) | `useScope` |
+| [src/stores/centre.ts](../../src/stores/centre.ts) (types) | `CentreSummary` |
 | [src/services/authService.ts](../../src/services/authService.ts) | `* as authService` |
 | [src/services/pushService.ts](../../src/services/pushService.ts) | `* as pushService` |
 | `react` (types) | `ReactNode` |
 
 **Exports**
 
-#### `SessionState` — type · [line 11](../../src/features/auth/SessionProvider.tsx#L11)
+#### `SessionState` — type · [line 12](../../src/features/auth/SessionProvider.tsx#L12)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -700,7 +707,7 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
 
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `SessionProvider` — component · [line 35](../../src/features/auth/SessionProvider.tsx#L35)
+#### `SessionProvider` — component · [line 41](../../src/features/auth/SessionProvider.tsx#L41)
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
@@ -710,11 +717,11 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
 - **Used in** 1 file, 2 places:
   - [app/_layout.tsx](../../app/_layout.tsx) lines [50](../../app/_layout.tsx#L50), [53](../../app/_layout.tsx#L53)
 
-#### `useSession` — hook · [line 152](../../src/features/auth/SessionProvider.tsx#L152)
+#### `useSession` — hook · [line 193](../../src/features/auth/SessionProvider.tsx#L193)
 
 - **Parameters:** none
 - **Returns:** `SessionContextValue`
-- **Used in** 42 files, 45 places:
+- **Used in** 47 files, 52 places:
   - [app/(auth)/add-child.tsx](../../app/(auth)/add-child.tsx) lines [10](../../app/(auth)/add-child.tsx#L10)
   - [app/(auth)/forgot-password.tsx](../../app/(auth)/forgot-password.tsx) lines [7](../../app/(auth)/forgot-password.tsx#L7)
   - [app/(auth)/sign-in.tsx](../../app/(auth)/sign-in.tsx) lines [7](../../app/(auth)/sign-in.tsx#L7)
@@ -745,18 +752,23 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
   - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [79](../../src/features/platform/PlatformShell.tsx#L79)
   - [src/features/platform/RequirePlatformRole.tsx](../../src/features/platform/RequirePlatformRole.tsx) lines [15](../../src/features/platform/RequirePlatformRole.tsx#L15), [23](../../src/features/platform/RequirePlatformRole.tsx#L23)
   - [src/features/platform/TeamScreen.tsx](../../src/features/platform/TeamScreen.tsx) lines [42](../../src/features/platform/TeamScreen.tsx#L42)
+  - [src/features/policies/ChooseCentreScreen.tsx](../../src/features/policies/ChooseCentreScreen.tsx) lines [36](../../src/features/policies/ChooseCentreScreen.tsx#L36), [87](../../src/features/policies/ChooseCentreScreen.tsx#L87)
+  - [src/features/policies/CloseCentreScreen.tsx](../../src/features/policies/CloseCentreScreen.tsx) lines [23](../../src/features/policies/CloseCentreScreen.tsx#L23)
+  - [src/features/policies/DeleteAccountCard.tsx](../../src/features/policies/DeleteAccountCard.tsx) lines [19](../../src/features/policies/DeleteAccountCard.tsx#L19)
+  - [src/features/policies/MyTeachingCard.tsx](../../src/features/policies/MyTeachingCard.tsx) lines [23](../../src/features/policies/MyTeachingCard.tsx#L23)
+  - [src/features/policies/useTeacherPolicies.ts](../../src/features/policies/useTeacherPolicies.ts) lines [14](../../src/features/policies/useTeacherPolicies.ts#L14), [28](../../src/features/policies/useTeacherPolicies.ts#L28)
   - [src/features/problems/ProblemsScreen.tsx](../../src/features/problems/ProblemsScreen.tsx) lines [21](../../src/features/problems/ProblemsScreen.tsx#L21)
   - [src/features/promotion/queries.ts](../../src/features/promotion/queries.ts) lines [16](../../src/features/promotion/queries.ts#L16)
   - [src/features/reports/queries.ts](../../src/features/reports/queries.ts) lines [29](../../src/features/reports/queries.ts#L29)
-  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [42](../../src/features/settings/SettingsScreen.tsx#L42)
+  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [44](../../src/features/settings/SettingsScreen.tsx#L44)
   - [src/features/setup/parts.tsx](../../src/features/setup/parts.tsx) lines [10](../../src/features/setup/parts.tsx#L10)
   - [src/features/shell/AccountSwitcher.tsx](../../src/features/shell/AccountSwitcher.tsx) lines [23](../../src/features/shell/AccountSwitcher.tsx#L23)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [37](../../src/features/shell/AppShell.tsx#L37)
   - [src/features/shell/MoreScreen.tsx](../../src/features/shell/MoreScreen.tsx) lines [26](../../src/features/shell/MoreScreen.tsx#L26), [46](../../src/features/shell/MoreScreen.tsx#L46)
-  - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [48](../../src/features/shell/TopBar.tsx#L48)
-  - [src/features/timetable/LectureDetailScreen.tsx](../../src/features/timetable/LectureDetailScreen.tsx) lines [33](../../src/features/timetable/LectureDetailScreen.tsx#L33)
+  - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [62](../../src/features/shell/TopBar.tsx#L62)
+  - [src/features/timetable/LectureDetailScreen.tsx](../../src/features/timetable/LectureDetailScreen.tsx) lines [39](../../src/features/timetable/LectureDetailScreen.tsx#L39)
   - [src/features/timetable/MyTimetableScreen.tsx](../../src/features/timetable/MyTimetableScreen.tsx) lines [13](../../src/features/timetable/MyTimetableScreen.tsx#L13)
-  - [src/features/timetable/StaffTimetableScreen.tsx](../../src/features/timetable/StaffTimetableScreen.tsx) lines [25](../../src/features/timetable/StaffTimetableScreen.tsx#L25)
+  - [src/features/timetable/StaffTimetableScreen.tsx](../../src/features/timetable/StaffTimetableScreen.tsx) lines [27](../../src/features/timetable/StaffTimetableScreen.tsx#L27)
 
 ### src/features/auth/signInSchema.ts
 

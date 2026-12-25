@@ -10,7 +10,11 @@ parallel threads on their own branches (see saas-plan.md); the lead
 thread merges them, applies migrations to the hosted project and does
 the design pass (M6). Hosted project `wyjnxxubeamuoybmcgmf`: see
 "Hosted database" in saas-plan.md for what is loaded. M2 (plans, billing, owner console) is ready on `feat/saas-billing-console`
-(spec `M2-plans-billing-console.md`; Razorpay keys still to add). Everything below this section is the history
+(spec `M2-plans-billing-console.md`; Razorpay keys still to add).
+M5 (centre policies, office staff levels, support access screens, close
+centre / export / delete account, choose centre, solo tutor Teacher view)
+is ready on `feat/saas-policies` (spec `M5-policies-permissions.md`; it
+already merges M2; migrations 20261224130100-130500 for the lead to apply). Everything below this section is the history
 of the single-client Tuition-App it was ported from.
 
 Update this file after every meaningful implementation change.

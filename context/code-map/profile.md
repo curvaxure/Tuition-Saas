@@ -19,13 +19,12 @@
 | Edge Function | `sign-file-url` |  | [src/services/fileService.ts](../../src/services/fileService.ts) |
 | SQL function | `add_teacher_branch` ([supabase/migrations/20261210000600_teacher_branches.sql:30](../../supabase/migrations/20261210000600_teacher_branches.sql#L30)) | `p_user uuid, p_branch uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `branch_pay_terms` ([supabase/migrations/20261214002500_branch_pay_terms.sql:120](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L120)) | `p_branch uuid, p_month date default null` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
-| SQL function | `can_manage_person` ([supabase/migrations/20261214001500_shared_teacher_rights.sql:7](../../supabase/migrations/20261214001500_shared_teacher_rights.sql#L7)) | `p_user uuid, p_action text default 'edit'` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
+| SQL function | `can_manage_person` ([supabase/migrations/20261224130400_close_centre.sql:207](../../supabase/migrations/20261224130400_close_centre.sql#L207)) | `p_user uuid, p_action text default 'edit'` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `delete_person` ([supabase/migrations/20261210000400_accounts.sql:508](../../supabase/migrations/20261210000400_accounts.sql#L508)) | `p_user uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `find_teacher` ([supabase/migrations/20261214000100_gate_fail_closed.sql:1101](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L1101)) | `p_username text` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `my_profile` ([supabase/migrations/20261214003200_person_info.sql:91](../../supabase/migrations/20261214003200_person_info.sql#L91)) | `—` | [src/services/profileApi.ts](../../src/services/profileApi.ts) |
 | SQL function | `remove_teacher_branch` ([supabase/migrations/20261214000200_teacher_branch_removal.sql:102](../../supabase/migrations/20261214000200_teacher_branch_removal.sql#L102)) | `p_user uuid, p_branch uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `restore_person` ([supabase/migrations/20261210000400_accounts.sql:525](../../supabase/migrations/20261210000400_accounts.sql#L525)) | `p_user uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
-| SQL function | `set_admin_permissions` ([supabase/migrations/20261214001100_replace_sets.sql:7](../../supabase/migrations/20261214001100_replace_sets.sql#L7)) | `p_user uuid, p_permissions text[]` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `set_my_avatar` ([supabase/migrations/20261214003000_profile_photo.sql:184](../../supabase/migrations/20261214003000_profile_photo.sql#L184)) | `p_file uuid` | [src/services/profileApi.ts](../../src/services/profileApi.ts) |
 | SQL function | `set_pay_terms` ([supabase/migrations/20261214002500_branch_pay_terms.sql:75](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L75)) | `p_teacher uuid, p_branch uuid, p_month date, p_model text, p_rate bigint` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `set_person_active` ([supabase/migrations/20261210000400_accounts.sql:490](../../supabase/migrations/20261210000400_accounts.sql#L490)) | `p_user uuid, p_active boolean` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
@@ -77,11 +76,11 @@
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) lines [213](../../src/features/profile/ProfileScreen.tsx#L213)
+  - [src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) lines [215](../../src/features/profile/ProfileScreen.tsx#L215)
 
 ### src/features/profile/ProfileScreen.tsx
 
-[src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) · 261 lines
+[src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) · 263 lines
 
 **Imports**
 
@@ -94,6 +93,7 @@
 | [src/components/editor.tsx](../../src/components/editor.tsx) | `PageBody`, `QueryView` |
 | [src/components/files/PersonAvatar.tsx](../../src/components/files/PersonAvatar.tsx) | `PersonAvatar` |
 | [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `Heading`, `IconButton`, `Menu`, `ProgressBar`, `Text`, `useMenuAnchor`, `useToast`, `MenuItem` |
+| [src/features/policies/MyTeachingCard.tsx](../../src/features/policies/MyTeachingCard.tsx) | `MyTeachingCard` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `ageOn`, `formatDate`, `toIsoDate` |
 | [src/lib/errors.ts](../../src/lib/errors.ts) | `toAppError` |
 | [src/lib/useBreakpoint.ts](../../src/lib/useBreakpoint.ts) | `useBreakpoint` |
@@ -105,7 +105,7 @@
 
 **Exports**
 
-#### `ProfileScreen` — component · [line 36](../../src/features/profile/ProfileScreen.tsx#L36)
+#### `ProfileScreen` — component · [line 37](../../src/features/profile/ProfileScreen.tsx#L37)
 
 My profile: who you are (photo, name, role, username) and your details, read-only. The photo is changed from the button at the card's top right. Two columns on wide screens.
 
@@ -146,16 +146,16 @@ The signed-in person's own details and photo.
 - **Returns:** `UseQueryResult<api.MyDetails, Error>`
 - **Used in** 4 files, 4 places:
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [37](../../src/features/home/StudentHomeScreen.tsx#L37)
-  - [src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) lines [37](../../src/features/profile/ProfileScreen.tsx#L37)
+  - [src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) lines [38](../../src/features/profile/ProfileScreen.tsx#L38)
   - [src/features/shell/AccountSwitcher.tsx](../../src/features/shell/AccountSwitcher.tsx) lines [26](../../src/features/shell/AccountSwitcher.tsx#L26)
-  - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [55](../../src/features/shell/TopBar.tsx#L55)
+  - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [69](../../src/features/shell/TopBar.tsx#L69)
 
 #### `useSetMyAvatar` — hook · [line 16](../../src/features/profile/queries.ts#L16)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, string \| null, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) lines [65](../../src/features/profile/ProfileScreen.tsx#L65)
+  - [src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) lines [67](../../src/features/profile/ProfileScreen.tsx#L67)
 
 #### `useSaveMyDetails` — hook · [line 25](../../src/features/profile/queries.ts#L25)
 
@@ -193,5 +193,5 @@ Picks a photo, uploads it and hands the file id to `onUploaded`. `progress` is n
 
 - **Returns:** `{ progress: number \| null; choose: () => Promise<void>; }`
 - **Used in** 1 file, 1 place:
-  - [src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) lines [75](../../src/features/profile/ProfileScreen.tsx#L75)
+  - [src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) lines [77](../../src/features/profile/ProfileScreen.tsx#L77)
 

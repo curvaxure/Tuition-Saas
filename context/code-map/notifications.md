@@ -157,7 +157,7 @@ How often the bell checks for new notifications while the app is open.
 - **Returns:** `UseQueryResult<number, Error>`
 - **Used in** 2 files, 2 places:
   - [src/features/notifications/NotificationsScreen.tsx](../../src/features/notifications/NotificationsScreen.tsx) lines [25](../../src/features/notifications/NotificationsScreen.tsx#L25)
-  - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [54](../../src/features/shell/TopBar.tsx#L54)
+  - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [68](../../src/features/shell/TopBar.tsx#L68)
 
 #### `useInbox` — hook · [line 24](../../src/features/notifications/queries.ts#L24)
 
@@ -185,7 +185,7 @@ How often the bell checks for new notifications while the app is open.
 - **Parameters:** none
 - **Returns:** `UseQueryResult<notificationsApi.NotificationSettings, Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [43](../../src/features/settings/SettingsScreen.tsx#L43)
+  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [45](../../src/features/settings/SettingsScreen.tsx#L45)
 
 #### `useSetMuteAnnouncements` — hook · [line 55](../../src/features/notifications/queries.ts#L55)
 
@@ -195,5 +195,5 @@ How often the bell checks for new notifications while the app is open.
 
 - **Returns:** `UseMutationResult<void, Error, boolean, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [44](../../src/features/settings/SettingsScreen.tsx#L44)
+  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [46](../../src/features/settings/SettingsScreen.tsx#L46)
 

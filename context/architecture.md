@@ -711,6 +711,36 @@ Table list is in the requirements doc. Rules that shape every table:
   minutes, reason required) is audited in the centre's audit log. v1
   shows a read-only summary, not the owner's login.
 
+## SaaS: centre policies, staff levels and closing a centre (M5)
+
+- Office staff levels: `staff_permission_levels` (user, one of 13
+  permissions, level 0-3 = None/View/Edit/Full). `staff_level(perm)`
+  falls back to the old `admin_permissions` switches (counted as Full)
+  for staff with no rows; `has_perm()` takes old names, new names (Edit
+  or more) and `:view` / `:full`. Only the Centre head writes levels
+  (`set_staff_levels`, never their own). Fee changes need `fees_adjust`
+  (`require_fees_adjust`); recording needs `fees_record`.
+  `can_manage_person` needs Full to delete or deactivate.
+- Centre policies: one `centre_policies` row per centre, read through
+  `centre_policies_get()` (defaults merged in) and `centre_policy(key)`;
+  written by the Centre head (`set_centre_policies`). Attendance marking,
+  the window, self absence, lecture changes, teacher announcements,
+  anonymous doubts and the content library are checked inside the
+  existing functions. Lecture change requests:
+  `lecture_change_requests` with `request_lecture_change`,
+  `decide_lecture_change`, `withdraw_lecture_change`.
+- Support access and tickets use M2's functions (see above).
+- Closing: `centre_closures`, `centre_data_export()`, `close_centre(code,
+  reason)` (sets `closed`, `delete_after` +30 days, switches logins off),
+  finished by the `close-centre` Edge Function as the service role
+  (`finish_centre_close`). `delete_my_account()` plus
+  `finish_account_deletion()` in `delete-my-account`; students raise a
+  delete data request instead.
+- Solo tutor: `set_my_teaching(subjects)` / `my_teaching()`; a Centre head
+  may hold `staff_branches` rows for teaching. Staff who work at several
+  centres keep one login per centre in the device vault, with the centre
+  saved beside it (Choose centre).
+
 ## Invariants
 
 1. Every business table has RLS enabled with explicit policies. A table

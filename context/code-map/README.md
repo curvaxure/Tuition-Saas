@@ -11,7 +11,7 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 
 | Page | Files | Exports |
 |---|---|---|
-| [Feature: accounts](accounts.md) | 14 | 61 |
+| [Feature: accounts](accounts.md) | 13 | 60 |
 | [Feature: announcements](announcements.md) | 5 | 24 |
 | [Feature: assignments](assignments.md) | 5 | 34 |
 | [Feature: attendance](attendance.md) | 8 | 26 |
@@ -30,6 +30,7 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Feature: leave](leave.md) | 6 | 19 |
 | [Feature: notifications](notifications.md) | 4 | 12 |
 | [Feature: platform](platform.md) | 16 | 48 |
+| [Feature: policies](policies.md) | 14 | 36 |
 | [Feature: problems](problems.md) | 3 | 6 |
 | [Feature: profile](profile.md) | 4 | 7 |
 | [Feature: promotion](promotion.md) | 2 | 8 |
@@ -40,11 +41,11 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Feature: shell](shell.md) | 15 | 30 |
 | [Feature: teacherLeave](teacherLeave.md) | 3 | 13 |
 | [Feature: teacherPay](teacherPay.md) | 4 | 21 |
-| [Feature: timetable](timetable.md) | 11 | 39 |
+| [Feature: timetable](timetable.md) | 11 | 38 |
 | [Feature: transfers](transfers.md) | 2 | 5 |
 | [Shared components](components.md) | 42 | 159 |
-| [Edge Functions (supabase/functions)](edge-functions.md) | 30 | 117 |
-| [Library, stores, theme and types](lib.md) | 23 | 93 |
-| [Routes (app/ folder, Expo Router)](routes.md) | 109 | 126 |
-| [Services (data access: Supabase, Edge Functions, R2)](services.md) | 42 | 542 |
-| [Database functions](database.md) | 72 migrations | 360 |
+| [Edge Functions (supabase/functions)](edge-functions.md) | 33 | 117 |
+| [Library, stores, theme and types](lib.md) | 24 | 109 |
+| [Routes (app/ folder, Expo Router)](routes.md) | 114 | 131 |
+| [Services (data access: Supabase, Edge Functions, R2)](services.md) | 43 | 573 |
+| [Database functions](database.md) | 77 migrations | 381 |

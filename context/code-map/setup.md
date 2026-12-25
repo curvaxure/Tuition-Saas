@@ -23,6 +23,7 @@
 | SQL function | `copy_year_setup` ([supabase/migrations/20261213000800_rollover.sql:18](../../supabase/migrations/20261213000800_rollover.sql#L18)) | `p_from uuid, p_to uuid, p_branch uuid default null` | [src/services/rolloverApi.ts](../../src/services/rolloverApi.ts) |
 | SQL function | `give_consent` ([supabase/migrations/20261209001100_gates.sql:174](../../supabase/migrations/20261209001100_gates.sql#L174)) | `p_policy_version_id uuid, p_given_by_name text, p_relation text, p_device text` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `my_gate` ([supabase/migrations/20261224120100_billing.sql:193](../../supabase/migrations/20261224120100_billing.sql#L193)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
+| SQL function | `my_teaching` ([supabase/migrations/20261224130500_centre_head_teaching.sql:79](../../supabase/migrations/20261224130500_centre_head_teaching.sql#L79)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `platform_me` ([supabase/migrations/20261224120200_platform_console.sql:118](../../supabase/migrations/20261224120200_platform_console.sql#L118)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `promote_students` ([supabase/migrations/20261215000100_branch_transfers.sql:324](../../supabase/migrations/20261215000100_branch_transfers.sql#L324)) | `p_from_batch uuid, p_to_year uuid, p_moves jsonb` | [src/services/rolloverApi.ts](../../src/services/rolloverApi.ts) |
 | SQL function | `promotion_batches` ([supabase/migrations/20261214002700_class_start_dates.sql:473](../../supabase/migrations/20261214002700_class_start_dates.sql#L473)) | `p_branch uuid, p_year uuid` | [src/services/rolloverApi.ts](../../src/services/rolloverApi.ts) |
@@ -31,6 +32,7 @@
 | SQL function | `set_branch_logo` ([supabase/migrations/20261211000100_files.sql:224](../../supabase/migrations/20261211000100_files.sql#L224)) | `p_branch uuid, p_file uuid` | [src/services/setupApi.ts](../../src/services/setupApi.ts) |
 | SQL function | `set_current_year` ([supabase/migrations/20261210000300_setup_functions.sql:7](../../supabase/migrations/20261210000300_setup_functions.sql#L7)) | `p_year_id uuid` | [src/services/setupApi.ts](../../src/services/setupApi.ts) |
 | SQL function | `set_org_logo` ([supabase/migrations/20261211001000_org_logo.sql:128](../../supabase/migrations/20261211001000_org_logo.sql#L128)) | `p_file uuid` | [src/services/setupApi.ts](../../src/services/setupApi.ts) |
+| SQL function | `staff_levels` ([supabase/migrations/20261224130100_staff_levels.sql:237](../../supabase/migrations/20261224130100_staff_levels.sql#L237)) | `p_user uuid default null` | [src/services/api.ts](../../src/services/api.ts) |
 | table | `academic_years` |  | [src/services/api.ts](../../src/services/api.ts)<br>[src/services/setupApi.ts](../../src/services/setupApi.ts) |
 | table | `admin_permissions` |  | [src/services/api.ts](../../src/services/api.ts) |
 | table | `batch_holidays` |  | [src/services/setupApi.ts](../../src/services/setupApi.ts) |
@@ -446,7 +448,7 @@ The branch a setup page works on: an Admin's own branch; for the SuperAdmin the 
   - [src/features/reports/ReportsScreen.tsx](../../src/features/reports/ReportsScreen.tsx) lines [65](../../src/features/reports/ReportsScreen.tsx#L65)
   - [src/features/setup/SetupScreen.tsx](../../src/features/setup/SetupScreen.tsx) lines [31](../../src/features/setup/SetupScreen.tsx#L31)
   - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [52](../../src/features/teacherPay/TeacherPayScreen.tsx#L52)
-  - [src/features/timetable/StaffTimetableScreen.tsx](../../src/features/timetable/StaffTimetableScreen.tsx) lines [43](../../src/features/timetable/StaffTimetableScreen.tsx#L43)
+  - [src/features/timetable/StaffTimetableScreen.tsx](../../src/features/timetable/StaffTimetableScreen.tsx) lines [45](../../src/features/timetable/StaffTimetableScreen.tsx#L45)
 
 ### src/features/setup/queries.ts
 
@@ -527,9 +529,10 @@ Classes of these branches, or of every visible branch ('all').
 | `branchIds` | `readonly string[] \| "all"` | yes |  |
 
 - **Returns:** `UseQueryResult<setupApi.SubjectRow[], Error>`
-- **Used in** 5 files, 6 places:
-  - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [89](../../src/features/accounts/TeachersScreen.tsx#L89), [242](../../src/features/accounts/TeachersScreen.tsx#L242)
+- **Used in** 6 files, 7 places:
+  - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [91](../../src/features/accounts/TeachersScreen.tsx#L91), [244](../../src/features/accounts/TeachersScreen.tsx#L244)
   - [src/features/exams/ExamsScreen.tsx](../../src/features/exams/ExamsScreen.tsx) lines [277](../../src/features/exams/ExamsScreen.tsx#L277)
+  - [src/features/policies/MyTeachingCard.tsx](../../src/features/policies/MyTeachingCard.tsx) lines [25](../../src/features/policies/MyTeachingCard.tsx#L25)
   - [src/features/setup/SubjectsSection.tsx](../../src/features/setup/SubjectsSection.tsx) lines [43](../../src/features/setup/SubjectsSection.tsx#L43)
   - [src/features/timetable/AssignmentsSection.tsx](../../src/features/timetable/AssignmentsSection.tsx) lines [37](../../src/features/timetable/AssignmentsSection.tsx#L37)
   - [src/features/timetable/LectureEditor.tsx](../../src/features/timetable/LectureEditor.tsx) lines [189](../../src/features/timetable/LectureEditor.tsx#L189)
@@ -550,7 +553,7 @@ Classes of these branches, or of every visible branch ('all').
   - [src/features/setup/BatchesSection.tsx](../../src/features/setup/BatchesSection.tsx) lines [58](../../src/features/setup/BatchesSection.tsx#L58)
   - [src/features/setup/HolidaysSection.tsx](../../src/features/setup/HolidaysSection.tsx) lines [67](../../src/features/setup/HolidaysSection.tsx#L67)
   - [src/features/setup/SubjectsSection.tsx](../../src/features/setup/SubjectsSection.tsx) lines [44](../../src/features/setup/SubjectsSection.tsx#L44)
-  - [src/features/timetable/StaffTimetableScreen.tsx](../../src/features/timetable/StaffTimetableScreen.tsx) lines [45](../../src/features/timetable/StaffTimetableScreen.tsx#L45)
+  - [src/features/timetable/StaffTimetableScreen.tsx](../../src/features/timetable/StaffTimetableScreen.tsx) lines [47](../../src/features/timetable/StaffTimetableScreen.tsx#L47)
   - [src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) lines [146](../../src/features/transfers/TransfersScreen.tsx#L146)
 
 #### `useHolidays` — hook · [line 70](../../src/features/setup/queries.ts#L70)
