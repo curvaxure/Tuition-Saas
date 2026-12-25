@@ -458,3 +458,19 @@ Sent to the lead:
 - README rule met: the Recently deleted row was updated in the same
   commit; the rule is added to agent-guide, ai-workflow-rules,
   CLAUDE.md and AGENTS.md.
+
+### 2026-12-25 20:50 UTC: feat/saas-visual-check signed off (ea1b938)
+
+- **SIGNED OFF** for the merge into main. Checked as main 2f8f8bc + the
+  branch: clean merge; `npm run check` 107 suites / 578 tests, web
+  export (one attendance offline test is flaky under full load; passes
+  alone, same without the branch); local reset + pgTAP 71 files / 1,589
+  PASS (guard test 86 passes with `is_platform_staff`).
+- `20261225190100_platform_staff_requests` keeps the 170700
+  `check_request` body and adds the platform staff branch; the lead
+  applies it to the hosted project.
+- README: visual check note present; the pgTAP count must read 71 after
+  the merge (asked in the same merge).
+- First browser look at canvas vs app: close match. Follow-up, not
+  blocking: phone My pay rows cut the title; the canvas puts the month
+  alone on the first line.
