@@ -474,3 +474,11 @@ Sent to the lead:
 - First browser look at canvas vs app: close match. Follow-up, not
   blocking: phone My pay rows cut the title; the canvas puts the month
   alone on the first line.
+
+### 2026-12-25 20:55 UTC: fix/pay-row-title signed off (7efdd92)
+
+- **SIGNED OFF**. My pay rows: month alone as the title, branch leads
+  the second line (canvas T-Pay); one file; tsc clean; teacherPay Jest
+  4/4. Follow-up from the visual check, built on it rather than redone.
+- Open: `20261225190100_platform_staff_requests` is not on the hosted
+  project yet (main build stopped since 19:52 UTC).
