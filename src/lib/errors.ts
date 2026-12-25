@@ -123,6 +123,16 @@ export type AppErrorCode =
   | 'onboarding_order'
   | 'import_file'
   | 'import_headings'
+  | 'plan_limit'
+  | 'plan_feature'
+  | 'coupon_invalid'
+  | 'payments_not_set_up'
+  | 'support_no_grant'
+  | 'plan_in_use'
+  | 'last_owner'
+  | 'not_on_trial'
+  | 'confirm_text'
+  | 'reason_required'
   | 'unknown';
 
 const MESSAGE_KEYS = {
@@ -247,6 +257,16 @@ const MESSAGE_KEYS = {
   chat_pending: 'errors.chatPending',
   chat_policy_off: 'errors.chatPolicyOff',
   chat_members: 'errors.chatMembers',
+  plan_limit: 'errors.planLimit',
+  plan_feature: 'errors.planFeature',
+  coupon_invalid: 'errors.couponInvalid',
+  payments_not_set_up: 'errors.paymentsNotSetUp',
+  support_no_grant: 'errors.supportNoGrant',
+  plan_in_use: 'errors.planInUse',
+  last_owner: 'errors.lastOwner',
+  not_on_trial: 'errors.notOnTrial',
+  confirm_text: 'errors.confirmText',
+  reason_required: 'errors.reasonRequired',
   unknown: 'errors.somethingWentWrong',
 } as const;
 
@@ -297,6 +317,15 @@ const PG_CODES: Record<string, AppErrorCode> = {
 
 // Hints our triggers and functions raise (timetable, setup).
 const HINTS: Record<string, AppErrorCode> = {
+  // Plans and billing (M2).
+  plan_limit: 'plan_limit',
+  plan_feature: 'plan_feature',
+  coupon_invalid: 'coupon_invalid',
+  support_no_grant: 'support_no_grant',
+  plan_in_use: 'plan_in_use',
+  last_owner: 'last_owner',
+  not_on_trial: 'not_on_trial',
+  confirm: 'confirm_text',
   past_year: 'past_year',
   not_assigned: 'not_assigned',
   subject_not_in_batch: 'subject_not_in_batch',

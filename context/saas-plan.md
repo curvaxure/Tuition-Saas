@@ -128,7 +128,10 @@ Then in parallel (one agent each, own branch, merged into feat/saas-build):
   `20261224140100_m1_onboarding.sql`, `20261224140200_m1_student_import.sql`;
   Edge Functions `signup-start`, `import-students`). Waiting to merge.
 - M2 Plans and billing (Razorpay), plan limits/states, platform console
-  (centres, plans, coupons, revenue, tickets, team, support access log).
+  (centres, plans, coupons, revenue, tickets, team, support access log). BUILT on
+  `feat/saas-billing-console` (2026-12-24): migrations 2026122412xxxx,
+  pgTAP 60-62, `/platform` console, Plan and billing screens. Owns the
+  support data layer (grants, sessions, tickets) used by M5.
 - M3 Parent role, parent/child switch with PIN.
 - M4 Chat. Built on `feat/saas-chat` (spec `context/specs/M4-chat.md`,
   migration `20261224150100_chat.sql`), waiting to be merged.

@@ -20,6 +20,8 @@ the design pass (M6). Hosted project `wyjnxxubeamuoybmcgmf`: see
   `ChatHome`.
 
 Everything below this section is the history
+"Hosted database" in saas-plan.md for what is loaded. M2 (plans, billing, owner console) is ready on `feat/saas-billing-console`
+(spec `M2-plans-billing-console.md`; Razorpay keys still to add). Everything below this section is the history
 of the single-client Tuition-App it was ported from.
 
 - M1 (website, sign up, setup wizard, student import) built 2026-12-24

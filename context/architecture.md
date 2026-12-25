@@ -753,6 +753,34 @@ Spec: `context/specs/M4-chat.md`. Migration `20261224150100_chat.sql`.
   audio uploads; lecture recordings go to YouTube. Max 10 MB, images
   compressed on device first.
 
+## SaaS: plans, billing and platform console (M2)
+
+- `plans` (codes `trial`, `starter`=Solo, `growth`=Institute, `pro`,
+  `enterprise`; limits and feature keys) and `platform_settings` are
+  platform tables: everyone reads plans through functions, only the
+  platform owner writes them (`platform_save_plan`).
+- Centre state comes from the dates (`internal.centre_state`): trial,
+  active, past_due (grace 7 days), cancelled (runs to `cancel_at`),
+  paused, closed. `my_gate()` returns `paused` first, so every gated
+  policy refuses a paused centre; the app sends it to `/paused`.
+- Limits: AFTER triggers on branches and profiles raise `plan_limit`;
+  features: `plan_feature_enabled()` and the app's `RequirePlanFeature`.
+- Billing: Razorpay subscriptions (web only) through `billing-checkout`;
+  `razorpay-webhook` verifies the HMAC signature and records payments
+  idempotently into `invoices` (GST split CGST/SGST or IGST,
+  `INV-YYYY-NNNN`); `invoice-pdf` writes the PDF to R2. Live keys are
+  refused unless `RAZORPAY_ALLOW_LIVE=true`.
+- Hourly cron `billing-tick` writes paused states and logs closed centres
+  due for deletion.
+- Platform console `/platform` for `platform_staff` (owner, support,
+  sales, billing). Cross-centre `platform_*` functions are postgres-owned,
+  listed in `internal.cross_centre_functions`, check the role, and return
+  counts and the owner's contact, never students' or staff names.
+- Support sign-in needs the Centre head's live grant
+  (`support_access_grants`); each visit (`support_sessions`, 15-60
+  minutes, reason required) is audited in the centre's audit log. v1
+  shows a read-only summary, not the owner's login.
+
 ## Invariants
 
 1. Every business table has RLS enabled with explicit policies. A table

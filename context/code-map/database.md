@@ -5,6 +5,7 @@
 326 functions in the public schema.
 354 functions in the public schema.
 324 functions in the public schema.
+360 functions in the public schema.
 
 ## `add_fee_adjustment`
 
@@ -232,6 +233,94 @@ The day a batch starts: its own, else its class's for the year, else the year's.
 - **Returns:** `table (id uuid, object_key text)`
 - **Defined:** [supabase/migrations/20261224150100_chat.sql:1631](../../supabase/migrations/20261224150100_chat.sql#L1631)
 - **Called from:** [supabase/functions/sign-file-url/index.ts:42](../../supabase/functions/sign-file-url/index.ts#L42)
+
+## `billing_centre_of`
+
+The centre a Razorpay subscription belongs to.
+
+- **Arguments:** `p_subscription text`
+- **Returns:** `uuid`
+- **Defined:** [supabase/migrations/20261224120300_billing_backend.sql:95](../../supabase/migrations/20261224120300_billing_backend.sql#L95)
+- **Called from:** [supabase/functions/razorpay-webhook/index.ts:53](../../supabase/functions/razorpay-webhook/index.ts#L53)
+
+## `billing_checkout_context`
+
+What checkout needs about a centre and the plan picked.
+
+- **Arguments:** `p_centre uuid, p_plan text, p_cycle text`
+- **Returns:** `jsonb`
+- **Defined:** [supabase/migrations/20261224120300_billing_backend.sql:6](../../supabase/migrations/20261224120300_billing_backend.sql#L6)
+- **Called from:** [supabase/functions/billing-checkout/index.ts:45](../../supabase/functions/billing-checkout/index.ts#L45)
+
+## `billing_log_event`
+
+Each webhook event once: true the first time its id is seen.
+
+- **Arguments:** `p_event_id text, p_event text, p_centre uuid, p_payload jsonb`
+- **Returns:** `boolean`
+- **Defined:** [supabase/migrations/20261224120300_billing_backend.sql:183](../../supabase/migrations/20261224120300_billing_backend.sql#L183)
+- **Called from:** [supabase/functions/razorpay-webhook/index.ts:62](../../supabase/functions/razorpay-webhook/index.ts#L62)
+
+## `billing_plan_of`
+
+Our plan and period for a Razorpay plan id (after an upgrade the subscription's notes still name the first plan).
+
+- **Arguments:** `p_razorpay_plan text`
+- **Returns:** `table (code text, cycle text)`
+- **Defined:** [supabase/migrations/20261224120300_billing_backend.sql:168](../../supabase/migrations/20261224120300_billing_backend.sql#L168)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `billing_quote`
+
+Whether the centre fits a plan today, and what the change means (Change plan card). kind: same | new | upgrade | downgrade | yearly | custom.
+
+- **Arguments:** `p_plan text, p_cycle text`
+- **Returns:** `jsonb`
+- **Defined:** [supabase/migrations/20261224120100_billing.sql:705](../../supabase/migrations/20261224120100_billing.sql#L705)
+- **Called from:** [src/services/billingApi.ts:182](../../src/services/billingApi.ts#L182), [supabase/functions/billing-checkout/index.ts:78](../../supabase/functions/billing-checkout/index.ts#L78)
+
+## `billing_redeem_coupon`
+
+A coupon used at checkout (once per centre).
+
+- **Arguments:** `p_centre uuid, p_coupon uuid, p_plan text`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120300_billing_backend.sql:148](../../supabase/migrations/20261224120300_billing_backend.sql#L148)
+- **Called from:** [supabase/functions/billing-checkout/index.ts:133](../../supabase/functions/billing-checkout/index.ts#L133)
+
+## `billing_set_cancel`
+
+Cancel at the end of the period (p_cancel_at), or undo it (null).
+
+- **Arguments:** `p_centre uuid, p_cancel_at timestamptz`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120300_billing_backend.sql:75](../../supabase/migrations/20261224120300_billing_backend.sql#L75)
+- **Called from:** [supabase/functions/billing-checkout/index.ts:194](../../supabase/functions/billing-checkout/index.ts#L194), [supabase/functions/billing-checkout/index.ts:222](../../supabase/functions/billing-checkout/index.ts#L222)
+
+## `billing_set_subscription`
+
+A new subscription was made (or changed) for the centre.
+
+- **Arguments:** `p_centre uuid, p_subscription text, p_pending_plan text default null, p_pending_cycle text default null`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120300_billing_backend.sql:48](../../supabase/migrations/20261224120300_billing_backend.sql#L48)
+- **Called from:** [supabase/functions/billing-checkout/index.ts:127](../../supabase/functions/billing-checkout/index.ts#L127), [supabase/functions/billing-checkout/index.ts:151](../../supabase/functions/billing-checkout/index.ts#L151), [supabase/functions/billing-checkout/index.ts:217](../../supabase/functions/billing-checkout/index.ts#L217)
+
+## `billing_subscription_event`
+
+Subscription state changes from the webhook.   activated / resumed: active, period end from Razorpay   pending / halted:    a renewal failed (Razorpay retries); past due   cancelled / completed: plan ends at the period end
+
+- **Arguments:** `p_centre uuid, p_event text, p_period_end timestamptz default null, p_reason text default null`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120300_billing_backend.sql:110](../../supabase/migrations/20261224120300_billing_backend.sql#L110)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `billing_tick`
+
+- **Arguments:** `none`
+- **Returns:** `integer`
+- **Defined:** [supabase/migrations/20261224120100_billing.sql:985](../../supabase/migrations/20261224120100_billing.sql#L985)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `branch_pay_terms`
 
@@ -1118,6 +1207,15 @@ Checks the batch studies the subject and the caller may post there. Returns the 
 - **Defined:** [supabase/migrations/20261213000800_rollover.sql:18](../../supabase/migrations/20261213000800_rollover.sql#L18)
 - **Called from:** [src/services/rolloverApi.ts:26](../../src/services/rolloverApi.ts#L26)
 
+## `coupon_quote`
+
+Whether a coupon applies to a plan for the caller's centre.
+
+- **Arguments:** `p_code text, p_plan text`
+- **Returns:** `jsonb`
+- **Defined:** [supabase/migrations/20261224120100_billing.sql:578](../../supabase/migrations/20261224120100_billing.sql#L578)
+- **Called from:** [supabase/functions/billing-checkout/index.ts:91](../../supabase/functions/billing-checkout/index.ts#L91)
+
 ## `create_account_rows`
 
 9. Account rows for a login that create-account has just made with the    service role. p_details (all optional unless noted):      contact_email, contact_phone              staff      permissions: text[]                       admin      pay_model, rate_paise, subject_ids: uuid[] teacher      batch_id (required), parent_name, parent_phone, parent_email,      student_phone, date_of_birth, address, school_name,      paper_consent: {given_by_name, relation, form_no}   student    Returns {user_id, admission_no}.
@@ -1477,6 +1575,8 @@ Finds an existing parent login by username or phone number, to link a brother or
 - **Defined:** [supabase/migrations/20261224160100_parent_role.sql:637](../../supabase/migrations/20261224160100_parent_role.sql#L637)
 - **Called from:** [src/services/parentApi.ts:325](../../src/services/parentApi.ts#L325)
 
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
 ## `find_teacher`
 
 find_teacher: from 20261210000600_teacher_branches.sql, with the gate guard.
@@ -1542,7 +1642,7 @@ Marks an upload ready with the size R2 reports. Service role only: the Edge Func
 - **Arguments:** `p_policy_version_id uuid, p_given_by_name text, p_relation text, p_device text`
 - **Returns:** `void`
 - **Defined:** [supabase/migrations/20261209001100_gates.sql:174](../../supabase/migrations/20261209001100_gates.sql#L174)
-- **Called from:** [src/services/api.ts:180](../../src/services/api.ts#L180)
+- **Called from:** [src/services/api.ts:214](../../src/services/api.ts#L214)
 
 ## `grade_quiz_attempt`
 
@@ -1570,6 +1670,15 @@ Staff: every student of the batch with their submission (or none), waiting first
 - **Returns:** `table ( student_id uuid, full_name text, admission_no text, submission_id uuid, submitted_at timestamptz, late boolean, note text, marks numeric, reply text, g…`
 - **Defined:** [supabase/migrations/20261211001400_assignments.sql:602](../../supabase/migrations/20261211001400_assignments.sql#L602)
 - **Called from:** [src/services/assignmentsApi.ts:198](../../src/services/assignmentsApi.ts#L198)
+
+## `grant_support_access`
+
+The Centre head grants access for 15 minutes to 24 hours.
+
+- **Arguments:** `p_minutes integer, p_note text default null`
+- **Returns:** `uuid`
+- **Defined:** [supabase/migrations/20261224120100_billing.sql:829](../../supabase/migrations/20261224120100_billing.sql#L829)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `guard_assignment_lectures`
 
@@ -1631,6 +1740,15 @@ Whether a user is in an audience (published posts reach them).
 - **Returns:** `boolean`
 - **Defined:** [supabase/migrations/20261211001500_announcements.sql:80](../../supabase/migrations/20261211001500_announcements.sql#L80)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `invoice_for_pdf`
+
+Everything an invoice PDF shows, for the Centre head of its centre.
+
+- **Arguments:** `p_invoice uuid`
+- **Returns:** `jsonb`
+- **Defined:** [supabase/migrations/20261224120300_billing_backend.sql:201](../../supabase/migrations/20261224120300_billing_backend.sql#L201)
+- **Called from:** [supabase/functions/invoice-pdf/index.ts:17](../../supabase/functions/invoice-pdf/index.ts#L17)
 
 ## `is_backend`
 
@@ -1867,6 +1985,15 @@ Student: the batch of the active enrolment. Teacher: batches of assignments that
 - **Defined:** [supabase/migrations/20261211000300_timetable.sql:477](../../supabase/migrations/20261211000300_timetable.sql#L477)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
+## `my_billing`
+
+Everything the Plan and billing page shows. Centre head only; works while the centre is paused (my_account_role is not gated).
+
+- **Arguments:** `none`
+- **Returns:** `jsonb`
+- **Defined:** [supabase/migrations/20261224120100_billing.sql:616](../../supabase/migrations/20261224120100_billing.sql#L616)
+- **Called from:** [src/services/billingApi.ts:132](../../src/services/billingApi.ts#L132), [supabase/functions/billing-checkout/index.ts:173](../../supabase/functions/billing-checkout/index.ts#L173)
+
 ## `my_branches`
 
 A SuperAdmin (Centre head) acts in every branch of their own centre.
@@ -1891,6 +2018,8 @@ A SuperAdmin (Centre head) acts in every branch of their own centre.
 - **Arguments:** `none`
 - **Returns:** `uuid`
 - **Defined:** [supabase/migrations/20261224000100_tenancy.sql:274](../../supabase/migrations/20261224000100_tenancy.sql#L274)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `my_centre_code`
@@ -1921,6 +2050,16 @@ The caller's children, oldest link first.
 - **Returns:** `table ( student_id uuid, full_name text, admission_no text, relation text, branch_name text, class_name text, batch_name text )`
 - **Defined:** [supabase/migrations/20261224160100_parent_role.sql:202](../../supabase/migrations/20261224160100_parent_role.sql#L202)
 - **Called from:** [src/services/authService.ts:137](../../src/services/authService.ts#L137), [src/services/parentApi.ts:32](../../src/services/parentApi.ts#L32)
+- **Called from:** [supabase/functions/create-account/index.ts:59](../../supabase/functions/create-account/index.ts#L59)
+
+## `my_centre_state`
+
+The caller's centre: its name and state. Ungated (the paused page reads it).
+
+- **Arguments:** `none`
+- **Returns:** `table (centre_id uuid, code text, name text, state text, trial_ends_at timestamptz, cancel_at timestamptz, paused_reason text, data_kept_until timestamptz)`
+- **Defined:** [supabase/migrations/20261224120100_billing.sql:158](../../supabase/migrations/20261224120100_billing.sql#L158)
+- **Called from:** [src/services/billingApi.ts:82](../../src/services/billingApi.ts#L82), [supabase/functions/billing-checkout/index.ts:175](../../supabase/functions/billing-checkout/index.ts#L175)
 
 ## `my_due_work`
 
@@ -1931,12 +2070,12 @@ The caller's children, oldest link first.
 
 ## `my_gate`
 
-Which gate the user must pass next: 'change_password', 'consent' or 'ok'. Null when the account cannot be used at all.
+Everyone in a paused or closed centre stops at the 'paused' gate: every policy that uses my_role() (gated by my_gate_ok()) then refuses.
 
 - **Arguments:** `none`
 - **Returns:** `text`
-- **Defined:** [supabase/migrations/20261209001100_gates.sql:75](../../supabase/migrations/20261209001100_gates.sql#L75)
-- **Called from:** [src/services/api.ts:58](../../src/services/api.ts#L58)
+- **Defined:** [supabase/migrations/20261224120100_billing.sql:193](../../supabase/migrations/20261224120100_billing.sql#L193)
+- **Called from:** [src/services/api.ts:66](../../src/services/api.ts#L66)
 
 ## `my_gate_ok`
 
@@ -1951,6 +2090,15 @@ Which gate the user must pass next: 'change_password', 'consent' or 'ok'. Null w
 - **Returns:** `table ( line_id uuid, period_id uuid, branch_id uuid, branch_name text, month date, status text, pay_model text, rate_paise bigint, lectures integer, minutes i…`
 - **Defined:** [supabase/migrations/20261213000100_teacher_pay.sql:633](../../supabase/migrations/20261213000100_teacher_pay.sql#L633)
 - **Called from:** [src/services/teacherPayApi.ts:202](../../src/services/teacherPayApi.ts#L202)
+
+## `my_plan`
+
+What every signed-in person may know about their plan: the name, state, features and the next bigger plan (for "Upgrade to …").
+
+- **Arguments:** `none`
+- **Returns:** `jsonb`
+- **Defined:** [supabase/migrations/20261224120100_billing.sql:273](../../supabase/migrations/20261224120100_billing.sql#L273)
+- **Called from:** [src/services/billingApi.ts:61](../../src/services/billingApi.ts#L61)
 
 ## `my_platform_role`
 
@@ -2168,6 +2316,234 @@ Payments (and reversals) recorded in a branch from p_from to p_to (at most 366 d
 - **Defined:** [supabase/migrations/20261211000800_fees.sql:929](../../supabase/migrations/20261211000800_fees.sql#L929)
 - **Called from:** [src/services/feesApi.ts:268](../../src/services/feesApi.ts#L268)
 
+## `plan_feature_enabled`
+
+True when the caller's plan includes the feature (every feature during the trial). Used by screens to show the "upgrade to unlock" page.
+
+- **Arguments:** `p_feature text`
+- **Returns:** `boolean`
+- **Defined:** [supabase/migrations/20261224120100_billing.sql:258](../../supabase/migrations/20261224120100_billing.sql#L258)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_add_staff`
+
+Adds a team member after the platform-team Edge Function made their login (service role), or saves their name, role and access.
+
+- **Arguments:** `p_user uuid, p_name text, p_role text`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:958](../../supabase/migrations/20261224120200_platform_console.sql#L958)
+- **Called from:** [supabase/functions/platform-team/index.ts:37](../../supabase/functions/platform-team/index.ts#L37)
+
+## `platform_cancel_delete`
+
+- **Arguments:** `p_id uuid`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:433](../../supabase/migrations/20261224120200_platform_console.sql#L433)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_centre`
+
+- **Arguments:** `p_id uuid`
+- **Returns:** `jsonb`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:231](../../supabase/migrations/20261224120200_platform_console.sql#L231)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_centres`
+
+- **Arguments:** `p_filter text default null, p_q text default null`
+- **Returns:** `table (id uuid, name text, code text, kind text, city text, plan text, plan_name text, students integer, state text, trial_ends_at timestamptz, current_period_…`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:206](../../supabase/migrations/20261224120200_platform_console.sql#L206)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_change_plan`
+
+From today, nothing charged now: the owner pays the difference at the renewal, or the company gives it with a coupon.
+
+- **Arguments:** `p_id uuid, p_plan text, p_cycle text default null`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:344](../../supabase/migrations/20261224120200_platform_console.sql#L344)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_coupons`
+
+- **Arguments:** `none`
+- **Returns:** `table (id uuid, code text, kind text, value integer, plans text[], valid_until date, max_uses integer, uses integer, is_live boolean, razorpay_offer_id text)`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:656](../../supabase/migrations/20261224120200_platform_console.sql#L656)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_delete_coupon`
+
+Nobody new can use it; centres already on it keep their discount.
+
+- **Arguments:** `p_id uuid`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:726](../../supabase/migrations/20261224120200_platform_console.sql#L726)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_delete_plan`
+
+- **Arguments:** `p_code text`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:553](../../supabase/migrations/20261224120200_platform_console.sql#L553)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_end_support`
+
+- **Arguments:** `p_session uuid`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:878](../../supabase/migrations/20261224120200_platform_console.sql#L878)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_extend_trial`
+
+- **Arguments:** `p_id uuid, p_days integer default 7`
+- **Returns:** `timestamptz`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:316](../../supabase/migrations/20261224120200_platform_console.sql#L316)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_me`
+
+- **Arguments:** `none`
+- **Returns:** `jsonb`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:118](../../supabase/migrations/20261224120200_platform_console.sql#L118)
+- **Called from:** [src/services/api.ts:102](../../src/services/api.ts#L102), [supabase/functions/platform-team/index.ts:24](../../supabase/functions/platform-team/index.ts#L24)
+
+## `platform_overview`
+
+- **Arguments:** `none`
+- **Returns:** `jsonb`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:136](../../supabase/migrations/20261224120200_platform_console.sql#L136)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_plans`
+
+- **Arguments:** `none`
+- **Returns:** `table (code text, name text, audience text, sort integer, monthly_price_paise integer, yearly_price_paise integer, student_limit integer, branch_limit integer,…`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:472](../../supabase/migrations/20261224120200_platform_console.sql#L472)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_reply_ticket`
+
+A reply goes to whoever raised the ticket by email and in the app; a private note stays with the company.
+
+- **Arguments:** `p_id uuid, p_body text, p_private boolean default false`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:789](../../supabase/migrations/20261224120200_platform_console.sql#L789)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_retry_payment`
+
+Razorpay retries a failed renewal by itself (3 times over 7 days); this marks that the company asked for another try and reminds the owner.
+
+- **Arguments:** `p_id uuid`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:628](../../supabase/migrations/20261224120200_platform_console.sql#L628)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_revenue`
+
+- **Arguments:** `none`
+- **Returns:** `jsonb`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:576](../../supabase/migrations/20261224120200_platform_console.sql#L576)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_save_coupon`
+
+- **Arguments:** `p_id uuid, p_code text, p_kind text, p_value integer, p_plans text[], p_valid_until date, p_max_uses integer, p_razorpay_offer_id text default null`
+- **Returns:** `uuid`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:675](../../supabase/migrations/20261224120200_platform_console.sql#L675)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_save_note`
+
+- **Arguments:** `p_id uuid, p_body text`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:451](../../supabase/migrations/20261224120200_platform_console.sql#L451)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_save_plan`
+
+Adds a plan (code from the name) or saves one. Owner only.
+
+- **Arguments:** `p_code text, p_name text, p_audience text, p_monthly_price_paise integer, p_yearly_price_paise integer, p_student_limit integer, p_branch_limit integer, p_staff_limit integer, p_storage_gb integer, p_features text[], p_show_on_website boolean, p_razorpay_plan_monthly text default null, p_razorpay_plan_yearly text default null`
+- **Returns:** `text`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:496](../../supabase/migrations/20261224120200_platform_console.sql#L496)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_save_staff`
+
+- **Arguments:** `p_user uuid, p_name text, p_role text, p_active boolean`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:975](../../supabase/migrations/20261224120200_platform_console.sql#L975)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_schedule_delete`
+
+Closes the centre now; its data is deleted after 30 days unless undone. The confirm text is the centre's web address code.
+
+- **Arguments:** `p_id uuid, p_confirm text`
+- **Returns:** `timestamptz`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:413](../../supabase/migrations/20261224120200_platform_console.sql#L413)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_set_coupon_live`
+
+- **Arguments:** `p_id uuid, p_live boolean`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:710](../../supabase/migrations/20261224120200_platform_console.sql#L710)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_set_paused`
+
+- **Arguments:** `p_id uuid, p_paused boolean`
+- **Returns:** `text`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:376](../../supabase/migrations/20261224120200_platform_console.sql#L376)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_set_ticket`
+
+- **Arguments:** `p_id uuid, p_status text, p_priority text default null`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:820](../../supabase/migrations/20261224120200_platform_console.sql#L820)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_start_support`
+
+- **Arguments:** `p_centre uuid, p_reason text, p_minutes integer`
+- **Returns:** `jsonb`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:844](../../supabase/migrations/20261224120200_platform_console.sql#L844)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_support_view`
+
+What support sees inside a live session: the centre's dashboard numbers and setup (no person's name). Refused once the session or grant ends.
+
+- **Arguments:** `p_session uuid`
+- **Returns:** `jsonb`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:893](../../supabase/migrations/20261224120200_platform_console.sql#L893)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_team`
+
+- **Arguments:** `none`
+- **Returns:** `table (user_id uuid, full_name text, email text, role text, is_active boolean, last_sign_in_at timestamptz, created_at timestamptz)`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:939](../../supabase/migrations/20261224120200_platform_console.sql#L939)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_ticket`
+
+- **Arguments:** `p_id uuid`
+- **Returns:** `jsonb`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:764](../../supabase/migrations/20261224120200_platform_console.sql#L764)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `platform_tickets`
+
+- **Arguments:** `p_status text default null`
+- **Returns:** `table (id uuid, subject text, centre_id uuid, centre_name text, status text, priority text, waiting_since timestamptz, created_at timestamptz, updated_at times…`
+- **Defined:** [supabase/migrations/20261224120200_platform_console.sql:745](../../supabase/migrations/20261224120200_platform_console.sql#L745)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
 ## `problem_list`
 
 SuperAdmin list, newest first (p_status null = all).
@@ -2203,6 +2579,15 @@ promotion_candidates: from 20261213000900_promotion_next_class.sql; students wit
 - **Returns:** `table ( student_id uuid, full_name text, admission_no text, outstanding_paise bigint, next_batch_id uuid, same_batch_id uuid )`
 - **Defined:** [supabase/migrations/20261214002700_class_start_dates.sql:405](../../supabase/migrations/20261214002700_class_start_dates.sql#L405)
 - **Called from:** [src/services/rolloverApi.ts:78](../../src/services/rolloverApi.ts#L78)
+
+## `public_plans`
+
+Plans a centre can pick (also the website's pricing page, anon).
+
+- **Arguments:** `none`
+- **Returns:** `table (code text, name text, audience text, sort integer, monthly_price_paise integer, yearly_price_paise integer, student_limit integer, branch_limit integer,…`
+- **Defined:** [supabase/migrations/20261224120100_billing.sql:665](../../supabase/migrations/20261224120100_billing.sql#L665)
+- **Called from:** [src/services/billingApi.ts:156](../../src/services/billingApi.ts#L156)
 
 ## `publish_announcement`
 
@@ -2283,6 +2668,15 @@ The quizzes of a batch and subject, latest closing first. Staff see drafts and c
 - **Defined:** [supabase/migrations/20261213000300_quizzes.sql:536](../../supabase/migrations/20261213000300_quizzes.sql#L536)
 - **Called from:** [src/services/quizzesApi.ts:122](../../src/services/quizzesApi.ts#L122)
 
+## `raise_ticket`
+
+Centre head or office staff ask the company for help.
+
+- **Arguments:** `p_subject text, p_body text`
+- **Returns:** `uuid`
+- **Defined:** [supabase/migrations/20261224120100_billing.sql:937](../../supabase/migrations/20261224120100_billing.sql#L937)
+- **Called from:** [src/services/billingApi.ts:285](../../src/services/billingApi.ts#L285)
+
 ## `receipt_file_only`
 
 receipts: only the file link may be filled in later.
@@ -2300,6 +2694,15 @@ receipts: only the file link may be filled in later.
 - **Returns:** `jsonb`
 - **Defined:** [supabase/migrations/20261211001000_org_logo.sql:160](../../supabase/migrations/20261211001000_org_logo.sql#L160)
 - **Called from:** [supabase/functions/record-payment/index.ts:41](../../supabase/functions/record-payment/index.ts#L41)
+
+## `record_billing_payment`
+
+Makes a paid invoice for a Razorpay payment (webhook, service role). p_total is what Razorpay charged (GST included); the split is worked back. A repeat of the same payment id returns the first invoice.
+
+- **Arguments:** `p_centre uuid, p_payment_id text, p_total_paise integer, p_plan text, p_cycle text, p_period_start date, p_period_end date, p_paid_via text, p_razorpay_invoice text default null`
+- **Returns:** `uuid`
+- **Defined:** [supabase/migrations/20261224120100_billing.sql:424](../../supabase/migrations/20261224120100_billing.sql#L424)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `record_payment`
 
@@ -2416,6 +2819,13 @@ A teacher of the subject or an Academics Admin answers; the student who asked ad
 - **Returns:** `uuid`
 - **Defined:** [supabase/migrations/20261213000600_doubt_forum.sql:323](../../supabase/migrations/20261213000600_doubt_forum.sql#L323)
 - **Called from:** [src/services/doubtsApi.ts:142](../../src/services/doubtsApi.ts#L142)
+
+## `reply_my_ticket`
+
+- **Arguments:** `p_ticket uuid, p_body text`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120100_billing.sql:959](../../supabase/migrations/20261224120100_billing.sql#L959)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `report_attendance`
 
@@ -2631,6 +3041,13 @@ The SuperAdmin marks a report resolved (or open again).
 - **Defined:** [supabase/migrations/20261214000400_reversal_refund_cap.sql:5](../../supabase/migrations/20261214000400_reversal_refund_cap.sql#L5)
 - **Called from:** [supabase/functions/reverse-payment/index.ts:14](../../supabase/functions/reverse-payment/index.ts#L14)
 
+## `revoke_support_access`
+
+- **Arguments:** `p_id uuid`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120100_billing.sql:854](../../supabase/migrations/20261224120100_billing.sql#L854)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
 ## `save_announcement`
 
 save_announcement: from 20261211001500_announcements.sql, with the gate guard.
@@ -2673,6 +3090,14 @@ Step 1: the centre's name, type, city and GSTIN.
 - **Returns:** `void`
 - **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:370](../../supabase/migrations/20261224140100_m1_onboarding.sql#L370)
 - **Called from:** [src/services/onboardingApi.ts:104](../../src/services/onboardingApi.ts#L104)
+## `save_billing_details`
+
+Name, address, state and GSTIN on invoices. Centre head only.
+
+- **Arguments:** `p_name text, p_address text, p_state text, p_gstin text`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224120100_billing.sql:682](../../supabase/migrations/20261224120100_billing.sql#L682)
+- **Called from:** [src/services/billingApi.ts:195](../../src/services/billingApi.ts#L195)
 
 ## `save_class_note`
 
@@ -3123,6 +3548,14 @@ The first free code made from a centre's name: demotuition, demotuition2 ...
 - **Returns:** `text`
 - **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:208](../../supabase/migrations/20261224140100_m1_onboarding.sql#L208)
 - **Called from:** [src/services/signupApi.ts:33](../../src/services/signupApi.ts#L33)
+## `support_access_status`
+
+The current grant (if any) and recent visits, for the Centre head.
+
+- **Arguments:** `none`
+- **Returns:** `jsonb`
+- **Defined:** [supabase/migrations/20261224120100_billing.sql:872](../../supabase/migrations/20261224120100_billing.sql#L872)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `teacher_in_my_branches`
 

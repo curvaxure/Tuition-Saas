@@ -35,7 +35,10 @@ export function AppShell({ section }: { section: RoleSection }) {
   const pathname = usePathname();
   const breakpoint = useBreakpoint();
   const { state } = useSession();
-  const profile = state.status === 'signedIn' ? state.user.profile : null;
+  const signedIn = state.status === 'signedIn' ? state.user.profile : null;
+  // The company's team has its own console shell (/platform).
+  const profile =
+    signedIn && signedIn.role !== 'platform' ? { ...signedIn, role: signedIn.role } : null;
   const staff = section === 'staff';
   const { isPastYear } = useActiveYear();
   const keep = useNavKeep(profile?.role ?? null);
@@ -57,7 +60,7 @@ export function AppShell({ section }: { section: RoleSection }) {
   // Branch and year do not apply to your own profile.
   // Pages about the whole organisation have no branch or year picker.
   const scoped =
-    staff && !['profile', 'transfers', 'consentRequests'].includes(active?.label ?? '');
+    staff && !['profile', 'transfers', 'consentRequests', 'billing'].includes(active?.label ?? '');
 
   return (
     <Tabs style={{ flex: 1, flexDirection: wide ? 'row' : 'column' }}>

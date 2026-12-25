@@ -25,7 +25,8 @@
 | SQL function | `end_series` ([supabase/migrations/20261211000300_timetable.sql:841](../../supabase/migrations/20261211000300_timetable.sql#L841)) | `p_id uuid, p_last_day date default null` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | SQL function | `give_consent` ([supabase/migrations/20261209001100_gates.sql:174](../../supabase/migrations/20261209001100_gates.sql#L174)) | `p_policy_version_id uuid, p_given_by_name text, p_relation text, p_device text` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `lecture_clashes` ([supabase/migrations/20261214000500_clash_checks.sql:9](../../supabase/migrations/20261214000500_clash_checks.sql#L9)) | `p_batch uuid, p_teacher uuid, p_room uuid, p_ranges tstzrange[], p_ignore_series uuid default null, p_ignore_lecture uuid default null` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
-| SQL function | `my_gate` ([supabase/migrations/20261209001100_gates.sql:75](../../supabase/migrations/20261209001100_gates.sql#L75)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
+| SQL function | `my_gate` ([supabase/migrations/20261224120100_billing.sql:193](../../supabase/migrations/20261224120100_billing.sql#L193)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
+| SQL function | `platform_me` ([supabase/migrations/20261224120200_platform_console.sql:118](../../supabase/migrations/20261224120200_platform_console.sql#L118)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `reschedule_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:328](../../supabase/migrations/20261211000400_lecture_changes.sql#L328)) | `p_id uuid, p_starts_at timestamptz, p_ends_at timestamptz, p_room uuid, p_reason text default null` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | SQL function | `restore_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:306](../../supabase/migrations/20261211000400_lecture_changes.sql#L306)) | `p_id uuid` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | SQL function | `save_attendance` ([supabase/migrations/20261214001900_attendance_sheet_audit.sql:5](../../supabase/migrations/20261214001900_attendance_sheet_audit.sql#L5)) | `p_lecture uuid, p_absent uuid[] default '{}', p_late uuid[] default '{}'` | [src/services/attendanceApi.ts](../../src/services/attendanceApi.ts) |
@@ -400,7 +401,7 @@ A day's lectures with counts; refreshed every minute (the Admin board).
 - **Used in** 3 files, 5 places:
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [39](../../src/features/attendance/StaffAttendanceScreen.tsx#L39)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [39](../../src/features/attendance/TeacherTodayScreen.tsx#L39), [40](../../src/features/attendance/TeacherTodayScreen.tsx#L40), [41](../../src/features/attendance/TeacherTodayScreen.tsx#L41)
-  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [453](../../src/features/dashboard/DashboardScreen.tsx#L453)
+  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [455](../../src/features/dashboard/DashboardScreen.tsx#L455)
 
 #### `useStudentAttendance` — hook · [line 85](../../src/features/attendance/queries.ts#L85)
 

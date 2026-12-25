@@ -5,6 +5,7 @@
 101 files · 117 exports
 102 files · 118 exports
 106 files · 123 exports
+109 files · 126 exports
 
 ## Files
 
@@ -16,6 +17,9 @@
 - [app/(auth)/consent.tsx](#appauthconsenttsx) — default
 - [app/(auth)/forgot-password.tsx](#appauthforgot-passwordtsx) — default
 - [app/(auth)/pin-switch.tsx](#appauthpin-switchtsx) — default
+- [app/(auth)/paused/index.tsx](#appauthpausedindextsx) — default
+- [app/(auth)/paused/plans.tsx](#appauthpausedplanstsx) — default
+- [app/(auth)/paused/return.tsx](#appauthpausedreturntsx) — default
 - [app/(auth)/reset-password.tsx](#appauthreset-passwordtsx) — default
 - [app/(auth)/sign-in.tsx](#appauthsign-intsx) — default
 - [app/(auth)/signup.tsx](#appauthsignuptsx) — default
@@ -52,6 +56,17 @@
 - [app/parent/me/pin.tsx](#appparentmepintsx) — default
 - [app/parent/profile.tsx](#appparentprofiletsx) — default
 - [app/parent/progress.tsx](#appparentprogresstsx) — default
+- [app/platform/_layout.tsx](#appplatformlayouttsx) — default, ErrorBoundary
+- [app/platform/coupons.tsx](#appplatformcouponstsx) — default
+- [app/platform/index.tsx](#appplatformindextsx) — default
+- [app/platform/institutes/_layout.tsx](#appplatforminstituteslayouttsx) — unstable_settings, default
+- [app/platform/institutes/[id].tsx](#appplatforminstitutesidtsx) — default
+- [app/platform/institutes/index.tsx](#appplatforminstitutesindextsx) — default
+- [app/platform/plans.tsx](#appplatformplanstsx) — default
+- [app/platform/revenue.tsx](#appplatformrevenuetsx) — default
+- [app/platform/support.tsx](#appplatformsupporttsx) — default
+- [app/platform/team.tsx](#appplatformteamtsx) — default
+- [app/platform/tickets.tsx](#appplatformticketstsx) — default
 - [app/report-problem.tsx](#appreport-problemtsx) — default
 - [app/settings.tsx](#appsettingstsx) — default
 - [app/staff/_layout.tsx](#appstafflayouttsx) — default, ErrorBoundary
@@ -64,6 +79,11 @@
 - [app/staff/chat-reports/[id].tsx](#appstaffchat-reportsidtsx) — default
 - [app/staff/chat-reports/index.tsx](#appstaffchat-reportsindextsx) — default
 - [app/staff/chat.tsx](#appstaffchattsx) — default
+- [app/staff/billing/_layout.tsx](#appstaffbillinglayouttsx) — unstable_settings, default
+- [app/staff/billing/index.tsx](#appstaffbillingindextsx) — default
+- [app/staff/billing/invoice/[id].tsx](#appstaffbillinginvoiceidtsx) — default
+- [app/staff/billing/plans.tsx](#appstaffbillingplanstsx) — default
+- [app/staff/billing/return.tsx](#appstaffbillingreturntsx) — default
 - [app/staff/content/_layout.tsx](#appstaffcontentlayouttsx) — unstable_settings, default
 - [app/staff/content/[batchId]/[subjectId].tsx](#appstaffcontentbatchidsubjectidtsx) — default
 - [app/staff/content/assignment/[id].tsx](#appstaffcontentassignmentidtsx) — default
@@ -809,6 +829,72 @@ Route: `/parent/fees (layout)`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
 ### app/parent/fees/index.tsx
+### app/(auth)/paused/index.tsx
+
+Route: `/paused`
+
+[app/(auth)/paused/index.tsx](../../app/(auth)/paused/index.tsx) · 11 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/auth/RequireGate.tsx](../../src/features/auth/RequireGate.tsx) | `RequireGate` |
+| [src/features/billing/PlanStates.tsx](../../src/features/billing/PlanStates.tsx) | `PausedScreen` |
+
+**Exports**
+
+#### `default` — function · [line 4](../../app/(auth)/paused/index.tsx#L4)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/(auth)/paused/plans.tsx
+
+Route: `/paused/plans`
+
+[app/(auth)/paused/plans.tsx](../../app/(auth)/paused/plans.tsx) · 16 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/auth/RequireGate.tsx](../../src/features/auth/RequireGate.tsx) | `RequireGate` |
+| [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) | `ChangePlanScreen` |
+| [src/features/billing/RequireCentreHead.tsx](../../src/features/billing/RequireCentreHead.tsx) | `RequireCentreHead` |
+
+**Exports**
+
+#### `default` — function · [line 7](../../app/(auth)/paused/plans.tsx#L7)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/(auth)/paused/return.tsx
+
+Route: `/paused/return`
+
+[app/(auth)/paused/return.tsx](../../app/(auth)/paused/return.tsx) · 14 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/auth/RequireGate.tsx](../../src/features/auth/RequireGate.tsx) | `RequireGate` |
+| [src/features/billing/CheckoutReturnScreen.tsx](../../src/features/billing/CheckoutReturnScreen.tsx) | `CheckoutReturnScreen` |
+| [src/features/billing/RequireCentreHead.tsx](../../src/features/billing/RequireCentreHead.tsx) | `RequireCentreHead` |
+
+**Exports**
+
+#### `default` — function · [line 5](../../app/(auth)/paused/return.tsx#L5)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/(auth)/reset-password.tsx
 
 Route: `/parent/fees`
 
@@ -1034,6 +1120,245 @@ Route: `/parent/progress`
 - **Returns:** `JSX.Element`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
+### app/platform/_layout.tsx
+
+Route: `/platform (layout)`
+
+[app/platform/_layout.tsx](../../app/platform/_layout.tsx) · 17 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| `expo-router` | `Redirect` |
+| [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) | `useSession` |
+| [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) | `PlatformShell` |
+| [src/components/RouteErrorBoundary.tsx](../../src/components/RouteErrorBoundary.tsx) (re-export) | `RouteErrorBoundary as ErrorBoundary` |
+
+**Re-exports** (described in the file they come from)
+
+- [src/components/RouteErrorBoundary.tsx](../../src/components/RouteErrorBoundary.tsx): `ErrorBoundary`
+
+**Exports**
+
+#### `default` — function · [line 9](../../app/platform/_layout.tsx#L9)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element \| null`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/platform/coupons.tsx
+
+Route: `/platform/coupons`
+
+[app/platform/coupons.tsx](../../app/platform/coupons.tsx) · 11 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) | `CouponsScreen` |
+| [src/features/platform/RequirePlatformRole.tsx](../../src/features/platform/RequirePlatformRole.tsx) | `RequirePlatformRole` |
+
+**Exports**
+
+#### `default` — function · [line 4](../../app/platform/coupons.tsx#L4)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/platform/index.tsx
+
+Route: `/platform`
+
+[app/platform/index.tsx](../../app/platform/index.tsx) · 6 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/platform/OverviewScreen.tsx](../../src/features/platform/OverviewScreen.tsx) | `OverviewScreen` |
+
+**Exports**
+
+#### `default` — function · [line 3](../../app/platform/index.tsx#L3)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/platform/institutes/_layout.tsx
+
+Route: `/platform/institutes (layout)`
+
+[app/platform/institutes/_layout.tsx](../../app/platform/institutes/_layout.tsx) · 8 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| `expo-router` | `Stack` |
+
+**Exports**
+
+#### `unstable_settings` — constant · [line 3](../../app/platform/institutes/_layout.tsx#L3)
+
+- **Type:** `{ anchor: string; }`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `default` — function · [line 5](../../app/platform/institutes/_layout.tsx#L5)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/platform/institutes/[id].tsx
+
+Route: `/platform/institutes/[id]`
+
+[app/platform/institutes/[id].tsx](../../app/platform/institutes/[id].tsx) · 9 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| `expo-router` | `useLocalSearchParams` |
+| [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) | `InstituteScreen` |
+
+**Exports**
+
+#### `default` — function · [line 5](../../app/platform/institutes/[id].tsx#L5)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/platform/institutes/index.tsx
+
+Route: `/platform/institutes`
+
+[app/platform/institutes/index.tsx](../../app/platform/institutes/index.tsx) · 6 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/platform/InstitutesScreen.tsx](../../src/features/platform/InstitutesScreen.tsx) | `InstitutesScreen` |
+
+**Exports**
+
+#### `default` — function · [line 3](../../app/platform/institutes/index.tsx#L3)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/platform/plans.tsx
+
+Route: `/platform/plans`
+
+[app/platform/plans.tsx](../../app/platform/plans.tsx) · 6 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/platform/PlansScreen.tsx](../../src/features/platform/PlansScreen.tsx) | `PlansScreen` |
+
+**Exports**
+
+#### `default` — function · [line 3](../../app/platform/plans.tsx#L3)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/platform/revenue.tsx
+
+Route: `/platform/revenue`
+
+[app/platform/revenue.tsx](../../app/platform/revenue.tsx) · 11 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/platform/RequirePlatformRole.tsx](../../src/features/platform/RequirePlatformRole.tsx) | `RequirePlatformRole` |
+| [src/features/platform/RevenueScreen.tsx](../../src/features/platform/RevenueScreen.tsx) | `RevenueScreen` |
+
+**Exports**
+
+#### `default` — function · [line 4](../../app/platform/revenue.tsx#L4)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/platform/support.tsx
+
+Route: `/platform/support`
+
+[app/platform/support.tsx](../../app/platform/support.tsx) · 14 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| `expo-router` | `useLocalSearchParams` |
+| [src/features/platform/RequirePlatformRole.tsx](../../src/features/platform/RequirePlatformRole.tsx) | `RequirePlatformRole` |
+| [src/features/platform/SupportScreen.tsx](../../src/features/platform/SupportScreen.tsx) | `SupportScreen` |
+
+**Exports**
+
+#### `default` — function · [line 6](../../app/platform/support.tsx#L6)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/platform/team.tsx
+
+Route: `/platform/team`
+
+[app/platform/team.tsx](../../app/platform/team.tsx) · 11 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/platform/RequirePlatformRole.tsx](../../src/features/platform/RequirePlatformRole.tsx) | `RequirePlatformRole` |
+| [src/features/platform/TeamScreen.tsx](../../src/features/platform/TeamScreen.tsx) | `TeamScreen` |
+
+**Exports**
+
+#### `default` — function · [line 4](../../app/platform/team.tsx#L4)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/platform/tickets.tsx
+
+Route: `/platform/tickets`
+
+[app/platform/tickets.tsx](../../app/platform/tickets.tsx) · 11 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/platform/RequirePlatformRole.tsx](../../src/features/platform/RequirePlatformRole.tsx) | `RequirePlatformRole` |
+| [src/features/platform/TicketsScreen.tsx](../../src/features/platform/TicketsScreen.tsx) | `TicketsScreen` |
+
+**Exports**
+
+#### `default` — function · [line 4](../../app/platform/tickets.tsx#L4)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
 ### app/report-problem.tsx
 
 Route: `/report-problem`
@@ -1213,6 +1538,11 @@ Route: `/staff/audit-log`
 Route: `/staff/chat-reports (layout)`
 
 [app/staff/chat-reports/_layout.tsx](../../app/staff/chat-reports/_layout.tsx) · 10 lines
+### app/staff/billing/_layout.tsx
+
+Route: `/staff/billing (layout)`
+
+[app/staff/billing/_layout.tsx](../../app/staff/billing/_layout.tsx) · 10 lines
 
 **Imports**
 
@@ -1223,11 +1553,13 @@ Route: `/staff/chat-reports (layout)`
 **Exports**
 
 #### `unstable_settings` — constant · [line 5](../../app/staff/chat-reports/_layout.tsx#L5)
+#### `unstable_settings` — constant · [line 5](../../app/staff/billing/_layout.tsx#L5)
 
 - **Type:** `{ anchor: string; }`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
 #### `default` — function · [line 7](../../app/staff/chat-reports/_layout.tsx#L7)
+#### `default` — function · [line 7](../../app/staff/billing/_layout.tsx#L7)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -1238,6 +1570,31 @@ Route: `/staff/chat-reports (layout)`
 Route: `/staff/chat-reports/[id]`
 
 [app/staff/chat-reports/[id].tsx](../../app/staff/chat-reports/[id].tsx) · 9 lines
+### app/staff/billing/index.tsx
+
+Route: `/staff/billing`
+
+[app/staff/billing/index.tsx](../../app/staff/billing/index.tsx) · 6 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/billing/BillingScreen.tsx](../../src/features/billing/BillingScreen.tsx) | `BillingScreen` |
+
+**Exports**
+
+#### `default` — function · [line 3](../../app/staff/billing/index.tsx#L3)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/staff/billing/invoice/[id].tsx
+
+Route: `/staff/billing/invoice/[id]`
+
+[app/staff/billing/invoice/[id].tsx](../../app/staff/billing/invoice/[id].tsx) · 9 lines
 
 **Imports**
 
@@ -1249,6 +1606,11 @@ Route: `/staff/chat-reports/[id]`
 **Exports**
 
 #### `default` — function · [line 5](../../app/staff/chat-reports/[id].tsx#L5)
+| [src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) | `InvoiceScreen` |
+
+**Exports**
+
+#### `default` — function · [line 5](../../app/staff/billing/invoice/[id].tsx#L5)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -1259,6 +1621,11 @@ Route: `/staff/chat-reports/[id]`
 Route: `/staff/chat-reports`
 
 [app/staff/chat-reports/index.tsx](../../app/staff/chat-reports/index.tsx) · 6 lines
+### app/staff/billing/plans.tsx
+
+Route: `/staff/billing/plans`
+
+[app/staff/billing/plans.tsx](../../app/staff/billing/plans.tsx) · 6 lines
 
 **Imports**
 
@@ -1269,6 +1636,11 @@ Route: `/staff/chat-reports`
 **Exports**
 
 #### `default` — function · [line 3](../../app/staff/chat-reports/index.tsx#L3)
+| [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) | `ChangePlanScreen` |
+
+**Exports**
+
+#### `default` — function · [line 3](../../app/staff/billing/plans.tsx#L3)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -1279,6 +1651,11 @@ Route: `/staff/chat-reports`
 Route: `/staff/chat`
 
 [app/staff/chat.tsx](../../app/staff/chat.tsx) · 4 lines
+### app/staff/billing/return.tsx
+
+Route: `/staff/billing/return`
+
+[app/staff/billing/return.tsx](../../app/staff/billing/return.tsx) · 6 lines
 
 **Imports**
 
@@ -1289,6 +1666,15 @@ Route: `/staff/chat`
 **Re-exports** (described in the file they come from)
 
 - [src/features/chat/ChatHome.tsx](../../src/features/chat/ChatHome.tsx): `default`
+| [src/features/billing/CheckoutReturnScreen.tsx](../../src/features/billing/CheckoutReturnScreen.tsx) | `CheckoutReturnScreen` |
+
+**Exports**
+
+#### `default` — function · [line 3](../../app/staff/billing/return.tsx#L3)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
 
 ### app/staff/content/_layout.tsx
 
@@ -1419,17 +1805,18 @@ Route: `/staff/content/quiz/[id]`
 
 Route: `/staff/enquiries`
 
-[app/staff/enquiries.tsx](../../app/staff/enquiries.tsx) · 6 lines
+[app/staff/enquiries.tsx](../../app/staff/enquiries.tsx) · 11 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
+| [src/features/billing/PlanStates.tsx](../../src/features/billing/PlanStates.tsx) | `RequirePlanFeature` |
 | [src/features/enquiries/EnquiriesScreen.tsx](../../src/features/enquiries/EnquiriesScreen.tsx) | `EnquiriesScreen` |
 
 **Exports**
 
-#### `default` — function · [line 3](../../app/staff/enquiries.tsx#L3)
+#### `default` — function · [line 4](../../app/staff/enquiries.tsx#L4)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -1439,17 +1826,18 @@ Route: `/staff/enquiries`
 
 Route: `/staff/exams`
 
-[app/staff/exams.tsx](../../app/staff/exams.tsx) · 6 lines
+[app/staff/exams.tsx](../../app/staff/exams.tsx) · 11 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
+| [src/features/billing/PlanStates.tsx](../../src/features/billing/PlanStates.tsx) | `RequirePlanFeature` |
 | [src/features/exams/ExamsScreen.tsx](../../src/features/exams/ExamsScreen.tsx) | `ExamsScreen` |
 
 **Exports**
 
-#### `default` — function · [line 3](../../app/staff/exams.tsx#L3)
+#### `default` — function · [line 4](../../app/staff/exams.tsx#L4)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -1685,17 +2073,19 @@ Route: `/staff/students/[id]`
 
 Route: `/staff/students/admit`
 
-[app/staff/students/admit.tsx](../../app/staff/students/admit.tsx) · 6 lines
+[app/staff/students/admit.tsx](../../app/staff/students/admit.tsx) · 13 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
+| `expo-router` | `router` |
 | [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) | `AdmitStudentScreen` |
+| [src/features/billing/PlanStates.tsx](../../src/features/billing/PlanStates.tsx) | `RequirePlanRoom` |
 
 **Exports**
 
-#### `default` — function · [line 3](../../app/staff/students/admit.tsx#L3)
+#### `default` — function · [line 6](../../app/staff/students/admit.tsx#L6)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -1885,17 +2275,18 @@ Route: `/staff/super/years`
 
 Route: `/staff/teacher-pay`
 
-[app/staff/teacher-pay.tsx](../../app/staff/teacher-pay.tsx) · 6 lines
+[app/staff/teacher-pay.tsx](../../app/staff/teacher-pay.tsx) · 11 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
+| [src/features/billing/PlanStates.tsx](../../src/features/billing/PlanStates.tsx) | `RequirePlanFeature` |
 | [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) | `TeacherPayScreen` |
 
 **Exports**
 
-#### `default` — function · [line 3](../../app/staff/teacher-pay.tsx#L3)
+#### `default` — function · [line 4](../../app/staff/teacher-pay.tsx#L4)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -2590,17 +2981,18 @@ Route: `/teacher/classes/quiz/[id]`
 
 Route: `/teacher/exams`
 
-[app/teacher/exams.tsx](../../app/teacher/exams.tsx) · 6 lines
+[app/teacher/exams.tsx](../../app/teacher/exams.tsx) · 11 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
+| [src/features/billing/PlanStates.tsx](../../src/features/billing/PlanStates.tsx) | `RequirePlanFeature` |
 | [src/features/exams/ExamsScreen.tsx](../../src/features/exams/ExamsScreen.tsx) | `ExamsScreen` |
 
 **Exports**
 
-#### `default` — function · [line 3](../../app/teacher/exams.tsx#L3)
+#### `default` — function · [line 4](../../app/teacher/exams.tsx#L4)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -2630,17 +3022,18 @@ Route: `/teacher`
 
 Route: `/teacher/leave`
 
-[app/teacher/leave.tsx](../../app/teacher/leave.tsx) · 6 lines
+[app/teacher/leave.tsx](../../app/teacher/leave.tsx) · 11 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
+| [src/features/billing/PlanStates.tsx](../../src/features/billing/PlanStates.tsx) | `RequirePlanFeature` |
 | [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) | `TeacherLeaveScreen` |
 
 **Exports**
 
-#### `default` — function · [line 3](../../app/teacher/leave.tsx#L3)
+#### `default` — function · [line 4](../../app/teacher/leave.tsx#L4)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -2670,17 +3063,18 @@ Route: `/teacher/me`
 
 Route: `/teacher/pay`
 
-[app/teacher/pay.tsx](../../app/teacher/pay.tsx) · 6 lines
+[app/teacher/pay.tsx](../../app/teacher/pay.tsx) · 11 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
+| [src/features/billing/PlanStates.tsx](../../src/features/billing/PlanStates.tsx) | `RequirePlanFeature` |
 | [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) | `MyPayScreen` |
 
 **Exports**
 
-#### `default` — function · [line 3](../../app/teacher/pay.tsx#L3)
+#### `default` — function · [line 4](../../app/teacher/pay.tsx#L4)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`

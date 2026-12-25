@@ -37,6 +37,8 @@ module.exports = {
       // Canvas `.fchip.on`: an ink chip with white text (chat filters).
       // Canvas ink fills: counts on the bell, picked filter chips, bars.
       ink: v('text-primary'),
+      // M2: full usage bar (canvas .bar.warn).
+      warning: v('state-warning'),
     },
     textColor: {
       primary: v('text-primary'),
@@ -68,6 +70,11 @@ module.exports = {
       // Canvas: a focused field takes the ink colour.
       ink: v('text-primary'),
       focus: v('focus-ring'),
+      // M2: tinted cards (canvas .card.ys, .card.danger, .card.subtle) keep
+      // their border the colour of the card.
+      'accent-soft': v('accent-primary-soft'),
+      'error-soft': v('state-error-soft'),
+      subtle: v('bg-subtle'),
       accent: v('accent-primary'),
       accent2: v('accent-secondary'),
       surface: v('bg-surface'),
@@ -125,6 +132,10 @@ module.exports = {
       'site-title': ['18px', '24px'],
       'site-legal-h': ['19px', '26px'],
       'site-panel-lead': ['17px', '26px'],
+      // M2 console and billing (design/canvas/W-P-*, Billing-*): page title
+      // (.wtop h1) 24/30; card titles (.h2) 18/24.
+      'page-title': ['24px', '30px'],
+      'card-title': ['18px', '24px'],
     },
     // Custom fonts need one family per weight on native, so weight utilities are
     // replaced by family names: font-sans / font-medium / font-semibold / font-bold.
@@ -191,6 +202,8 @@ module.exports = {
         tight: '-0.2px',
         // Sign-up code digits (canvas .otp input letter-spacing 10px).
         otp: '10px',
+        // M2 console page title (.wtop h1).
+        page: '-0.3px',
       },
       screens: {
         tablet: '768px',
@@ -214,6 +227,12 @@ module.exports = {
         'site-copy': '640px',
         // Chat (M4): message bubbles (canvas 276 px).
         bubble: '276px',
+        // M2: dialogs (.dlg 440), plan-state pages (.state 520 / 640),
+        // invoice page (.inv 760).
+        dialog: '440px',
+        notice: '520px',
+        'state-page': '640px',
+        invoice: '760px',
       },
       // Component sizes outside the spacing scale: avatars, image previews
       // (Unit 09: a logo thumbnail and a file preview), menus and columns.
@@ -238,19 +257,34 @@ module.exports = {
         photo: '228px',
         // Canvas web detail column (W-P-Home `.md`).
         aside: '380px',
+        // M2 console (W-P-*): side nav 248, side column (.md) 380, ticket
+        // list 340, plan list 300, search 280, switch row 220.
+        'console-nav': '248px',
+        'console-side': '380px',
+        'console-list': '340px',
+        'plan-list': '300px',
+        search: '280px',
+        'switch-row': '220px',
       },
       height: {
         9: '36px',
         13: '52px',
         18: '72px',
         19: '76px',
+        // M2 overview chart (W-P-Dashboard .chart).
+        chart: '180px',
         24: '96px',
         thumb: '96px',
         preview: '160px',
         photo: '152px',
       },
       minWidth: { 36: '144px', 48: '192px' },
-      minHeight: { 24: '96px' },
+      // M2: console nav rows (.snav a) 44.
+      minHeight: { 11: '44px', 24: '96px' },
+      // M2: two cards to a row with a gap (usage bars, plan cards).
+      flexBasis: { pair: '45%' },
+      // M2: wide billing layout, main column twice the side (.md).
+      flex: { 2: '2 2 0%' },
     },
   },
   plugins: [],

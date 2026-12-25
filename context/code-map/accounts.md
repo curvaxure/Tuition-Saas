@@ -26,7 +26,8 @@
 | SQL function | `delete_person` ([supabase/migrations/20261210000400_accounts.sql:508](../../supabase/migrations/20261210000400_accounts.sql#L508)) | `p_user uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `find_teacher` ([supabase/migrations/20261214000100_gate_fail_closed.sql:1101](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L1101)) | `p_username text` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `give_consent` ([supabase/migrations/20261209001100_gates.sql:174](../../supabase/migrations/20261209001100_gates.sql#L174)) | `p_policy_version_id uuid, p_given_by_name text, p_relation text, p_device text` | [src/services/api.ts](../../src/services/api.ts) |
-| SQL function | `my_gate` ([supabase/migrations/20261209001100_gates.sql:75](../../supabase/migrations/20261209001100_gates.sql#L75)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
+| SQL function | `my_gate` ([supabase/migrations/20261224120100_billing.sql:193](../../supabase/migrations/20261224120100_billing.sql#L193)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
+| SQL function | `platform_me` ([supabase/migrations/20261224120200_platform_console.sql:118](../../supabase/migrations/20261224120200_platform_console.sql#L118)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `remove_teacher_branch` ([supabase/migrations/20261214000200_teacher_branch_removal.sql:102](../../supabase/migrations/20261214000200_teacher_branch_removal.sql#L102)) | `p_user uuid, p_branch uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `restore_person` ([supabase/migrations/20261210000400_accounts.sql:525](../../supabase/migrations/20261210000400_accounts.sql#L525)) | `p_user uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `save_holiday` ([supabase/migrations/20261210000300_setup_functions.sql:150](../../supabase/migrations/20261210000300_setup_functions.sql#L150)) | `p_replace_ids uuid[], p_batch_ids uuid[], p_starts_on date, p_ends_on date, p_reason text` | [src/services/setupApi.ts](../../src/services/setupApi.ts) |
@@ -200,7 +201,7 @@ Admit student (ui-context.md "Admin: Admit student"): student and parent, batch,
 - **Parameters:** none
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [app/staff/students/admit.tsx](../../app/staff/students/admit.tsx) lines [4](../../app/staff/students/admit.tsx#L4)
+  - [app/staff/students/admit.tsx](../../app/staff/students/admit.tsx) lines [9](../../app/staff/students/admit.tsx#L9)
 
 ### src/features/accounts/PermissionSwitches.tsx
 
