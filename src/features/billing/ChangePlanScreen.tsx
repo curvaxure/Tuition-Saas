@@ -9,6 +9,7 @@ import { QueryView } from '@/components/editor';
 import { IconButton, Text } from '@/components/ui';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 import type { Cycle } from '@/services/billingApi';
+import { useHasShellHeader, useShellHeader } from '@/features/shell/shellHeader';
 
 import { ChangePlanCard } from './ChangePlanCard';
 import { PeriodSwitch, PlanCard, tooSmall } from './ChangePlanParts';
@@ -31,6 +32,20 @@ export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string })
   const pick = picked ?? fallback;
   const period: Cycle = cycle ?? billing.data?.cycle ?? 'monthly';
   const quote = useQuote(pick, period);
+  // Inside the role shell the top bar carries back, "Change plan" and the
+  // usage line (canvas Billing .top); on the paused pages it is drawn here.
+  const hosted = useHasShellHeader();
+  const usageLine = billing.data
+    ? t(breakpoint === 'phone' ? 'billing.plans.today' : 'billing.plans.todayLong', {
+        students: billing.data.usage.students,
+        branches: billing.data.usage.branches,
+      })
+    : undefined;
+  useShellHeader(
+    hosted
+      ? { title: t('billing.plans.title'), subtitle: usageLine, back: base, hideTabs: true }
+      : null,
+  );
 
   if (!billing.data || !plans.data) {
     return (
@@ -81,19 +96,21 @@ export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string })
   if (phone) {
     return (
       <ScrollView contentContainerClassName="gap-3 px-4 pb-7 pt-2">
-        <View className="flex-row items-center gap-2.5">
-          <IconButton
-            icon={ArrowLeft}
-            accessibilityLabel={t('billing.plans.backToBilling')}
-            onPress={back}
-          />
-          <View className="min-w-0 flex-1">
-            <Text className="font-bold text-title">{t('billing.plans.title')}</Text>
-            <Text variant="small" tone="muted" className="font-medium">
-              {t('billing.plans.today', { students: usage.students, branches: usage.branches })}
-            </Text>
+        {hosted ? null : (
+          <View className="flex-row items-center gap-2.5">
+            <IconButton
+              icon={ArrowLeft}
+              accessibilityLabel={t('billing.plans.backToBilling')}
+              onPress={back}
+            />
+            <View className="min-w-0 flex-1">
+              <Text className="font-bold text-title">{t('billing.plans.title')}</Text>
+              <Text variant="small" tone="muted" className="font-medium">
+                {t('billing.plans.today', { students: usage.students, branches: usage.branches })}
+              </Text>
+            </View>
           </View>
-        </View>
+        )}
         <PeriodSwitch value={period} onChange={setCycle} savePct={savePct} />
         {cards}
         {card}
@@ -104,17 +121,26 @@ export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string })
   return (
     <ScrollView contentContainerClassName="w-full max-w-content self-center gap-5 px-8 pb-10 pt-6">
       <View className="flex-row flex-wrap items-center gap-2.5">
-        <IconButton
-          icon={ArrowLeft}
-          accessibilityLabel={t('billing.plans.backToBilling')}
-          onPress={back}
-        />
-        <View className="min-w-0 flex-1">
-          <Text className="font-bold text-page-title">{t('billing.plans.title')}</Text>
-          <Text variant="small" tone="muted">
-            {t('billing.plans.todayLong', { students: usage.students, branches: usage.branches })}
-          </Text>
-        </View>
+        {hosted ? (
+          <View className="flex-1" />
+        ) : (
+          <>
+            <IconButton
+              icon={ArrowLeft}
+              accessibilityLabel={t('billing.plans.backToBilling')}
+              onPress={back}
+            />
+            <View className="min-w-0 flex-1">
+              <Text className="font-bold text-page-title">{t('billing.plans.title')}</Text>
+              <Text variant="small" tone="muted">
+                {t('billing.plans.todayLong', {
+                  students: usage.students,
+                  branches: usage.branches,
+                })}
+              </Text>
+            </View>
+          </>
+        )}
         <View className="w-72">
           <PeriodSwitch value={period} onChange={setCycle} savePct={savePct} />
         </View>

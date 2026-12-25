@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { ArrowLeft, Eye, EyeOff, FileText, X } from 'lucide-react-native';
+import { Eye, EyeOff, FileText, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -15,6 +15,7 @@ import { toAppError } from '@/lib/errors';
 import { useFeature } from '@/lib/useFeature';
 import type { DoubtDetail, DoubtReply } from '@/services/doubtsApi';
 import { openFile } from '@/services/openFile';
+import { useShellHeader } from '@/features/shell/shellHeader';
 
 import { DoubtComposer, DoubtStatus } from './DoubtsTab';
 import { useDeleteDoubt, useDoubt, useHideDoubt, useHideReply, useReplyDoubt } from './queries';
@@ -42,17 +43,16 @@ export function DoubtScreen({ section }: { section: ContentSection }) {
     else router.replace(home as never);
   };
   const readOnly = section === 'staff' && isPastYear;
+  // Canvas S-Doubt / T-Doubt .top: back, "Doubt", batch and subject.
+  useShellHeader({
+    title: t('doubts.detailTitle'),
+    subtitle: data ? `${data.batchName} · ${data.subjectName}` : undefined,
+    back: true,
+    hideTabs: true,
+  });
 
   return (
     <PageBody>
-      <View className="flex-row">
-        <Button
-          label={data?.subjectName ?? t(`content.home.${section}`)}
-          icon={ArrowLeft}
-          variant="ghost"
-          onPress={goBack}
-        />
-      </View>
       {!enabled ? (
         <EmptyState icon={X} message={t('errors.featureOff')} />
       ) : (
@@ -207,7 +207,7 @@ function Question({
         <View className="min-w-0 flex-1 gap-1">
           <Text variant="small" tone="secondary">
             {[
-              doubt.mine ? t('doubts.youAsked') : doubt.studentName,
+              doubt.mine ? t('doubts.youAsked') : doubt.studentName || t('doubts.aStudent'),
               doubt.batchName,
               formatMoment(doubt.createdAt),
             ].join(' · ')}

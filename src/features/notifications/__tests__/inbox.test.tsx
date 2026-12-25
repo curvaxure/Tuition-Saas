@@ -125,13 +125,13 @@ describe('NotificationsScreen', () => {
     await fireEvent.press(await screen.findByRole('button', { name: /^Title b/ }));
     expect(mockMarkRead).not.toHaveBeenCalled();
     expect(router.push).not.toHaveBeenCalled();
-    expect(screen.queryByRole('button', { name: 'Mark all as read' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Mark all read' })).toBeNull();
   });
 
   it('marks everything read', async () => {
     mockList.mockResolvedValue({ items: [item('a')], nextBefore: null });
     await wrap(<NotificationsScreen />);
-    await fireEvent.press(await screen.findByRole('button', { name: 'Mark all as read' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Mark all read' }));
     await waitFor(() => expect(mockMarkAll).toHaveBeenCalled());
   });
 

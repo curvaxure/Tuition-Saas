@@ -443,7 +443,7 @@ export function FilterChip({
         on ? 'border-ink bg-ink' : 'border-strong bg-surface hover:bg-subtle',
       )}
     >
-      <Text variant="small" className={cn('font-semibold', on ? 'text-on-ink' : 'text-secondary')}>
+      <Text variant="small" tone={on ? 'onInk' : 'secondary'} className="font-semibold">
         {label}
       </Text>
     </Pressable>

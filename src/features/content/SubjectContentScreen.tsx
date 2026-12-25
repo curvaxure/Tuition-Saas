@@ -1,7 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import {
   ArrowLeft,
-  ChevronLeft,
   FileText,
   Info,
   NotebookPen,
@@ -23,7 +22,6 @@ import {
   Button,
   Card,
   EmptyState,
-  Heading,
   Icon,
   IconButton,
   ListItem,
@@ -43,6 +41,7 @@ import { AssignmentsTab } from '@/features/assignments/AssignmentsTab';
 import { DoubtsTab } from '@/features/doubts/DoubtsTab';
 import { QuizzesTab } from '@/features/quizzes/QuizzesTab';
 import { useFeature } from '@/lib/useFeature';
+import { useShellHeader } from '@/features/shell/shellHeader';
 
 import { ClassNoteEditor, NoteEditor, RecordingEditor } from './editors';
 import { byLine } from './parts';
@@ -117,28 +116,22 @@ export function SubjectContentBody({
 
   const staff = section === 'staff';
   const Frame = embedded ? EmbeddedFrame : PageBody;
+  // Canvas A-Subject .top: back, "Batch · Subject", "Content library · office".
+  useShellHeader(
+    staff && !embedded
+      ? {
+          title: subject
+            ? `${subject.batchName} · ${subject.subjectName}`
+            : t('content.home.staff'),
+          subtitle: t('content.office.library'),
+          back: true,
+          hideTabs: true,
+        }
+      : null,
+  );
   return (
     <Frame>
-      {embedded ? null : staff ? (
-        // Canvas A-Subject .top: back, "Batch · Subject", "Content library · office".
-        <View className="flex-row items-center gap-2.5">
-          <IconButton
-            icon={ChevronLeft}
-            size={24}
-            accessibilityLabel={t('content.home.staff')}
-            onPress={goBack}
-            className="-ml-2"
-          />
-          <View className="min-w-0 flex-1">
-            <Heading variant="title" numberOfLines={1}>
-              {subject ? `${subject.batchName} · ${subject.subjectName}` : t('content.home.staff')}
-            </Heading>
-            <Text variant="small" tone="muted" className="font-medium">
-              {t('content.office.library')}
-            </Text>
-          </View>
-        </View>
-      ) : (
+      {embedded || staff ? null : (
         <View className="flex-row">
           <Button
             label={t(`content.home.${section}`)}

@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { ArrowLeft, Check, ChevronRight, Pencil, Send, X } from 'lucide-react-native';
+import { Check, ChevronRight, Pencil, Send, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -27,6 +27,7 @@ import { CONTENT_FOLDER, type ContentSection } from '@/features/content/ContentH
 import { formatDate, istDate } from '@/lib/dates';
 import { toAppError } from '@/lib/errors';
 import { useFeature } from '@/lib/useFeature';
+import { useShellHeader } from '@/features/shell/shellHeader';
 import type {
   AttemptAnswer,
   AttemptRow,
@@ -73,16 +74,15 @@ export function QuizScreen({ section }: { section: ContentSection }) {
     else router.replace(home as never);
   };
 
+  useShellHeader({
+    title: t('quizzes.detailTitle'),
+    subtitle: data?.subjectName,
+    back: true,
+    hideTabs: true,
+  });
+
   return (
     <PageBody>
-      <View className="flex-row">
-        <Button
-          label={data?.subjectName ?? t(`content.home.${section}`)}
-          icon={ArrowLeft}
-          variant="ghost"
-          onPress={goBack}
-        />
-      </View>
       {!enabled ? (
         <EmptyState icon={X} message={t('errors.featureOff')} />
       ) : (

@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Check, ChevronLeft } from 'lucide-react-native';
+import { Check } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -25,6 +25,7 @@ import { cn } from '@/lib/cn';
 import { formatDayShort, formatIstTime, istDate } from '@/lib/dates';
 import type { MarkStatus, SheetRow } from '@/services/attendanceApi';
 import type { Lecture } from '@/services/timetableApi';
+import { useShellHeader } from '@/features/shell/shellHeader';
 
 import { useSaveSheet, useSheet } from './queries';
 import { markStyle } from './status';
@@ -45,15 +46,10 @@ export function StaffSheetScreen({ canEdit = true }: { canEdit?: boolean }) {
   const sheet = useSheet(id);
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/staff/attendance'));
 
+  useShellHeader({ title: t('nav.attendance'), back: '/staff/attendance', hideTabs: true });
+
   return (
     <OfficePage narrow>
-      <Button
-        label={t('attendance.back')}
-        icon={ChevronLeft}
-        variant="ghost"
-        size="sm"
-        onPress={goBack}
-      />
       <QueryView
         pending={lecture.isPending || sheet.isPending}
         error={lecture.isError || sheet.isError}
