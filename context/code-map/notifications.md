@@ -156,8 +156,9 @@ How often the bell checks for new notifications while the app is open.
 | `enabled` | `boolean` | no | default `true` |
 
 - **Returns:** `UseQueryResult<number, Error>`
-- **Used in** 2 files, 2 places:
+- **Used in** 3 files, 3 places:
   - [src/features/notifications/NotificationsScreen.tsx](../../src/features/notifications/NotificationsScreen.tsx) lines [25](../../src/features/notifications/NotificationsScreen.tsx#L25)
+  - [src/features/parent/parts.tsx](../../src/features/parent/parts.tsx) lines [86](../../src/features/parent/parts.tsx#L86)
   - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [54](../../src/features/shell/TopBar.tsx#L54)
 
 #### `useInbox` — hook · [line 24](../../src/features/notifications/queries.ts#L24)

@@ -222,8 +222,10 @@ Own results (studentId null) or, for staff, a student's.
 | `enabled` | `boolean` | no | default `true` |
 
 - **Returns:** `UseQueryResult<api.ExamResult[], Error>`
-- **Used in** 1 file, 1 place:
+- **Used in** 3 files, 4 places:
   - [src/features/exams/MyExamsScreen.tsx](../../src/features/exams/MyExamsScreen.tsx) lines [39](../../src/features/exams/MyExamsScreen.tsx#L39)
+  - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [69](../../src/features/parent/ParentHomeScreen.tsx#L69)
+  - [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) lines [207](../../src/features/parent/ParentProgressScreen.tsx#L207), [310](../../src/features/parent/ParentProgressScreen.tsx#L310)
 
 #### `useReportCards` — hook · [line 59](../../src/features/exams/queries.ts#L59)
 

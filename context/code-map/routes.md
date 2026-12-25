@@ -4,15 +4,18 @@
 
 101 files · 117 exports
 102 files · 118 exports
+106 files · 123 exports
 
 ## Files
 
 - [app/_layout.tsx](#applayouttsx) — default, ErrorBoundary
 - [app/(auth)/_layout.tsx](#appauthlayouttsx) — default, ErrorBoundary
 - [app/(auth)/add-child.tsx](#appauthadd-childtsx) — default
+- [app/(auth)/add-parent.tsx](#appauthadd-parenttsx) — default
 - [app/(auth)/change-password.tsx](#appauthchange-passwordtsx) — default
 - [app/(auth)/consent.tsx](#appauthconsenttsx) — default
 - [app/(auth)/forgot-password.tsx](#appauthforgot-passwordtsx) — default
+- [app/(auth)/pin-switch.tsx](#appauthpin-switchtsx) — default
 - [app/(auth)/reset-password.tsx](#appauthreset-passwordtsx) — default
 - [app/(auth)/sign-in.tsx](#appauthsign-intsx) — default
 - [app/(auth)/signup.tsx](#appauthsignuptsx) — default
@@ -35,6 +38,20 @@
 - [app/index.tsx](#appindextsx) — default
 - [app/notifications.tsx](#appnotificationstsx) — default
 - [app/onboarding.tsx](#apponboardingtsx) — default, ErrorBoundary
+- [app/parent/_layout.tsx](#appparentlayouttsx) — default, ErrorBoundary
+- [app/parent/chats.tsx](#appparentchatstsx) — default
+- [app/parent/fees/_layout.tsx](#appparentfeeslayouttsx) — unstable_settings, default
+- [app/parent/fees/index.tsx](#appparentfeesindextsx) — default
+- [app/parent/fees/receipt/[id].tsx](#appparentfeesreceiptidtsx) — default
+- [app/parent/index.tsx](#appparentindextsx) — default
+- [app/parent/me/_layout.tsx](#appparentmelayouttsx) — unstable_settings, default
+- [app/parent/me/data.tsx](#appparentmedatatsx) — default
+- [app/parent/me/index.tsx](#appparentmeindextsx) — default
+- [app/parent/me/leave-new.tsx](#appparentmeleave-newtsx) — default
+- [app/parent/me/leave.tsx](#appparentmeleavetsx) — default
+- [app/parent/me/pin.tsx](#appparentmepintsx) — default
+- [app/parent/profile.tsx](#appparentprofiletsx) — default
+- [app/parent/progress.tsx](#appparentprogresstsx) — default
 - [app/report-problem.tsx](#appreport-problemtsx) — default
 - [app/settings.tsx](#appsettingstsx) — default
 - [app/staff/_layout.tsx](#appstafflayouttsx) — default, ErrorBoundary
@@ -197,7 +214,7 @@ Route: ` (layout)`
 
 Route: `/add-child`
 
-[app/(auth)/add-child.tsx](../../app/(auth)/add-child.tsx) · 22 lines
+[app/(auth)/add-child.tsx](../../app/(auth)/add-child.tsx) · 25 lines
 
 **Imports**
 
@@ -211,6 +228,29 @@ Route: `/add-child`
 **Exports**
 
 #### `default` — function · [line 9](../../app/(auth)/add-child.tsx#L9)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element \| null`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/(auth)/add-parent.tsx
+
+Route: `/add-parent`
+
+[app/(auth)/add-parent.tsx](../../app/(auth)/add-parent.tsx) · 22 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| `expo-router` | `Redirect` |
+| [src/features/auth/SignInScreen.tsx](../../src/features/auth/SignInScreen.tsx) | `SignInScreen` |
+| [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) | `useSession` |
+| [src/services/authService.ts](../../src/services/authService.ts) | `MAX_PARENTS` |
+
+**Exports**
+
+#### `default` — function · [line 9](../../app/(auth)/add-parent.tsx#L9)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element \| null`
@@ -275,6 +315,26 @@ Route: `/forgot-password`
 **Exports**
 
 #### `default` — function · [line 6](../../app/(auth)/forgot-password.tsx#L6)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/(auth)/pin-switch.tsx
+
+Route: `/pin-switch`
+
+[app/(auth)/pin-switch.tsx](../../app/(auth)/pin-switch.tsx) · 7 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/parent/pin/PinSwitchScreen.tsx](../../src/features/parent/pin/PinSwitchScreen.tsx) | `PinSwitchScreen` |
+
+**Exports**
+
+#### `default` — function · [line 4](../../app/(auth)/pin-switch.tsx#L4)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -670,6 +730,11 @@ Route: `/notifications`
 Route: `/onboarding`
 
 [app/onboarding.tsx](../../app/onboarding.tsx) · 22 lines
+### app/parent/_layout.tsx
+
+Route: `/parent (layout)`
+
+[app/parent/_layout.tsx](../../app/parent/_layout.tsx) · 13 lines
 
 **Imports**
 
@@ -678,6 +743,8 @@ Route: `/onboarding`
 | `expo-router` | `Redirect` |
 | [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) | `useSession` |
 | [src/features/onboarding/OnboardingScreen.tsx](../../src/features/onboarding/OnboardingScreen.tsx) | `OnboardingScreen` |
+| [src/features/auth/RequireSection.tsx](../../src/features/auth/RequireSection.tsx) | `RequireSection` |
+| [src/features/parent/ParentShell.tsx](../../src/features/parent/ParentShell.tsx) | `ParentShell` |
 | [src/components/RouteErrorBoundary.tsx](../../src/components/RouteErrorBoundary.tsx) (re-export) | `RouteErrorBoundary as ErrorBoundary` |
 
 **Re-exports** (described in the file they come from)
@@ -690,6 +757,281 @@ Route: `/onboarding`
 
 - **Parameters:** none
 - **Returns:** `JSX.Element \| null`
+#### `default` — function · [line 6](../../app/parent/_layout.tsx#L6)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/parent/chats.tsx
+
+Route: `/parent/chats`
+
+[app/parent/chats.tsx](../../app/parent/chats.tsx) · 6 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/parent/ParentChatsScreen.tsx](../../src/features/parent/ParentChatsScreen.tsx) | `ParentChatsScreen` |
+
+**Exports**
+
+#### `default` — function · [line 3](../../app/parent/chats.tsx#L3)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/parent/fees/_layout.tsx
+
+Route: `/parent/fees (layout)`
+
+[app/parent/fees/_layout.tsx](../../app/parent/fees/_layout.tsx) · 10 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| `expo-router` | `Stack` |
+
+**Exports**
+
+#### `unstable_settings` — constant · [line 5](../../app/parent/fees/_layout.tsx#L5)
+
+- **Type:** `{ anchor: string; }`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `default` — function · [line 7](../../app/parent/fees/_layout.tsx#L7)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/parent/fees/index.tsx
+
+Route: `/parent/fees`
+
+[app/parent/fees/index.tsx](../../app/parent/fees/index.tsx) · 6 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) | `ParentFeesScreen` |
+
+**Exports**
+
+#### `default` — function · [line 3](../../app/parent/fees/index.tsx#L3)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/parent/fees/receipt/[id].tsx
+
+Route: `/parent/fees/receipt/[id]`
+
+[app/parent/fees/receipt/[id].tsx](../../app/parent/fees/receipt/[id].tsx) · 9 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| `expo-router` | `useLocalSearchParams` |
+| [src/features/parent/ParentReceiptScreen.tsx](../../src/features/parent/ParentReceiptScreen.tsx) | `ParentReceiptScreen` |
+
+**Exports**
+
+#### `default` — function · [line 5](../../app/parent/fees/receipt/[id].tsx#L5)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/parent/index.tsx
+
+Route: `/parent`
+
+[app/parent/index.tsx](../../app/parent/index.tsx) · 6 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) | `ParentHomeScreen` |
+
+**Exports**
+
+#### `default` — function · [line 3](../../app/parent/index.tsx#L3)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/parent/me/_layout.tsx
+
+Route: `/parent/me (layout)`
+
+[app/parent/me/_layout.tsx](../../app/parent/me/_layout.tsx) · 10 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| `expo-router` | `Stack` |
+
+**Exports**
+
+#### `unstable_settings` — constant · [line 5](../../app/parent/me/_layout.tsx#L5)
+
+- **Type:** `{ anchor: string; }`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `default` — function · [line 7](../../app/parent/me/_layout.tsx#L7)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/parent/me/data.tsx
+
+Route: `/parent/me/data`
+
+[app/parent/me/data.tsx](../../app/parent/me/data.tsx) · 6 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/parent/ParentDataScreen.tsx](../../src/features/parent/ParentDataScreen.tsx) | `ParentDataScreen` |
+
+**Exports**
+
+#### `default` — function · [line 3](../../app/parent/me/data.tsx#L3)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/parent/me/index.tsx
+
+Route: `/parent/me`
+
+[app/parent/me/index.tsx](../../app/parent/me/index.tsx) · 6 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/parent/ParentMeScreen.tsx](../../src/features/parent/ParentMeScreen.tsx) | `ParentMeScreen` |
+
+**Exports**
+
+#### `default` — function · [line 3](../../app/parent/me/index.tsx#L3)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/parent/me/leave-new.tsx
+
+Route: `/parent/me/leave-new`
+
+[app/parent/me/leave-new.tsx](../../app/parent/me/leave-new.tsx) · 6 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/parent/ParentLeaveScreens.tsx](../../src/features/parent/ParentLeaveScreens.tsx) | `ParentLeaveNewScreen` |
+
+**Exports**
+
+#### `default` — function · [line 3](../../app/parent/me/leave-new.tsx#L3)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/parent/me/leave.tsx
+
+Route: `/parent/me/leave`
+
+[app/parent/me/leave.tsx](../../app/parent/me/leave.tsx) · 6 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/parent/ParentLeaveScreens.tsx](../../src/features/parent/ParentLeaveScreens.tsx) | `ParentLeaveScreen` |
+
+**Exports**
+
+#### `default` — function · [line 3](../../app/parent/me/leave.tsx#L3)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/parent/me/pin.tsx
+
+Route: `/parent/me/pin`
+
+[app/parent/me/pin.tsx](../../app/parent/me/pin.tsx) · 6 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/parent/pin/PinSetupScreen.tsx](../../src/features/parent/pin/PinSetupScreen.tsx) | `PinSetupScreen` |
+
+**Exports**
+
+#### `default` — function · [line 3](../../app/parent/me/pin.tsx#L3)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/parent/profile.tsx
+
+Route: `/parent/profile`
+
+[app/parent/profile.tsx](../../app/parent/profile.tsx) · 6 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) | `ProfileScreen` |
+
+**Exports**
+
+#### `default` — function · [line 3](../../app/parent/profile.tsx#L3)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### app/parent/progress.tsx
+
+Route: `/parent/progress`
+
+[app/parent/progress.tsx](../../app/parent/progress.tsx) · 6 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) | `ParentProgressScreen` |
+
+**Exports**
+
+#### `default` — function · [line 3](../../app/parent/progress.tsx#L3)
+
+- **Parameters:** none
+- **Returns:** `JSX.Element`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
 ### app/report-problem.tsx

@@ -52,6 +52,11 @@ export type AppErrorCode =
   | 'batch_fee_missing'
   | 'fee_no_batch'
   | 'request_open'
+  | 'already_linked'
+  | 'not_your_child'
+  | 'wrong_pin'
+  | 'pin_locked'
+  | 'pin_required'
   | 'request_handled'
   | 'transfer_no_batch'
   | 'transfer_same_branch'
@@ -171,6 +176,11 @@ const MESSAGE_KEYS = {
   batch_fee_missing: 'errors.batchFeeMissing',
   fee_no_batch: 'errors.feeNoBatch',
   request_open: 'errors.requestOpen',
+  already_linked: 'errors.alreadyLinked',
+  not_your_child: 'errors.notYourChild',
+  wrong_pin: 'errors.wrongPin',
+  pin_locked: 'errors.pinLocked',
+  pin_required: 'errors.pinRequired',
   request_handled: 'errors.requestHandled',
   transfer_no_batch: 'errors.transferNoBatch',
   transfer_same_branch: 'errors.transferSameBranch',
@@ -318,6 +328,9 @@ const HINTS: Record<string, AppErrorCode> = {
   batch_fee_missing: 'batch_fee_missing',
   fee_no_batch: 'fee_no_batch',
   request_open: 'request_open',
+  // Parent role (M3).
+  already_linked: 'already_linked',
+  relation: 'validation',
   request_handled: 'request_handled',
   requested_by: 'validation',
   transfer_no_batch: 'transfer_no_batch',

@@ -4,6 +4,7 @@
 
 326 functions in the public schema.
 354 functions in the public schema.
+324 functions in the public schema.
 
 ## `add_fee_adjustment`
 
@@ -98,6 +99,15 @@ Add or change a subject in several branches, the same way as classes. With p_aca
 - **Returns:** `integer`
 - **Defined:** [supabase/migrations/20261210000300_setup_functions.sql:75](../../supabase/migrations/20261210000300_setup_functions.sql#L75)
 - **Called from:** [src/services/setupApi.ts:286](../../src/services/setupApi.ts#L286)
+
+## `ask_child_data_request`
+
+A parent asks the office for a copy of the data, deletion, or to withdraw consent for a child. The request carries the parent's name.
+
+- **Arguments:** `p_student uuid, p_kind text, p_note text default null`
+- **Returns:** `uuid`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:509](../../supabase/migrations/20261224160100_parent_role.sql#L509)
+- **Called from:** [src/services/parentApi.ts:274](../../src/services/parentApi.ts#L274)
 
 ## `ask_data_request`
 
@@ -839,6 +849,15 @@ Chats with something unread, for the tab badge.
 - **Defined:** [supabase/migrations/20261224150100_chat.sql:582](../../supabase/migrations/20261224150100_chat.sql#L582)
 - **Called from:** [src/services/chatApi.ts:169](../../src/services/chatApi.ts#L169)
 
+## `chat_parent_children`
+
+Replaces chat's stub (same signature): the parent's linked children whose accounts are in use. An internal helper of the chat functions.
+
+- **Arguments:** `p_parent uuid`
+- **Returns:** `uuid[]`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:813](../../supabase/migrations/20261224160100_parent_role.sql#L813)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
 ## `check_admin_permission`
 
 - **Arguments:** `none`
@@ -988,6 +1007,41 @@ The subject's branch, which must be one of the teacher's branches.
 - **Returns:** `table ( id uuid, user_id uuid, first_name text, is_student boolean, title text, body text, data jsonb, tokens text[] )`
 - **Defined:** [supabase/migrations/20261224150100_chat.sql:1720](../../supabase/migrations/20261224150100_chat.sql#L1720)
 - **Called from:** [supabase/functions/dispatch-notifications/index.ts:150](../../supabase/functions/dispatch-notifications/index.ts#L150)
+## `child_leave_preview`
+
+Lectures the child would miss on these days (the leave form's preview).
+
+- **Arguments:** `p_student uuid, p_from date, p_to date`
+- **Returns:** `table (lecture_id uuid, starts_at timestamptz, subject_name text)`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:371](../../supabase/migrations/20261224160100_parent_role.sql#L371)
+- **Called from:** [src/services/parentApi.ts:209](../../src/services/parentApi.ts#L209)
+
+## `child_lectures`
+
+A child's lectures between two days (IST), with the child's mark.
+
+- **Arguments:** `p_student uuid, p_from date, p_to date`
+- **Returns:** `table ( lecture_id uuid, starts_at timestamptz, ends_at timestamptz, subject_name text, teacher_name text, room_name text, is_online boolean, status text, atte…`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:235](../../supabase/migrations/20261224160100_parent_role.sql#L235)
+- **Called from:** [src/services/parentApi.ts:66](../../src/services/parentApi.ts#L66)
+
+## `child_receipt`
+
+One receipt of the parent's child, as the receipt page shows it.
+
+- **Arguments:** `p_receipt uuid`
+- **Returns:** `jsonb`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:317](../../supabase/migrations/20261224160100_parent_role.sql#L317)
+- **Called from:** [src/services/parentApi.ts:150](../../src/services/parentApi.ts#L150)
+
+## `child_updates`
+
+Published announcements that reach this child, newest first.
+
+- **Arguments:** `p_student uuid, p_limit int default 20`
+- **Returns:** `table ( id uuid, title text, body text, published_at timestamptz, author_role text, author_name text )`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:283](../../supabase/migrations/20261224160100_parent_role.sql#L283)
+- **Called from:** [src/services/parentApi.ts:97](../../src/services/parentApi.ts#L97)
 
 ## `claim_outbox`
 
@@ -1098,6 +1152,15 @@ create_fee_plan_in: from 20261214002700_class_start_dates.sql; one plan per bran
 - **Returns:** `uuid`
 - **Defined:** [supabase/migrations/20261215000100_branch_transfers.sql:255](../../supabase/migrations/20261215000100_branch_transfers.sql#L255)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `create_parent_rows`
+
+The rows of a new parent login (called by the create-parent-login Edge Function as the caller, right after it made the login): profile and the link to the student. Accounts switch on the student's branch needed.
+
+- **Arguments:** `p_user_id uuid, p_username text, p_full_name text, p_student uuid, p_relation text, p_phone text default null, p_email text default null`
+- **Returns:** `jsonb`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:682](../../supabase/migrations/20261224160100_parent_role.sql#L682)
+- **Called from:** [supabase/functions/create-parent-login/index.ts:67](../../supabase/functions/create-parent-login/index.ts#L67)
 
 ## `current_user_id`
 
@@ -1403,6 +1466,17 @@ On insert, the first parent that is set (pairs of column:table in the trigger ar
 - **Defined:** [supabase/migrations/20261224000100_tenancy.sql:147](../../supabase/migrations/20261224000100_tenancy.sql#L147)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `find_parents`
+
+Finds an existing parent login by username or phone number, to link a brother or sister to the same parent. Office staff with the Accounts switch and the Centre head only.
+
+- **Arguments:** `p_query text`
+- **Returns:** `table ( parent_id uuid, full_name text, username text, contact_phone text, children text )`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:637](../../supabase/migrations/20261224160100_parent_role.sql#L637)
+- **Called from:** [src/services/parentApi.ts:325](../../src/services/parentApi.ts#L325)
+
 ## `find_teacher`
 
 find_teacher: from 20261210000600_teacher_branches.sql, with the gate guard.
@@ -1567,6 +1641,15 @@ True for work done by the backend: no user JWT (pg_cron, migrations, psql) or th
 - **Defined:** [supabase/migrations/20261224000100_tenancy.sql:76](../../supabase/migrations/20261224000100_tenancy.sql#L76)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
+## `is_parent_of`
+
+True when the caller is a parent linked to this student, and the student's account is still in use.
+
+- **Arguments:** `p_student uuid`
+- **Returns:** `boolean`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:55](../../supabase/migrations/20261224160100_parent_role.sql#L55)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
 ## `is_staff_of`
 
 is_staff_of: from 20261210000100_org_setup.sql; false, never null.
@@ -1714,6 +1797,15 @@ The ledger is append-only.
 - **Defined:** [supabase/migrations/20261214001400_enquiry_link_once.sql:5](../../supabase/migrations/20261214001400_enquiry_link_once.sql#L5)
 - **Called from:** [src/services/enquiriesApi.ts:126](../../src/services/enquiriesApi.ts#L126)
 
+## `link_parent`
+
+Links an existing parent login to another student (a brother or sister).
+
+- **Arguments:** `p_parent uuid, p_student uuid, p_relation text`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:746](../../supabase/migrations/20261224160100_parent_role.sql#L746)
+- **Called from:** [src/services/parentApi.ts:337](../../src/services/parentApi.ts#L337)
+
 ## `log_lecture_change`
 
 The change log trigger (Unit 13) now also notifies, for lectures that had not started.
@@ -1721,6 +1813,15 @@ The change log trigger (Unit 13) now also notifies, for lectures that had not st
 - **Arguments:** `none`
 - **Returns:** `trigger`
 - **Defined:** [supabase/migrations/20261211000400_lecture_changes.sql:189](../../supabase/migrations/20261211000400_lecture_changes.sql#L189)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `login_of`
+
+The login (auth.users) behind a new profile, for create_parent_rows(): app_definer may not read the auth schema.
+
+- **Arguments:** `p_user uuid`
+- **Returns:** `table (email text, created_at timestamptz)`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:731](../../supabase/migrations/20261224160100_parent_role.sql#L731)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `mark_all_read`
@@ -1810,6 +1911,16 @@ Everything the wizard shows, for the Centre head (null for anyone else).
 - **Defined:** [supabase/migrations/20261224140100_m1_onboarding.sql:337](../../supabase/migrations/20261224140100_m1_onboarding.sql#L337)
 - **Called from:** [src/services/onboardingApi.ts:65](../../src/services/onboardingApi.ts#L65)
 - **Called from:** [supabase/functions/create-account/index.ts:59](../../supabase/functions/create-account/index.ts#L59)
+- **Called from:** [supabase/functions/create-account/index.ts:59](../../supabase/functions/create-account/index.ts#L59), [supabase/functions/create-parent-login/index.ts:49](../../supabase/functions/create-parent-login/index.ts#L49)
+
+## `my_children`
+
+The caller's children, oldest link first.
+
+- **Arguments:** `none`
+- **Returns:** `table ( student_id uuid, full_name text, admission_no text, relation text, branch_name text, class_name text, batch_name text )`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:202](../../supabase/migrations/20261224160100_parent_role.sql#L202)
+- **Called from:** [src/services/authService.ts:137](../../src/services/authService.ts#L137), [src/services/parentApi.ts:32](../../src/services/parentApi.ts#L32)
 
 ## `my_due_work`
 
@@ -1896,6 +2007,15 @@ A student's own submission of an assignment, with files in order.
 - **Arguments:** `p_new public.lectures, p_old public.lectures, p_kinds text[], p_reason text`
 - **Returns:** `void`
 - **Defined:** [supabase/migrations/20261211000400_lecture_changes.sql:111](../../supabase/migrations/20261211000400_lecture_changes.sql#L111)
+- **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `notify_parents_of_leave`
+
+When the office decides a leave, every parent of that child is told.
+
+- **Arguments:** `none`
+- **Returns:** `trigger`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:564](../../supabase/migrations/20261224160100_parent_role.sql#L564)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `notify_teacher_admins`
@@ -2394,6 +2514,15 @@ The year a report is for: the one given, or the current one.
 - **Returns:** `uuid`
 - **Defined:** [supabase/migrations/20261213001000_reports.sql:53](../../supabase/migrations/20261213001000_reports.sql#L53)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
+
+## `request_child_leave`
+
+The parent asks for a child's leave. Same rules as the student's own request_leave(): from today, at most 14 days starting within 60 days, no overlap with a waiting or approved request; the office is told.
+
+- **Arguments:** `p_student uuid, p_from date, p_to date, p_reason text`
+- **Returns:** `uuid`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:410](../../supabase/migrations/20261224160100_parent_role.sql#L410)
+- **Called from:** [src/services/parentApi.ts:230](../../src/services/parentApi.ts#L230)
 
 ## `request_leave`
 
@@ -2941,6 +3070,15 @@ student_exam_results: from 20261214001800_teacher_marks_own_subjects.sql, plus w
 - **Defined:** [supabase/migrations/20261213000200_late_fines_refunds.sql:274](../../supabase/migrations/20261213000200_late_fines_refunds.sql#L274)
 - **Called from:** [src/services/feesApi.ts:201](../../src/services/feesApi.ts#L201)
 
+## `student_parents`
+
+Parents linked to a student, for the student's profile page.
+
+- **Arguments:** `p_student uuid`
+- **Returns:** `table ( parent_id uuid, full_name text, username text, contact_phone text, contact_email text, relation text, is_active boolean, must_change_password boolean, …`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:596](../../supabase/migrations/20261224160100_parent_role.sql#L596)
+- **Called from:** [src/services/parentApi.ts:300](../../src/services/parentApi.ts#L300)
+
 ## `submit_assignment`
 
 submit_assignment and undo_turn_in: from 20261214002200_undo_turn_in.sql, refused after the close date.
@@ -3115,6 +3253,15 @@ turn_in_due_drafts (20261214002800_answer_draft_cleanup.sql), for one assignment
 - **Defined:** [supabase/migrations/20261214002800_answer_draft_cleanup.sql:399](../../supabase/migrations/20261214002800_answer_draft_cleanup.sql#L399)
 - **Called from:** [src/services/assignmentsApi.ts:273](../../src/services/assignmentsApi.ts#L273)
 
+## `unlink_parent`
+
+Removes a link. A parent left with no children cannot sign in until a child is linked again.
+
+- **Arguments:** `p_parent uuid, p_student uuid`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:781](../../supabase/migrations/20261224160100_parent_role.sql#L781)
+- **Called from:** [src/services/parentApi.ts:346](../../src/services/parentApi.ts#L346)
+
 ## `update_person_details`
 
 - **Arguments:** `p_user uuid, p_full_name text, p_contact_email text default null, p_contact_phone text default null`
@@ -3139,6 +3286,7 @@ Which of these usernames are already used at the caller's centre (lower case). S
 - **Returns:** `text[]`
 - **Defined:** [supabase/migrations/20261224140200_m1_student_import.sql:6](../../supabase/migrations/20261224140200_m1_student_import.sql#L6)
 - **Called from:** [supabase/functions/import-students/index.ts:128](../../supabase/functions/import-students/index.ts#L128)
+- **Called from:** [src/services/accountsApi.ts:103](../../src/services/accountsApi.ts#L103), [supabase/functions/change-username/index.ts:32](../../supabase/functions/change-username/index.ts#L32), [supabase/functions/create-account/index.ts:54](../../supabase/functions/create-account/index.ts#L54), [supabase/functions/create-parent-login/index.ts:45](../../supabase/functions/create-parent-login/index.ts#L45)
 
 ## `waive_fine`
 
@@ -3146,6 +3294,15 @@ Which of these usernames are already used at the caller's centre (lower case). S
 - **Returns:** `uuid`
 - **Defined:** [supabase/migrations/20261213000200_late_fines_refunds.sql:153](../../supabase/migrations/20261213000200_late_fines_refunds.sql#L153)
 - **Called from:** [src/services/feesApi.ts:551](../../src/services/feesApi.ts#L551)
+
+## `withdraw_child_leave`
+
+The parent takes back a child's request that is still waiting.
+
+- **Arguments:** `p_id uuid`
+- **Returns:** `void`
+- **Defined:** [supabase/migrations/20261224160100_parent_role.sql:483](../../supabase/migrations/20261224160100_parent_role.sql#L483)
+- **Called from:** [src/services/parentApi.ts:241](../../src/services/parentApi.ts#L241)
 
 ## `withdraw_leave`
 

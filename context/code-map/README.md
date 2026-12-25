@@ -30,6 +30,7 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Feature: leave](leave.md) | 6 | 19 |
 | [Feature: notifications](notifications.md) | 4 | 12 |
 | [Feature: onboarding](onboarding.md) | 12 | 26 |
+| [Feature: parent](parent.md) | 23 | 69 |
 | [Feature: problems](problems.md) | 3 | 6 |
 | [Feature: profile](profile.md) | 4 | 7 |
 | [Feature: promotion](promotion.md) | 2 | 8 |
@@ -57,3 +58,9 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Routes (app/ folder, Expo Router)](routes.md) | 102 | 118 |
 | [Services (data access: Supabase, Edge Functions, R2)](services.md) | 43 | 516 |
 | [Database functions](database.md) | 70 migrations | 354 |
+| [Shared components](components.md) | 41 | 159 |
+| [Edge Functions (supabase/functions)](edge-functions.md) | 26 | 94 |
+| [Library, stores, theme and types](lib.md) | 25 | 96 |
+| [Routes (app/ folder, Expo Router)](routes.md) | 106 | 123 |
+| [Services (data access: Supabase, Edge Functions, R2)](services.md) | 42 | 513 |
+| [Database functions](database.md) | 70 migrations | 324 |

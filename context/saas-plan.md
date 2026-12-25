@@ -132,6 +132,9 @@ Then in parallel (one agent each, own branch, merged into feat/saas-build):
 - M3 Parent role, parent/child switch with PIN.
 - M4 Chat. Built on `feat/saas-chat` (spec `context/specs/M4-chat.md`,
   migration `20261224150100_chat.sql`), waiting to be merged.
+- M3 Parent role, parent/child switch with PIN. BUILT on
+  `feat/saas-parent`, waiting for merge (spec `M3-parent.md`).
+- M4 Chat.
 - M5 Centre policies (12), office staff presets grid, support access
   grant, close centre / export / delete account.
 - M6 Pixel match of student, teacher, staff screens to the canvas.

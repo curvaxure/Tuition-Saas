@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { LogOut, UserPlus, UserRound } from 'lucide-react-native';
+import { LockKeyhole, LogOut, UserPlus, UserRound } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable } from 'react-native';
@@ -10,7 +10,7 @@ import { useSession } from '@/features/auth/SessionProvider';
 import { useMyDetails } from '@/features/profile/queries';
 import { toAppError } from '@/lib/errors';
 import { firstName } from '@/lib/names';
-import { MAX_CHILDREN } from '@/services/authService';
+import { MAX_CHILDREN, MAX_PARENTS } from '@/services/authService';
 
 /**
  * Students' account button (ui-context.md "Student: Switch child"). With
@@ -29,13 +29,23 @@ export function AccountSwitcher({ extraItems }: { extraItems: readonly MenuItem[
   const me = state.user.profile;
   const name = firstName(me.fullName);
   const siblings = otherAccounts.length > 0;
+  // M3: a parent's login on this phone opens behind their PIN.
+  const children = otherAccounts.filter((a) => a.role === 'student');
+  const parents = otherAccounts.filter((a) => a.role === 'parent');
   const showError = (error: unknown) => toast.show(t(toAppError(error).messageKey), 'error');
 
   const items: MenuItem[] = [
     ...(siblings
       ? [
           { key: me.id, label: me.fullName, icon: UserRound, selected: true, onPress: () => {} },
-          ...otherAccounts.map((account) => ({
+          ...parents.map((account) => ({
+            key: account.userId,
+            label: t('parent.pin.parentRow', { name: account.fullName }),
+            icon: LockKeyhole,
+            selected: false,
+            onPress: () => router.push({ pathname: '/pin-switch', params: { to: account.userId } }),
+          })),
+          ...children.map((account) => ({
             key: account.userId,
             label: account.fullName,
             icon: UserRound,
@@ -51,13 +61,23 @@ export function AccountSwitcher({ extraItems }: { extraItems: readonly MenuItem[
           })),
         ]
       : []),
-    ...(otherAccounts.length + 1 < MAX_CHILDREN
+    ...(children.length + 1 < MAX_CHILDREN
       ? [
           {
             key: 'add',
             label: t('accounts.addChild'),
             icon: UserPlus,
             onPress: () => router.push('/add-child'),
+          },
+        ]
+      : []),
+    ...(parents.length < MAX_PARENTS
+      ? [
+          {
+            key: 'add-parent',
+            label: t('parent.addParent.menu'),
+            icon: UserPlus,
+            onPress: () => router.push('/add-parent'),
           },
         ]
       : []),

@@ -264,8 +264,9 @@ True when the range is one the database would accept (for the preview).
 | `to` | `string` | yes |  |
 
 - **Returns:** `boolean`
-- **Used in** 2 files, 2 places:
+- **Used in** 3 files, 3 places:
   - [src/features/leave/NewLeaveScreen.tsx](../../src/features/leave/NewLeaveScreen.tsx) lines [33](../../src/features/leave/NewLeaveScreen.tsx#L33)
+  - [src/features/parent/ParentLeaveScreens.tsx](../../src/features/parent/ParentLeaveScreens.tsx) lines [203](../../src/features/parent/ParentLeaveScreens.tsx#L203)
   - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [83](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L83)
 
 ### src/features/leave/StaffLeaveScreen.tsx

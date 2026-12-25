@@ -636,6 +636,25 @@ Spec: `context/specs/M4-chat.md`. Migration `20261224150100_chat.sql`.
   and by pg_cron every minute. Already-read or muted rows are skipped.
 - Files: area `chat`, no branch, key `chat/{id}.{ext}`; `files_select`
   lets the uploader and members of the message's chat see it.
+### Parent role (SaaS M3)
+
+- Parent logins are optional; the student login stays main. The office
+  (Centre head, or admin with Accounts for the student's branch) creates
+  one from the student's profile (`create-parent-login` Edge Function)
+  or links an existing parent to a sibling. `parent_links` (parent,
+  student, relation) is the only link; every parent read goes through
+  `is_parent_of(student)` or functions that check it, and the restrictive
+  centre policy still applies. Spec: `context/specs/M3-parent.md`.
+- A parent reads what their child sees (attendance, published results,
+  fees and receipts, lectures, updates) but not content, students rows or
+  other people. They may ask for and withdraw a child's leave and send a
+  data request; they never pay in the app.
+- Shared phone: the device vault keeps at most one parent beside the
+  saved children. Child to parent needs the parent's 4-digit PIN, kept on
+  the device as a salted SHA-256 (2,000 rounds), five wrong tries remove
+  the parent's saved login. Parent to child needs no PIN.
+- Chat (M4) reads a parent's children through the internal
+  `chat_parent_children(parent)`.
 
 ## Notifications
 

@@ -9,7 +9,17 @@ centre sign up and sign in, design tokens; specs `S02-tenancy.md`,
 parallel threads on their own branches (see saas-plan.md); the lead
 thread merges them, applies migrations to the hosted project and does
 the design pass (M6). Hosted project `wyjnxxubeamuoybmcgmf`: see
-"Hosted database" in saas-plan.md for what is loaded. Everything below this section is the history
+"Hosted database" in saas-plan.md for what is loaded.
+
+- M3 Parent role (`feat/saas-parent`, spec `M3-parent.md`): built
+  2026-12-24 and waiting for merge. Migration
+  `20261224160100_parent_role.sql`, pgTAP `80_parent_role` (46), Edge
+  Function `create-parent-login`, parent screens on phone and web
+  (`app/parent/*`), office "Parent logins" card on the student profile,
+  parent/child switch with a hashed 4-digit PIN. Chat tab waits for M4's
+  `ChatHome`.
+
+Everything below this section is the history
 of the single-client Tuition-App it was ported from.
 
 - M1 (website, sign up, setup wizard, student import) built 2026-12-24

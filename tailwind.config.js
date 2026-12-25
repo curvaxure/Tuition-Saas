@@ -35,6 +35,7 @@ module.exports = {
       // Dark filled (shared name, contracts-ui-tokens.md): canvas .btn.ink,
       // .fchip.on, website dark band and sign-up side panel.
       // Canvas `.fchip.on`: an ink chip with white text (chat filters).
+      // Canvas ink fills: counts on the bell, picked filter chips, bars.
       ink: v('text-primary'),
     },
     textColor: {
@@ -42,6 +43,8 @@ module.exports = {
       secondary: v('text-secondary'),
       muted: v('text-muted'),
       'on-accent': v('text-on-accent'),
+      // Text on an ink fill (canvas `.fchip.on`, the bell's count).
+      'on-ink': v('bg-base'),
       accent: v('accent-primary-text'),
       accent2: v('accent-secondary-text'),
       'on-accent2': v('text-on-secondary'),
@@ -76,6 +79,16 @@ module.exports = {
     fontSize: {
       // Canvas type scale (design/canvas/shared.css): .display 28/34, auth
       // and onboarding headlines 26/32, section titles 17/22.
+      // Canvas stat tiles (parent Home): 34/38 extra bold.
+      stat: ['34px', '38px'],
+      // Canvas parent page title ("Hi, Meera", P-Home) and receipt amount
+      // (P-Receipt): 24/30.
+      'stat-sm': ['24px', '30px'],
+      // Shared set (contracts-ui-tokens.md): canvas row titles, chips, small
+      // buttons 14/18.
+      label: ['14px', '18px'],
+      // Canvas .dot count badge: 11/18 bold.
+      badge: ['11px', '18px'],
       hero: ['26px', '32px'],
       display: ['28px', '34px'],
       title: ['20px', '26px'],
@@ -208,6 +221,7 @@ module.exports = {
       // A size not listed here silently does nothing.
       width: {
         9: '36px',
+        18: '72px',
         24: '96px',
         28: '112px',
         36: '144px',
@@ -223,6 +237,8 @@ module.exports = {
         // Chat (M4): the chat list beside an open chat; a photo in a bubble.
         'chat-list': '360px',
         photo: '228px',
+        // Canvas web detail column (W-P-Home `.md`).
+        aside: '380px',
       },
       height: {
         9: '36px',

@@ -8,6 +8,7 @@ import { Linking, View } from 'react-native';
 
 import { EditorCard, PageBody, QueryView } from '@/components/editor';
 import { StudentFeesCard } from '@/features/fees/StudentFeesCard';
+import { ParentLoginsCard } from '@/features/parent/ParentLoginsCard';
 import { FormDateField, FormTextField, useSaveError } from '@/components/formFields';
 import { PersonAvatar } from '@/components/files/PersonAvatar';
 import { Button, Card, EmptyState, Heading, Text, useToast } from '@/components/ui';
@@ -58,6 +59,13 @@ export function StudentProfileScreen({ id }: { id: string }) {
               ) : (
                 <Details student={student.data} />
               )}
+              <ParentLoginsCard
+                studentId={student.data.id}
+                parentName={student.data.parentName}
+                parentPhone={student.data.parentPhone}
+                parentEmail={student.data.parentEmail}
+                canManage={rights.manage}
+              />
               <StudentFeesCard studentId={student.data.id} fullName={student.data.fullName} />
               {rights.manage ? <Actions student={student.data} /> : null}
             </View>

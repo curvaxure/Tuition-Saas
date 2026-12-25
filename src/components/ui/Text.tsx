@@ -50,6 +50,28 @@ const toneClass: Record<TextTone, string> = {
   warning: 'text-warning',
 };
 
+const WEIGHT = /(^|\s)font-(sans|medium|semibold|bold|extrabold)(?=\s|$)/;
+const SIZE = /(^|\s)text-(stat|hero|display|title|heading|body|small|caption)(?=\s|$)/;
+const COLOUR =
+  /(^|\s)text-(primary|secondary|muted|on-accent|accent|on-accent2|accent2|accent3|info|error|success|warning|on-ink)(?=\s|$)/;
+
+/** The tone's colour class, unless `className` sets a text colour itself. */
+export function toneClasses(tone: TextTone, className?: string): string {
+  return className && COLOUR.test(className) ? '' : toneClass[tone];
+}
+
+/**
+ * The variant's classes, minus its weight or size when `className` sets its
+ * own. NativeWind orders utilities alphabetically, so a variant's
+ * `font-sans` would otherwise beat a `font-bold` passed in (found in M3).
+ */
+export function variantClasses(variant: TextVariant, className?: string): string {
+  let classes = variantClass[variant];
+  if (className && WEIGHT.test(className)) classes = classes.replace(WEIGHT, '');
+  if (className && SIZE.test(className)) classes = classes.replace(SIZE, '');
+  return classes.trim();
+}
+
 export interface TextProps extends RNTextProps {
   variant?: TextVariant;
   tone?: TextTone;
@@ -71,7 +93,12 @@ export function Text({
 }: TextProps) {
   return (
     <RNText
-      className={cn(variantClass[variant], toneClass[tone], mono && 'font-mono', className)}
+      className={cn(
+        variantClasses(variant, className),
+        toneClass[tone],
+        mono && 'font-mono',
+        className,
+      )}
       style={[numeric ? { fontVariant: ['tabular-nums'] } : null, style]}
       // Phones set to large text still grow it, but not past what the layouts hold.
       maxFontSizeMultiplier={1.2}

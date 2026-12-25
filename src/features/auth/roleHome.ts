@@ -1,6 +1,6 @@
 import type { Gate, Role } from '@/services/api';
 
-export type RoleSection = 'student' | 'teacher' | 'staff';
+export type RoleSection = 'student' | 'teacher' | 'staff' | 'parent';
 
 /** URL folder for each role (ui-context.md route map). Admins and the SuperAdmin share /staff. */
 export function sectionFor(role: Role): RoleSection {
@@ -9,6 +9,8 @@ export function sectionFor(role: Role): RoleSection {
       return 'student';
     case 'teacher':
       return 'teacher';
+    case 'parent':
+      return 'parent';
     case 'admin':
     case 'super_admin':
       return 'staff';

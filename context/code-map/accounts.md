@@ -120,6 +120,8 @@
 - **Used in** 3 files, 3 places:
   - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [86](../../src/features/accounts/StudentProfileScreen.tsx#L86)
   - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [138](../../src/features/accounts/StudentsScreen.tsx#L138)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [94](../../src/features/accounts/StudentProfileScreen.tsx#L94)
+  - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [119](../../src/features/accounts/StudentsScreen.tsx#L119)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [223](../../src/features/accounts/TeachersScreen.tsx#L223)
 
 #### `PersonStatusFilter` — type · [line 43](../../src/features/accounts/AdminsScreen.tsx#L43)
@@ -277,7 +279,7 @@ Account actions on a person (ui-context.md "Student profile" menu, same on staff
 - **Returns:** `JSX.Element`
 - **Used in** 3 files, 3 places:
   - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [331](../../src/features/accounts/AdminsScreen.tsx#L331)
-  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [267](../../src/features/accounts/StudentProfileScreen.tsx#L267)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [275](../../src/features/accounts/StudentProfileScreen.tsx#L275)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [548](../../src/features/accounts/TeachersScreen.tsx#L548)
 
 ### src/features/accounts/PersonInfoFields.tsx
@@ -369,7 +371,7 @@ Date of birth and address of a staff member.
 
 - **Returns:** `UseQueryResult<accountsApi.StudentAccount \| null, Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [31](../../src/features/accounts/StudentProfileScreen.tsx#L31)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [32](../../src/features/accounts/StudentProfileScreen.tsx#L32)
 
 #### `useBatchHeadcounts` — hook · [line 44](../../src/features/accounts/queries.ts#L44)
 
@@ -389,7 +391,7 @@ Active students per batch, for the admission batch step.
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, { id: string; fullName: string; details: accountsApi.StudentDetails; }, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [222](../../src/features/accounts/StudentProfileScreen.tsx#L222)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [230](../../src/features/accounts/StudentProfileScreen.tsx#L230)
 
 #### `useCanManage` — hook · [line 62](../../src/features/accounts/queries.ts#L62)
 
@@ -402,7 +404,7 @@ Whether the caller may delete (or edit) this person; undefined while loading.
 
 - **Returns:** `boolean \| undefined`
 - **Used in** 2 files, 2 places:
-  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [264](../../src/features/accounts/StudentProfileScreen.tsx#L264)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [272](../../src/features/accounts/StudentProfileScreen.tsx#L272)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [455](../../src/features/accounts/TeachersScreen.tsx#L455)
 
 #### `useUsernameAvailable` — hook · [line 71](../../src/features/accounts/queries.ts#L71)
@@ -513,6 +515,8 @@ What the signed-in staff member may do on the accounts screens. manage: add and 
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [75](../../src/features/accounts/AdmitStudentScreen.tsx#L75)
   - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [32](../../src/features/accounts/StudentProfileScreen.tsx#L32)
   - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [48](../../src/features/accounts/StudentsScreen.tsx#L48)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [33](../../src/features/accounts/StudentProfileScreen.tsx#L33)
+  - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [39](../../src/features/accounts/StudentsScreen.tsx#L39)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [85](../../src/features/accounts/TeachersScreen.tsx#L85)
   - [src/features/enquiries/EnquiriesScreen.tsx](../../src/features/enquiries/EnquiriesScreen.tsx) lines [191](../../src/features/enquiries/EnquiriesScreen.tsx#L191)
   - [src/features/studentImport/ImportStudentsScreen.tsx](../../src/features/studentImport/ImportStudentsScreen.tsx) lines [18](../../src/features/studentImport/ImportStudentsScreen.tsx#L18)
@@ -544,7 +548,8 @@ Same rule as the database (architecture.md "Auth and Access Model").
 #### `usernameSchema` — constant · [line 13](../../src/features/accounts/schema.ts#L13)
 
 - **Type:** `z.ZodString`
-- **Used in:** nowhere else (local, tests only, or used by the framework).
+- **Used in** 1 file, 1 place:
+  - [src/features/parent/schema.ts](../../src/features/parent/schema.ts) lines [18](../../src/features/parent/schema.ts#L18)
 
 #### `personDetailsSchema` — constant · [line 28](../../src/features/accounts/schema.ts#L28)
 
@@ -702,7 +707,7 @@ Student and parent details: the profile's edit form and admission step 1.
 
 - **Type:** `z.ZodObject<{ fullName: z.ZodString; dateOfBirth: z.ZodString; schoolName: z.ZodString; studentPhone: z.ZodString; address: z.ZodString; parentName: z.ZodStrin…`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [225](../../src/features/accounts/StudentProfileScreen.tsx#L225)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [233](../../src/features/accounts/StudentProfileScreen.tsx#L233)
 
 #### `StudentForm` — type · [line 104](../../src/features/accounts/schema.ts#L104)
 
@@ -719,7 +724,7 @@ Student and parent details: the profile's edit form and admission step 1.
 
 - **Used in** 2 files, 4 places:
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [369](../../src/features/accounts/AdmitStudentScreen.tsx#L369)
-  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [166](../../src/features/accounts/StudentProfileScreen.tsx#L166), [194](../../src/features/accounts/StudentProfileScreen.tsx#L194), [224](../../src/features/accounts/StudentProfileScreen.tsx#L224)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [174](../../src/features/accounts/StudentProfileScreen.tsx#L174), [202](../../src/features/accounts/StudentProfileScreen.tsx#L202), [232](../../src/features/accounts/StudentProfileScreen.tsx#L232)
 
 #### `RELATIONS` — constant · [line 106](../../src/features/accounts/schema.ts#L106)
 
@@ -770,7 +775,7 @@ Fields checked before leaving each step.
 
 ### src/features/accounts/StudentProfileScreen.tsx
 
-[src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) · 271 lines
+[src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) · 279 lines
 
 **Imports**
 
@@ -785,6 +790,7 @@ Fields checked before leaving each step.
 | `react-native` | `Linking`, `View` |
 | [src/components/editor.tsx](../../src/components/editor.tsx) | `EditorCard`, `PageBody`, `QueryView` |
 | [src/features/fees/StudentFeesCard.tsx](../../src/features/fees/StudentFeesCard.tsx) | `StudentFeesCard` |
+| [src/features/parent/ParentLoginsCard.tsx](../../src/features/parent/ParentLoginsCard.tsx) | `ParentLoginsCard` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `FormDateField`, `FormTextField`, `useSaveError` |
 | [src/components/files/PersonAvatar.tsx](../../src/components/files/PersonAvatar.tsx) | `PersonAvatar` |
 | [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `EmptyState`, `Heading`, `Text`, `useToast` |
@@ -799,7 +805,7 @@ Fields checked before leaving each step.
 
 **Exports**
 
-#### `StudentProfileScreen` — component · [line 29](../../src/features/accounts/StudentProfileScreen.tsx#L29)
+#### `StudentProfileScreen` — component · [line 30](../../src/features/accounts/StudentProfileScreen.tsx#L30)
 
 Student profile (ui-context.md "Student profile"): PersonHeader, the student and parent details with Edit, the fee card (Fees switch) and the account actions.
 
@@ -811,7 +817,7 @@ Student profile (ui-context.md "Student profile"): PersonHeader, the student and
 - **Used in** 1 file, 1 place:
   - [app/staff/students/[id].tsx](../../app/staff/students/[id].tsx) lines [7](../../app/staff/students/[id].tsx#L7)
 
-#### `StudentFields` — component · [line 163](../../src/features/accounts/StudentProfileScreen.tsx#L163)
+#### `StudentFields` — component · [line 171](../../src/features/accounts/StudentProfileScreen.tsx#L171)
 
 Name and details fields, shared with admission step 1.
 
@@ -823,7 +829,7 @@ Name and details fields, shared with admission step 1.
 - **Used in** 1 file, 1 place:
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [374](../../src/features/accounts/AdmitStudentScreen.tsx#L374)
 
-#### `ParentFields` — component · [line 191](../../src/features/accounts/StudentProfileScreen.tsx#L191)
+#### `ParentFields` — component · [line 199](../../src/features/accounts/StudentProfileScreen.tsx#L199)
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
@@ -998,11 +1004,12 @@ A new or reset temporary password, shown once (owner, 2026-12-10). The app never
 | `actions` | `ReactNode` | no | Buttons shown instead of Done, e.g. "View profile". |
 
 - **Returns:** `JSX.Element`
-- **Used in** 4 files, 4 places:
+- **Used in** 5 files, 5 places:
   - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [121](../../src/features/accounts/AdminsScreen.tsx#L121)
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [261](../../src/features/accounts/AdmitStudentScreen.tsx#L261)
   - [src/features/accounts/PersonActions.tsx](../../src/features/accounts/PersonActions.tsx) lines [137](../../src/features/accounts/PersonActions.tsx#L137)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [160](../../src/features/accounts/TeachersScreen.tsx#L160)
+  - [src/features/parent/ParentLoginsCard.tsx](../../src/features/parent/ParentLoginsCard.tsx) lines [67](../../src/features/parent/ParentLoginsCard.tsx#L67)
 
 ### src/features/accounts/UsernameField.tsx
 
@@ -1032,9 +1039,10 @@ Username typed by the Admin, checked as they type (ui-context.md): the hint says
 | `current` | `string \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 4 files, 4 places:
+- **Used in** 5 files, 5 places:
   - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [248](../../src/features/accounts/AdminsScreen.tsx#L248)
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [373](../../src/features/accounts/AdmitStudentScreen.tsx#L373)
   - [src/features/accounts/PersonActions.tsx](../../src/features/accounts/PersonActions.tsx) lines [171](../../src/features/accounts/PersonActions.tsx#L171)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [429](../../src/features/accounts/TeachersScreen.tsx#L429)
+  - [src/features/parent/ParentLoginsCard.tsx](../../src/features/parent/ParentLoginsCard.tsx) lines [289](../../src/features/parent/ParentLoginsCard.tsx#L289)
 

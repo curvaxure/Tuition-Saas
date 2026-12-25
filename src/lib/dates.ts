@@ -171,6 +171,18 @@ export function formatDayShort(value: string): string {
   return WEEKDAY_DAY.format(fromIsoDate(value));
 }
 
+const WEEKDAY_DAY_LONG = new Intl.DateTimeFormat('en-IN', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  timeZone: 'UTC',
+});
+
+/** "Monday, 14 December" */
+export function formatDayLong(value: string): string {
+  return WEEKDAY_DAY_LONG.format(fromIsoDate(value));
+}
+
 /** "Monday" for 1 ... "Sunday" for 7. */
 export function weekdayName(weekday: number): string {
   return WEEKDAY_LONG.format(fromIsoDate(addDays('2026-12-14', weekday - 1)));
