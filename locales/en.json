@@ -1011,7 +1011,16 @@
       "notMarked": "Not marked",
       "searchHint": "Subject, batch, teacher or room",
       "show": "Show",
-      "stillToMark": "Still to mark"
+      "stillToMark": "Still to mark",
+      "allDay": "All ({{count}})",
+      "live": "Live now ({{count}})",
+      "earlier": "Earlier today ({{count}})",
+      "later": "Later today ({{count}})",
+      "runningNow": "Running now",
+      "laterToday": "Later today",
+      "finishedToday": "Finished today",
+      "present": "Present",
+      "lectures": "Lectures"
     }
   },
   "myAttendance": {
