@@ -41,6 +41,8 @@ module.exports = {
       line: v('border-default'),
       // M2: full usage bar (canvas .bar.warn).
       warning: v('state-warning'),
+      // Canvas A-TeacherPerf "Homework graded" bar fill (#6B3FD1).
+      accent3: v('accent-tertiary-text'),
     },
     textColor: {
       primary: v('text-primary'),

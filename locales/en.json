@@ -2441,7 +2441,17 @@
       "carried_paise": "Carried to next year",
       "on_leave": "On leave"
     },
-    "partial": "These figures cover only the first {{max}} rows. Download the Excel file for the whole period."
+    "partial": "These figures cover only the first {{max}} rows. Download the Excel file for the whole period.",
+    "teachers": {
+      "average": "Class average",
+      "homework": "Homework done",
+      "onTime": "Marked on time",
+      "privacy": "Only office staff and the Centre head see this. Teachers see their own pay, not this page.",
+      "teacher": "Teacher",
+      "lecturesHead": "Lectures",
+      "lectures_one": "{{count}} lecture",
+      "lectures_other": "{{count}} lectures"
+    }
   },
   "profile": {
     "title": "My profile",

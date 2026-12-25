@@ -17,10 +17,13 @@ import {
   SCREEN_ROWS,
   type ReportName,
   type ReportParams,
+  type ReportRows,
 } from '@/services/reportsApi';
+import { useBreakpoint } from '@/lib/useBreakpoint';
 import { useScope } from '@/stores/scope';
 
 import { useExportReport, useReport, useReportRights } from './queries';
+import { TeacherPerformance } from './TeacherPerformance';
 import {
   cellText,
   isNumeric,
@@ -57,6 +60,7 @@ export function ReportsScreen() {
   const yearId = useScope((scope) => scope.yearId);
   const years = useAcademicYears();
   const toast = useToast();
+  const wide = useBreakpoint() !== 'phone';
 
   const choices = REPORTS.filter((name) => rights.money || !MONEY_REPORTS.includes(name));
   const [picked, setPicked] = useState<ReportName | null>(null);
@@ -159,9 +163,16 @@ export function ReportsScreen() {
           {(rows.data?.length ?? 0) >= SCREEN_ROWS ? (
             <Banner tone="warning" message={t('reports.partial', { max: SCREEN_ROWS })} />
           ) : null}
-          <Figures figures={figures} />
+          {report === 'teacher_performance' ? null : <Figures figures={figures} />}
           {data.length === 0 ? (
             <EmptyState icon={BarChart3} message={t('reports.empty')} />
+          ) : report === 'teacher_performance' ? (
+            <TeacherPerformance
+              rows={data as ReportRows['teacher_performance']}
+              wide={wide}
+              title={subtitle}
+              allBranches={allBranches}
+            />
           ) : (
             <Table rows={data} columns={columns} />
           )}
