@@ -183,7 +183,7 @@ clients/                identity of the store app (name, bundle ids, icons, defa
 supabase/
   migrations/           every schema change, in order
   functions/            Edge Functions; shared code in _shared/
-  tests/database/       pgTAP tests (70 files)
+  tests/database/       pgTAP tests (71 files)
   seed.sql, seed-demo.sql   local seed and demo centre
 design/canvas/          copies of the design canvas boards the screens are matched to
 context/                product, architecture, UI, standards, workflow, plan, specs, code map, review log
