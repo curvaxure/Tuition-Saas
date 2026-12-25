@@ -269,13 +269,13 @@ One menu entry: a bottom-bar tab on phones, a side-nav row on wide screens.
 
 ### src/features/shell/navConfig.ts
 
-[src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) · 503 lines
+[src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) · 512 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
-| `lucide-react-native` | `ArrowUpRight`, `BadgePercent`, `Globe`, `Headset`, `KeyRound`, `LineChart`, `MessageCircleQuestion`, `MessagesSquare`, `Power`, `SlidersHorizontal`, `UsersRound`, `PhoneCall`, `BarChart3`, `BookOpen`, `ChartLine`, `Building2`, `CalendarCheck`, `CalendarDays`, `CalendarOff`, `ClipboardCheck`, `CreditCard`, `FileCheck2`, `FolderOpen`, `GraduationCap`, `History`, `House`, `IndianRupee`, `LayoutDashboard`, `LifeBuoy`, `Layers`, `Megaphone`, `Menu as MenuIcon`, `MessageSquareWarning`, `Repeat`, `Settings2`, `ShieldCheck`, `User`, `UserRound`, `Users`, `Wallet`, `LucideIcon` |
+| `lucide-react-native` | `ArrowUpRight`, `BadgePercent`, `Globe`, `Headset`, `KeyRound`, `LineChart`, `MessageCircleQuestion`, `MessagesSquare`, `Power`, `SlidersHorizontal`, `UsersRound`, `PhoneCall`, `BarChart3`, `BookOpen`, `ChartLine`, `CircleHelp`, `ClipboardList`, `Building2`, `CalendarCheck`, `CalendarDays`, `CalendarOff`, `ClipboardCheck`, `CreditCard`, `FileCheck2`, `FolderOpen`, `GraduationCap`, `History`, `House`, `IndianRupee`, `LayoutDashboard`, `LifeBuoy`, `ListChecks`, `Layers`, `Megaphone`, `Menu as MenuIcon`, `MessageSquareWarning`, `Repeat`, `Settings2`, `ShieldCheck`, `User`, `UserRound`, `Users`, `Wallet`, `LucideIcon` |
 | `../../../clients/types` (types) | `FeatureName` |
 | [src/components/ui/index.ts](../../src/components/ui/index.ts) (types) | `IconTileTone` |
 | [src/features/auth/roleHome.ts](../../src/features/auth/roleHome.ts) (types) | `RoleSection` |
@@ -284,12 +284,12 @@ One menu entry: a bottom-bar tab on phones, a side-nav row on wide screens.
 
 **Exports**
 
-#### `NavLabel` — type · [line 58](../../src/features/shell/navConfig.ts#L58)
+#### `NavLabel` — type · [line 61](../../src/features/shell/navConfig.ts#L61)
 
 - **Type:** `NavLabel`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `NavItem` — interface · [line 112](../../src/features/shell/navConfig.ts#L112)
+#### `NavItem` — interface · [line 118](../../src/features/shell/navConfig.ts#L118)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -313,14 +313,14 @@ One menu entry: a bottom-bar tab on phones, a side-nav row on wide screens.
   - [src/features/shell/OverflowList.tsx](../../src/features/shell/OverflowList.tsx) lines [9](../../src/features/shell/OverflowList.tsx#L9), [12](../../src/features/shell/OverflowList.tsx#L12), [35](../../src/features/shell/OverflowList.tsx#L35)
   - [src/features/shell/SideNav.tsx](../../src/features/shell/SideNav.tsx) lines [42](../../src/features/shell/SideNav.tsx#L42)
 
-#### `NavGroup` — type · [line 277](../../src/features/shell/navConfig.ts#L277)
+#### `NavGroup` — type · [line 286](../../src/features/shell/navConfig.ts#L286)
 
 Side-nav group headings (canvas .side .grp), shown on tablet and desktop.
 
 - **Type:** `NavGroup`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `NavSection` — interface · [line 354](../../src/features/shell/navConfig.ts#L354)
+#### `NavSection` — interface · [line 363](../../src/features/shell/navConfig.ts#L363)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -330,7 +330,7 @@ Side-nav group headings (canvas .side .grp), shown on tablet and desktop.
 - **Used in** 1 file, 1 place:
   - [src/features/shell/SideNav.tsx](../../src/features/shell/SideNav.tsx) lines [41](../../src/features/shell/SideNav.tsx#L41)
 
-#### `sideNavSections` — function · [line 360](../../src/features/shell/navConfig.ts#L360)
+#### `sideNavSections` — function · [line 369](../../src/features/shell/navConfig.ts#L369)
 
 The side nav's sections for this person: groups in canvas order, empty ones left out.
 
@@ -344,12 +344,12 @@ The side nav's sections for this person: groups in canvas order, empty ones left
   - [src/features/parent/ParentShell.tsx](../../src/features/parent/ParentShell.tsx) lines [38](../../src/features/parent/ParentShell.tsx#L38)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [75](../../src/features/shell/AppShell.tsx#L75)
 
-#### `PLATFORM` — constant · [line 381](../../src/features/shell/navConfig.ts#L381)
+#### `PLATFORM` — constant · [line 390](../../src/features/shell/navConfig.ts#L390)
 
 - **Type:** `NavItem[]`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `platformItemsFor` — function · [line 418](../../src/features/shell/navConfig.ts#L418)
+#### `platformItemsFor` — function · [line 427](../../src/features/shell/navConfig.ts#L427)
 
 Console items a company role may open (owner: all; team: owner only).
 
@@ -361,7 +361,7 @@ Console items a company role may open (owner: all; team: owner only).
 - **Used in** 1 file, 1 place:
   - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [80](../../src/features/platform/PlatformShell.tsx#L80)
 
-#### `PLATFORM_WEBSITE_ICON` — function · [line 425](../../src/features/shell/navConfig.ts#L425)
+#### `PLATFORM_WEBSITE_ICON` — function · [line 434](../../src/features/shell/navConfig.ts#L434)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -371,7 +371,7 @@ Console items a company role may open (owner: all; team: owner only).
 - **Used in** 1 file, 1 place:
   - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [160](../../src/features/platform/PlatformShell.tsx#L160)
 
-#### `MORE_ITEM` — constant · [line 428](../../src/features/shell/navConfig.ts#L428)
+#### `MORE_ITEM` — constant · [line 437](../../src/features/shell/navConfig.ts#L437)
 
 Staff phones get a "More" tab listing the items that are not tabs.
 
@@ -380,7 +380,7 @@ Staff phones get a "More" tab listing the items that are not tabs.
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [52](../../src/features/shell/AppShell.tsx#L52)
   - [src/features/shell/BottomTabBar.tsx](../../src/features/shell/BottomTabBar.tsx) lines [30](../../src/features/shell/BottomTabBar.tsx#L30)
 
-#### `PROFILE_ITEMS` — constant · [line 431](../../src/features/shell/navConfig.ts#L431)
+#### `PROFILE_ITEMS` — constant · [line 440](../../src/features/shell/navConfig.ts#L440)
 
 My profile: a page of every section, opened from the avatar menu and Me, not a menu item.
 
@@ -389,7 +389,7 @@ My profile: a page of every section, opened from the avatar menu and Me, not a m
   - [src/features/parent/ParentShell.tsx](../../src/features/parent/ParentShell.tsx) lines [28](../../src/features/parent/ParentShell.tsx#L28)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [52](../../src/features/shell/AppShell.tsx#L52)
 
-#### `SECTION_ROUTES` — constant · [line 440](../../src/features/shell/navConfig.ts#L440)
+#### `SECTION_ROUTES` — constant · [line 449](../../src/features/shell/navConfig.ts#L449)
 
 Every route a section's navigator knows about (filtered menus come from navItemsFor).
 
@@ -398,7 +398,7 @@ Every route a section's navigator knows about (filtered menus come from navItems
   - [src/features/parent/ParentShell.tsx](../../src/features/parent/ParentShell.tsx) lines [34](../../src/features/parent/ParentShell.tsx#L34)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [55](../../src/features/shell/AppShell.tsx#L55), [71](../../src/features/shell/AppShell.tsx#L71)
 
-#### `navItemsFor` — function · [line 452](../../src/features/shell/navConfig.ts#L452)
+#### `navItemsFor` — function · [line 461](../../src/features/shell/navConfig.ts#L461)
 
 The menu items this person may see, in menu order. `keep` names items shown even though their feature is off (Leave requests while some wait).
 
@@ -414,7 +414,7 @@ The menu items this person may see, in menu order. `keep` names items shown even
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [51](../../src/features/shell/AppShell.tsx#L51)
   - [src/features/shell/MoreScreen.tsx](../../src/features/shell/MoreScreen.tsx) lines [44](../../src/features/shell/MoreScreen.tsx#L44), [78](../../src/features/shell/MoreScreen.tsx#L78)
 
-#### `phoneTabsFor` — function · [line 483](../../src/features/shell/navConfig.ts#L483)
+#### `phoneTabsFor` — function · [line 492](../../src/features/shell/navConfig.ts#L492)
 
 Items for the phone bottom bar, in canvas order, plus "More" for staff.
 
@@ -428,7 +428,7 @@ Items for the phone bottom bar, in canvas order, plus "More" for staff.
   - [src/features/parent/ParentShell.tsx](../../src/features/parent/ParentShell.tsx) lines [42](../../src/features/parent/ParentShell.tsx#L42)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [108](../../src/features/shell/AppShell.tsx#L108)
 
-#### `overflowItems` — function · [line 493](../../src/features/shell/navConfig.ts#L493)
+#### `overflowItems` — function · [line 502](../../src/features/shell/navConfig.ts#L502)
 
 Items reached through More (staff phones) or Me (teacher phones).
 
@@ -441,7 +441,7 @@ Items reached through More (staff phones) or Me (teacher phones).
 - **Used in** 1 file, 2 places:
   - [src/features/shell/MoreScreen.tsx](../../src/features/shell/MoreScreen.tsx) lines [44](../../src/features/shell/MoreScreen.tsx#L44), [78](../../src/features/shell/MoreScreen.tsx#L78)
 
-#### `activeItem` — function · [line 498](../../src/features/shell/navConfig.ts#L498)
+#### `activeItem` — function · [line 507](../../src/features/shell/navConfig.ts#L507)
 
 The item whose page is showing, by longest matching href.
 
@@ -523,8 +523,9 @@ The More page grid (canvas A-More): two columns of cards, each a coloured icon t
 | `enabled` | `boolean` | no | default `true` |
 
 - **Returns:** `UseQueryResult<Branch[], Error>`
-- **Used in** 6 files, 7 places:
+- **Used in** 7 files, 8 places:
   - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [78](../../src/features/accounts/AdminsScreen.tsx#L78), [198](../../src/features/accounts/AdminsScreen.tsx#L198)
+  - [src/features/content/TeacherClassesScreen.tsx](../../src/features/content/TeacherClassesScreen.tsx) lines [34](../../src/features/content/TeacherClassesScreen.tsx#L34)
   - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [265](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L265)
   - [src/features/policies/MyTeachingCard.tsx](../../src/features/policies/MyTeachingCard.tsx) lines [26](../../src/features/policies/MyTeachingCard.tsx#L26)
   - [src/features/setup/parts.tsx](../../src/features/setup/parts.tsx) lines [12](../../src/features/setup/parts.tsx#L12)

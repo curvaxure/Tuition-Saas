@@ -34,7 +34,7 @@
 
 ### src/features/announcements/AnnouncementsScreens.tsx
 
-[src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) · 407 lines
+[src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) · 488 lines
 
 **Imports**
 
@@ -49,19 +49,21 @@
 | `react-native` | `View` |
 | [src/components/editor.tsx](../../src/components/editor.tsx) | `ChoiceChips`, `PageBody`, `QueryView` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `FormTextField`, `useSaveError` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `EmptyState`, `Heading`, `Text`, `useToast` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `EmptyState`, `Heading`, `ListItem`, `Text`, `useToast` |
 | [src/features/content/parts.tsx](../../src/features/content/parts.tsx) | `DeleteButton` |
 | [src/features/setup/parts.tsx](../../src/features/setup/parts.tsx) | `useWorkingBranch` |
+| [src/features/teacher/parts.tsx](../../src/features/teacher/parts.tsx) | `Eyebrow`, `PanelCard`, `TeacherPage`, `TwoColumns`, `useWide` |
+| [src/lib/dates.ts](../../src/lib/dates.ts) | `formatDate`, `istDate` |
 | [src/lib/errors.ts](../../src/lib/errors.ts) | `toAppError` |
 | [src/services/announcementsApi.ts](../../src/services/announcementsApi.ts) (types) | `Announcement` |
 | [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) | `AnnouncementComposer` |
-| [src/features/announcements/parts.tsx](../../src/features/announcements/parts.tsx) | `AnnouncementCard`, `AnnouncementFeed`, `matchesAnnouncement`, `PostFilters`, `useMyId`, `PostStatusFilter` |
+| [src/features/announcements/parts.tsx](../../src/features/announcements/parts.tsx) | `AnnouncementCard`, `AnnouncementFeed`, `AnnouncementStatusLabel`, `matchesAnnouncement`, `PostFilters`, `useAudienceText`, `useMyId`, `PostStatusFilter` |
 | [src/features/announcements/queries.ts](../../src/features/announcements/queries.ts) | `useAnnouncements`, `useAnnouncementsRealtime`, `useDecideAnnouncement`, `useDeleteAnnouncement` |
 | [src/features/announcements/schema.ts](../../src/features/announcements/schema.ts) | `rejectSchema`, `RejectForm` |
 
 **Exports**
 
-#### `StaffAnnouncementsScreen` — component · [line 46](../../src/features/announcements/AnnouncementsScreens.tsx#L46)
+#### `StaffAnnouncementsScreen` — component · [line 50](../../src/features/announcements/AnnouncementsScreens.tsx#L50)
 
 Admin Announcements: every post of the branch with its status, and the teachers' posts waiting for approval. Write, schedule, approve, edit then send, reject with a reason.
 
@@ -70,16 +72,16 @@ Admin Announcements: every post of the branch with its status, and the teachers'
 - **Used in** 1 file, 1 place:
   - [app/staff/announcements.tsx](../../app/staff/announcements.tsx) lines [4](../../app/staff/announcements.tsx#L4)
 
-#### `TeacherAnnouncementsScreen` — component · [line 287](../../src/features/announcements/AnnouncementsScreens.tsx#L287)
+#### `TeacherAnnouncementsScreen` — component · [line 291](../../src/features/announcements/AnnouncementsScreens.tsx#L291)
 
-Teacher Announcements: the feed (posts to them), and their own posts for their batches with where each one stands. A post waits for an Admin before students see it.
+Teacher Announcements (canvas T-Announcements, W-T-Announce): the composer is always open at the top (title, message, the batch chips, Send for approval); the teacher's own posts follow with their status and the office's reason when one was sent back. Published posts from the centre stay below them ("From your centre").
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
   - [app/teacher/announcements.tsx](../../app/teacher/announcements.tsx) lines [4](../../app/teacher/announcements.tsx#L4)
 
-#### `StudentAnnouncementsScreen` — component · [line 390](../../src/features/announcements/AnnouncementsScreens.tsx#L390)
+#### `StudentAnnouncementsScreen` — component · [line 471](../../src/features/announcements/AnnouncementsScreens.tsx#L471)
 
 Student Updates: posts to their branch, class or batch, newest first.
 
@@ -89,14 +91,14 @@ Student Updates: posts to their branch, class or batch, newest first.
 
 ### src/features/announcements/Composer.tsx
 
-[src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) · 417 lines
+[src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) · 427 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
 | `@hookform/resolvers/zod` | `zodResolver` |
-| `lucide-react-native` | `FileText`, `Users`, `X` |
+| `lucide-react-native` | `FileText`, `Send`, `Users`, `X` |
 | `react` | `useState` |
 | `react-hook-form` | `useForm` |
 | `react-i18next` | `useTranslation` |
@@ -133,7 +135,7 @@ Write or change a post. Admins (mode 'admin') pick the audience and send now, sc
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 2 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [78](../../src/features/announcements/AnnouncementsScreens.tsx#L78), [319](../../src/features/announcements/AnnouncementsScreens.tsx#L319)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [82](../../src/features/announcements/AnnouncementsScreens.tsx#L82), [305](../../src/features/announcements/AnnouncementsScreens.tsx#L305)
 
 ### src/features/announcements/parts.tsx
 
@@ -166,7 +168,7 @@ The signed-in person's profile id (null while signed out).
 - **Parameters:** none
 - **Returns:** `string \| null`
 - **Used in** 1 file, 1 place:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [289](../../src/features/announcements/AnnouncementsScreens.tsx#L289)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [294](../../src/features/announcements/AnnouncementsScreens.tsx#L294)
 
 #### `useAudienceText` — hook · [line 23](../../src/features/announcements/parts.tsx#L23)
 
@@ -174,7 +176,8 @@ The signed-in person's profile id (null while signed out).
 
 - **Parameters:** none
 - **Returns:** `(row: Announcement) => string`
-- **Used in:** nowhere else (local, tests only, or used by the framework).
+- **Used in** 1 file, 1 place:
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [396](../../src/features/announcements/AnnouncementsScreens.tsx#L396)
 
 #### `AnnouncementStatusLabel` — component · [line 36](../../src/features/announcements/parts.tsx#L36)
 
@@ -185,7 +188,8 @@ A post's status in style B.
 | `row` | `Announcement` | yes |  |
 
 - **Returns:** `JSX.Element`
-- **Used in:** nowhere else (local, tests only, or used by the framework).
+- **Used in** 1 file, 2 places:
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [411](../../src/features/announcements/AnnouncementsScreens.tsx#L411), [449](../../src/features/announcements/AnnouncementsScreens.tsx#L449)
 
 #### `AnnouncementCard` — component · [line 60](../../src/features/announcements/parts.tsx#L60)
 
@@ -199,14 +203,14 @@ One post: title, who and when, message, attachment, then any actions.
 | `children` | `ReactNode` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 1 file, 4 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [128](../../src/features/announcements/AnnouncementsScreens.tsx#L128), [140](../../src/features/announcements/AnnouncementsScreens.tsx#L140), [362](../../src/features/announcements/AnnouncementsScreens.tsx#L362), [377](../../src/features/announcements/AnnouncementsScreens.tsx#L377)
+- **Used in** 1 file, 2 places:
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [132](../../src/features/announcements/AnnouncementsScreens.tsx#L132), [144](../../src/features/announcements/AnnouncementsScreens.tsx#L144)
 
 #### `PostStatusFilter` — type · [line 118](../../src/features/announcements/parts.tsx#L118)
 
 - **Type:** `PostStatusFilter`
-- **Used in** 1 file, 2 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [53](../../src/features/announcements/AnnouncementsScreens.tsx#L53), [293](../../src/features/announcements/AnnouncementsScreens.tsx#L293)
+- **Used in** 1 file, 1 place:
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [57](../../src/features/announcements/AnnouncementsScreens.tsx#L57)
 
 #### `matchesAnnouncement` — function · [line 121](../../src/features/announcements/parts.tsx#L121)
 
@@ -218,8 +222,8 @@ Title, text, author, audience or attachment name.
 | `query` | `string` | yes |  |
 
 - **Returns:** `boolean`
-- **Used in** 1 file, 2 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [61](../../src/features/announcements/AnnouncementsScreens.tsx#L61), [300](../../src/features/announcements/AnnouncementsScreens.tsx#L300)
+- **Used in** 1 file, 1 place:
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [65](../../src/features/announcements/AnnouncementsScreens.tsx#L65)
 
 #### `PostFilters` — component · [line 134](../../src/features/announcements/parts.tsx#L134)
 
@@ -233,8 +237,8 @@ Search box, and a status pick for lists of one's own or all posts.
 | `onStatus` | `((value: PostStatusFilter) => void) \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 1 file, 2 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [103](../../src/features/announcements/AnnouncementsScreens.tsx#L103), [352](../../src/features/announcements/AnnouncementsScreens.tsx#L352)
+- **Used in** 1 file, 1 place:
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [107](../../src/features/announcements/AnnouncementsScreens.tsx#L107)
 
 #### `AnnouncementFeed` — component · [line 171](../../src/features/announcements/parts.tsx#L171)
 
@@ -248,7 +252,7 @@ Search box, and a status pick for lists of one's own or all posts.
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 2 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [338](../../src/features/announcements/AnnouncementsScreens.tsx#L338), [397](../../src/features/announcements/AnnouncementsScreens.tsx#L397)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [341](../../src/features/announcements/AnnouncementsScreens.tsx#L341), [478](../../src/features/announcements/AnnouncementsScreens.tsx#L478)
 
 ### src/features/announcements/queries.ts
 
@@ -286,7 +290,7 @@ Search box, and a status pick for lists of one's own or all posts.
 
 - **Returns:** `UseQueryResult<api.Announcement[], Error>`
 - **Used in** 4 files, 7 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [54](../../src/features/announcements/AnnouncementsScreens.tsx#L54), [55](../../src/features/announcements/AnnouncementsScreens.tsx#L55), [294](../../src/features/announcements/AnnouncementsScreens.tsx#L294), [393](../../src/features/announcements/AnnouncementsScreens.tsx#L393)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [58](../../src/features/announcements/AnnouncementsScreens.tsx#L58), [59](../../src/features/announcements/AnnouncementsScreens.tsx#L59), [298](../../src/features/announcements/AnnouncementsScreens.tsx#L298), [474](../../src/features/announcements/AnnouncementsScreens.tsx#L474)
   - [src/features/announcements/StudentUpdatesScreen.tsx](../../src/features/announcements/StudentUpdatesScreen.tsx) lines [26](../../src/features/announcements/StudentUpdatesScreen.tsx#L26)
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [73](../../src/features/home/StudentHomeScreen.tsx#L73)
   - [src/features/student/StudentMeScreen.tsx](../../src/features/student/StudentMeScreen.tsx) lines [529](../../src/features/student/StudentMeScreen.tsx#L529)
@@ -316,14 +320,14 @@ How many people the audience reaches now (composer preview).
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, api.AnnouncementDecision, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [194](../../src/features/announcements/AnnouncementsScreens.tsx#L194)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [198](../../src/features/announcements/AnnouncementsScreens.tsx#L198)
 
 #### `useDeleteAnnouncement` — hook · [line 59](../../src/features/announcements/queries.ts#L59)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, string, unknown>`
 - **Used in** 2 files, 2 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [161](../../src/features/announcements/AnnouncementsScreens.tsx#L161)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [165](../../src/features/announcements/AnnouncementsScreens.tsx#L165)
   - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [83](../../src/features/announcements/Composer.tsx#L83)
 
 #### `useAnnouncementsRealtime` — hook · [line 68](../../src/features/announcements/queries.ts#L68)
@@ -336,7 +340,7 @@ Staff only (invariant 9): refetch when a post they can read changes.
 
 - **Returns:** `void`
 - **Used in** 1 file, 2 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [56](../../src/features/announcements/AnnouncementsScreens.tsx#L56), [295](../../src/features/announcements/AnnouncementsScreens.tsx#L295)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [60](../../src/features/announcements/AnnouncementsScreens.tsx#L60), [299](../../src/features/announcements/AnnouncementsScreens.tsx#L299)
 
 ### src/features/announcements/schema.ts
 
@@ -357,7 +361,7 @@ Times a post can be scheduled for, every half hour (IST).
 
 - **Type:** `readonly string[]`
 - **Used in** 1 file, 1 place:
-  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [356](../../src/features/announcements/Composer.tsx#L356)
+  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [365](../../src/features/announcements/Composer.tsx#L365)
 
 #### `announcementSchema` — constant · [line 11](../../src/features/announcements/schema.ts#L11)
 
@@ -381,7 +385,7 @@ Times a post can be scheduled for, every half hour (IST).
 
 - **Type:** `z.ZodObject<{ reason: z.ZodString; }, z.core.$strip>`
 - **Used in** 1 file, 1 place:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [198](../../src/features/announcements/AnnouncementsScreens.tsx#L198)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [202](../../src/features/announcements/AnnouncementsScreens.tsx#L202)
 
 #### `RejectForm` — type · [line 37](../../src/features/announcements/schema.ts#L37)
 
@@ -390,7 +394,7 @@ Times a post can be scheduled for, every half hour (IST).
 | `reason` | `string` | yes |  |
 
 - **Used in** 1 file, 1 place:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [197](../../src/features/announcements/AnnouncementsScreens.tsx#L197)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [201](../../src/features/announcements/AnnouncementsScreens.tsx#L201)
 
 ### src/features/announcements/StudentUpdatesScreen.tsx
 

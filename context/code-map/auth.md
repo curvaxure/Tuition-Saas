@@ -731,7 +731,7 @@ Where the reset email's link lands (Unit 12): the one-time token signs the perso
 - **Used in** 3 files, 5 places:
   - [src/features/auth/RequireSection.tsx](../../src/features/auth/RequireSection.tsx) lines [19](../../src/features/auth/RequireSection.tsx#L19)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [34](../../src/features/shell/AppShell.tsx#L34)
-  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [134](../../src/features/shell/navConfig.ts#L134), [431](../../src/features/shell/navConfig.ts#L431), [440](../../src/features/shell/navConfig.ts#L440)
+  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [140](../../src/features/shell/navConfig.ts#L140), [440](../../src/features/shell/navConfig.ts#L440), [449](../../src/features/shell/navConfig.ts#L449)
 
 #### `sectionFor` — function · [line 6](../../src/features/auth/roleHome.ts#L6)
 
@@ -817,7 +817,7 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
 
 - **Parameters:** none
 - **Returns:** `SessionContextValue`
-- **Used in** 65 files, 76 places:
+- **Used in** 68 files, 79 places:
   - [app/(auth)/add-child.tsx](../../app/(auth)/add-child.tsx) lines [10](../../app/(auth)/add-child.tsx#L10)
   - [app/(auth)/add-parent.tsx](../../app/(auth)/add-parent.tsx) lines [10](../../app/(auth)/add-parent.tsx#L10)
   - [app/(auth)/forgot-password.tsx](../../app/(auth)/forgot-password.tsx) lines [7](../../app/(auth)/forgot-password.tsx#L7)
@@ -830,7 +830,7 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
   - [src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) lines [103](../../src/features/attendance/AttendanceSheetScreen.tsx#L103)
   - [src/features/attendance/AttendanceSync.tsx](../../src/features/attendance/AttendanceSync.tsx) lines [21](../../src/features/attendance/AttendanceSync.tsx#L21)
   - [src/features/attendance/MyAttendanceScreen.tsx](../../src/features/attendance/MyAttendanceScreen.tsx) lines [87](../../src/features/attendance/MyAttendanceScreen.tsx#L87)
-  - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [34](../../src/features/attendance/TeacherTodayScreen.tsx#L34)
+  - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [62](../../src/features/attendance/TeacherTodayScreen.tsx#L62)
   - [src/features/auth/AddChildScreen.tsx](../../src/features/auth/AddChildScreen.tsx) lines [33](../../src/features/auth/AddChildScreen.tsx#L33)
   - [src/features/auth/ChangePasswordScreen.tsx](../../src/features/auth/ChangePasswordScreen.tsx) lines [30](../../src/features/auth/ChangePasswordScreen.tsx#L30)
   - [src/features/auth/ConsentScreen.tsx](../../src/features/auth/ConsentScreen.tsx) lines [42](../../src/features/auth/ConsentScreen.tsx#L42)
@@ -843,6 +843,7 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
   - [src/features/chat/ChatRealtimeBridge.tsx](../../src/features/chat/ChatRealtimeBridge.tsx) lines [17](../../src/features/chat/ChatRealtimeBridge.tsx#L17)
   - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [32](../../src/features/chat/ChatReportsScreen.tsx#L32)
   - [src/features/chat/useMe.ts](../../src/features/chat/useMe.ts) lines [9](../../src/features/chat/useMe.ts#L9)
+  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [67](../../src/features/content/TeacherSubjectBody.tsx#L67)
   - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [30](../../src/features/dataRequests/MyDataScreen.tsx#L30)
   - [src/features/enquiries/queries.ts](../../src/features/enquiries/queries.ts) lines [16](../../src/features/enquiries/queries.ts#L16)
   - [src/features/exams/queries.ts](../../src/features/exams/queries.ts) lines [19](../../src/features/exams/queries.ts#L19)
@@ -883,6 +884,8 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
   - [src/features/timetable/LectureDetailScreen.tsx](../../src/features/timetable/LectureDetailScreen.tsx) lines [39](../../src/features/timetable/LectureDetailScreen.tsx#L39)
   - [src/features/timetable/MyTimetableScreen.tsx](../../src/features/timetable/MyTimetableScreen.tsx) lines [13](../../src/features/timetable/MyTimetableScreen.tsx#L13)
   - [src/features/timetable/StaffTimetableScreen.tsx](../../src/features/timetable/StaffTimetableScreen.tsx) lines [27](../../src/features/timetable/StaffTimetableScreen.tsx#L27)
+  - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [42](../../src/features/timetable/TeacherLectureScreen.tsx#L42)
+  - [src/features/timetable/TeacherTimetableScreen.tsx](../../src/features/timetable/TeacherTimetableScreen.tsx) lines [46](../../src/features/timetable/TeacherTimetableScreen.tsx#L46)
 
 ### src/features/auth/signInSchema.ts
 

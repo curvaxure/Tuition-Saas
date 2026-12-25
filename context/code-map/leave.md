@@ -241,7 +241,7 @@ Whole days, from today up to 60 days ahead, at most 14 days; a reason.
 - **Type:** `z.ZodObject<{ fromDate: z.ZodString; toDate: z.ZodString; reason: z.ZodString; }, z.core.$strip>`
 - **Used in** 2 files, 2 places:
   - [src/features/leave/NewLeaveScreen.tsx](../../src/features/leave/NewLeaveScreen.tsx) lines [41](../../src/features/leave/NewLeaveScreen.tsx#L41)
-  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [79](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L79)
+  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [158](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L158)
 
 #### `LeaveForm` — type · [line 50](../../src/features/leave/schema.ts#L50)
 
@@ -253,7 +253,7 @@ Whole days, from today up to 60 days ahead, at most 14 days; a reason.
 
 - **Used in** 2 files, 2 places:
   - [src/features/leave/NewLeaveScreen.tsx](../../src/features/leave/NewLeaveScreen.tsx) lines [40](../../src/features/leave/NewLeaveScreen.tsx#L40)
-  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [78](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L78)
+  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [157](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L157)
 
 #### `decisionSchema` — constant · [line 53](../../src/features/leave/schema.ts#L53)
 
@@ -285,7 +285,7 @@ True when the range is one the database would accept (for the preview).
 - **Used in** 3 files, 3 places:
   - [src/features/leave/NewLeaveScreen.tsx](../../src/features/leave/NewLeaveScreen.tsx) lines [45](../../src/features/leave/NewLeaveScreen.tsx#L45)
   - [src/features/parent/ParentLeaveScreens.tsx](../../src/features/parent/ParentLeaveScreens.tsx) lines [203](../../src/features/parent/ParentLeaveScreens.tsx#L203)
-  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [83](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L83)
+  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [162](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L162)
 
 ### src/features/leave/StaffLeaveScreen.tsx
 
@@ -364,5 +364,5 @@ A leave request's status in style B (withdrawn shows like cancelled).
   - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [127](../../src/features/leave/StaffLeaveScreen.tsx#L127), [233](../../src/features/leave/StaffLeaveScreen.tsx#L233)
   - [src/features/student/StudentMeScreen.tsx](../../src/features/student/StudentMeScreen.tsx) lines [452](../../src/features/student/StudentMeScreen.tsx#L452)
   - [src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) lines [88](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L88), [193](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L193)
-  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [177](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L177)
+  - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [309](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L309)
 
