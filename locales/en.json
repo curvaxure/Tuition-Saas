@@ -1256,7 +1256,12 @@
       "reason": "Reason",
       "adjustHint": "A discount, scholarship or waiver lowers what is owed; a fine adds to it. Entries cannot be edited later.",
       "adjustSaved": "Saved.",
-      "carried": "Carried to next year's plan"
+      "carried": "Carried to next year's plan",
+      "balance": "Balance",
+      "balanceOf": "of {{amount}} for the year",
+      "balanceDue": "{{amount}} due now",
+      "plan": "Fee plan",
+      "receipt": "Receipt"
     },
     "admit": {
       "noSwitch": "The fee plan is set up from the student's profile by someone with the Fees switch.",

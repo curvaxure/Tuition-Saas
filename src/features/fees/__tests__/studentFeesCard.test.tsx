@@ -136,8 +136,8 @@ describe('StudentFeesCard', () => {
     mockFees.mockResolvedValue(plan);
     await wrap(<StudentFeesCard studentId="s1" fullName="Diya Shah" />);
     expect(await screen.findByText('Fees 2026-27')).toBeTruthy();
-    // Due now and left for the year
-    expect(screen.getAllByText('₹33,000')).toHaveLength(2);
+    // The balance tile, due now and left for the year
+    expect(screen.getAllByText('₹33,000')).toHaveLength(3);
     expect(screen.getByLabelText('Overdue')).toBeTruthy();
     expect(screen.getByText('Discount: − ₹2,000')).toBeTruthy();
 
