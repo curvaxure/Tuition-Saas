@@ -364,3 +364,5 @@ Sent to the lead:
 - **Student: SIGNED OFF at 17baee6** (base 12322a9 merged): 101 suites / 560 tests, web export; no shared-kit edits, no arbitrary values. Flaky under full-suite load: AttendanceSheetScreen in attendance.test.tsx (passes alone); sent to the lead.
 
 - **Office: SIGNED OFF at fd2bd6b** (office2 + base 12322a9 merged; teacher views in announcements unchanged, Composer keeps teacher batch chips, LectureChanges keeps both branches): 101 suites / 566 tests, web export. Head to merge the base after office lands.
+
+- Teacher 73b92e5 (New assignment and New quiz editors): green alone (99 suites / 552 tests); behind the base (12322a9 already has its nav ask except Grading). Asked to merge the base, then sign-off.
