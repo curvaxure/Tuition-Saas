@@ -1741,7 +1741,14 @@
       "delete": "Removed"
     },
     "searchHint": "Who, or a name or value in the change",
-    "noMatchLoaded": "Nothing matches in the entries loaded so far. Show older entries or change the filters."
+    "noMatchLoaded": "Nothing matches in the entries loaded so far. Show older entries or change the filters.",
+    "changes": "Changes",
+    "col": {
+      "when": "When",
+      "who": "Who",
+      "what": "What",
+      "details": "Details"
+    }
   },
   "problems": {
     "title": "Problem reports",
