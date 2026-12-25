@@ -188,3 +188,8 @@ export function SubjectBadge({ name, muted = false }: { name: string; muted?: bo
     </View>
   );
 }
+
+/** The subject's first drawing, for small coloured squares drawn elsewhere (office tables). */
+export function subjectGlyph(name: string): LucideIcon {
+  return ART[subjectKind(name)][0];
+}

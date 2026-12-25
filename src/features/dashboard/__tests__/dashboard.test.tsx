@@ -94,8 +94,11 @@ test('an Admin sees coloured cards with changes and what needs action, no chart'
   mockOverview.mockResolvedValue([today()]);
   await wrap(<DashboardScreen />);
   expect(await screen.findByText('212')).toBeTruthy();
-  expect(screen.getByText('▲ 12 vs Nov 2026')).toBeTruthy();
-  expect(screen.getByText('₹3.4L')).toBeTruthy();
+  expect(screen.getByText('▲ 12')).toBeTruthy();
+  expect(screen.getByText('vs 200 in Nov 2026')).toBeTruthy();
+  expect(screen.getByText('₹3,40,000')).toBeTruthy();
+  expect(screen.getByText('▲ 70%')).toBeTruthy();
+  expect(screen.getByText('4 of 6')).toBeTruthy();
   expect(screen.getByText('Dues now')).toBeTruthy();
   expect(screen.queryByText('Fee collection by month')).toBeNull();
   expect(screen.getByText('Lectures marked today')).toBeTruthy();

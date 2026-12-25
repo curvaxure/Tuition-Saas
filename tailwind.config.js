@@ -297,6 +297,9 @@ module.exports = {
         'plan-list': '300px',
         search: '280px',
         'switch-row': '220px',
+        // M6 office: Compare with Month / Year (canvas A-Dashboard .seg 180,
+        // W-A-Dashboard 200).
+        compare: '200px',
       },
       height: {
         9: '36px',
