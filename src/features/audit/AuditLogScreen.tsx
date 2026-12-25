@@ -1,4 +1,5 @@
 import { History, Pencil, Plus, Trash2, X, type LucideIcon } from 'lucide-react-native';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
@@ -70,9 +71,19 @@ export function AuditLogScreen() {
 
   return (
     <ScrollView contentContainerClassName="w-full max-w-content self-center gap-3 px-4 pb-7 pt-2 tablet:gap-4.5 tablet:px-8 tablet:pb-10">
-      <Text variant="small" tone="muted" className="max-w-reading">
-        {t('audit.about')}
-      </Text>
+      <View className="flex-row flex-wrap items-center gap-2">
+        <Text variant="small" tone="muted" className="min-w-0 max-w-reading flex-1">
+          {t('audit.about')}
+        </Text>
+        {/* Canvas side nav "Recently deleted": reached from here until the nav lists it. */}
+        <Button
+          label={t('deleted.title')}
+          icon={Trash2}
+          variant="ghost"
+          size="sm"
+          onPress={() => router.push('/staff/audit-log/deleted' as never)}
+        />
+      </View>
       {/* Canvas: search with a filter button; the day sits beside it (W-A-Audit). */}
       <View className="gap-3 tablet:flex-row tablet:items-center">
         <View className="tablet:flex-1">

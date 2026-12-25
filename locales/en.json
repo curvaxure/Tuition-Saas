@@ -4818,5 +4818,27 @@
     "noSubjects": "No subjects yet",
     "officeWork": "Office",
     "none": "Nobody here yet."
+  },
+  "deleted": {
+    "title": "Recently deleted",
+    "allBranches": "All branches",
+    "kept": "kept for 30 days",
+    "note": "After 30 days, a person’s name, phone and email are removed. Fee and marks records stay, without the name.",
+    "none": "Nothing was deleted in the last 30 days.",
+    "kinds": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "admin": "Office staff"
+    },
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left",
+    "restore": "Restore",
+    "restoreName": "Restore {{name}}",
+    "restored": "Restored",
+    "restoredToast": "{{name}} is back.",
+    "item": "Item",
+    "kind": "Kind",
+    "where": "Where",
+    "left": "Days left"
   }
 }
