@@ -339,3 +339,12 @@ Sent to the lead:
 - Office c59e977 (office2 merged in): `npm run check` green on my side (96 suites / 542 tests, web export). Centre head pages from office2 left to the head agent.
 
 - Head 8cf3896 (on office2): typecheck, lint, Jest 96/540, web export pass; prettier fails on AdminsScreen.tsx and BranchesScreen.tsx (sent). No shared-kit edits, no arbitrary values. W-SA-Dashboard "All branches" variant routed to the office agent (owns DashboardScreen).
+- Student d8a1bd5 (base e9603b0 merged): checks green per agent (99 suites / 550 tests), no shared-kit edits, no arbitrary values, spec `M6-design-student.md`. Ready to merge.
+- Test merge of all four design branches in order student, teacher,
+  office, head: student clean; teacher conflicts with student in
+  `QuizScreen.tsx`; office conflicts with student in `SubjectArt.tsx` and
+  with teacher in `AnnouncementsScreens.tsx`, `Composer.tsx`,
+  `LectureChanges.tsx`; head clean after office. Teacher to merge student
+  and resolve, then office to merge teacher and resolve.
+- Shell items for the lead: per-screen header hook (sub-pages, no tab
+  bar), side nav Exams and Doubts for students, teacher Doubts tab.
