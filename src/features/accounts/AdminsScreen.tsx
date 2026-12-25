@@ -15,6 +15,7 @@ import { matchesText } from '@/lib/search';
 import type { AdminAccount, CreatedAccount, PersonStatus } from '@/services/accountsApi';
 import { StaffLevelsGrid } from '@/features/policies/StaffLevelsGrid';
 import { useStaffLevels } from '@/features/policies/queries';
+import { useStaffPermissionsNotInPlan } from '@/features/policies/useTeacherPolicies';
 import { legacySwitches, presetLevels, type StaffLevels } from '@/lib/staffLevels';
 
 import { PersonActions } from './PersonActions';
@@ -197,6 +198,7 @@ function NewAdminEditor({
   const branches = useBranches();
   const error = useSaveError(create.error);
   const [levels, setLevels] = useState<StaffLevels>(() => presetLevels('frontDesk'));
+  const notInPlan = useStaffPermissionsNotInPlan();
   const { control, handleSubmit } = useForm<NewAdminForm>({
     resolver: zodResolver(newAdminSchema),
     defaultValues: {
@@ -271,6 +273,7 @@ function NewAdminEditor({
         name={fullName.trim() || t('policies.staff.thisPerson')}
         value={levels}
         onChange={setLevels}
+        notInPlan={notInPlan}
       />
     </EditorCard>
   );
@@ -304,6 +307,7 @@ function AdminEditorForm({
   const save = useSaveAdmin();
   const error = useSaveError(save.error);
   const [levels, setLevels] = useState<StaffLevels>(initial);
+  const notInPlan = useStaffPermissionsNotInPlan();
   const { control, handleSubmit } = useForm<StaffDetailsForm>({
     resolver: zodResolver(staffDetailsSchema),
     defaultValues: {
@@ -353,7 +357,12 @@ function AdminEditorForm({
         keyboardType="phone-pad"
       />
       <PersonInfoFields control={control} />
-      <StaffLevelsGrid name={admin.fullName} value={levels} onChange={setLevels} />
+      <StaffLevelsGrid
+        name={admin.fullName}
+        value={levels}
+        onChange={setLevels}
+        notInPlan={notInPlan}
+      />
       <PersonActions person={admin} onDeleted={onDone} />
     </EditorCard>
   );

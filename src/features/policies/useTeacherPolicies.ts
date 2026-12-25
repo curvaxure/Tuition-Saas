@@ -1,4 +1,6 @@
 import { useSession } from '@/features/auth/SessionProvider';
+import { usePlanFeature } from '@/features/billing/queries';
+import type { StaffPermission } from '@/lib/staffLevels';
 
 import { useCentrePolicies } from './queries';
 
@@ -27,4 +29,18 @@ export function useLectureChangePolicy(): 'off' | 'approval' | 'allowed' | undef
   const policies = useCentrePolicies();
   if (state.status === 'signedIn' && state.user.profile.role === 'super_admin') return 'allowed';
   return policies.data?.teacher_lecture_changes;
+}
+
+/**
+ * Permissions whose feature the centre's plan leaves out (SaaS M2 plan
+ * features): teacher pay and teacher leave need "teacherPayLeave", enquiries
+ * need "enquiries". The grid shows them locked.
+ */
+export function useStaffPermissionsNotInPlan(): StaffPermission[] {
+  const payLeave = usePlanFeature('teacherPayLeave').enabled;
+  const enquiries = usePlanFeature('enquiries').enabled;
+  return [
+    ...(payLeave ? [] : (['teacher_pay', 'leave'] as const)),
+    ...(enquiries ? [] : (['enquiries'] as const)),
+  ];
 }

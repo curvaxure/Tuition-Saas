@@ -6,6 +6,7 @@ import { View } from 'react-native';
 import { PageBody, QueryView, SectionHeader } from '@/components/editor';
 import { useSaveError } from '@/components/formFields';
 import { Card, Icon, Select, Switch, Text, useToast } from '@/components/ui';
+import { usePlanFeature } from '@/features/billing/queries';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 import type { Answer3, CentrePolicies } from '@/services/policiesApi';
 
@@ -81,12 +82,14 @@ function PolicyGroups({
 }) {
   const { t } = useTranslation();
   const item = (key: keyof CentrePolicies) => t(`policies.centre.items.${key}.title`);
-  const onOff = (key: keyof CentrePolicies) => (
+  // Chat rules only matter when the plan has chat (SaaS M2 plan features).
+  const chat = usePlanFeature('chat').enabled;
+  const onOff = (key: keyof CentrePolicies, locked = false) => (
     <SwitchRow
       key={key}
       label={item(key)}
       value={value[key] === 'on'}
-      disabled={busy}
+      disabled={busy || locked}
       onValueChange={(on) => onChange({ [key]: on ? 'on' : 'off' })}
     />
   );
@@ -148,11 +151,18 @@ function PolicyGroups({
       </Group>
 
       <Group title={t('policies.centre.groups.messages')}>
+        {chat ? null : (
+          <View className="px-4 py-3">
+            <Text variant="small" tone="muted">
+              {t('policies.centre.chatNotInPlan')}
+            </Text>
+          </View>
+        )}
         <PolicyRow label={item('teacher_chat_groups')}>
           <SegmentedChoice<Answer3>
             label={item('teacher_chat_groups')}
             value={value.teacher_chat_groups}
-            disabled={busy}
+            disabled={busy || !chat}
             onChange={(next) => onChange({ teacher_chat_groups: next })}
             options={answer3('teacher_chat_groups')}
           />
@@ -161,9 +171,9 @@ function PolicyGroups({
           label={item('student_chat_groups')}
           note={t('policies.centre.items.student_chat_groups.fixed')}
         />
-        {onOff('students_message_students')}
-        {onOff('parents_message_parents')}
-        {onOff('parents_message_teachers')}
+        {onOff('students_message_students', !chat)}
+        {onOff('parents_message_parents', !chat)}
+        {onOff('parents_message_teachers', !chat)}
       </Group>
 
       <Group title={t('policies.centre.groups.learning')}>

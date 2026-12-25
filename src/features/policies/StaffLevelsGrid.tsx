@@ -10,6 +10,7 @@ import {
   STAFF_PERMISSIONS,
   STAFF_PRESET_NAMES,
   type StaffLevels,
+  type StaffPermission,
   type StaffPreset,
 } from '@/lib/staffLevels';
 
@@ -27,10 +28,13 @@ export function StaffLevelsGrid({
   name,
   value,
   onChange,
+  notInPlan = [],
 }: {
   name: string;
   value: StaffLevels;
   onChange: (value: StaffLevels) => void;
+  /** Permissions for features the centre's plan lacks (usePlanFeature): shown locked. */
+  notInPlan?: readonly StaffPermission[];
 }) {
   const { t } = useTranslation();
   const isPhone = useBreakpoint() === 'phone';
@@ -68,13 +72,16 @@ export function StaffLevelsGrid({
             <View className={isPhone ? undefined : 'flex-1'}>
               <Text variant="bodyStrong">{t(`policies.permissions.${permission}`)}</Text>
               <Text variant="small" tone="muted">
-                {t(`policies.permissionHints.${permission}`)}
+                {notInPlan.includes(permission)
+                  ? t('policies.staff.notInPlan')
+                  : t(`policies.permissionHints.${permission}`)}
               </Text>
             </View>
             <View className={isPhone ? undefined : 'w-64'}>
               <LevelPicker
                 label={t(`policies.permissions.${permission}`)}
                 value={value[permission]}
+                disabled={notInPlan.includes(permission)}
                 onChange={(level) => onChange({ ...value, [permission]: level })}
               />
             </View>
