@@ -11,6 +11,7 @@ import type {
 } from '@/services/assignmentsApi';
 
 import { AssignmentScreen } from '../AssignmentScreen';
+import { TeacherAssignmentScreen } from '../TeacherAssignmentScreen';
 import { ToGradeCard } from '../ToGradeCard';
 
 const mockDetail = jest.fn<Promise<AssignmentDetail>, [string]>();
@@ -289,6 +290,51 @@ describe('assignments', () => {
         marks: 18.5,
         reply: 'Good work.',
       }),
+    );
+  });
+
+  it('teacher page (canvas T-Submissions, T-Grade): grades with − / + and saves', async () => {
+    mockDetail.mockResolvedValue(detail({ canEdit: true, canGrade: true }));
+    mockQueue.mockResolvedValue([
+      {
+        studentId: 'st1',
+        fullName: 'Ishaan Shah',
+        admissionNo: 'PUNE26003',
+        submissionId: 'sub1',
+        submittedAt: '2026-12-15T10:00:00Z',
+        late: false,
+        note: 'Q5 skipped',
+        marks: null,
+        reply: null,
+        gradedAt: null,
+        files: [],
+      },
+      {
+        studentId: 'st2',
+        fullName: 'Aarav Shah',
+        admissionNo: 'PUNE26001',
+        submissionId: null,
+        submittedAt: null,
+        late: false,
+        note: null,
+        marks: null,
+        reply: null,
+        gradedAt: null,
+        files: [],
+      },
+    ]);
+    await wrap(<TeacherAssignmentScreen />);
+    expect(await screen.findByText('1 of 2 turned in · 0 graded')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('tab', { name: 'Missing' }));
+    expect(screen.getByText('Not turned in')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('tab', { name: 'To grade · 1' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Ishaan Shah' }));
+    expect(await screen.findByText('“Q5 skipped”')).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText('Marks (out of 20)'), '17');
+    await fireEvent.press(screen.getByRole('button', { name: 'One more' }));
+    await fireEvent.press(screen.getByText('Save and next'));
+    await waitFor(() =>
+      expect(mockGrade).toHaveBeenCalledWith({ submissionId: 'sub1', marks: 18, reply: '' }),
     );
   });
 

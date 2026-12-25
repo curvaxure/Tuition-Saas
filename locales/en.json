@@ -1535,7 +1535,34 @@
     "all": "All",
     "grade": "Grade",
     "newAnswers_one": "{{count}} new answer",
-    "newAnswers_other": "{{count}} new answers"
+    "newAnswers_other": "{{count}} new answers",
+    "teacher": {
+      "notFound": "This assignment was deleted or you cannot see it.",
+      "show": "Show answers",
+      "toGradeTab": "To grade · {{count}}",
+      "gradedTab": "Graded",
+      "missingTab": "Missing",
+      "none": {
+        "toGrade": "No answers waiting for a grade.",
+        "graded": "Nothing graded yet.",
+        "missing": "Everyone has turned in."
+      },
+      "turnedIn": "Turned in",
+      "graded": "Graded",
+      "toGrade": "To grade",
+      "missing": "Missing",
+      "actions": "Actions",
+      "editTitle": "Edit assignment",
+      "editSub": "Title, due date, file",
+      "deleteTitle": "Delete assignment",
+      "deleteSub": "Answers and marks go too",
+      "keep": "Keep",
+      "marks": "Marks",
+      "less": "One less",
+      "more": "One more",
+      "quick": "Quick marks",
+      "previous": "Previous answer"
+    }
   },
   "announcements": {
     "title_staff": "Announcements",
