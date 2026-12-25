@@ -2246,6 +2246,18 @@
       "email": "Enter a valid email address, or leave it empty.",
       "source": "Choose how they heard of us.",
       "notes": "Notes can be up to 2,000 characters."
+    },
+    "admitShort": "Admit",
+    "detailSub": "Enquiry",
+    "followUpToday": "Follow up today",
+    "followUpShort": "Follow up {{date}}",
+    "stats": {
+      "due": "Follow up today",
+      "month": "This month",
+      "joined": "Admitted",
+      "joinedShare": "{{percent}}% of enquiries",
+      "topSource": "Top source",
+      "topShare": "{{count}} of {{total}}"
     }
   },
   "promotion": {
