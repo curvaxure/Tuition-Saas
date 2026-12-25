@@ -1,11 +1,16 @@
 import { FileDown } from 'lucide-react-native';
+import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable } from 'react-native';
 
 import { Card, Icon, StatusLabel, Text, useToast } from '@/components/ui';
 import { formatMarks } from '@/features/assignments/schema';
-import { CardHead } from '@/features/student/parts';
-import { cn } from '@/lib/cn';
+import {
+  CardHead,
+  SimpleTable,
+  TableCell as Cell,
+  TableHead as Head,
+} from '@/features/student/parts';
 import { toAppError } from '@/lib/errors';
 import type { ExamResult } from '@/services/examsApi';
 import { openFile } from '@/services/openFile';
@@ -21,52 +26,6 @@ function subjectColumns(exams: ExamResult[]): string[] {
   return names;
 }
 
-/** Canvas `.tbl th`: 12 px bold upper case, muted, 10 / 14 padding, hairline under. */
-function Head({
-  label,
-  right = false,
-  wide = false,
-}: {
-  label: string;
-  right?: boolean;
-  wide?: boolean;
-}) {
-  return (
-    <View className={cn('px-3.5 py-2.5', wide ? 'min-w-36 flex-1' : 'w-24', right && 'items-end')}>
-      <Text
-        tone="muted"
-        className="font-bold text-caption uppercase tracking-eyebrow"
-        numberOfLines={1}
-      >
-        {label}
-      </Text>
-    </View>
-  );
-}
-
-/** Canvas `.tbl td`: 12 / 14 padding. */
-function Cell({
-  children,
-  right = false,
-  wide = false,
-}: {
-  children: React.ReactNode;
-  right?: boolean;
-  wide?: boolean;
-}) {
-  return (
-    <View
-      className={cn(
-        'justify-center px-3.5 py-3',
-        wide ? 'min-w-36 flex-1' : 'w-24',
-        right && 'items-end',
-      )}
-    >
-      {children}
-    </View>
-  );
-}
-
 /**
  * The marks of every exam in one table (canvas W-S-Exams "Marks" card):
  * a row per exam, newest first, a column per subject, the total and the
@@ -80,27 +39,22 @@ export function MarksTable({ exams }: { exams: ExamResult[] }) {
   return (
     <Card padded={false}>
       <CardHead title={t('myExams.marks')} />
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerClassName="min-w-full flex-col"
-      >
-        <View className="flex-row border-b border-default">
-          <Head label={t('myExams.exam')} wide />
-          {subjects.map((name) => (
-            <Head key={name} label={name} right />
-          ))}
-          <Head label={t('myExams.total')} right />
-          <Head label={t('myExams.reportCardHead')} wide />
-        </View>
-        {newest.map((exam, index) => {
+      <SimpleTable
+        head={
+          <>
+            <Head label={t('myExams.exam')} wide />
+            {subjects.map((name) => (
+              <Head key={name} label={name} right />
+            ))}
+            <Head label={t('myExams.total')} right />
+            <Head label={t('myExams.reportCardHead')} wide />
+          </>
+        }
+        rows={newest.map((exam) => {
           const total = examTotal(exam);
           const reportCard = exam.reportCardFileId;
           return (
-            <View
-              key={exam.examId}
-              className={cn('flex-row', index < newest.length - 1 && 'border-b border-default')}
-            >
+            <Fragment key={exam.examId}>
               <Cell wide>
                 <Text className="font-bold" numberOfLines={1}>
                   {exam.name}
@@ -147,10 +101,10 @@ export function MarksTable({ exams }: { exams: ExamResult[] }) {
                   <Text tone="muted">—</Text>
                 )}
               </Cell>
-            </View>
+            </Fragment>
           );
         })}
-      </ScrollView>
+      />
     </Card>
   );
 }

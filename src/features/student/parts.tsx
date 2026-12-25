@@ -395,3 +395,71 @@ export function Fab({
     </Pressable>
   );
 }
+
+/** Canvas `.tbl th`: 12 px bold upper case, muted, 10 / 14 padding. `wide` cells share the rest. */
+export function TableHead({
+  label,
+  right = false,
+  wide = false,
+}: {
+  label: string;
+  right?: boolean;
+  wide?: boolean;
+}) {
+  return (
+    <View className={cn('px-3.5 py-2.5', wide ? 'min-w-36 flex-1' : 'w-24', right && 'items-end')}>
+      <Text
+        tone="muted"
+        className="font-bold text-caption uppercase tracking-eyebrow"
+        numberOfLines={1}
+      >
+        {label}
+      </Text>
+    </View>
+  );
+}
+
+/** Canvas `.tbl td`: 12 / 14 padding; same widths as TableHead. */
+export function TableCell({
+  children,
+  right = false,
+  wide = false,
+}: {
+  children: ReactNode;
+  right?: boolean;
+  wide?: boolean;
+}) {
+  return (
+    <View
+      className={cn(
+        'justify-center px-3.5 py-3',
+        wide ? 'min-w-36 flex-1' : 'w-24',
+        right && 'items-end',
+      )}
+    >
+      {children}
+    </View>
+  );
+}
+
+/** Canvas `.tbl`: a head row and hairline rows; scrolls sideways when narrow. */
+export function SimpleTable({ head, rows }: { head: ReactNode; rows: ReactNode[] }) {
+  return (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerClassName="min-w-full flex-col"
+    >
+      <View className="flex-row border-b border-default">{head}</View>
+      {rows.map((row, index) => (
+        // The caller's order is the key; rows carry their own keys inside.
+        <View
+          key={index}
+          className={cn('flex-row', index < rows.length - 1 && 'border-b border-default')}
+        >
+          {row}
+        </View>
+      ))}
+    </ScrollView>
+  );
+}

@@ -4710,5 +4710,35 @@
       "saved": "Your teaching subjects are saved",
       "stopped": "You no longer teach any subject"
     }
+  },
+  "studentMe": {
+    "attendanceYear": "{{percent}}% this year",
+    "attendanceHint": "Your lectures and marks",
+    "examsHint": "Marks and report cards",
+    "feesHint": "Installments and receipts",
+    "updatesHint": "Notices from the office and teachers",
+    "profileTab": "Profile",
+    "thisYear": "This year",
+    "thisYearLower": "this year",
+    "ofLectures": "{{attended}} of {{count}}",
+    "absent": "Absent",
+    "onLeave_one": "{{count}} on leave",
+    "onLeave_other": "{{count}} on leave",
+    "late": "Late",
+    "subject": "Subject",
+    "present": "Present",
+    "percent": "Percent",
+    "presentOf": "{{attended}} of {{count}}",
+    "openAttendance": "Open my attendance",
+    "openAll": "Open all",
+    "ofYear": "of {{amount}} for {{year}}",
+    "feesNote": "Only you see this. The centre sends a reminder if a payment is due.",
+    "openFees": "Open my fees",
+    "noUpdates": "No updates yet.",
+    "parent": "Parent",
+    "openProfile": "Photo and all details",
+    "exportHint": "The office prepares it for your parent",
+    "withdrawHint": "Closes the account",
+    "deleteHint": "30 days to change your mind"
   }
 }
