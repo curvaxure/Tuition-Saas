@@ -181,14 +181,25 @@ a local reset). Hosted history so far (2026-12-24):
 - Checked 2026-12-25: functions (485), columns (1,122), policies (338),
   table grants (291), triggers (551) and constraints (902) in `public` and
   `internal` hash the same on the hosted project as on a local reset.
-- Supabase security advisor, after `advisor_fixes`: no errors. What is left
-  is expected: `site_leads` has RLS and no policy (only the definer
-  function writes it); `pg_net` lives in `public` (Supabase installs it
-  there); `internal.cross_centre_functions.fn` is `regprocedure` (internal
-  schema, not exposed); 5 public RPCs callable signed out on purpose
-  (`centre_code_available`, `centre_public`, `public_plans`,
-  `submit_site_lead`, `suggest_centre_code`); and 310 definer functions
-  callable signed in, each checking `can_act` or its own rule inside.
+- `advisor_hardening` (2026-12-25): 15 helpers that only other definer
+  functions call are off the API; `pg_net` moved to `extensions`;
+  `internal.cross_centre_functions.fn` is now schema-qualified text
+  (trigger checks it). Hosted schema still hashes the same as local.
+- Supabase security advisor after that: no errors. Left, by design:
+  - 294 `authenticated_security_definer_function_executable`: these are the
+    app's API (the screens and Edge Functions call them by name). Test
+    `86_advisor_hardening` checks every one guards its caller (role,
+    branch, centre) itself or through a guard helper, and definer
+    functions run as `app_definer`, which does not bypass the restrictive
+    `centre_isolation` policy.
+  - 5 `anon_security_definer_function_executable`: the signed-out sign-up
+    lookups `centre_code_available`, `centre_public`, `public_plans`,
+    `suggest_centre_code` (read only) and `submit_site_lead` (daily limit).
+  - `site_leads` has RLS and no policy on purpose (only
+    `submit_site_lead` writes it, the console reads it through a definer
+    function).
+- Not used by the app yet: `deleted_items` and `restore_item` (enquiries
+  and notes). The Recently deleted screen lists people and rooms only.
 - Local `supabase db push` would see different version numbers for the
   grouped files; repair with `supabase migration repair` from a machine
   that can reach the database, or keep applying through the connector.
