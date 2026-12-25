@@ -356,3 +356,7 @@ Sent to the lead:
 ### 2026-12-25 14:45 UTC: no double work (owner request)
 
 - Owner: "make sure no one is trying to redo and waste credits". Board claims in each design branch's own commits (office2 history excluded): no board matched twice. Office/head shared files come only from office2, which both now build on. Remaining double edits are shared files handled by merge order. Rule sent to all agents and the lead: grep `git log --all` for a board before starting it (`.task-notes/shared/design-pass-edges.md`); reviewer runs checks so agents don't reinstall packages.
+
+### 2026-12-25 14:50 UTC: student and teacher merged
+
+- Lead merged student (to 3e6ce40) and teacher (332f09e), added the teacher Doubts tab (12322a9). `npm run check` on 12322a9: 100 suites / 559 tests, web export. Student's later commits (to d8a1bd5) still to merge; student asked to merge the base. Office 77c2ccc green (agent run); told to merge the base and resolve SubjectArt, announcements, lecture changes. Head beba7a8 green, after office.
