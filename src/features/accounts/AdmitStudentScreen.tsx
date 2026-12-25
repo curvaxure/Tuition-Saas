@@ -36,7 +36,7 @@ import {
   type AdmissionForm,
   type StudentForm,
 } from './schema';
-import { ParentFields, StudentFields } from './StudentProfileScreen';
+import { ParentFields, StudentFields } from './StudentEditor';
 import { TemporaryPasswordCard } from './TemporaryPasswordCard';
 import { FormUsernameField } from './UsernameField';
 

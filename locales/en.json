@@ -837,7 +837,21 @@
       "readOnly": "You can see students here. Admitting and changing them needs the Accounts switch.",
       "noBatch": "No batch",
       "count_one": "{{count}} student",
-      "count_other": "{{count}} students"
+      "count_other": "{{count}} students",
+      "fee": {
+        "paid": "Paid",
+        "pending": "Pending",
+        "overdue": "Overdue"
+      },
+      "col": {
+        "student": "Student",
+        "admission": "Admission",
+        "batch": "Batch",
+        "fees": "Fees"
+      },
+      "edit": "Edit",
+      "openProfile": "Profile and fee history",
+      "openProfileHint": "Details, fees, parent logins"
     },
     "studentFields": {
       "dateOfBirth": "Date of birth",
@@ -867,7 +881,20 @@
       "parent": "Parent",
       "edit": "Edit details",
       "editTitle": "Edit {{name}}",
-      "notFound": "This student isn't here. They may have been removed, or belong to another branch."
+      "notFound": "This student isn't here. They may have been removed, or belong to another branch.",
+      "sections": "Sections",
+      "tab": {
+        "overview": "Overview",
+        "fees": "Fees",
+        "logins": "Parent logins"
+      },
+      "moreActions": "More actions",
+      "feeBalance": "Fee balance",
+      "dueNow": "{{amount}} due now",
+      "branch": "Branch",
+      "branchLine": "{{branch}} · admitted {{date}}",
+      "parentTitle": "Parent or guardian",
+      "saveChanges": "Save changes"
     },
     "admit": {
       "title": "Admit student",

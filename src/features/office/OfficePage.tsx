@@ -1,10 +1,11 @@
 // Page pieces shared by the Office staff and Centre head screens (canvas
 // A-* and W-A-* boards): the scrolling page, eyebrow headings, the section
 // row with its link, and a link-styled button.
+import type { LucideIcon } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { Pressable, ScrollView, View, type ScrollViewProps } from 'react-native';
 
-import { Text } from '@/components/ui';
+import { Icon, Text } from '@/components/ui';
 import { cn } from '@/lib/cn';
 
 /**
@@ -14,17 +15,21 @@ import { cn } from '@/lib/cn';
 export function OfficePage({
   children,
   narrow = false,
+  fabSpace = false,
   ...rest
 }: {
   children: ReactNode;
   /** Forms and single records: the canvas .reading column (720). */
   narrow?: boolean;
+  /** Room at the bottom for a floating button (phones). */
+  fabSpace?: boolean;
 } & Omit<ScrollViewProps, 'children'>) {
   return (
     <ScrollView
       contentContainerClassName={cn(
-        'w-full self-center gap-3 px-4 pb-7 pt-2 tablet:gap-4.5 tablet:px-8 tablet:pb-10 tablet:pt-3.5',
+        'w-full self-center gap-3 px-4 pt-2 tablet:gap-4.5 tablet:px-8 tablet:pb-10 tablet:pt-3.5',
         narrow ? 'max-w-reading' : 'max-w-content',
+        fabSpace ? 'pb-24' : 'pb-7',
       )}
       {...rest}
     >
@@ -85,5 +90,33 @@ export function SectionRow({
       <Eyebrow flush>{title}</Eyebrow>
       {link ? <LinkButton {...link} /> : null}
     </View>
+  );
+}
+
+/**
+ * Canvas .fab: a 56 high yellow button floating bottom right (radius 18,
+ * bold label, a soft shadow), for a list's main action on phones.
+ */
+export function Fab({
+  label,
+  icon,
+  onPress,
+}: {
+  label: string;
+  icon: LucideIcon;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      className="absolute bottom-4 right-4 min-h-14 flex-row items-center gap-2 rounded-card bg-accent px-5 shadow-md hover:bg-accent-strong active:bg-accent-strong"
+    >
+      <Icon icon={icon} size={22} tone="onAccent" />
+      <Text tone="onAccent" className="font-bold">
+        {label}
+      </Text>
+    </Pressable>
   );
 }
