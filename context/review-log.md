@@ -350,3 +350,5 @@ Sent to the lead:
   bar), side nav Exams and Doubts for students, teacher Doubts tab.
 
 - Head 94c4010 + my formatting commit beba7a8 (owner of branch asked; prettier class order only): `npm run check` green, 97 suites / 542 tests incl. new admins.test.tsx. Ready after office merges.
+
+- Office 80b7ee3 (Fee plans chip, Recently deleted, enquiry details): typecheck and lint pass; prettier fails on 6 files; deleted.test.tsx 2 failing ("render has not been called"); attendance.test.tsx flaky once in full run, passes alone. Sent.
