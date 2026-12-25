@@ -6,7 +6,7 @@ const roles = {
   office: 'priya.kulkarni26',
   head: 'demo.owner26',
   parent: 'meera.shah26',
-  platform: 'owner@platform.test',
+  platform: 'platform.owner@visual.test',
 };
 const only = process.argv[2];
 const b = await launch();

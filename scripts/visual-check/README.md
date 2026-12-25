@@ -8,7 +8,7 @@ only: never point it at the hosted project.
 1. Local stack and data (see "Local testing" in `context/saas-plan.md`):
    `npx supabase db reset`, then load `supabase/seed-demo.sql` and
    `scripts/visual-check/seed-visual.sql` with psql (adds a parent
-   `meera.shah26` and a platform owner `owner@platform.test`).
+   `meera.shah26` and a platform owner `platform.owner@visual.test`).
 2. `.env` with the local URL and publishable key; `npx expo export
 --platform web --output-dir <dist>`; `node serve.mjs <dist> 8081`.
 3. A Chromium: these scripts use `playwright-core` with the bundled

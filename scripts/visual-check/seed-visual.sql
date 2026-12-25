@@ -1,7 +1,7 @@
 -- Local only (visual check): run after seed.sql and seed-demo.sql on the
 -- local stack. Adds the two logins the demo data lacks, with the seed
 -- password: a parent (meera.shah26, mother of Diya PUNE26002 and Ishaan
--- PUNE26003) and a platform owner (owner@platform.test, email sign-in).
+-- PUNE26003) and a platform owner (platform.owner@visual.test, email sign-in).
 -- Never run against the hosted project.
 
 insert into auth.users (
@@ -14,7 +14,7 @@ select '00000000-0000-0000-0000-000000000000', v.id, 'authenticated', 'authentic
        '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', ''
 from (values
   ('00000000-0000-4000-8000-0000000fa001'::uuid, 'meera.shah26@demo.login.tuition.test'),
-  ('00000000-0000-4000-8000-0000000fb001'::uuid, 'owner@platform.test')
+  ('00000000-0000-4000-8000-0000000fb001'::uuid, 'platform.owner@visual.test')
 ) as v (id, email)
 cross join auth.users u
 where u.id = '00000000-0000-4000-8000-00000000c002'

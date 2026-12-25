@@ -32,6 +32,12 @@ web build in a headless Chromium against the local stack and looked.
 | Doubts showed "null" where the centre hides classmates' names | "A classmate" |
 | Parent leave form: the picked chip had no visible label | Chip uses the ink tone like the kit's Chip |
 
+## Checks
+
+`npm run check` passes (575 Jest tests, web export); local pgTAP 70
+files, 1,579 tests pass (with the demo data and the visual fixture
+loaded).
+
 ## Shared files touched
 
 `src/features/shell/AppShell.tsx`, `TopBar.tsx`, `StandaloneScreen.tsx`,
