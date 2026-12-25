@@ -110,7 +110,11 @@ export function Button({
       <Text
         variant="bodyStrong"
         tone={labelTone[variant]}
-        className={cn('font-bold', size === 'lg' && 'text-button-lg', size === 'sm' && 'text-label')}
+        className={cn(
+          'font-bold',
+          size === 'lg' && 'text-button-lg',
+          size === 'sm' && 'text-label',
+        )}
       >
         {label}
       </Text>
