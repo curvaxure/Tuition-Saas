@@ -170,12 +170,14 @@ a local reset). Hosted history so far (2026-12-24):
   groups to cut the prompts): `batch01_gates_to_notifications` to
   `batch08_report_card_to_due_work` = every file from
   `20261209001100_gates` to `20261214003100_my_due_work`.
-- Still to load: `20261215000100_branch_transfers`,
-  `20261215000200_data_requests`, `20261224000100_tenancy`,
-  `20261224000200_centre_signup`, `20261224000300_tenant_helper`,
-  `20261224000400_api_role_table_rights`, then each merged module. Most of
-  these drop and re-add a constraint or policy, which raises Supabase's
-  confirmation prompt, so they wait for a time the owner can answer.
+- Also grouped: `batch10_transfers_to_tenancy` (branch transfers to
+  `20261224000400_api_role_table_rights`), `batch11_billing_and_console`
+  (`2026122412010*`, `2026122412020*`), `batch12_billing_backend_and_policies`
+  (`20261224120300` and `2026122413*`).
+- Still to load (each raises Supabase's confirmation prompt): `batch13`
+  = `2026122414*` and `2026122415*` (onboarding, chat); `batch14` =
+  `2026122416*` and `20261225170100_tenancy_guard`; then
+  `20261225170200_chapters_and_restore`.
 - Local `supabase db push` would see different version numbers for the
   grouped files; repair with `supabase migration repair` from a machine
   that can reach the database, or keep applying through the connector.
