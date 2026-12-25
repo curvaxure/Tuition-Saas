@@ -101,16 +101,30 @@ export function SideNav({
                 {t(`shell.navGroups.${section.group}`)}
               </Text>
             ) : null}
-            {section.items.map((entry) => (
-              <TabTrigger key={entry.name} name={entry.name} asChild>
+            {section.items.map((entry) =>
+              entry.nested ? (
+                // A page inside another tab's folder opens by its address.
                 <NavButton
+                  key={entry.name}
                   item={entry}
                   active={entry === active}
                   variant="side"
                   compact={collapsed}
+                  onPress={() => {
+                    if (pathname !== entry.href) router.push(entry.href as never);
+                  }}
                 />
-              </TabTrigger>
-            ))}
+              ) : (
+                <TabTrigger key={entry.name} name={entry.name} asChild>
+                  <NavButton
+                    item={entry}
+                    active={entry === active}
+                    variant="side"
+                    compact={collapsed}
+                  />
+                </TabTrigger>
+              ),
+            )}
           </View>
         ))}
         <View className="mt-auto gap-1 pt-3.5">
