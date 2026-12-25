@@ -409,3 +409,24 @@ Sent to the lead:
   values left in `src/` or `app/`.
 - Still for the main build when it resumes: the three hosted advisor
   warnings and closing `feat/saas-design-office2` (stale WIP duplicate).
+
+### 2026-12-25 19:30 UTC: final sign-off of feat/saas-build (1dff206)
+
+- **SIGNED OFF for the merge into main** (owner approved the merge to
+  main once the reviewer signs off).
+- Every `feat/saas-*` branch has 0 commits outside 1dff206 (office2's
+  WIP recorded with `-s ours`; its page is replaced by the office
+  Recently deleted page).
+- 228 commits, all curvaxure, no Claude lines; no keys in the repo;
+  no arbitrary style values in `src/` or `app/`.
+- `npm run check`: 106 suites / 575 tests, web export. Local reset +
+  pgTAP: 69 files / 1,575 tests PASS.
+- Hosted project: every migration through `advisor_fixes` listed; the
+  security advisor shows no errors; the remaining warnings match
+  `saas-plan.md` (site_leads RLS without policy, pg_net in public,
+  regprocedure in internal, 5 signed-out RPCs with `submit_site_lead`
+  limited per day, signed-in definer RPCs).
+- Not verified by any session: the screens at 360/768/1280, light and
+  dark, and on a device (no browser available). First owner check at
+  hand-over, with the owner setup items (Razorpay keys, prices, R2 keys,
+  SMS provider, EAS/push keys; closed-centre wipe as a later unit).
