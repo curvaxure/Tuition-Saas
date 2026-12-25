@@ -1310,7 +1310,27 @@
     "cancelled": "cancelled",
     "messages": "Messages from the office",
     "refunds": "Refunds",
-    "carried": "Moved to next year's fees"
+    "carried": "Moved to next year's fees",
+    "paidBar": "Paid so far",
+    "payAtDesk": "Pay at the centre's front desk. You'll get a receipt here.",
+    "openReceipt": "Receipt {{number}}, {{line}}",
+    "receipt": {
+      "title": "Receipt",
+      "notFound": "This receipt could not be found.",
+      "number": "Receipt",
+      "date": "Date",
+      "student": "Student",
+      "for": "For",
+      "forYear": "{{year}} fee",
+      "mode": "Mode",
+      "modeRef": "{{mode}} · ref {{ref}}",
+      "receivedBy": "Received by",
+      "amount": "Amount",
+      "savePdf": "Save PDF",
+      "shareButton": "Share",
+      "print": "Print",
+      "share": "{{centre}}: receipt {{number}} for {{name}}, {{amount}}, paid {{date}}."
+    }
   },
   "content": {
     "home": {
