@@ -519,7 +519,7 @@ Classes of these branches, or of every visible branch ('all').
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `branchIds` | `readonly string[] \| "all"` | yes |  |
+| `branchIds` | `"all" \| readonly string[]` | yes |  |
 
 - **Returns:** `UseQueryResult<setupApi.ClassRow[], Error>`
 - **Used in** 4 files, 4 places:
@@ -532,7 +532,7 @@ Classes of these branches, or of every visible branch ('all').
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `branchIds` | `readonly string[] \| "all"` | yes |  |
+| `branchIds` | `"all" \| readonly string[]` | yes |  |
 
 - **Returns:** `UseQueryResult<setupApi.SubjectRow[], Error>`
 - **Used in** 6 files, 7 places:

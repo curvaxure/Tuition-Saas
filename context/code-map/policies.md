@@ -193,7 +193,7 @@ Centre head: download everything, then close the centre (type the code to confir
 - **Parameters:** none
 - **Returns:** `JSX.Element \| null`
 - **Used in** 1 file, 1 place:
-  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [35](../../src/features/settings/SettingsScreen.tsx#L35)
+  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [126](../../src/features/settings/SettingsScreen.tsx#L126)
 
 ### src/features/policies/LectureRequestCard.tsx
 
@@ -377,7 +377,7 @@ None / View / Edit / Full for one office staff permission.
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
 | `branchId` | `string \| undefined` | yes |  |
-| `status` | `"pending" \| "all"` | yes |  |
+| `status` | `"all" \| "pending"` | yes |  |
 
 - **Returns:** `UseQueryResult<api.LectureChangeRequest[], Error>`
 - **Used in** 2 files, 2 places:

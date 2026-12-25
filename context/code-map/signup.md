@@ -73,7 +73,7 @@
 
 ### src/features/signup/SignupSteps.tsx
 
-[src/features/signup/SignupSteps.tsx](../../src/features/signup/SignupSteps.tsx) · 324 lines
+[src/features/signup/SignupSteps.tsx](../../src/features/signup/SignupSteps.tsx) · 323 lines
 
 **Imports**
 
@@ -135,7 +135,7 @@ Canvas .st.bad: a red line under a field.
 - **Used in** 1 file, 1 place:
   - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [174](../../src/features/signup/SignupScreen.tsx#L174)
 
-#### `CentreDetails` — interface · [line 201](../../src/features/signup/SignupSteps.tsx#L201)
+#### `CentreDetails` — interface · [line 200](../../src/features/signup/SignupSteps.tsx#L200)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -148,7 +148,7 @@ Canvas .st.bad: a red line under a field.
 - **Used in** 1 file, 1 place:
   - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [81](../../src/features/signup/SignupScreen.tsx#L81)
 
-#### `CentreStep` — component · [line 209](../../src/features/signup/SignupSteps.tsx#L209)
+#### `CentreStep` — component · [line 208](../../src/features/signup/SignupSteps.tsx#L208)
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
@@ -163,7 +163,7 @@ Canvas .st.bad: a red line under a field.
 - **Used in** 1 file, 1 place:
   - [src/features/signup/SignupScreen.tsx](../../src/features/signup/SignupScreen.tsx) lines [194](../../src/features/signup/SignupScreen.tsx#L194)
 
-#### `DoneStep` — component · [line 276](../../src/features/signup/SignupSteps.tsx#L276)
+#### `DoneStep` — component · [line 275](../../src/features/signup/SignupSteps.tsx#L275)
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|

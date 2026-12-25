@@ -49,7 +49,7 @@
 
 ### src/features/studentImport/StudentImport.tsx
 
-[src/features/studentImport/StudentImport.tsx](../../src/features/studentImport/StudentImport.tsx) · 307 lines
+[src/features/studentImport/StudentImport.tsx](../../src/features/studentImport/StudentImport.tsx) · 306 lines
 
 **Imports**
 
