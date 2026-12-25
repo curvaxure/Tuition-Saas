@@ -379,3 +379,5 @@ Sent to the lead:
   Grading side-nav item.
 - **Head: SIGNED OFF at beba7a8**; merged onto d9f5066 only the tracker
   conflicts; merged result 104 suites / 571 tests, web export.
+
+- Teacher sign-off moved to 7843f39 (d9f5066 merged in): 105 suites / 573 tests, web export.
