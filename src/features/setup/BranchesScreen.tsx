@@ -6,6 +6,7 @@ import { View } from 'react-native';
 import type { z } from 'zod';
 
 import { Text, useToast } from '@/components/ui';
+import { useAdmins } from '@/features/accounts/queries';
 import type { BranchDetail } from '@/services/setupApi';
 
 import { FormCheckbox, FormTextField, useSaveError } from '@/components/formFields';
@@ -27,6 +28,13 @@ export function BranchesScreen() {
   const byId = new Map(all.map((branch) => [branch.id, branch]));
   const status = (branch: BranchDetail) => t(branch.isActive ? 'setup.active' : 'setup.inactive');
   const notSet = t('setup.manage.notSet');
+  // Canvas "Branch manager": the branch's active office staff.
+  const admins = useAdmins();
+  const staffOf = (branchId: string) =>
+    (admins.data ?? [])
+      .filter((admin) => admin.branchId === branchId && admin.status === 'active')
+      .map((admin) => admin.fullName)
+      .join(', ');
 
   return (
     <ManagePage
@@ -42,14 +50,24 @@ export function BranchesScreen() {
         empty: t('setup.branches.empty'),
         noMatch: t('setup.branches.noMatch'),
       }}
-      columns={[t('setup.branches.code'), t('setup.branches.phone'), t('setup.manage.status')]}
+      columns={[
+        t('setup.branches.address'),
+        t('setup.branches.staff'),
+        t('setup.branches.phone'),
+        t('setup.manage.status'),
+      ]}
       rows={all.map((branch) => ({
         key: branch.id,
         title: branch.name,
-        subtitle: [branch.code, branch.isActive ? null : t('setup.inactive'), branch.address]
+        subtitle: [branch.isActive ? null : t('setup.inactive'), staffOf(branch.id) || branch.code]
           .filter(Boolean)
           .join(' · '),
-        cells: [branch.code, branch.phone ?? notSet, status(branch)],
+        cells: [
+          branch.address ?? notSet,
+          staffOf(branch.id) || t('setup.branches.noStaff'),
+          branch.phone ?? notSet,
+          status(branch),
+        ],
       }))}
       pending={branches.isPending}
       error={branches.isError}
@@ -59,11 +77,12 @@ export function BranchesScreen() {
         if (!branch) return null;
         return {
           title: branch.name,
-          subtitle: [branch.code, branch.address].filter(Boolean).join(' · '),
+          subtitle: [branch.code, staffOf(branch.id)].filter(Boolean).join(' · '),
           fields: [
             { label: t('setup.branches.name'), value: branch.name },
             { label: t('setup.branches.code'), value: branch.code },
             { label: t('setup.branches.address'), value: branch.address ?? notSet },
+            { label: t('setup.branches.staff'), value: staffOf(branch.id) || t('setup.branches.noStaff') },
             { label: t('setup.branches.phone'), value: branch.phone ?? notSet },
             { label: t('setup.branches.receiptFooter'), value: branch.receiptFooter ?? notSet },
             { label: t('setup.manage.status'), value: status(branch) },
