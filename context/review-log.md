@@ -360,3 +360,5 @@ Sent to the lead:
 ### 2026-12-25 14:50 UTC: student and teacher merged
 
 - Lead merged student (to 3e6ce40) and teacher (332f09e), added the teacher Doubts tab (12322a9). `npm run check` on 12322a9: 100 suites / 559 tests, web export. Student's later commits (to d8a1bd5) still to merge; student asked to merge the base. Office 77c2ccc green (agent run); told to merge the base and resolve SubjectArt, announcements, lecture changes. Head beba7a8 green, after office.
+
+- **Student: SIGNED OFF at 17baee6** (base 12322a9 merged): 101 suites / 560 tests, web export; no shared-kit edits, no arbitrary values. Flaky under full-suite load: AttendanceSheetScreen in attendance.test.tsx (passes alone); sent to the lead.
