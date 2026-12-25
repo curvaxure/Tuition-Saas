@@ -1,12 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { UserCheck, UserPlus, Users } from 'lucide-react-native';
-import { useState } from 'react';
+import { CalendarDays, Check, UserCheck, UserPlus, Users } from 'lucide-react-native';
+import { useState, type ReactNode } from 'react';
 import { Controller, useForm, useWatch, type Control } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { ChoiceChips, EditorCard, QueryView } from '@/components/editor';
-import { FormPickList, FormTextField, useSaveError } from '@/components/formFields';
+import { EditorCard, QueryView } from '@/components/editor';
+import { FormTextField, useSaveError } from '@/components/formFields';
 import { ListSearch } from '@/components/listSearch';
 import {
   Banner,
@@ -29,16 +29,11 @@ import {
 } from '@/features/office';
 import { useWorkingBranch } from '@/features/setup/parts';
 import { useSubjects } from '@/features/setup/queries';
-import { todayIst } from '@/lib/dates';
+import { formatDate, todayIst } from '@/lib/dates';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 import { formatRupees, paiseToRupeesText, rupeesToPaise } from '@/lib/money';
 import { matchesText } from '@/lib/search';
-import type {
-  CreatedAccount,
-  PayModel,
-  TeacherAccount,
-  TeacherSubject,
-} from '@/services/accountsApi';
+import type { CreatedAccount, TeacherAccount, TeacherSubject } from '@/services/accountsApi';
 import type { SubjectRow } from '@/services/setupApi';
 
 import { PersonStatusButton, PersonStatusLabel, type PersonStatusFilter } from './AdminsScreen';
@@ -53,14 +48,15 @@ import {
   useTeacherBranch,
   useTeachers,
 } from './queries';
+import { Pair } from './StudentEditor';
 import {
   newTeacherSchema,
-  PAY_MODELS,
   type NewTeacherForm,
   type TeacherForm,
   editTeacherSchema,
   type EditTeacherForm,
 } from './schema';
+import { FormChipPicks, PayModelPicker, TeacherFormFrame, TeachesRow } from './TeacherForm';
 import { TeacherProfile, type TeacherFacts } from './TeacherProfile';
 import { TemporaryPasswordCard } from './TemporaryPasswordCard';
 import { FormUsernameField } from './UsernameField';
@@ -157,7 +153,22 @@ export function TeachersScreen() {
   const opened = viewing ? (all.find((teacher) => teacher.id === viewing) ?? null) : null;
   const addTeacher = rights.manage && !editing ? () => open('new') : undefined;
 
-  if (opened && editing !== 'new' && editing !== 'existing') {
+  if (editing === 'new') {
+    return (
+      <OfficePage>
+        <NewTeacherEditor
+          place={place}
+          onCreated={(name, account) => {
+            setEditing(null);
+            setCreated({ name, account });
+          }}
+          onCancel={() => setEditing(null)}
+        />
+      </OfficePage>
+    );
+  }
+
+  if (opened && editing !== 'existing') {
     return (
       <OfficePage>
         {editing ? (
@@ -201,16 +212,7 @@ export function TeachersScreen() {
             onDone={() => setCreated(null)}
           />
         ) : null}
-        {editing === 'new' ? (
-          <NewTeacherEditor
-            place={place}
-            onCreated={(name, account) => {
-              setEditing(null);
-              setCreated({ name, account });
-            }}
-            onCancel={() => setEditing(null)}
-          />
-        ) : editing === 'existing' ? (
+        {editing === 'existing' ? (
           <ExistingTeacherEditor
             branch={branch}
             listed={staffTeachers}
@@ -390,7 +392,7 @@ function pickedSubjects(
     .map((s) => ({ id: s.id, branchId: s.branchId }));
 }
 
-/** Branches (SuperAdmin), pay model, rate and subjects; shared by both editors. */
+/** Subjects (chips) and, for the Centre head, branches; shared by both editors. */
 function TeachingFields({
   control,
   place,
@@ -412,49 +414,13 @@ function TeachingFields({
     .filter((s) => s.isActive || assigned.includes(s.id))
     .map((s) => ({
       value: s.id,
-      label: s.name,
-      group: grouped ? branchName(s.branchId) : undefined,
+      label: grouped ? `${s.name} · ${branchName(s.branchId)}` : s.name,
     }));
 
   return (
     <>
-      {place.allBranches ? (
-        <FormPickList
-          control={control}
-          name="branchIds"
-          label={t('accounts.teachers.branches')}
-          options={place.allBranches.map((b) => ({ value: b.id, label: b.name }))}
-          allLabel={t('accounts.teachers.allBranches')}
-        />
-      ) : null}
-      <View className="gap-2">
-        <Text variant="small" tone="secondary" className="font-semibold">
-          {t('accounts.teachers.payModel')}
-        </Text>
-        <Controller
-          control={control}
-          name="payModel"
-          render={({ field }) => (
-            <ChoiceChips<PayModel>
-              label={t('accounts.teachers.payModel')}
-              options={PAY_MODELS.map((value) => ({
-                value,
-                label: t(`accounts.teachers.payModels.${value}`),
-              }))}
-              value={field.value}
-              onChange={field.onChange}
-            />
-          )}
-        />
-      </View>
-      <FormTextField
-        control={control}
-        name="rate"
-        label={t('accounts.teachers.rate')}
-        keyboardType="decimal-pad"
-      />
       {subjects.pending ? null : options.length ? (
-        <FormPickList
+        <FormChipPicks
           control={control}
           name="subjectIds"
           label={
@@ -463,21 +429,80 @@ function TeachingFields({
               : t('accounts.teachers.subjects', { branch: place.branch.name })
           }
           options={options}
-          allLabel={t('accounts.teachers.allSubjects')}
         />
       ) : (
         <Text variant="small" tone="secondary">
           {t('accounts.teachers.noSubjects')}
         </Text>
       )}
+      {place.allBranches ? (
+        <FormChipPicks
+          control={control}
+          name="branchIds"
+          label={t('accounts.teachers.branches')}
+          options={place.allBranches.map((b) => ({ value: b.id, label: b.name }))}
+        />
+      ) : null}
     </>
+  );
+}
+
+/** Pay model, rate and (when editing) the month it applies from. */
+function PayFields({
+  control,
+  rows,
+  from,
+  note,
+}: {
+  control: Control<TeacherForm>;
+  /** Radio rows (phone Add teacher) instead of segments. */
+  rows?: boolean;
+  /** The "From" picker beside the rate (Edit teacher). */
+  from?: ReactNode;
+  note: string;
+}) {
+  return (
+    <>
+      <Controller
+        control={control}
+        name="payModel"
+        render={({ field }) => (
+          <PayModelPicker value={field.value} onChange={field.onChange} rows={rows} />
+        )}
+      />
+      <Pair>
+        <RateField control={control} />
+        {from ?? null}
+      </Pair>
+      <Text variant="small" tone="muted">
+        {note}
+      </Text>
+    </>
+  );
+}
+
+function RateField({ control }: { control: Control<TeacherForm> }) {
+  const { t } = useTranslation();
+  return (
+    <FormTextField
+      control={control}
+      name="rate"
+      label={t('accounts.teachers.rate')}
+      keyboardType="decimal-pad"
+    />
   );
 }
 
 function ContactFields({ control }: { control: Control<TeacherForm> }) {
   const { t } = useTranslation();
   return (
-    <>
+    <Pair>
+      <FormTextField
+        control={control}
+        name="contactPhone"
+        label={t('accounts.fields.phone')}
+        keyboardType="phone-pad"
+      />
       <FormTextField
         control={control}
         name="contactEmail"
@@ -486,13 +511,44 @@ function ContactFields({ control }: { control: Control<TeacherForm> }) {
         keyboardType="email-address"
         autoCapitalize="none"
       />
-      <FormTextField
-        control={control}
-        name="contactPhone"
-        label={t('accounts.fields.phone')}
-        keyboardType="phone-pad"
-      />
-    </>
+    </Pair>
+  );
+}
+
+/** The error line, then Cancel and the main button (full width on phones). */
+function FormFooter({
+  label,
+  saving,
+  error,
+  onSave,
+  onCancel,
+}: {
+  label: string;
+  saving: boolean;
+  error: string | null;
+  onSave: () => void;
+  onCancel: () => void;
+}) {
+  const { t } = useTranslation();
+  const wide = useBreakpoint() !== 'phone';
+  return (
+    <View className="gap-3">
+      {error ? (
+        <Text tone="error" accessibilityRole="alert" accessibilityLiveRegion="polite">
+          {error}
+        </Text>
+      ) : null}
+      <View className="flex-row justify-end gap-2.5">
+        <Button label={t('setup.cancel')} variant="outline" disabled={saving} onPress={onCancel} />
+        <Button
+          label={label}
+          icon={Check}
+          loading={saving}
+          className={wide ? undefined : 'flex-1'}
+          onPress={onSave}
+        />
+      </View>
+    </View>
   );
 }
 
@@ -506,6 +562,7 @@ function NewTeacherEditor({
   onCancel: () => void;
 }) {
   const { t } = useTranslation();
+  const wide = useBreakpoint() !== 'phone';
   const create = useCreateStaff();
   const toast = useToast();
   const subjects = usePlaceSubjects(place);
@@ -555,24 +612,43 @@ function NewTeacherEditor({
   });
 
   return (
-    <EditorCard
-      title={t('accounts.teachers.new')}
-      onSave={() => void onSave()}
-      onCancel={onCancel}
-      saving={create.isPending}
-      errorMessage={error}
-    >
-      <FormTextField control={control} name="fullName" label={t('accounts.fields.fullName')} />
-      <FormUsernameField control={control} name="username" />
-      <ContactFields control={shared} />
-      <PersonInfoFields control={control} />
-      <TeachingFields
-        control={shared}
-        place={place}
-        subjects={{ pending: subjects.isPending, data: subjects.data ?? [] }}
-        assigned={[]}
-      />
-    </EditorCard>
+    <TeacherFormFrame
+      title={t('accounts.teachers.add')}
+      subtitle={t('accounts.teachers.form.addSub')}
+      details={
+        <>
+          <Pair>
+            <FormTextField
+              control={control}
+              name="fullName"
+              label={t('accounts.fields.fullName')}
+            />
+            <FormUsernameField control={control} name="username" />
+          </Pair>
+          <ContactFields control={shared} />
+          <PersonInfoFields control={control} />
+        </>
+      }
+      teaching={
+        <TeachingFields
+          control={shared}
+          place={place}
+          subjects={{ pending: subjects.isPending, data: subjects.data ?? [] }}
+          assigned={[]}
+        />
+      }
+      teaches={<TeachesRow />}
+      pay={<PayFields control={shared} rows={!wide} note={t('accounts.teachers.form.payNote')} />}
+      footer={
+        <FormFooter
+          label={t('accounts.teachers.form.create')}
+          saving={create.isPending}
+          error={error}
+          onSave={() => void onSave()}
+          onCancel={onCancel}
+        />
+      }
+    />
   );
 }
 
@@ -653,35 +729,65 @@ function TeacherEditor({
   });
 
   return (
-    <EditorCard
-      title={t('accounts.teachers.edit', { name: teacher.fullName })}
-      onSave={() => void onSave()}
-      onCancel={onDone}
-      saving={save.isPending}
-      errorMessage={error}
-    >
-      <FormTextField control={control} name="fullName" label={t('accounts.fields.fullName')} />
-      <ContactFields control={shared} />
-      <PersonInfoFields control={control} />
-      <TeachingFields
-        control={shared}
-        place={place}
-        subjects={{ pending: subjects.isPending, data: subjects.data ?? [] }}
-        assigned={teacher.subjects.map((s) => s.id)}
-      />
-      <ChoiceChips<'this' | 'next'>
-        label={t('accounts.teachers.payFrom')}
-        options={[
-          { value: 'this', label: t('accounts.teachers.payThisMonth') },
-          { value: 'next', label: t('accounts.teachers.payNextMonth') },
-        ]}
-        value={payFrom}
-        onChange={setPayFrom}
-      />
-      <Text variant="small" tone="secondary">
-        {t('accounts.teachers.payBranchNote', { branch: place.branch.name })}
-      </Text>
-    </EditorCard>
+    <TeacherFormFrame
+      title={t('accounts.teachers.form.editTitle')}
+      subtitle={teacher.fullName}
+      details={
+        <>
+          <Pair>
+            <FormTextField
+              control={control}
+              name="fullName"
+              label={t('accounts.fields.fullName')}
+            />
+            <TextField
+              label={t('accounts.username.label')}
+              value={teacher.username}
+              editable={false}
+            />
+          </Pair>
+          <ContactFields control={shared} />
+          <PersonInfoFields control={control} />
+        </>
+      }
+      teaching={
+        <TeachingFields
+          control={shared}
+          place={place}
+          subjects={{ pending: subjects.isPending, data: subjects.data ?? [] }}
+          assigned={teacher.subjects.map((s) => s.id)}
+        />
+      }
+      teaches={<TeachesRow />}
+      pay={
+        <PayFields
+          control={shared}
+          note={t('accounts.teachers.payBranchNote', { branch: place.branch.name })}
+          from={
+            <Select<'this' | 'next'>
+              variant="field"
+              icon={CalendarDays}
+              label={t('accounts.teachers.payFrom')}
+              options={[
+                { value: 'this', label: formatDate(payMonth('this')) },
+                { value: 'next', label: formatDate(payMonth('next')) },
+              ]}
+              value={payFrom}
+              onChange={setPayFrom}
+            />
+          }
+        />
+      }
+      footer={
+        <FormFooter
+          label={t('accounts.profile.saveChanges')}
+          saving={save.isPending}
+          error={error}
+          onSave={() => void onSave()}
+          onCancel={onDone}
+        />
+      }
+    />
   );
 }
 

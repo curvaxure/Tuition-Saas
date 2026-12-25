@@ -803,7 +803,7 @@
       "noSubjects": "This branch has no subjects yet. Add them in Setup, then tick them here.",
       "subjectCount_one": "{{count}} subject",
       "subjectCount_other": "{{count}} subjects",
-      "otherBranchNote": "Also works in another branch, so only the SuperAdmin can delete this account. You can take them off {{branch}}.",
+      "otherBranchNote": "Also works in another branch, so only the Centre head can delete this account. You can take them off {{branch}}.",
       "branches": "Branches",
       "allBranches": "All branches",
       "subjectsAll": "Subjects",
@@ -820,9 +820,7 @@
       "removeBody": "They stop working in {{branch}} and lose their subjects here. Their account stays for their other branches.",
       "removed": "{{name}} no longer works in {{branch}}.",
       "searchHint": "Name, username or phone",
-      "payFrom": "Pay change applies from",
-      "payThisMonth": "This month",
-      "payNextMonth": "Next month",
+      "payFrom": "From",
       "payBranchNote": "Pay is set for {{branch}} only. Closed months do not change.",
       "call": "Call",
       "callA11y": "Call {{name}} on {{phone}}",
@@ -834,6 +832,21 @@
       "col": {
         "teacher": "Teacher",
         "pay": "Pay model"
+      },
+      "payHints": {
+        "fixed_monthly": "Same amount every month",
+        "per_lecture": "Fixed amount per lecture",
+        "per_hour": "Hours of lectures taken × rate"
+      },
+      "form": {
+        "addSub": "Makes the login and emails it",
+        "editTitle": "Edit teacher",
+        "subjectsAndBranches": "Subjects and branches",
+        "teaches": "Teaches",
+        "assign": "Assign a batch and subject",
+        "assignHint": "In the timetable's Teachers tab, which checks clashes",
+        "payNote": "Pay is worked out from lectures actually taken, after cancellations and substitutions.",
+        "create": "Create account"
       }
     },
     "students": {

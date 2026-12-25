@@ -18,7 +18,7 @@ import { studentSchema, type StudentForm } from './schema';
 type StudentControl = Parameters<typeof FormTextField<StudentForm>>[0]['control'];
 
 /** Two fields side by side on wide screens (canvas .g2 / .grid2), stacked on phones. */
-function Pair({ children }: { children: ReactNode }) {
+export function Pair({ children }: { children: ReactNode }) {
   const wide = useBreakpoint() !== 'phone';
   if (!wide) return <View className="gap-3">{children}</View>;
   return (
