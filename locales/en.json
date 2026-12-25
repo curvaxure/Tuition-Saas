@@ -4758,5 +4758,31 @@
       "saved": "Your teaching subjects are saved",
       "stopped": "You no longer teach any subject"
     }
+  },
+  "people": {
+    "search": "Anyone, any branch",
+    "show": "Show",
+    "filters": {
+      "all": "Everyone",
+      "student": "Students",
+      "teacher": "Teachers",
+      "admin": "Office staff"
+    },
+    "roles": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "admin": "Office staff"
+    },
+    "allBranches": "Across all branches",
+    "name": "Name",
+    "role": "Role",
+    "branch": "Branch",
+    "what": "Class or subject",
+    "active": "Active",
+    "inactive": "Inactive",
+    "noBatch": "No batch",
+    "noSubjects": "No subjects yet",
+    "officeWork": "Office",
+    "none": "Nobody here yet."
   }
 }

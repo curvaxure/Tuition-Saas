@@ -1,5 +1,5 @@
-import { ComingSoon } from '@/features/shell/ComingSoon';
+import { PeopleScreen } from '@/features/people/PeopleScreen';
 
 export default function StaffSuperPeopleRoute() {
-  return <ComingSoon />;
+  return <PeopleScreen />;
 }
