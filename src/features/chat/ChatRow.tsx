@@ -45,7 +45,7 @@ export const ChatRow = memo(function ChatRow({
       accessibilityHint={hot ? t('chat.unreadA11y', { count: row.unread }) : undefined}
       onPress={() => onOpen(row.id)}
       className={cn(
-        'py-2.5 flex-row items-center gap-3 px-4 hover:bg-subtle active:bg-subtle',
+        'flex-row items-center gap-3 px-4 py-2.5 hover:bg-subtle active:bg-subtle',
         selected && 'bg-subtle',
       )}
     >

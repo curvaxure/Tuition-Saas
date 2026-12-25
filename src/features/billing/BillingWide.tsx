@@ -30,7 +30,7 @@ export function BillingWide({
 
   return (
     <ScrollView contentContainerClassName="w-full max-w-content self-center gap-5 px-8 pb-10 pt-6">
-      <View className="gap-2.5 flex-row flex-wrap items-center">
+      <View className="flex-row flex-wrap items-center gap-2.5">
         <Text variant="small" tone="muted" className="min-w-0 flex-1">
           {t('billing.ownerOnlyLong')}
         </Text>
@@ -73,7 +73,7 @@ export function BillingWide({
                 <Text variant="caption" tone="muted">
                   {t('billing.currentPlan')}
                 </Text>
-                <View className="gap-2.5 flex-row items-center">
+                <View className="flex-row items-center gap-2.5">
                   <Text className="font-bold text-page-title">{summary.planName}</Text>
                   <PlanStateLabel state={summary.state} label={summary.stateLabel} />
                 </View>

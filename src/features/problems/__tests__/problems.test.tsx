@@ -73,6 +73,9 @@ test('a report needs 10 characters and goes with the screen, platform and versio
       appVersion: '1.0.0',
     }),
   );
+  // Canvas X-ReportProblem: a "Thanks, it's sent" page, then Done goes back.
+  expect(await screen.findByText("Thanks, it's sent")).toBeTruthy();
+  await fireEvent.press(screen.getByRole('button', { name: 'Done' }));
   await waitFor(() => expect(mockBack).toHaveBeenCalled());
 });
 

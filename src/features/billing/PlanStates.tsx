@@ -113,7 +113,7 @@ export function LockedFeature({ feature }: { feature: PlanFeature }) {
       <View className="w-full">
         <Tile gap={2}>
           {ticks.map((tick) => (
-            <View key={tick} className="gap-2.5 flex-row">
+            <View key={tick} className="flex-row gap-2.5">
               <Icon icon={Check} size={20} tone="success" />
               <Text className="flex-1">{tick}</Text>
             </View>

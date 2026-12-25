@@ -40,7 +40,7 @@ function Panel() {
   const ticks = ['panelTick1', 'panelTick2', 'panelTick3', 'panelTick4'] as const;
   return (
     <View className="w-signup-panel shrink-0 gap-6 bg-ink p-12">
-      <View className="gap-2.5 flex-row items-center">
+      <View className="flex-row items-center gap-2.5">
         <View className="h-10 w-10 items-center justify-center rounded-lg bg-accent" aria-hidden>
           <GraduationCap size={20} color={colors['--text-on-accent']} strokeWidth={2} />
         </View>
@@ -56,7 +56,7 @@ function Panel() {
       </Text>
       <View className="gap-3">
         {ticks.map((key) => (
-          <View key={key} className="gap-2.5 flex-row items-center">
+          <View key={key} className="flex-row items-center gap-2.5">
             <Icon icon={Check} size={16} tone="onInk" />
             <Text tone="onInk">{t(`signup.${key}`)}</Text>
           </View>

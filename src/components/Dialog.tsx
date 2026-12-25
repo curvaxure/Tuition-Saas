@@ -62,7 +62,7 @@ export function Dialog({
           className={cn(
             'gap-3.5 bg-surface',
             phone
-              ? 'pt-2.5 w-full rounded-t-sheet px-5'
+              ? 'w-full rounded-t-sheet px-5 pt-2.5'
               : 'w-full max-w-form rounded-3xl p-6 shadow-lg desktop:max-w-dialog',
           )}
         >

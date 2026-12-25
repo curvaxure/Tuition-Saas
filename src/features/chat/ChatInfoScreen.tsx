@@ -206,7 +206,7 @@ export function ChatInfoScreen({
 
           {group ? (
             <>
-              <View className="pt-2.5 flex-row items-end justify-between px-0.5">
+              <View className="flex-row items-end justify-between px-0.5 pt-2.5">
                 <Text variant="caption" tone="muted" className="font-bold uppercase tracking-wide">
                   {t('chat.info.members', { count: c.memberCount })}
                 </Text>
@@ -268,7 +268,7 @@ export function ChatInfoScreen({
               <Text
                 variant="caption"
                 tone="muted"
-                className="pt-2.5 px-0.5 font-bold uppercase tracking-wide"
+                className="px-0.5 pt-2.5 font-bold uppercase tracking-wide"
               >
                 {t('chat.info.common', { count: common.data?.length ?? 0 })}
               </Text>

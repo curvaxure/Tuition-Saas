@@ -98,7 +98,7 @@ export function ChatMenu({
                   onClose();
                   entry.onPress();
                 }}
-                className="py-2.5 min-h-10 justify-center rounded-lg px-3 hover:bg-subtle active:bg-subtle"
+                className="min-h-10 justify-center rounded-lg px-3 py-2.5 hover:bg-subtle active:bg-subtle"
               >
                 <Text>{entry.label}</Text>
               </Pressable>

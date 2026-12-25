@@ -9,6 +9,7 @@ import {
   phoneTabsFor,
   PROFILE_ITEMS,
   SECTION_ROUTES,
+  sideNavSections,
 } from '@/features/shell/navConfig';
 import { SideNav } from '@/features/shell/SideNav';
 import { useBreakpoint } from '@/lib/useBreakpoint';
@@ -34,7 +35,7 @@ export function ParentShell() {
           <TabTrigger key={route.name} name={route.name} href={route.href as never} />
         ))}
       </TabList>
-      {wide ? <SideNav items={items} active={active} /> : null}
+      {wide ? <SideNav sections={sideNavSections('parent', items)} active={active} /> : null}
       <View className="w-full flex-1">
         <TabSlot style={{ flex: 1, minHeight: 0 }} />
         {wide || !onTabPage ? null : (

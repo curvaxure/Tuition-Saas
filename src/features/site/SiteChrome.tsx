@@ -18,7 +18,7 @@ export function SiteLogo({ onInk }: { onInk?: boolean }) {
   const { colors } = useTheme();
   return (
     <Link href={SITE_ROUTES.home} accessibilityLabel={t('site.nav.home')}>
-      <View className="gap-2.5 flex-row items-center">
+      <View className="flex-row items-center gap-2.5">
         <View
           aria-hidden
           className={cn(

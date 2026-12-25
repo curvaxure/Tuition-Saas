@@ -209,7 +209,7 @@ export function IconTile({
 /** Canvas .tick: a green check and a line of text. */
 export function Tick({ children, onInk }: { children: string; onInk?: boolean }) {
   return (
-    <View className="gap-2.5 flex-row items-start">
+    <View className="flex-row items-start gap-2.5">
       <View className="mt-0.5">
         <Icon icon={Check} size={16} tone={onInk ? 'onInk' : 'success'} />
       </View>
@@ -261,7 +261,7 @@ export function FeatureCard({
   large?: boolean;
 }) {
   return (
-    <SiteCard className={large ? 'gap-2.5 h-full' : 'h-full gap-1.5'}>
+    <SiteCard className={large ? 'h-full gap-2.5' : 'h-full gap-1.5'}>
       {icon ? <IconTile icon={icon} tone={tone} /> : null}
       <Text
         variant={large ? 'title' : 'body'}

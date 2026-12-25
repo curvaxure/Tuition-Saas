@@ -95,7 +95,7 @@ export function ChatListPane({
 
   return (
     <View className="flex-1 bg-surface">
-      <View className="gap-2.5 pb-2.5 px-4 pt-1">
+      <View className="gap-2.5 px-4 pb-2.5 pt-1">
         <ChatSearch
           value={query}
           onChangeText={setQuery}
@@ -150,7 +150,7 @@ export function ChatListPane({
             <ChatRow row={item} meId={meId} selected={item.id === selectedId} onOpen={onOpen} />
           )}
           ListEmptyComponent={
-            <View className="gap-2.5 items-center px-6 py-10">
+            <View className="items-center gap-2.5 px-6 py-10">
               <View className="h-9 w-9 items-center justify-center rounded-lg bg-subtle">
                 <Icon icon={Search} size={20} tone="secondary" />
               </View>

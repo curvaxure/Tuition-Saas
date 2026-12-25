@@ -183,7 +183,7 @@ function CompareTable({ rows }: { rows: (PublicPlan | undefined)[] }) {
         <View accessibilityRole="table" style={{ minWidth: 760, flex: 1 }}>
           <View accessibilityRole="row" className="flex-row border-b border-default">
             {heads.map((head, i) => (
-              <View key={head} style={{ flex: i === 0 ? 1.6 : 1 }} className="py-2.5 px-3.5">
+              <View key={head} style={{ flex: i === 0 ? 1.6 : 1 }} className="px-3.5 py-2.5">
                 <Text
                   accessibilityRole="columnheader"
                   tone="muted"

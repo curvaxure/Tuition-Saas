@@ -85,7 +85,7 @@ export function PlatformShell({ role }: { role: PlatformRole }) {
   if (phone) {
     return (
       <View className="flex-1 bg-base" style={{ paddingTop: insets.top }}>
-        <View className="gap-2.5 flex-row items-center px-4 pb-2 pt-3">
+        <View className="flex-row items-center gap-2.5 px-4 pb-2 pt-3">
           <BrandTile />
           <View className="flex-1">
             <Text className="font-bold">{t('saas.brandName')}</Text>
@@ -132,7 +132,7 @@ export function PlatformShell({ role }: { role: PlatformRole }) {
         style={{ paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20 }}
         className="w-console-nav gap-1 border-r border-default px-3.5"
       >
-        <View className="gap-2.5 flex-row items-center px-1.5 pb-3.5">
+        <View className="flex-row items-center gap-2.5 px-1.5 pb-3.5">
           <BrandTile />
           <View className="flex-1">
             <Text className="font-bold text-body-tight" numberOfLines={1}>

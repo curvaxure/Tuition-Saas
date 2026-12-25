@@ -27,7 +27,7 @@ export function ConsolePage({
     <ScrollView
       contentContainerClassName={cn('w-full gap-5', phone ? 'px-4 pb-8 pt-4' : 'px-8 pb-10 pt-6')}
     >
-      <View className="gap-2.5 flex-row flex-wrap items-center">
+      <View className="flex-row flex-wrap items-center gap-2.5">
         <View className="min-w-0 flex-1">
           {typeof title === 'string' ? (
             <Text accessibilityRole="header" className="font-bold text-page-title tracking-page">

@@ -151,7 +151,7 @@ export function ConversationView({
         <Text
           variant="caption"
           tone="muted"
-          className="px-2.5 my-1 self-center rounded-md border border-default bg-surface py-0.5 font-semibold"
+          className="my-1 self-center rounded-md border border-default bg-surface px-2.5 py-0.5 font-semibold"
         >
           {item.label}
         </Text>
@@ -260,7 +260,7 @@ function Header({
     <View
       style={insetTop ? { paddingTop: insets.top + 10 } : undefined}
       className={cn(
-        'pb-2.5 flex-row items-center gap-1 border-b border-default bg-surface px-1.5',
+        'flex-row items-center gap-1 border-b border-default bg-surface px-1.5 pb-2.5',
         !insetTop && 'pt-2.5',
       )}
     >
@@ -279,7 +279,7 @@ function Header({
         accessibilityLabel={t('chat.conversation.openInfo')}
         disabled={!c}
         onPress={() => c && router.push(`/chat/${c.id}/info`)}
-        className="gap-2.5 min-w-0 flex-1 flex-row items-center rounded-lg px-1.5 py-1 hover:bg-subtle"
+        className="min-w-0 flex-1 flex-row items-center gap-2.5 rounded-lg px-1.5 py-1 hover:bg-subtle"
       >
         <ChatAvatar
           name={c?.title ?? ''}
@@ -323,7 +323,7 @@ function Footer({
   const bar = (children: React.ReactNode) => (
     <View
       style={{ paddingBottom: Math.max(insets.bottom, 20) }}
-      className="gap-2.5 flex-row items-center justify-center border-t border-default bg-surface px-4 pt-3.5"
+      className="flex-row items-center justify-center gap-2.5 border-t border-default bg-surface px-4 pt-3.5"
     >
       {children}
     </View>

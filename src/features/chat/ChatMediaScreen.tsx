@@ -95,7 +95,7 @@ export function ChatMediaScreen({ id }: { id: string }) {
         ) : tab === 'media' ? (
           <View className="flex-row flex-wrap gap-2">
             {photos.map((m, i) => (
-              <View key={m.id} className="basis-24 w-1/3 grow">
+              <View key={m.id} className="w-1/3 grow basis-24">
                 <MediaThumb message={m} index={i} />
               </View>
             ))}

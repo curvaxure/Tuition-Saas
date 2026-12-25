@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
-import { Icon, Text, type IconTone } from '@/components/ui';
+import { Icon, Text, type IconTone, type TextTone } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { formatDate, istDate } from '@/lib/dates';
 import { formatRupees } from '@/lib/money';
@@ -147,7 +147,7 @@ export function UsageBars({
   );
 }
 
-const STATE_STYLE: Record<CentreState, { icon: LucideIcon; tone: IconTone }> = {
+const STATE_STYLE: Record<CentreState, { icon: LucideIcon; tone: IconTone & TextTone }> = {
   active: { icon: Check, tone: 'success' },
   trial: { icon: Clock, tone: 'info' },
   past_due: { icon: CircleAlert, tone: 'error' },
@@ -272,7 +272,7 @@ export function Eyebrow({ children }: { children: string }) {
     <Text
       accessibilityRole="header"
       tone="muted"
-      className="mt-2.5 mx-0.5 font-bold text-caption uppercase tracking-eyebrow"
+      className="mx-0.5 mt-2.5 font-bold text-caption uppercase tracking-eyebrow"
     >
       {children}
     </Text>

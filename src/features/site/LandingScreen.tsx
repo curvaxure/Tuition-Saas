@@ -43,7 +43,7 @@ import { SitePage } from './SitePage';
 
 function SectionIntro({ kicker, title, lead }: { kicker?: string; title: string; lead?: string }) {
   return (
-    <View className="gap-2.5 max-w-site-text">
+    <View className="max-w-site-text gap-2.5">
       {kicker ? <Kicker>{kicker}</Kicker> : null}
       <SectionTitle>{title}</SectionTitle>
       {lead ? <Lead>{lead}</Lead> : null}

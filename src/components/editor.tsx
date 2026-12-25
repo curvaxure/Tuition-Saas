@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { Button, Card, Checkbox, ErrorState, Heading, Skeleton, Text } from '@/components/ui';
+import { Button, Card, Checkbox, ErrorState, Heading, SkeletonList, Text } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 
@@ -121,18 +121,17 @@ export function ChoiceChips<T extends string>({
             accessibilityRole="tab"
             aria-selected={selected}
             onPress={() => onChange(option.value)}
+            // Canvas .fchip: 36 high (the touch area stays 48), round, --line2
+            // edge, 14/18 semibold ink2; on: ink fill with white text.
+            hitSlop={6}
             className={cn(
-              'min-h-12 items-center justify-center rounded-md border px-4',
+              'min-h-9 items-center justify-center rounded-full border px-3.5',
               selected
-                ? 'border-accent bg-accent-soft'
-                : 'border-default bg-surface hover:bg-subtle active:bg-subtle',
+                ? 'border-ink bg-ink'
+                : 'border-strong bg-surface hover:bg-subtle active:bg-subtle',
             )}
           >
-            <Text
-              variant="small"
-              tone={selected ? 'primary' : 'secondary'}
-              className={selected ? 'font-semibold' : undefined}
-            >
+            <Text variant="label" tone={selected ? 'onInk' : 'secondary'}>
               {option.label}
             </Text>
           </Pressable>
@@ -254,13 +253,7 @@ export function QueryView({
   children: ReactNode;
 }) {
   if (pending) {
-    return (
-      <View className="gap-2">
-        <Skeleton className="h-14" />
-        <Skeleton className="h-14" />
-        <Skeleton className="h-14" />
-      </View>
-    );
+    return <SkeletonList />;
   }
   if (error) return <ErrorState onRetry={onRetry} />;
   return <>{children}</>;

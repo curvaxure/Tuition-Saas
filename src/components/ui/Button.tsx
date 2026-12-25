@@ -9,33 +9,35 @@ import { Icon, type IconTone } from './Icon';
 import { Text, type TextTone } from './Text';
 
 /**
- * primary: the main action (yellow, filled). secondary: other actions (blue
- * tint). outline: neutral (Cancel, Back). ghost: minor, text only. danger:
- * delete, sign out, refund. ink: dark filled (canvas .btn.ink, website "Talk
- * to sales" and "See plans and prices"). inkOutline: outline on the dark
- * website band. destructive: filled red confirm (cancel plan, delete).
+ * Canvas .btn kinds (design/canvas/shared.css): primary (.p) = the main
+ * action, yellow; secondary (.s) = other actions, blue tint; outline (.o) =
+ * neutral (Cancel, Back), white with a --line2 edge; ghost (.g) = minor,
+ * text only in ink2; danger (.d) = delete, sign out, refund, red tint;
+ * ink (.ink) = dark filled (a done or confirmed step, website "Talk to
+ * sales"); inkOutline = outline on the dark website band; destructive =
+ * filled red confirm (cancel plan, delete).
  */
 export type ButtonVariant =
   'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'ink' | 'inkOutline' | 'destructive';
-/** sm: canvas .btn.sm, 40 high (website header, inline actions). */
+/** Canvas .btn.sm 40 high, .btn 48, .btn.lg 56. */
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const containerClass: Record<ButtonVariant, string> = {
   primary: 'bg-accent hover:bg-accent-strong active:bg-accent-strong',
-  secondary: 'bg-accent2-soft hover:bg-subtle active:bg-subtle',
+  secondary: 'bg-accent2-soft hover:opacity-90 active:opacity-80',
   outline: 'border border-strong bg-surface hover:bg-subtle active:bg-subtle',
   ghost: 'bg-transparent hover:bg-subtle active:bg-subtle',
-  danger: 'border border-strong bg-surface hover:bg-error-soft active:bg-error-soft',
-  ink: 'bg-ink hover:opacity-90 active:opacity-90',
-  inkOutline: 'border border-on-ink-muted bg-transparent hover:opacity-90 active:opacity-90',
-  destructive: 'bg-error hover:opacity-90 active:opacity-90',
+  danger: 'bg-error-soft hover:opacity-90 active:opacity-80',
+  ink: 'bg-ink hover:opacity-90 active:opacity-80',
+  inkOutline: 'border border-on-ink-muted bg-transparent hover:opacity-90 active:opacity-80',
+  destructive: 'bg-error hover:opacity-90 active:opacity-80',
 };
 
 const labelTone: Record<ButtonVariant, TextTone & IconTone> = {
   primary: 'onAccent',
   secondary: 'accent2',
   outline: 'primary',
-  ghost: 'accent',
+  ghost: 'secondary',
   danger: 'error',
   ink: 'onInk',
   inkOutline: 'onInk',
@@ -46,11 +48,23 @@ const spinnerToken: Record<ButtonVariant, TokenName> = {
   primary: '--text-on-accent',
   secondary: '--accent-secondary-text',
   outline: '--text-primary',
-  ghost: '--accent-primary-text',
+  ghost: '--text-secondary',
   danger: '--state-error',
   ink: '--bg-base',
   inkOutline: '--bg-base',
   destructive: '--bg-base',
+};
+
+const sizeClass: Record<ButtonSize, string> = {
+  sm: 'min-h-10 rounded-lg px-3.5',
+  md: 'min-h-12 rounded-xl px-5',
+  lg: 'min-h-14 rounded-xl px-5',
+};
+
+const labelSize: Record<ButtonSize, string> = {
+  sm: 'text-label',
+  md: 'text-body',
+  lg: 'text-lead',
 };
 
 export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
@@ -91,10 +105,10 @@ export function Button({
       aria-busy={loading}
       disabled={inactive}
       className={cn(
-        // Canvas .btn: radius 14, 48 high (lg 56), 20 side padding.
+        // Canvas .btn: radius 14, 48 high (lg 56), 20 side padding; .sm 40
+        // high, radius 12, 14 side padding.
         'flex-row items-center justify-center gap-2',
-        size === 'sm' ? 'min-h-10 rounded-lg px-3.5' : 'rounded-xl px-5',
-        size === 'lg' ? 'min-h-14' : size === 'md' ? 'min-h-12' : null,
+        sizeClass[size],
         fullWidth ? 'w-full' : align === 'center' ? 'self-center' : 'self-start',
         containerClass[variant],
         inactive && !loading && 'opacity-50',
@@ -105,20 +119,14 @@ export function Button({
       {loading ? (
         <ActivityIndicator size="small" color={colors[spinnerToken[variant]]} />
       ) : icon ? (
-        <Icon icon={icon} size={20} tone={labelTone[variant]} />
+        <Icon icon={icon} size={size === 'sm' ? 16 : 20} tone={labelTone[variant]} />
       ) : null}
-      <Text
-        variant="bodyStrong"
-        tone={labelTone[variant]}
-        className={cn(
-          'font-bold',
-          size === 'lg' && 'text-button-lg',
-          size === 'sm' && 'text-label',
-        )}
-      >
+      <Text tone={labelTone[variant]} className={cn('font-bold', labelSize[size])}>
         {label}
       </Text>
-      {iconRight && !loading ? <Icon icon={iconRight} size={20} tone={labelTone[variant]} /> : null}
+      {iconRight && !loading ? (
+        <Icon icon={iconRight} size={size === 'sm' ? 16 : 20} tone={labelTone[variant]} />
+      ) : null}
     </Pressable>
   );
 }

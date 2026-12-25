@@ -105,7 +105,7 @@ export function RequestsSheet({
           </Card>
         ))}
         {pending.length === 0 ? (
-          <View className="gap-2.5 items-center px-6 py-5">
+          <View className="items-center gap-2.5 px-6 py-5">
             <View className="flex-row items-center gap-1.5">
               <Icon icon={CircleCheck} size={16} tone="success" />
               <Text variant="small" tone="success" className="font-semibold">

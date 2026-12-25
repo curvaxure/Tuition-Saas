@@ -212,7 +212,7 @@ export function NewGroupScreen({
                 <Text
                   variant="caption"
                   tone="muted"
-                  className="pt-2.5 px-0.5 font-bold uppercase tracking-wide"
+                  className="px-0.5 pt-2.5 font-bold uppercase tracking-wide"
                 >
                   {t(`chat.rolesPlural.${g.role}`)}
                 </Text>

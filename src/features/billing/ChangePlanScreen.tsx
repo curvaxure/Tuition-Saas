@@ -81,7 +81,7 @@ export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string })
   if (phone) {
     return (
       <ScrollView contentContainerClassName="gap-3 px-4 pb-7 pt-2">
-        <View className="gap-2.5 flex-row items-center">
+        <View className="flex-row items-center gap-2.5">
           <IconButton
             icon={ArrowLeft}
             accessibilityLabel={t('billing.plans.backToBilling')}
@@ -103,7 +103,7 @@ export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string })
 
   return (
     <ScrollView contentContainerClassName="w-full max-w-content self-center gap-5 px-8 pb-10 pt-6">
-      <View className="gap-2.5 flex-row flex-wrap items-center">
+      <View className="flex-row flex-wrap items-center gap-2.5">
         <IconButton
           icon={ArrowLeft}
           accessibilityLabel={t('billing.plans.backToBilling')}

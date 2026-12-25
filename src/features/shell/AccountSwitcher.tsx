@@ -1,14 +1,16 @@
 import { router } from 'expo-router';
-import { LockKeyhole, LogOut, UserPlus, UserRound } from 'lucide-react-native';
+import { ChevronDown, LockKeyhole, LogOut, UserPlus, UserRound } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable } from 'react-native';
 
 import { PersonAvatar } from '@/components/files/PersonAvatar';
-import { Menu, Text, useMenuAnchor, useToast, type MenuItem } from '@/components/ui';
+import { Icon, Menu, Text, useMenuAnchor, useToast, type MenuItem } from '@/components/ui';
 import { useSession } from '@/features/auth/SessionProvider';
 import { useMyDetails } from '@/features/profile/queries';
+import { cn } from '@/lib/cn';
 import { toAppError } from '@/lib/errors';
+import { useBreakpoint } from '@/lib/useBreakpoint';
 import { firstName } from '@/lib/names';
 import { MAX_CHILDREN, MAX_PARENTS } from '@/services/authService';
 
@@ -24,6 +26,7 @@ export function AccountSwitcher({ extraItems }: { extraItems: readonly MenuItem[
   const [open, setOpen] = useState(false);
   const { ref: anchorRef, anchor, measure: measureAnchor } = useMenuAnchor();
   const photo = useMyDetails(state.status === 'signedIn').data?.avatarFileId ?? null;
+  const wide = useBreakpoint() !== 'phone';
   if (state.status !== 'signedIn') return null;
 
   const me = state.user.profile;
@@ -107,14 +110,20 @@ export function AccountSwitcher({ extraItems }: { extraItems: readonly MenuItem[
           measureAnchor();
           setOpen(true);
         }}
-        className="min-h-12 min-w-12 flex-row items-center justify-center gap-2 rounded-full px-1 hover:bg-subtle active:bg-subtle"
+        // Phones: the 32 px avatar (canvas S-Home). Wide screens: a chip with
+        // the avatar, first name and a chevron (canvas W-S-Home).
+        className={cn(
+          'flex-row items-center justify-center gap-2 rounded-full hover:bg-subtle active:bg-subtle',
+          wide ? 'min-h-10 border border-default py-1 pl-1 pr-2.5' : 'min-h-12 min-w-12 px-1',
+        )}
       >
-        <PersonAvatar name={me.fullName} fileId={photo} />
-        {siblings ? (
-          <Text variant="bodyStrong" numberOfLines={1} className="pr-2">
+        <PersonAvatar name={me.fullName} fileId={photo} size="sm" />
+        {siblings || wide ? (
+          <Text variant="label" numberOfLines={1} className="font-bold">
             {name}
           </Text>
         ) : null}
+        {wide ? <Icon icon={ChevronDown} size={16} tone="muted" /> : null}
       </Pressable>
       <Menu
         visible={open}

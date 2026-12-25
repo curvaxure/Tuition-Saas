@@ -66,7 +66,7 @@ export function BrandStep({ setup }: { setup: CentreSetup }) {
         <Text tone="secondary" className="font-semibold text-label">
           {t('onboarding.brand.colour')}
         </Text>
-        <View className="gap-2.5 flex-row flex-wrap">
+        <View className="flex-row flex-wrap gap-2.5">
           {BRAND_COLOURS.map((c) => {
             const on = c.toUpperCase() === colour.toUpperCase();
             return (

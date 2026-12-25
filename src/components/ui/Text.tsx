@@ -3,7 +3,16 @@ import { Text as RNText, type TextProps as RNTextProps } from 'react-native';
 import { cn } from '@/lib/cn';
 
 export type TextVariant =
-  'display' | 'title' | 'heading' | 'body' | 'bodyStrong' | 'small' | 'caption';
+  | 'display'
+  | 'page'
+  | 'title'
+  | 'heading'
+  | 'body'
+  | 'bodyStrong'
+  | 'label'
+  | 'small'
+  | 'caption'
+  | 'eyebrow';
 
 export type TextTone =
   | 'primary'
@@ -23,14 +32,20 @@ export type TextTone =
   | 'onInk'
   | 'onInkMuted';
 
+// Canvas type (design/canvas/shared.css): .display 28/34 700, web .wtop h1
+// 24/30 700, .top h1 20/26 700, .h2 17/22 600, body 15/22, .field label and
+// .st 14/18 600, .small 13/18, .cap 12/16 500, .eyebrow 12/16 700 uppercase.
 const variantClass: Record<TextVariant, string> = {
-  display: 'text-display font-bold',
-  title: 'text-title font-semibold',
+  display: 'text-display font-bold tracking-display',
+  page: 'text-page font-bold tracking-title',
+  title: 'text-title font-bold tracking-title',
   heading: 'text-heading font-semibold',
   body: 'text-body font-sans',
   bodyStrong: 'text-body font-semibold',
+  label: 'text-label font-semibold',
   small: 'text-small font-sans',
   caption: 'text-caption font-medium',
+  eyebrow: 'text-caption font-bold uppercase tracking-eyebrow',
 };
 
 const toneClass: Record<TextTone, string> = {

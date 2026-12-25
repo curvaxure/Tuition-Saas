@@ -76,7 +76,7 @@ export function Composer({ onSend }: { onSend: (message: NewMessage) => void }) 
     <>
       <View
         style={{ paddingBottom: Math.max(insets.bottom, 18) }}
-        className="pt-2.5 flex-row items-center gap-2 border-t border-default bg-surface px-3"
+        className="flex-row items-center gap-2 border-t border-default bg-surface px-3 pt-2.5"
       >
         <Pressable
           accessibilityRole="button"

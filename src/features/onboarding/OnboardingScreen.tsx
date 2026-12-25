@@ -142,7 +142,7 @@ const canSkip = (index: number) => index > 1 && index < LAST;
 function WideNav({ index, busy, onBack, onSkip, onSave }: NavProps) {
   const { t } = useTranslation();
   return (
-    <View className="gap-2.5 flex-row items-center">
+    <View className="flex-row items-center gap-2.5">
       {index > 0 ? (
         <Button label={t('onboarding.back')} icon={ArrowLeft} variant="outline" onPress={onBack} />
       ) : null}
@@ -181,7 +181,7 @@ function PhoneFrame({
     <View className="flex-1 bg-base">
       <View
         style={{ paddingTop: insets.top }}
-        className="gap-2.5 flex-row items-center px-4 pb-2 pt-3.5"
+        className="flex-row items-center gap-2.5 px-4 pb-2 pt-3.5"
       >
         <View className="min-w-0 flex-1">
           <Text variant="small" tone="muted" className="font-medium">
@@ -208,7 +208,7 @@ function PhoneFrame({
       {index < LAST ? (
         <View
           style={{ paddingBottom: insets.bottom + 18 }}
-          className="gap-2.5 flex-row border-t border-default bg-surface px-4 pt-3"
+          className="flex-row gap-2.5 border-t border-default bg-surface px-4 pt-3"
         >
           {index > 0 ? (
             <IconButton
@@ -250,7 +250,7 @@ function Sidebar({
   const { colors } = useTheme();
   return (
     <View className="w-wizard gap-1 border-r border-default px-3.5 py-5">
-      <View className="gap-2.5 flex-row items-center px-1.5 pb-3.5">
+      <View className="flex-row items-center gap-2.5 px-1.5 pb-3.5">
         <View aria-hidden className="h-10 w-10 items-center justify-center rounded-lg bg-ink">
           <GraduationCap size={20} color={colors['--accent-primary']} strokeWidth={2} />
         </View>

@@ -122,7 +122,7 @@ function InvoiceBody({ invoice }: { invoice: Invoice }) {
       </View>
 
       <View>
-        <View className="py-2.5 flex-row border-b border-default">
+        <View className="flex-row border-b border-default py-2.5">
           <Text tone="muted" className="flex-1 font-bold text-caption uppercase tracking-eyebrow">
             {t('billing.invoicePage.item')}
           </Text>
@@ -198,7 +198,7 @@ export function InvoiceScreen({ id }: { id: string }) {
         phone ? 'gap-3 px-4 pb-7 pt-2' : 'w-full max-w-content self-center gap-5 px-8 pb-10 pt-6'
       }
     >
-      <View className="gap-2.5 flex-row flex-wrap items-center">
+      <View className="flex-row flex-wrap items-center gap-2.5">
         <IconButton
           icon={ArrowLeft}
           accessibilityLabel={t('billing.plans.backToBilling')}
