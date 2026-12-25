@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CalendarClock, RotateCcw, XCircle } from 'lucide-react-native';
+import { CalendarClock, RotateCcw, X, XCircle } from 'lucide-react-native';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -37,10 +37,13 @@ export function LectureChanges({
   lecture,
   allowMove,
   onDone,
+  compact = false,
 }: {
   lecture: Lecture;
   allowMove: boolean;
   onDone?: () => void;
+  /** Two outline buttons side by side, no card (canvas T-Lecture). */
+  compact?: boolean;
 }) {
   const { t } = useTranslation();
   const toast = useToast();
@@ -73,6 +76,29 @@ export function LectureChanges({
         onClose={() => setMode('idle')}
         onDone={() => finish(t('timetable.change.moved'))}
       />
+    );
+  }
+
+  if (compact && lecture.status !== 'cancelled') {
+    return (
+      <View className="flex-row gap-3">
+        <Button
+          label={t('timetable.change.cancel')}
+          icon={X}
+          variant="outline"
+          className="flex-1"
+          onPress={() => setMode('cancel')}
+        />
+        {allowMove ? (
+          <Button
+            label={t('timetable.change.reschedule')}
+            icon={CalendarClock}
+            variant="outline"
+            className="flex-1"
+            onPress={() => setMode('move')}
+          />
+        ) : null}
+      </View>
     );
   }
 

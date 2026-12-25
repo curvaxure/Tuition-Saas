@@ -3,11 +3,21 @@
 // eyebrow titles with a link, cards of rows with a heading (.ph), subject
 // squares (.subj), the time column of a lecture (.lec .time) and the stat
 // tiles of Today. Tokens only (ui-context.md).
-import type { LucideIcon } from 'lucide-react-native';
+import { ChevronLeft, type LucideIcon } from 'lucide-react-native';
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Card, Icon, Text, type CardTone, type IconTileTone, type IconTone } from '@/components/ui';
+import {
+  Card,
+  Icon,
+  IconButton,
+  Text,
+  type CardTone,
+  type IconTileTone,
+  type IconTone,
+} from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { formatIstTime } from '@/lib/dates';
 import { useBreakpoint } from '@/lib/useBreakpoint';
@@ -296,4 +306,58 @@ export function greetingPart(now: Date = new Date()): 'morning' | 'afternoon' | 
   if (hour < 12) return 'morning';
   if (hour < 17) return 'afternoon';
   return 'evening';
+}
+
+/**
+ * Canvas .top on a page opened from a list (.back + the page title): a
+ * 40 px back button pulled into the edge and the title, inside the body
+ * (the shell's top bar keeps the section's name).
+ */
+export function BackRow({
+  title,
+  sub,
+  onBack,
+  right,
+}: {
+  title: string;
+  sub?: string;
+  onBack: () => void;
+  right?: ReactNode;
+}) {
+  const { t } = useTranslation();
+  return (
+    <View className="flex-row items-center gap-2.5">
+      <IconButton
+        icon={ChevronLeft}
+        size={24}
+        accessibilityLabel={t('shell.back')}
+        onPress={onBack}
+        className="-ml-3"
+      />
+      <View className="min-w-0 flex-1">
+        <Text accessibilityRole="header" variant="title" numberOfLines={1}>
+          {title}
+        </Text>
+        {sub ? (
+          <Text variant="small" tone="muted" className="font-medium" numberOfLines={1}>
+            {sub}
+          </Text>
+        ) : null}
+      </View>
+      {right}
+    </View>
+  );
+}
+
+/** Canvas .sticky: the action bar at the foot (12 16 18, hairline on top). */
+export function StickyBar({ children }: { children: ReactNode }) {
+  const insets = useSafeAreaInsets();
+  return (
+    <View
+      className="flex-row gap-2.5 border-t border-default bg-surface px-4 pt-3 tablet:px-8"
+      style={{ paddingBottom: 18 + insets.bottom }}
+    >
+      {children}
+    </View>
+  );
 }

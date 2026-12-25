@@ -235,7 +235,8 @@
       "moveSave": "Move lecture",
       "moved": "Lecture moved. The batch has been told.",
       "restored": "Lecture restored. The batch has been told.",
-      "restoreHint": "It goes back to its time and room, if they are still free."
+      "restoreHint": "It goes back to its time and room, if they are still free.",
+      "reschedule": "Reschedule"
     },
     "calendar": {
       "previous": "Previous month",
@@ -244,6 +245,29 @@
       "day": "{{day}}, {{count}} lectures",
       "more": "+{{count}} more",
       "noLectures": "No lectures on this day."
+    },
+    "teacher": {
+      "view": "Show",
+      "week": "Week",
+      "month": "Month",
+      "previous": "Previous week",
+      "next": "Next week",
+      "range": "{{from}} to {{to}}",
+      "weekOf": "Week of {{date}}",
+      "sub_one": "{{count}} lecture this week · {{hours}} h",
+      "sub_other": "{{count}} lectures this week · {{hours}} h",
+      "none": "No lectures this week.",
+      "hint": "Open a lecture to add class notes, or to cancel or move it.",
+      "thisWeek": "This week",
+      "lectures": "Lectures",
+      "hours": "Hours",
+      "hoursValue": "{{count}} h",
+      "cancelled": "Cancelled",
+      "lecture": "Lecture",
+      "meetLink": "Meeting link",
+      "join": "Join",
+      "content": "Content for this lecture",
+      "notFound": "This lecture was removed or you cannot see it."
     }
   },
   "auth": {
