@@ -29,11 +29,9 @@ Adds a discount, scholarship, fine or waiver. Credits may not take the year's ba
 
 ## `adopt_definer_functions`
 
-Run at the end of every later migration that adds definer functions.
-
 - **Arguments:** `none`
 - **Returns:** `integer`
-- **Defined:** [supabase/migrations/20261224000100_tenancy.sql:496](../../supabase/migrations/20261224000100_tenancy.sql#L496)
+- **Defined:** [supabase/migrations/20261225170400_advisor_hardening.sql:65](../../supabase/migrations/20261225170400_advisor_hardening.sql#L65)
 - **Called from:** SQL only (triggers, policies, other functions, tests)
 
 ## `announcement_list`
@@ -1449,7 +1447,7 @@ Recently deleted (30 days): enquiries and content notes of a branch.
 - **Arguments:** `p_branch uuid`
 - **Returns:** `table (kind text, id uuid, title text, detail text, deleted_at timestamptz)`
 - **Defined:** [supabase/migrations/20261225170200_chapters_and_restore.sql:89](../../supabase/migrations/20261225170200_chapters_and_restore.sql#L89)
-- **Called from:** SQL only (triggers, policies, other functions, tests)
+- **Called from:** [src/services/deletedApi.ts:72](../../src/services/deletedApi.ts#L72)
 
 ## `doubt_detail`
 
@@ -3122,7 +3120,7 @@ The SuperAdmin marks a report resolved (or open again).
 - **Arguments:** `p_kind text, p_id uuid`
 - **Returns:** `void`
 - **Defined:** [supabase/migrations/20261225170200_chapters_and_restore.sql:113](../../supabase/migrations/20261225170200_chapters_and_restore.sql#L113)
-- **Called from:** SQL only (triggers, policies, other functions, tests)
+- **Called from:** [src/services/deletedApi.ts:143](../../src/services/deletedApi.ts#L143)
 
 ## `restore_lecture`
 
@@ -3136,7 +3134,7 @@ The SuperAdmin marks a report resolved (or open again).
 - **Arguments:** `p_user uuid`
 - **Returns:** `void`
 - **Defined:** [supabase/migrations/20261210000400_accounts.sql:525](../../supabase/migrations/20261210000400_accounts.sql#L525)
-- **Called from:** [src/services/accountsApi.ts:102](../../src/services/accountsApi.ts#L102), [src/services/deletedApi.ts:127](../../src/services/deletedApi.ts#L127)
+- **Called from:** [src/services/accountsApi.ts:102](../../src/services/accountsApi.ts#L102), [src/services/deletedApi.ts:147](../../src/services/deletedApi.ts#L147)
 
 ## `reverse_payment`
 

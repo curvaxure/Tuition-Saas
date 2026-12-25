@@ -67,6 +67,10 @@ is the working agreement.
   `M3-parent.md`, `M4-chat.md`, `M5-policies.md` for modules, in the format
   of the existing specs (rules, screens, database, tests, decisions).
 - Update `context/progress-tracker.md` and the code map for what you add.
+- After every major change (a new feature, screen, module, migration
+  group, security change or setup step), update `README.md` in the same
+  branch so it still describes the app as it is: features, modules,
+  roles, tests, setup and known gaps. Rule from the owner (2026-12-25).
 - Every choice you made yourself goes in your spec under Decisions.
 
 ## Reporting

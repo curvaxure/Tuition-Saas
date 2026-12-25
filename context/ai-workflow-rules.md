@@ -89,6 +89,9 @@ implementation changes:
 - Tokens, components, layouts → `ui-context.md`
 - Feature scope → `project-overview.md` (only with the owner's yes)
 - Always → `progress-tracker.md`
+- Every major change (feature, screen, module, migration group,
+  security change, setup step) → `README.md`, so it still describes the
+  app as it is (owner, 2026-12-25)
 - Code changed → rerun `npm run code-map`, which rewrites
   `context/code-map/` (per feature: files, imports, exports with
   parameters and props, where each is used, backend calls; plus every
@@ -119,3 +122,4 @@ implementation changes:
 9. `progress-tracker.md` reflects the completed work and any new open
    questions.
 10. `npm run code-map` was rerun and its output committed.
+11. `README.md` describes the change if it is a major one.

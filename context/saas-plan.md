@@ -198,8 +198,8 @@ a local reset). Hosted history so far (2026-12-24):
   - `site_leads` has RLS and no policy on purpose (only
     `submit_site_lead` writes it, the console reads it through a definer
     function).
-- Not used by the app yet: `deleted_items` and `restore_item` (enquiries
-  and notes). The Recently deleted screen lists people and rooms only.
+- `deleted_items` and `restore_item` back the enquiries and notes on the
+  Recently deleted screen (with people and rooms).
 - Local `supabase db push` would see different version numbers for the
   grouped files; repair with `supabase migration repair` from a machine
   that can reach the database, or keep applying through the connector.

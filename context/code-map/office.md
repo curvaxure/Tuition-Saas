@@ -71,7 +71,7 @@ Canvas phone .scroll (8/16/28 padding, 12 gap) and web .main (24/32/40 padding, 
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [79](../../src/features/attendance/StaffAttendanceScreen.tsx#L79), [194](../../src/features/attendance/StaffAttendanceScreen.tsx#L194)
   - [src/features/attendance/StaffSheetScreen.tsx](../../src/features/attendance/StaffSheetScreen.tsx) lines [49](../../src/features/attendance/StaffSheetScreen.tsx#L49), [69](../../src/features/attendance/StaffSheetScreen.tsx#L69)
   - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [72](../../src/features/dashboard/DashboardScreen.tsx#L72), [126](../../src/features/dashboard/DashboardScreen.tsx#L126)
-  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [107](../../src/features/deleted/DeletedScreen.tsx#L107), [178](../../src/features/deleted/DeletedScreen.tsx#L178)
+  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [114](../../src/features/deleted/DeletedScreen.tsx#L114), [185](../../src/features/deleted/DeletedScreen.tsx#L185)
   - [src/features/fees/FeesScreen.tsx](../../src/features/fees/FeesScreen.tsx) lines [60](../../src/features/fees/FeesScreen.tsx#L60), [72](../../src/features/fees/FeesScreen.tsx#L72), [80](../../src/features/fees/FeesScreen.tsx#L80), [128](../../src/features/fees/FeesScreen.tsx#L128)
   - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [95](../../src/features/leave/StaffLeaveScreen.tsx#L95), [165](../../src/features/leave/StaffLeaveScreen.tsx#L165)
   - [src/features/office/index.ts](../../src/features/office/index.ts) lines [1](../../src/features/office/index.ts#L1)
@@ -222,7 +222,7 @@ Canvas .tbl: 12 bold uppercase muted heads (10/14 padding), 12/14 cells, a hairl
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [316](../../src/features/attendance/StaffAttendanceScreen.tsx#L316)
   - [src/features/dashboard/BranchTable.tsx](../../src/features/dashboard/BranchTable.tsx) lines [111](../../src/features/dashboard/BranchTable.tsx#L111)
   - [src/features/dashboard/TodayLectures.tsx](../../src/features/dashboard/TodayLectures.tsx) lines [76](../../src/features/dashboard/TodayLectures.tsx#L76)
-  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [123](../../src/features/deleted/DeletedScreen.tsx#L123)
+  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [130](../../src/features/deleted/DeletedScreen.tsx#L130)
   - [src/features/fees/DuesTab.tsx](../../src/features/fees/DuesTab.tsx) lines [171](../../src/features/fees/DuesTab.tsx#L171)
   - [src/features/office/index.ts](../../src/features/office/index.ts) lines [2](../../src/features/office/index.ts#L2)
 

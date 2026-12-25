@@ -29,7 +29,8 @@ https://claude.ai/artifact/B9WDwRL1SJmt1d4nZo2Lp6
 If a context file and that doc disagree, stop and ask.
 
 Update `context/progress-tracker.md` after each
-meaningful implementation change.
+meaningful implementation change, and `README.md` after
+every major change (owner, 2026-12-25).
 
 If implementation changes the architecture, scope, or
 standards documented in the context files, update the

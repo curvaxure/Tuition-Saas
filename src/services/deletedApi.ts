@@ -1,7 +1,9 @@
 // Recently deleted (canvas A-Deleted, W-A-Deleted): people deleted in the
 // last 30 days, who can still be restored before their details are
-// removed, and rooms made inactive. Row-level security limits both to the
-// caller's branches (deleted people need the Accounts switch). Every
+// removed, enquiries and notes deleted in the last 30 days, and rooms made
+// inactive. Row-level security limits people and rooms to the caller's
+// branches (deleted people need the Accounts switch); deleted_items()
+// returns only the enquiries and notes the caller may restore. Every
 // Supabase error leaves this file as an AppError.
 import { toAppError } from '@/lib/errors';
 
@@ -10,15 +12,16 @@ import { supabase } from './supabaseClient';
 /** Days a deleted person can be restored (matches restore_person()). */
 export const RESTORE_DAYS = 30;
 
-export type DeletedKind = 'student' | 'teacher' | 'admin' | 'room';
+export type DeletedKind = 'student' | 'teacher' | 'admin' | 'enquiry' | 'note' | 'room';
 
 export interface DeletedItem {
-  /** Unique across kinds ("person:<id>", "room:<id>"). */
+  /** Unique across kinds ("person:<id>", "enquiry:<id>", "note:<id>", "room:<id>"). */
   key: string;
   kind: DeletedKind;
   id: string;
   name: string;
-  /** Batch of a student, branch for staff and rooms; '' when unknown. */
+  /** Batch of a student, parent of an enquiry, subject of a note, branch
+   * for staff and rooms; '' when unknown. */
   where: string;
   /** When it was deleted; null for a room (made inactive, no date kept). */
   deletedAt: string | null;
@@ -48,7 +51,7 @@ export async function listDeleted(
   now: Date = new Date(),
 ): Promise<DeletedItem[]> {
   const since = cutoff(now);
-  const [students, staff, rooms] = await Promise.all([
+  const [students, staff, records, rooms] = await Promise.all([
     supabase
       .from('students')
       .select(
@@ -66,6 +69,7 @@ export async function listDeleted(
       .gt('deleted_at', since)
       .is('anonymised_at', null)
       .overrideTypes<StaffRow[], { merge: false }>(),
+    supabase.rpc('deleted_items', { p_branch: branchId }),
     supabase
       .from('rooms')
       .select('id, name')
@@ -75,6 +79,7 @@ export async function listDeleted(
   ]);
   if (students.error) throw toAppError(students.error);
   if (staff.error) throw toAppError(staff.error);
+  if (records.error) throw toAppError(records.error);
   if (rooms.error) throw toAppError(rooms.error);
 
   const people: DeletedItem[] = [
@@ -96,6 +101,16 @@ export async function listDeleted(
       where: branchName,
       deletedAt: row.deleted_at,
     })),
+    ...records.data
+      .filter((row) => row.kind === 'enquiry' || row.kind === 'note')
+      .map((row) => ({
+        key: `${row.kind}:${row.id}`,
+        kind: row.kind as 'enquiry' | 'note',
+        id: row.id,
+        name: row.title,
+        where: row.detail ?? '',
+        deletedAt: row.deleted_at,
+      })),
   ].sort((a, b) => (b.deletedAt ?? '').localeCompare(a.deletedAt ?? ''));
 
   return [
@@ -117,10 +132,15 @@ export function daysLeft(deletedAt: string, now: Date = new Date()): number {
   return Math.max(0, RESTORE_DAYS - gone);
 }
 
-/** Brings a person or a room back. */
+/** Brings a person, enquiry, note or room back. */
 export async function restoreItem(item: Pick<DeletedItem, 'kind' | 'id'>): Promise<void> {
   if (item.kind === 'room') {
     const { error } = await supabase.from('rooms').update({ is_active: true }).eq('id', item.id);
+    if (error) throw toAppError(error);
+    return;
+  }
+  if (item.kind === 'enquiry' || item.kind === 'note') {
+    const { error } = await supabase.rpc('restore_item', { p_kind: item.kind, p_id: item.id });
     if (error) throw toAppError(error);
     return;
   }

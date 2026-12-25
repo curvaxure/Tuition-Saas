@@ -91,3 +91,35 @@ test('daysLeft counts down from 30 and stops at 0', () => {
   expect(daysLeft('2026-12-23T09:00:00Z', now)).toBe(28);
   expect(daysLeft('2026-11-01T09:00:00Z', now)).toBe(0);
 });
+
+test('enquiries and notes show for staff without the Accounts switch and restore', async () => {
+  mockProfile.permissions = [];
+  mockList.mockResolvedValue([
+    {
+      key: 'enquiry:e1',
+      kind: 'enquiry',
+      id: 'e1',
+      name: 'Riya Shah',
+      where: 'Meera Shah',
+      deletedAt: twoDaysAgo,
+    },
+    {
+      key: 'note:n1',
+      kind: 'note',
+      id: 'n1',
+      name: 'Light chapter notes',
+      where: 'Science',
+      deletedAt: twoDaysAgo,
+    },
+    ...ITEMS,
+  ]);
+  await wrap(<DeletedScreen />);
+  expect(await screen.findByText('Riya Shah')).toBeTruthy();
+  expect(screen.getByText('Light chapter notes')).toBeTruthy();
+  expect(screen.getByText(/Enquiry · Meera Shah/)).toBeTruthy();
+  expect(screen.getByText(/Note · Science/)).toBeTruthy();
+  // People still need the Accounts switch.
+  expect(screen.queryByText('Om Kulkarni')).toBeNull();
+  await fireEvent.press(screen.getByLabelText('Restore Light chapter notes'));
+  await waitFor(() => expect(mockRestore).toHaveBeenCalledWith({ kind: 'note', id: 'n1' }));
+});

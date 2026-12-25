@@ -418,7 +418,7 @@ Whole days from `from` to `to`, both included.
   - [src/features/announcements/parts.tsx](../../src/features/announcements/parts.tsx) lines [48](../../src/features/announcements/parts.tsx#L48), [84](../../src/features/announcements/parts.tsx#L84)
   - [src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) lines [204](../../src/features/audit/AuditLogScreen.tsx#L204), [254](../../src/features/audit/AuditLogScreen.tsx#L254)
   - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [147](../../src/features/chat/ChatReportsScreen.tsx#L147), [228](../../src/features/chat/ChatReportsScreen.tsx#L228), [234](../../src/features/chat/ChatReportsScreen.tsx#L234)
-  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [86](../../src/features/deleted/DeletedScreen.tsx#L86)
+  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [93](../../src/features/deleted/DeletedScreen.tsx#L93)
   - [src/features/doubts/DoubtScreen.tsx](../../src/features/doubts/DoubtScreen.tsx) lines [212](../../src/features/doubts/DoubtScreen.tsx#L212), [286](../../src/features/doubts/DoubtScreen.tsx#L286)
   - [src/features/doubts/DoubtsTab.tsx](../../src/features/doubts/DoubtsTab.tsx) lines [249](../../src/features/doubts/DoubtsTab.tsx#L249)
   - [src/features/exams/ExamsScreen.tsx](../../src/features/exams/ExamsScreen.tsx) lines [533](../../src/features/exams/ExamsScreen.tsx#L533)
@@ -887,7 +887,7 @@ The AppError code for a database hint, if it names one (used for function answer
 | `error` | `unknown` | yes |  |
 
 - **Returns:** `AppError`
-- **Used in** 118 files, 232 places:
+- **Used in** 118 files, 234 places:
   - [src/components/files/FileUploader.tsx](../../src/components/files/FileUploader.tsx) lines [52](../../src/components/files/FileUploader.tsx#L52), [61](../../src/components/files/FileUploader.tsx#L61)
   - [src/components/files/FileViewer.tsx](../../src/components/files/FileViewer.tsx) lines [61](../../src/components/files/FileViewer.tsx#L61), [105](../../src/components/files/FileViewer.tsx#L105)
   - [src/components/formFields.tsx](../../src/components/formFields.tsx) lines [21](../../src/components/formFields.tsx#L21)
@@ -981,7 +981,7 @@ The AppError code for a database hint, if it names one (used for function answer
   - [src/services/contentApi.ts](../../src/services/contentApi.ts) lines [11](../../src/services/contentApi.ts#L11)
   - [src/services/dashboardApi.ts](../../src/services/dashboardApi.ts) lines [10](../../src/services/dashboardApi.ts#L10)
   - [src/services/dataRequestsApi.ts](../../src/services/dataRequestsApi.ts) lines [74](../../src/services/dataRequestsApi.ts#L74), [89](../../src/services/dataRequestsApi.ts#L89), [109](../../src/services/dataRequestsApi.ts#L109), [123](../../src/services/dataRequestsApi.ts#L123), [139](../../src/services/dataRequestsApi.ts#L139)
-  - [src/services/deletedApi.ts](../../src/services/deletedApi.ts) lines [76](../../src/services/deletedApi.ts#L76), [77](../../src/services/deletedApi.ts#L77), [78](../../src/services/deletedApi.ts#L78), [124](../../src/services/deletedApi.ts#L124), [128](../../src/services/deletedApi.ts#L128)
+  - [src/services/deletedApi.ts](../../src/services/deletedApi.ts) lines [80](../../src/services/deletedApi.ts#L80), [81](../../src/services/deletedApi.ts#L81), [82](../../src/services/deletedApi.ts#L82), [83](../../src/services/deletedApi.ts#L83), [139](../../src/services/deletedApi.ts#L139), [144](../../src/services/deletedApi.ts#L144), [148](../../src/services/deletedApi.ts#L148)
   - [src/services/doubtsApi.ts](../../src/services/doubtsApi.ts) lines [9](../../src/services/doubtsApi.ts#L9)
   - [src/services/enquiriesApi.ts](../../src/services/enquiriesApi.ts) lines [9](../../src/services/enquiriesApi.ts#L9)
   - [src/services/examsApi.ts](../../src/services/examsApi.ts) lines [12](../../src/services/examsApi.ts#L12)
@@ -1579,7 +1579,7 @@ Same limits as the tailwind `tablet:` (768) and `desktop:` (1200) screens.
   - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [59](../../src/features/dashboard/DashboardScreen.tsx#L59), [161](../../src/features/dashboard/DashboardScreen.tsx#L161)
   - [src/features/dashboard/NeedsAction.tsx](../../src/features/dashboard/NeedsAction.tsx) lines [20](../../src/features/dashboard/NeedsAction.tsx#L20)
   - [src/features/dashboard/TodayLectures.tsx](../../src/features/dashboard/TodayLectures.tsx) lines [47](../../src/features/dashboard/TodayLectures.tsx#L47)
-  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [49](../../src/features/deleted/DeletedScreen.tsx#L49)
+  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [54](../../src/features/deleted/DeletedScreen.tsx#L54)
   - [src/features/doubts/AskDoubtScreen.tsx](../../src/features/doubts/AskDoubtScreen.tsx) lines [41](../../src/features/doubts/AskDoubtScreen.tsx#L41)
   - [src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) lines [44](../../src/features/doubts/StudentDoubtScreen.tsx#L44)
   - [src/features/doubts/StudentDoubtsScreen.tsx](../../src/features/doubts/StudentDoubtsScreen.tsx) lines [30](../../src/features/doubts/StudentDoubtsScreen.tsx#L30)
