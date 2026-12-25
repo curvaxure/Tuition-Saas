@@ -256,7 +256,7 @@ export function AdminsScreen() {
   return (
     <View className="flex-1">
       <PageBody>
-        <View className="gap-3 pb-20">
+        <View className="pb-20 gap-3">
           {createdCard}
           {filters}
           {list}
