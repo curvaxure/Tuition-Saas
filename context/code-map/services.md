@@ -393,7 +393,7 @@ Body of create-account (validated again by the function).
 | `emailed_to` | `string \| null` | yes | Where the login details were emailed (Unit 12), or null. |
 
 - **Used in** 4 files, 7 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [94](../../src/features/accounts/AdminsScreen.tsx#L94), [213](../../src/features/accounts/AdminsScreen.tsx#L213)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [98](../../src/features/accounts/AdminsScreen.tsx#L98), [274](../../src/features/accounts/AdminsScreen.tsx#L274)
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [125](../../src/features/accounts/AdmitStudentScreen.tsx#L125), [189](../../src/features/accounts/AdmitStudentScreen.tsx#L189)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [98](../../src/features/accounts/TeachersScreen.tsx#L98), [561](../../src/features/accounts/TeachersScreen.tsx#L561)
   - [src/features/onboarding/steps/StaffStep.tsx](../../src/features/onboarding/steps/StaffStep.tsx) lines [38](../../src/features/onboarding/steps/StaffStep.tsx#L38)
@@ -519,7 +519,7 @@ Active, deactivated or deleted (can be restored for 30 days).
 
 - **Type:** `PersonStatus`
 - **Used in** 4 files, 5 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [48](../../src/features/accounts/AdminsScreen.tsx#L48), [59](../../src/features/accounts/AdminsScreen.tsx#L59)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [49](../../src/features/accounts/AdminsScreen.tsx#L49), [60](../../src/features/accounts/AdminsScreen.tsx#L60)
   - [src/features/accounts/PersonActions.tsx](../../src/features/accounts/PersonActions.tsx) lines [20](../../src/features/accounts/PersonActions.tsx#L20)
   - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [55](../../src/features/accounts/StudentsScreen.tsx#L55)
   - [src/features/people/PeopleScreen.tsx](../../src/features/people/PeopleScreen.tsx) lines [45](../../src/features/people/PeopleScreen.tsx#L45)
@@ -539,8 +539,8 @@ Active, deactivated or deleted (can be restored for 30 days).
 | `branchId` | `string \| null` | yes |  |
 | `permissions` | `("enquiries" \| "announcements" \| "teacher_pay" \| "reports" \| "fees" \| "accounts" \| "academics")[]` | yes |  |
 
-- **Used in** 1 file, 3 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [93](../../src/features/accounts/AdminsScreen.tsx#L93), [404](../../src/features/accounts/AdminsScreen.tsx#L404), [422](../../src/features/accounts/AdminsScreen.tsx#L422)
+- **Used in** 1 file, 2 places:
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [471](../../src/features/accounts/AdminsScreen.tsx#L471), [510](../../src/features/accounts/AdminsScreen.tsx#L510)
 
 #### `listAdmins` — function · [line 157](../../src/services/accountsApi.ts#L157)
 
@@ -8193,7 +8193,7 @@ Saved sibling accounts (Unit 06b): the browser's localStorage, like the session 
 
 - **Used in** 2 files, 3 places:
   - [src/features/setup/BranchLogo.tsx](../../src/features/setup/BranchLogo.tsx) lines [15](../../src/features/setup/BranchLogo.tsx#L15)
-  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [28](../../src/features/setup/BranchesScreen.tsx#L28), [121](../../src/features/setup/BranchesScreen.tsx#L121)
+  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [29](../../src/features/setup/BranchesScreen.tsx#L29), [143](../../src/features/setup/BranchesScreen.tsx#L143)
 
 #### `BranchInput` — interface · [line 30](../../src/services/setupApi.ts#L30)
 

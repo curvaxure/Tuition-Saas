@@ -1330,7 +1330,7 @@ True when every word of `query` appears in at least one of `fields` (any order, 
 
 - **Returns:** `boolean`
 - **Used in** 19 files, 20 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [104](../../src/features/accounts/AdminsScreen.tsx#L104)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [108](../../src/features/accounts/AdminsScreen.tsx#L108)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [145](../../src/features/accounts/TeachersScreen.tsx#L145)
   - [src/features/announcements/parts.tsx](../../src/features/announcements/parts.tsx) lines [122](../../src/features/announcements/parts.tsx#L122)
   - [src/features/assignments/AssignmentsTab.tsx](../../src/features/assignments/AssignmentsTab.tsx) lines [103](../../src/features/assignments/AssignmentsTab.tsx#L103)
@@ -1403,7 +1403,7 @@ True when every word of `query` appears in at least one of `fields` (any order, 
 
 - **Type:** `StaffLevels`
 - **Used in** 6 files, 12 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [221](../../src/features/accounts/AdminsScreen.tsx#L221), [423](../../src/features/accounts/AdminsScreen.tsx#L423), [430](../../src/features/accounts/AdminsScreen.tsx#L430)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [282](../../src/features/accounts/AdminsScreen.tsx#L282), [512](../../src/features/accounts/AdminsScreen.tsx#L512), [521](../../src/features/accounts/AdminsScreen.tsx#L521)
   - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [104](../../src/features/accounts/queries.ts#L104), [132](../../src/features/accounts/queries.ts#L132)
   - [src/features/policies/StaffLevelsGrid.tsx](../../src/features/policies/StaffLevelsGrid.tsx) lines [34](../../src/features/policies/StaffLevelsGrid.tsx#L34), [35](../../src/features/policies/StaffLevelsGrid.tsx#L35)
   - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [42](../../src/features/policies/queries.ts#L42)
@@ -1449,7 +1449,7 @@ True when every word of `query` appears in at least one of `fields` (any order, 
 
 - **Returns:** `StaffLevels`
 - **Used in** 3 files, 3 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [221](../../src/features/accounts/AdminsScreen.tsx#L221)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [282](../../src/features/accounts/AdminsScreen.tsx#L282)
   - [src/features/onboarding/steps/StaffStep.tsx](../../src/features/onboarding/steps/StaffStep.tsx) lines [97](../../src/features/onboarding/steps/StaffStep.tsx#L97)
   - [src/features/policies/StaffLevelsGrid.tsx](../../src/features/policies/StaffLevelsGrid.tsx) lines [51](../../src/features/policies/StaffLevelsGrid.tsx#L51)
 
@@ -1488,7 +1488,7 @@ The old on/off switches these levels give (same rule as SQL staff_legacy_switch_
 
 - **Returns:** `AdminPermission[]`
 - **Used in** 2 files, 2 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [250](../../src/features/accounts/AdminsScreen.tsx#L250)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [311](../../src/features/accounts/AdminsScreen.tsx#L311)
   - [src/features/onboarding/steps/StaffStep.tsx](../../src/features/onboarding/steps/StaffStep.tsx) lines [118](../../src/features/onboarding/steps/StaffStep.tsx#L118)
 
 #### `grantedCount` — function · [line 147](../../src/lib/staffLevels.ts#L147)
@@ -1546,13 +1546,13 @@ Same limits as the tailwind `tablet:` (768) and `desktop:` (1200) screens.
 
 - **Parameters:** none
 - **Returns:** `Breakpoint`
-- **Used in** 94 files, 118 places:
+- **Used in** 94 files, 120 places:
   - [src/components/Dialog.tsx](../../src/components/Dialog.tsx) lines [43](../../src/components/Dialog.tsx#L43)
   - [src/components/editor.tsx](../../src/components/editor.tsx) lines [31](../../src/components/editor.tsx#L31)
   - [src/components/filterButton.tsx](../../src/components/filterButton.tsx) lines [33](../../src/components/filterButton.tsx#L33)
   - [src/components/ui/Menu.tsx](../../src/components/ui/Menu.tsx) lines [118](../../src/components/ui/Menu.tsx#L118)
   - [src/components/ui/Stepper.tsx](../../src/components/ui/Stepper.tsx) lines [24](../../src/components/ui/Stepper.tsx#L24)
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [262](../../src/features/accounts/AdminsScreen.tsx#L262)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [93](../../src/features/accounts/AdminsScreen.tsx#L93), [323](../../src/features/accounts/AdminsScreen.tsx#L323), [517](../../src/features/accounts/AdminsScreen.tsx#L517)
   - [src/features/accounts/AdmitParts.tsx](../../src/features/accounts/AdmitParts.tsx) lines [16](../../src/features/accounts/AdmitParts.tsx#L16), [62](../../src/features/accounts/AdmitParts.tsx#L62)
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [120](../../src/features/accounts/AdmitStudentScreen.tsx#L120)
   - [src/features/accounts/StudentEditor.tsx](../../src/features/accounts/StudentEditor.tsx) lines [22](../../src/features/accounts/StudentEditor.tsx#L22), [99](../../src/features/accounts/StudentEditor.tsx#L99)

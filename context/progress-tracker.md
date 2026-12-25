@@ -40,6 +40,49 @@ unit list. Status 2026-12-25:
   now), EAS and push keys, `APP_DOMAIN`, brand name and domain.
 - Later units: the 30-day wipe of closed centres (only logged as
   `delete_due` now); teachers browsing other batches' content.
+unit list. Status 2026-12-24: S01-S04 done (scaffold and port, tenancy,
+centre sign up and sign in, design tokens; specs `S02-tenancy.md`,
+`S03-centre-signup.md`, `S04-design-tokens.md`). Modules M1-M5 are built in
+parallel threads on their own branches (see saas-plan.md); the lead
+thread merges them, applies migrations to the hosted project and does
+the design pass (M6). Hosted project `wyjnxxubeamuoybmcgmf`: see
+"Hosted database" in saas-plan.md for what is loaded.
+
+- M3 Parent role (`feat/saas-parent`, spec `M3-parent.md`): built
+  2026-12-24 and waiting for merge. Migration
+  `20261224160100_parent_role.sql`, pgTAP `80_parent_role` (46), Edge
+  Function `create-parent-login`, parent screens on phone and web
+  (`app/parent/*`), office "Parent logins" card on the student profile,
+  parent/child switch with a hashed 4-digit PIN. Chat tab waits for M4's
+  `ChatHome`.
+
+- M6 Centre head design pass (`feat/saas-design-head`, spec
+  `M6-design-head.md`, 2026-12-25): built on `feat/saas-design-office2`;
+  office staff person page and side panel (SA-Admins), branch manager
+  column on Branches. Checks not run yet (packages not installed).
+
+Everything below this section is the history
+"Hosted database" in saas-plan.md for what is loaded. M2 (plans, billing, owner console) is ready on `feat/saas-billing-console`
+(spec `M2-plans-billing-console.md`; Razorpay keys still to add).
+M5 (centre policies, office staff levels, support access screens, close
+centre / export / delete account, choose centre, solo tutor Teacher view)
+is ready on `feat/saas-policies` (spec `M5-policies-permissions.md`; it
+already merges M2; migrations 20261224130100-130500 for the lead to apply). Everything below this section is the history
+of the single-client Tuition-App it was ported from.
+
+- M1 (website, sign up, setup wizard, student import) built 2026-12-24
+  on `feat/saas-website-onboarding`: 8 website pages, email sign up with
+  a 14-day trial, 8-step setup wizard, import from Excel or CSV in the
+  wizard and on Students. Checks pass (typecheck, lint, format, 455 Jest
+  tests, web export); pgTAP 1,295 tests pass. Review fixes: migrations
+  renumbered to `202612241401xx`, tests to 70-71, pricing reads M2's
+  `public_plans()` with placeholder fallback, `centres.gstin` shared
+  with M2 (added only if missing). Open questions:
+  sign ups that stop after the email code leave a login with no centre
+  (it can resume; clean-up later); SMS code once a provider is chosen;
+  plan prices and limits come from M2 (website shows placeholders);
+  website copy, brand name and domain are placeholders; no pixel check
+  in a browser was possible from the build machine.
 
 Update this file after every meaningful implementation change.
 

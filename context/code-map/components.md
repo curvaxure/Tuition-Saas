@@ -249,8 +249,7 @@ Heading row of a list, with its "Add" button. `extra` (a compact Select, e.g. "A
 | `extra` | `ReactNode` | no |  |
 
 - **Returns:** `JSX.Element \| null`
-- **Used in** 9 files, 9 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [129](../../src/features/accounts/AdminsScreen.tsx#L129)
+- **Used in** 8 files, 8 places:
   - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [70](../../src/features/chat/ChatReportsScreen.tsx#L70)
   - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [54](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L54)
   - [src/features/policies/CentrePoliciesScreen.tsx](../../src/features/policies/CentrePoliciesScreen.tsx) lines [44](../../src/features/policies/CentrePoliciesScreen.tsx#L44)
@@ -276,8 +275,7 @@ An add / edit form shown in place above the list.
 | `saveIcon` | `LucideIcon \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 6 files, 16 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [459](../../src/features/accounts/AdminsScreen.tsx#L459), [488](../../src/features/accounts/AdminsScreen.tsx#L488)
+- **Used in** 5 files, 14 places:
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [905](../../src/features/accounts/TeachersScreen.tsx#L905), [943](../../src/features/accounts/TeachersScreen.tsx#L943)
   - [src/features/content/editors.tsx](../../src/features/content/editors.tsx) lines [84](../../src/features/content/editors.tsx#L84), [149](../../src/features/content/editors.tsx#L149), [191](../../src/features/content/editors.tsx#L191), [232](../../src/features/content/editors.tsx#L232), [282](../../src/features/content/editors.tsx#L282), [338](../../src/features/content/editors.tsx#L338)
   - [src/features/parent/ParentLoginsCard.tsx](../../src/features/parent/ParentLoginsCard.tsx) lines [268](../../src/features/parent/ParentLoginsCard.tsx#L268), [304](../../src/features/parent/ParentLoginsCard.tsx#L304)
@@ -365,7 +363,7 @@ Skeleton while loading, error with retry, else the content.
 
 - **Returns:** `JSX.Element`
 - **Used in** 117 files, 326 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [167](../../src/features/accounts/AdminsScreen.tsx#L167), [203](../../src/features/accounts/AdminsScreen.tsx#L203), [407](../../src/features/accounts/AdminsScreen.tsx#L407), [413](../../src/features/accounts/AdminsScreen.tsx#L413)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [160](../../src/features/accounts/AdminsScreen.tsx#L160), [194](../../src/features/accounts/AdminsScreen.tsx#L194), [478](../../src/features/accounts/AdminsScreen.tsx#L478), [492](../../src/features/accounts/AdminsScreen.tsx#L492)
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [313](../../src/features/accounts/AdmitStudentScreen.tsx#L313), [323](../../src/features/accounts/AdmitStudentScreen.tsx#L323)
   - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [72](../../src/features/accounts/StudentProfileScreen.tsx#L72), [120](../../src/features/accounts/StudentProfileScreen.tsx#L120)
   - [src/features/accounts/StudentSearch.tsx](../../src/features/accounts/StudentSearch.tsx) lines [42](../../src/features/accounts/StudentSearch.tsx#L42), [61](../../src/features/accounts/StudentSearch.tsx#L61)
@@ -493,7 +491,7 @@ Page body for list-and-editor screens: scrolls, with the standard padding.
 
 - **Returns:** `JSX.Element`
 - **Used in** 22 files, 47 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [127](../../src/features/accounts/AdminsScreen.tsx#L127), [205](../../src/features/accounts/AdminsScreen.tsx#L205)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [258](../../src/features/accounts/AdminsScreen.tsx#L258), [264](../../src/features/accounts/AdminsScreen.tsx#L264)
   - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [472](../../src/features/announcements/AnnouncementsScreens.tsx#L472), [481](../../src/features/announcements/AnnouncementsScreens.tsx#L481)
   - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [68](../../src/features/assignments/AssignmentScreen.tsx#L68), [113](../../src/features/assignments/AssignmentScreen.tsx#L113)
   - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [69](../../src/features/chat/ChatReportsScreen.tsx#L69), [118](../../src/features/chat/ChatReportsScreen.tsx#L118), [175](../../src/features/chat/ChatReportsScreen.tsx#L175), [292](../../src/features/chat/ChatReportsScreen.tsx#L292)
@@ -733,7 +731,7 @@ Narrows a list: a button beside the page tabs or the search box that opens a men
 
 - **Returns:** `JSX.Element`
 - **Used in** 11 files, 11 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [71](../../src/features/accounts/AdminsScreen.tsx#L71)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [72](../../src/features/accounts/AdminsScreen.tsx#L72)
   - [src/features/announcements/parts.tsx](../../src/features/announcements/parts.tsx) lines [153](../../src/features/announcements/parts.tsx#L153)
   - [src/features/assignments/AssignmentsTab.tsx](../../src/features/assignments/AssignmentsTab.tsx) lines [137](../../src/features/assignments/AssignmentsTab.tsx#L137)
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [167](../../src/features/attendance/StaffAttendanceScreen.tsx#L167)
@@ -772,7 +770,7 @@ The message for a failed save, or null.
 
 - **Returns:** `string \| null`
 - **Used in** 75 files, 110 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [220](../../src/features/accounts/AdminsScreen.tsx#L220), [429](../../src/features/accounts/AdminsScreen.tsx#L429)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [281](../../src/features/accounts/AdminsScreen.tsx#L281), [520](../../src/features/accounts/AdminsScreen.tsx#L520)
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [122](../../src/features/accounts/AdmitStudentScreen.tsx#L122)
   - [src/features/accounts/PersonActions.tsx](../../src/features/accounts/PersonActions.tsx) lines [45](../../src/features/accounts/PersonActions.tsx#L45), [152](../../src/features/accounts/PersonActions.tsx#L152)
   - [src/features/accounts/StudentEditor.tsx](../../src/features/accounts/StudentEditor.tsx) lines [102](../../src/features/accounts/StudentEditor.tsx#L102)
@@ -831,7 +829,7 @@ The message for a failed save, or null.
   - [src/features/quizzes/StudentQuizScreen.tsx](../../src/features/quizzes/StudentQuizScreen.tsx) lines [79](../../src/features/quizzes/StudentQuizScreen.tsx#L79)
   - [src/features/quizzes/TeacherQuizScreen.tsx](../../src/features/quizzes/TeacherQuizScreen.tsx) lines [134](../../src/features/quizzes/TeacherQuizScreen.tsx#L134)
   - [src/features/setup/BatchesSection.tsx](../../src/features/setup/BatchesSection.tsx) lines [195](../../src/features/setup/BatchesSection.tsx#L195), [290](../../src/features/setup/BatchesSection.tsx#L290)
-  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [125](../../src/features/setup/BranchesScreen.tsx#L125)
+  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [147](../../src/features/setup/BranchesScreen.tsx#L147)
   - [src/features/setup/CatalogScreen.tsx](../../src/features/setup/CatalogScreen.tsx) lines [123](../../src/features/setup/CatalogScreen.tsx#L123)
   - [src/features/setup/ClassesSection.tsx](../../src/features/setup/ClassesSection.tsx) lines [158](../../src/features/setup/ClassesSection.tsx#L158)
   - [src/features/setup/FeePlansSection.tsx](../../src/features/setup/FeePlansSection.tsx) lines [144](../../src/features/setup/FeePlansSection.tsx#L144)
@@ -860,7 +858,7 @@ The message for a failed save, or null.
 
 - **Returns:** `JSX.Element`
 - **Used in** 37 files, 101 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [285](../../src/features/accounts/AdminsScreen.tsx#L285), [289](../../src/features/accounts/AdminsScreen.tsx#L289), [297](../../src/features/accounts/AdminsScreen.tsx#L297), [466](../../src/features/accounts/AdminsScreen.tsx#L466), [467](../../src/features/accounts/AdminsScreen.tsx#L467), [474](../../src/features/accounts/AdminsScreen.tsx#L474)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [346](../../src/features/accounts/AdminsScreen.tsx#L346), [350](../../src/features/accounts/AdminsScreen.tsx#L350), [358](../../src/features/accounts/AdminsScreen.tsx#L358), [554](../../src/features/accounts/AdminsScreen.tsx#L554), [555](../../src/features/accounts/AdminsScreen.tsx#L555), [562](../../src/features/accounts/AdminsScreen.tsx#L562)
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [559](../../src/features/accounts/AdmitStudentScreen.tsx#L559), [565](../../src/features/accounts/AdmitStudentScreen.tsx#L565)
   - [src/features/accounts/PersonInfoFields.tsx](../../src/features/accounts/PersonInfoFields.tsx) lines [18](../../src/features/accounts/PersonInfoFields.tsx#L18)
   - [src/features/accounts/StudentEditor.tsx](../../src/features/accounts/StudentEditor.tsx) lines [18](../../src/features/accounts/StudentEditor.tsx#L18), [39](../../src/features/accounts/StudentEditor.tsx#L39), [47](../../src/features/accounts/StudentEditor.tsx#L47), [49](../../src/features/accounts/StudentEditor.tsx#L49), [55](../../src/features/accounts/StudentEditor.tsx#L55), [65](../../src/features/accounts/StudentEditor.tsx#L65), [67](../../src/features/accounts/StudentEditor.tsx#L67), [73](../../src/features/accounts/StudentEditor.tsx#L73)
@@ -885,7 +883,7 @@ The message for a failed save, or null.
   - [src/features/profile/EditMyDetails.tsx](../../src/features/profile/EditMyDetails.tsx) lines [54](../../src/features/profile/EditMyDetails.tsx#L54), [55](../../src/features/profile/EditMyDetails.tsx#L55), [62](../../src/features/profile/EditMyDetails.tsx#L62)
   - [src/features/quizzes/QuizEditor.tsx](../../src/features/quizzes/QuizEditor.tsx) lines [181](../../src/features/quizzes/QuizEditor.tsx#L181), [182](../../src/features/quizzes/QuizEditor.tsx#L182), [528](../../src/features/quizzes/QuizEditor.tsx#L528), [540](../../src/features/quizzes/QuizEditor.tsx#L540), [599](../../src/features/quizzes/QuizEditor.tsx#L599)
   - [src/features/setup/BatchesSection.tsx](../../src/features/setup/BatchesSection.tsx) lines [341](../../src/features/setup/BatchesSection.tsx#L341)
-  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [165](../../src/features/setup/BranchesScreen.tsx#L165), [174](../../src/features/setup/BranchesScreen.tsx#L174), [175](../../src/features/setup/BranchesScreen.tsx#L175), [181](../../src/features/setup/BranchesScreen.tsx#L181), [187](../../src/features/setup/BranchesScreen.tsx#L187)
+  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [187](../../src/features/setup/BranchesScreen.tsx#L187), [196](../../src/features/setup/BranchesScreen.tsx#L196), [197](../../src/features/setup/BranchesScreen.tsx#L197), [203](../../src/features/setup/BranchesScreen.tsx#L203), [209](../../src/features/setup/BranchesScreen.tsx#L209)
   - [src/features/setup/CatalogScreen.tsx](../../src/features/setup/CatalogScreen.tsx) lines [148](../../src/features/setup/CatalogScreen.tsx#L148)
   - [src/features/setup/ClassesSection.tsx](../../src/features/setup/ClassesSection.tsx) lines [188](../../src/features/setup/ClassesSection.tsx#L188), [194](../../src/features/setup/ClassesSection.tsx#L194)
   - [src/features/setup/FeePlansSection.tsx](../../src/features/setup/FeePlansSection.tsx) lines [203](../../src/features/setup/FeePlansSection.tsx#L203)
@@ -943,7 +941,7 @@ The message for a failed save, or null.
 - **Used in** 9 files, 10 places:
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [549](../../src/features/accounts/AdmitStudentScreen.tsx#L549)
   - [src/features/setup/BatchesSection.tsx](../../src/features/setup/BatchesSection.tsx) lines [391](../../src/features/setup/BatchesSection.tsx#L391)
-  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [195](../../src/features/setup/BranchesScreen.tsx#L195)
+  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [217](../../src/features/setup/BranchesScreen.tsx#L217)
   - [src/features/setup/CatalogScreen.tsx](../../src/features/setup/CatalogScreen.tsx) lines [149](../../src/features/setup/CatalogScreen.tsx#L149)
   - [src/features/setup/ClassesSection.tsx](../../src/features/setup/ClassesSection.tsx) lines [202](../../src/features/setup/ClassesSection.tsx#L202)
   - [src/features/setup/RoomsSection.tsx](../../src/features/setup/RoomsSection.tsx) lines [152](../../src/features/setup/RoomsSection.tsx#L152)
@@ -1020,7 +1018,7 @@ The search box above a list (Unit 24 search pass): "Search" label, a hint saying
 
 - **Returns:** `JSX.Element`
 - **Used in** 14 files, 14 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [161](../../src/features/accounts/AdminsScreen.tsx#L161)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [208](../../src/features/accounts/AdminsScreen.tsx#L208)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [224](../../src/features/accounts/TeachersScreen.tsx#L224)
   - [src/features/announcements/parts.tsx](../../src/features/announcements/parts.tsx) lines [147](../../src/features/announcements/parts.tsx#L147)
   - [src/features/assignments/AssignmentsTab.tsx](../../src/features/assignments/AssignmentsTab.tsx) lines [132](../../src/features/assignments/AssignmentsTab.tsx#L132)
@@ -1242,7 +1240,7 @@ Initials in a yellow circle (canvas .avatar): the default picture. Photos: Perso
 - **Used in** 21 files, 28 places:
   - [src/components/files/PersonAvatar.tsx](../../src/components/files/PersonAvatar.tsx) lines [28](../../src/components/files/PersonAvatar.tsx#L28)
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [1](../../src/components/ui/index.ts#L1)
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [181](../../src/features/accounts/AdminsScreen.tsx#L181)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [174](../../src/features/accounts/AdminsScreen.tsx#L174)
   - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [339](../../src/features/assignments/TeacherAssignmentScreen.tsx#L339)
   - [src/features/assignments/TeacherGradePanel.tsx](../../src/features/assignments/TeacherGradePanel.tsx) lines [78](../../src/features/assignments/TeacherGradePanel.tsx#L78)
   - [src/features/attendance/StaffSheetScreen.tsx](../../src/features/attendance/StaffSheetScreen.tsx) lines [216](../../src/features/attendance/StaffSheetScreen.tsx#L216)
@@ -1453,7 +1451,7 @@ Canvas .btn.sm 40 high, .btn 48, .btn.lg 56.
 | `…` | `129 more from library types` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 161 files, 515 places:
+- **Used in** 161 files, 519 places:
   - [src/components/charts/TrendBarChart.tsx](../../src/components/charts/TrendBarChart.tsx) lines [68](../../src/components/charts/TrendBarChart.tsx#L68)
   - [src/components/editor.tsx](../../src/components/editor.tsx) lines [41](../../src/components/editor.tsx#L41), [81](../../src/components/editor.tsx#L81), [87](../../src/components/editor.tsx#L87)
   - [src/components/files/FileUploader.tsx](../../src/components/files/FileUploader.tsx) lines [89](../../src/components/files/FileUploader.tsx#L89), [109](../../src/components/files/FileUploader.tsx#L109)
@@ -1461,7 +1459,7 @@ Canvas .btn.sm 40 high, .btn 48, .btn.lg 56.
   - [src/components/ui/EmptyState.tsx](../../src/components/ui/EmptyState.tsx) lines [53](../../src/components/ui/EmptyState.tsx#L53)
   - [src/components/ui/ErrorState.tsx](../../src/components/ui/ErrorState.tsx) lines [52](../../src/components/ui/ErrorState.tsx#L52)
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [4](../../src/components/ui/index.ts#L4)
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [320](../../src/features/accounts/AdminsScreen.tsx#L320), [337](../../src/features/accounts/AdminsScreen.tsx#L337)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [247](../../src/features/accounts/AdminsScreen.tsx#L247), [381](../../src/features/accounts/AdminsScreen.tsx#L381), [398](../../src/features/accounts/AdminsScreen.tsx#L398), [577](../../src/features/accounts/AdminsScreen.tsx#L577), [605](../../src/features/accounts/AdminsScreen.tsx#L605), [634](../../src/features/accounts/AdminsScreen.tsx#L634)
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [81](../../src/features/accounts/AdmitStudentScreen.tsx#L81), [251](../../src/features/accounts/AdmitStudentScreen.tsx#L251), [274](../../src/features/accounts/AdmitStudentScreen.tsx#L274), [283](../../src/features/accounts/AdmitStudentScreen.tsx#L283), [345](../../src/features/accounts/AdmitStudentScreen.tsx#L345), [352](../../src/features/accounts/AdmitStudentScreen.tsx#L352), [363](../../src/features/accounts/AdmitStudentScreen.tsx#L363), [662](../../src/features/accounts/AdmitStudentScreen.tsx#L662)
   - [src/features/accounts/PersonActions.tsx](../../src/features/accounts/PersonActions.tsx) lines [73](../../src/features/accounts/PersonActions.tsx#L73), [81](../../src/features/accounts/PersonActions.tsx#L81), [86](../../src/features/accounts/PersonActions.tsx#L86), [92](../../src/features/accounts/PersonActions.tsx#L92), [103](../../src/features/accounts/PersonActions.tsx#L103), [126](../../src/features/accounts/PersonActions.tsx#L126), [132](../../src/features/accounts/PersonActions.tsx#L132), [181](../../src/features/accounts/PersonActions.tsx#L181), [182](../../src/features/accounts/PersonActions.tsx#L182)
   - [src/features/accounts/StudentEditor.tsx](../../src/features/accounts/StudentEditor.tsx) lines [165](../../src/features/accounts/StudentEditor.tsx#L165), [171](../../src/features/accounts/StudentEditor.tsx#L171)
@@ -1665,11 +1663,11 @@ White card on the white page, separated by a hairline border, no shadow.
 | `…` | `115 more from library types` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 134 files, 672 places:
+- **Used in** 134 files, 681 places:
   - [src/components/charts/StatCard.tsx](../../src/components/charts/StatCard.tsx) lines [32](../../src/components/charts/StatCard.tsx#L32), [53](../../src/components/charts/StatCard.tsx#L53)
   - [src/components/editor.tsx](../../src/components/editor.tsx) lines [72](../../src/components/editor.tsx#L72), [89](../../src/components/editor.tsx#L89)
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [5](../../src/components/ui/index.ts#L5)
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [177](../../src/features/accounts/AdminsScreen.tsx#L177), [195](../../src/features/accounts/AdminsScreen.tsx#L195), [353](../../src/features/accounts/AdminsScreen.tsx#L353), [365](../../src/features/accounts/AdminsScreen.tsx#L365), [368](../../src/features/accounts/AdminsScreen.tsx#L368)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [170](../../src/features/accounts/AdminsScreen.tsx#L170), [186](../../src/features/accounts/AdminsScreen.tsx#L186), [242](../../src/features/accounts/AdminsScreen.tsx#L242), [248](../../src/features/accounts/AdminsScreen.tsx#L248), [414](../../src/features/accounts/AdminsScreen.tsx#L414), [426](../../src/features/accounts/AdminsScreen.tsx#L426), [429](../../src/features/accounts/AdminsScreen.tsx#L429), [598](../../src/features/accounts/AdminsScreen.tsx#L598), [599](../../src/features/accounts/AdminsScreen.tsx#L599), [602](../../src/features/accounts/AdminsScreen.tsx#L602), [608](../../src/features/accounts/AdminsScreen.tsx#L608), [610](../../src/features/accounts/AdminsScreen.tsx#L610), [640](../../src/features/accounts/AdminsScreen.tsx#L640), [642](../../src/features/accounts/AdminsScreen.tsx#L642)
   - [src/features/accounts/AdmitParts.tsx](../../src/features/accounts/AdmitParts.tsx) lines [65](../../src/features/accounts/AdmitParts.tsx#L65), [70](../../src/features/accounts/AdmitParts.tsx#L70)
   - [src/features/accounts/PersonActions.tsx](../../src/features/accounts/PersonActions.tsx) lines [120](../../src/features/accounts/PersonActions.tsx#L120), [134](../../src/features/accounts/PersonActions.tsx#L134), [167](../../src/features/accounts/PersonActions.tsx#L167), [184](../../src/features/accounts/PersonActions.tsx#L184)
   - [src/features/accounts/StudentEditor.tsx](../../src/features/accounts/StudentEditor.tsx) lines [129](../../src/features/accounts/StudentEditor.tsx#L129), [134](../../src/features/accounts/StudentEditor.tsx#L134)
@@ -1911,7 +1909,7 @@ A labelled row of chips; one value, or many with `multiple`.
 - **Returns:** `JSX.Element`
 - **Used in** 10 files, 18 places:
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [7](../../src/components/ui/index.ts#L7)
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [269](../../src/features/accounts/AdminsScreen.tsx#L269)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [330](../../src/features/accounts/AdminsScreen.tsx#L330)
   - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [222](../../src/features/announcements/Composer.tsx#L222), [263](../../src/features/announcements/Composer.tsx#L263)
   - [src/features/exams/ExamEditor.tsx](../../src/features/exams/ExamEditor.tsx) lines [156](../../src/features/exams/ExamEditor.tsx#L156)
   - [src/features/onboarding/steps/AcademicsStep.tsx](../../src/features/onboarding/steps/AcademicsStep.tsx) lines [52](../../src/features/onboarding/steps/AcademicsStep.tsx#L52), [58](../../src/features/onboarding/steps/AcademicsStep.tsx#L58), [64](../../src/features/onboarding/steps/AcademicsStep.tsx#L64)
@@ -2040,7 +2038,7 @@ Canvas X-States "Empty": a 96 px yellow-tint tile with the icon, a 17 px headlin
 - **Returns:** `JSX.Element`
 - **Used in** 74 files, 113 places:
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [10](../../src/components/ui/index.ts#L10)
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [198](../../src/features/accounts/AdminsScreen.tsx#L198)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [189](../../src/features/accounts/AdminsScreen.tsx#L189)
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [101](../../src/features/accounts/AdmitStudentScreen.tsx#L101)
   - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [118](../../src/features/accounts/StudentProfileScreen.tsx#L118)
   - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [61](../../src/features/accounts/StudentsScreen.tsx#L61), [149](../../src/features/accounts/StudentsScreen.tsx#L149)
@@ -2504,11 +2502,12 @@ A line icon on a soft coloured square (canvas .ico). Decorative.
 | `className` | `string \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 23 files, 43 places:
+- **Used in** 24 files, 44 places:
   - [src/components/ui/EmptyState.tsx](../../src/components/ui/EmptyState.tsx) lines [35](../../src/components/ui/EmptyState.tsx#L35)
   - [src/components/ui/ErrorState.tsx](../../src/components/ui/ErrorState.tsx) lines [40](../../src/components/ui/ErrorState.tsx#L40)
   - [src/components/ui/ListItem.tsx](../../src/components/ui/ListItem.tsx) lines [68](../../src/components/ui/ListItem.tsx#L68)
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [14](../../src/components/ui/index.ts#L14)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [243](../../src/features/accounts/AdminsScreen.tsx#L243)
   - [src/features/announcements/StudentUpdatesScreen.tsx](../../src/features/announcements/StudentUpdatesScreen.tsx) lines [72](../../src/features/announcements/StudentUpdatesScreen.tsx#L72)
   - [src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) lines [189](../../src/features/audit/AuditLogScreen.tsx#L189)
   - [src/features/auth/AuthScreenLayout.tsx](../../src/features/auth/AuthScreenLayout.tsx) lines [125](../../src/features/auth/AuthScreenLayout.tsx#L125)
@@ -2688,7 +2687,7 @@ One row (canvas .row): at least 56 high, 12/16 padding, 12 gap.
 - **Used in** 81 files, 158 places:
   - [src/components/files/FileViewer.tsx](../../src/components/files/FileViewer.tsx) lines [99](../../src/components/files/FileViewer.tsx#L99)
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [16](../../src/components/ui/index.ts#L16)
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [179](../../src/features/accounts/AdminsScreen.tsx#L179)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [172](../../src/features/accounts/AdminsScreen.tsx#L172)
   - [src/features/accounts/StudentPanel.tsx](../../src/features/accounts/StudentPanel.tsx) lines [104](../../src/features/accounts/StudentPanel.tsx#L104), [110](../../src/features/accounts/StudentPanel.tsx#L110)
   - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [269](../../src/features/accounts/StudentProfileScreen.tsx#L269), [279](../../src/features/accounts/StudentProfileScreen.tsx#L279)
   - [src/features/accounts/StudentSearch.tsx](../../src/features/accounts/StudentSearch.tsx) lines [52](../../src/features/accounts/StudentSearch.tsx#L52)
@@ -3282,7 +3281,7 @@ A compact picker: shows the chosen option, opens a Menu with the choices.
 - **Used in** 19 files, 29 places:
   - [src/components/formFields.tsx](../../src/components/formFields.tsx) lines [117](../../src/components/formFields.tsx#L117)
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [23](../../src/components/ui/index.ts#L23)
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [133](../../src/features/accounts/AdminsScreen.tsx#L133)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [199](../../src/features/accounts/AdminsScreen.tsx#L199)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [232](../../src/features/accounts/TeachersScreen.tsx#L232), [767](../../src/features/accounts/TeachersScreen.tsx#L767)
   - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [233](../../src/features/announcements/Composer.tsx#L233), [248](../../src/features/announcements/Composer.tsx#L248)
   - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [299](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L299)
@@ -3401,7 +3400,7 @@ Style B: icon + coloured word, no background. The only way to show a status. Can
 - **Returns:** `JSX.Element`
 - **Used in** 60 files, 152 places:
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [25](../../src/components/ui/index.ts#L25)
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [52](../../src/features/accounts/AdminsScreen.tsx#L52)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [53](../../src/features/accounts/AdminsScreen.tsx#L53)
   - [src/features/accounts/StudentFeeStatus.tsx](../../src/features/accounts/StudentFeeStatus.tsx) lines [40](../../src/features/accounts/StudentFeeStatus.tsx#L40)
   - [src/features/announcements/parts.tsx](../../src/features/announcements/parts.tsx) lines [40](../../src/features/announcements/parts.tsx#L40), [42](../../src/features/announcements/parts.tsx#L42), [45](../../src/features/announcements/parts.tsx#L45), [53](../../src/features/announcements/parts.tsx#L53), [55](../../src/features/announcements/parts.tsx#L55)
   - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [176](../../src/features/assignments/AssignmentScreen.tsx#L176), [179](../../src/features/assignments/AssignmentScreen.tsx#L179), [185](../../src/features/assignments/AssignmentScreen.tsx#L185), [187](../../src/features/assignments/AssignmentScreen.tsx#L187), [379](../../src/features/assignments/AssignmentScreen.tsx#L379), [401](../../src/features/assignments/AssignmentScreen.tsx#L401), [441](../../src/features/assignments/AssignmentScreen.tsx#L441), [448](../../src/features/assignments/AssignmentScreen.tsx#L448)
@@ -3669,7 +3668,7 @@ The variant's classes, minus its weight or size when `className` sets its own. N
 | `…` | `75 more from library types` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 267 files, 3126 places:
+- **Used in** 267 files, 3136 places:
   - [src/components/Dialog.tsx](../../src/components/Dialog.tsx) lines [75](../../src/components/Dialog.tsx#L75), [77](../../src/components/Dialog.tsx#L77)
   - [src/components/SubjectArt.tsx](../../src/components/SubjectArt.tsx) lines [170](../../src/components/SubjectArt.tsx#L170), [172](../../src/components/SubjectArt.tsx#L172)
   - [src/components/charts/StatCard.tsx](../../src/components/charts/StatCard.tsx) lines [33](../../src/components/charts/StatCard.tsx#L33), [35](../../src/components/charts/StatCard.tsx#L35), [36](../../src/components/charts/StatCard.tsx#L36), [38](../../src/components/charts/StatCard.tsx#L38), [40](../../src/components/charts/StatCard.tsx#L40), [45](../../src/components/charts/StatCard.tsx#L45), [48](../../src/components/charts/StatCard.tsx#L48), [50](../../src/components/charts/StatCard.tsx#L50)
@@ -3698,7 +3697,7 @@ The variant's classes, minus its weight or size when `className` sets its own. N
   - [src/components/ui/TextField.tsx](../../src/components/ui/TextField.tsx) lines [42](../../src/components/ui/TextField.tsx#L42), [44](../../src/components/ui/TextField.tsx#L44), [83](../../src/components/ui/TextField.tsx#L83), [85](../../src/components/ui/TextField.tsx#L85), [87](../../src/components/ui/TextField.tsx#L87), [89](../../src/components/ui/TextField.tsx#L89)
   - [src/components/ui/Toast.tsx](../../src/components/ui/Toast.tsx) lines [73](../../src/components/ui/Toast.tsx#L73), [75](../../src/components/ui/Toast.tsx#L75)
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [29](../../src/components/ui/index.ts#L29)
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [174](../../src/features/accounts/AdminsScreen.tsx#L174), [176](../../src/features/accounts/AdminsScreen.tsx#L176), [276](../../src/features/accounts/AdminsScreen.tsx#L276), [278](../../src/features/accounts/AdminsScreen.tsx#L278), [315](../../src/features/accounts/AdminsScreen.tsx#L315), [317](../../src/features/accounts/AdminsScreen.tsx#L317), [347](../../src/features/accounts/AdminsScreen.tsx#L347), [349](../../src/features/accounts/AdminsScreen.tsx#L349)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [167](../../src/features/accounts/AdminsScreen.tsx#L167), [169](../../src/features/accounts/AdminsScreen.tsx#L169), [223](../../src/features/accounts/AdminsScreen.tsx#L223), [225](../../src/features/accounts/AdminsScreen.tsx#L225), [244](../../src/features/accounts/AdminsScreen.tsx#L244), [246](../../src/features/accounts/AdminsScreen.tsx#L246), [337](../../src/features/accounts/AdminsScreen.tsx#L337), [339](../../src/features/accounts/AdminsScreen.tsx#L339), [376](../../src/features/accounts/AdminsScreen.tsx#L376), [378](../../src/features/accounts/AdminsScreen.tsx#L378), [408](../../src/features/accounts/AdminsScreen.tsx#L408), [410](../../src/features/accounts/AdminsScreen.tsx#L410), [572](../../src/features/accounts/AdminsScreen.tsx#L572), [574](../../src/features/accounts/AdminsScreen.tsx#L574), [592](../../src/features/accounts/AdminsScreen.tsx#L592), [594](../../src/features/accounts/AdminsScreen.tsx#L594), [629](../../src/features/accounts/AdminsScreen.tsx#L629), [631](../../src/features/accounts/AdminsScreen.tsx#L631)
   - [src/features/accounts/AdmitParts.tsx](../../src/features/accounts/AdmitParts.tsx) lines [34](../../src/features/accounts/AdmitParts.tsx#L34), [41](../../src/features/accounts/AdmitParts.tsx#L41), [48](../../src/features/accounts/AdmitParts.tsx#L48), [50](../../src/features/accounts/AdmitParts.tsx#L50), [51](../../src/features/accounts/AdmitParts.tsx#L51), [53](../../src/features/accounts/AdmitParts.tsx#L53), [66](../../src/features/accounts/AdmitParts.tsx#L66), [68](../../src/features/accounts/AdmitParts.tsx#L68)
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [241](../../src/features/accounts/AdmitStudentScreen.tsx#L241), [244](../../src/features/accounts/AdmitStudentScreen.tsx#L244), [249](../../src/features/accounts/AdmitStudentScreen.tsx#L249), [261](../../src/features/accounts/AdmitStudentScreen.tsx#L261), [263](../../src/features/accounts/AdmitStudentScreen.tsx#L263), [307](../../src/features/accounts/AdmitStudentScreen.tsx#L307), [321](../../src/features/accounts/AdmitStudentScreen.tsx#L321), [339](../../src/features/accounts/AdmitStudentScreen.tsx#L339), [341](../../src/features/accounts/AdmitStudentScreen.tsx#L341), [381](../../src/features/accounts/AdmitStudentScreen.tsx#L381), [384](../../src/features/accounts/AdmitStudentScreen.tsx#L384), [422](../../src/features/accounts/AdmitStudentScreen.tsx#L422), [424](../../src/features/accounts/AdmitStudentScreen.tsx#L424), [500](../../src/features/accounts/AdmitStudentScreen.tsx#L500), [502](../../src/features/accounts/AdmitStudentScreen.tsx#L502), [521](../../src/features/accounts/AdmitStudentScreen.tsx#L521), [522](../../src/features/accounts/AdmitStudentScreen.tsx#L522), [524](../../src/features/accounts/AdmitStudentScreen.tsx#L524), [526](../../src/features/accounts/AdmitStudentScreen.tsx#L526), [528](../../src/features/accounts/AdmitStudentScreen.tsx#L528), [533](../../src/features/accounts/AdmitStudentScreen.tsx#L533), [535](../../src/features/accounts/AdmitStudentScreen.tsx#L535), [556](../../src/features/accounts/AdmitStudentScreen.tsx#L556), [558](../../src/features/accounts/AdmitStudentScreen.tsx#L558), [572](../../src/features/accounts/AdmitStudentScreen.tsx#L572), [661](../../src/features/accounts/AdmitStudentScreen.tsx#L661), [671](../../src/features/accounts/AdmitStudentScreen.tsx#L671), [673](../../src/features/accounts/AdmitStudentScreen.tsx#L673), [674](../../src/features/accounts/AdmitStudentScreen.tsx#L674), [676](../../src/features/accounts/AdmitStudentScreen.tsx#L676)
   - [src/features/accounts/PersonActions.tsx](../../src/features/accounts/PersonActions.tsx) lines [69](../../src/features/accounts/PersonActions.tsx#L69), [70](../../src/features/accounts/PersonActions.tsx#L70), [113](../../src/features/accounts/PersonActions.tsx#L113), [115](../../src/features/accounts/PersonActions.tsx#L115), [121](../../src/features/accounts/PersonActions.tsx#L121), [123](../../src/features/accounts/PersonActions.tsx#L123), [124](../../src/features/accounts/PersonActions.tsx#L124), [168](../../src/features/accounts/PersonActions.tsx#L168), [170](../../src/features/accounts/PersonActions.tsx#L170), [172](../../src/features/accounts/PersonActions.tsx#L172), [174](../../src/features/accounts/PersonActions.tsx#L174), [176](../../src/features/accounts/PersonActions.tsx#L176), [178](../../src/features/accounts/PersonActions.tsx#L178)
@@ -3882,7 +3881,7 @@ The variant's classes, minus its weight or size when `className` sets its own. N
   - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [57](../../src/features/settings/SettingsScreen.tsx#L57), [59](../../src/features/settings/SettingsScreen.tsx#L59), [65](../../src/features/settings/SettingsScreen.tsx#L65), [67](../../src/features/settings/SettingsScreen.tsx#L67), [73](../../src/features/settings/SettingsScreen.tsx#L73), [75](../../src/features/settings/SettingsScreen.tsx#L75), [83](../../src/features/settings/SettingsScreen.tsx#L83), [85](../../src/features/settings/SettingsScreen.tsx#L85), [88](../../src/features/settings/SettingsScreen.tsx#L88), [90](../../src/features/settings/SettingsScreen.tsx#L90), [119](../../src/features/settings/SettingsScreen.tsx#L119), [124](../../src/features/settings/SettingsScreen.tsx#L124)
   - [src/features/setup/BatchesSection.tsx](../../src/features/setup/BatchesSection.tsx) lines [211](../../src/features/setup/BatchesSection.tsx#L211), [212](../../src/features/setup/BatchesSection.tsx#L212), [214](../../src/features/setup/BatchesSection.tsx#L214), [228](../../src/features/setup/BatchesSection.tsx#L228), [230](../../src/features/setup/BatchesSection.tsx#L230), [339](../../src/features/setup/BatchesSection.tsx#L339)
   - [src/features/setup/BranchLogo.tsx](../../src/features/setup/BranchLogo.tsx) lines [25](../../src/features/setup/BranchLogo.tsx#L25), [27](../../src/features/setup/BranchLogo.tsx#L27), [31](../../src/features/setup/BranchLogo.tsx#L31), [33](../../src/features/setup/BranchLogo.tsx#L33)
-  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [159](../../src/features/setup/BranchesScreen.tsx#L159), [161](../../src/features/setup/BranchesScreen.tsx#L161), [162](../../src/features/setup/BranchesScreen.tsx#L162)
+  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [181](../../src/features/setup/BranchesScreen.tsx#L181), [183](../../src/features/setup/BranchesScreen.tsx#L183), [184](../../src/features/setup/BranchesScreen.tsx#L184)
   - [src/features/setup/BrandingSection.tsx](../../src/features/setup/BrandingSection.tsx) lines [69](../../src/features/setup/BrandingSection.tsx#L69), [71](../../src/features/setup/BrandingSection.tsx#L71), [90](../../src/features/setup/BrandingSection.tsx#L90), [92](../../src/features/setup/BrandingSection.tsx#L92), [95](../../src/features/setup/BrandingSection.tsx#L95), [97](../../src/features/setup/BrandingSection.tsx#L97), [113](../../src/features/setup/BrandingSection.tsx#L113), [115](../../src/features/setup/BrandingSection.tsx#L115), [118](../../src/features/setup/BrandingSection.tsx#L118), [120](../../src/features/setup/BrandingSection.tsx#L120), [124](../../src/features/setup/BrandingSection.tsx#L124), [126](../../src/features/setup/BrandingSection.tsx#L126), [132](../../src/features/setup/BrandingSection.tsx#L132), [134](../../src/features/setup/BrandingSection.tsx#L134), [154](../../src/features/setup/BrandingSection.tsx#L154), [156](../../src/features/setup/BrandingSection.tsx#L156)
   - [src/features/setup/ClassesSection.tsx](../../src/features/setup/ClassesSection.tsx) lines [212](../../src/features/setup/ClassesSection.tsx#L212), [214](../../src/features/setup/ClassesSection.tsx#L214)
   - [src/features/setup/FeePlansSection.tsx](../../src/features/setup/FeePlansSection.tsx) lines [190](../../src/features/setup/FeePlansSection.tsx#L190), [192](../../src/features/setup/FeePlansSection.tsx#L192), [217](../../src/features/setup/FeePlansSection.tsx#L217), [219](../../src/features/setup/FeePlansSection.tsx#L219)
@@ -3950,11 +3949,11 @@ The variant's classes, minus its weight or size when `className` sets its own. N
 | `…` | `75 more from library types` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 46 files, 88 places:
+- **Used in** 46 files, 90 places:
   - [src/components/Dialog.tsx](../../src/components/Dialog.tsx) lines [73](../../src/components/Dialog.tsx#L73)
   - [src/components/editor.tsx](../../src/components/editor.tsx) lines [36](../../src/components/editor.tsx#L36)
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [29](../../src/components/ui/index.ts#L29)
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [346](../../src/features/accounts/AdminsScreen.tsx#L346), [354](../../src/features/accounts/AdminsScreen.tsx#L354)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [407](../../src/features/accounts/AdminsScreen.tsx#L407), [415](../../src/features/accounts/AdminsScreen.tsx#L415), [591](../../src/features/accounts/AdminsScreen.tsx#L591), [600](../../src/features/accounts/AdminsScreen.tsx#L600)
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [99](../../src/features/accounts/AdmitStudentScreen.tsx#L99)
   - [src/features/accounts/StudentPanel.tsx](../../src/features/accounts/StudentPanel.tsx) lines [53](../../src/features/accounts/StudentPanel.tsx#L53), [55](../../src/features/accounts/StudentPanel.tsx#L55)
   - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [144](../../src/features/accounts/StudentProfileScreen.tsx#L144), [146](../../src/features/accounts/StudentProfileScreen.tsx#L146)
@@ -4149,7 +4148,7 @@ One toast at a time, floating near the bottom, hidden after 3 seconds. Canvas .t
 - **Returns:** `ToastApi`
 - **Used in** 125 files, 171 places:
   - [src/components/ui/index.ts](../../src/components/ui/index.ts) lines [31](../../src/components/ui/index.ts#L31)
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [218](../../src/features/accounts/AdminsScreen.tsx#L218), [427](../../src/features/accounts/AdminsScreen.tsx#L427)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [279](../../src/features/accounts/AdminsScreen.tsx#L279), [518](../../src/features/accounts/AdminsScreen.tsx#L518)
   - [src/features/accounts/PersonActions.tsx](../../src/features/accounts/PersonActions.tsx) lines [41](../../src/features/accounts/PersonActions.tsx#L41), [150](../../src/features/accounts/PersonActions.tsx#L150)
   - [src/features/accounts/StudentEditor.tsx](../../src/features/accounts/StudentEditor.tsx) lines [100](../../src/features/accounts/StudentEditor.tsx#L100)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [567](../../src/features/accounts/TeachersScreen.tsx#L567), [665](../../src/features/accounts/TeachersScreen.tsx#L665), [813](../../src/features/accounts/TeachersScreen.tsx#L813), [882](../../src/features/accounts/TeachersScreen.tsx#L882)
@@ -4247,7 +4246,7 @@ One toast at a time, floating near the bottom, hidden after 3 seconds. Canvas .t
   - [src/features/reports/ReportsScreen.tsx](../../src/features/reports/ReportsScreen.tsx) lines [62](../../src/features/reports/ReportsScreen.tsx#L62)
   - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [39](../../src/features/settings/SettingsScreen.tsx#L39), [134](../../src/features/settings/SettingsScreen.tsx#L134)
   - [src/features/setup/BatchesSection.tsx](../../src/features/setup/BatchesSection.tsx) lines [193](../../src/features/setup/BatchesSection.tsx#L193), [288](../../src/features/setup/BatchesSection.tsx#L288)
-  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [123](../../src/features/setup/BranchesScreen.tsx#L123)
+  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [145](../../src/features/setup/BranchesScreen.tsx#L145)
   - [src/features/setup/BrandingSection.tsx](../../src/features/setup/BrandingSection.tsx) lines [48](../../src/features/setup/BrandingSection.tsx#L48)
   - [src/features/setup/CatalogScreen.tsx](../../src/features/setup/CatalogScreen.tsx) lines [121](../../src/features/setup/CatalogScreen.tsx#L121)
   - [src/features/setup/ClassesSection.tsx](../../src/features/setup/ClassesSection.tsx) lines [156](../../src/features/setup/ClassesSection.tsx#L156)

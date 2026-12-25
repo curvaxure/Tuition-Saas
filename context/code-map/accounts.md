@@ -118,27 +118,27 @@
 
 ### src/features/accounts/AdminsScreen.tsx
 
-[src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) · 491 lines
+[src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) · 648 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
 | `@hookform/resolvers/zod` | `zodResolver` |
-| `lucide-react-native` | `Check`, `ChevronLeft`, `ShieldCheck` |
+| `lucide-react-native` | `Check`, `ChevronLeft`, `Plus`, `ShieldCheck` |
 | `react` | `useState` |
 | `react-hook-form` | `Controller`, `useForm`, `useWatch` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `ScrollView`, `View` |
-| [src/components/editor.tsx](../../src/components/editor.tsx) | `EditorCard`, `PageBody`, `QueryView`, `SectionHeader` |
+| [src/components/editor.tsx](../../src/components/editor.tsx) | `PageBody`, `QueryView` |
 | [src/components/filterButton.tsx](../../src/components/filterButton.tsx) | `FilterButton` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `FormTextField`, `useSaveError` |
 | [src/components/listSearch.tsx](../../src/components/listSearch.tsx) | `ListSearch` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Avatar`, `Button`, `Card`, `ChipGroup`, `EmptyState`, `Heading`, `ListItem`, `Select`, `StatusLabel`, `Text`, `useToast` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Avatar`, `Button`, `Card`, `ChipGroup`, `EmptyState`, `Heading`, `IconTile`, `ListItem`, `Select`, `StatusLabel`, `Text`, `useToast` |
 | [src/features/shell/queries.ts](../../src/features/shell/queries.ts) | `useBranches` |
 | [src/lib/search.ts](../../src/lib/search.ts) | `matchesText` |
 | [src/lib/useBreakpoint.ts](../../src/lib/useBreakpoint.ts) | `useBreakpoint` |
-| [src/features/setup/manage.tsx](../../src/features/setup/manage.tsx) | `StickyBar`, `SubHeader` |
+| [src/features/setup/manage.tsx](../../src/features/setup/manage.tsx) | `Fab`, `StickyBar`, `SubHeader` |
 | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) (types) | `AdminAccount`, `CreatedAccount`, `PersonStatus` |
 | [src/features/policies/StaffLevelsGrid.tsx](../../src/features/policies/StaffLevelsGrid.tsx) | `StaffLevelsGrid` |
 | [src/features/policies/queries.ts](../../src/features/policies/queries.ts) | `useStaffLevels` |
@@ -153,7 +153,7 @@
 
 **Exports**
 
-#### `PersonStatusLabel` — component · [line 48](../../src/features/accounts/AdminsScreen.tsx#L48)
+#### `PersonStatusLabel` — component · [line 49](../../src/features/accounts/AdminsScreen.tsx#L49)
 
 "Deactivated" / "Deleted" next to a person; nothing when active.
 
@@ -168,13 +168,13 @@
   - [src/features/accounts/TeacherProfile.tsx](../../src/features/accounts/TeacherProfile.tsx) lines [85](../../src/features/accounts/TeacherProfile.tsx#L85)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [285](../../src/features/accounts/TeachersScreen.tsx#L285), [351](../../src/features/accounts/TeachersScreen.tsx#L351)
 
-#### `PersonStatusFilter` — type · [line 59](../../src/features/accounts/AdminsScreen.tsx#L59)
+#### `PersonStatusFilter` — type · [line 60](../../src/features/accounts/AdminsScreen.tsx#L60)
 
 - **Type:** `PersonStatusFilter`
 - **Used in** 1 file, 1 place:
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [102](../../src/features/accounts/TeachersScreen.tsx#L102)
 
-#### `PersonStatusButton` — component · [line 62](../../src/features/accounts/AdminsScreen.tsx#L62)
+#### `PersonStatusButton` — component · [line 63](../../src/features/accounts/AdminsScreen.tsx#L63)
 
 Active / Deactivated / Deleted / All: a filter button beside a people search.
 
@@ -188,9 +188,9 @@ Active / Deactivated / Deleted / All: a filter button beside a people search.
   - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [118](../../src/features/accounts/StudentsScreen.tsx#L118), [135](../../src/features/accounts/StudentsScreen.tsx#L135)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [228](../../src/features/accounts/TeachersScreen.tsx#L228)
 
-#### `AdminsScreen` — component · [line 89](../../src/features/accounts/AdminsScreen.tsx#L89)
+#### `AdminsScreen` — component · [line 91](../../src/features/accounts/AdminsScreen.tsx#L91)
 
-SuperAdmin: Admin accounts (ui-context.md "SuperAdmin: Admin account and permissions"). Add an Admin with a preset and switches; tap one to edit details and switches, change username, reset password, deactivate or delete.
+Centre head: office staff (canvas SA-Admins, W-SA-Admins). Phones: the list with a search and an Add button (canvas .fab); a person opens on a page of their own with what they can do, their details and the account actions. Tablet and desktop: the list beside the picked person's panel (canvas .md2). Adding opens a page of its own (canvas SA-AddAdmin).
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -349,8 +349,8 @@ Account actions on a person (ui-context.md "Student profile" menu, same on staff
 | `onDeleted` | `(() => void) \| undefined` | no | E.g. close the editor once the person is hidden. |
 
 - **Returns:** `JSX.Element`
-- **Used in** 3 files, 3 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [487](../../src/features/accounts/AdminsScreen.tsx#L487)
+- **Used in** 3 files, 4 places:
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [609](../../src/features/accounts/AdminsScreen.tsx#L609), [641](../../src/features/accounts/AdminsScreen.tsx#L641)
   - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [317](../../src/features/accounts/StudentProfileScreen.tsx#L317)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [371](../../src/features/accounts/TeachersScreen.tsx#L371)
 
@@ -379,7 +379,7 @@ Date of birth and address of a staff member.
 
 - **Returns:** `JSX.Element`
 - **Used in** 3 files, 6 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [364](../../src/features/accounts/AdminsScreen.tsx#L364), [394](../../src/features/accounts/AdminsScreen.tsx#L394), [480](../../src/features/accounts/AdminsScreen.tsx#L480)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [425](../../src/features/accounts/AdminsScreen.tsx#L425), [455](../../src/features/accounts/AdminsScreen.tsx#L455), [568](../../src/features/accounts/AdminsScreen.tsx#L568)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [629](../../src/features/accounts/TeachersScreen.tsx#L629), [750](../../src/features/accounts/TeachersScreen.tsx#L750)
   - [src/features/profile/EditMyDetails.tsx](../../src/features/profile/EditMyDetails.tsx) lines [68](../../src/features/profile/EditMyDetails.tsx#L68)
 
@@ -410,9 +410,10 @@ Date of birth and address of a staff member.
 
 - **Parameters:** none
 - **Returns:** `UseQueryResult<accountsApi.AdminAccount[], Error>`
-- **Used in** 2 files, 2 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [91](../../src/features/accounts/AdminsScreen.tsx#L91)
+- **Used in** 3 files, 3 places:
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [94](../../src/features/accounts/AdminsScreen.tsx#L94)
   - [src/features/people/PeopleScreen.tsx](../../src/features/people/PeopleScreen.tsx) lines [80](../../src/features/people/PeopleScreen.tsx#L80)
+  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [32](../../src/features/setup/BranchesScreen.tsx#L32)
 
 #### `useTeachers` — hook · [line 24](../../src/features/accounts/queries.ts#L24)
 
@@ -509,7 +510,7 @@ A new Admin or teacher, then their date of birth and address. If only the second
 - **Parameters:** none
 - **Returns:** `UseMutationResult<{ account: accountsApi.CreatedAccount; infoSaved: boolean; }, Error, { account: Parameters<typeof accountsApi.createAccount>[0]; info: accoun…`
 - **Used in** 3 files, 3 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [217](../../src/features/accounts/AdminsScreen.tsx#L217)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [278](../../src/features/accounts/AdminsScreen.tsx#L278)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [566](../../src/features/accounts/TeachersScreen.tsx#L566)
   - [src/features/onboarding/steps/StaffStep.tsx](../../src/features/onboarding/steps/StaffStep.tsx) lines [44](../../src/features/onboarding/steps/StaffStep.tsx#L44)
 
@@ -518,7 +519,7 @@ A new Admin or teacher, then their date of birth and address. If only the second
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, { id: string; details: { fullName: string; contactEmail: string; contactPhone: string; }; info: accountsApi.PersonInfo; levels: …`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [428](../../src/features/accounts/AdminsScreen.tsx#L428)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [519](../../src/features/accounts/AdminsScreen.tsx#L519)
 
 #### `useSaveTeacher` — hook · [line 150](../../src/features/accounts/queries.ts#L150)
 
@@ -645,7 +646,7 @@ Edit form of an Admin, and the SuperAdmin's own details.
 
 - **Type:** `z.ZodObject<{ fullName: z.ZodString; contactEmail: z.ZodString; contactPhone: z.ZodString; dateOfBirth: z.ZodString; address: z.ZodString; }, z.core.$strip>`
 - **Used in** 2 files, 2 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [433](../../src/features/accounts/AdminsScreen.tsx#L433)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [524](../../src/features/accounts/AdminsScreen.tsx#L524)
   - [src/features/profile/EditMyDetails.tsx](../../src/features/profile/EditMyDetails.tsx) lines [20](../../src/features/profile/EditMyDetails.tsx#L20)
 
 #### `StaffDetailsForm` — type · [line 50](../../src/features/accounts/schema.ts#L50)
@@ -659,14 +660,14 @@ Edit form of an Admin, and the SuperAdmin's own details.
 | `address` | `string` | yes |  |
 
 - **Used in** 2 files, 2 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [432](../../src/features/accounts/AdminsScreen.tsx#L432)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [523](../../src/features/accounts/AdminsScreen.tsx#L523)
   - [src/features/profile/EditMyDetails.tsx](../../src/features/profile/EditMyDetails.tsx) lines [19](../../src/features/profile/EditMyDetails.tsx#L19)
 
 #### `newAdminSchema` — constant · [line 52](../../src/features/accounts/schema.ts#L52)
 
 - **Type:** `z.ZodObject<{ fullName: z.ZodString; contactEmail: z.ZodString; contactPhone: z.ZodString; dateOfBirth: z.ZodString; address: z.ZodString; username: z.ZodStrin…`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [224](../../src/features/accounts/AdminsScreen.tsx#L224)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [285](../../src/features/accounts/AdminsScreen.tsx#L285)
 
 #### `NewAdminForm` — type · [line 57](../../src/features/accounts/schema.ts#L57)
 
@@ -682,7 +683,7 @@ Edit form of an Admin, and the SuperAdmin's own details.
 | `permissions` | `("enquiries" \| "announcements" \| "teacher_pay" \| "reports" \| "fees" \| "accounts" \| "academics")[]` | yes |  |
 
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [223](../../src/features/accounts/AdminsScreen.tsx#L223)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [284](../../src/features/accounts/AdminsScreen.tsx#L284)
 
 #### `renameSchema` — constant · [line 59](../../src/features/accounts/schema.ts#L59)
 
@@ -1403,7 +1404,7 @@ Username typed by the Admin, checked as they type (ui-context.md): the hint says
 
 - **Returns:** `JSX.Element`
 - **Used in** 5 files, 5 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [287](../../src/features/accounts/AdminsScreen.tsx#L287)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [348](../../src/features/accounts/AdminsScreen.tsx#L348)
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [382](../../src/features/accounts/AdmitStudentScreen.tsx#L382)
   - [src/features/accounts/PersonActions.tsx](../../src/features/accounts/PersonActions.tsx) lines [171](../../src/features/accounts/PersonActions.tsx#L171)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [626](../../src/features/accounts/TeachersScreen.tsx#L626)

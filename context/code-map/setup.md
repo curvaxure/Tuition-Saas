@@ -141,7 +141,7 @@ Batches of one branch in the year shown: class + board + medium + shift, told ap
 
 ### src/features/setup/BranchesScreen.tsx
 
-[src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) · 199 lines
+[src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) · 221 lines
 
 **Imports**
 
@@ -154,6 +154,7 @@ Batches of one branch in the year shown: class + board + medium + shift, told ap
 | `react-native` | `View` |
 | `zod` (types) | `z` |
 | [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Text`, `useToast` |
+| [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) | `useAdmins` |
 | [src/services/setupApi.ts](../../src/services/setupApi.ts) (types) | `BranchDetail` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `FormCheckbox`, `FormTextField`, `useSaveError` |
 | [src/features/setup/BranchLogo.tsx](../../src/features/setup/BranchLogo.tsx) | `BranchLogo` |
@@ -163,7 +164,7 @@ Batches of one branch in the year shown: class + board + medium + shift, told ap
 
 **Exports**
 
-#### `BranchesScreen` — component · [line 22](../../src/features/setup/BranchesScreen.tsx#L22)
+#### `BranchesScreen` — component · [line 23](../../src/features/setup/BranchesScreen.tsx#L23)
 
 Centre head: branches and their receipt details and logo (canvas SA-Branches, W-SA-Branches). The code is fixed once a branch exists, because receipt numbers carry it (PUNE/2026-27/0001).
 
@@ -200,7 +201,7 @@ A branch's own logo (SuperAdmin). Optional: without one, the branch's receipts u
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [194](../../src/features/setup/BranchesScreen.tsx#L194)
+  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [216](../../src/features/setup/BranchesScreen.tsx#L216)
 
 ### src/features/setup/BrandingSection.tsx
 
@@ -626,7 +627,7 @@ Shows a logo with Upload/Change and Remove. Used for the organisation logo and e
   - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [80](../../src/features/announcements/AnnouncementsScreens.tsx#L80)
   - [src/features/exams/StaffExams.tsx](../../src/features/exams/StaffExams.tsx) lines [137](../../src/features/exams/StaffExams.tsx#L137)
   - [src/features/setup/BatchesSection.tsx](../../src/features/setup/BatchesSection.tsx) lines [67](../../src/features/setup/BatchesSection.tsx#L67)
-  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [32](../../src/features/setup/BranchesScreen.tsx#L32)
+  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [40](../../src/features/setup/BranchesScreen.tsx#L40)
   - [src/features/setup/CatalogScreen.tsx](../../src/features/setup/CatalogScreen.tsx) lines [50](../../src/features/setup/CatalogScreen.tsx#L50)
   - [src/features/setup/ClassesSection.tsx](../../src/features/setup/ClassesSection.tsx) lines [52](../../src/features/setup/ClassesSection.tsx#L52)
   - [src/features/setup/FeePlansSection.tsx](../../src/features/setup/FeePlansSection.tsx) lines [57](../../src/features/setup/FeePlansSection.tsx#L57)
@@ -652,7 +653,7 @@ The add / edit form inside a manage page. Phones: its own screen with a close bu
 - **Returns:** `JSX.Element`
 - **Used in** 9 files, 18 places:
   - [src/features/setup/BatchesSection.tsx](../../src/features/setup/BatchesSection.tsx) lines [330](../../src/features/setup/BatchesSection.tsx#L330), [392](../../src/features/setup/BatchesSection.tsx#L392)
-  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [149](../../src/features/setup/BranchesScreen.tsx#L149), [196](../../src/features/setup/BranchesScreen.tsx#L196)
+  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [171](../../src/features/setup/BranchesScreen.tsx#L171), [218](../../src/features/setup/BranchesScreen.tsx#L218)
   - [src/features/setup/CatalogScreen.tsx](../../src/features/setup/CatalogScreen.tsx) lines [140](../../src/features/setup/CatalogScreen.tsx#L140), [150](../../src/features/setup/CatalogScreen.tsx#L150)
   - [src/features/setup/ClassesSection.tsx](../../src/features/setup/ClassesSection.tsx) lines [180](../../src/features/setup/ClassesSection.tsx#L180), [217](../../src/features/setup/ClassesSection.tsx#L217)
   - [src/features/setup/FeePlansSection.tsx](../../src/features/setup/FeePlansSection.tsx) lines [180](../../src/features/setup/FeePlansSection.tsx#L180), [220](../../src/features/setup/FeePlansSection.tsx#L220)
@@ -676,7 +677,7 @@ A child list in an item's details: a heading with its add button (canvas .sec).
 - **Returns:** `JSX.Element`
 - **Used in** 3 files, 3 places:
   - [src/features/setup/BatchesSection.tsx](../../src/features/setup/BatchesSection.tsx) lines [122](../../src/features/setup/BatchesSection.tsx#L122)
-  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [113](../../src/features/setup/BranchesScreen.tsx#L113)
+  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [135](../../src/features/setup/BranchesScreen.tsx#L135)
   - [src/features/setup/SubjectsSection.tsx](../../src/features/setup/SubjectsSection.tsx) lines [119](../../src/features/setup/SubjectsSection.tsx#L119)
 
 #### `SubHeader` — component · [line 682](../../src/features/setup/manage.tsx#L682)
@@ -693,8 +694,8 @@ Canvas .top inside a phone screen: back (or close), title and a line under it.
 | `right` | `ReactNode` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 7 files, 7 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [379](../../src/features/accounts/AdminsScreen.tsx#L379)
+- **Used in** 7 files, 8 places:
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [440](../../src/features/accounts/AdminsScreen.tsx#L440), [617](../../src/features/accounts/AdminsScreen.tsx#L617)
   - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [471](../../src/features/announcements/Composer.tsx#L471)
   - [src/features/enquiries/EnquiriesScreen.tsx](../../src/features/enquiries/EnquiriesScreen.tsx) lines [558](../../src/features/enquiries/EnquiriesScreen.tsx#L558)
   - [src/features/enquiries/EnquiryDetail.tsx](../../src/features/enquiries/EnquiryDetail.tsx) lines [373](../../src/features/enquiries/EnquiryDetail.tsx#L373)
@@ -711,8 +712,8 @@ Canvas .sticky: the action bar at the foot of a phone screen.
 | `children` | `ReactNode` | yes |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 5 files, 7 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [398](../../src/features/accounts/AdminsScreen.tsx#L398)
+- **Used in** 5 files, 8 places:
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [459](../../src/features/accounts/AdminsScreen.tsx#L459), [644](../../src/features/accounts/AdminsScreen.tsx#L644)
   - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [479](../../src/features/announcements/Composer.tsx#L479), [482](../../src/features/announcements/Composer.tsx#L482)
   - [src/features/enquiries/EnquiriesScreen.tsx](../../src/features/enquiries/EnquiriesScreen.tsx) lines [571](../../src/features/enquiries/EnquiriesScreen.tsx#L571)
   - [src/features/exams/ExamEditor.tsx](../../src/features/exams/ExamEditor.tsx) lines [364](../../src/features/exams/ExamEditor.tsx#L364), [367](../../src/features/exams/ExamEditor.tsx#L367)
@@ -728,7 +729,8 @@ Canvas .fab: the yellow add button over the list, bottom right.
 | `onPress` | `() => void` | yes |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [265](../../src/features/accounts/AdminsScreen.tsx#L265)
   - [src/features/enquiries/EnquiriesScreen.tsx](../../src/features/enquiries/EnquiriesScreen.tsx) lines [248](../../src/features/enquiries/EnquiriesScreen.tsx#L248)
 
 #### `NothingHere` — component · [line 748](../../src/features/setup/manage.tsx#L748)
@@ -841,7 +843,7 @@ The branch a setup page works on: an Admin's own branch; for the SuperAdmin the 
 - **Used in** 3 files, 3 places:
   - [src/features/onboarding/steps/BranchesStep.tsx](../../src/features/onboarding/steps/BranchesStep.tsx) lines [25](../../src/features/onboarding/steps/BranchesStep.tsx#L25)
   - [src/features/setup/BranchLogo.tsx](../../src/features/setup/BranchLogo.tsx) lines [20](../../src/features/setup/BranchLogo.tsx#L20)
-  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [24](../../src/features/setup/BranchesScreen.tsx#L24)
+  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [25](../../src/features/setup/BranchesScreen.tsx#L25)
 
 #### `useOrgLogo` — hook · [line 28](../../src/features/setup/queries.ts#L28)
 
@@ -870,7 +872,7 @@ The branch a setup page works on: an Admin's own branch; for the SuperAdmin the 
 
 - **Returns:** `UseQueryResult<setupApi.Room[], Error>`
 - **Used in** 4 files, 4 places:
-  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [111](../../src/features/setup/BranchesScreen.tsx#L111)
+  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [133](../../src/features/setup/BranchesScreen.tsx#L133)
   - [src/features/setup/RoomsSection.tsx](../../src/features/setup/RoomsSection.tsx) lines [27](../../src/features/setup/RoomsSection.tsx#L27)
   - [src/features/timetable/LectureChanges.tsx](../../src/features/timetable/LectureChanges.tsx) lines [243](../../src/features/timetable/LectureChanges.tsx#L243)
   - [src/features/timetable/LectureEditor.tsx](../../src/features/timetable/LectureEditor.tsx) lines [290](../../src/features/timetable/LectureEditor.tsx#L290)
@@ -943,7 +945,7 @@ Classes of these branches, or of every visible branch ('all').
 - **Parameters:** none
 - **Returns:** `UseMutationResult<string, Error, { id: string \| null; input: setupApi.BranchInput; }, unknown>`
 - **Used in** 1 file, 2 places:
-  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [25](../../src/features/setup/BranchesScreen.tsx#L25), [124](../../src/features/setup/BranchesScreen.tsx#L124)
+  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [26](../../src/features/setup/BranchesScreen.tsx#L26), [146](../../src/features/setup/BranchesScreen.tsx#L146)
 
 #### `useSetBranchLogo` — hook · [line 96](../../src/features/setup/queries.ts#L96)
 
@@ -1122,7 +1124,7 @@ Rooms of one branch, with seats (the timetable warns about full rooms).
 
 - **Type:** `z.ZodObject<{ code: z.ZodPipe<z.ZodString, z.ZodTransform<string, string>>; name: z.ZodString; address: z.ZodPipe<z.ZodString, z.ZodTransform<string \| null, st…`
 - **Used in** 1 file, 2 places:
-  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [126](../../src/features/setup/BranchesScreen.tsx#L126), [127](../../src/features/setup/BranchesScreen.tsx#L127)
+  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [148](../../src/features/setup/BranchesScreen.tsx#L148), [149](../../src/features/setup/BranchesScreen.tsx#L149)
 
 #### `yearSchema` — constant · [line 72](../../src/features/setup/schema.ts#L72)
 
@@ -1178,7 +1180,7 @@ Rooms of one branch, with seats (the timetable warns about full rooms).
 | `isActive` | `boolean` | yes |  |
 
 - **Used in** 1 file, 1 place:
-  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [126](../../src/features/setup/BranchesScreen.tsx#L126)
+  - [src/features/setup/BranchesScreen.tsx](../../src/features/setup/BranchesScreen.tsx) lines [148](../../src/features/setup/BranchesScreen.tsx#L148)
 
 #### `YearForm` — type · [line 132](../../src/features/setup/schema.ts#L132)
 

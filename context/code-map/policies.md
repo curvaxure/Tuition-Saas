@@ -365,7 +365,7 @@ None / View / Edit / Full for one office staff permission.
 
 - **Returns:** `UseQueryResult<StaffLevels, Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [405](../../src/features/accounts/AdminsScreen.tsx#L405)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [476](../../src/features/accounts/AdminsScreen.tsx#L476)
 
 #### `useSetStaffLevels` — hook · [line 39](../../src/features/policies/queries.ts#L39)
 
@@ -560,7 +560,7 @@ An office staff member's permissions (roles doc "Office staff presets"): a prese
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 2 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [307](../../src/features/accounts/AdminsScreen.tsx#L307), [481](../../src/features/accounts/AdminsScreen.tsx#L481)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [368](../../src/features/accounts/AdminsScreen.tsx#L368), [550](../../src/features/accounts/AdminsScreen.tsx#L550)
 
 ### src/features/policies/SupportAccessScreen.tsx
 
@@ -668,5 +668,5 @@ Permissions whose feature the centre's plan leaves out (SaaS M2 plan features): 
 - **Parameters:** none
 - **Returns:** `("enquiries" \| "students" \| "teachers" \| "attendance" \| "timetable" \| "content" \| "leave" \| "announcements" \| "fees_record" \| "fees_adjust" \| "teacher_pay" \| "…`
 - **Used in** 1 file, 2 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [222](../../src/features/accounts/AdminsScreen.tsx#L222), [431](../../src/features/accounts/AdminsScreen.tsx#L431)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [283](../../src/features/accounts/AdminsScreen.tsx#L283), [522](../../src/features/accounts/AdminsScreen.tsx#L522)
 
