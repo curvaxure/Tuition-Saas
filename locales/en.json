@@ -75,7 +75,10 @@
     "policies": "Centre policies",
     "supportAccess": "Support access",
     "contactSupport": "Contact support",
-    "closeCentre": "Close centre"
+    "closeCentre": "Close centre",
+    "assignments": "Assignments",
+    "quizzes": "Quizzes",
+    "doubts": "Doubts"
   },
   "shell": {
     "back": "Back",
