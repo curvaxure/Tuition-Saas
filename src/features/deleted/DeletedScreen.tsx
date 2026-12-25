@@ -1,6 +1,8 @@
 import {
   BriefcaseBusiness,
   DoorOpen,
+  FileText,
+  PhoneIncoming,
   GraduationCap,
   Info,
   Trash2,
@@ -34,6 +36,8 @@ const KIND_ICON: Record<DeletedKind, LucideIcon> = {
   student: GraduationCap,
   teacher: UserRound,
   admin: BriefcaseBusiness,
+  enquiry: PhoneIncoming,
+  note: FileText,
   room: DoorOpen,
 };
 
@@ -42,7 +46,8 @@ const KIND_ICON: Record<DeletedKind, LucideIcon> = {
  * happens after 30 days, then each restorable item with what it was,
  * where, when it went and the days left, and Restore in place (it turns
  * into a green "Restored"). Phones: a card per item; wide: one table.
- * People need the Accounts switch, rooms the Academics switch.
+ * People need the Accounts switch, rooms the Academics switch; the
+ * database lists only the enquiries and notes the caller may restore.
  */
 export function DeletedScreen() {
   const { t } = useTranslation();
@@ -58,9 +63,11 @@ export function DeletedScreen() {
   const [restored, setRestored] = useState<ReadonlyMap<string, DeletedItem>>(new Map());
   const [busy, setBusy] = useState<string | null>(null);
 
-  const items = (deleted.data ?? []).filter((item) =>
-    item.kind === 'room' ? rights.rooms : rights.people,
-  );
+  const items = (deleted.data ?? []).filter((item) => {
+    if (item.kind === 'room') return rights.rooms;
+    if (item.kind === 'enquiry' || item.kind === 'note') return true;
+    return rights.people;
+  });
   const shown = [
     ...items,
     ...[...restored.values()].filter((gone) => !items.some((item) => item.key === gone.key)),

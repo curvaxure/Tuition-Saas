@@ -87,6 +87,7 @@
 | SQL function | `delete_exam` ([supabase/migrations/20261213000400_exams.sql:259](../../supabase/migrations/20261213000400_exams.sql#L259)) | `p_id uuid` | [src/services/examsApi.ts](../../src/services/examsApi.ts) |
 | SQL function | `delete_person` ([supabase/migrations/20261210000400_accounts.sql:508](../../supabase/migrations/20261210000400_accounts.sql#L508)) | `p_user uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `delete_quiz` ([supabase/migrations/20261213000300_quizzes.sql:356](../../supabase/migrations/20261213000300_quizzes.sql#L356)) | `p_id uuid` | [src/services/quizzesApi.ts](../../src/services/quizzesApi.ts) |
+| SQL function | `deleted_items` ([supabase/migrations/20261225170200_chapters_and_restore.sql:89](../../supabase/migrations/20261225170200_chapters_and_restore.sql#L89)) | `p_branch uuid` | [src/services/deletedApi.ts](../../src/services/deletedApi.ts) |
 | SQL function | `doubt_detail` ([supabase/migrations/20261213000600_doubt_forum.sql:511](../../supabase/migrations/20261213000600_doubt_forum.sql#L511)) | `p_doubt uuid` | [src/services/doubtsApi.ts](../../src/services/doubtsApi.ts) |
 | SQL function | `doubt_list` ([supabase/migrations/20261213000600_doubt_forum.sql:472](../../supabase/migrations/20261213000600_doubt_forum.sql#L472)) | `p_batch uuid, p_subject uuid` | [src/services/doubtsApi.ts](../../src/services/doubtsApi.ts) |
 | SQL function | `end_series` ([supabase/migrations/20261211000300_timetable.sql:841](../../supabase/migrations/20261211000300_timetable.sql#L841)) | `p_id uuid, p_last_day date default null` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
@@ -168,6 +169,7 @@
 | SQL function | `request_teacher_leave` ([supabase/migrations/20261212000100_teacher_leave.sql:287](../../supabase/migrations/20261212000100_teacher_leave.sql#L287)) | `p_from date, p_to date, p_reason text` | [src/services/teacherLeaveApi.ts](../../src/services/teacherLeaveApi.ts) |
 | SQL function | `reschedule_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:328](../../supabase/migrations/20261211000400_lecture_changes.sql#L328)) | `p_id uuid, p_starts_at timestamptz, p_ends_at timestamptz, p_room uuid, p_reason text default null` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | SQL function | `resolve_problem` ([supabase/migrations/20261211001700_audit_and_problems.sql:195](../../supabase/migrations/20261211001700_audit_and_problems.sql#L195)) | `p_id uuid, p_resolved boolean` | [src/services/problemsApi.ts](../../src/services/problemsApi.ts) |
+| SQL function | `restore_item` ([supabase/migrations/20261225170200_chapters_and_restore.sql:113](../../supabase/migrations/20261225170200_chapters_and_restore.sql#L113)) | `p_kind text, p_id uuid` | [src/services/deletedApi.ts](../../src/services/deletedApi.ts) |
 | SQL function | `restore_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:306](../../supabase/migrations/20261211000400_lecture_changes.sql#L306)) | `p_id uuid` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | SQL function | `restore_person` ([supabase/migrations/20261210000400_accounts.sql:525](../../supabase/migrations/20261210000400_accounts.sql#L525)) | `p_user uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts)<br>[src/services/deletedApi.ts](../../src/services/deletedApi.ts) |
 | SQL function | `revoke_support_access` ([supabase/migrations/20261224120100_billing.sql:854](../../supabase/migrations/20261224120100_billing.sql#L854)) | `p_id uuid` | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
@@ -3502,7 +3504,7 @@ Office: a download link (10 minutes) to the student's data as JSON.
 
 ### src/services/deletedApi.ts
 
-[src/services/deletedApi.ts](../../src/services/deletedApi.ts) · 130 lines
+[src/services/deletedApi.ts](../../src/services/deletedApi.ts) · 150 lines
 
 **Imports**
 
@@ -3515,42 +3517,44 @@ Office: a download link (10 minutes) to the student's data as JSON.
 
 | Kind | Name | Line |
 |---|---|---|
-| table | `students` | [52](../../src/services/deletedApi.ts#L52) |
-| table | `profiles` | [61](../../src/services/deletedApi.ts#L61) |
-| table | `rooms` | [69](../../src/services/deletedApi.ts#L69) |
-| table | `rooms` | [123](../../src/services/deletedApi.ts#L123) |
-| SQL function | `restore_person` ([supabase/migrations/20261210000400_accounts.sql:525](../../supabase/migrations/20261210000400_accounts.sql#L525)) | [127](../../src/services/deletedApi.ts#L127) |
+| table | `students` | [55](../../src/services/deletedApi.ts#L55) |
+| table | `profiles` | [64](../../src/services/deletedApi.ts#L64) |
+| SQL function | `deleted_items` ([supabase/migrations/20261225170200_chapters_and_restore.sql:89](../../supabase/migrations/20261225170200_chapters_and_restore.sql#L89)) | [72](../../src/services/deletedApi.ts#L72) |
+| table | `rooms` | [73](../../src/services/deletedApi.ts#L73) |
+| table | `rooms` | [138](../../src/services/deletedApi.ts#L138) |
+| SQL function | `restore_item` ([supabase/migrations/20261225170200_chapters_and_restore.sql:113](../../supabase/migrations/20261225170200_chapters_and_restore.sql#L113)) | [143](../../src/services/deletedApi.ts#L143) |
+| SQL function | `restore_person` ([supabase/migrations/20261210000400_accounts.sql:525](../../supabase/migrations/20261210000400_accounts.sql#L525)) | [147](../../src/services/deletedApi.ts#L147) |
 
 **Exports**
 
-#### `RESTORE_DAYS` — constant · [line 11](../../src/services/deletedApi.ts#L11)
+#### `RESTORE_DAYS` — constant · [line 13](../../src/services/deletedApi.ts#L13)
 
 Days a deleted person can be restored (matches restore_person()).
 
 - **Type:** `30`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `DeletedKind` — type · [line 13](../../src/services/deletedApi.ts#L13)
+#### `DeletedKind` — type · [line 15](../../src/services/deletedApi.ts#L15)
 
 - **Type:** `DeletedKind`
 - **Used in** 1 file, 1 place:
-  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [33](../../src/features/deleted/DeletedScreen.tsx#L33)
+  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [35](../../src/features/deleted/DeletedScreen.tsx#L35)
 
-#### `DeletedItem` — interface · [line 15](../../src/services/deletedApi.ts#L15)
+#### `DeletedItem` — interface · [line 17](../../src/services/deletedApi.ts#L17)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `key` | `string` | yes | Unique across kinds ("person:<id>", "room:<id>"). |
+| `key` | `string` | yes | Unique across kinds ("person:<id>", "enquiry:<id>", "note:<id>", "room:<id>"). |
 | `kind` | `DeletedKind` | yes |  |
 | `id` | `string` | yes |  |
 | `name` | `string` | yes |  |
-| `where` | `string` | yes | Batch of a student, branch for staff and rooms; '' when unknown. |
+| `where` | `string` | yes | Batch of a student, parent of an enquiry, subject of a note, branch for staff and rooms; '' when unknown. |
 | `deletedAt` | `string \| null` | yes | When it was deleted; null for a room (made inactive, no date kept). |
 
 - **Used in** 1 file, 6 places:
-  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [58](../../src/features/deleted/DeletedScreen.tsx#L58), [69](../../src/features/deleted/DeletedScreen.tsx#L69), [83](../../src/features/deleted/DeletedScreen.tsx#L83), [84](../../src/features/deleted/DeletedScreen.tsx#L84), [88](../../src/features/deleted/DeletedScreen.tsx#L88), [91](../../src/features/deleted/DeletedScreen.tsx#L91)
+  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [63](../../src/features/deleted/DeletedScreen.tsx#L63), [76](../../src/features/deleted/DeletedScreen.tsx#L76), [90](../../src/features/deleted/DeletedScreen.tsx#L90), [91](../../src/features/deleted/DeletedScreen.tsx#L91), [95](../../src/features/deleted/DeletedScreen.tsx#L95), [98](../../src/features/deleted/DeletedScreen.tsx#L98)
 
-#### `listDeleted` — function · [line 45](../../src/services/deletedApi.ts#L45)
+#### `listDeleted` — function · [line 48](../../src/services/deletedApi.ts#L48)
 
 Restorable items of a branch, newest first (rooms last).
 
@@ -3564,7 +3568,7 @@ Restorable items of a branch, newest first (rooms last).
 - **Used in** 1 file, 1 place:
   - [src/features/deleted/queries.ts](../../src/features/deleted/queries.ts) lines [27](../../src/features/deleted/queries.ts#L27)
 
-#### `daysLeft` — function · [line 115](../../src/services/deletedApi.ts#L115)
+#### `daysLeft` — function · [line 130](../../src/services/deletedApi.ts#L130)
 
 Days left to restore a person deleted at `deletedAt` (0 on the last day).
 
@@ -3575,11 +3579,11 @@ Days left to restore a person deleted at `deletedAt` (0 on the last day).
 
 - **Returns:** `number`
 - **Used in** 1 file, 2 places:
-  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [89](../../src/features/deleted/DeletedScreen.tsx#L89), [149](../../src/features/deleted/DeletedScreen.tsx#L149)
+  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [96](../../src/features/deleted/DeletedScreen.tsx#L96), [156](../../src/features/deleted/DeletedScreen.tsx#L156)
 
-#### `restoreItem` — function · [line 121](../../src/services/deletedApi.ts#L121)
+#### `restoreItem` — function · [line 136](../../src/services/deletedApi.ts#L136)
 
-Brings a person or a room back.
+Brings a person, enquiry, note or room back.
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -8963,7 +8967,7 @@ Makes up to IMPORT_BATCH checked rows (rows with problems are left out by the ca
 #### `supabase` — constant · [line 18](../../src/services/supabaseClient.ts#L18)
 
 - **Type:** `SupabaseClient<Database, "public", "public", { Tables: { "academic_years": { Row: { "centre_id": string; "created_at": string; "ends_on": string; "id": string;…`
-- **Used in** 39 files, 310 places:
+- **Used in** 39 files, 312 places:
   - [src/services/accountsApi.ts](../../src/services/accountsApi.ts) lines [85](../../src/services/accountsApi.ts#L85), [91](../../src/services/accountsApi.ts#L91), [97](../../src/services/accountsApi.ts#L97), [102](../../src/services/accountsApi.ts#L102), [110](../../src/services/accountsApi.ts#L110), [127](../../src/services/accountsApi.ts#L127), [158](../../src/services/accountsApi.ts#L158), [203](../../src/services/accountsApi.ts#L203), [218](../../src/services/accountsApi.ts#L218), [219](../../src/services/accountsApi.ts#L219), [223](../../src/services/accountsApi.ts#L223), [253](../../src/services/accountsApi.ts#L253), [260](../../src/services/accountsApi.ts#L260), [269](../../src/services/accountsApi.ts#L269), [284](../../src/services/accountsApi.ts#L284), [308](../../src/services/accountsApi.ts#L308), [320](../../src/services/accountsApi.ts#L320), [402](../../src/services/accountsApi.ts#L402), [413](../../src/services/accountsApi.ts#L413), [433](../../src/services/accountsApi.ts#L433), [450](../../src/services/accountsApi.ts#L450)
   - [src/services/announcementsApi.ts](../../src/services/announcementsApi.ts) lines [55](../../src/services/announcementsApi.ts#L55), [96](../../src/services/announcementsApi.ts#L96), [119](../../src/services/announcementsApi.ts#L119), [143](../../src/services/announcementsApi.ts#L143), [152](../../src/services/announcementsApi.ts#L152)
   - [src/services/api.ts](../../src/services/api.ts) lines [48](../../src/services/api.ts#L48), [59](../../src/services/api.ts#L59), [96](../../src/services/api.ts#L96), [101](../../src/services/api.ts#L101), [102](../../src/services/api.ts#L102), [145](../../src/services/api.ts#L145), [170](../../src/services/api.ts#L170), [185](../../src/services/api.ts#L185), [229](../../src/services/api.ts#L229), [259](../../src/services/api.ts#L259)
@@ -8977,7 +8981,7 @@ Makes up to IMPORT_BATCH checked rows (rows with problems are left out by the ca
   - [src/services/contentApi.ts](../../src/services/contentApi.ts) lines [63](../../src/services/contentApi.ts#L63), [85](../../src/services/contentApi.ts#L85), [120](../../src/services/contentApi.ts#L120), [143](../../src/services/contentApi.ts#L143), [163](../../src/services/contentApi.ts#L163), [180](../../src/services/contentApi.ts#L180), [195](../../src/services/contentApi.ts#L195)
   - [src/services/dashboardApi.ts](../../src/services/dashboardApi.ts) lines [32](../../src/services/dashboardApi.ts#L32), [68](../../src/services/dashboardApi.ts#L68)
   - [src/services/dataRequestsApi.ts](../../src/services/dataRequestsApi.ts) lines [66](../../src/services/dataRequestsApi.ts#L66), [84](../../src/services/dataRequestsApi.ts#L84), [106](../../src/services/dataRequestsApi.ts#L106), [118](../../src/services/dataRequestsApi.ts#L118), [138](../../src/services/dataRequestsApi.ts#L138)
-  - [src/services/deletedApi.ts](../../src/services/deletedApi.ts) lines [52](../../src/services/deletedApi.ts#L52), [61](../../src/services/deletedApi.ts#L61), [69](../../src/services/deletedApi.ts#L69), [123](../../src/services/deletedApi.ts#L123), [127](../../src/services/deletedApi.ts#L127)
+  - [src/services/deletedApi.ts](../../src/services/deletedApi.ts) lines [55](../../src/services/deletedApi.ts#L55), [64](../../src/services/deletedApi.ts#L64), [72](../../src/services/deletedApi.ts#L72), [73](../../src/services/deletedApi.ts#L73), [138](../../src/services/deletedApi.ts#L138), [143](../../src/services/deletedApi.ts#L143), [147](../../src/services/deletedApi.ts#L147)
   - [src/services/doubtsApi.ts](../../src/services/doubtsApi.ts) lines [63](../../src/services/doubtsApi.ts#L63), [116](../../src/services/doubtsApi.ts#L116), [127](../../src/services/doubtsApi.ts#L127), [142](../../src/services/doubtsApi.ts#L142), [152](../../src/services/doubtsApi.ts#L152), [158](../../src/services/doubtsApi.ts#L158), [166](../../src/services/doubtsApi.ts#L166)
   - [src/services/enquiriesApi.ts](../../src/services/enquiriesApi.ts) lines [53](../../src/services/enquiriesApi.ts#L53), [101](../../src/services/enquiriesApi.ts#L101), [120](../../src/services/enquiriesApi.ts#L120), [126](../../src/services/enquiriesApi.ts#L126), [135](../../src/services/enquiriesApi.ts#L135)
   - [src/services/examsApi.ts](../../src/services/examsApi.ts) lines [102](../../src/services/examsApi.ts#L102), [153](../../src/services/examsApi.ts#L153), [159](../../src/services/examsApi.ts#L159), [194](../../src/services/examsApi.ts#L194), [219](../../src/services/examsApi.ts#L219), [237](../../src/services/examsApi.ts#L237), [242](../../src/services/examsApi.ts#L242), [260](../../src/services/examsApi.ts#L260), [288](../../src/services/examsApi.ts#L288)

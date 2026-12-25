@@ -430,3 +430,31 @@ Sent to the lead:
   dark, and on a device (no browser available). First owner check at
   hand-over, with the owner setup items (Razorpay keys, prices, R2 keys,
   SMS provider, EAS/push keys; closed-centre wipe as a later unit).
+
+### 2026-12-25 19:50 UTC: merge into main confirmed (5573d68)
+
+- `main` = `feat/saas-build` = 5573d68. Every branch, including the
+  review log, is in it.
+- Since the 1dff206 sign-off: README rewrite, hand-over note, and
+  `advisor_hardening` (internal helpers off the API, pg_net in
+  `extensions`, text signatures in `cross_centre_functions`, guard test
+  86). Re-checked on main: `npm run check` 106 suites / 575 tests, web
+  export; local reset + pgTAP 70 files / 1,585 tests PASS. Hosted
+  project lists `advisor_hardening`. The security advisor now shows only
+  `site_leads` without a policy and the signed-out and signed-in definer
+  RPCs, all by design.
+- **New sign-off rule (owner, Dec 25):** keep README.md up to date
+  after every major change. A branch that changes anything the README
+  describes (modules, roles, permissions, services, setup, the go-live
+  list) must update the README in the same branch, or it is not signed
+  off.
+
+### 2026-12-25 20:00 UTC: fb98aec signed off (Recently deleted: enquiries and notes)
+
+- **SIGNED OFF** for the merge into main. `npm run check`: 107 suites /
+  578 tests, web export. Uses `deleted_items` / `restore_item` from
+  `chapters_and_restore`, which check the Enquiries or Content right per
+  branch; no database change. Tokens only; curvaxure only.
+- README rule met: the Recently deleted row was updated in the same
+  commit; the rule is added to agent-guide, ai-workflow-rules,
+  CLAUDE.md and AGENTS.md.

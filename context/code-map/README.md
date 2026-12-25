@@ -59,4 +59,4 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Library, stores, theme and types](lib.md) | 28 | 114 |
 | [Routes (app/ folder, Expo Router)](routes.md) | 160 | 184 |
 | [Services (data access: Supabase, Edge Functions, R2)](services.md) | 53 | 705 |
-| [Database functions](database.md) | 82 migrations | 467 |
+| [Database functions](database.md) | 83 migrations | 467 |

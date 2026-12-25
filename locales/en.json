@@ -5477,6 +5477,8 @@
       "student": "Student",
       "teacher": "Teacher",
       "admin": "Office staff",
+      "enquiry": "Enquiry",
+      "note": "Note",
       "room": "Room"
     },
     "columns": {

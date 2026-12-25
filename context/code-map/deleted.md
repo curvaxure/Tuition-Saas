@@ -14,6 +14,8 @@
 
 | Kind | Name | Arguments | Called from |
 |---|---|---|---|
+| SQL function | `deleted_items` ([supabase/migrations/20261225170200_chapters_and_restore.sql:89](../../supabase/migrations/20261225170200_chapters_and_restore.sql#L89)) | `p_branch uuid` | [src/services/deletedApi.ts](../../src/services/deletedApi.ts) |
+| SQL function | `restore_item` ([supabase/migrations/20261225170200_chapters_and_restore.sql:113](../../supabase/migrations/20261225170200_chapters_and_restore.sql#L113)) | `p_kind text, p_id uuid` | [src/services/deletedApi.ts](../../src/services/deletedApi.ts) |
 | SQL function | `restore_person` ([supabase/migrations/20261210000400_accounts.sql:525](../../supabase/migrations/20261210000400_accounts.sql#L525)) | `p_user uuid` | [src/services/deletedApi.ts](../../src/services/deletedApi.ts) |
 | table | `profiles` |  | [src/services/deletedApi.ts](../../src/services/deletedApi.ts) |
 | table | `rooms` |  | [src/services/deletedApi.ts](../../src/services/deletedApi.ts) |
@@ -26,13 +28,13 @@
 
 ### src/features/deleted/DeletedScreen.tsx
 
-[src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) · 181 lines
+[src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) · 188 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
-| `lucide-react-native` | `BriefcaseBusiness`, `DoorOpen`, `GraduationCap`, `Info`, `Trash2`, `UserRound`, `LucideIcon` |
+| `lucide-react-native` | `BriefcaseBusiness`, `DoorOpen`, `FileText`, `PhoneIncoming`, `GraduationCap`, `Info`, `Trash2`, `UserRound`, `LucideIcon` |
 | `react` | `useState` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `View` |
@@ -47,9 +49,9 @@
 
 **Exports**
 
-#### `DeletedScreen` — component · [line 47](../../src/features/deleted/DeletedScreen.tsx#L47)
+#### `DeletedScreen` — component · [line 52](../../src/features/deleted/DeletedScreen.tsx#L52)
 
-Recently deleted (canvas A-Deleted, W-A-Deleted): the note on what happens after 30 days, then each restorable item with what it was, where, when it went and the days left, and Restore in place (it turns into a green "Restored"). Phones: a card per item; wide: one table. People need the Accounts switch, rooms the Academics switch.
+Recently deleted (canvas A-Deleted, W-A-Deleted): the note on what happens after 30 days, then each restorable item with what it was, where, when it went and the days left, and Restore in place (it turns into a green "Restored"). Phones: a card per item; wide: one table. People need the Accounts switch, rooms the Academics switch; the database lists only the enquiries and notes the caller may restore.
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -82,7 +84,7 @@ What the caller may bring back: people need the Accounts switch, rooms the Acade
 - **Parameters:** none
 - **Returns:** `{ people: boolean; rooms: boolean; }`
 - **Used in** 1 file, 1 place:
-  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [51](../../src/features/deleted/DeletedScreen.tsx#L51)
+  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [56](../../src/features/deleted/DeletedScreen.tsx#L56)
 
 #### `useDeleted` — hook · [line 24](../../src/features/deleted/queries.ts#L24)
 
@@ -93,12 +95,12 @@ What the caller may bring back: people need the Accounts switch, rooms the Acade
 
 - **Returns:** `UseQueryResult<deletedApi.DeletedItem[], Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [54](../../src/features/deleted/DeletedScreen.tsx#L54)
+  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [59](../../src/features/deleted/DeletedScreen.tsx#L59)
 
 #### `useRestore` — hook · [line 32](../../src/features/deleted/queries.ts#L32)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, Pick<deletedApi.DeletedItem, "id" \| "kind">, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [55](../../src/features/deleted/DeletedScreen.tsx#L55)
+  - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [60](../../src/features/deleted/DeletedScreen.tsx#L60)
 
