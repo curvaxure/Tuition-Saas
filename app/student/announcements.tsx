@@ -1,5 +1,5 @@
-import { StudentAnnouncementsScreen } from '@/features/announcements/AnnouncementsScreens';
+import { StudentUpdatesScreen } from '@/features/announcements/StudentUpdatesScreen';
 
 export default function StudentAnnouncementsRoute() {
-  return <StudentAnnouncementsScreen />;
+  return <StudentUpdatesScreen />;
 }

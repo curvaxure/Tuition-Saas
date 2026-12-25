@@ -1624,7 +1624,13 @@
       "published": "Sent",
       "rejected": "Not approved"
     },
-    "anyStatus": "Any status"
+    "anyStatus": "Any status",
+    "student": {
+      "all": "All",
+      "office": "From office",
+      "teachers": "From teachers",
+      "noneFrom": "No updates from them yet."
+    }
   },
   "dashboard": {
     "title": "Dashboard",
