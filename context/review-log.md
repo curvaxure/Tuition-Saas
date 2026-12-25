@@ -448,3 +448,13 @@ Sent to the lead:
   describes (modules, roles, permissions, services, setup, the go-live
   list) must update the README in the same branch, or it is not signed
   off.
+
+### 2026-12-25 20:00 UTC: fb98aec signed off (Recently deleted: enquiries and notes)
+
+- **SIGNED OFF** for the merge into main. `npm run check`: 107 suites /
+  578 tests, web export. Uses `deleted_items` / `restore_item` from
+  `chapters_and_restore`, which check the Enquiries or Content right per
+  branch; no database change. Tokens only; curvaxure only.
+- README rule met: the Recently deleted row was updated in the same
+  commit; the rule is added to agent-guide, ai-workflow-rules,
+  CLAUDE.md and AGENTS.md.
