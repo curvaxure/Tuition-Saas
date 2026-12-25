@@ -830,12 +830,15 @@
       "deleted": "Deleted"
     },
     "admins": {
-      "title": "Admins",
-      "add": "Add admin",
-      "new": "New admin",
+      "title": "Office staff",
+      "add": "Add office staff",
+      "new": "Add office staff",
       "edit": "Edit {{name}}",
-      "empty": "No admins yet. Add one for each branch.",
-      "searchHint": "Name, username or phone"
+      "empty": "No office staff yet. Add one for each branch.",
+      "searchHint": "Name, username or phone",
+      "create": "Create office staff",
+      "newHint": "Makes the login and emails it",
+      "cardTitle": "Office staff"
     },
     "actions": {
       "title": "Account",

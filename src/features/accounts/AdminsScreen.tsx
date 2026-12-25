@@ -1,18 +1,21 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ShieldCheck } from 'lucide-react-native';
+import { Check, ChevronLeft, ShieldCheck } from 'lucide-react-native';
 import { useState } from 'react';
-import { useForm, useWatch } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { EditorCard, PageBody, QueryView, SectionHeader } from '@/components/editor';
 import { FilterButton } from '@/components/filterButton';
-import { FormSelect, FormTextField, useSaveError } from '@/components/formFields';
+import { FormTextField, useSaveError } from '@/components/formFields';
 import { ListSearch } from '@/components/listSearch';
 import {
   Avatar,
+  Button,
   Card,
+  ChipGroup,
   EmptyState,
+  Heading,
   ListItem,
   Select,
   StatusLabel,
@@ -21,6 +24,8 @@ import {
 } from '@/components/ui';
 import { useBranches } from '@/features/shell/queries';
 import { matchesText } from '@/lib/search';
+import { useBreakpoint } from '@/lib/useBreakpoint';
+import { StickyBar, SubHeader } from '@/features/setup/manage';
 import type { AdminAccount, CreatedAccount, PersonStatus } from '@/services/accountsApi';
 import { StaffLevelsGrid } from '@/features/policies/StaffLevelsGrid';
 import { useStaffLevels } from '@/features/policies/queries';
@@ -105,6 +110,19 @@ export function AdminsScreen() {
       ]),
   );
 
+  // Canvas SA-AddAdmin: adding opens a page of its own.
+  if (editing === 'new') {
+    return (
+      <NewAdminEditor
+        onCreated={(name, account) => {
+          setEditing(null);
+          setCreated({ name, account });
+        }}
+        onCancel={() => setEditing(null)}
+      />
+    );
+  }
+
   return (
     <PageBody>
       <View className="gap-3">
@@ -137,15 +155,7 @@ export function AdminsScreen() {
             onDone={() => setCreated(null)}
           />
         ) : null}
-        {editing === 'new' ? (
-          <NewAdminEditor
-            onCreated={(name, account) => {
-              setEditing(null);
-              setCreated({ name, account });
-            }}
-            onCancel={() => setEditing(null)}
-          />
-        ) : editing ? (
+        {editing ? (
           <AdminEditor key={editing.id} admin={editing} onDone={() => setEditing(null)} />
         ) : null}
         <ListSearch
@@ -204,10 +214,10 @@ function NewAdminEditor({
   onCancel: () => void;
 }) {
   const { t } = useTranslation();
-  const create = useCreateStaff();
+  const create_ = useCreateStaff();
   const toast = useToast();
   const branches = useBranches();
-  const error = useSaveError(create.error);
+  const error = useSaveError(create_.error);
   const [levels, setLevels] = useState<StaffLevels>(() => presetLevels('frontDesk'));
   const notInPlan = useStaffPermissionsNotInPlan();
   const { control, handleSubmit } = useForm<NewAdminForm>({
@@ -229,7 +239,7 @@ function NewAdminEditor({
   const onSave = handleSubmit(async (values) => {
     let result;
     try {
-      result = await create.mutateAsync({
+      result = await create_.mutateAsync({
         levels,
         info: { dateOfBirth: values.dateOfBirth, address: values.address },
         account: {
@@ -249,44 +259,144 @@ function NewAdminEditor({
     onCreated(values.fullName.trim(), result.account);
   });
 
+  const wide = useBreakpoint() !== 'phone';
+  const branchField = (
+    <Controller
+      control={control}
+      name="branchId"
+      render={({ field, fieldState }) => (
+        <View className="gap-1">
+          <ChipGroup
+            label={t('accounts.fields.branch')}
+            value={field.value}
+            onChange={field.onChange}
+            options={(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))}
+          />
+          {fieldState.error?.message ? (
+            <Text variant="caption" tone="error" accessibilityRole="alert">
+              {t(fieldState.error.message as never)}
+            </Text>
+          ) : null}
+        </View>
+      )}
+    />
+  );
+  const name = (
+    <FormTextField control={control} name="fullName" label={t('accounts.fields.fullName')} />
+  );
+  const username = <FormUsernameField control={control} name="username" />;
+  const phone = (
+    <FormTextField
+      control={control}
+      name="contactPhone"
+      label={t('accounts.fields.phone')}
+      keyboardType="phone-pad"
+    />
+  );
+  const email = (
+    <FormTextField
+      control={control}
+      name="contactEmail"
+      label={t('accounts.fields.email')}
+      hint={t('accounts.fields.emailHint')}
+      keyboardType="email-address"
+      autoCapitalize="none"
+    />
+  );
+  const grid = (
+    <StaffLevelsGrid
+      name={fullName.trim() || t('policies.staff.thisPerson')}
+      value={levels}
+      onChange={setLevels}
+      notInPlan={notInPlan}
+    />
+  );
+  const errorLine = error ? (
+    <Text tone="error" accessibilityRole="alert">
+      {error}
+    </Text>
+  ) : null;
+  const create = (
+    <Button
+      label={t('accounts.admins.create')}
+      icon={Check}
+      size="lg"
+      className="flex-1"
+      loading={create_.isPending}
+      onPress={() => void onSave()}
+    />
+  );
+
+  if (wide) {
+    return (
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerClassName="w-full max-w-content self-center gap-4 px-8 pb-10 pt-2"
+      >
+        <View className="flex-row items-center gap-2">
+          <Button
+            label={t('accounts.admins.title')}
+            icon={ChevronLeft}
+            variant="ghost"
+            size="sm"
+            onPress={onCancel}
+          />
+        </View>
+        <View>
+          <Heading variant="page">{t('accounts.admins.new')}</Heading>
+          <Text variant="small" tone="muted">
+            {t('accounts.admins.newHint')}
+          </Text>
+        </View>
+        <View className="flex-row items-start gap-4.5">
+          <View className="min-w-0 flex-1 gap-4">
+            <Card className="gap-3.5">
+              <Heading variant="heading">{t('accounts.admins.cardTitle')}</Heading>
+              <View className="flex-row gap-3.5">
+                <View className="min-w-0 flex-1">{name}</View>
+                <View className="min-w-0 flex-1">{username}</View>
+              </View>
+              <View className="flex-row gap-3.5">
+                <View className="min-w-0 flex-1">{phone}</View>
+                <View className="min-w-0 flex-1">{email}</View>
+              </View>
+              {branchField}
+              <PersonInfoFields control={control} />
+            </Card>
+          </View>
+          <View className="w-aside gap-4">
+            <Card className="gap-3.5">{grid}</Card>
+            {errorLine}
+            <View className="flex-row">{create}</View>
+          </View>
+        </View>
+      </ScrollView>
+    );
+  }
+
   return (
-    <EditorCard
-      title={t('accounts.admins.new')}
-      onSave={() => void onSave()}
-      onCancel={onCancel}
-      saving={create.isPending}
-      errorMessage={error}
-    >
-      <FormTextField control={control} name="fullName" label={t('accounts.fields.fullName')} />
-      <FormUsernameField control={control} name="username" />
-      <FormSelect
-        control={control}
-        name="branchId"
-        label={t('accounts.fields.branch')}
-        options={(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))}
+    <View className="flex-1">
+      <SubHeader
+        title={t('accounts.admins.new')}
+        icon={ChevronLeft}
+        backLabel={t('setup.manage.back')}
+        onBack={onCancel}
       />
-      <FormTextField
-        control={control}
-        name="contactEmail"
-        label={t('accounts.fields.email')}
-        hint={t('accounts.fields.emailHint')}
-        keyboardType="email-address"
-        autoCapitalize="none"
-      />
-      <FormTextField
-        control={control}
-        name="contactPhone"
-        label={t('accounts.fields.phone')}
-        keyboardType="phone-pad"
-      />
-      <PersonInfoFields control={control} />
-      <StaffLevelsGrid
-        name={fullName.trim() || t('policies.staff.thisPerson')}
-        value={levels}
-        onChange={setLevels}
-        notInPlan={notInPlan}
-      />
-    </EditorCard>
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerClassName="w-full gap-4 px-4 pb-7 pt-2"
+      >
+        {name}
+        {username}
+        {phone}
+        {email}
+        {branchField}
+        <PersonInfoFields control={control} />
+        {grid}
+        {errorLine}
+      </ScrollView>
+      <StickyBar>{create}</StickyBar>
+    </View>
   );
 }
 
