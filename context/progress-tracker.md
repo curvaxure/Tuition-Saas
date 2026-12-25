@@ -16,6 +16,9 @@ unit list. Status 2026-12-25:
 - In progress: design pass part 2 (student, teacher, office and Centre
   head screens, specs `M6-*.md`), replacing the remaining arbitrary
   style values in the sign-in screens.
+- Design pass part 2, office people, attendance, timetable, leave and
+  fees screens: done on `feat/saas-design-office`, waiting to merge
+  (spec `M6-office-people.md`).
 - Hosted database `wyjnxxubeamuoybmcgmf`: see "Hosted database" in
   saas-plan.md. Groups `batch11` to `batch14` (billing, policies,
   onboarding, chat, parent) wait for the owner to answer Supabase's
