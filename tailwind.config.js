@@ -41,8 +41,10 @@ module.exports = {
       secondary: v('text-secondary'),
       muted: v('text-muted'),
       'on-accent': v('text-on-accent'),
-      // Text on the ink colour (canvas .btn.ink): the page colour.
-      inverse: v('bg-base'),
+      // Text and icons on the ink colour (canvas .btn.ink, .fchip.on): the page colour.
+      'on-ink': v('bg-base'),
+      // Secondary text on the ink colour.
+      'on-ink-muted': v('border-strong'),
       accent: v('accent-primary-text'),
       accent2: v('accent-secondary-text'),
       'on-accent2': v('text-on-secondary'),
@@ -59,6 +61,8 @@ module.exports = {
       strong: v('border-strong'),
       // Canvas: a focused field takes the ink colour.
       ink: v('text-primary'),
+      // Outline buttons on the ink band (Button inkOutline).
+      'on-ink-muted': v('border-strong'),
       focus: v('focus-ring'),
       accent: v('accent-primary'),
       accent2: v('accent-secondary'),

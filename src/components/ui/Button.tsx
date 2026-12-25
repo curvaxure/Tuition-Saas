@@ -14,7 +14,7 @@ import { Text, type TextTone } from './Text';
  * delete, sign out, refund.
  */
 export type ButtonVariant =
-  'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'ink' | 'destructive';
+  'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'ink' | 'inkOutline' | 'destructive';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const containerClass: Record<ButtonVariant, string> = {
@@ -25,6 +25,8 @@ const containerClass: Record<ButtonVariant, string> = {
   danger: 'border border-strong bg-surface hover:bg-error-soft active:bg-error-soft',
   // Canvas .btn.ink: dark filled (Change plan, Talk to us).
   ink: 'bg-ink hover:opacity-90 active:opacity-90',
+  // Outline on the ink band (canvas dark website band).
+  inkOutline: 'border border-on-ink-muted bg-transparent hover:opacity-90 active:opacity-90',
   // Canvas confirm buttons for cancel and delete: filled red.
   destructive: 'bg-error hover:opacity-90 active:opacity-90',
 };
@@ -35,8 +37,9 @@ const labelTone: Record<ButtonVariant, TextTone & IconTone> = {
   outline: 'primary',
   ghost: 'accent',
   danger: 'error',
-  ink: 'inverse',
-  destructive: 'inverse',
+  ink: 'onInk',
+  inkOutline: 'onInk',
+  destructive: 'onInk',
 };
 
 const spinnerToken: Record<ButtonVariant, TokenName> = {
@@ -46,6 +49,7 @@ const spinnerToken: Record<ButtonVariant, TokenName> = {
   ghost: '--accent-primary-text',
   danger: '--state-error',
   ink: '--bg-base',
+  inkOutline: '--bg-base',
   destructive: '--bg-base',
 };
 

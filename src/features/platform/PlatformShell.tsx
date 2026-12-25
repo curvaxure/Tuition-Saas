@@ -67,7 +67,7 @@ function GroupLabel({ children }: { children: string }) {
 export function BrandTile() {
   return (
     <View className="h-10 w-10 items-center justify-center rounded-lg bg-ink" aria-hidden>
-      <Icon icon={GraduationCap} size={20} tone="inverse" />
+      <Icon icon={GraduationCap} size={20} tone="onInk" />
     </View>
   );
 }

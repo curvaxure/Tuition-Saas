@@ -160,11 +160,11 @@ export function FilterChip({
         on ? 'border-ink bg-ink' : 'border-strong bg-surface hover:bg-subtle',
       )}
     >
-      <Text tone={on ? 'inverse' : 'secondary'} className="font-semibold text-[14px]">
+      <Text tone={on ? 'onInk' : 'secondary'} className="font-semibold text-[14px]">
         {label}
       </Text>
       {count === undefined ? null : (
-        <Text numeric tone={on ? 'inverse' : 'muted'} className="text-[14px]">
+        <Text numeric tone={on ? 'onInk' : 'muted'} className="text-[14px]">
           {String(count)}
         </Text>
       )}

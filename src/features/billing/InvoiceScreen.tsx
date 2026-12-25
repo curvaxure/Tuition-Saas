@@ -65,7 +65,7 @@ function InvoiceBody({ invoice }: { invoice: Invoice }) {
               className="h-10 w-10 items-center justify-center rounded-[10px] bg-ink"
               aria-hidden
             >
-              <Icon icon={GraduationCap} size={20} tone="inverse" />
+              <Icon icon={GraduationCap} size={20} tone="onInk" />
             </View>
             <Text className="font-bold">{supplier.name ?? ''}</Text>
           </View>
