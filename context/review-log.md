@@ -348,3 +348,5 @@ Sent to the lead:
   and resolve, then office to merge teacher and resolve.
 - Shell items for the lead: per-screen header hook (sub-pages, no tab
   bar), side nav Exams and Doubts for students, teacher Doubts tab.
+
+- Head 94c4010 + my formatting commit beba7a8 (owner of branch asked; prettier class order only): `npm run check` green, 97 suites / 542 tests incl. new admins.test.tsx. Ready after office merges.
