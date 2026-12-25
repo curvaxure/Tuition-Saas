@@ -31,9 +31,9 @@ const ToastContext = createContext<ToastApi>({ show: () => undefined });
 // The toast is ink with white text (canvas .toast), so icons stay white too;
 // the word carries the meaning, the icon only hints at it.
 const toneIcon: Record<ToastTone, { icon: LucideIcon; tone: IconTone }> = {
-  default: { icon: Info, tone: 'inverse' },
-  success: { icon: Check, tone: 'inverse' },
-  error: { icon: CircleAlert, tone: 'inverse' },
+  default: { icon: Info, tone: 'onInk' },
+  success: { icon: Check, tone: 'onInk' },
+  error: { icon: CircleAlert, tone: 'onInk' },
 };
 
 export const TOAST_DURATION_MS = 3000;
@@ -70,7 +70,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             className="w-full max-w-form flex-row items-center gap-2.5 rounded-2xl bg-ink px-4 py-3.5 shadow-md"
           >
             <Icon icon={toneIcon[toast.tone].icon} size={20} tone={toneIcon[toast.tone].tone} />
-            <Text variant="bodyStrong" tone="inverse" className="flex-1">
+            <Text variant="bodyStrong" tone="onInk" className="flex-1">
               {toast.message}
             </Text>
           </View>

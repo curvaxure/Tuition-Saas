@@ -17,12 +17,13 @@ jest.mock('@/lib/clientConfig', () => ({
 const labels = (items: { label: string }[]) => items.map((entry) => entry.label);
 
 describe('navItemsFor', () => {
-  it('gives students the canvas tabs (Updates opens from Home and Me) and no fees', () => {
+  it('gives students the canvas tabs (Chat; Updates opens from Home and Me) and no fees', () => {
     const items = navItemsFor('student', []);
     expect(labels(phoneTabsFor('student', items))).toEqual([
       'home',
       'timetable',
       'classroom',
+      'chat',
       'me',
     ]);
     expect(labels(overflowItems('student', items))).toEqual(['updates']);
@@ -31,7 +32,13 @@ describe('navItemsFor', () => {
 
   it('puts teacher announcements, leave, exams and pay outside the phone tabs', () => {
     const items = navItemsFor('teacher', []);
-    expect(labels(phoneTabsFor('teacher', items))).toEqual(['today', 'timetable', 'classes', 'me']);
+    expect(labels(phoneTabsFor('teacher', items))).toEqual([
+      'today',
+      'timetable',
+      'classes',
+      'chat',
+      'me',
+    ]);
     expect(labels(overflowItems('teacher', items))).toEqual([
       'exams',
       'announcements',
@@ -81,6 +88,7 @@ describe('navItemsFor', () => {
       'dashboard',
       'attendance',
       'timetable',
+      'chat',
       'more',
     ]);
     const owner = navItemsFor('super_admin', [...ADMIN_PERMISSIONS]);
@@ -89,6 +97,7 @@ describe('navItemsFor', () => {
       'branches',
       'people',
       'reports',
+      'chat',
       'more',
     ]);
     expect(labels(overflowItems('super_admin', owner))).toEqual(
@@ -133,6 +142,7 @@ describe('sideNavSections', () => {
       'branches',
       'people',
       'reports',
+      'chat',
     ]);
     // Every item appears once.
     expect(sections.flatMap((section) => section.items)).toHaveLength(items.length);

@@ -13,9 +13,12 @@ import { Text, type TextTone } from './Text';
  * action, yellow; secondary (.s) = other actions, blue tint; outline (.o) =
  * neutral (Cancel, Back), white with a --line2 edge; ghost (.g) = minor,
  * text only in ink2; danger (.d) = delete, sign out, refund, red tint;
- * ink (.ink) = a done or confirmed step, ink fill with white text.
+ * ink (.ink) = dark filled (a done or confirmed step, website "Talk to
+ * sales"); inkOutline = outline on the dark website band; destructive =
+ * filled red confirm (cancel plan, delete).
  */
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'ink';
+export type ButtonVariant =
+  'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'ink' | 'inkOutline' | 'destructive';
 /** Canvas .btn.sm 40 high, .btn 48, .btn.lg 56. */
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
@@ -26,6 +29,8 @@ const containerClass: Record<ButtonVariant, string> = {
   ghost: 'bg-transparent hover:bg-subtle active:bg-subtle',
   danger: 'bg-error-soft hover:opacity-90 active:opacity-80',
   ink: 'bg-ink hover:opacity-90 active:opacity-80',
+  inkOutline: 'border border-on-ink-muted bg-transparent hover:opacity-90 active:opacity-80',
+  destructive: 'bg-error hover:opacity-90 active:opacity-80',
 };
 
 const labelTone: Record<ButtonVariant, TextTone & IconTone> = {
@@ -34,7 +39,9 @@ const labelTone: Record<ButtonVariant, TextTone & IconTone> = {
   outline: 'primary',
   ghost: 'secondary',
   danger: 'error',
-  ink: 'inverse',
+  ink: 'onInk',
+  inkOutline: 'onInk',
+  destructive: 'onInk',
 };
 
 const spinnerToken: Record<ButtonVariant, TokenName> = {
@@ -44,6 +51,8 @@ const spinnerToken: Record<ButtonVariant, TokenName> = {
   ghost: '--text-secondary',
   danger: '--state-error',
   ink: '--bg-base',
+  inkOutline: '--bg-base',
+  destructive: '--bg-base',
 };
 
 const sizeClass: Record<ButtonSize, string> = {

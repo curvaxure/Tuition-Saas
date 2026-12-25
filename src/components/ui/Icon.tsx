@@ -13,12 +13,15 @@ export type IconTone =
   | 'onAccent'
   | 'accent2'
   | 'onAccent2'
+  | 'onInk'
+  | 'onInkMuted'
   | 'accent3'
   | 'info'
   | 'error'
   | 'success'
   | 'warning'
-  | 'inverse'
+  | 'onInk'
+  | 'onInkMuted'
   | 'accentFill';
 
 /**
@@ -36,13 +39,14 @@ const toneToken: Record<IconTone, TokenName> = {
   onAccent: '--text-on-accent',
   accent2: '--accent-secondary-text',
   onAccent2: '--text-on-secondary',
+  onInk: '--bg-base',
+  onInkMuted: '--border-strong',
   accent3: '--accent-tertiary-text',
   info: '--state-info',
   error: '--state-error',
   success: '--state-success',
   warning: '--state-warning',
   // White on the ink fill (canvas .btn.ink, .toast).
-  inverse: '--bg-base',
   // The yellow itself, only on the ink fill (canvas logo tiles), never on white.
   accentFill: '--accent-primary',
 };

@@ -52,12 +52,22 @@ export type AppErrorCode =
   | 'batch_fee_missing'
   | 'fee_no_batch'
   | 'request_open'
+  | 'already_linked'
+  | 'not_your_child'
+  | 'wrong_pin'
+  | 'pin_locked'
+  | 'pin_required'
   | 'request_handled'
   | 'transfer_no_batch'
   | 'transfer_same_branch'
   | 'transfer_other_year'
   | 'transfer_date'
   | 'reference_required'
+  | 'chat_blocked'
+  | 'chat_left'
+  | 'chat_pending'
+  | 'chat_policy_off'
+  | 'chat_members'
   | 'payment_date'
   | 'payment_reversed'
   | 'content_file'
@@ -103,6 +113,16 @@ export type AppErrorCode =
   | 'pay_adjust_too_much'
   | 'pay_month_future'
   | 'feature_off'
+  | 'email_in_use'
+  | 'code_invalid'
+  | 'centre_code_taken'
+  | 'centre_code_locked'
+  | 'gstin_format'
+  | 'branch_limit'
+  | 'branch_in_use'
+  | 'onboarding_order'
+  | 'import_file'
+  | 'import_headings'
   | 'unknown';
 
 const MESSAGE_KEYS = {
@@ -156,6 +176,11 @@ const MESSAGE_KEYS = {
   batch_fee_missing: 'errors.batchFeeMissing',
   fee_no_batch: 'errors.feeNoBatch',
   request_open: 'errors.requestOpen',
+  already_linked: 'errors.alreadyLinked',
+  not_your_child: 'errors.notYourChild',
+  wrong_pin: 'errors.wrongPin',
+  pin_locked: 'errors.pinLocked',
+  pin_required: 'errors.pinRequired',
   request_handled: 'errors.requestHandled',
   transfer_no_batch: 'errors.transferNoBatch',
   transfer_same_branch: 'errors.transferSameBranch',
@@ -207,6 +232,21 @@ const MESSAGE_KEYS = {
   substitute_busy: 'errors.substituteBusy',
   substitute_on_leave: 'errors.substituteOnLeave',
   substitute_branch: 'errors.substituteBranch',
+  email_in_use: 'errors.emailInUse',
+  code_invalid: 'errors.codeInvalid',
+  centre_code_taken: 'errors.centreCodeTaken',
+  centre_code_locked: 'errors.centreCodeLocked',
+  gstin_format: 'errors.gstinFormat',
+  branch_limit: 'errors.branchLimit',
+  branch_in_use: 'errors.branchInUse',
+  onboarding_order: 'errors.onboardingOrder',
+  import_file: 'errors.importFile',
+  import_headings: 'errors.importHeadings',
+  chat_blocked: 'errors.chatBlocked',
+  chat_left: 'errors.chatLeft',
+  chat_pending: 'errors.chatPending',
+  chat_policy_off: 'errors.chatPolicyOff',
+  chat_members: 'errors.chatMembers',
   unknown: 'errors.somethingWentWrong',
 } as const;
 
@@ -236,6 +276,9 @@ const AUTH_CODES: Record<string, AppErrorCode> = {
   session_expired: 'session_expired',
   refresh_token_not_found: 'session_expired',
   refresh_token_already_used: 'session_expired',
+  // Sign up one-time code (M1b).
+  otp_expired: 'code_invalid',
+  otp_disabled: 'not_allowed',
 };
 
 // Postgres / PostgREST error codes we expect.
@@ -285,6 +328,9 @@ const HINTS: Record<string, AppErrorCode> = {
   batch_fee_missing: 'batch_fee_missing',
   fee_no_batch: 'fee_no_batch',
   request_open: 'request_open',
+  // Parent role (M3).
+  already_linked: 'already_linked',
+  relation: 'validation',
   request_handled: 'request_handled',
   requested_by: 'validation',
   transfer_no_batch: 'transfer_no_batch',
@@ -361,8 +407,34 @@ const HINTS: Record<string, AppErrorCode> = {
   substitute_busy: 'substitute_busy',
   substitute_on_leave: 'substitute_on_leave',
   substitute_branch: 'substitute_branch',
+  // Website, sign up and onboarding (M1).
+  lead_limit: 'rate_limited',
+  lead_contact: 'validation',
+  lead_message: 'validation',
+  signup_limit: 'rate_limited',
+  email_in_use: 'email_in_use',
+  centre_code_taken: 'centre_code_taken',
+  centre_code_locked: 'centre_code_locked',
+  gstin_format: 'gstin_format',
+  branch_limit: 'branch_limit',
+  branch_in_use: 'branch_in_use',
+  onboarding_class_missing: 'onboarding_order',
+  import_file: 'import_file',
+  import_headings: 'import_headings',
   lecture_cancelled: 'lecture_changed',
   lecture_started: 'lecture_past',
+  // Chat (M4).
+  chat_not_member: 'not_allowed',
+  chat_not_allowed: 'not_allowed',
+  chat_blocked: 'chat_blocked',
+  chat_left: 'chat_left',
+  chat_pending: 'chat_pending',
+  chat_policy_off: 'chat_policy_off',
+  chat_members: 'chat_members',
+  chat_name: 'validation',
+  chat_body: 'validation',
+  chat_file: 'file_type',
+  chat_link: 'validation',
 };
 
 const CONSTRAINTS: Record<string, AppErrorCode> = {

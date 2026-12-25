@@ -131,7 +131,7 @@ export function ChoiceChips<T extends string>({
                 : 'border-strong bg-surface hover:bg-subtle active:bg-subtle',
             )}
           >
-            <Text variant="label" tone={selected ? 'inverse' : 'secondary'}>
+            <Text variant="label" tone={selected ? 'onInk' : 'secondary'}>
               {option.label}
             </Text>
           </Pressable>

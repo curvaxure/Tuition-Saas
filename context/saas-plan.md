@@ -122,10 +122,18 @@ Migration `20261224000200_centre_signup.sql`, tests `58_centre_signup`:
   radii (lg 12, xl 14, card 18, sheet 24), hero/display type, Inter 800,
   field and button specs added. DONE. Reference: design/canvas/shared.css.
 Then in parallel (one agent each, own branch, merged into feat/saas-build):
-- M1 Website, sign up, onboarding wizard, bulk student import.
+- M1 Website, sign up, onboarding wizard, bulk student import. BUILT
+  2026-12-24 on feat/saas-website-onboarding (spec
+  `context/specs/M1-website-onboarding.md`; migrations
+  `20261224140100_m1_onboarding.sql`, `20261224140200_m1_student_import.sql`;
+  Edge Functions `signup-start`, `import-students`). Waiting to merge.
 - M2 Plans and billing (Razorpay), plan limits/states, platform console
   (centres, plans, coupons, revenue, tickets, team, support access log).
 - M3 Parent role, parent/child switch with PIN.
+- M4 Chat. Built on `feat/saas-chat` (spec `context/specs/M4-chat.md`,
+  migration `20261224150100_chat.sql`), waiting to be merged.
+- M3 Parent role, parent/child switch with PIN. BUILT on
+  `feat/saas-parent`, waiting for merge (spec `M3-parent.md`).
 - M4 Chat.
 - M5 Centre policies (12), office staff presets grid, support access
   grant, close centre / export / delete account.

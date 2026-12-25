@@ -8,6 +8,7 @@
 
 | Route | File | Renders |
 |---|---|---|
+| `/parent/profile` | [app/parent/profile.tsx](../../app/parent/profile.tsx) | `ProfileScreen` |
 | `/staff/profile` | [app/staff/profile.tsx](../../app/staff/profile.tsx) | `ProfileScreen` |
 | `/student/profile` | [app/student/profile.tsx](../../app/student/profile.tsx) | `ProfileScreen` |
 | `/teacher/profile` | [app/teacher/profile.tsx](../../app/teacher/profile.tsx) | `ProfileScreen` |
@@ -111,7 +112,8 @@ My profile: who you are (photo, name, role, username) and your details, read-onl
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
-- **Used in** 3 files, 3 places:
+- **Used in** 4 files, 4 places:
+  - [app/parent/profile.tsx](../../app/parent/profile.tsx) lines [4](../../app/parent/profile.tsx#L4)
   - [app/staff/profile.tsx](../../app/staff/profile.tsx) lines [4](../../app/staff/profile.tsx#L4)
   - [app/student/profile.tsx](../../app/student/profile.tsx) lines [4](../../app/student/profile.tsx#L4)
   - [app/teacher/profile.tsx](../../app/teacher/profile.tsx) lines [4](../../app/teacher/profile.tsx#L4)
@@ -144,8 +146,9 @@ The signed-in person's own details and photo.
 | `enabled` | `boolean` | no | default `true` |
 
 - **Returns:** `UseQueryResult<api.MyDetails, Error>`
-- **Used in** 4 files, 4 places:
+- **Used in** 5 files, 6 places:
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [37](../../src/features/home/StudentHomeScreen.tsx#L37)
+  - [src/features/parent/ParentMeScreen.tsx](../../src/features/parent/ParentMeScreen.tsx) lines [67](../../src/features/parent/ParentMeScreen.tsx#L67), [226](../../src/features/parent/ParentMeScreen.tsx#L226)
   - [src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) lines [37](../../src/features/profile/ProfileScreen.tsx#L37)
   - [src/features/shell/AccountSwitcher.tsx](../../src/features/shell/AccountSwitcher.tsx) lines [26](../../src/features/shell/AccountSwitcher.tsx#L26)
   - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [55](../../src/features/shell/TopBar.tsx#L55)

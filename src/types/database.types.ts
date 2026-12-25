@@ -419,14 +419,14 @@ isOneToOne: false
                   ]
                 },"batches": {
                   Row: {
-                    "academic_year_id": string,"board_id": string,"branch_id": string,"centre_id": string,"class_id": string,"created_at": string,"id": string,"is_active": boolean,"medium_id": string,"name": string,"shift": string,"starts_on": string | null,"updated_at": string
+                    "academic_year_id": string,"board_id": string,"branch_id": string,"centre_id": string,"class_id": string,"created_at": string,"id": string,"is_active": boolean,"medium_id": string,"name": string,"shift": string,"starts_on": string | null,"updated_at": string,"usual_days": (number)[] | null,"usual_ends_at": string | null,"usual_room_id": string | null,"usual_starts_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "academic_year_id": string,"board_id": string,"branch_id": string,"centre_id"?: string,"class_id": string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"medium_id": string,"name": string,"shift": string,"starts_on"?: string | null,"updated_at"?: string
+                    "academic_year_id": string,"board_id": string,"branch_id": string,"centre_id"?: string,"class_id": string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"medium_id": string,"name": string,"shift": string,"starts_on"?: string | null,"updated_at"?: string,"usual_days"?: (number)[] | null,"usual_ends_at"?: string | null,"usual_room_id"?: string | null,"usual_starts_at"?: string | null
                   }
                   Update: {
-                    "academic_year_id"?: string,"board_id"?: string,"branch_id"?: string,"centre_id"?: string,"class_id"?: string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"medium_id"?: string,"name"?: string,"shift"?: string,"starts_on"?: string | null,"updated_at"?: string
+                    "academic_year_id"?: string,"board_id"?: string,"branch_id"?: string,"centre_id"?: string,"class_id"?: string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"medium_id"?: string,"name"?: string,"shift"?: string,"starts_on"?: string | null,"updated_at"?: string,"usual_days"?: (number)[] | null,"usual_ends_at"?: string | null,"usual_room_id"?: string | null,"usual_starts_at"?: string | null
                   }
                   Relationships: [
                     {
@@ -464,6 +464,12 @@ isOneToOne: false
       columns: ["medium_id"]
 isOneToOne: false
       referencedRelation: "mediums"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "batches_usual_room_id_fkey"
+      columns: ["usual_room_id"]
+isOneToOne: false
+      referencedRelation: "rooms"
       referencedColumns: ["id"]
     }
                   ]
@@ -615,17 +621,207 @@ isOneToOne: false
                   ]
                 },"centres": {
                   Row: {
-                    "billing_cycle": string | null,"branch_limit": number | null,"brand_accent": string | null,"brand_primary": string | null,"city": string | null,"closed_at": string | null,"code": string,"created_at": string,"current_period_end": string | null,"id": string,"kind": string,"name": string,"owner_email": string | null,"owner_name": string | null,"owner_phone": string | null,"plan": string,"status": string,"student_limit": number | null,"trial_ends_at": string | null,"updated_at": string
+                    "billing_cycle": string | null,"branch_limit": number | null,"brand_accent": string | null,"brand_primary": string | null,"city": string | null,"closed_at": string | null,"code": string,"created_at": string,"current_period_end": string | null,"gstin": string | null,"id": string,"kind": string,"name": string,"onboarding_status": string,"onboarding_steps": (string)[],"owner_email": string | null,"owner_name": string | null,"owner_phone": string | null,"plan": string,"status": string,"student_limit": number | null,"trial_ends_at": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "billing_cycle"?: string | null,"branch_limit"?: number | null,"brand_accent"?: string | null,"brand_primary"?: string | null,"city"?: string | null,"closed_at"?: string | null,"code": string,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"kind"?: string,"name": string,"owner_email"?: string | null,"owner_name"?: string | null,"owner_phone"?: string | null,"plan"?: string,"status"?: string,"student_limit"?: number | null,"trial_ends_at"?: string | null,"updated_at"?: string
+                    "billing_cycle"?: string | null,"branch_limit"?: number | null,"brand_accent"?: string | null,"brand_primary"?: string | null,"city"?: string | null,"closed_at"?: string | null,"code": string,"created_at"?: string,"current_period_end"?: string | null,"gstin"?: string | null,"id"?: string,"kind"?: string,"name": string,"onboarding_status"?: string,"onboarding_steps"?: (string)[],"owner_email"?: string | null,"owner_name"?: string | null,"owner_phone"?: string | null,"plan"?: string,"status"?: string,"student_limit"?: number | null,"trial_ends_at"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "billing_cycle"?: string | null,"branch_limit"?: number | null,"brand_accent"?: string | null,"brand_primary"?: string | null,"city"?: string | null,"closed_at"?: string | null,"code"?: string,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"kind"?: string,"name"?: string,"owner_email"?: string | null,"owner_name"?: string | null,"owner_phone"?: string | null,"plan"?: string,"status"?: string,"student_limit"?: number | null,"trial_ends_at"?: string | null,"updated_at"?: string
+                    "billing_cycle"?: string | null,"branch_limit"?: number | null,"brand_accent"?: string | null,"brand_primary"?: string | null,"city"?: string | null,"closed_at"?: string | null,"code"?: string,"created_at"?: string,"current_period_end"?: string | null,"gstin"?: string | null,"id"?: string,"kind"?: string,"name"?: string,"onboarding_status"?: string,"onboarding_steps"?: (string)[],"owner_email"?: string | null,"owner_name"?: string | null,"owner_phone"?: string | null,"plan"?: string,"status"?: string,"student_limit"?: number | null,"trial_ends_at"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     
+                  ]
+                },"chat_conversations": {
+                  Row: {
+                    "branch_id": string | null,"centre_id": string,"created_at": string,"created_by": string,"decided_at": string | null,"decided_by": string | null,"direct_key": string | null,"id": string,"kind": string,"last_message_at": string | null,"name": string | null,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "branch_id"?: string | null,"centre_id"?: string,"created_at"?: string,"created_by": string,"decided_at"?: string | null,"decided_by"?: string | null,"direct_key"?: string | null,"id"?: string,"kind": string,"last_message_at"?: string | null,"name"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "branch_id"?: string | null,"centre_id"?: string,"created_at"?: string,"created_by"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"direct_key"?: string | null,"id"?: string,"kind"?: string,"last_message_at"?: string | null,"name"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_conversations_branch_id_fkey"
+      columns: ["branch_id"]
+isOneToOne: false
+      referencedRelation: "branches"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_conversations_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_conversations_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_conversations_decided_by_fkey"
+      columns: ["decided_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"chat_members": {
+                  Row: {
+                    "centre_id": string,"cleared_at": string | null,"conversation_id": string,"has_blocked": boolean,"hidden_at": string | null,"is_admin": boolean,"is_favourite": boolean,"is_muted": boolean,"is_pinned": boolean,"joined_at": string,"last_read_at": string,"left_at": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "centre_id"?: string,"cleared_at"?: string | null,"conversation_id": string,"has_blocked"?: boolean,"hidden_at"?: string | null,"is_admin"?: boolean,"is_favourite"?: boolean,"is_muted"?: boolean,"is_pinned"?: boolean,"joined_at"?: string,"last_read_at"?: string,"left_at"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "centre_id"?: string,"cleared_at"?: string | null,"conversation_id"?: string,"has_blocked"?: boolean,"hidden_at"?: string | null,"is_admin"?: boolean,"is_favourite"?: boolean,"is_muted"?: boolean,"is_pinned"?: boolean,"joined_at"?: string,"last_read_at"?: string,"left_at"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_members_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_members_conversation_id_fkey"
+      columns: ["conversation_id"]
+isOneToOne: false
+      referencedRelation: "chat_conversations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_members_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"chat_messages": {
+                  Row: {
+                    "body": string | null,"centre_id": string,"client_id": string | null,"conversation_id": string,"created_at": string,"event": string | null,"file_id": string | null,"id": string,"kind": string,"link_url": string | null,"sender_id": string | null,"target_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string | null,"centre_id"?: string,"client_id"?: string | null,"conversation_id": string,"created_at"?: string,"event"?: string | null,"file_id"?: string | null,"id"?: string,"kind": string,"link_url"?: string | null,"sender_id"?: string | null,"target_id"?: string | null
+                  }
+                  Update: {
+                    "body"?: string | null,"centre_id"?: string,"client_id"?: string | null,"conversation_id"?: string,"created_at"?: string,"event"?: string | null,"file_id"?: string | null,"id"?: string,"kind"?: string,"link_url"?: string | null,"sender_id"?: string | null,"target_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_messages_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_messages_conversation_id_fkey"
+      columns: ["conversation_id"]
+isOneToOne: false
+      referencedRelation: "chat_conversations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_messages_file_id_fkey"
+      columns: ["file_id"]
+isOneToOne: true
+      referencedRelation: "files"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_messages_sender_id_fkey"
+      columns: ["sender_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_messages_target_id_fkey"
+      columns: ["target_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"chat_push_outbox": {
+                  Row: {
+                    "attempts": number,"centre_id": string,"created_at": string,"id": string,"last_error": string | null,"locked_at": string | null,"message_id": string,"next_attempt_at": string,"sent_at": string | null,"status": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempts"?: number,"centre_id"?: string,"created_at"?: string,"id"?: string,"last_error"?: string | null,"locked_at"?: string | null,"message_id": string,"next_attempt_at"?: string,"sent_at"?: string | null,"status"?: string,"user_id": string
+                  }
+                  Update: {
+                    "attempts"?: number,"centre_id"?: string,"created_at"?: string,"id"?: string,"last_error"?: string | null,"locked_at"?: string | null,"message_id"?: string,"next_attempt_at"?: string,"sent_at"?: string | null,"status"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_push_outbox_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_push_outbox_message_id_fkey"
+      columns: ["message_id"]
+isOneToOne: false
+      referencedRelation: "chat_messages"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_push_outbox_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"chat_reports": {
+                  Row: {
+                    "branch_ids": (string)[],"centre_id": string,"closed_at": string | null,"closed_by": string | null,"conversation_id": string,"created_at": string,"id": string,"messages": NonNullable<Json>,"reported_by": string,"reported_user": string | null,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "branch_ids"?: (string)[],"centre_id"?: string,"closed_at"?: string | null,"closed_by"?: string | null,"conversation_id": string,"created_at"?: string,"id"?: string,"messages": NonNullable<Json>,"reported_by": string,"reported_user"?: string | null,"status"?: string
+                  }
+                  Update: {
+                    "branch_ids"?: (string)[],"centre_id"?: string,"closed_at"?: string | null,"closed_by"?: string | null,"conversation_id"?: string,"created_at"?: string,"id"?: string,"messages"?: NonNullable<Json>,"reported_by"?: string,"reported_user"?: string | null,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_reports_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_reports_closed_by_fkey"
+      columns: ["closed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_reports_conversation_id_fkey"
+      columns: ["conversation_id"]
+isOneToOne: false
+      referencedRelation: "chat_conversations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_reports_reported_by_fkey"
+      columns: ["reported_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_reports_reported_user_fkey"
+      columns: ["reported_user"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"class_notes": {
                   Row: {
@@ -1469,14 +1665,14 @@ isOneToOne: false
                   ]
                 },"leave_requests": {
                   Row: {
-                    "academic_year_id": string,"batch_id": string,"branch_id": string,"call_note": string | null,"centre_id": string,"created_at": string,"decided_at": string | null,"decided_by": string | null,"from_date": string,"id": string,"reason": string,"status": string,"student_id": string,"to_date": string,"updated_at": string
+                    "academic_year_id": string,"batch_id": string,"branch_id": string,"call_note": string | null,"centre_id": string,"created_at": string,"decided_at": string | null,"decided_by": string | null,"from_date": string,"id": string,"reason": string,"requested_by": string | null,"status": string,"student_id": string,"to_date": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "academic_year_id": string,"batch_id": string,"branch_id": string,"call_note"?: string | null,"centre_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"from_date": string,"id"?: string,"reason": string,"status"?: string,"student_id": string,"to_date": string,"updated_at"?: string
+                    "academic_year_id": string,"batch_id": string,"branch_id": string,"call_note"?: string | null,"centre_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"from_date": string,"id"?: string,"reason": string,"requested_by"?: string | null,"status"?: string,"student_id": string,"to_date": string,"updated_at"?: string
                   }
                   Update: {
-                    "academic_year_id"?: string,"batch_id"?: string,"branch_id"?: string,"call_note"?: string | null,"centre_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"from_date"?: string,"id"?: string,"reason"?: string,"status"?: string,"student_id"?: string,"to_date"?: string,"updated_at"?: string
+                    "academic_year_id"?: string,"batch_id"?: string,"branch_id"?: string,"call_note"?: string | null,"centre_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"from_date"?: string,"id"?: string,"reason"?: string,"requested_by"?: string | null,"status"?: string,"student_id"?: string,"to_date"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1506,6 +1702,12 @@ isOneToOne: false
     },{
       foreignKeyName: "leave_requests_decided_by_fkey"
       columns: ["decided_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "leave_requests_requested_by_fkey"
+      columns: ["requested_by"]
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
@@ -1900,6 +2102,44 @@ isOneToOne: true
       columns: ["logo_file_id"]
 isOneToOne: false
       referencedRelation: "files"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"parent_links": {
+                  Row: {
+                    "centre_id": string,"created_at": string,"created_by": string | null,"id": string,"parent_id": string,"relation": string,"student_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "centre_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"parent_id": string,"relation": string,"student_id": string
+                  }
+                  Update: {
+                    "centre_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"parent_id"?: string,"relation"?: string,"student_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "parent_links_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parent_links_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parent_links_parent_id_fkey"
+      columns: ["parent_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parent_links_student_id_fkey"
+      columns: ["student_id"]
+isOneToOne: false
+      referencedRelation: "students"
       referencedColumns: ["id"]
     }
                   ]
@@ -2739,6 +2979,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"site_leads": {
+                  Row: {
+                    "best_time": string | null,"centre_kind": string | null,"centre_name": string | null,"created_at": string,"email": string | null,"id": string,"kind": string,"message": string | null,"name": string,"phone": string | null,"size": string | null,"topic": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "best_time"?: string | null,"centre_kind"?: string | null,"centre_name"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"kind": string,"message"?: string | null,"name": string,"phone"?: string | null,"size"?: string | null,"topic"?: string | null
+                  }
+                  Update: {
+                    "best_time"?: string | null,"centre_kind"?: string | null,"centre_name"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"kind"?: string,"message"?: string | null,"name"?: string,"phone"?: string | null,"size"?: string | null,"topic"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"staff_branches": {
                   Row: {
                     "branch_id": string,"centre_id": string,"created_at": string,"user_id": string
@@ -3230,6 +3484,9 @@ isOneToOne: true
 "apply_subject":
 { Args: { "p_academic_year_id"?: string,"p_batch_ids"?: (string)[],"p_branch_ids": (string)[],"p_is_active": boolean,"p_name": string,"p_original_name": string }; Returns: number
                            },
+"ask_child_data_request":
+{ Args: { "p_kind": string,"p_note"?: string,"p_student": string }; Returns: string
+                           },
 "ask_data_request":
 { Args: { "p_kind": string,"p_note"?: string,"p_requested_by": string }; Returns: string
                            },
@@ -3348,6 +3605,9 @@ isOneToOne: true
 "can_view_announcement_file":
 { Args: { "p_file": string }; Returns: boolean
                            },
+"can_view_chat_file":
+{ Args: { "p_file": string }; Returns: boolean
+                           },
 "can_view_content_file":
 { Args: { "p_file": string }; Returns: boolean
                            },
@@ -3377,6 +3637,190 @@ isOneToOne: true
               "brand_accent": string,"brand_primary": string,"code": string,"name": string,"status": string
             }[]
                            },
+"chat_add_members":
+{ Args: { "p_conversation": string,"p_members": (string)[] }; Returns: number
+                           },
+"chat_approvers":
+{ Args: { "p_branch": string }; Returns: string[]
+                           },
+"chat_broadcast":
+{ Args: { "p_conversation": string,"p_event": string,"p_users": (string)[] }; Returns: undefined
+                           },
+"chat_can_decide":
+{ Args: { "p_branch": string }; Returns: boolean
+                           },
+"chat_can_message":
+{ Args: { "p_from": string,"p_to": string }; Returns: boolean
+                           },
+"chat_can_review":
+{ Args: { "p_branches": (string)[] }; Returns: boolean
+                           },
+"chat_clear":
+{ Args: { "p_conversation": string }; Returns: undefined
+                           },
+"chat_common_groups":
+{ Args: { "p_conversation": string }; Returns: {
+              "id": string,"member_count": number,"name": string
+            }[]
+                           },
+"chat_conversation":
+{ Args: { "p_conversation": string }; Returns: {
+              "blocked_me": boolean,"can_send": boolean,"created_at": string,"created_by": string,"created_by_name": string,"has_blocked": boolean,"has_left": boolean,"id": string,"is_admin": boolean,"is_favourite": boolean,"is_muted": boolean,"is_pinned": boolean,"kind": string,"member_count": number,"member_names": (string)[],"other_avatar_file_id": string,"other_detail": string,"other_id": string,"other_role": string,"status": string,"title": string
+            }[]
+                           },
+"chat_create_group":
+{ Args: { "p_members": (string)[],"p_name": string }; Returns: {
+              "id": string,"status": string
+            }[]
+                           },
+"chat_decide_group":
+{ Args: { "p_approve": boolean,"p_conversation": string }; Returns: undefined
+                           },
+"chat_ensure_admin":
+{ Args: { "p_conversation": string }; Returns: undefined
+                           },
+"chat_group_admin":
+{ Args: { "p_conversation": string }; Returns: {
+              "branch_id": string | null,
+"centre_id": string,
+"created_at": string,
+"created_by": string,
+"decided_at": string | null,
+"decided_by": string | null,
+"direct_key": string | null,
+"id": string,
+"kind": string,
+"last_message_at": string | null,
+"name": string | null,
+"status": string,
+"updated_at": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "chat_conversations"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"chat_group_requests":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "can_decide": boolean,"created_at": string,"created_by": string,"creator_name": string,"decided_at": string,"decided_by_name": string,"id": string,"member_count": number,"members": Json,"mine": boolean,"name": string,"status": string
+            }[]
+                           },
+"chat_hide":
+{ Args: { "p_conversation": string }; Returns: undefined
+                           },
+"chat_leave":
+{ Args: { "p_conversation": string }; Returns: undefined
+                           },
+"chat_list":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "has_blocked": boolean,"has_left": boolean,"id": string,"is_favourite": boolean,"is_muted": boolean,"is_pinned": boolean,"kind": string,"last_at": string,"last_body": string,"last_event": string,"last_file_name": string,"last_kind": string,"last_sender_id": string,"last_sender_name": string,"last_target_name": string,"member_count": number,"other_avatar_file_id": string,"other_id": string,"other_role": string,"title": string,"unread": number
+            }[]
+                           },
+"chat_mark_read":
+{ Args: { "p_conversation": string }; Returns: undefined
+                           },
+"chat_member_ids":
+{ Args: { "p_conversation": string }; Returns: (string)[]
+                           },
+"chat_members_list":
+{ Args: { "p_conversation": string }; Returns: {
+              "avatar_file_id": string,"detail": string,"full_name": string,"is_admin": boolean,"is_me": boolean,"role": string,"user_id": string
+            }[]
+                           },
+"chat_messages_page":
+{ Args: { "p_before"?: string,"p_conversation": string,"p_kinds"?: (string)[],"p_limit"?: number }; Returns: {
+              "body": string,"created_at": string,"event": string,"file_id": string,"file_mime": string,"file_name": string,"file_size": number,"id": string,"kind": string,"link_url": string,"mine": boolean,"read_by_all": boolean,"sender_id": string,"sender_name": string,"sender_role": string,"target_name": string
+            }[]
+                           },
+"chat_my_abilities":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "can_approve": boolean,"can_create_group": boolean,"group_needs_approval": boolean
+            }[]
+                           },
+"chat_my_membership":
+{ Args: { "p_conversation": string }; Returns: {
+              "centre_id": string,
+"cleared_at": string | null,
+"conversation_id": string,
+"has_blocked": boolean,
+"hidden_at": string | null,
+"is_admin": boolean,
+"is_favourite": boolean,
+"is_muted": boolean,
+"is_pinned": boolean,
+"joined_at": string,
+"last_read_at": string,
+"left_at": string | null,
+"user_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "chat_members"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"chat_open_direct":
+{ Args: { "p_other": string }; Returns: string
+                           },
+"chat_pair_ok":
+{ Args: { "p_a": string,"p_b": string }; Returns: boolean
+                           },
+"chat_parent_children":
+{ Args: { "p_parent": string }; Returns: (string)[]
+                           },
+"chat_people":
+{ Args: { "p_search"?: string }; Returns: {
+              "allowed": boolean,"avatar_file_id": string,"detail": string,"full_name": string,"role": string,"user_id": string
+            }[]
+                           },
+"chat_person_branches":
+{ Args: { "p_user": string }; Returns: (string)[]
+                           },
+"chat_person_detail":
+{ Args: { "p_user": string }; Returns: string
+                           },
+"chat_policy":
+{ Args: { "p_key": string }; Returns: string
+                           },
+"chat_queue_push":
+{ Args: { "p_message": string }; Returns: undefined
+                           },
+"chat_remove_member":
+{ Args: { "p_conversation": string,"p_user": string }; Returns: undefined
+                           },
+"chat_rename_group":
+{ Args: { "p_conversation": string,"p_name": string }; Returns: undefined
+                           },
+"chat_report":
+{ Args: { "p_conversation": string }; Returns: string
+                           },
+"chat_report_list":
+{ Args: { "p_id"?: string,"p_status"?: string }; Returns: {
+              "closed_at": string,"closed_by_name": string,"conversation_id": string,"conversation_kind": string,"conversation_name": string,"created_at": string,"id": string,"message_count": number,"messages": Json,"reported_name": string,"reported_role": string,"reporter_name": string,"reporter_role": string,"status": string
+            }[]
+                           },
+"chat_send":
+{ Args: { "p_body"?: string,"p_client_id"?: string,"p_conversation": string,"p_file"?: string,"p_kind": string,"p_link_url"?: string }; Returns: string
+                           },
+"chat_set_block":
+{ Args: { "p_blocked": boolean,"p_conversation": string }; Returns: undefined
+                           },
+"chat_set_flags":
+{ Args: { "p_conversation": string,"p_favourite"?: boolean,"p_muted"?: boolean,"p_pinned"?: boolean }; Returns: undefined
+                           },
+"chat_set_report_status":
+{ Args: { "p_closed": boolean,"p_report": string }; Returns: undefined
+                           },
+"chat_system_line":
+{ Args: { "p_actor": string,"p_body"?: string,"p_conversation": string,"p_event": string,"p_target"?: string }; Returns: string
+                           },
+"chat_teaches":
+{ Args: { "p_student": string,"p_teacher": string }; Returns: boolean
+                           },
+"chat_unread_total":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "check_announcement_file":
 { Args: { "p_file": string }; Returns: undefined
                            },
@@ -3394,6 +3838,29 @@ isOneToOne: true
                            },
 "check_request":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"child_leave_preview":
+{ Args: { "p_from": string,"p_student": string,"p_to": string }; Returns: {
+              "lecture_id": string,"starts_at": string,"subject_name": string
+            }[]
+                           },
+"child_lectures":
+{ Args: { "p_from": string,"p_student": string,"p_to": string }; Returns: {
+              "attendance": string,"ends_at": string,"is_online": boolean,"lecture_id": string,"room_name": string,"starts_at": string,"status": string,"subject_name": string,"teacher_name": string
+            }[]
+                           },
+"child_receipt":
+{ Args: { "p_receipt": string }; Returns: Json
+                           },
+"child_updates":
+{ Args: { "p_limit"?: number,"p_student": string }; Returns: {
+              "author_name": string,"author_role": string,"body": string,"id": string,"published_at": string,"title": string
+            }[]
+                           },
+"claim_chat_push":
+{ Args: { "p_limit"?: number }; Returns: {
+              "body": string,"data": Json,"first_name": string,"id": string,"is_student": boolean,"title": string,"tokens": (string)[],"user_id": string
+            }[]
                            },
 "claim_outbox":
 { Args: { "p_limit"?: number }; Returns: {
@@ -3435,6 +3902,9 @@ isOneToOne: true
                            },
 "create_fee_plan_in":
 { Args: { "p_batch": string,"p_discount"?: number,"p_note"?: string,"p_opening_due"?: number,"p_scholarship"?: number,"p_student": string }; Returns: string
+                           },
+"create_parent_rows":
+{ Args: { "p_email"?: string,"p_full_name": string,"p_phone"?: string,"p_relation": string,"p_student": string,"p_user_id": string,"p_username": string }; Returns: Json
                            },
 "current_user_id":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -3575,6 +4045,11 @@ isOneToOne: true
 "file_extension":
 { Args: { "p_mime": string }; Returns: string
                            },
+"find_parents":
+{ Args: { "p_query": string }; Returns: {
+              "children": string,"contact_phone": string,"full_name": string,"parent_id": string,"username": string
+            }[]
+                           },
 "find_teacher":
 { Args: { "p_username": string }; Returns: {
               "full_name": string,"id": string
@@ -3584,6 +4059,12 @@ isOneToOne: true
 { Args: { "p_branch": string }; Returns: {
               "amount_paise": number,"enabled": boolean,"grace_days": number,"updated_at": string
             }[]
+                           },
+"finish_chat_push":
+{ Args: { "p_error"?: string,"p_id": string,"p_ok": boolean }; Returns: undefined
+                           },
+"finish_onboarding":
+{ Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "finish_outbox":
 { Args: { "p_error"?: string,"p_id": string,"p_ok": boolean }; Returns: undefined
@@ -3626,11 +4107,17 @@ isOneToOne: true
 "is_backend":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"is_parent_of":
+{ Args: { "p_student": string }; Returns: boolean
+                           },
 "is_staff_of":
 { Args: { "branch": string }; Returns: boolean
                            },
 "ist_moment":
 { Args: { "p_at": string }; Returns: string
+                           },
+"kick_chat_push":
+{ Args: { "p_now"?: boolean }; Returns: undefined
                            },
 "kick_dispatch":
 { Args: Record<PropertyKey, never>; Returns: undefined
@@ -3721,8 +4208,19 @@ isOneToOne: true
 "link_enquiry_student":
 { Args: { "p_id": string,"p_student": string }; Returns: undefined
                            },
+"link_parent":
+{ Args: { "p_parent": string,"p_relation": string,"p_student": string }; Returns: undefined
+                           },
+"login_of":
+{ Args: { "p_user": string }; Returns: {
+              "created_at": string,"email": string
+            }[]
+                           },
 "mark_all_read":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"mark_onboarding_step":
+{ Args: { "p_step": string }; Returns: undefined
                            },
 "my_account_role":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -3741,6 +4239,14 @@ isOneToOne: true
                            },
 "my_centre_code":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"my_centre_setup":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"my_children":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "admission_no": string,"batch_name": string,"branch_name": string,"class_name": string,"full_name": string,"relation": string,"student_id": string
+            }[]
                            },
 "my_due_work":
 { Args: Record<PropertyKey, never>; Returns: {
@@ -3786,6 +4292,21 @@ isOneToOne: true
                            },
 "on_leave":
 { Args: { "p_starts_at": string,"p_student": string }; Returns: boolean
+                           },
+"onboarding_apply_academics":
+{ Args: { "p_branch": string,"p_classes": (string)[] }; Returns: undefined
+                           },
+"onboarding_centre":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"onboarding_class_order":
+{ Args: { "p_class": string }; Returns: number
+                           },
+"onboarding_default_subjects":
+{ Args: { "p_class": string }; Returns: (string)[]
+                           },
+"onboarding_step_done":
+{ Args: { "p_centre": string,"p_step": string }; Returns: undefined
                            },
 "open_pay_period":
 { Args: { "p_branch": string,"p_month": string }; Returns: string
@@ -4012,6 +4533,9 @@ isOneToOne: true
 "report_year":
 { Args: { "p_year": string }; Returns: string
                            },
+"request_child_leave":
+{ Args: { "p_from": string,"p_reason": string,"p_student": string,"p_to": string }; Returns: string
+                           },
 "request_leave":
 { Args: { "p_from": string,"p_reason": string,"p_to": string }; Returns: string
                            },
@@ -4039,6 +4563,9 @@ isOneToOne: true
 "reserve_reset":
 { Args: { "p_centre": string,"p_limit": number,"p_username": string }; Returns: boolean
                            },
+"reserve_signup":
+{ Args: { "p_email": string }; Returns: boolean
+                           },
 "resolve_problem":
 { Args: { "p_id": string,"p_resolved": boolean }; Returns: undefined
                            },
@@ -4059,6 +4586,12 @@ isOneToOne: true
                            },
 "save_attendance":
 { Args: { "p_absent"?: (string)[],"p_late"?: (string)[],"p_lecture": string }; Returns: number
+                           },
+"save_centre_brand":
+{ Args: { "p_code": string,"p_colour": string }; Returns: undefined
+                           },
+"save_centre_profile":
+{ Args: { "p_city"?: string,"p_gstin"?: string,"p_kind": string,"p_name": string }; Returns: undefined
                            },
 "save_class_note":
 { Args: { "p_body": string,"p_file": string,"p_lecture": string }; Returns: string
@@ -4083,6 +4616,15 @@ isOneToOne: true
                            },
 "save_note":
 { Args: { "p_batch": string,"p_description": string,"p_file": string,"p_id": string,"p_subject": string,"p_title": string }; Returns: string
+                           },
+"save_onboarding_academics":
+{ Args: { "p_board": string,"p_classes": (string)[],"p_mediums": (string)[] }; Returns: undefined
+                           },
+"save_onboarding_batch":
+{ Args: { "p_class": string,"p_days": (number)[],"p_ends": string,"p_name": string,"p_room"?: string,"p_starts": string }; Returns: string
+                           },
+"save_onboarding_branches":
+{ Args: { "p_branches": Json }; Returns: undefined
                            },
 "save_quiz":
 { Args: { "p_batch": string,"p_closes_at": string,"p_id": string,"p_instructions": string,"p_questions": Json,"p_subject": string,"p_title": string }; Returns: string
@@ -4141,6 +4683,12 @@ isOneToOne: true
 "settle_assignment":
 { Args: { "p_assignment": string }; Returns: number
                            },
+"signup_email_state":
+{ Args: { "p_email": string }; Returns: string
+                           },
+"skip_onboarding":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "snapshot_month":
 { Args: { "p_month": string }; Returns: number
                            },
@@ -4181,16 +4729,27 @@ isOneToOne: true
 "student_fees":
 { Args: { "p_student": string,"p_year"?: string }; Returns: Json
                            },
+"student_parents":
+{ Args: { "p_student": string }; Returns: {
+              "children": number,"contact_email": string,"contact_phone": string,"full_name": string,"is_active": boolean,"must_change_password": boolean,"parent_id": string,"relation": string,"username": string
+            }[]
+                           },
 "submit_assignment":
 { Args: { "p_assignment": string,"p_files": (string)[],"p_note": string }; Returns: string
                            },
 "submit_quiz":
 { Args: { "p_answers": Json,"p_quiz": string }; Returns: string
                            },
+"submit_site_lead":
+{ Args: { "p_best_time"?: string,"p_centre_kind"?: string,"p_centre_name"?: string,"p_email"?: string,"p_kind": string,"p_message"?: string,"p_name": string,"p_phone"?: string,"p_size"?: string,"p_topic"?: string,"p_website"?: string }; Returns: undefined
+                           },
 "substitute_options":
 { Args: { "p_lecture": string }; Returns: {
               "busy": boolean,"full_name": string,"on_leave": boolean,"teacher_id": string,"teaches_subject": boolean
             }[]
+                           },
+"suggest_centre_code":
+{ Args: { "p_name": string }; Returns: string
                            },
 "teacher_in_my_branches":
 { Args: { "p_teacher": string }; Returns: boolean
@@ -4249,14 +4808,23 @@ isOneToOne: true
 "undo_turn_in":
 { Args: { "p_assignment": string }; Returns: Json
                            },
+"unlink_parent":
+{ Args: { "p_parent": string,"p_student": string }; Returns: undefined
+                           },
 "update_person_details":
 { Args: { "p_contact_email"?: string,"p_contact_phone"?: string,"p_full_name": string,"p_user": string }; Returns: undefined
                            },
 "username_available":
 { Args: { "p_username": string }; Returns: boolean
                            },
+"usernames_taken":
+{ Args: { "p_names": (string)[] }; Returns: (string)[]
+                           },
 "waive_fine":
 { Args: { "p_fine": string,"p_reason": string }; Returns: string
+                           },
+"withdraw_child_leave":
+{ Args: { "p_id": string }; Returns: undefined
                            },
 "withdraw_leave":
 { Args: { "p_id": string }; Returns: undefined

@@ -66,7 +66,7 @@ export function RadioGroup<T extends string>({
                   disabled && 'opacity-50',
                 )}
               >
-                <Text variant="label" tone={selected ? 'inverse' : 'secondary'}>
+                <Text variant="label" tone={selected ? 'onInk' : 'secondary'}>
                   {option.label}
                 </Text>
               </Pressable>

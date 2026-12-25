@@ -193,7 +193,8 @@ Set or change an assignment.
 | Prop | Type | Required | Notes |
 |---|---|---|---|
 | `target` | `Target` | yes |  |
-| `row` | `Pick<AssignmentRow, "id" \| "title" \| "instructions" \| "maxMarks" \| "fileSize" \| "fileId" \| "closesAt" \| "dueAt" \| "fileName"> \| null` | yes | Null sets a new one. |
+| `row` | `Pick<AssignmentRow, "id" \| "title" \| "instructions" \| "maxMarks" \| "fileName" \| "fileId" \| "fileSize" \| "closesAt" \| "dueAt"> \| null` | yes | Null sets a new one. |
+| `row` | `Pick<AssignmentRow, "title" \| "id" \| "instructions" \| "maxMarks" \| "fileSize" \| "fileId" \| "closesAt" \| "dueAt" \| "fileName"> \| null` | yes | Null sets a new one. |
 | `onDone` | `() => void` | yes |  |
 
 - **Returns:** `JSX.Element`

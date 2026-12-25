@@ -16,7 +16,8 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Feature: assignments](assignments.md) | 5 | 34 |
 | [Feature: attendance](attendance.md) | 8 | 26 |
 | [Feature: audit](audit.md) | 2 | 6 |
-| [Feature: auth](auth.md) | 17 | 39 |
+| [Feature: auth](auth.md) | 20 | 43 |
+| [Feature: chat](chat.md) | 27 | 93 |
 | [Feature: content](content.md) | 9 | 28 |
 | [Feature: dashboard](dashboard.md) | 3 | 13 |
 | [Feature: dataRequests](dataRequests.md) | 3 | 9 |
@@ -28,6 +29,8 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Feature: home](home.md) | 1 | 1 |
 | [Feature: leave](leave.md) | 6 | 19 |
 | [Feature: notifications](notifications.md) | 4 | 12 |
+| [Feature: onboarding](onboarding.md) | 12 | 26 |
+| [Feature: parent](parent.md) | 23 | 69 |
 | [Feature: problems](problems.md) | 3 | 6 |
 | [Feature: profile](profile.md) | 4 | 7 |
 | [Feature: promotion](promotion.md) | 2 | 8 |
@@ -36,13 +39,28 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Feature: settings](settings.md) | 1 | 1 |
 | [Feature: setup](setup.md) | 16 | 58 |
 | [Feature: shell](shell.md) | 15 | 27 |
+| [Feature: signup](signup.md) | 2 | 8 |
+| [Feature: site](site.md) | 16 | 47 |
+| [Feature: studentImport](studentImport.md) | 2 | 4 |
 | [Feature: teacherLeave](teacherLeave.md) | 3 | 13 |
 | [Feature: teacherPay](teacherPay.md) | 4 | 21 |
 | [Feature: timetable](timetable.md) | 11 | 39 |
 | [Feature: transfers](transfers.md) | 2 | 5 |
+| [Shared components](components.md) | 42 | 161 |
+| [Edge Functions (supabase/functions)](edge-functions.md) | 29 | 120 |
+| [Library, stores, theme and types](lib.md) | 23 | 93 |
+| [Routes (app/ folder, Expo Router)](routes.md) | 101 | 117 |
+| [Services (data access: Supabase, Edge Functions, R2)](services.md) | 44 | 507 |
+| [Database functions](database.md) | 71 migrations | 326 |
 | [Shared components](components.md) | 41 | 157 |
-| [Edge Functions (supabase/functions)](edge-functions.md) | 23 | 88 |
-| [Library, stores, theme and types](lib.md) | 22 | 89 |
-| [Routes (app/ folder, Expo Router)](routes.md) | 90 | 104 |
-| [Services (data access: Supabase, Edge Functions, R2)](services.md) | 39 | 465 |
-| [Database functions](database.md) | 68 migrations | 297 |
+| [Edge Functions (supabase/functions)](edge-functions.md) | 24 | 90 |
+| [Library, stores, theme and types](lib.md) | 25 | 95 |
+| [Routes (app/ folder, Expo Router)](routes.md) | 102 | 118 |
+| [Services (data access: Supabase, Edge Functions, R2)](services.md) | 43 | 516 |
+| [Database functions](database.md) | 70 migrations | 354 |
+| [Shared components](components.md) | 41 | 159 |
+| [Edge Functions (supabase/functions)](edge-functions.md) | 26 | 94 |
+| [Library, stores, theme and types](lib.md) | 25 | 96 |
+| [Routes (app/ folder, Expo Router)](routes.md) | 106 | 123 |
+| [Services (data access: Supabase, Edge Functions, R2)](services.md) | 42 | 513 |
+| [Database functions](database.md) | 70 migrations | 324 |

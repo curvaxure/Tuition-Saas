@@ -22,6 +22,7 @@
 |---|---|---|---|
 | Edge Function | `request-reset` |  | [src/services/authService.ts](../../src/services/authService.ts) |
 | SQL function | `give_consent` ([supabase/migrations/20261209001100_gates.sql:174](../../supabase/migrations/20261209001100_gates.sql#L174)) | `p_policy_version_id uuid, p_given_by_name text, p_relation text, p_device text` | [src/services/api.ts](../../src/services/api.ts) |
+| SQL function | `my_children` ([supabase/migrations/20261224160100_parent_role.sql:202](../../supabase/migrations/20261224160100_parent_role.sql#L202)) | `—` | [src/services/authService.ts](../../src/services/authService.ts) |
 | SQL function | `my_gate` ([supabase/migrations/20261209001100_gates.sql:75](../../supabase/migrations/20261209001100_gates.sql#L75)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
 | table | `academic_years` |  | [src/services/api.ts](../../src/services/api.ts) |
 | table | `admin_permissions` |  | [src/services/api.ts](../../src/services/api.ts) |
@@ -49,14 +50,14 @@
 
 ### src/features/shell/AccountSwitcher.tsx
 
-[src/features/shell/AccountSwitcher.tsx](../../src/features/shell/AccountSwitcher.tsx) · 109 lines
+[src/features/shell/AccountSwitcher.tsx](../../src/features/shell/AccountSwitcher.tsx) · 129 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
 | `expo-router` | `router` |
-| `lucide-react-native` | `LogOut`, `UserPlus`, `UserRound` |
+| `lucide-react-native` | `LockKeyhole`, `LogOut`, `UserPlus`, `UserRound` |
 | `react` | `useState` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `Pressable` |
@@ -66,7 +67,7 @@
 | [src/features/profile/queries.ts](../../src/features/profile/queries.ts) | `useMyDetails` |
 | [src/lib/errors.ts](../../src/lib/errors.ts) | `toAppError` |
 | [src/lib/names.ts](../../src/lib/names.ts) | `firstName` |
-| [src/services/authService.ts](../../src/services/authService.ts) | `MAX_CHILDREN` |
+| [src/services/authService.ts](../../src/services/authService.ts) | `MAX_CHILDREN`, `MAX_PARENTS` |
 
 **Exports**
 
@@ -148,7 +149,8 @@ Phones: 4-5 tabs; "More" is shown as active for pages reached through it.
 | `active` | `NavItem \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
+  - [src/features/parent/ParentShell.tsx](../../src/features/parent/ParentShell.tsx) lines [41](../../src/features/parent/ParentShell.tsx#L41)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [89](../../src/features/shell/AppShell.tsx#L89)
 
 ### src/features/shell/ComingSoon.tsx
@@ -261,13 +263,15 @@ One menu entry: a bottom-bar tab on phones, a side-nav row on wide screens.
 
 ### src/features/shell/navConfig.ts
 
-[src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) · 265 lines
+[src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) · 276 lines
+[src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) · 283 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
-| `lucide-react-native` | `ArrowUpRight`, `PhoneCall`, `BarChart3`, `BookOpen`, `Building2`, `CalendarCheck`, `CalendarDays`, `CalendarOff`, `ClipboardCheck`, `FileCheck2`, `FolderOpen`, `GraduationCap`, `History`, `House`, `IndianRupee`, `LayoutDashboard`, `LifeBuoy`, `Layers`, `Megaphone`, `Menu as MenuIcon`, `Repeat`, `Settings2`, `ShieldCheck`, `User`, `UserRound`, `Users`, `Wallet`, `LucideIcon` |
+| `lucide-react-native` | `ArrowUpRight`, `PhoneCall`, `BarChart3`, `BookOpen`, `Building2`, `CalendarCheck`, `CalendarDays`, `CalendarOff`, `ClipboardCheck`, `FileCheck2`, `FolderOpen`, `GraduationCap`, `History`, `House`, `IndianRupee`, `LayoutDashboard`, `LifeBuoy`, `MessageSquareWarning`, `Layers`, `Megaphone`, `Menu as MenuIcon`, `MessagesSquare`, `Repeat`, `Settings2`, `ShieldCheck`, `User`, `UserRound`, `Users`, `Wallet`, `LucideIcon` |
+| `lucide-react-native` | `ArrowUpRight`, `PhoneCall`, `BarChart3`, `BookOpen`, `Building2`, `CalendarCheck`, `CalendarDays`, `CalendarOff`, `ChartLine`, `ClipboardCheck`, `FileCheck2`, `FolderOpen`, `GraduationCap`, `History`, `House`, `IndianRupee`, `LayoutDashboard`, `LifeBuoy`, `Layers`, `Megaphone`, `MessagesSquare`, `Menu as MenuIcon`, `Repeat`, `Settings2`, `ShieldCheck`, `User`, `UserRound`, `Users`, `Wallet`, `LucideIcon` |
 | `../../../clients/types` (types) | `FeatureName` |
 | [src/features/auth/roleHome.ts](../../src/features/auth/roleHome.ts) (types) | `RoleSection` |
 | [src/lib/clientConfig.ts](../../src/lib/clientConfig.ts) | `isFeatureEnabled` |
@@ -275,12 +279,12 @@ One menu entry: a bottom-bar tab on phones, a side-nav row on wide screens.
 
 **Exports**
 
-#### `NavLabel` — type · [line 41](../../src/features/shell/navConfig.ts#L41)
+#### `NavLabel` — type · [line 43](../../src/features/shell/navConfig.ts#L43)
 
 - **Type:** `NavLabel`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `NavItem` — interface · [line 77](../../src/features/shell/navConfig.ts#L77)
+#### `NavItem` — interface · [line 81](../../src/features/shell/navConfig.ts#L81)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -301,7 +305,8 @@ One menu entry: a bottom-bar tab on phones, a side-nav row on wide screens.
   - [src/features/shell/OverflowList.tsx](../../src/features/shell/OverflowList.tsx) lines [10](../../src/features/shell/OverflowList.tsx#L10)
   - [src/features/shell/SideNav.tsx](../../src/features/shell/SideNav.tsx) lines [26](../../src/features/shell/SideNav.tsx#L26)
 
-#### `MORE_ITEM` — constant · [line 192](../../src/features/shell/navConfig.ts#L192)
+#### `MORE_ITEM` — constant · [line 203](../../src/features/shell/navConfig.ts#L203)
+#### `MORE_ITEM` — constant · [line 206](../../src/features/shell/navConfig.ts#L206)
 
 Staff phones get a "More" tab listing the items that are not tabs.
 
@@ -310,64 +315,74 @@ Staff phones get a "More" tab listing the items that are not tabs.
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [46](../../src/features/shell/AppShell.tsx#L46)
   - [src/features/shell/BottomTabBar.tsx](../../src/features/shell/BottomTabBar.tsx) lines [25](../../src/features/shell/BottomTabBar.tsx#L25)
 
-#### `PROFILE_ITEMS` — constant · [line 195](../../src/features/shell/navConfig.ts#L195)
+#### `PROFILE_ITEMS` — constant · [line 206](../../src/features/shell/navConfig.ts#L206)
+#### `PROFILE_ITEMS` — constant · [line 209](../../src/features/shell/navConfig.ts#L209)
 
 My profile: a page of every section, opened from the avatar menu and Me, not a menu item.
 
 - **Type:** `Record<RoleSection, NavItem>`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
+  - [src/features/parent/ParentShell.tsx](../../src/features/parent/ParentShell.tsx) lines [27](../../src/features/parent/ParentShell.tsx#L27)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [46](../../src/features/shell/AppShell.tsx#L46)
 
-#### `SECTION_ROUTES` — constant · [line 202](../../src/features/shell/navConfig.ts#L202)
+#### `SECTION_ROUTES` — constant · [line 213](../../src/features/shell/navConfig.ts#L213)
+#### `SECTION_ROUTES` — constant · [line 217](../../src/features/shell/navConfig.ts#L217)
 
 Every route a section's navigator knows about (filtered menus come from navItemsFor).
 
 - **Type:** `Record<RoleSection, NavItem[]>`
-- **Used in** 1 file, 2 places:
+- **Used in** 2 files, 3 places:
+  - [src/features/parent/ParentShell.tsx](../../src/features/parent/ParentShell.tsx) lines [33](../../src/features/parent/ParentShell.tsx#L33)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [49](../../src/features/shell/AppShell.tsx#L49), [65](../../src/features/shell/AppShell.tsx#L65)
 
-#### `navItemsFor` — function · [line 212](../../src/features/shell/navConfig.ts#L212)
+#### `navItemsFor` — function · [line 223](../../src/features/shell/navConfig.ts#L223)
+#### `navItemsFor` — function · [line 228](../../src/features/shell/navConfig.ts#L228)
 
 The menu items this person may see, in menu order. `keep` names items shown even though their feature is off (Leave requests while some wait).
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `role` | `"super_admin" \| "admin" \| "teacher" \| "student"` | yes |  |
+| `role` | `"super_admin" \| "admin" \| "teacher" \| "student" \| "parent"` | yes |  |
 | `permissions` | `readonly ("enquiries" \| "announcements" \| "fees" \| "teacher_pay" \| "accounts" \| "academics" \| "reports")[]` | yes |  |
 | `keep` | `readonly string[]` | no | default `[]` |
 
 - **Returns:** `NavItem[]`
-- **Used in** 2 files, 3 places:
+- **Used in** 3 files, 4 places:
+  - [src/features/parent/ParentShell.tsx](../../src/features/parent/ParentShell.tsx) lines [26](../../src/features/parent/ParentShell.tsx#L26)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [45](../../src/features/shell/AppShell.tsx#L45)
   - [src/features/shell/MoreScreen.tsx](../../src/features/shell/MoreScreen.tsx) lines [32](../../src/features/shell/MoreScreen.tsx#L32), [49](../../src/features/shell/MoreScreen.tsx#L49)
 
-#### `phoneTabsFor` — function · [line 241](../../src/features/shell/navConfig.ts#L241)
+#### `phoneTabsFor` — function · [line 252](../../src/features/shell/navConfig.ts#L252)
+#### `phoneTabsFor` — function · [line 259](../../src/features/shell/navConfig.ts#L259)
 
 Items for the phone bottom bar: the tabs, plus "More" for staff.
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `role` | `"super_admin" \| "admin" \| "teacher" \| "student"` | yes |  |
+| `role` | `"super_admin" \| "admin" \| "teacher" \| "student" \| "parent"` | yes |  |
 | `items` | `readonly NavItem[]` | yes |  |
 
 - **Returns:** `NavItem[]`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
+  - [src/features/parent/ParentShell.tsx](../../src/features/parent/ParentShell.tsx) lines [41](../../src/features/parent/ParentShell.tsx#L41)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [89](../../src/features/shell/AppShell.tsx#L89)
 
-#### `overflowItems` — function · [line 255](../../src/features/shell/navConfig.ts#L255)
+#### `overflowItems` — function · [line 266](../../src/features/shell/navConfig.ts#L266)
+#### `overflowItems` — function · [line 273](../../src/features/shell/navConfig.ts#L273)
 
 Items reached through More (staff phones) or Me (teacher phones).
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `role` | `"super_admin" \| "admin" \| "teacher" \| "student"` | yes |  |
+| `role` | `"super_admin" \| "admin" \| "teacher" \| "student" \| "parent"` | yes |  |
 | `items` | `readonly NavItem[]` | yes |  |
 
 - **Returns:** `NavItem[]`
 - **Used in** 1 file, 2 places:
   - [src/features/shell/MoreScreen.tsx](../../src/features/shell/MoreScreen.tsx) lines [32](../../src/features/shell/MoreScreen.tsx#L32), [49](../../src/features/shell/MoreScreen.tsx#L49)
 
-#### `activeItem` — function · [line 260](../../src/features/shell/navConfig.ts#L260)
+#### `activeItem` — function · [line 271](../../src/features/shell/navConfig.ts#L271)
+#### `activeItem` — function · [line 278](../../src/features/shell/navConfig.ts#L278)
 
 The item whose page is showing, by longest matching href.
 
@@ -377,7 +392,8 @@ The item whose page is showing, by longest matching href.
 | `items` | `readonly NavItem[]` | yes |  |
 
 - **Returns:** `NavItem \| undefined`
-- **Used in** 1 file, 2 places:
+- **Used in** 2 files, 3 places:
+  - [src/features/parent/ParentShell.tsx](../../src/features/parent/ParentShell.tsx) lines [27](../../src/features/parent/ParentShell.tsx#L27)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [47](../../src/features/shell/AppShell.tsx#L47), [51](../../src/features/shell/AppShell.tsx#L51)
 
 ### src/features/shell/OverflowList.tsx
@@ -424,7 +440,8 @@ The menu items that are not phone tabs: the More page and the bottom of Me.
 #### `shellKeys` — constant · [line 5](../../src/features/shell/queries.ts#L5)
 
 - **Type:** `{ branches: () => readonly ["branches"]; years: () => readonly ["academic-years"]; }`
-- **Used in** 1 file, 3 places:
+- **Used in** 2 files, 4 places:
+  - [src/features/onboarding/steps/BranchesStep.tsx](../../src/features/onboarding/steps/BranchesStep.tsx) lines [77](../../src/features/onboarding/steps/BranchesStep.tsx#L77)
   - [src/features/setup/queries.ts](../../src/features/setup/queries.ts) lines [92](../../src/features/setup/queries.ts#L92), [118](../../src/features/setup/queries.ts#L118), [126](../../src/features/setup/queries.ts#L126)
 
 #### `useBranches` — hook · [line 10](../../src/features/shell/queries.ts#L10)
@@ -448,10 +465,12 @@ The menu items that are not phone tabs: the More page and the bottom of Me.
 | `enabled` | `boolean` | no | default `true` |
 
 - **Returns:** `UseQueryResult<AcademicYear[], Error>`
-- **Used in** 6 files, 6 places:
+- **Used in** 8 files, 8 places:
   - [src/features/attendance/MyAttendanceScreen.tsx](../../src/features/attendance/MyAttendanceScreen.tsx) lines [64](../../src/features/attendance/MyAttendanceScreen.tsx#L64)
   - [src/features/exams/MyExamsScreen.tsx](../../src/features/exams/MyExamsScreen.tsx) lines [28](../../src/features/exams/MyExamsScreen.tsx#L28)
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [38](../../src/features/home/StudentHomeScreen.tsx#L38)
+  - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [62](../../src/features/parent/ParentHomeScreen.tsx#L62)
+  - [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) lines [76](../../src/features/parent/ParentProgressScreen.tsx#L76)
   - [src/features/reports/ReportsScreen.tsx](../../src/features/reports/ReportsScreen.tsx) lines [67](../../src/features/reports/ReportsScreen.tsx#L67)
   - [src/features/setup/YearsScreen.tsx](../../src/features/setup/YearsScreen.tsx) lines [37](../../src/features/setup/YearsScreen.tsx#L37)
   - [src/features/shell/useActiveYear.ts](../../src/features/shell/useActiveYear.ts) lines [20](../../src/features/shell/useActiveYear.ts#L20)
@@ -482,7 +501,7 @@ Staff filters (ui-context.md): the SuperAdmin picks "All branches" or one branch
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
-| `role` | `"super_admin" \| "admin" \| "teacher" \| "student"` | yes |  |
+| `role` | `"super_admin" \| "admin" \| "teacher" \| "student" \| "parent"` | yes |  |
 | `className` | `string \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
@@ -523,7 +542,8 @@ Tablet and desktop: left menu. The button next to the app name folds it to icons
 | `active` | `NavItem \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 1 file, 1 place:
+- **Used in** 2 files, 2 places:
+  - [src/features/parent/ParentShell.tsx](../../src/features/parent/ParentShell.tsx) lines [37](../../src/features/parent/ParentShell.tsx#L37)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [69](../../src/features/shell/AppShell.tsx#L69)
 
 ### src/features/shell/StandaloneScreen.tsx
@@ -664,7 +684,7 @@ Menu items to keep although their feature is off: with student leave switched of
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `role` | `"super_admin" \| "admin" \| "teacher" \| "student" \| null` | yes |  |
+| `role` | `"super_admin" \| "admin" \| "teacher" \| "student" \| "parent" \| null` | yes |  |
 
 - **Returns:** `readonly string[]`
 - **Used in** 2 files, 2 places:

@@ -24,7 +24,7 @@ export function Badge({ count, accessibilityLabel }: BadgeProps) {
       accessibilityLabel={accessibilityLabel ?? badgeText(count)}
       className="h-4.5 min-w-4.5 items-center justify-center rounded-full bg-ink px-1"
     >
-      <Text numeric tone="inverse" className="font-bold text-micro">
+      <Text numeric tone="onInk" className="font-bold text-micro">
         {badgeText(count)}
       </Text>
     </View>

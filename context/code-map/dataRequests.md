@@ -145,9 +145,10 @@ Student "My data" (the parent acts): the consent on record, requests to the offi
 | `studentId` | `string \| null` | yes |  |
 
 - **Returns:** `UseQueryResult<api.ConsentRecord[], Error>`
-- **Used in** 2 files, 2 places:
+- **Used in** 3 files, 3 places:
   - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [137](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L137)
   - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [40](../../src/features/dataRequests/MyDataScreen.tsx#L40)
+  - [src/features/parent/ParentDataScreen.tsx](../../src/features/parent/ParentDataScreen.tsx) lines [34](../../src/features/parent/ParentDataScreen.tsx#L34)
 
 #### `useAskDataRequest` — hook · [line 29](../../src/features/dataRequests/queries.ts#L29)
 

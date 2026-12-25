@@ -4,7 +4,7 @@ import { AppError, toAppError } from '@/lib/errors';
 
 import { supabase } from './supabaseClient';
 
-export const ROLES = ['super_admin', 'admin', 'teacher', 'student'] as const;
+export const ROLES = ['super_admin', 'admin', 'teacher', 'student', 'parent'] as const;
 export type Role = (typeof ROLES)[number];
 
 function isRole(value: string): value is Role {

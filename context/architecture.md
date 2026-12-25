@@ -474,6 +474,26 @@ Table list is in the requirements doc. Rules that shape every table:
   data export requests are logged in `data_requests` and handled by an
   Admin in the MVP.
 
+### SaaS website, sign up and onboarding (M1, 2026-12-24)
+
+- `site_leads` (no API reads; `submit_site_lead` for anyone, 5 a day per
+  phone or email, a hidden field drops bots). Read by platform staff in
+  M2's console.
+- Sign up: Edge Function `signup-start` (anon) checks
+  `signup_email_state` and `reserve_signup` (5 an hour per email, 300 a
+  day) and makes the login; the app verifies the emailed code, then
+  `create-centre`. `suggest_centre_code(name)`.
+- Onboarding state on `centres` (`onboarding_status` pending, skipped or
+  done; `onboarding_steps`), `gstin`; batches get `usual_days`,
+  `usual_starts_at`, `usual_ends_at`, `usual_room_id`. Wizard functions:
+  `my_centre_setup`, `save_centre_profile`, `save_centre_brand`,
+  `save_onboarding_branches`, `save_onboarding_academics`,
+  `save_onboarding_batch`, `mark_onboarding_step`, `skip_onboarding`,
+  `finish_onboarding`.
+- Student import: Edge Function `import-students` (staff; actions
+  `template`, `check`, `import` in turns of 25, at most 5,000 rows);
+  `usernames_taken(names)`.
+
 ## Auth and Access Model
 
 - Every person signs in with username + password. Supabase Auth needs an
@@ -585,6 +605,56 @@ Table list is in the requirements doc. Rules that shape every table:
   Functions that: verify the JWT, load role and permissions, validate
   input with zod, run in one SQL transaction (via an RPC function), write
   the audit log, then enqueue notifications.
+
+## Chat (M4)
+
+Spec: `context/specs/M4-chat.md`. Migration `20261224150100_chat.sql`.
+
+- Tables (tenant tables, centre-scoped by `internal.tenant_table`):
+  `chat_conversations` (direct with one row per pair through
+  `direct_key`, or group with name, status pending/active/rejected and
+  the approving branch), `chat_members` (per person: admin flag, joined,
+  left, last read, cleared, hidden, pin, favourite, mute, block),
+  `chat_messages` (text, image, file, link, system; never updated; one
+  message per file; `client_id` makes sends idempotent),
+  `chat_reports` (copy of the last 5 messages, the reporter's branches,
+  open or handled; read by the Centre head and those branches' office
+  staff through `chat_can_review`), `chat_push_outbox`.
+- All reads and writes go through `chat_*` SECURITY DEFINER functions
+  (owned by `app_definer`, so the centre policy applies); members may
+  also select their rows directly. Who may message whom is one function,
+  `chat_can_message(a, b)`; centre policies come from M5's
+  `centre_policy(key)` (roles doc defaults until it exists).
+- Realtime: Supabase Broadcast from the database (`realtime.send`) to a
+  private topic per person, `chat:<user id>`; a policy on
+  `realtime.messages` lets each person read only their own topic. Events
+  carry ids only; the app refetches (`ChatRealtimeBridge` in the root
+  layout).
+- Push: `chat_push_outbox` (never the inbox or email), sent by
+  `dispatch-notifications` (`claim_chat_push` / `finish_chat_push`),
+  woken at once by an insert (`kick_chat_push`, at most every 2 seconds)
+  and by pg_cron every minute. Already-read or muted rows are skipped.
+- Files: area `chat`, no branch, key `chat/{id}.{ext}`; `files_select`
+  lets the uploader and members of the message's chat see it.
+### Parent role (SaaS M3)
+
+- Parent logins are optional; the student login stays main. The office
+  (Centre head, or admin with Accounts for the student's branch) creates
+  one from the student's profile (`create-parent-login` Edge Function)
+  or links an existing parent to a sibling. `parent_links` (parent,
+  student, relation) is the only link; every parent read goes through
+  `is_parent_of(student)` or functions that check it, and the restrictive
+  centre policy still applies. Spec: `context/specs/M3-parent.md`.
+- A parent reads what their child sees (attendance, published results,
+  fees and receipts, lectures, updates) but not content, students rows or
+  other people. They may ask for and withdraw a child's leave and send a
+  data request; they never pay in the app.
+- Shared phone: the device vault keeps at most one parent beside the
+  saved children. Child to parent needs the parent's 4-digit PIN, kept on
+  the device as a salted SHA-256 (2,000 rounds), five wrong tries remove
+  the parent's saved login. Parent to child needs no PIN.
+- Chat (M4) reads a parent's children through the internal
+  `chat_parent_children(parent)`.
 
 ## Notifications
 
@@ -705,6 +775,9 @@ Table list is in the requirements doc. Rules that shape every table:
 9. Students do not hold Realtime subscriptions (free tier allows 200
    concurrent, Pro 500); they rely on push plus refetch on focus. Realtime
    is for staff screens such as leave requests and the attendance board.
+   Chat (M4) narrows this: a student or parent holds the one chat
+   subscription (their private Broadcast topic) only while a chat screen
+   is on screen; staff and teachers hold it while signed in.
 10. Schema changes happen only through migrations in
     `supabase/migrations/`; generated types are regenerated in the same
     change.

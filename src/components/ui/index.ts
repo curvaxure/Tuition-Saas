@@ -4,6 +4,7 @@ export { Banner, type BannerTone } from './Banner';
 export { Button, type ButtonSize, type ButtonVariant } from './Button';
 export { Card, type CardTone } from './Card';
 export { Checkbox } from './Checkbox';
+export { Chip, ChipGroup } from './Chip';
 export { AppCalendar } from './AppCalendar';
 export { DateField, type DateFieldProps } from './DateField';
 export { EmptyState } from './EmptyState';

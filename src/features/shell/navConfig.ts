@@ -3,6 +3,7 @@ import {
   PhoneCall,
   BarChart3,
   BookOpen,
+  ChartLine,
   Building2,
   CalendarCheck,
   CalendarDays,
@@ -19,6 +20,8 @@ import {
   Layers,
   Megaphone,
   Menu as MenuIcon,
+  MessageSquareWarning,
+  MessagesSquare,
   Repeat,
   Settings2,
   ShieldCheck,
@@ -76,7 +79,10 @@ export type NavLabel =
   | 'myPay'
   | 'exams'
   | 'enquiries'
-  | 'promotion';
+  | 'promotion'
+  | 'chat'
+  | 'chatReports'
+  | 'progress';
 
 export interface NavItem {
   /** Route name inside the section folder (file path without extension). */
@@ -112,6 +118,7 @@ const STUDENT: NavItem[] = [
   // Canvas S-Home: Updates is no longer a tab; Home ("See all updates")
   // and Me (the Updates row) open it.
   item('student', 'announcements', { label: 'updates', icon: Megaphone, tone: 'y' }),
+  item('student', 'chat', { label: 'chat', icon: MessagesSquare }),
   item('student', 'me', { label: 'me', icon: User }),
 ];
 
@@ -119,12 +126,22 @@ const TEACHER: NavItem[] = [
   item('teacher', 'index', { label: 'today', icon: CalendarCheck }),
   item('teacher', 'timetable', { label: 'timetable', icon: CalendarDays }),
   item('teacher', 'classes', { label: 'classes', icon: Layers }),
+  item('teacher', 'chat', { label: 'chat', icon: MessagesSquare }),
   // Canvas W-T-Today side nav order: Exams, Announcements, Leave, My pay.
   item('teacher', 'exams', { label: 'exams', icon: FileCheck2, tone: 'p' }),
   item('teacher', 'announcements', { label: 'announcements', icon: Megaphone, tone: 'y' }),
   item('teacher', 'leave', { label: 'leave', icon: CalendarOff, tone: 'b' }),
   item('teacher', 'pay', { label: 'myPay', icon: Wallet, tone: 'g', feature: 'teacherPay' }),
   item('teacher', 'me', { label: 'me', icon: User }),
+];
+
+// Parent (M3, canvas P-* and W-P-*): Home, Progress, Fees, Chat, Me.
+const PARENT: NavItem[] = [
+  item('parent', 'index', { label: 'home', icon: House }),
+  item('parent', 'progress', { label: 'progress', icon: ChartLine }),
+  item('parent', 'fees', { label: 'fees', icon: Wallet }),
+  item('parent', 'chats', { label: 'chat', icon: MessagesSquare }),
+  item('parent', 'me', { label: 'me', icon: User }),
 ];
 
 // Canvas W-A-Dashboard side nav order (Office staff); the Centre head's
@@ -137,6 +154,7 @@ const STAFF: NavItem[] = [
   item('staff', 'teachers', { label: 'teachers', icon: Users, tone: 'p' }),
   item('staff', 'timetable', { label: 'timetable', icon: CalendarDays, tone: 'b' }),
   item('staff', 'attendance', { label: 'attendance', icon: ClipboardCheck, tone: 'g' }),
+  item('staff', 'chat', { label: 'chat', icon: MessagesSquare }),
   // With student leave switched off, kept only while requests still wait.
   item('staff', 'leave-requests', {
     label: 'leaveRequests',
@@ -184,6 +202,8 @@ const STAFF: NavItem[] = [
     tone: 'y',
     permission: 'accounts',
   }),
+  // Chats people reported (M4): the Centre head and the branch's office staff.
+  item('staff', 'chat-reports', { label: 'chatReports', icon: MessageSquareWarning, tone: 'a' }),
   item('staff', 'problems', {
     label: 'problems',
     icon: LifeBuoy,
@@ -202,18 +222,16 @@ const STAFF: NavItem[] = [
  */
 const PHONE_TABS: Record<Role, readonly string[]> = {
   // Canvas: Home, Timetable, Classroom, Chat, Me.
-  // Chat (feat/saas-chat) goes between Classroom and Me.
-  student: ['index', 'timetable', 'classroom', 'me'],
+  student: ['index', 'timetable', 'classroom', 'chat', 'me'],
   // Canvas: Today, Timetable, Classes, Doubts, Chat, Me. There is no
   // teacher doubts list yet (doubts open inside a class), so no Doubts tab.
-  // Chat (feat/saas-chat) goes between Classes (or Doubts) and Me.
-  teacher: ['index', 'timetable', 'classes', 'me'],
+  teacher: ['index', 'timetable', 'classes', 'chat', 'me'],
   // Canvas: Dashboard, Attendance, Timetable, Chat, More.
-  // Chat (feat/saas-chat) goes after Timetable.
-  admin: ['index', 'attendance', 'timetable'],
+  admin: ['index', 'attendance', 'timetable', 'chat'],
   // Canvas: Dashboard, Branches, People, Reports, Chat, More.
-  // Chat (feat/saas-chat) goes after Reports.
-  super_admin: ['index', 'super/branches', 'super/people', 'reports'],
+  super_admin: ['index', 'super/branches', 'super/people', 'reports', 'chat'],
+  // Canvas P-Home: Home, Progress, Fees, Chat, Me.
+  parent: ['index', 'progress', 'fees', 'chats', 'me'],
 };
 
 /** Side-nav group headings (canvas .side .grp), shown on tablet and desktop. */
@@ -244,13 +262,14 @@ const SIDE_NAV_GROUPS: Partial<Record<Role, readonly NavSectionSpec[]>> = {
         'fees',
         'content',
         'announcements',
+        'chat',
       ],
     },
     { group: 'tools', names: ['exams', 'enquiries', 'teacher-pay', 'promotion', 'reports'] },
-    { group: 'centre', names: ['setup', 'audit-log', 'super/consent-requests'] },
+    { group: 'centre', names: ['setup', 'audit-log', 'super/consent-requests', 'chat-reports'] },
   ],
   super_admin: [
-    { names: ['index', 'super/branches', 'super/people', 'reports'] },
+    { names: ['index', 'super/branches', 'super/people', 'reports', 'chat'] },
     {
       group: 'centreHead',
       names: [
@@ -259,6 +278,7 @@ const SIDE_NAV_GROUPS: Partial<Record<Role, readonly NavSectionSpec[]>> = {
         'super/years',
         'super/boards',
         'super/consent-requests',
+        'chat-reports',
         'problems',
       ],
     },
@@ -318,6 +338,7 @@ export const PROFILE_ITEMS: Record<RoleSection, NavItem> = {
   student: item('student', 'profile', { label: 'profile', icon: UserRound }),
   teacher: item('teacher', 'profile', { label: 'profile', icon: UserRound }),
   staff: item('staff', 'profile', { label: 'profile', icon: UserRound }),
+  parent: item('parent', 'profile', { label: 'profile', icon: UserRound }),
 };
 
 /** Every route a section's navigator knows about (filtered menus come from navItemsFor). */
@@ -325,6 +346,7 @@ export const SECTION_ROUTES: Record<RoleSection, NavItem[]> = {
   student: [...STUDENT, PROFILE_ITEMS.student],
   teacher: [...TEACHER, PROFILE_ITEMS.teacher],
   staff: [...STAFF, MORE_ITEM, PROFILE_ITEMS.staff],
+  parent: [...PARENT, PROFILE_ITEMS.parent],
 };
 
 /**
@@ -348,6 +370,8 @@ function itemsForRole(role: Role, permissions: readonly AdminPermission[]): NavI
       return STUDENT;
     case 'teacher':
       return TEACHER;
+    case 'parent':
+      return PARENT;
     case 'super_admin':
       return STAFF.filter((entry) => !entry.adminOnly);
     case 'admin':

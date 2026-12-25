@@ -170,8 +170,10 @@ Start of the academic year set up for `today` (the one whose dates contain it, e
 | `today` | `string` | yes |  |
 
 - **Returns:** `string`
-- **Used in** 1 file, 1 place:
+- **Used in** 3 files, 3 places:
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [42](../../src/features/home/StudentHomeScreen.tsx#L42)
+  - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [65](../../src/features/parent/ParentHomeScreen.tsx#L65)
+  - [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) lines [77](../../src/features/parent/ParentProgressScreen.tsx#L77)
 
 #### `summarise` — function · [line 45](../../src/features/attendance/MyAttendanceScreen.tsx#L45)
 
@@ -182,8 +184,10 @@ Attended = present + late, out of the lectures already marked. Lectures on appro
 | `marks` | `readonly StudentMark[]` | yes |  |
 
 - **Returns:** `{ marked: number; attended: number; late: number; absent: number; onLeave: number; percent: number \| null; }`
-- **Used in** 1 file, 1 place:
+- **Used in** 3 files, 4 places:
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [47](../../src/features/home/StudentHomeScreen.tsx#L47)
+  - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [74](../../src/features/parent/ParentHomeScreen.tsx#L74)
+  - [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) lines [85](../../src/features/parent/ParentProgressScreen.tsx#L85), [311](../../src/features/parent/ParentProgressScreen.tsx#L311)
 
 #### `MyAttendanceScreen` — component · [line 59](../../src/features/attendance/MyAttendanceScreen.tsx#L59)
 
@@ -407,9 +411,11 @@ A day's lectures with counts; refreshed every minute (the Admin board).
 | `to` | `string` | yes |  |
 
 - **Returns:** `UseQueryResult<attendanceApi.StudentMark[], Error>`
-- **Used in** 2 files, 2 places:
+- **Used in** 4 files, 4 places:
   - [src/features/attendance/MyAttendanceScreen.tsx](../../src/features/attendance/MyAttendanceScreen.tsx) lines [68](../../src/features/attendance/MyAttendanceScreen.tsx#L68)
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [40](../../src/features/home/StudentHomeScreen.tsx#L40)
+  - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [63](../../src/features/parent/ParentHomeScreen.tsx#L63)
+  - [src/features/parent/ParentProgressScreen.tsx](../../src/features/parent/ParentProgressScreen.tsx) lines [77](../../src/features/parent/ParentProgressScreen.tsx#L77)
 
 ### src/features/attendance/StaffAttendanceScreen.tsx
 

@@ -2,10 +2,14 @@ import { Redirect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { ErrorState } from '@/components/ui';
+import { useCentreSetup } from '@/features/onboarding/queries';
 import { startFor } from '@/features/auth/roleHome';
 import { useSession } from '@/features/auth/SessionProvider';
+import { LandingScreen } from '@/features/site/LandingScreen';
+import { showsWebsite } from '@/features/site/showLanding';
 
-// Start: signed out → sign-in; signed in → the next gate or the role's home.
+// Start: signed out → the website (web, product address) or sign-in; signed
+// in → the next gate or the role's home.
 export default function Index() {
   const { t } = useTranslation();
   const { state, retry } = useSession();
@@ -13,9 +17,13 @@ export default function Index() {
     case 'loading':
       return null;
     case 'signedOut':
-      return <Redirect href="/sign-in" />;
+      return showsWebsite() ? <LandingScreen /> : <Redirect href="/sign-in" />;
     case 'signedIn':
-      return <Redirect href={startFor(state.user.profile)} />;
+      return state.user.profile.role === 'super_admin' && state.user.profile.gate === 'ok' ? (
+        <CentreHeadStart home={startFor(state.user.profile)} />
+      ) : (
+        <Redirect href={startFor(state.user.profile)} />
+      );
     case 'error':
       return (
         <ErrorState
@@ -25,4 +33,11 @@ export default function Index() {
         />
       );
   }
+}
+
+// A Centre head whose setup wizard is still pending starts there (SaaS M1c).
+function CentreHeadStart({ home }: { home: ReturnType<typeof startFor> }) {
+  const setup = useCentreSetup();
+  if (setup.isPending) return null;
+  return <Redirect href={setup.data?.onboardingStatus === 'pending' ? '/onboarding' : home} />;
 }
