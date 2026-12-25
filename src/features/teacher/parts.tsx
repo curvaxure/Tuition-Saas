@@ -133,10 +133,13 @@ export function PanelCard({
 export function SubjectSquare({
   name,
   large = false,
+  small = false,
   muted = false,
 }: {
   name: string;
   large?: boolean;
+  /** 36 px (canvas T-LeaveNew lecture rows). */
+  small?: boolean;
   muted?: boolean;
 }) {
   const Glyph = SUBJECT_GLYPH[subjectKind(name)];
@@ -145,12 +148,12 @@ export function SubjectSquare({
       aria-hidden
       className={cn(
         'items-center justify-center rounded-lg',
-        large ? 'h-11 w-11' : 'h-10 w-10',
+        large ? 'h-11 w-11' : small ? 'h-9 w-9' : 'h-10 w-10',
         muted && 'opacity-50',
       )}
       style={{ backgroundColor: subjectColour(name) }}
     >
-      <Glyph size={large ? 21 : 19} color={SUBJECT_INK} strokeWidth={2} />
+      <Glyph size={large ? 21 : small ? 17 : 19} color={SUBJECT_INK} strokeWidth={2} />
     </View>
   );
 }
@@ -451,5 +454,33 @@ export function DeleteRow({
         </View>
       ) : null}
     </>
+  );
+}
+
+/**
+ * Canvas .fab: the yellow 56 px button at the foot on the right (16 from
+ * the side), radius 18, bold label with its icon, a soft shadow.
+ */
+export function Fab({
+  label,
+  icon,
+  onPress,
+}: {
+  label: string;
+  icon: LucideIcon;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      className="absolute bottom-4 right-4 h-14 flex-row items-center gap-2 rounded-card bg-accent px-5 shadow-md hover:bg-accent-strong active:bg-accent-strong"
+    >
+      <Icon icon={icon} size={20} tone="onAccent" />
+      <Text tone="onAccent" className="font-bold">
+        {label}
+      </Text>
+    </Pressable>
   );
 }
