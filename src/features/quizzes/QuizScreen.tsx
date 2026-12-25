@@ -556,7 +556,7 @@ function MarkForm({
         <View key={answer.questionId} className="gap-2 border-b border-default pb-3">
           <AnswerBlock answer={answer} />
           {quiz.canGrade && answer.kind === 'written' && answer.text ? (
-            <View className="tablet:max-w-[240px]">
+            <View className="tablet:max-w-search">
               <TextField
                 label={t('quizzes.marksFor', { number: answer.position, max: answer.maxMarks })}
                 value={marks[answer.questionId] ?? ''}
