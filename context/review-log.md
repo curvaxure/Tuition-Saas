@@ -352,3 +352,7 @@ Sent to the lead:
 - Head 94c4010 + my formatting commit beba7a8 (owner of branch asked; prettier class order only): `npm run check` green, 97 suites / 542 tests incl. new admins.test.tsx. Ready after office merges.
 
 - Office 80b7ee3 (Fee plans chip, Recently deleted, enquiry details): typecheck and lint pass; prettier fails on 6 files; deleted.test.tsx 2 failing ("render has not been called"); attendance.test.tsx flaky once in full run, passes alone. Sent.
+
+### 2026-12-25 14:45 UTC: no double work (owner request)
+
+- Owner: "make sure no one is trying to redo and waste credits". Board claims in each design branch's own commits (office2 history excluded): no board matched twice. Office/head shared files come only from office2, which both now build on. Remaining double edits are shared files handled by merge order. Rule sent to all agents and the lead: grep `git log --all` for a board before starting it (`.task-notes/shared/design-pass-edges.md`); reviewer runs checks so agents don't reinstall packages.
