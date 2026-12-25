@@ -1941,6 +1941,15 @@
     "myIntro": "Your pay for each month and branch, worked out from the lectures you took.",
     "myNone": "No pay worked out yet. It appears here once the admin works out a month.",
     "notFinal": "not final yet",
+    "notFinalShort": "Not final yet",
+    "paid": "Paid",
+    "months": "Months",
+    "howTitle": "How it's worked out",
+    "soFar": "{{month}} so far",
+    "rateHour": "{{rate}} an hour",
+    "rateLecture": "{{rate}} a lecture",
+    "lectureCount_one": "{{count}} lecture",
+    "lectureCount_other": "{{count}} lectures",
     "notFinalHint": "The admin is still working out this month; the amount can change."
   },
   "quizzes": {
