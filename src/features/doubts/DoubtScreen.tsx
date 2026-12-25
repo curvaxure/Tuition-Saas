@@ -63,11 +63,7 @@ export function DoubtScreen({ section }: { section: ContentSection }) {
         >
           {data ? (
             <View className="w-full max-w-reading gap-3">
-              <Question doubt={data} readOnly={readOnly} onDeleted={goBack} />
-              {data.replies.map((reply) => (
-                <Reply key={reply.id} reply={reply} doubt={data} readOnly={readOnly} />
-              ))}
-              {data.canReply && !readOnly ? <ReplyBox doubt={data} /> : null}
+              <DoubtThread doubt={data} readOnly={readOnly} onDeleted={goBack} />
             </View>
           ) : (
             <EmptyState icon={X} message={t('doubts.notFound')} />
@@ -75,6 +71,30 @@ export function DoubtScreen({ section }: { section: ContentSection }) {
         </QueryView>
       )}
     </PageBody>
+  );
+}
+
+/**
+ * The question, its answers and the reply box (also the right-hand side of
+ * the teacher's web Doubts page, canvas W-T-Doubts).
+ */
+export function DoubtThread({
+  doubt,
+  readOnly = false,
+  onDeleted,
+}: {
+  doubt: DoubtDetail;
+  readOnly?: boolean;
+  onDeleted: () => void;
+}) {
+  return (
+    <>
+      <Question doubt={doubt} readOnly={readOnly} onDeleted={onDeleted} />
+      {doubt.replies.map((reply) => (
+        <Reply key={reply.id} reply={reply} doubt={doubt} readOnly={readOnly} />
+      ))}
+      {doubt.canReply && !readOnly ? <ReplyBox doubt={doubt} /> : null}
+    </>
   );
 }
 

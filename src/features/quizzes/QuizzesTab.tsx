@@ -469,7 +469,7 @@ function QuestionEditor({
           <OptionsError control={control} index={index} />
         </View>
       ) : null}
-      <View className="tablet:max-w-[200px]">
+      <View className="tablet:w-preview">
         <FormTextField
           control={control}
           name={`questions.${index}.marks`}

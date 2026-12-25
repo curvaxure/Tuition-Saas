@@ -235,7 +235,8 @@
       "moveSave": "Move lecture",
       "moved": "Lecture moved. The batch has been told.",
       "restored": "Lecture restored. The batch has been told.",
-      "restoreHint": "It goes back to its time and room, if they are still free."
+      "restoreHint": "It goes back to its time and room, if they are still free.",
+      "reschedule": "Reschedule"
     },
     "calendar": {
       "previous": "Previous month",
@@ -268,6 +269,29 @@
       "recording": "Recording on YouTube",
       "cantCome": "Can't come? Tell the centre from I will be absent on Home.",
       "title": "Lecture"
+    },
+    "teacher": {
+      "view": "Show",
+      "week": "Week",
+      "month": "Month",
+      "previous": "Previous week",
+      "next": "Next week",
+      "range": "{{from}} to {{to}}",
+      "weekOf": "Week of {{date}}",
+      "sub_one": "{{count}} lecture this week · {{hours}} h",
+      "sub_other": "{{count}} lectures this week · {{hours}} h",
+      "none": "No lectures this week.",
+      "hint": "Open a lecture to add class notes, or to cancel or move it.",
+      "thisWeek": "This week",
+      "lectures": "Lectures",
+      "hours": "Hours",
+      "hoursValue": "{{count}} h",
+      "cancelled": "Cancelled",
+      "lecture": "Lecture",
+      "meetLink": "Meeting link",
+      "join": "Join",
+      "content": "Content for this lecture",
+      "notFound": "This lecture was removed or you cannot see it."
     }
   },
   "auth": {
@@ -960,8 +984,29 @@
     "stats": {
       "lectures": "Lectures today",
       "toMark": "Attendance to mark",
-      "toGrade": "Answers to grade"
-    }
+      "toGrade": "Answers to grade",
+      "notes": "Notes to add"
+    },
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}"
+    },
+    "byOffice": "The office marks attendance",
+    "timeRange": "{{from}} to {{to}}",
+    "endedAgo": "Ended {{count}} min ago",
+    "endedAt": "Ended at {{time}}",
+    "startedAgo": "Started {{count}} min ago",
+    "startedAt": "Started at {{time}}",
+    "addNotes": "Add notes or YouTube link",
+    "addNotesShort": "Add notes",
+    "markNow": "Mark attendance now",
+    "notesNow": "Add notes for today",
+    "later": "Later today",
+    "done": "Done",
+    "next": "Next",
+    "week": "Week",
+    "nextAt": "Next at {{time}}"
   },
   "attendance": {
     "back": "Back",
@@ -1451,6 +1496,39 @@
       "due": "Due {{date}}",
       "quizLine_one": "{{count}} question · open till {{date}}",
       "quizLine_other": "{{count}} questions · open till {{date}}"
+    },
+    "teacher": {
+      "shared": "Shared with the office. You and the office can both add, edit or hide here, and students see it straight away.",
+      "all": "All",
+      "notes": "Notes",
+      "recordings": "Recordings",
+      "recordingsTitle": "Recordings on YouTube",
+      "classNotes": "Class notes",
+      "assignments": "Assignments",
+      "quizzes": "Quizzes",
+      "doubts": "Doubts",
+      "addLink": "Add YouTube link",
+      "tasks": "Assignments and quizzes",
+      "newAssignment": "New assignment",
+      "assignmentsSub_one": "With due date and marks · {{count}} so far",
+      "assignmentsSub_other": "With due date and marks · {{count}} so far",
+      "newQuiz": "New quiz",
+      "quizzesSub": "Questions with auto marking",
+      "doubtsSub": "Questions from the class",
+      "bannerSub": "{{notes}} notes · {{recordings}} videos · {{tasks}} assignments",
+      "nothingHere": "Nothing here yet",
+      "tapTo": "Tap to {{action}}",
+      "you": "You",
+      "close": "Close",
+      "branches": "Branch",
+      "allBranches": "All branches",
+      "count_one": "{{count}} class",
+      "count_other": "{{count}} classes",
+      "cardSub": "{{notes}} notes · {{recordings}} videos",
+      "toGrade_one": "{{count}} to grade",
+      "toGrade_other": "{{count}} to grade",
+      "library": "Content library",
+      "notFound": "This class is not yours or was removed."
     }
   },
   "assignments": {
@@ -1550,6 +1628,37 @@
       "notGraded": "Not graded yet",
       "gradeLater": "{{name}} will grade this after the due date.",
       "title": "Assignment"
+    },
+    "all": "All",
+    "grade": "Grade",
+    "newAnswers_one": "{{count}} new answer",
+    "newAnswers_other": "{{count}} new answers",
+    "teacher": {
+      "notFound": "This assignment was deleted or you cannot see it.",
+      "show": "Show answers",
+      "toGradeTab": "To grade · {{count}}",
+      "gradedTab": "Graded",
+      "missingTab": "Missing",
+      "none": {
+        "toGrade": "No answers waiting for a grade.",
+        "graded": "Nothing graded yet.",
+        "missing": "Everyone has turned in."
+      },
+      "turnedIn": "Turned in",
+      "graded": "Graded",
+      "toGrade": "To grade",
+      "missing": "Missing",
+      "actions": "Actions",
+      "editTitle": "Edit assignment",
+      "editSub": "Title, due date, file",
+      "deleteTitle": "Delete assignment",
+      "deleteSub": "Answers and marks go too",
+      "keep": "Keep",
+      "marks": "Marks",
+      "less": "One less",
+      "more": "One more",
+      "quick": "Quick marks",
+      "previous": "Previous answer"
     }
   },
   "announcements": {
@@ -1665,6 +1774,14 @@
       "office": "From office",
       "teachers": "From teachers",
       "noneFrom": "No updates from them yet."
+    },
+    "to_short": "To",
+    "teacher": {
+      "sent": "Sent",
+      "yourPosts": "Your posts",
+      "fromCentre": "From your centre",
+      "approvalNote": "Office staff approve a post before students see it",
+      "officeSaid": "Office: “{{reason}}”"
     }
   },
   "dashboard": {
@@ -1824,7 +1941,16 @@
       "teaches": "Teaches this subject · free",
       "free": "Free",
       "set": "{{name}} will take this lecture"
-    }
+    },
+    "myRequests": "My requests",
+    "daysTaken_one": "day of leave taken",
+    "daysTaken_other": "days of leave taken",
+    "takenLabel_one": "{{count}} day of leave taken this year",
+    "takenLabel_other": "{{count}} days of leave taken this year",
+    "thisYear": "This year, approved leave",
+    "missing_one": "Lectures you'll miss · {{count}}",
+    "missing_other": "Lectures you'll miss · {{count}}",
+    "officeDecides": "The office picks a substitute or cancels each lecture. Students are told once it's decided."
   },
   "teacherPay": {
     "title": "Teacher pay",
@@ -1918,7 +2044,15 @@
     "myIntro": "Your pay for each month and branch, worked out from the lectures you took.",
     "myNone": "No pay worked out yet. It appears here once the admin works out a month.",
     "notFinal": "not final yet",
-    "notFinalHint": "The admin is still working out this month; the amount can change."
+    "notFinalHint": "The admin is still working out this month; the amount can change.",
+    "notFinalShort": "Not final yet",
+    "months": "Months",
+    "howTitle": "How it's worked out",
+    "soFar": "{{month}} so far",
+    "rateHour": "{{rate}} an hour",
+    "rateLecture": "{{rate}} a lecture",
+    "lectureCount_one": "{{count}} lecture",
+    "lectureCount_other": "{{count}} lectures"
   },
   "quizzes": {
     "add": "New quiz",
@@ -2025,6 +2159,29 @@
       "next": "Next",
       "back": "Back",
       "title": "Quiz"
+    },
+    "teacher": {
+      "title": "Quiz",
+      "sub": "Quiz · {{batch}} · closes {{when}}",
+      "publishTo": "Publish to {{batch}}",
+      "tookIt": "Took it",
+      "average": "Average",
+      "averageOf": "Average of {{max}}",
+      "toMark": "To mark",
+      "writtenToMark": "Written to mark",
+      "notTaken": "Not taken",
+      "answersToMark_one": "{{count}} written answer to mark",
+      "answersToMark_other": "{{count}} written answers to mark",
+      "fromStudents_one": "From {{count}} student",
+      "fromStudents_other": "From {{count}} students",
+      "scores": "Scores",
+      "noStudents": "No students in this batch yet.",
+      "partScore": "{{marks}} + ? / {{max}}",
+      "quiz": "Quiz",
+      "editTitle": "Edit quiz",
+      "editSub": "Questions lock once anyone submits",
+      "deleteTitle": "Delete quiz",
+      "deleteSub": "Scores go too"
     }
   },
   "myExams": {
@@ -2110,6 +2267,17 @@
       "pass": "Pass marks: a whole number, not more than the maximum.",
       "subjectDate": "The subject date must fall within the exam.",
       "marks": "0 to {{max}}, in halves"
+    },
+    "teacher": {
+      "sub": "Enter marks for the subjects you teach",
+      "yourSubjects": "Your subjects",
+      "noSubjects": "None of this exam's subjects are yours.",
+      "outOf": "Out of {{max}}",
+      "sheetSub": "{{batch}} · out of {{max}}",
+      "enteredOf": "{{filled}} of {{students}} entered",
+      "average": "Average",
+      "averageSoFar": "Average so far",
+      "enterFor": "{{batch}} · enter marks"
     }
   },
   "reportCards": {
@@ -2188,6 +2356,17 @@
     "whoSees": "Your teachers and the other students in {{batch}} can read your doubt and its answers.",
     "student": {
       "title": "Doubt"
+    },
+    "teacher": {
+      "notAnswered": "Not answered",
+      "show": "Show doubts",
+      "waiting": "Waiting",
+      "answered": "Answered",
+      "noneWaiting": "No doubts waiting for you.",
+      "noneAnswered": "No answered doubts yet.",
+      "waitingForYou_one": "{{count}} waiting for you",
+      "waitingForYou_other": "{{count}} waiting for you",
+      "waitingTitle": "Doubts waiting"
     }
   },
   "enquiries": {
@@ -4740,5 +4919,30 @@
     "exportHint": "The office prepares it for your parent",
     "withdrawHint": "Closes the account",
     "deleteHint": "30 days to change your mind"
+  },
+  "teacherWork": {
+    "noMatch": "Nothing matches",
+    "forClass": "For which class?",
+    "noClasses": "You have no classes to post in yet.",
+    "assignments": {
+      "count_one": "{{count}} assignment",
+      "count_other": "{{count}} assignments",
+      "search": "Search assignments",
+      "none": "No assignments yet",
+      "noneHint": "Try another word, or add a new assignment.",
+      "add": "Add assignment",
+      "pick": "Pick an assignment to open it",
+      "pickHint": "Or add a new one. Every assignment can be opened, changed and deleted."
+    },
+    "quizzes": {
+      "count_one": "{{count}} quiz",
+      "count_other": "{{count}} quizzes",
+      "search": "Search quizzes",
+      "none": "No quizzes yet",
+      "noneHint": "Try another word, or add a new quiz.",
+      "add": "Add quiz",
+      "pick": "Pick a quiz to open it",
+      "pickHint": "Or add a new one. Every quiz can be opened, changed and deleted."
+    }
   }
 }
