@@ -141,3 +141,271 @@ review sessions).
 - Base: two older fees tests reported failing after midnight IST (UTC
   date compared with the Indian date). Jest passes in UTC and
   Asia/Kolkata at 00:12 IST, so likely pgTAP. Sent to the lead.
+
+### 2026-12-24 23:30 UTC: M1 website ready-to-merge review (76844f4), shared tokens
+
+- Lead's `af1c264` closes the baseline docs points (SaaS notes on the old
+  rule files, `agent-guide.md`, S02-S04 specs, tracker).
+- M1: `npm run check` passes (83 suites / 455 tests, web export). Not
+  signed off. Blockers: (1) migrations `20261224100100/100200` to
+  `20261224140100/140200`, tests 59/60 to 70/71; (2) plan codes
+  starter/growth in `src/features/site/plans.ts` and the onboarding SQL,
+  while M2 replaces `centres_plan_check` with `plans` (solo, institute,
+  pro, enterprise): switch to M2's codes, then read `public_plans()`
+  once M2 is merged; (3) about 126 arbitrary values (`text-[14px]` and
+  similar) against code-standards Styling; (4) token names (below).
+  Email code in place of SMS and the template download waiting for
+  storage keys are documented decisions: OK.
+- Shared tokens: M1, M2, M3 and M4 each added the canvas "ink" colour
+  and button under different names; `inverse` is a dark background in M1
+  and light text in M2 and M4; `Button.tsx`, `Text.tsx`, `Icon.tsx` and
+  `tailwind.config.js` conflict. One naming set written to
+  `.task-notes/shared/contracts-ui-tokens.md` (bg `ink`, text `on-ink` /
+  `on-ink-muted`, tones `onInk` / `onInkMuted`, Button `ink`,
+  `inkOutline`, `destructive`, size `sm`, type `label` 14/18 and
+  `body-tight` 15/20). Lead asked to add it to the base; modules asked to
+  rename. M2 also has about 66 arbitrary values; M3 has 5 inline font sizes.
+- M2, M3, M5: no pushes since 18:45 UTC; version and support-layer fixes
+  not applied yet.
+
+### 2026-12-24 23:40 UTC: M4 signed off; M1 and M3 re-checks
+
+- **M4 chat: SIGNED OFF at 7d4069a** (sent to the lead). Since bf347ef:
+  staff Chat reports list and detail (`/staff/chat-reports`, Centre head
+  all, office staff their branches, `chat_can_review`, notification
+  `screen` opens it, Mark handled / Reopen); shared `on-ink` /
+  `on-ink-muted` text tokens and `onInk` / `onInkMuted` tones as in the
+  token contract. `npm run check` at f9c8777: 81 suites / 435 tests,
+  web export; 7d4069a: typecheck, lint, format, chat tests.
+- **M3 parent 2df6829:** migration `20261224160100_parent_role.sql`,
+  test `80_parent_role`; `chat_parent_children` reads `parent_links`
+  (definer, revoked from clients, same as M4's grants). Open: hashed
+  PIN, M3 spec and docs, 5 inline font sizes.
+- **M1 website 44f7f51:** versions `1401xx`, tests 70/71, pricing reads
+  `public_plans()` with a fallback, base merged. Still open: plan keys
+  starter/growth do not match M2's codes (`find(p => p.code ===
+  plan.key)` would miss two plans); 126 arbitrary values; token names
+  (`inverse`, `on-inverse`, `inverseOutline`).
+- Base fees date tests fixed by the lead (189e721).
+
+### 2026-12-24 23:45 UTC: M2 and M5 fix pushes; M1 plan codes corrected
+
+- **M1:** my plan-code point was wrong: M2's `plans` uses starter, growth,
+  pro, enterprise (names Solo, Institute, ...); only M2's contract note
+  said solo/institute. Withdrawn; M2 asked to correct its note. M1 open:
+  126 arbitrary values, token names.
+- **M2 59edcf7:** migrations `20261224120100/120200/120300`; live keys
+  refused without `RAZORPAY_ALLOW_LIVE`; closed centres due for deletion
+  logged. Open: token names, about 66 arbitrary values.
+- **M5 9993dc1:** own support tables and functions removed; screens on
+  M2's functions; `close_centre` sets `delete_after` and ends M2's grants
+  and sessions; migrations `1301xx`, tests 65-67. Blocker: it merged M2
+  before M2's rename, so it still carries M2's migrations as
+  `20261224100100/100200/100300`: billing tables would be created twice.
+  Asked to merge M2 again and drop the old files. Open: token names,
+  phone Delete, choose centre / solo switch, M5 spec, docs, code map.
+
+### 2026-12-24 23:55 UTC: M1 website signed off
+
+- **M1: SIGNED OFF at 0c2f098** (sent to the lead). Shared token names
+  (bg `ink`, `on-ink` / `on-ink-muted`, `onInk` / `onInkMuted`, Button
+  `ink` / `inkOutline`, size `sm`, `label`, `body-tight`); arbitrary
+  values replaced by named module tokens (gaps 18/22 rounded to 20/24,
+  radius 10 to 12); pricing reads `public_plans()` by code. `npm run
+  check`: 83 suites / 456 tests, web export. Follow-up (not blocking):
+  inline style on the sign-up code boxes in `SignupSteps.tsx`.
+- Test merge of base + M4 + M1: conflicts only in `context/code-map/*`,
+  `database.types.ts` (regenerate), `locales/en.json`, `src/lib/errors.ts`
+  (union) and `tailwind.config.js` (comments only on shared tokens).
+
+### 2026-12-25 00:00 UTC: M2 console screens (dcf680c)
+
+- Console screens (overview, institutes and detail, revenue, plans,
+  coupons with Edit in place, tickets, support sign-in through the
+  Centre head's grant, team) match their W-P-* boards by name; centre
+  users are refused writes on plans, platform_settings and coupons (pgTAP 61).
+- Blocking merge: tone/colour `inverse` still used (chat and M1, both
+  signed off, use `on-ink` / `onInk`); 131 arbitrary values. Contract
+  note's plan codes to be corrected (starter/growth).
+
+- M1 sign-off moved to 3e91afb (otp size/tracking and border 1.5 tokens; no inline sizes left).
+
+### 2026-12-25 00:15 UTC: M3 parent signed off
+
+- **M3: SIGNED OFF at 6eeb592** (sent to the lead). Migration
+  `20261224160100_parent_role.sql`, test `80_parent_role` (other family,
+  other centre refused); `chat_parent_children` from `parent_links`; PIN
+  as a salted, stretched SHA-256 on the device, 5 tries then sign-out;
+  spec `M3-parent.md`; docs and code map updated; shared token names.
+  `npm run check`: 84 suites / 442 tests, web export.
+- Follow-ups (not blocking): 5 inline font sizes; `/parent/chats` is a
+  placeholder until M4 is merged, then render M4's `ChatHome`.
+- M1, M3 and M4 reference no M2 or M5 objects in SQL except M4's guarded
+  `centre_policy()` and the base's `has_perm`, so the lead may merge
+  them (M1, M4, M3) before M2 and M5.
+
+- M3 sign-off moved to 46ea361 (inline sizes replaced by stat-sm, label, badge tokens).
+
+### 2026-12-25 04:30 UTC: M2 billing signed off; design kit token clash
+
+- **M2: SIGNED OFF at 5da7b59.** Shared token set copied from M1 (no
+  `inverse`), arbitrary values replaced by named tokens with canvas
+  comments, contract note corrected (trial, starter, growth, pro,
+  enterprise). `npm run check`: 81 suites / 447 tests, web export. Open
+  by design: closed centres past `delete_after` are logged
+  (`delete_due`), not purged; a purge is a later unit with its own review.
+- **Lead's `feat/saas-design-kit` (eb1582d):** defines textColor
+  `inverse`, tone `inverse` and Button ink label `inverse`, against the
+  shared names all four signed-off modules use (`on-ink`, `onInk`).
+  Asked the lead to rename before merging; also check `danger` (now
+  `bg-error-soft`) beside M2's `destructive`.
+- Signed off and ready: M1 3e91afb, M4 7d4069a, M3 46ea361, M2 5da7b59.
+  Not ready: M5 (still carries M2's old 1001xx migrations).
+
+### 2026-12-25 04:45 UTC: M5 policies signed off; all modules signed off
+
+- **M5: SIGNED OFF at e3d1675.** Contains M2 at 5da7b59 (old `1001xx`
+  copies removed); own migrations `20261224130100`-`130500`, pgTAP 65-68.
+  Shared UI files identical to M2's. Support screens on M2's functions;
+  `close_centre` (Centre head, typed centre code) sets `delete_after`
+  and ends M2's grants and sessions; `set_centre_policies` and
+  `set_staff_levels` Centre head only, never one's own permissions,
+  levels for office staff only; finishing jobs service-role only. Solo
+  tutor ("I teach too", Teacher view switch) and choose centre added.
+  Spec `M5-policies-permissions.md`. `npm run check`: 82 suites / 452
+  tests, web export.
+- Signed-off heads: M1 3e91afb, M2 5da7b59, M3 46ea361, M4 7d4069a,
+  M5 e3d1675. Next: lead renames `inverse` in `feat/saas-design-kit`,
+  merges, then a review pass over the merged `feat/saas-build`.
+- Not checked by anyone: the screens by eye on a device or browser (no
+  browser in the module or review sessions).
+
+### 2026-12-25 10:40 UTC: full review of merged feat/saas-build (37baa72)
+
+Owner asked for everything to be checked.
+
+- Checks: `npm run check` 96 suites / 540 tests, web export; local
+  `supabase db reset` + pgTAP 68 files / 1,561 tests PASS.
+- Merges: all five signed-off heads are ancestors of the base; no module
+  file missing; no migration, pgTAP or Edge Function file changed after
+  sign-off. Parent Chat tab renders M4's `ChatHome`.
+- Data separation (local DB): all 95 tables with `centre_id` have RLS and
+  the restrictive `centre_isolation` policy; the 7 platform tables
+  (`centres`, `platform_staff`, `plans`, `platform_settings`, `coupons`,
+  `site_leads`, `policy_versions`) have RLS.
+- Commits: curvaxure only, no Claude lines.
+
+Sent to the lead:
+1. Docs stale: `saas-plan.md` Units lists M3/M4 twice and "waiting to be
+   merged"; tracker status still pre-merge.
+2. 27 arbitrary values, mostly in S03 sign-in screens (`SignInScreen`,
+   `BrandHero`, `FindCentreForm`, `TextField`) and three old quiz/exam lines.
+3. Tenancy guard gap: the definer-owner check in `57_tenancy` covers only
+   `public`; 12 M2 definer functions in `internal` are owned by postgres
+   and not in `internal.cross_centre_functions`. No leak found (no usage
+   on `internal` for clients; the public callers that take a centre id
+   call `platform_check` first). Asked: list them, extend the check to
+   `internal`, add a schema-wide assert for RLS + `centre_isolation`.
+4. Screen checks at 360/768/1280, light/dark, on a device: open in every
+   module spec; no session has a browser (headless download blocked here).
+5. Owner hand-over items: Razorpay keys (and later live), prices, R2
+   keys, SMS provider, EAS/push keys, Supabase confirm prompts for the
+   remaining hosted loads (batch10 applied; modules not yet). Closed-centre
+   wipe is logged only (later unit).
+
+### 2026-12-25 14:40 UTC: lead's fixes; design pass part 2 edges
+
+- Lead e9603b0: fix 1 (docs show the merged state) and fix 3 (internal
+  definer helpers listed with reasons; `57_tenancy` checks `internal` and
+  every `centre_id` table's RLS + `centre_isolation`) done. Local reset +
+  pgTAP: 68 files / 1,563 tests PASS. Fix 2 (27 arbitrary values in the
+  sign-in screens, TextField, quizzes, exams) still open.
+- Design pass part 2: four role agents (student, teacher, office, Centre
+  head) on `feat/saas-design-<role>`; ownership table in
+  `.task-notes/shared/design-pass-edges.md`.
+- `feat/saas-design-office2` (fb86527, the lead's earlier design-pass
+  run) overlaps the office and head agents: SA-People, SA-Admins,
+  SA-AddAdmin, SA-YearNew, transfers, consent and nine office screens.
+  Checked: `npm run check` 96 suites / 540 tests; no arbitrary values; the
+  only shared-kit edit is a tailwind `accent3` text colour; in-screen
+  manage pattern. Signed off for merge. Office agent to merge it into
+  `feat/saas-design-office`; head agent to branch off it and fix only gaps.
+  Merge order: office2, office, head; student and teacher independent.
+- Early look at `feat/saas-design-student` (3e6ce40), `-teacher`
+  (332f09e), `-office` (1994a9d): no shared-kit edits except office's one
+  `compare` width token; no arbitrary values; specs `M6-student.md`,
+  `M6-teacher.md`, `M6-office-people.md`; commits clean.
+
+- Office c59e977 (office2 merged in): `npm run check` green on my side (96 suites / 542 tests, web export). Centre head pages from office2 left to the head agent.
+
+- Head 8cf3896 (on office2): typecheck, lint, Jest 96/540, web export pass; prettier fails on AdminsScreen.tsx and BranchesScreen.tsx (sent). No shared-kit edits, no arbitrary values. W-SA-Dashboard "All branches" variant routed to the office agent (owns DashboardScreen).
+- Student d8a1bd5 (base e9603b0 merged): checks green per agent (99 suites / 550 tests), no shared-kit edits, no arbitrary values, spec `M6-design-student.md`. Ready to merge.
+- Test merge of all four design branches in order student, teacher,
+  office, head: student clean; teacher conflicts with student in
+  `QuizScreen.tsx`; office conflicts with student in `SubjectArt.tsx` and
+  with teacher in `AnnouncementsScreens.tsx`, `Composer.tsx`,
+  `LectureChanges.tsx`; head clean after office. Teacher to merge student
+  and resolve, then office to merge teacher and resolve.
+- Shell items for the lead: per-screen header hook (sub-pages, no tab
+  bar), side nav Exams and Doubts for students, teacher Doubts tab.
+
+- Head 94c4010 + my formatting commit beba7a8 (owner of branch asked; prettier class order only): `npm run check` green, 97 suites / 542 tests incl. new admins.test.tsx. Ready after office merges.
+
+- Office 80b7ee3 (Fee plans chip, Recently deleted, enquiry details): typecheck and lint pass; prettier fails on 6 files; deleted.test.tsx 2 failing ("render has not been called"); attendance.test.tsx flaky once in full run, passes alone. Sent.
+
+### 2026-12-25 14:45 UTC: no double work (owner request)
+
+- Owner: "make sure no one is trying to redo and waste credits". Board claims in each design branch's own commits (office2 history excluded): no board matched twice. Office/head shared files come only from office2, which both now build on. Remaining double edits are shared files handled by merge order. Rule sent to all agents and the lead: grep `git log --all` for a board before starting it (`.task-notes/shared/design-pass-edges.md`); reviewer runs checks so agents don't reinstall packages.
+
+### 2026-12-25 14:50 UTC: student and teacher merged
+
+- Lead merged student (to 3e6ce40) and teacher (332f09e), added the teacher Doubts tab (12322a9). `npm run check` on 12322a9: 100 suites / 559 tests, web export. Student's later commits (to d8a1bd5) still to merge; student asked to merge the base. Office 77c2ccc green (agent run); told to merge the base and resolve SubjectArt, announcements, lecture changes. Head beba7a8 green, after office.
+
+- **Student: SIGNED OFF at 17baee6** (base 12322a9 merged): 101 suites / 560 tests, web export; no shared-kit edits, no arbitrary values. Flaky under full-suite load: AttendanceSheetScreen in attendance.test.tsx (passes alone); sent to the lead.
+
+- **Office: SIGNED OFF at fd2bd6b** (office2 + base 12322a9 merged; teacher views in announcements unchanged, Composer keeps teacher batch chips, LectureChanges keeps both branches): 101 suites / 566 tests, web export. Head to merge the base after office lands.
+
+- Teacher 73b92e5 (New assignment and New quiz editors): green alone (99 suites / 552 tests); behind the base (12322a9 already has its nav ask except Grading). Asked to merge the base, then sign-off.
+
+### 2026-12-25 15:25 UTC: all four design branches signed off
+
+- Lead merged student (17baee6 content) and office (fd2bd6b) into the
+  base (d9f5066), added `useShellHeader` (1887d39), student side nav
+  Exams/Doubts (bf45202), and chapters + restore (38d3ec1: `chapters` via
+  `tenant_table`, `adopt_definer_functions`, pgTAP 85). Local reset +
+  pgTAP on d9f5066: 69 files / 1,575 tests PASS.
+- **Teacher: SIGNED OFF at 34ab53f** (103 suites / 565 tests); on d9f5066
+  conflicts only in generated code map, tracker, en.json. Open ask:
+  Grading side-nav item.
+- **Head: SIGNED OFF at beba7a8**; merged onto d9f5066 only the tracker
+  conflicts; merged result 104 suites / 571 tests, web export.
+
+- Teacher sign-off moved to 7843f39 (d9f5066 merged in): 105 suites / 573 tests, web export.
+
+### 2026-12-25 15:50 UTC: hourly pass 1
+
+- All four design branches merged into the base (teacher 7843f39, head
+  beba7a8). Base 4162d9a: `npm run check` 106 suites / 575 tests, web export.
+- Hosted database: batch11 (billing and console) and batch12 (billing
+  backend and policies) applied since the last pass. Security advisor on
+  the hosted project, no errors; warnings: `internal.default_features`
+  without a fixed search_path; `pg_net` in the public schema;
+  `internal.cross_centre_functions.fn` uses `regprocedure` (blocks
+  pg_upgrade); 3 anon and 253 authenticated definer RPCs (by design:
+  look-ups and the RPC model).
+- Double work: `feat/saas-design-office2` got a WIP commit 192e436 at
+  14:34 (deleted records page, "not yet checked") that repeats the office
+  agent's Recently deleted page, already merged. Not merged anywhere;
+  office2 should be treated as closed.
+
+### 2026-12-25 16:50 UTC: hourly pass 2
+
+- No new commits on any branch since 4162d9a; no hosted groups since
+  batch12. The main build stopped at 15:25 waiting for the owner: the 4th
+  and 5th hosted groups (website/onboarding, chat, parent, centre head
+  teaching, tenancy guard) and the chapters step need Supabase's confirm
+  prompts answered.
+- Correction to pass 1: fix 2 is done. The base has no arbitrary style
+  values left in `src/` or `app/`.
+- Still for the main build when it resumes: the three hosted advisor
+  warnings and closing `feat/saas-design-office2` (stale WIP duplicate).
