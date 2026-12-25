@@ -129,10 +129,12 @@ test('an Admin approves a waiting post, and rejecting needs a reason', async () 
     }),
   ]);
   await wrap(<StaffAnnouncementsScreen />);
-  expect(await screen.findByText('To 9 State Evening · Students')).toBeTruthy();
+  expect(await screen.findByText('9 State Evening · Students · Waiting for approval')).toBeTruthy();
   expect(mockList).toHaveBeenCalledWith('pending', 'br1');
 
-  await fireEvent.press(screen.getByText('Reject'));
+  // The post opens in place, with the approval buttons in its details.
+  await fireEvent.press(screen.getByText('9 State Evening · Students · Waiting for approval'));
+  await fireEvent.press(await screen.findByText('Reject'));
   await fireEvent.press(screen.getByText('Reject post'));
   expect(await screen.findByText('Write a reason of 3 to 300 characters.')).toBeTruthy();
   expect(mockDecide).not.toHaveBeenCalled();
@@ -159,7 +161,7 @@ test('an Admin approves a waiting post, and rejecting needs a reason', async () 
 test('an Admin sends a post to the whole branch now', async () => {
   mockList.mockResolvedValue([]);
   await wrap(<StaffAnnouncementsScreen />);
-  await fireEvent.press(await screen.findByText('New announcement'));
+  await fireEvent.press(await screen.findByRole('button', { name: 'Add announcement' }));
   expect(await screen.findByText('Reaches 42 people now')).toBeTruthy();
   await fireEvent.changeText(screen.getByLabelText('Title'), 'Parents meeting');
   await fireEvent.changeText(screen.getByLabelText('Message'), 'Saturday at 10 am.');

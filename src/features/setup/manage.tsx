@@ -57,6 +57,8 @@ export interface ManageDetail {
   extra?: ReactNode;
   /** Why the item cannot be deleted (canvas lock card). */
   lock?: string;
+  /** false hides Edit for this item (a sent announcement). */
+  editable?: boolean;
 }
 
 export interface ManageDanger {
@@ -265,15 +267,17 @@ export function ManagePage({
             {current.extra}
             {current.lock ? <LockNote text={current.lock} /> : null}
           </ScrollView>
-          {canEdit ? (
+          {canEdit && (current.editable !== false || (act && !current.lock)) ? (
             <StickyBar>
-              <Button
-                label={t('setup.manage.edit')}
-                icon={Pencil}
-                variant="outline"
-                className="flex-1"
-                onPress={() => edit(view.key)}
-              />
+              {current.editable !== false ? (
+                <Button
+                  label={t('setup.manage.edit')}
+                  icon={Pencil}
+                  variant="outline"
+                  className="flex-1"
+                  onPress={() => edit(view.key)}
+                />
+              ) : null}
               {act && !current.lock ? (
                 <Button
                   label={act.label}
@@ -400,7 +404,7 @@ export function ManagePage({
                             label={t('setup.manage.viewItem', { name: row.title })}
                             onPress={() => open(row.key)}
                           />
-                          {canEdit ? (
+                          {canEdit && detail(row.key)?.editable !== false ? (
                             <RowAction
                               icon={Pencil}
                               label={t('setup.manage.editItem', { name: row.title })}
@@ -510,15 +514,17 @@ function WideDetail({
         <View className="gap-2 border-t border-default pt-3">{detail.extra}</View>
       ) : null}
       {detail.lock ? <LockNote text={detail.lock} /> : null}
-      {canEdit ? (
+      {canEdit && (detail.editable !== false || dangerLabel) ? (
         <View className="flex-row gap-2">
-          <Button
-            label={t('setup.manage.edit')}
-            icon={Pencil}
-            variant="outline"
-            className="flex-1"
-            onPress={onEdit}
-          />
+          {detail.editable !== false ? (
+            <Button
+              label={t('setup.manage.edit')}
+              icon={Pencil}
+              variant="outline"
+              className="flex-1"
+              onPress={onEdit}
+            />
+          ) : null}
           {dangerLabel ? (
             <Button
               label={dangerLabel}

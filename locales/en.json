@@ -1608,7 +1608,7 @@
     },
     "class": "Class",
     "batch": "Batch",
-    "whoLabel": "Who reads it",
+    "whoLabel": "Who gets it",
     "reach_one": "Reaches {{count}} person now",
     "reach_other": "Reaches {{count}} people now",
     "teacherHint": "Students of the batch see it once an Admin approves it.",
@@ -1665,7 +1665,19 @@
       "published": "Sent",
       "rejected": "Not approved"
     },
-    "anyStatus": "Any status"
+    "anyStatus": "Any status",
+    "add": "Add announcement",
+    "search": "Search announcements",
+    "count_one": "{{count}} announcement",
+    "count_other": "{{count}} announcements",
+    "pickTitle": "Pick an announcement to see it here",
+    "pickBody": "Or add a new one. Every announcement can be viewed, edited and deleted.",
+    "noMatch": "Try another word, or add a new announcement.",
+    "sendTo": "Send to",
+    "writtenBy": "Written by",
+    "deleteBody": "It has not gone out yet, so nobody has seen it.",
+    "deletePublishedBody": "It leaves everyone’s feed. Notifications already sent stay.",
+    "pushNote": "Goes as a push notification and in Updates."
   },
   "dashboard": {
     "title": "Dashboard",
