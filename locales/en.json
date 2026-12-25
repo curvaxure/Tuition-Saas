@@ -75,7 +75,8 @@
     "policies": "Centre policies",
     "supportAccess": "Support access",
     "contactSupport": "Contact support",
-    "closeCentre": "Close centre"
+    "closeCentre": "Close centre",
+    "deleted": "Recently deleted"
   },
   "shell": {
     "back": "Back",
@@ -4980,5 +4981,32 @@
     "noSubjects": "No subjects yet",
     "officeWork": "Office",
     "none": "Nobody here yet."
+  },
+  "deleted": {
+    "note": "After 30 days, a person's name, phone and email are removed. Fee and marks records stay, without the name.",
+    "empty": "Nothing was deleted in the last 30 days.",
+    "restore": "Restore",
+    "restoreItem": "Restore {{name}}",
+    "restored": "Restored",
+    "restoredToast": "{{name}} restored.",
+    "failed": "Could not restore it. Try again.",
+    "deletedOn": "deleted {{date}}",
+    "madeInactive": "made inactive",
+    "daysLeft_one": "{{count}} day left to restore",
+    "daysLeft_other": "{{count}} days left to restore",
+    "kinds": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "admin": "Office staff",
+      "room": "Room"
+    },
+    "columns": {
+      "item": "Item",
+      "kind": "Kind",
+      "where": "Where",
+      "when": "Deleted",
+      "left": "Days left",
+      "action": "Restore"
+    }
   }
 }
