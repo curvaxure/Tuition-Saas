@@ -16,9 +16,13 @@ unit list. Status 2026-12-25:
 - In progress: design pass part 2 (student, teacher, office and Centre
   head screens, specs `M6-*.md`), replacing the remaining arbitrary
   style values in the sign-in screens.
-- Design pass part 2, office people, attendance, timetable, leave and
-  fees screens: done on `feat/saas-design-office`, waiting to merge
-  (spec `M6-office-people.md`).
+- Design pass part 2, office staff screens (`feat/saas-design-office`,
+  spec `M6-design-office.md`): people, attendance, timetable, leave,
+  fees, exams, announcements, content, reports, teacher pay, promotion,
+  enquiries (with the details page), problems, audit, setup (with fee
+  plans) and the new Recently deleted page. Open: chapters (no data yet),
+  the Recently deleted nav item (lead), restoring enquiries and notes
+  (backend). Checks not run yet on this branch.
 - Hosted database `wyjnxxubeamuoybmcgmf`: see "Hosted database" in
   saas-plan.md. Groups `batch11` to `batch14` (billing, policies,
   onboarding, chat, parent) wait for the owner to answer Supabase's
