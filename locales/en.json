@@ -1506,6 +1506,15 @@
       "noneHint": "Turn-ins stop at the due time.",
       "closesNote": "Closes {{when}}",
       "noneNote": "No late turn-ins"
+    },
+    "student": {
+      "instructions": "Instructions",
+      "upload": "Upload your answer",
+      "sources": "Camera, gallery or a file",
+      "files_one": "{{count}} file",
+      "files_other": "{{count}} files",
+      "notGraded": "Not graded yet",
+      "gradeLater": "{{name}} will grade this after the due date."
     }
   },
   "announcements": {
