@@ -1021,6 +1021,18 @@
       "finishedToday": "Finished today",
       "present": "Present",
       "lectures": "Lectures"
+    },
+    "students": "Students",
+    "short": {
+      "present": "{{count}} P",
+      "absent": "{{count}} A",
+      "late": "{{count}} Late",
+      "leave": "{{count}} leave"
+    },
+    "mark": {
+      "present": "P",
+      "absent": "A",
+      "late": "Late"
     }
   },
   "myAttendance": {
