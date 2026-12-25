@@ -1,6 +1,15 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Redirect } from 'expo-router';
-import { ArrowLeft, Building2, Calculator, Lock, LockOpen, Wallet } from 'lucide-react-native';
+import {
+  ArrowLeft,
+  Building2,
+  Calculator,
+  CalendarCheck,
+  Gift,
+  Lock,
+  LockOpen,
+  Wallet,
+} from 'lucide-react-native';
 import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -15,7 +24,6 @@ import {
   Button,
   Card,
   EmptyState,
-  Heading,
   ListItem,
   ProgressBar,
   Select,
@@ -374,26 +382,48 @@ function LineDetail({ line, isOpen }: { line: PayLine; isOpen: boolean }) {
   const balance = line.totalPaise - line.paidPaise;
 
   return (
-    <View className="gap-4">
-      <Card className="gap-3">
-        <Heading variant="heading">{line.fullName}</Heading>
-        <Text tone="secondary">{payBasis(t, line, line.basePaise)}</Text>
-        <View className="flex-row items-center justify-between gap-4">
-          <Text tone="secondary">{t('teacherPay.worked')}</Text>
-          <Text>{formatRupees(line.basePaise)}</Text>
-        </View>
+    <View className="gap-3">
+      {/* Canvas A-PayoutDetail: "To pay" on a yellow tint, then how it was worked out. */}
+      <Card tone="accentSoft" className="gap-0.5">
+        <Text variant="caption" tone="muted">
+          {`${line.fullName} · ${t('teacherPay.toPay')}`}
+        </Text>
+        <Text numeric className="font-bold text-price">
+          {formatRupees(line.totalPaise)}
+        </Text>
+        <Text variant="caption" tone="muted">
+          {t('teacherPay.workedOutFrom')}
+        </Text>
+      </Card>
+      <Card padded={false}>
+        <ListItem
+          icon={CalendarCheck}
+          iconTone="g"
+          title={t('teacherPay.worked')}
+          subtitle={payBasis(t, line, line.basePaise)}
+          subtitleLines={2}
+          right={
+            <Text variant="bodyStrong" numeric>
+              {formatRupees(line.basePaise)}
+            </Text>
+          }
+        />
         {line.adjustmentPaise !== 0 ? (
-          <View className="flex-row items-center justify-between gap-4">
-            <Text tone="secondary" className="min-w-0 flex-1">
-              {t(line.adjustmentPaise > 0 ? 'teacherPay.bonusNote' : 'teacherPay.deductionNote', {
-                note: line.adjustmentNote ?? '',
-              })}
-            </Text>
-            <Text>
-              {`${line.adjustmentPaise > 0 ? '+' : '−'}${formatRupees(Math.abs(line.adjustmentPaise))}`}
-            </Text>
-          </View>
+          <ListItem
+            icon={line.adjustmentPaise > 0 ? Gift : Wallet}
+            iconTone="a"
+            title={t(line.adjustmentPaise > 0 ? 'teacherPay.bonus' : 'teacherPay.deduction')}
+            subtitle={line.adjustmentNote ?? undefined}
+            divider
+            right={
+              <Text variant="bodyStrong" numeric>
+                {`${line.adjustmentPaise > 0 ? '+' : '−'}${formatRupees(Math.abs(line.adjustmentPaise))}`}
+              </Text>
+            }
+          />
         ) : null}
+      </Card>
+      <Card>
         <PayTotals totalPaise={line.totalPaise} paidPaise={line.paidPaise} />
         {line.unmarked > 0 ? (
           <Text variant="small" tone="secondary">

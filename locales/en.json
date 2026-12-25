@@ -1935,7 +1935,11 @@
     "myNone": "No pay worked out yet. It appears here once the admin works out a month.",
     "notFinal": "not final yet",
     "notFinalHint": "The admin is still working out this month; the amount can change.",
-    "pay": "Pay"
+    "pay": "Pay",
+    "toPay": "To pay",
+    "workedOutFrom": "Worked out from lectures actually taken",
+    "bonus": "Bonus",
+    "deduction": "Deduction"
   },
   "quizzes": {
     "add": "New quiz",
