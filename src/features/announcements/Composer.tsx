@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { FileText, Users, X } from 'lucide-react-native';
+import { FileText, Send, Users, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -195,7 +195,7 @@ export function AnnouncementComposer({
 
   return (
     <Card className="w-full max-w-reading gap-4">
-      <Text variant="bodyStrong">
+      <Text variant={admin ? 'bodyStrong' : 'heading'}>
         {reviewing
           ? t('announcements.reviewTitle', { name: item.authorName })
           : item
@@ -256,20 +256,29 @@ export function AnnouncementComposer({
             onChange={setRole}
           />
         </View>
-      ) : (
-        <Select
-          variant="field"
-          label={t('announcements.batch')}
-          value={batchId}
-          onChange={(value) => {
-            setBatchId(value);
-            setAudienceError(false);
-          }}
-          options={teacherBatches.map((entry) => ({ value: entry.id, label: entry.name }))}
-          placeholder={t('setup.batches.choose')}
-          error={audienceError ? t('announcements.errors.audience') : undefined}
-        />
-      )}
+      ) : teacherBatches.length !== 1 ? (
+        // Canvas T-Announcements / W-T-Announce: the teacher's batches as
+        // filter chips under "To".
+        <View className="gap-1.5">
+          <Text variant="label" tone="secondary">
+            {t('announcements.to_short')}
+          </Text>
+          <ChoiceChips
+            label={t('announcements.batch')}
+            options={teacherBatches.map((entry) => ({ value: entry.id, label: entry.name }))}
+            value={batchId}
+            onChange={(value) => {
+              setBatchId(value);
+              setAudienceError(false);
+            }}
+          />
+          {audienceError ? (
+            <Text variant="small" tone="error" accessibilityRole="alert">
+              {t('announcements.errors.audience')}
+            </Text>
+          ) : null}
+        </View>
+      ) : null}
       {admin && audienceError ? (
         <Text variant="small" tone="error" accessibilityRole="alert">
           {t('announcements.errors.audience')}
@@ -375,6 +384,7 @@ export function AnnouncementComposer({
       <View className="flex-row flex-wrap gap-2">
         <Button
           label={primaryLabel}
+          icon={admin ? undefined : Send}
           loading={save.isPending && save.variables?.action === primary}
           disabled={save.isPending}
           onPress={() => run(primary)}

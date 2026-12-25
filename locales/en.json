@@ -1569,6 +1569,14 @@
     "title_student": "Updates",
     "new": "New announcement",
     "write": "Write a post",
+    "to_short": "To",
+    "teacher": {
+      "sent": "Sent",
+      "yourPosts": "Your posts",
+      "fromCentre": "From your centre",
+      "approvalNote": "Office staff approve a post before students see it",
+      "officeSaid": "Office: “{{reason}}”"
+    },
     "show": "Show",
     "tabs": {
       "posts": "Posts",
