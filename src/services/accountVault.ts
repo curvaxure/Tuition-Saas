@@ -16,6 +16,19 @@ export interface SavedAccount {
   fullName: string;
   accessToken: string;
   refreshToken: string;
+  /** Staff and teachers (SaaS M5): the centre this login belongs to. */
+  centre?: SavedCentre;
+  /** The account's role, so the centre list can leave students out. */
+  role?: string;
+}
+
+/** The centre summary saved with a staff login (same shape as the centre store). */
+export interface SavedCentre {
+  code: string;
+  name: string;
+  brandPrimary: string | null;
+  brandAccent: string | null;
+  status: string;
 }
 
 function isSavedAccount(value: unknown): value is SavedAccount {

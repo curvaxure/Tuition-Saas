@@ -4244,6 +4244,9 @@ isOneToOne: false
               "files": Json,"graded_at": string,"late": boolean,"marks": number,"note": string,"reply": string,"submission_id": string,"submitted_at": string
             }[]
                            },
+"my_teaching":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "next_admission_no":
 { Args: { "p_branch": string,"p_year": string }; Returns: string
                            },
@@ -4720,6 +4723,9 @@ isOneToOne: false
                            },
 "set_my_avatar":
 { Args: { "p_file": string }; Returns: undefined
+                           },
+"set_my_teaching":
+{ Args: { "p_subjects": (string)[] }; Returns: Json
                            },
 "set_org_logo":
 { Args: { "p_file": string }; Returns: undefined

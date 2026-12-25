@@ -13,6 +13,7 @@ export const policyKeys = {
   support: () => [...policyKeys.all, 'support'] as const,
   tickets: () => [...policyKeys.all, 'tickets'] as const,
   centreCode: () => [...policyKeys.all, 'centreCode'] as const,
+  teaching: () => [...policyKeys.all, 'teaching'] as const,
 };
 
 export function useCentrePolicies() {
@@ -132,4 +133,20 @@ export function useCloseCentre() {
 
 export function useDeleteMyAccount() {
   return useMutation({ mutationFn: api.deleteMyAccount });
+}
+
+export function useMyTeaching(enabled = true) {
+  return useQuery({ queryKey: policyKeys.teaching(), queryFn: api.getMyTeaching, enabled });
+}
+
+/** Saving teaching changes the Teacher view and every teacher picker. */
+export function useSetMyTeaching() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: api.setMyTeaching,
+    onSuccess: async (result) => {
+      client.setQueryData(policyKeys.teaching(), result);
+      await client.invalidateQueries({ queryKey: ['accounts'] });
+    },
+  });
 }

@@ -32,6 +32,18 @@ export interface MyProfile {
    * SuperAdmin, None for other roles. The server applies the same rules.
    */
   levels: StaffLevels;
+  /** A Centre head who also teaches (has subjects); they can open the Teacher view. */
+  teaches: boolean;
+}
+
+async function loadTeaches(): Promise<boolean> {
+  try {
+    const { data, error } = await supabase.rpc('my_teaching');
+    if (error || !data || typeof data !== 'object') return false;
+    return (data as { teaching?: unknown }).teaching === true;
+  } catch {
+    return false;
+  }
 }
 
 /** Levels from the server, or worked out from the old switches if that read fails. */
@@ -108,6 +120,7 @@ export async function getMyProfile(userId: string): Promise<MyProfile> {
         : role === 'admin'
           ? await loadLevels(permissions)
           : noLevels(),
+    teaches: role === 'super_admin' ? await loadTeaches() : false,
   };
 }
 

@@ -194,6 +194,8 @@ export interface TeacherAccount {
   branchIds: string[];
   /** Subjects in those branches. */
   subjects: TeacherSubject[];
+  /** SaaS M5: a Centre head who also teaches (picked in lessons, not edited on Teachers). */
+  isCentreHead: boolean;
 }
 
 /** Teachers who work in the branch, by name. Anonymised people are left out. */
@@ -201,9 +203,10 @@ export async function listTeachers(branchId: string): Promise<TeacherAccount[]> 
   const people = await supabase
     .from('profiles')
     .select(
-      'id, username, full_name, contact_email, contact_phone, date_of_birth, address, is_active, deleted_at, staff_branches!inner(branch_id)',
+      'id, role, username, full_name, contact_email, contact_phone, date_of_birth, address, is_active, deleted_at, staff_branches!inner(branch_id)',
     )
-    .eq('role', 'teacher')
+    // A Centre head only has branch rows once they add their own teaching subjects.
+    .in('role', ['teacher', 'super_admin'])
     .eq('staff_branches.branch_id', branchId)
     .is('anonymised_at', null)
     .order('full_name');
@@ -239,6 +242,7 @@ export async function listTeachers(branchId: string): Promise<TeacherAccount[]> 
     subjects: subjects.data
       .filter((s) => s.teacher_id === row.id)
       .map((s) => ({ id: s.subject_id, branchId: s.branch_id })),
+    isCentreHead: row.role === 'super_admin',
   }));
 }
 

@@ -42,7 +42,9 @@ export function AppShell({ section }: { section: RoleSection }) {
 
   if (!profile) return null;
 
-  const items = navItemsFor(profile.role, profile.permissions, keep);
+  // A Centre head who teaches opens the teacher section with teacher menus.
+  const navRole = section === 'teacher' ? 'teacher' : profile.role;
+  const items = navItemsFor(navRole, profile.permissions, keep);
   const allowed = [...items, PROFILE_ITEMS[section], ...(staff ? [MORE_ITEM] : [])];
   const active = activeItem(pathname, allowed);
   // A route this person may not open (switch off, SuperAdmin only): go home.
@@ -86,7 +88,7 @@ export function AppShell({ section }: { section: RoleSection }) {
               stops screens from scrolling on web; keep it to the space left. */}
           <TabSlot style={{ flex: 1, minHeight: 0 }} />
         </View>
-        {wide ? null : <BottomTabBar tabs={phoneTabsFor(profile.role, items)} active={active} />}
+        {wide ? null : <BottomTabBar tabs={phoneTabsFor(navRole, items)} active={active} />}
       </View>
     </Tabs>
   );

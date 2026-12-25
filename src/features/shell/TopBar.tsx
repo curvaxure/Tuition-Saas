@@ -1,5 +1,14 @@
 import { router, usePathname } from 'expo-router';
-import { ArrowLeft, Bell, LifeBuoy, LogOut, Settings, UserRound } from 'lucide-react-native';
+import {
+  ArrowLeft,
+  ArrowLeftRight,
+  Bell,
+  Building2,
+  LifeBuoy,
+  LogOut,
+  Settings,
+  UserRound,
+} from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -33,7 +42,12 @@ interface TopBarProps {
   insetTop?: boolean;
 }
 
-const STANDALONE_PAGES = ['/notifications', '/settings', '/report-problem'] as const;
+const STANDALONE_PAGES = [
+  '/notifications',
+  '/settings',
+  '/report-problem',
+  '/choose-centre',
+] as const;
 type StandalonePage = (typeof STANDALONE_PAGES)[number];
 
 function isStandalonePage(path: string): boolean {
@@ -91,6 +105,31 @@ export function TopBar({ title, onBack, right, insetTop = false }: TopBarProps) 
       onPress: () => openPage('/report-problem', { from: pathname }),
     },
   ];
+  // SaaS M5: a Centre head who also teaches moves between the two views,
+  // and staff who work at several centres open Choose centre.
+  const profile = state.status === 'signedIn' ? state.user.profile : null;
+  const inTeacherView = pathname === '/teacher' || pathname.startsWith('/teacher/');
+  const staffItems: MenuItem[] =
+    profile && profile.role !== 'student'
+      ? [
+          ...(profile.role === 'super_admin' && profile.teaches
+            ? [
+                {
+                  key: 'switch-view',
+                  label: inTeacherView ? t('policies.view.toHead') : t('policies.view.toTeacher'),
+                  icon: ArrowLeftRight,
+                  onPress: () => router.replace(inTeacherView ? '/staff' : '/teacher'),
+                },
+              ]
+            : []),
+          {
+            key: 'switch-centre',
+            label: t('policies.view.switchCentre'),
+            icon: Building2,
+            onPress: () => openPage('/choose-centre'),
+          },
+        ]
+      : [];
 
   return (
     <View
@@ -150,6 +189,7 @@ export function TopBar({ title, onBack, right, insetTop = false }: TopBarProps) 
         anchor={anchor}
         title={name || t('shell.accountMenu')}
         items={[
+          ...staffItems,
           ...commonItems,
           {
             key: 'sign-out',

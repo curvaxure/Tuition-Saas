@@ -2614,6 +2614,38 @@
       "reason": "Reason (optional)",
       "confirm": "Delete account",
       "requested": "Request sent to your centre."
+    },
+    "centres": {
+      "title": "Choose centre",
+      "yours": "Your centres",
+      "help": "Teach or work at more than one centre? Keep a login for each here and switch between them.",
+      "signedInAs": "Signed in as {{name}}",
+      "current": "{{name}}, the centre you are in now",
+      "switchHint": "Opens the app for this centre",
+      "nowAt": "Now at {{name}}",
+      "add": "Add another centre",
+      "addHelp": "Type the code or web address of the other centre. You stay signed in here too.",
+      "signInAt": "Sign in to {{name}} with the username and password that centre gave you.",
+      "username": "Username",
+      "password": "Password",
+      "signIn": "Sign in",
+      "otherCentre": "Use another centre",
+      "fillBoth": "Type your username and password"
+    },
+    "view": {
+      "switchCentre": "Switch centre",
+      "toTeacher": "Switch to Teacher view",
+      "toHead": "Switch to Centre head view"
+    },
+    "teaching": {
+      "title": "I teach too",
+      "help": "Tick the subjects you teach. You can then be given batches and lectures like any teacher.",
+      "noSubjects": "Add subjects in Setup first.",
+      "none": "You are not teaching any subject.",
+      "viewHint": "Open the Teacher view from your account menu to see your lectures and mark attendance.",
+      "save": "Save subjects",
+      "saved": "Your teaching subjects are saved",
+      "stopped": "You no longer teach any subject"
     }
   },
   "billing": {

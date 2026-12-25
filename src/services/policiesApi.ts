@@ -362,3 +362,29 @@ export async function getMyCentreCode(): Promise<string> {
   if (typeof data !== 'string') throw new AppError('unknown');
   return data;
 }
+
+// ── Centre head teaching (SaaS M5: solo tutors) ─────────────────────────
+
+export interface MyTeaching {
+  teaching: boolean;
+  subjectIds: string[];
+}
+
+function parseTeaching(data: unknown): MyTeaching {
+  const row = (data ?? {}) as { teaching?: boolean; subjects?: string[] };
+  return { teaching: Boolean(row.teaching), subjectIds: row.subjects ?? [] };
+}
+
+/** Whether the Centre head teaches, and which subjects. */
+export async function getMyTeaching(): Promise<MyTeaching> {
+  const { data, error } = await supabase.rpc('my_teaching');
+  if (error) throw toAppError(error);
+  return parseTeaching(data);
+}
+
+/** The Centre head picks the subjects they teach; an empty list stops teaching. */
+export async function setMyTeaching(subjectIds: string[]): Promise<MyTeaching> {
+  const { data, error } = await supabase.rpc('set_my_teaching', { p_subjects: subjectIds });
+  if (error) throw toAppError(error);
+  return parseTeaching(data);
+}

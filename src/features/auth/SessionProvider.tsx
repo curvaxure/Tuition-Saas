@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { AppError, toAppError } from '@/lib/errors';
 import { queryClient } from '@/lib/queryClient';
 import { useScope } from '@/stores/scope';
+import type { CentreSummary } from '@/stores/centre';
 import * as authService from '@/services/authService';
 import * as pushService from '@/services/pushService';
 
@@ -25,6 +26,11 @@ interface SessionContextValue {
   /** "Add another child": the current child stays signed in. */
   addAccount: (username: string, password: string) => Promise<authService.SignedInUser>;
   switchAccount: (userId: string) => Promise<authService.SignedInUser>;
+  addCentreAccount: (
+    centre: CentreSummary,
+    username: string,
+    password: string,
+  ) => Promise<authService.SignedInUser>;
   /** Reloads the profile and gate, e.g. after a password change or consent. */
   refresh: () => Promise<void>;
   retry: () => void;
@@ -116,6 +122,21 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [current, show, resync],
   );
 
+  const addCentreAccount = useCallback(
+    async (centre: CentreSummary, username: string, password: string) => {
+      if (!current) throw new AppError('session_expired');
+      try {
+        const user = await authService.addCentreAccount(current, centre, username, password);
+        await show(user);
+        return user;
+      } catch (error) {
+        if (toAppError(error).code !== 'invalid_credentials') await resync();
+        throw error;
+      }
+    },
+    [current, show, resync],
+  );
+
   const switchAccount = useCallback(
     async (userId: string) => {
       if (!current) throw new AppError('session_expired');
@@ -143,8 +164,28 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ state, otherAccounts, signIn, signOut, addAccount, switchAccount, refresh, retry }),
-    [state, otherAccounts, signIn, signOut, addAccount, switchAccount, refresh, retry],
+    () => ({
+      state,
+      otherAccounts,
+      signIn,
+      signOut,
+      addAccount,
+      switchAccount,
+      addCentreAccount,
+      refresh,
+      retry,
+    }),
+    [
+      state,
+      otherAccounts,
+      signIn,
+      signOut,
+      addAccount,
+      switchAccount,
+      addCentreAccount,
+      refresh,
+      retry,
+    ],
   );
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
