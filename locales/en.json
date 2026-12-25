@@ -1976,6 +1976,13 @@
       "marks": "Marks from 1 to 100.",
       "tooMany": "A quiz can have up to 50 questions.",
       "writtenMarks": "Marks from 0 to {{max}}, in halves (for example 3.5)."
+    },
+    "student": {
+      "questionOf": "Question {{number}} of {{count}}",
+      "progress": "Questions done",
+      "skip": "Skip",
+      "next": "Next",
+      "back": "Back"
     }
   },
   "myExams": {
