@@ -88,8 +88,23 @@ export function AppShell({ section }: { section: RoleSection }) {
   const hideTabs = header?.hideTabs ?? overflowPage;
   // Branch and year do not apply to your own profile.
   // Pages about the whole organisation have no branch or year picker.
+  // Centre-wide setup pages (admins, years, boards, policies, support
+  // access, close centre, branches) read neither (browser check, Dec 25).
   const scoped =
-    staff && !['profile', 'transfers', 'consentRequests', 'billing'].includes(active?.label ?? '');
+    staff &&
+    ![
+      'profile',
+      'transfers',
+      'consentRequests',
+      'billing',
+      'admins',
+      'years',
+      'boards',
+      'policies',
+      'supportAccess',
+      'closeCentre',
+      'branches',
+    ].includes(active?.label ?? '');
   // Canvas A-Dashboard: the branch chip sits in the phone top bar of the tab
   // pages; on sub pages the title needs the room, so it joins the year row.
   const branchInBar = scoped && !overflowPage && !back;
