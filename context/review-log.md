@@ -366,3 +366,16 @@ Sent to the lead:
 - **Office: SIGNED OFF at fd2bd6b** (office2 + base 12322a9 merged; teacher views in announcements unchanged, Composer keeps teacher batch chips, LectureChanges keeps both branches): 101 suites / 566 tests, web export. Head to merge the base after office lands.
 
 - Teacher 73b92e5 (New assignment and New quiz editors): green alone (99 suites / 552 tests); behind the base (12322a9 already has its nav ask except Grading). Asked to merge the base, then sign-off.
+
+### 2026-12-25 15:25 UTC: all four design branches signed off
+
+- Lead merged student (17baee6 content) and office (fd2bd6b) into the
+  base (d9f5066), added `useShellHeader` (1887d39), student side nav
+  Exams/Doubts (bf45202), and chapters + restore (38d3ec1: `chapters` via
+  `tenant_table`, `adopt_definer_functions`, pgTAP 85). Local reset +
+  pgTAP on d9f5066: 69 files / 1,575 tests PASS.
+- **Teacher: SIGNED OFF at 34ab53f** (103 suites / 565 tests); on d9f5066
+  conflicts only in generated code map, tracker, en.json. Open ask:
+  Grading side-nav item.
+- **Head: SIGNED OFF at beba7a8**; merged onto d9f5066 only the tracker
+  conflicts; merged result 104 suites / 571 tests, web export.
