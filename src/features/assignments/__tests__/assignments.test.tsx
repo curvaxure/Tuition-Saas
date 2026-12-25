@@ -304,7 +304,7 @@ describe('assignments', () => {
     ]);
     const first = await wrap(<ToGradeCard />);
     expect(await screen.findByText('To grade (3)')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Worksheet 1'));
+    await fireEvent.press(screen.getByText('Worksheet 1 · 9 State Evening'));
     expect(mockPush).toHaveBeenCalledWith({
       pathname: '/teacher/classes/assignment/[id]',
       params: { id: 'a1' },

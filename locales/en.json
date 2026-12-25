@@ -936,8 +936,29 @@
     "stats": {
       "lectures": "Lectures today",
       "toMark": "Attendance to mark",
-      "toGrade": "Answers to grade"
-    }
+      "toGrade": "Answers to grade",
+      "notes": "Notes to add"
+    },
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}"
+    },
+    "byOffice": "The office marks attendance",
+    "timeRange": "{{from}} to {{to}}",
+    "endedAgo": "Ended {{count}} min ago",
+    "endedAt": "Ended at {{time}}",
+    "startedAgo": "Started {{count}} min ago",
+    "startedAt": "Started at {{time}}",
+    "addNotes": "Add notes or YouTube link",
+    "addNotesShort": "Add notes",
+    "markNow": "Mark attendance now",
+    "notesNow": "Add notes for today",
+    "later": "Later today",
+    "done": "Done",
+    "next": "Next",
+    "week": "Week",
+    "nextAt": "Next at {{time}}"
   },
   "attendance": {
     "back": "Back",
@@ -1453,7 +1474,11 @@
       "noneHint": "Turn-ins stop at the due time.",
       "closesNote": "Closes {{when}}",
       "noneNote": "No late turn-ins"
-    }
+    },
+    "all": "All",
+    "grade": "Grade",
+    "newAnswers_one": "{{count}} new answer",
+    "newAnswers_other": "{{count}} new answers"
   },
   "announcements": {
     "title_staff": "Announcements",
@@ -2062,7 +2087,18 @@
     "yourAnswer": "Your answer",
     "send": "Send",
     "sendAnswer": "Send answer",
-    "sent": "Sent"
+    "sent": "Sent",
+    "teacher": {
+      "notAnswered": "Not answered",
+      "show": "Show doubts",
+      "waiting": "Waiting",
+      "answered": "Answered",
+      "noneWaiting": "No doubts waiting for you.",
+      "noneAnswered": "No answered doubts yet.",
+      "waitingForYou_one": "{{count}} waiting for you",
+      "waitingForYou_other": "{{count}} waiting for you",
+      "waitingTitle": "Doubts waiting"
+    }
   },
   "enquiries": {
     "title": "Enquiries",
