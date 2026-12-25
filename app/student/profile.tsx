@@ -1,5 +1,5 @@
-import { ProfileScreen } from '@/features/profile/ProfileScreen';
+import { StudentProfileScreen } from '@/features/profile/StudentProfileScreen';
 
 export default function ProfileRoute() {
-  return <ProfileScreen />;
+  return <StudentProfileScreen />;
 }
