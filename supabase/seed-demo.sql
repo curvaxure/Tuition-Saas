@@ -30,13 +30,16 @@
 -- @example.com, and no email or push is queued. The leftover test
 -- accounts (E2E, Mail Test, Test Admit, Reset Test) are deactivated.
 
+-- act_as(null) goes back to the backend (no claims), so the centre
+-- isolation policy lets the seed see every row of the demo centre.
 create or replace function pg_temp.act_as(p_user uuid)
 returns void
 language sql
 as $$
   select set_config(
     'request.jwt.claims',
-    json_build_object('sub', p_user, 'role', 'authenticated')::text,
+    case when p_user is null then ''
+         else json_build_object('sub', p_user, 'role', 'authenticated')::text end,
     true
   );
 $$;
@@ -53,7 +56,7 @@ begin
     confirmation_token, recovery_token, email_change_token_new, email_change
   )
   select '00000000-0000-0000-0000-000000000000', p_id, 'authenticated', 'authenticated',
-         lower(p_username) || '@login.tuition.test', u.encrypted_password, now(),
+         lower(p_username) || '@demo.login.tuition.test', u.encrypted_password, now(),
          '{"provider":"email","providers":["email"]}', '{}', p_joined::timestamptz, now(),
          '', '', '', ''
   from auth.users u
@@ -65,7 +68,7 @@ begin
     id, user_id, provider_id, provider, identity_data, last_sign_in_at, created_at, updated_at
   ) values (
     gen_random_uuid(), p_id, p_id::text, 'email',
-    jsonb_build_object('sub', p_id::text, 'email', lower(p_username) || '@login.tuition.test',
+    jsonb_build_object('sub', p_id::text, 'email', lower(p_username) || '@demo.login.tuition.test',
                        'email_verified', true),
     now(), p_joined::timestamptz, now()
   );
