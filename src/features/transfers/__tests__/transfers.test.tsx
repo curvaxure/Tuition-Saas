@@ -83,14 +83,14 @@ function wrap() {
 describe('transfers', () => {
   it('lists past transfers with the fee that moved', async () => {
     await wrap();
-    expect(await screen.findByText('Ishita Rao · PUNE26012')).toBeTruthy();
+    expect(await screen.findByText('Ishita Rao')).toBeTruthy();
     expect(screen.getByText(/₹45,200 fee moved/)).toBeTruthy();
   });
 
   it('moves a student to a batch in another branch, saying what fee moves', async () => {
     await wrap();
-    await fireEvent.press(await screen.findByRole('button', { name: 'Transfer a student' }));
-    await fireEvent.press(screen.getByRole('button', { name: /From branch/ }));
+    // The Move a student card is always open (canvas SA-Transfers).
+    await fireEvent.press(await screen.findByRole('button', { name: /From branch/ }));
     await fireEvent.press(screen.getByRole('radio', { name: 'Pune Central' }));
     await fireEvent.changeText(
       screen.getByLabelText('Search students by name or admission number'),

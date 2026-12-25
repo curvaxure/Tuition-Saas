@@ -2547,7 +2547,10 @@
     "feeMoved": "{{amount}} fee moved",
     "submit": "Transfer",
     "confirm": "Transfer to {{branch}}",
-    "done": "{{name}} moved to {{branch}}."
+    "done": "{{name}} moved to {{branch}}.",
+    "move": "Move a student",
+    "recent": "Recent",
+    "doneLabel": "Done"
   },
   "dataRequests": {
     "title": "Consent and data requests",
