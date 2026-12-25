@@ -136,8 +136,12 @@ where the item lives, no data or database change.
 
 ## Decisions
 
-- Phones keep the shell's top bar with the section name; pages opened from
-  a list show the canvas `.top` back row inside the body (`BackRow`).
+- Pages opened from a list (class page, lecture, assignment, quiz) set the
+  shell's top bar with `usePageHead` (the lead's `useShellHeader`): the
+  page title, the line under it and a back arrow, no tab bar on phones.
+  States opened in place inside a page (a form, a pay month, the exams
+  drill-down, Ask for leave, the note page) keep the in-body `BackRow`,
+  whose back closes the state.
 - The canvas delete sheets / dialogs are drawn as an in-place question
   with Keep and a filled red Delete (no new kit dialog).
 - The grading marks stay a typed field between the − / + buttons (the
@@ -170,12 +174,9 @@ where the item lives, no data or database change.
 
 ## Gaps (canvas shows, app has no data or feature)
 
-- Navigation: `doubts`, `assignments` and `quizzes` are new teacher routes
-  not yet in `navConfig.ts` (shell owned). The lead should add them
-  (canvas phone tabs: Doubts; web side nav: Assignments, Quizzes, Grading,
-  Doubts). Until then their top-bar title is empty and only links reach
-  them. "Grading" (W-T-Grade in the side nav) can point at Today's to
-  grade list or the assignments page.
+- Navigation: the lead added Doubts to the phone tabs and Assignments and
+  Quizzes to the web side nav and Me (`12322a9`). "Grading" in the canvas
+  side nav has no page of its own.
 - T-Me is the shell's Me page (`src/features/shell/MoreScreen.tsx`), not
   redone here.
 - Assignment: Remind missing students, Close for answers, draft

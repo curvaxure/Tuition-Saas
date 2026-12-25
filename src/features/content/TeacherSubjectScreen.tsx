@@ -1,10 +1,10 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 
 import { QueryView } from '@/components/editor';
 import { EmptyState } from '@/components/ui';
-import { BackRow, TeacherPage } from '@/features/teacher/parts';
+import { TeacherPage, usePageHead } from '@/features/teacher/parts';
 
 import { useContentSubjects } from './queries';
 import { className, TeacherSubjectBody } from './TeacherSubjectBody';
@@ -20,14 +20,12 @@ export function TeacherSubjectScreen() {
   const subject = subjects.data?.find(
     (row) => row.batchId === batchId && row.subjectId === subjectId,
   );
-  const goBack = () => (router.canGoBack() ? router.back() : router.replace('/teacher/classes'));
+  usePageHead({
+    title: subject ? className(subject) : t('content.home.teacher'),
+    sub: t('content.teacher.library'),
+  });
   return (
     <TeacherPage>
-      <BackRow
-        title={subject ? className(subject) : t('content.home.teacher')}
-        sub={t('content.teacher.library')}
-        onBack={goBack}
-      />
       <QueryView
         pending={subjects.isPending}
         error={subjects.isError}

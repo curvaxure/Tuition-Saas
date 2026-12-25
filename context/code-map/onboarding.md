@@ -18,7 +18,7 @@
 | Edge Function | `create-centre` |  | [src/services/centreApi.ts](../../src/services/centreApi.ts) |
 | SQL function | `add_teacher_branch` ([supabase/migrations/20261210000600_teacher_branches.sql:30](../../supabase/migrations/20261210000600_teacher_branches.sql#L30)) | `p_user uuid, p_branch uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `branch_pay_terms` ([supabase/migrations/20261214002500_branch_pay_terms.sql:120](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L120)) | `p_branch uuid, p_month date default null` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
-| SQL function | `can_manage_person` ([supabase/migrations/20261214001500_shared_teacher_rights.sql:7](../../supabase/migrations/20261214001500_shared_teacher_rights.sql#L7)) | `p_user uuid, p_action text default 'edit'` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
+| SQL function | `can_manage_person` ([supabase/migrations/20261224130400_close_centre.sql:207](../../supabase/migrations/20261224130400_close_centre.sql#L207)) | `p_user uuid, p_action text default 'edit'` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `centre_code_available` ([supabase/migrations/20261224000200_centre_signup.sql:30](../../supabase/migrations/20261224000200_centre_signup.sql#L30)) | `p_code text` | [src/services/centreApi.ts](../../src/services/centreApi.ts) |
 | SQL function | `centre_public` ([supabase/migrations/20261224000200_centre_signup.sql:16](../../supabase/migrations/20261224000200_centre_signup.sql#L16)) | `p_code text` | [src/services/centreApi.ts](../../src/services/centreApi.ts) |
 | SQL function | `delete_person` ([supabase/migrations/20261210000400_accounts.sql:508](../../supabase/migrations/20261210000400_accounts.sql#L508)) | `p_user uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
@@ -33,7 +33,6 @@
 | SQL function | `save_onboarding_academics` ([supabase/migrations/20261224140100_m1_onboarding.sql:521](../../supabase/migrations/20261224140100_m1_onboarding.sql#L521)) | `p_board text, p_mediums text[], p_classes text[]` | [src/services/onboardingApi.ts](../../src/services/onboardingApi.ts) |
 | SQL function | `save_onboarding_batch` ([supabase/migrations/20261224140100_m1_onboarding.sql:572](../../supabase/migrations/20261224140100_m1_onboarding.sql#L572)) | `p_name text, p_class text, p_days smallint[], p_starts time, p_ends time, p_room text default null` | [src/services/onboardingApi.ts](../../src/services/onboardingApi.ts) |
 | SQL function | `save_onboarding_branches` ([supabase/migrations/20261224140100_m1_onboarding.sql:445](../../supabase/migrations/20261224140100_m1_onboarding.sql#L445)) | `p_branches jsonb` | [src/services/onboardingApi.ts](../../src/services/onboardingApi.ts) |
-| SQL function | `set_admin_permissions` ([supabase/migrations/20261214001100_replace_sets.sql:7](../../supabase/migrations/20261214001100_replace_sets.sql#L7)) | `p_user uuid, p_permissions text[]` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `set_pay_terms` ([supabase/migrations/20261214002500_branch_pay_terms.sql:75](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L75)) | `p_teacher uuid, p_branch uuid, p_month date, p_model text, p_rate bigint` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `set_person_active` ([supabase/migrations/20261210000400_accounts.sql:490](../../supabase/migrations/20261210000400_accounts.sql#L490)) | `p_user uuid, p_active boolean` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `set_person_info` ([supabase/migrations/20261214003200_person_info.sql:46](../../supabase/migrations/20261214003200_person_info.sql#L46)) | `p_user uuid, p_date_of_birth date default null, p_address text default null` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
@@ -123,7 +122,7 @@
 
 #### `StepKey` — type · [line 4](../../src/features/onboarding/progress.ts#L4)
 
-- **Type:** `"branches" \| "students" \| "academics" \| "staff" \| "batch" \| "institute" \| "done" \| "brand"`
+- **Type:** `"done" \| "students" \| "academics" \| "branches" \| "staff" \| "batch" \| "institute" \| "brand"`
 - **Used in** 1 file, 1 place:
   - [src/features/onboarding/OnboardingScreen.tsx](../../src/features/onboarding/OnboardingScreen.tsx) lines [30](../../src/features/onboarding/OnboardingScreen.tsx#L30)
 
@@ -207,7 +206,7 @@ A step's save; the setup (saved steps, code, limits) is read again after.
   - [src/features/onboarding/steps/BrandStep.tsx](../../src/features/onboarding/steps/BrandStep.tsx) lines [41](../../src/features/onboarding/steps/BrandStep.tsx#L41)
   - [src/features/onboarding/steps/DoneStep.tsx](../../src/features/onboarding/steps/DoneStep.tsx) lines [29](../../src/features/onboarding/steps/DoneStep.tsx#L29)
   - [src/features/onboarding/steps/InstituteStep.tsx](../../src/features/onboarding/steps/InstituteStep.tsx) lines [20](../../src/features/onboarding/steps/InstituteStep.tsx#L20)
-  - [src/features/onboarding/steps/StaffStep.tsx](../../src/features/onboarding/steps/StaffStep.tsx) lines [44](../../src/features/onboarding/steps/StaffStep.tsx#L44)
+  - [src/features/onboarding/steps/StaffStep.tsx](../../src/features/onboarding/steps/StaffStep.tsx) lines [45](../../src/features/onboarding/steps/StaffStep.tsx#L45)
   - [src/features/onboarding/steps/StudentsStep.tsx](../../src/features/onboarding/steps/StudentsStep.tsx) lines [12](../../src/features/onboarding/steps/StudentsStep.tsx#L12)
 
 ### src/features/onboarding/stepContext.tsx
@@ -248,7 +247,7 @@ Registers the showing step's save (latest closure wins).
   - [src/features/onboarding/steps/BranchesStep.tsx](../../src/features/onboarding/steps/BranchesStep.tsx) lines [66](../../src/features/onboarding/steps/BranchesStep.tsx#L66)
   - [src/features/onboarding/steps/BrandStep.tsx](../../src/features/onboarding/steps/BrandStep.tsx) lines [57](../../src/features/onboarding/steps/BrandStep.tsx#L57)
   - [src/features/onboarding/steps/InstituteStep.tsx](../../src/features/onboarding/steps/InstituteStep.tsx) lines [27](../../src/features/onboarding/steps/InstituteStep.tsx#L27)
-  - [src/features/onboarding/steps/StaffStep.tsx](../../src/features/onboarding/steps/StaffStep.tsx) lines [70](../../src/features/onboarding/steps/StaffStep.tsx#L70)
+  - [src/features/onboarding/steps/StaffStep.tsx](../../src/features/onboarding/steps/StaffStep.tsx) lines [71](../../src/features/onboarding/steps/StaffStep.tsx#L71)
   - [src/features/onboarding/steps/StudentsStep.tsx](../../src/features/onboarding/steps/StudentsStep.tsx) lines [14](../../src/features/onboarding/steps/StudentsStep.tsx#L14)
 
 ### src/features/onboarding/steps/AcademicsStep.tsx
@@ -372,7 +371,7 @@ True for two "HH:MM" times, the end 15 minutes to 4 hours after the start.
 
 ### src/features/onboarding/steps/BrandStep.tsx
 
-[src/features/onboarding/steps/BrandStep.tsx](../../src/features/onboarding/steps/BrandStep.tsx) · 173 lines
+[src/features/onboarding/steps/BrandStep.tsx](../../src/features/onboarding/steps/BrandStep.tsx) · 172 lines
 
 **Imports**
 
@@ -485,7 +484,7 @@ Dark text on the yellow, white on the rest (contrast, ui-context.md).
 
 ### src/features/onboarding/steps/StaffStep.tsx
 
-[src/features/onboarding/steps/StaffStep.tsx](../../src/features/onboarding/steps/StaffStep.tsx) · 270 lines
+[src/features/onboarding/steps/StaffStep.tsx](../../src/features/onboarding/steps/StaffStep.tsx) · 277 lines
 
 **Imports**
 
@@ -497,8 +496,9 @@ Dark text on the yellow, white on the rest (contrast, ui-context.md).
 | `react-i18next` | `useTranslation` |
 | `react-native` | `View` |
 | [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `ChipGroup`, `Icon`, `Text`, `TextField`, `useToast` |
-| [src/services/accountsApi.ts](../../src/services/accountsApi.ts) | `PERMISSION_PRESETS`, `CreatedAccount` |
-| [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) | `useCreateAccount`, `useUsernameAvailable` |
+| [src/services/accountsApi.ts](../../src/services/accountsApi.ts) (types) | `CreatedAccount` |
+| [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) | `useCreateStaff`, `useUsernameAvailable` |
+| [src/lib/staffLevels.ts](../../src/lib/staffLevels.ts) | `legacySwitches`, `presetLevels` |
 | [src/lib/username.ts](../../src/lib/username.ts) | `isValidUsername`, `normaliseUsername` |
 | [src/lib/errors.ts](../../src/lib/errors.ts) | `toAppError` |
 | [src/services/onboardingApi.ts](../../src/services/onboardingApi.ts) | `markOnboardingStep`, `CentreSetup` |
@@ -507,7 +507,7 @@ Dark text on the yellow, white on the rest (contrast, ui-context.md).
 
 **Exports**
 
-#### `suggestUsername` — function · [line 24](../../src/features/onboarding/steps/StaffStep.tsx#L24)
+#### `suggestUsername` — function · [line 25](../../src/features/onboarding/steps/StaffStep.tsx#L25)
 
 "Asha Patil" → "asha.patil" (letters and digits only, 30 at most).
 
@@ -518,7 +518,7 @@ Dark text on the yellow, white on the rest (contrast, ui-context.md).
 - **Returns:** `string`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `StaffStep` — component · [line 40](../../src/features/onboarding/steps/StaffStep.tsx#L40)
+#### `StaffStep` — component · [line 41](../../src/features/onboarding/steps/StaffStep.tsx#L41)
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|

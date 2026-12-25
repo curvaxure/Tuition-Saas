@@ -436,7 +436,7 @@ The branch a setup page works on: an Admin's own branch; for the SuperAdmin the 
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [73](../../src/features/accounts/AdmitStudentScreen.tsx#L73)
   - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [47](../../src/features/accounts/StudentsScreen.tsx#L47)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [84](../../src/features/accounts/TeachersScreen.tsx#L84)
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [49](../../src/features/announcements/AnnouncementsScreens.tsx#L49)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [53](../../src/features/announcements/AnnouncementsScreens.tsx#L53)
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [34](../../src/features/attendance/StaffAttendanceScreen.tsx#L34)
   - [src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) lines [48](../../src/features/audit/AuditLogScreen.tsx#L48)
   - [src/features/content/ContentHomeScreen.tsx](../../src/features/content/ContentHomeScreen.tsx) lines [24](../../src/features/content/ContentHomeScreen.tsx#L24)
@@ -510,7 +510,7 @@ The branch a setup page works on: an Admin's own branch; for the SuperAdmin the 
 - **Returns:** `UseQueryResult<setupApi.Room[], Error>`
 - **Used in** 3 files, 3 places:
   - [src/features/setup/RoomsSection.tsx](../../src/features/setup/RoomsSection.tsx) lines [20](../../src/features/setup/RoomsSection.tsx#L20)
-  - [src/features/timetable/LectureChanges.tsx](../../src/features/timetable/LectureChanges.tsx) lines [197](../../src/features/timetable/LectureChanges.tsx#L197)
+  - [src/features/timetable/LectureChanges.tsx](../../src/features/timetable/LectureChanges.tsx) lines [223](../../src/features/timetable/LectureChanges.tsx#L223)
   - [src/features/timetable/LectureEditor.tsx](../../src/features/timetable/LectureEditor.tsx) lines [191](../../src/features/timetable/LectureEditor.tsx#L191)
 
 #### `useClasses` — hook · [line 48](../../src/features/setup/queries.ts#L48)
@@ -519,7 +519,7 @@ Classes of these branches, or of every visible branch ('all').
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `branchIds` | `readonly string[] \| "all"` | yes |  |
+| `branchIds` | `"all" \| readonly string[]` | yes |  |
 
 - **Returns:** `UseQueryResult<setupApi.ClassRow[], Error>`
 - **Used in** 4 files, 4 places:
@@ -532,7 +532,7 @@ Classes of these branches, or of every visible branch ('all').
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `branchIds` | `readonly string[] \| "all"` | yes |  |
+| `branchIds` | `"all" \| readonly string[]` | yes |  |
 
 - **Returns:** `UseQueryResult<setupApi.SubjectRow[], Error>`
 - **Used in** 6 files, 7 places:

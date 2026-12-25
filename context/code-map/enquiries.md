@@ -70,7 +70,6 @@ Admin → Enquiries: prospective students, their follow-ups and admission.
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
-| `status` | `"joined" \| "lost" \| "new" \| "contacted" \| "trial"` | yes |  |
 | `status` | `"trial" \| "new" \| "joined" \| "lost" \| "contacted"` | yes |  |
 
 - **Returns:** `JSX.Element`
@@ -200,7 +199,6 @@ Enquiries switch (or SuperAdmin), with the client's enquiries feature on.
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `status` | `"joined" \| "lost" \| "new" \| "contacted" \| "trial"` | yes |  |
 | `status` | `"trial" \| "new" \| "joined" \| "lost" \| "contacted"` | yes |  |
 
 - **Returns:** `boolean`
@@ -248,7 +246,6 @@ An open enquiry whose follow-up is today or earlier.
 | `classId` | `string` | yes |  |
 | `schoolName` | `string` | yes |  |
 | `source` | `string` | yes |  |
-| `status` | `"joined" \| "lost" \| "new" \| "contacted" \| "trial"` | yes |  |
 | `status` | `"trial" \| "new" \| "joined" \| "lost" \| "contacted"` | yes |  |
 | `followUpOn` | `string` | yes |  |
 | `notes` | `string` | yes |  |
