@@ -116,7 +116,13 @@ export interface ManagePageProps {
   canEdit?: boolean;
   detail: (key: string) => ManageDetail | null;
   /** The add (key null) or edit form; call `done` when saved or cancelled. */
-  form: (key: string | null, done: () => void) => ReactNode;
+  form?: (key: string | null, done: () => void) => ReactNode;
+  /** Opens add on a page of its own instead of `form` (canvas A-ExamNew). */
+  onAdd?: () => void;
+  /** Opens edit on a page of its own instead of `form`. */
+  onEdit?: (key: string) => void;
+  /** Starts on this item's details (coming back from a page of its own). */
+  initialKey?: string;
   danger?: (key: string) => ManageDanger | null;
   /** More content under the list (for example class start dates). */
   footer?: ReactNode;
@@ -137,12 +143,17 @@ export function ManagePage({
   canEdit = true,
   detail,
   form,
+  onAdd,
+  onEdit,
+  initialKey,
   danger,
   footer,
 }: ManagePageProps) {
   const { t } = useTranslation();
   const wide = useBreakpoint() !== 'phone';
-  const [rawView, setView] = useState<View_>({ kind: 'list' });
+  const [rawView, setView] = useState<View_>(
+    initialKey ? { kind: 'detail', key: initialKey } : { kind: 'list' },
+  );
   const [query, setQuery] = useState('');
   const [asking, setAsking] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -156,8 +167,8 @@ export function ManagePage({
   const current = rawDetail;
 
   const open = (key: string) => setView({ kind: 'detail', key });
-  const edit = (key: string) => setView({ kind: 'form', key });
-  const add = () => setView({ kind: 'form', key: null });
+  const edit = (key: string) => (onEdit ? onEdit(key) : setView({ kind: 'form', key }));
+  const add = () => (onAdd ? onAdd() : setView({ kind: 'form', key: null }));
   const formDone = () =>
     setView(
       view.kind === 'form' && view.key ? { kind: 'detail', key: view.key } : { kind: 'list' },
@@ -218,7 +229,9 @@ export function ManagePage({
   if (!wide) {
     if (view.kind === 'form') {
       return (
-        <ManageContext.Provider value={{ wide }}>{form(view.key, formDone)}</ManageContext.Provider>
+        <ManageContext.Provider value={{ wide }}>
+          {form?.(view.key, formDone)}
+        </ManageContext.Provider>
       );
     }
     if (view.kind === 'detail' && current) {
@@ -425,7 +438,7 @@ export function ManagePage({
           </View>
           <Card className="w-aside gap-3.5">
             {view.kind === 'form' ? (
-              form(view.key, formDone)
+              form?.(view.key, formDone)
             ) : view.kind === 'detail' && current ? (
               <WideDetail
                 detail={current}
