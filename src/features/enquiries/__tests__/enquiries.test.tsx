@@ -7,6 +7,7 @@ import { addDays, todayIst } from '@/lib/dates';
 import type { Enquiry } from '@/services/enquiriesApi';
 
 import { EnquiriesScreen } from '../EnquiriesScreen';
+import { addNote, noteRows } from '../EnquiryDetail';
 import { checkDraft, isDue } from '../schema';
 
 const mockList = jest.fn<Promise<Enquiry[]>, [string | null]>();
@@ -165,5 +166,28 @@ describe('EnquiriesScreen', () => {
       pathname: '/staff/students/admit',
       params: { enquiry: 'e1' },
     });
+  });
+
+  it('changes the status from the details at once and adds a dated note', async () => {
+    await wrap(<EnquiriesScreen />);
+    await fireEvent.press(await screen.findByText('Kabir Shah'));
+    await fireEvent.press(screen.getByRole('tab', { name: 'Lost' }));
+    await waitFor(() =>
+      expect(mockSave.mock.calls[0]?.[0]).toMatchObject({ id: 'e1', status: 'lost', followUpOn: null }),
+    );
+    await fireEvent.changeText(screen.getByLabelText('Add a note'), 'Asked about a trial');
+    await fireEvent.press(screen.getByRole('button', { name: 'Add' }));
+    await waitFor(() => expect(mockSave).toHaveBeenCalledTimes(2));
+    expect(mockSave.mock.calls[1]?.[0].notes).toMatch(/^\d{1,2} [A-Za-z]{3} \d{4}(, [^:]+)?: Asked about a trial$/);
+  });
+});
+
+describe('enquiry notes', () => {
+  it('reads dated lines and keeps older free text', () => {
+    const notes = addNote('Walked in with parent', 'Asked about a trial', '2026-12-12', 'Priya K');
+    expect(noteRows(notes)).toEqual([
+      { text: 'Asked about a trial', meta: '12 Dec 2026 · Priya K' },
+      { text: 'Walked in with parent', meta: null },
+    ]);
   });
 });

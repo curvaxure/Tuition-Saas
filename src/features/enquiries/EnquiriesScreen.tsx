@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import {
   Check,
   ChevronLeft,
@@ -7,13 +6,12 @@ import {
   PhoneCall,
   Plus,
   Star,
-  UserPlus,
   Users,
 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
-import { Linking, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { ChoiceChips, PageBody, QueryView } from '@/components/editor';
 import { FilterButton } from '@/components/filterButton';
@@ -33,14 +31,11 @@ import {
   TextField,
   useToast,
 } from '@/components/ui';
-import { useAccountRights } from '@/features/accounts/rights';
-import { DeleteButton } from '@/features/content/parts';
 import { useClasses } from '@/features/setup/queries';
 import { Fab, StickyBar, SubHeader } from '@/features/setup/manage';
 import { useWorkingBranch } from '@/features/setup/parts';
 import { StatRow, type Stat } from '@/features/setup/stats';
 import { addDays, formatDate, formatDayShort, istDate, todayIst } from '@/lib/dates';
-import { toAppError } from '@/lib/errors';
 import { matchesText } from '@/lib/search';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 import {
@@ -50,7 +45,8 @@ import {
   type EnquiryStatus,
 } from '@/services/enquiriesApi';
 
-import { useCanHandleEnquiries, useDeleteEnquiry, useEnquiries, useSaveEnquiry } from './queries';
+import { EnquiryDetail } from './EnquiryDetail';
+import { useCanHandleEnquiries, useEnquiries, useSaveEnquiry } from './queries';
 import { checkDraft, isDue, matchesFilter, type EnquiryDraft, type EnquiryFilter } from './schema';
 
 /**
@@ -66,6 +62,9 @@ export function EnquiriesScreen() {
   const { branchId, isSuperAdmin } = useWorkingBranch();
   const list = useEnquiries(branchId, allowed);
   const [editing, setEditing] = useState<Enquiry | 'new' | null>(null);
+  // An opened enquiry shows its details (canvas A-EnquiryDetail); Edit
+  // details opens the full form.
+  const [form, setForm] = useState(false);
   const [filter, setFilter] = useState<EnquiryFilter>('open');
   const [query, setQuery] = useState('');
   const today = todayIst();
@@ -90,12 +89,46 @@ export function EnquiriesScreen() {
       </PageBody>
     );
 
-  if (editing) {
+  // The opened enquiry as the list has it now (details save at once).
+  const opened = editing && editing !== 'new' ? (all.find((row) => row.id === editing.id) ?? editing) : null;
+  const close = () => {
+    setForm(false);
+    setEditing(null);
+  };
+  if (editing === 'new' || (opened && form)) {
     return (
       <EnquiryEditor
-        enquiry={editing === 'new' ? null : editing}
-        branchId={editing === 'new' ? branchId : editing.branchId}
-        onDone={() => setEditing(null)}
+        enquiry={opened}
+        branchId={opened ? opened.branchId : branchId}
+        onDone={() => (opened ? setForm(false) : close())}
+      />
+    );
+  }
+  if (opened) {
+    return (
+      <EnquiryDetail
+        enquiry={opened}
+        onBack={close}
+        onEdit={() => setForm(true)}
+        onNew={branchId ? () => setEditing('new') : undefined}
+        list={
+          wide ? (
+            <Card padded={false}>
+              {found.map((row, index) => (
+                <ListItem
+                  key={row.id}
+                  left={<Avatar name={row.studentName} size="sm" tone="soft" />}
+                  title={row.studentName}
+                  subtitle={enquiryLine(row, branchId === null, t)}
+                  right={<EnquiryState row={row} today={today} />}
+                  divider={index > 0}
+                  className={row.id === opened.id ? 'bg-accent-soft' : undefined}
+                  onPress={() => setEditing(row)}
+                />
+              ))}
+            </Card>
+          ) : undefined
+        }
       />
     );
   }
@@ -312,7 +345,7 @@ const draftOf = (row: Enquiry | null): EnquiryDraft => ({
   notes: row?.notes ?? '',
 });
 
-/** Add or change an enquiry; call, admit as a student, delete. */
+/** Add an enquiry, or change its details (Edit details on the enquiry's page). */
 export function EnquiryEditor({
   enquiry,
   branchId,
@@ -325,9 +358,7 @@ export function EnquiryEditor({
   const { t } = useTranslation();
   const toast = useToast();
   const save = useSaveEnquiry();
-  const remove = useDeleteEnquiry();
   const saveError = useSaveError(save.error);
-  const rights = useAccountRights();
   const classes = useClasses(branchId ? [branchId] : []);
   const [draft, setDraft] = useState<EnquiryDraft>(() => draftOf(enquiry));
   const [errors, setErrors] = useState<Partial<Record<keyof EnquiryDraft, string>>>({});
@@ -396,35 +427,6 @@ export function EnquiryEditor({
         <Text tone="secondary">
           {t('enquiries.joinedAs', { name: enquiry.convertedStudentName })}
         </Text>
-      ) : null}
-      {enquiry ? (
-        // Canvas A-EnquiryDetail: Call and Admit side by side.
-        <View className="flex-row gap-3">
-          <Button
-            label={t('enquiries.call')}
-            accessibilityLabel={t('enquiries.callNumber', { phone: enquiry.phone })}
-            icon={Phone}
-            className="flex-1"
-            onPress={() =>
-              void Linking.openURL(`tel:${enquiry.phone.replace(/ /g, '')}`).catch(() => undefined)
-            }
-          />
-          {rights.manage && enquiry.status !== 'joined' ? (
-            <Button
-              label={t('enquiries.admitShort')}
-              accessibilityLabel={t('enquiries.admit')}
-              icon={UserPlus}
-              variant="outline"
-              className="flex-1"
-              onPress={() =>
-                router.push({
-                  pathname: '/staff/students/admit',
-                  params: { enquiry: enquiry.id },
-                } as never)
-              }
-            />
-          ) : null}
-        </View>
       ) : null}
       <TextField
         label={t('enquiries.fields.studentName')}
@@ -528,22 +530,6 @@ export function EnquiryEditor({
         <Text tone="error" accessibilityRole="alert">
           {saveError}
         </Text>
-      ) : null}
-      {enquiry ? (
-        <DeleteButton
-          label={t('content.delete')}
-          question={t('enquiries.deleteConfirm', { name: enquiry.studentName })}
-          deleting={remove.isPending}
-          onDelete={() =>
-            remove.mutate(enquiry.id, {
-              onSuccess: () => {
-                toast.show(t('content.deleted'));
-                onDone();
-              },
-              onError: (error) => toast.show(t(toAppError(error).messageKey), 'error'),
-            })
-          }
-        />
       ) : null}
     </>
   );

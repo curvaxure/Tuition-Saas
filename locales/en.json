@@ -2513,7 +2513,23 @@
       "joinedShare": "{{percent}}% of enquiries",
       "topSource": "Top source",
       "topShare": "{{count}} of {{total}}"
-    }
+    },
+    "noteAdded": "Note added.",
+    "addNote": "Add a note",
+    "notePlaceholder": "What was said",
+    "addNoteButton": "Add",
+    "deleteTitle": "Delete this enquiry?",
+    "deleteBody": "{{name}} is taken off the enquiries list.",
+    "keep": "Keep",
+    "delete": "Delete enquiry",
+    "deleteSub": "For a duplicate or a wrong entry",
+    "editDetails": "Edit details",
+    "editDetailsSub": "Name, phone, email, class and school",
+    "parent": "Parent",
+    "wants": "Wants",
+    "notSaid": "Not said yet",
+    "parentLine": "parent {{name}}, {{phone}}",
+    "allEnquiries": "All enquiries"
   },
   "promotion": {
     "title": "Promotion",
