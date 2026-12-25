@@ -29,7 +29,7 @@ function ByMonth({ overview }: { overview: Overview }) {
         </Text>
       </View>
       <View
-        className="h-[180px] flex-row items-end gap-2"
+        className="h-chart flex-row items-end gap-2"
         accessibilityRole="image"
         accessibilityLabel={t('platform.overview.byMonth')}
       >
@@ -152,7 +152,7 @@ function OverviewBody({ overview }: { overview: Overview }) {
               <Text
                 accessibilityRole="link"
                 tone="accent"
-                className="font-semibold text-[14px]"
+                className="font-semibold text-label"
                 onPress={() => router.push('/platform/institutes')}
               >
                 {t('platform.overview.all')}

@@ -70,7 +70,7 @@ export function BillingPhone({
           {t('billing.currentPlan')}
         </Text>
         <View className="flex-row items-center justify-between gap-2">
-          <Text tone="onAccent" className="font-bold text-[22px] leading-[28px]">
+          <Text tone="onAccent" className="font-bold text-plan">
             {summary.planName}
           </Text>
           {summary.price ? (
@@ -102,7 +102,7 @@ export function BillingPhone({
           className="flex-row items-center gap-3 rounded-card border border-accent-soft bg-accent-soft p-4"
         >
           <IconTile icon={Tag} tone="white" />
-          <Text className="flex-1 font-bold text-[14px]">
+          <Text className="flex-1 font-bold text-label">
             {t('billing.switchYearly', { pct: summary.savePct })}
           </Text>
           <Icon icon={ChevronRight} size={20} tone="primary" />

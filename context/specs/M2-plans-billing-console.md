@@ -188,10 +188,16 @@ Split:
   files, auth users) is still to build. Tenant FKs are `on delete
   restrict`, so the purge must delete child rows first.
 - Shared UI added: `Dialog`, `Tile`, `Row` (with `iconTone`),
-  `Switch labelHidden`, Button variants `ink` / `destructive` and size
-  `sm`, Text/Icon tone `inverse`, tokens `bg-ink`, `bg-warning`,
-  `text-inverse`, `border-accent-soft`, `border-error-soft`,
-  `border-subtle`.
+  `Switch labelHidden`, Button variant `destructive` (with the shared
+  `ink`, `inkOutline`, size `sm`, tones `onInk` / `onInkMuted`, colours
+  `bg-ink`, `text-on-ink`, `text-on-ink-muted`, type `label` and
+  `body-tight`, copied from the website branch), and M2 tokens with
+  canvas comments in `tailwind.config.js`: `bg-warning`,
+  `border-accent-soft` / `error-soft` / `subtle`, type `page-title`
+  24/30 and `card-title` 18/24, tracking `page`, widths `console-*`,
+  `plan-list`, `search`, `switch-row`, max widths `dialog`, `notice`,
+  `state-page`, `invoice`, height `chart`, `min-h-11`, `basis-pair`,
+  `flex-2`. Off-scale canvas gaps 18 became 20 and radius 10 became 12.
 - Team page has no canvas board; it reuses the Coupons layout.
 - Not checked by hand yet: the screens at 360 / 768 / 1280 px in light
   and dark mode (the boxes above stay open for the design pass).

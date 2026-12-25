@@ -126,7 +126,7 @@ function AskForm({
       <View className="flex-row items-center gap-3">
         <IconTile icon={KeyRound} tone="yellow" />
         <View className="min-w-0 flex-1">
-          <Text accessibilityRole="header" className="font-bold text-[18px] leading-[24px]">
+          <Text accessibilityRole="header" className="font-bold text-card-title">
             {t('platform.support.heading', { name: centre.name })}
           </Text>
           <Text variant="small" tone="muted">
@@ -236,7 +236,7 @@ function InsideView({ data, onEnded }: { data: SupportView; onEnded: () => void 
       </Tile>
       <Tile gap={3.5}>
         <View className="flex-row flex-wrap items-center justify-between gap-2">
-          <Text accessibilityRole="header" className="font-bold text-[18px] leading-[24px]">
+          <Text accessibilityRole="header" className="font-bold text-card-title">
             {t('platform.support.dashboard', { name: data.centre.name })}
           </Text>
           {data.centre.owner ? (

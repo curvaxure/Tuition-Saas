@@ -49,8 +49,8 @@ export function TicketsScreen() {
               </Text>
             </Tile>
           ) : (
-            <View className={desktop ? 'flex-row items-start gap-[18px]' : 'gap-[18px]'}>
-              <View className={desktop ? 'w-[340px]' : undefined}>
+            <View className={desktop ? 'flex-row items-start gap-5' : 'gap-5'}>
+              <View className={desktop ? 'w-console-list' : undefined}>
                 <TicketList tickets={tickets.data} picked={current} onPick={setPicked} />
               </View>
               <View className="min-w-0 flex-1">
@@ -161,7 +161,7 @@ function TicketThread({ ticket }: { ticket: Ticket }) {
     <Tile gap={3.5}>
       <View className="flex-row flex-wrap items-start justify-between gap-3">
         <View className="min-w-0 flex-1">
-          <Text accessibilityRole="header" className="font-bold text-[18px] leading-[24px]">
+          <Text accessibilityRole="header" className="font-bold text-card-title">
             {ticket.subject}
           </Text>
           <Text variant="small" tone="muted">
@@ -221,7 +221,7 @@ function TicketThread({ ticket }: { ticket: Ticket }) {
         onChangeText={setBody}
         multiline
         numberOfLines={4}
-        className="min-h-[96px]"
+        className="min-h-24"
         error={error ?? undefined}
       />
       <View className="flex-row items-center gap-2">

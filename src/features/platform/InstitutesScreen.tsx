@@ -112,7 +112,7 @@ export function InstitutesScreen() {
         />
       ))}
       <View className="flex-1" />
-      <View className={phone ? 'w-full' : 'w-[280px]'}>
+      <View className={phone ? 'w-full' : 'w-search'}>
         <SearchPill
           value={query}
           onChangeText={setQuery}

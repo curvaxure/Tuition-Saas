@@ -97,7 +97,7 @@ function RevenueBody({ data }: { data: Revenue }) {
         main={
           <Tile gap={0} className="overflow-hidden">
             <View className="px-4 pb-1 pt-4">
-              <Text accessibilityRole="header" className="font-bold text-[18px] leading-[24px]">
+              <Text accessibilityRole="header" className="font-bold text-card-title">
                 {t('platform.revenue.renewalsTitle')}
               </Text>
             </View>
@@ -132,7 +132,7 @@ function RevenueBody({ data }: { data: Revenue }) {
           <>
             <Tile gap={0} className="overflow-hidden">
               <View className="px-4 pb-1 pt-4">
-                <Text accessibilityRole="header" className="font-bold text-[18px] leading-[24px]">
+                <Text accessibilityRole="header" className="font-bold text-card-title">
                   {t('platform.revenue.failedTitle')}
                 </Text>
               </View>
@@ -148,7 +148,7 @@ function RevenueBody({ data }: { data: Revenue }) {
               </Text>
             </Tile>
             <Tile gap={3}>
-              <Text accessibilityRole="header" className="font-bold text-[18px] leading-[24px]">
+              <Text accessibilityRole="header" className="font-bold text-card-title">
                 {t('platform.revenue.byPlan')}
               </Text>
               {data.by_plan.map((plan) => (

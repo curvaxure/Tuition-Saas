@@ -96,7 +96,7 @@ export function LockedFeature({ feature }: { feature: PlanFeature }) {
     <ScrollView
       contentContainerClassName={cn(
         'w-full flex-grow items-center justify-center gap-3.5 self-center p-6',
-        wide ? 'max-w-[640px]' : 'max-w-form',
+        wide ? 'max-w-state-page' : 'max-w-form',
       )}
     >
       <IconTile icon={Lock} tone="yellow" size={72} />
@@ -183,8 +183,8 @@ export function LimitReached({
             {t('billing.states.limitTitle', { limit, what: label })}
           </Text>
         </View>
-        <View className="h-2 overflow-hidden rounded-[4px] bg-subtle">
-          <View className="h-full w-full rounded-[4px] bg-warning" />
+        <View className="h-2 overflow-hidden rounded-full bg-subtle">
+          <View className="h-full w-full rounded-full bg-warning" />
         </View>
         <Text variant="small" tone="secondary">
           {t('billing.states.limitBody', { plan: plan.data?.plan_name ?? '', limit, what: label })}
@@ -246,7 +246,7 @@ export function PausedScreen() {
     }
   })();
   return (
-    <ScrollView contentContainerClassName="w-full max-w-[520px] flex-grow items-center justify-center gap-3.5 self-center p-6">
+    <ScrollView contentContainerClassName="w-full max-w-notice flex-grow items-center justify-center gap-3.5 self-center p-6">
       <IconTile icon={Pause} size={72} />
       {head ? (
         <>
@@ -305,7 +305,7 @@ export function RequirePlanRoom({
   const used = plan.data?.usage[what] ?? 0;
   if (limit === null || used < limit) return <>{children}</>;
   return (
-    <ScrollView contentContainerClassName="w-full max-w-[640px] self-center p-4 tablet:p-6">
+    <ScrollView contentContainerClassName="w-full max-w-state-page self-center p-4 tablet:p-6">
       <LimitReached what={what} limit={limit} onMarkLeft={onMarkLeft} />
     </ScrollView>
   );

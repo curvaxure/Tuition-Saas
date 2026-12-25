@@ -25,18 +25,12 @@ export function ConsolePage({
   const phone = useBreakpoint() === 'phone';
   return (
     <ScrollView
-      contentContainerClassName={cn(
-        'w-full gap-[18px]',
-        phone ? 'px-4 pb-8 pt-4' : 'px-8 pb-10 pt-6',
-      )}
+      contentContainerClassName={cn('w-full gap-5', phone ? 'px-4 pb-8 pt-4' : 'px-8 pb-10 pt-6')}
     >
       <View className="gap-2.5 flex-row flex-wrap items-center">
         <View className="min-w-0 flex-1">
           {typeof title === 'string' ? (
-            <Text
-              accessibilityRole="header"
-              className="font-bold text-[24px] leading-[30px] tracking-[-0.3px]"
-            >
+            <Text accessibilityRole="header" className="font-bold text-page-title tracking-page">
               {title}
             </Text>
           ) : (
@@ -71,7 +65,7 @@ export function StatCard({
         <Text variant="caption" tone="muted">
           {caption}
         </Text>
-        <Text numeric className="font-bold text-[28px] leading-[34px] tracking-[-0.5px]">
+        <Text numeric className="font-bold text-display tracking-display">
           {value}
         </Text>
         {note ? (
@@ -93,9 +87,9 @@ export function StatRow({ children }: { children: ReactNode }) {
 export function MainAndSide({ main, side }: { main: ReactNode; side: ReactNode }) {
   const desktop = useBreakpoint() === 'desktop';
   return (
-    <View className={desktop ? 'flex-row items-start gap-[18px]' : 'gap-[18px]'}>
-      <View className={desktop ? 'min-w-0 flex-1 gap-[18px]' : 'gap-[18px]'}>{main}</View>
-      <View className={desktop ? 'w-[380px] gap-4' : 'gap-4'}>{side}</View>
+    <View className={desktop ? 'flex-row items-start gap-5' : 'gap-5'}>
+      <View className={desktop ? 'min-w-0 flex-1 gap-5' : 'gap-5'}>{main}</View>
+      <View className={desktop ? 'w-console-side gap-4' : 'gap-4'}>{side}</View>
     </View>
   );
 }
@@ -118,7 +112,7 @@ export function Table({ columns, rows }: { columns: Column[]; rows: ReactNode[][
       <View className="flex-row border-b border-default">
         {columns.map((column) => (
           <View key={column.label || 'actions'} {...cell(column)}>
-            <Text tone="muted" className="font-bold text-[12px] uppercase tracking-[0.5px]">
+            <Text tone="muted" className="font-bold text-caption uppercase tracking-eyebrow">
               {column.label}
             </Text>
           </View>
@@ -160,11 +154,11 @@ export function FilterChip({
         on ? 'border-ink bg-ink' : 'border-strong bg-surface hover:bg-subtle',
       )}
     >
-      <Text tone={on ? 'inverse' : 'secondary'} className="font-semibold text-[14px]">
+      <Text tone={on ? 'onInk' : 'secondary'} className="font-semibold text-label">
         {label}
       </Text>
       {count === undefined ? null : (
-        <Text numeric tone={on ? 'inverse' : 'muted'} className="text-[14px]">
+        <Text numeric tone={on ? 'onInkMuted' : 'muted'} className="text-label">
           {String(count)}
         </Text>
       )}
@@ -186,7 +180,7 @@ export function SearchPill({
 }) {
   const { colors } = useTheme();
   return (
-    <View className="h-[46px] flex-row items-center gap-2 rounded-xl bg-subtle px-3.5">
+    <View className="h-12 flex-row items-center gap-2 rounded-xl bg-subtle px-3.5">
       <Icon icon={Search} size={20} tone="muted" />
       <TextInput
         accessibilityLabel={label}
@@ -226,14 +220,14 @@ export function Segmented<T extends string>({
               aria-pressed={on}
               onPress={() => onChange(option.value)}
               className={cn(
-                'h-[38px] items-center justify-center rounded-[10px] px-4',
+                'h-10 items-center justify-center rounded-lg px-4',
                 on && 'bg-surface shadow-sm',
               )}
             >
               <Text
                 tone={on ? 'primary' : 'muted'}
                 numberOfLines={1}
-                className="font-semibold text-[14px] leading-[18px]"
+                className="font-semibold text-label"
               >
                 {option.label}
               </Text>
