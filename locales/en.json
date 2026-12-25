@@ -2488,7 +2488,7 @@
     "log": "Log a request",
     "show": "Show",
     "open": "Open",
-    "handled": "Handled",
+    "handled": "Done",
     "noneOpen": "No open requests.",
     "noneHandled": "No handled requests yet.",
     "kinds": {
@@ -2534,7 +2534,8 @@
     "requestedBy": "Asked by (parent’s name)",
     "note": "Note (optional)",
     "save": "Save request",
-    "logged": "Request saved."
+    "logged": "Request saved.",
+    "openCount": "Waiting · {{count}}"
   },
   "myData": {
     "title": "My data",
