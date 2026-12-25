@@ -2115,7 +2115,13 @@
     "yourAnswer": "Your answer",
     "send": "Send",
     "sendAnswer": "Send answer",
-    "sent": "Sent"
+    "sent": "Sent",
+    "studentReply": "Write a reply",
+    "askTeacher": "Ask {{name}}",
+    "alreadyAsked": "Already asked",
+    "answeredLine_one": "Answered · {{count}} reply",
+    "answeredLine_other": "Answered · {{count}} replies",
+    "whoSees": "Your teachers and the other students in {{batch}} can read your doubt and its answers."
   },
   "enquiries": {
     "title": "Enquiries",
