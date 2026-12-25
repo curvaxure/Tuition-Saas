@@ -14,7 +14,7 @@ import {
   useLectureChangePolicy,
 } from '@/features/policies/useTeacherPolicies';
 import { SUBJECT_GLYPH } from '@/features/teacher/subjectGlyph';
-import { BackRow, Eyebrow, StickyBar, TeacherPage } from '@/features/teacher/parts';
+import { usePageHead, Eyebrow, StickyBar, TeacherPage } from '@/features/teacher/parts';
 import { formatDayShort, formatIstTime, istDate } from '@/lib/dates';
 import type { Lecture } from '@/services/timetableApi';
 import { SUBJECT_INK, subjectColour, subjectKind } from '@/theme/subjects';
@@ -43,7 +43,6 @@ export function TeacherLectureScreen() {
   const userId = state.status === 'signedIn' ? state.user.userId : '';
   const changePolicy = useLectureChangePolicy();
   const window = useAttendanceWindow();
-  const goBack = () => (router.canGoBack() ? router.back() : router.replace('/teacher/timetable'));
 
   const data = lecture.data;
   const live = data !== undefined && data.status === 'scheduled' && !data.onHoliday;
@@ -60,10 +59,10 @@ export function TeacherLectureScreen() {
   const join = (link: string) =>
     Linking.openURL(link).catch(() => toast.show(t('timetable.detail.openFailed'), 'error'));
 
+  usePageHead({ title: t('timetable.teacher.lecture') });
   return (
     <View className="flex-1">
       <TeacherPage narrow>
-        <BackRow title={t('timetable.teacher.lecture')} onBack={goBack} />
         <QueryView
           pending={lecture.isPending}
           error={lecture.isError}

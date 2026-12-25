@@ -194,7 +194,7 @@ Cancel, move or restore one upcoming lecture. The database tells the batch (Unit
 - **Used in** 3 files, 3 places:
   - [src/features/timetable/LectureDetailScreen.tsx](../../src/features/timetable/LectureDetailScreen.tsx) lines [147](../../src/features/timetable/LectureDetailScreen.tsx#L147)
   - [src/features/timetable/LectureEditor.tsx](../../src/features/timetable/LectureEditor.tsx) lines [87](../../src/features/timetable/LectureEditor.tsx#L87)
-  - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [131](../../src/features/timetable/TeacherLectureScreen.tsx#L131)
+  - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [130](../../src/features/timetable/TeacherLectureScreen.tsx#L130)
 
 ### src/features/timetable/LectureDetailScreen.tsx
 
@@ -757,7 +757,7 @@ A student's timetable (canvas S-Timetable, W-S-Timetable). Phones: a strip of th
 
 ### src/features/timetable/TeacherLectureScreen.tsx
 
-[src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) · 188 lines
+[src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) · 187 lines
 
 **Imports**
 
@@ -775,7 +775,7 @@ A student's timetable (canvas S-Timetable, W-S-Timetable). Phones: a strip of th
 | [src/features/policies/LectureRequestCard.tsx](../../src/features/policies/LectureRequestCard.tsx) | `LectureRequestCard` |
 | [src/features/policies/useTeacherPolicies.ts](../../src/features/policies/useTeacherPolicies.ts) | `useAttendanceWindow`, `useLectureChangePolicy` |
 | [src/features/teacher/subjectGlyph.ts](../../src/features/teacher/subjectGlyph.ts) | `SUBJECT_GLYPH` |
-| [src/features/teacher/parts.tsx](../../src/features/teacher/parts.tsx) | `BackRow`, `Eyebrow`, `StickyBar`, `TeacherPage` |
+| [src/features/teacher/parts.tsx](../../src/features/teacher/parts.tsx) | `usePageHead`, `Eyebrow`, `StickyBar`, `TeacherPage` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `formatDayShort`, `formatIstTime`, `istDate` |
 | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) (types) | `Lecture` |
 | [src/theme/subjects.ts](../../src/theme/subjects.ts) | `SUBJECT_INK`, `subjectColour`, `subjectKind` |

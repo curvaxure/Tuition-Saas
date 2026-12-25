@@ -18,7 +18,7 @@ import {
   useToast,
 } from '@/components/ui';
 import {
-  BackRow,
+  usePageHead,
   CountTile,
   DeleteRow,
   PanelCard,
@@ -62,17 +62,14 @@ export function TeacherAssignmentScreen() {
     else router.replace('/teacher/classes');
   };
 
+  usePageHead({
+    title: data?.title ?? t('content.teacher.assignments'),
+    sub: data
+      ? `${data.batchName} · ${t('assignments.due', { when: dueWhen(data.dueAt) })}`
+      : undefined,
+  });
   return (
     <TeacherPage>
-      <BackRow
-        title={data?.title ?? t('content.teacher.assignments')}
-        sub={
-          data
-            ? `${data.batchName} · ${t('assignments.due', { when: dueWhen(data.dueAt) })}`
-            : undefined
-        }
-        onBack={goBack}
-      />
       <QueryView
         pending={assignment.isPending}
         error={assignment.isError}
@@ -80,7 +77,7 @@ export function TeacherAssignmentScreen() {
       >
         {data ? (
           editing ? (
-            <View className="w-full max-w-reading">
+            <View className="w-full">
               <AssignmentEditor
                 target={{
                   branchId: data.branchId,
@@ -88,6 +85,8 @@ export function TeacherAssignmentScreen() {
                   subjectId: data.subjectId,
                 }}
                 row={{ ...data, fileName: null, fileSize: null }}
+                batchName={data.batchName}
+                subjectName={data.subjectName}
                 onDone={() => {
                   setEditing(false);
                   void assignment.refetch();

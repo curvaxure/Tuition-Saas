@@ -109,9 +109,12 @@ describe('QuizEditor', () => {
     await fireEvent.changeText(screen.getByLabelText('Option A'), '3');
     await fireEvent.changeText(screen.getByLabelText('Option B'), '4');
     await fireEvent.press(screen.getByRole('radio', { name: 'B' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Add written question' }));
-    await fireEvent.changeText(screen.getAllByLabelText('Question')[1], 'Why?');
-    expect(screen.getByText('2 questions · 6 marks')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Written' }));
+    // The new question opens; the first closes to its canvas card.
+    await fireEvent.changeText(screen.getByLabelText('Question'), 'Why?');
+    expect(screen.getByText('Questions · 2')).toBeTruthy();
+    expect(screen.getByText('Q1 · Multiple choice · 1 mark')).toBeTruthy();
+    expect(screen.getByText('2 + 2 = ?')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Save draft' }));
     await waitFor(() =>
       expect(mockSave.mock.calls[0]?.[0]).toMatchObject({

@@ -229,7 +229,7 @@ Policy "Teachers cancel or move their own lecture: needs approval". The teacher 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
   - [src/features/timetable/LectureDetailScreen.tsx](../../src/features/timetable/LectureDetailScreen.tsx) lines [148](../../src/features/timetable/LectureDetailScreen.tsx#L148)
-  - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [132](../../src/features/timetable/TeacherLectureScreen.tsx#L132)
+  - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [131](../../src/features/timetable/TeacherLectureScreen.tsx#L131)
 
 ### src/features/policies/LectureRequestsQueue.tsx
 

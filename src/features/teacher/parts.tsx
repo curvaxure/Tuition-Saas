@@ -21,6 +21,7 @@ import {
   type IconTileTone,
   type IconTone,
 } from '@/components/ui';
+import { useShellHeader } from '@/features/shell/shellHeader';
 import { cn } from '@/lib/cn';
 import { formatIstTime } from '@/lib/dates';
 import { useBreakpoint } from '@/lib/useBreakpoint';
@@ -315,9 +316,18 @@ export function greetingPart(now: Date = new Date()): 'morning' | 'afternoon' | 
 }
 
 /**
- * Canvas .top on a page opened from a list (.back + the page title): a
- * 40 px back button pulled into the edge and the title, inside the body
- * (the shell's top bar keeps the section's name).
+ * Canvas .top / .wtop of a page opened from a list: the shell's top bar
+ * shows the page title, the line under it and a back arrow, and phones
+ * drop the tab bar (as on the canvas sub pages).
+ */
+export function usePageHead({ title, sub }: { title: string; sub?: string }): void {
+  useShellHeader({ title, subtitle: sub, back: true, hideTabs: true });
+}
+
+/**
+ * A state opened in place inside a page (a form, a month, a drill-down) (.back + the page title): a
+ * with its own back: a 40 px back button pulled into the edge and the
+ * title, inside the body; back closes the state.
  */
 export function BackRow({
   title,
@@ -413,9 +423,12 @@ export function DeleteRow({
   deleteLabel,
   deleting,
   onDelete,
+  divider = true,
 }: {
   title: string;
   sub: string;
+  /** The hairline above the row (off when it is the card's first row). */
+  divider?: boolean;
   question: string;
   keepLabel: string;
   deleteLabel: string;
@@ -426,7 +439,7 @@ export function DeleteRow({
   return (
     <>
       <ListItem
-        divider
+        divider={divider}
         icon={Trash2}
         iconTone="r"
         title={title}

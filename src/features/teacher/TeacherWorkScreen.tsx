@@ -198,6 +198,8 @@ function WorkList({
             }}
             row={null}
             onDone={closeAdd}
+            batchName={target.batchName}
+            subjectName={target.subjectName}
           />
         ) : (
           <QuizEditor
@@ -207,6 +209,8 @@ function WorkList({
               subjectId: target.subjectId,
             }}
             quiz={null}
+            batchName={target.batchName}
+            subjectName={target.subjectName}
             onDone={(id) => {
               closeAdd();
               if (id) open(id);

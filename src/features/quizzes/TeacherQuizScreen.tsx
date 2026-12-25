@@ -20,7 +20,7 @@ import {
 import { dueWhen } from '@/features/assignments/AssignmentsTab';
 import { formatMarks } from '@/features/assignments/schema';
 import {
-  BackRow,
+  usePageHead,
   CountTile,
   DeleteRow,
   PanelCard,
@@ -63,17 +63,14 @@ export function TeacherQuizScreen() {
     else router.replace('/teacher/classes');
   };
 
+  usePageHead({
+    title: data?.title ?? t('quizzes.teacher.title'),
+    sub: data
+      ? t('quizzes.teacher.sub', { batch: data.batchName, when: dueWhen(data.closesAt) })
+      : undefined,
+  });
   return (
     <TeacherPage>
-      <BackRow
-        title={data?.title ?? t('quizzes.teacher.title')}
-        sub={
-          data
-            ? t('quizzes.teacher.sub', { batch: data.batchName, when: dueWhen(data.closesAt) })
-            : undefined
-        }
-        onBack={goBack}
-      />
       {!enabled ? (
         <EmptyState icon={X} message={t('errors.featureOff')} />
       ) : (
@@ -84,7 +81,7 @@ export function TeacherQuizScreen() {
         >
           {data ? (
             editing ? (
-              <View className="w-full max-w-reading">
+              <View className="w-full">
                 <QuizEditor
                   target={{
                     branchId: data.branchId,

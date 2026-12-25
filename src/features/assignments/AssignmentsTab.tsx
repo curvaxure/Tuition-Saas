@@ -1,45 +1,25 @@
-import { zodResolver } from '@hookform/resolvers/zod';
 import type { TFunction } from 'i18next';
 import { router } from 'expo-router';
-import { ClipboardList, FileText, Plus, X } from 'lucide-react-native';
+import { ClipboardList, Plus } from 'lucide-react-native';
 import { useState } from 'react';
-import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import type { z } from 'zod';
 
-import { ChoiceChips, EditorCard, QueryView } from '@/components/editor';
+import { QueryView } from '@/components/editor';
 import { FilterButton } from '@/components/filterButton';
 import { ListSearch } from '@/components/listSearch';
-import { FileUploader } from '@/components/files/FileUploader';
-import { FormDateField, FormSelect, FormTextField, useSaveError } from '@/components/formFields';
-import { Button, Card, EmptyState, ListItem, StatusLabel, Text, useToast } from '@/components/ui';
-import { DeleteButton } from '@/features/content/parts';
+import { Button, Card, EmptyState, ListItem, StatusLabel } from '@/components/ui';
 import type { ContentSection } from '@/features/content/ContentHomeScreen';
 import { CONTENT_FOLDER } from '@/features/content/ContentHomeScreen';
-import {
-  addDays,
-  formatDate,
-  formatIstTime,
-  istClock,
-  istDate,
-  istInstant,
-  todayIst,
-} from '@/lib/dates';
-import { toAppError } from '@/lib/errors';
-import { formatBytes } from '@/lib/files';
+import { formatDate, formatIstTime, istDate } from '@/lib/dates';
 import { matchesText } from '@/lib/search';
 import type { AssignmentRow } from '@/services/assignmentsApi';
 
-import { useAssignments, useDeleteAssignment, useSaveAssignment } from './queries';
-import {
-  assignmentSchema,
-  DUE_TIMES,
-  formatMarks,
-  LATE_RULES,
-  type AssignmentForm,
-  type LateRule,
-} from './schema';
+import { useAssignments } from './queries';
+import { formatMarks } from './schema';
+import { AssignmentEditor } from './AssignmentEditor';
+
+export { AssignmentEditor };
 
 interface Target {
   branchId: string;
@@ -218,212 +198,5 @@ export function AssignmentsTab({
         )}
       </QueryView>
     </View>
-  );
-}
-
-/** The late rule an assignment was saved with. */
-function lateRuleOf(row: Pick<AssignmentRow, 'dueAt' | 'closesAt'> | null): LateRule {
-  if (!row?.closesAt) return 'allowed';
-  return Date.parse(row.closesAt) <= Date.parse(row.dueAt) ? 'none' : 'until';
-}
-
-/** Set or change an assignment. */
-export function AssignmentEditor({
-  target,
-  row,
-  onDone,
-}: {
-  target: Target;
-  /** Null sets a new one. */
-  row: Pick<
-    AssignmentRow,
-    | 'id'
-    | 'title'
-    | 'instructions'
-    | 'dueAt'
-    | 'closesAt'
-    | 'maxMarks'
-    | 'fileId'
-    | 'fileName'
-    | 'fileSize'
-  > | null;
-  onDone: () => void;
-}) {
-  const { t } = useTranslation();
-  const toast = useToast();
-  const save = useSaveAssignment();
-  const remove = useDeleteAssignment();
-  const saveError = useSaveError(save.error);
-  const [file, setFile] = useState<{ id: string; name: string; size: number } | null>(
-    row?.fileId ? { id: row.fileId, name: row.fileName ?? '', size: row.fileSize ?? 0 } : null,
-  );
-  const { control, handleSubmit } = useForm<
-    AssignmentForm,
-    unknown,
-    z.output<typeof assignmentSchema>
-  >({
-    resolver: zodResolver(assignmentSchema),
-    defaultValues: {
-      title: row?.title ?? '',
-      instructions: row?.instructions ?? '',
-      dueOn: row ? istDate(row.dueAt) : addDays(todayIst(), 7),
-      dueTime: row ? istClock(row.dueAt) : '20:00',
-      maxMarks: row ? String(row.maxMarks) : '10',
-      late: lateRuleOf(row),
-      closesOn: row?.closesAt
-        ? istDate(row.closesAt)
-        : addDays(row ? istDate(row.dueAt) : todayIst(), row ? 7 : 14),
-    },
-  });
-  const late = useWatch({ control, name: 'late' });
-
-  const times = DUE_TIMES.includes(row ? istClock(row.dueAt) : '20:00')
-    ? DUE_TIMES
-    : [...DUE_TIMES, istClock(row?.dueAt ?? '')].sort();
-
-  const onSave = handleSubmit((values) =>
-    save.mutate(
-      {
-        id: row?.id ?? null,
-        ...target,
-        title: values.title,
-        instructions: values.instructions,
-        dueAt: istInstant(values.dueOn, values.dueTime),
-        closesAt:
-          values.late === 'allowed'
-            ? null
-            : istInstant(values.late === 'none' ? values.dueOn : values.closesOn, values.dueTime),
-        maxMarks: Number(values.maxMarks),
-        fileId: file?.id ?? null,
-      },
-      {
-        onSuccess: () => {
-          toast.show(row ? t('assignments.saved') : t('assignments.posted'), 'success');
-          onDone();
-        },
-      },
-    ),
-  );
-
-  return (
-    <EditorCard
-      title={row ? t('assignments.editTitle') : t('assignments.newTitle')}
-      onSave={() => void onSave()}
-      onCancel={onDone}
-      saving={save.isPending}
-      errorMessage={saveError}
-    >
-      <FormTextField
-        control={control}
-        name="title"
-        label={t('assignments.title')}
-        maxLength={120}
-      />
-      <FormTextField
-        control={control}
-        name="instructions"
-        label={t('assignments.instructions')}
-        multiline
-        maxLength={4000}
-      />
-      <View className="gap-4 tablet:flex-row">
-        <FormDateField control={control} name="dueOn" label={t('assignments.dueOn')} />
-        <View className="tablet:flex-1">
-          <FormSelect
-            control={control}
-            name="dueTime"
-            label={t('assignments.dueTime')}
-            options={times.map((clock) => ({
-              value: clock,
-              label: formatIstTime(istInstant('2026-01-01', clock)),
-            }))}
-          />
-        </View>
-        <View className="tablet:flex-1">
-          <FormTextField
-            control={control}
-            name="maxMarks"
-            label={t('assignments.maxMarks')}
-            keyboardType="number-pad"
-            maxLength={4}
-          />
-        </View>
-      </View>
-      <View className="gap-2">
-        <Text variant="small" tone="secondary" className="font-semibold">
-          {t('assignments.lateRule.label')}
-        </Text>
-        <Controller
-          control={control}
-          name="late"
-          render={({ field }) => (
-            <ChoiceChips<LateRule>
-              label={t('assignments.lateRule.label')}
-              options={LATE_RULES.map((value) => ({
-                value,
-                label: t(`assignments.lateRule.${value}`),
-              }))}
-              value={field.value}
-              onChange={field.onChange}
-            />
-          )}
-        />
-        {late === 'until' ? (
-          <FormDateField
-            control={control}
-            name="closesOn"
-            label={t('assignments.lateRule.closesOn')}
-          />
-        ) : null}
-        <Text variant="small" tone="muted">
-          {t(`assignments.lateRule.${late}Hint`)}
-        </Text>
-      </View>
-      <View className="gap-2">
-        <Text variant="small" tone="secondary" className="font-semibold">
-          {t('assignments.worksheet')}
-        </Text>
-        {file ? (
-          <View className="flex-row items-center">
-            <View className="min-w-0 flex-1">
-              <ListItem icon={FileText} title={file.name} subtitle={formatBytes(file.size)} />
-            </View>
-            <Button
-              label={t('assignments.removeWorksheet')}
-              icon={X}
-              variant="ghost"
-              onPress={() => setFile(null)}
-            />
-          </View>
-        ) : null}
-        <FileUploader
-          target={{ area: 'content', branchId: target.branchId }}
-          label={file ? t('content.note.replace') : t('assignments.addWorksheet')}
-          disabled={save.isPending}
-          onUploaded={(id, picked) => setFile({ id, name: picked.name, size: picked.size })}
-        />
-      </View>
-      {row ? null : (
-        <Text variant="small" tone="muted">
-          {t('assignments.tellsStudents')}
-        </Text>
-      )}
-      {row ? (
-        <DeleteButton
-          label={t('content.delete')}
-          question={t('assignments.deleteConfirm', { title: row.title })}
-          deleting={remove.isPending}
-          onDelete={() =>
-            remove.mutate(row.id, {
-              onSuccess: () => {
-                toast.show(t('content.deleted'));
-                onDone();
-              },
-              onError: (error) => toast.show(t(toAppError(error).messageKey), 'error'),
-            })
-          }
-        />
-      ) : null}
-    </EditorCard>
   );
 }
