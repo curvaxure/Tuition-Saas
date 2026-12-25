@@ -244,6 +244,30 @@
       "day": "{{day}}, {{count}} lectures",
       "more": "+{{count}} more",
       "noLectures": "No lectures on this day."
+    },
+    "student": {
+      "previousWeek": "Previous week",
+      "nextWeek": "Next week",
+      "to": "to",
+      "thisWeek": "This week",
+      "count_one": "{{count}} lecture",
+      "count_other": "{{count}} lectures",
+      "noClasses": "No classes",
+      "sunday": "Enjoy your Sunday.",
+      "noClassesDay": "Nothing on this day.",
+      "noneThisWeek": "No lectures this week."
+    },
+    "studentLecture": {
+      "absent": "I'll be absent",
+      "startsIn_one": "Starts in {{count}} minute",
+      "startsIn_other": "Starts in {{count}} minutes",
+      "over": "This lecture is over",
+      "time": "{{from}} to {{to}}",
+      "marked": "Attendance is marked in class",
+      "forThis": "For this lecture",
+      "recording": "Recording on YouTube",
+      "cantCome": "Can't come? Tell the centre from I will be absent on Home.",
+      "title": "Lecture"
     }
   },
   "auth": {
@@ -1016,23 +1040,36 @@
     "withdrawConfirm": "Withdraw this request?",
     "withdrawYes": "Withdraw request",
     "keep": "Keep it",
-    "withdrawn": "Request withdrawn"
+    "withdrawn": "Request withdrawn",
+    "range": "{{from}} to {{to}}"
   },
   "newLeave": {
-    "back": "Leave",
     "title": "I will be absent",
-    "intro": "Choose the days and say why. The centre will call your parent before deciding.",
     "from": "From",
     "to": "To",
     "reason": "Reason",
-    "reasonHint": "For example: family wedding, doctor's appointment.",
     "covers_one": "This covers {{count}} lecture:",
     "covers_other": "This covers {{count}} lectures:",
     "noLectures": "You have no lectures on these days.",
     "more_one": "and {{count}} more",
     "more_other": "and {{count}} more",
     "send": "Send request",
-    "sent": "Request sent. The centre will call your parent."
+    "whichDay": "Which day?",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "otherDays": "Other days",
+    "lectures": "Lectures you'll miss",
+    "reasons": {
+      "notWell": "Not well",
+      "family": "Family",
+      "schoolExam": "School exam",
+      "other": "Other"
+    },
+    "details": "Details",
+    "detailsHint": "Anything else the centre should know",
+    "sentTitle": "Request sent",
+    "sentBody": "The centre will call your parent, then approve or reject. You'll get a notification.",
+    "seeRequests": "See my requests"
   },
   "leaveRequests": {
     "title": "Leave requests",
@@ -1286,7 +1323,27 @@
     "cancelled": "cancelled",
     "messages": "Messages from the office",
     "refunds": "Refunds",
-    "carried": "Moved to next year's fees"
+    "carried": "Moved to next year's fees",
+    "paidBar": "Paid so far",
+    "payAtDesk": "Pay at the centre's front desk. You'll get a receipt here.",
+    "openReceipt": "Receipt {{number}}, {{line}}",
+    "receipt": {
+      "title": "Receipt",
+      "notFound": "This receipt could not be found.",
+      "number": "Receipt",
+      "date": "Date",
+      "student": "Student",
+      "for": "For",
+      "forYear": "{{year}} fee",
+      "mode": "Mode",
+      "modeRef": "{{mode}} · ref {{ref}}",
+      "receivedBy": "Received by",
+      "amount": "Amount",
+      "savePdf": "Save PDF",
+      "shareButton": "Share",
+      "print": "Print",
+      "share": "{{centre}}: receipt {{number}} for {{name}}, {{amount}}, paid {{date}}."
+    }
   },
   "content": {
     "home": {
@@ -1364,7 +1421,37 @@
       "youtube": "Paste a YouTube video link, like https://youtu.be/…",
       "body": "Keep the class note under 4,000 characters."
     },
-    "searchHint": "Title, text or file name"
+    "searchHint": "Title, text or file name",
+    "student": {
+      "search": "Search subjects",
+      "dueBadge_one": "{{count}} due",
+      "dueBadge_other": "{{count}} due",
+      "resultsOut": "{{name}} results are out",
+      "resultsHint": "Marks and report cards",
+      "notFound": "This subject is not in your Classroom.",
+      "notes": "Notes",
+      "recordings": "Recordings",
+      "recordingsTitle": "Recordings",
+      "classNotes": "Class notes",
+      "assignments": "Assignments",
+      "quizzes": "Quizzes",
+      "doubts": "Doubts",
+      "doubtsHere": "Doubts in this subject",
+      "doubtsLine_one": "{{count}} question · {{answered}} answered",
+      "doubtsLine_other": "{{count}} questions · {{answered}} answered",
+      "emptyTitle": "Nothing here yet",
+      "empty": "Your teacher has not added this yet.",
+      "recorded": "Recorded {{date}}",
+      "watch": "Watch",
+      "close": "Close",
+      "classNoteOf": "Class note, {{date}}",
+      "from": "From {{name}}",
+      "readNote": "Shows the note and the photo of the board",
+      "submitted": "Submitted {{date}}",
+      "due": "Due {{date}}",
+      "quizLine_one": "{{count}} question · open till {{date}}",
+      "quizLine_other": "{{count}} questions · open till {{date}}"
+    }
   },
   "assignments": {
     "due": "Due {{when}}",
@@ -1453,6 +1540,16 @@
       "noneHint": "Turn-ins stop at the due time.",
       "closesNote": "Closes {{when}}",
       "noneNote": "No late turn-ins"
+    },
+    "student": {
+      "instructions": "Instructions",
+      "upload": "Upload your answer",
+      "sources": "Camera, gallery or a file",
+      "files_one": "{{count}} file",
+      "files_other": "{{count}} files",
+      "notGraded": "Not graded yet",
+      "gradeLater": "{{name}} will grade this after the due date.",
+      "title": "Assignment"
     }
   },
   "announcements": {
@@ -1562,7 +1659,13 @@
       "published": "Sent",
       "rejected": "Not approved"
     },
-    "anyStatus": "Any status"
+    "anyStatus": "Any status",
+    "student": {
+      "all": "All",
+      "office": "From office",
+      "teachers": "From teachers",
+      "noneFrom": "No updates from them yet."
+    }
   },
   "dashboard": {
     "title": "Dashboard",
@@ -1914,22 +2017,36 @@
       "marks": "Marks from 1 to 100.",
       "tooMany": "A quiz can have up to 50 questions.",
       "writtenMarks": "Marks from 0 to {{max}}, in halves (for example 3.5)."
+    },
+    "student": {
+      "questionOf": "Question {{number}} of {{count}}",
+      "progress": "Questions done",
+      "skip": "Skip",
+      "next": "Next",
+      "back": "Back",
+      "title": "Quiz"
     }
   },
   "myExams": {
     "title": "Exams and results",
     "none": "No results yet. They appear here once your tuition publishes them.",
-    "chartTitle": "Your progress (percentage per exam)",
     "chartLabel": "Percentage per exam: {{list}}",
-    "showTable": "Show as table",
-    "showChart": "Show as chart",
     "notYet": "Not entered",
     "total": "Total",
     "reportCard": "Report card (PDF)",
     "reportCardFor": "Report card of {{name}} (PDF)",
     "year": "Academic year",
     "noneThatYear": "No published results for that year.",
-    "reportCardOutdated": "A mark changed after this report card was made. Your tuition will make a new one."
+    "reportCardOutdated": "A mark changed after this report card was made. Your tuition will make a new one.",
+    "marksOnly": "Marks only, no grades",
+    "progressTitle": "Your progress",
+    "progressSub": "Percent in each test",
+    "publishedShort": "Published",
+    "marks": "Marks",
+    "exam": "Exam",
+    "reportCardHead": "Report card",
+    "comingIn": "Marks coming in",
+    "pdf": "PDF"
   },
   "exams": {
     "title": "Exams",
@@ -2062,7 +2179,16 @@
     "yourAnswer": "Your answer",
     "send": "Send",
     "sendAnswer": "Send answer",
-    "sent": "Sent"
+    "sent": "Sent",
+    "studentReply": "Write a reply",
+    "askTeacher": "Ask {{name}}",
+    "alreadyAsked": "Already asked",
+    "answeredLine_one": "Answered · {{count}} reply",
+    "answeredLine_other": "Answered · {{count}} replies",
+    "whoSees": "Your teachers and the other students in {{batch}} can read your doubt and its answers.",
+    "student": {
+      "title": "Doubt"
+    }
   },
   "enquiries": {
     "title": "Enquiries",
@@ -2322,7 +2448,38 @@
     "nothingDue": "Nothing to turn in. Well done.",
     "updates": "Latest updates",
     "noUpdates": "No updates yet.",
-    "absent": "I will be absent"
+    "absent": "I will be absent",
+    "attendanceShort": "Attendance",
+    "lastTest": "Last test",
+    "week": "Week",
+    "all": "All",
+    "seeAll": "See all",
+    "seeAllUpdates": "See all updates",
+    "updatesRecent": "Latest updates · {{count}} most recent",
+    "inClass": "In class now",
+    "startsIn_one": "Starts in {{count}} min",
+    "startsIn_other": "Starts in {{count}} min",
+    "over": "Over",
+    "join": "Join",
+    "fromOffice": "Office",
+    "fromCentre": "From the centre",
+    "when": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "days_one": "{{count}} day ago",
+      "days_other": "{{count}} days ago",
+      "weeks_one": "{{count}} week ago",
+      "weeks_other": "{{count}} weeks ago"
+    },
+    "absentSheet": {
+      "title": "Missing class?",
+      "body": "Tell the centre before you miss class. They will call your parent, then approve or reject.",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "pick": "Pick dates",
+      "continue": "Continue",
+      "notNow": "Not now"
+    }
   },
   "transfers": {
     "title": "Transfers",
@@ -2413,7 +2570,7 @@
     },
     "warn": {
       "export": "The office prepares a copy of everything stored about the student and gives it to you.",
-      "delete": "The account will be deleted. It can be restored for 30 days by asking the office; after that personal details are removed. Fee and mark records stay, as the law requires.",
+      "delete": "It can be restored for 30 days by asking the office; then personal details are removed. Fee and mark records stay, as the law requires.",
       "withdraw_consent": "Withdrawing consent closes the account: the student can no longer use the app."
     },
     "requestedBy": "Parent’s name",
@@ -2421,8 +2578,8 @@
     "send": "Send request",
     "sent": "Request sent. The office will reply.",
     "requests": "Your requests",
-    "noRequests": "No requests yet.",
-    "onlyParent": "A parent or guardian should send these requests."
+    "onlyParent": "A parent or guardian should send these requests.",
+    "fullName": "Full name"
   },
   "saas": {
     "brandName": "[Your brand]",
@@ -4553,5 +4710,35 @@
       "saved": "Your teaching subjects are saved",
       "stopped": "You no longer teach any subject"
     }
+  },
+  "studentMe": {
+    "attendanceYear": "{{percent}}% this year",
+    "attendanceHint": "Your lectures and marks",
+    "examsHint": "Marks and report cards",
+    "feesHint": "Installments and receipts",
+    "updatesHint": "Notices from the office and teachers",
+    "profileTab": "Profile",
+    "thisYear": "This year",
+    "thisYearLower": "this year",
+    "ofLectures": "{{attended}} of {{count}}",
+    "absent": "Absent",
+    "onLeave_one": "{{count}} on leave",
+    "onLeave_other": "{{count}} on leave",
+    "late": "Late",
+    "subject": "Subject",
+    "present": "Present",
+    "percent": "Percent",
+    "presentOf": "{{attended}} of {{count}}",
+    "openAttendance": "Open my attendance",
+    "openAll": "Open all",
+    "ofYear": "of {{amount}} for {{year}}",
+    "feesNote": "Only you see this. The centre sends a reminder if a payment is due.",
+    "openFees": "Open my fees",
+    "noUpdates": "No updates yet.",
+    "parent": "Parent",
+    "openProfile": "Photo and all details",
+    "exportHint": "The office prepares it for your parent",
+    "withdrawHint": "Closes the account",
+    "deleteHint": "30 days to change your mind"
   }
 }

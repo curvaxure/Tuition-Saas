@@ -1,5 +1,5 @@
-import { AssignmentScreen } from '@/features/assignments/AssignmentScreen';
+import { StudentAssignmentScreen } from '@/features/assignments/StudentAssignmentScreen';
 
 export default function StudentClassroomAssignmentRoute() {
-  return <AssignmentScreen section="student" />;
+  return <StudentAssignmentScreen />;
 }

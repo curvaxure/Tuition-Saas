@@ -6,6 +6,7 @@ import { ToastProvider } from '@/components/ui';
 import type { MyDetails } from '@/services/profileApi';
 
 import { ProfileScreen } from '../ProfileScreen';
+import { StudentProfileScreen } from '../StudentProfileScreen';
 
 const mockDetails = jest.fn<Promise<MyDetails>, []>();
 const mockSetAvatar = jest.fn().mockResolvedValue(undefined);
@@ -13,6 +14,9 @@ const mockUpdate = jest.fn().mockResolvedValue(undefined);
 const mockSetInfo = jest.fn().mockResolvedValue(undefined);
 
 jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
+jest.mock('expo-router', () => ({
+  router: { back: jest.fn(), replace: jest.fn(), push: jest.fn(), canGoBack: () => true },
+}));
 // The Centre head's teaching card has its own test (policies).
 jest.mock('@/features/policies/MyTeachingCard', () => ({ MyTeachingCard: () => null }));
 jest.mock('@/services/profileApi', () => ({
@@ -135,5 +139,27 @@ describe('profile', () => {
       expect(mockSetInfo).toHaveBeenCalledWith('u1', { dateOfBirth: '', address: 'Camp, Pune' }),
     );
     expect(mockUpdate).toHaveBeenCalled();
+  });
+});
+
+describe('student profile (S-Profile)', () => {
+  it('shows studies and the parent as rows, read-only, and who to ask for changes', async () => {
+    mockDetails.mockResolvedValue(student());
+    await wrap(<StudentProfileScreen />);
+    expect(await screen.findByText('Class 9 · 9 State Evening')).toBeTruthy();
+    expect(screen.getByText('Aarav Shah')).toBeTruthy();
+    expect(screen.getByText('Rohan Shah')).toBeTruthy();
+    expect(screen.getByText('City School')).toBeTruthy();
+    expect(
+      screen.getByText('To change any of these details, contact your branch admin.'),
+    ).toBeTruthy();
+  });
+
+  it('changes the photo from the camera button', async () => {
+    mockDetails.mockResolvedValue(student({ avatarFileId: 'p1' }));
+    await wrap(<StudentProfileScreen />);
+    await fireEvent.press(await screen.findByLabelText('Photo options'));
+    await fireEvent.press(screen.getByText('Remove photo'));
+    await waitFor(() => expect(mockSetAvatar).toHaveBeenCalledWith(null));
   });
 });

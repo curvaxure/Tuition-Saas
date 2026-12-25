@@ -1,12 +1,19 @@
-import { router } from 'expo-router';
-import { ArrowLeft, ClipboardCheck } from 'lucide-react-native';
+import { ClipboardCheck } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { ChoiceChips, PageBody, QueryView } from '@/components/editor';
-import { Button, Card, EmptyState, Heading, ListItem, StatusLabel, Text } from '@/components/ui';
+import { QueryView } from '@/components/editor';
+import { Card, EmptyState, ListItem, Segmented, StatusLabel, Text } from '@/components/ui';
 import { useSession } from '@/features/auth/SessionProvider';
+import {
+  Eyebrow,
+  PageHeader,
+  Ring,
+  StudentBody,
+  SubjectBar,
+  SubjectTile,
+} from '@/features/student/parts';
 import { useAcademicYears } from '@/features/shell/queries';
 import { addDays, formatDayShort, formatIstTime, istDate, todayIst } from '@/lib/dates';
 import type { AcademicYear } from '@/services/api';
@@ -55,8 +62,27 @@ export function summarise(marks: readonly StudentMark[]) {
   };
 }
 
-/** A student's own attendance (Me → My attendance): summary, per subject, every lecture. */
+/** A student's own attendance (canvas S-Attendance): Me → My attendance. */
 export function MyAttendanceScreen() {
+  return (
+    <StudentBody reading>
+      <MyAttendanceHeader />
+      <MyAttendanceContent />
+    </StudentBody>
+  );
+}
+
+function MyAttendanceHeader() {
+  const { t } = useTranslation();
+  return <PageHeader title={t('myAttendance.title')} fallback="/student/me" />;
+}
+
+/**
+ * The period switch, the yellow summary card with its ring, each subject
+ * with a bar in its colour, and every lecture with its mark. Also the
+ * Attendance panel of the wide Me page (W-S-Me).
+ */
+export function MyAttendanceContent() {
   const { t } = useTranslation();
   const { state } = useSession();
   const studentId = state.status === 'signedIn' ? state.user.userId : '';
@@ -72,19 +98,9 @@ export function MyAttendanceScreen() {
   const subjects = [...new Set(all.map((mark) => mark.subjectName))].sort();
 
   return (
-    <PageBody>
-      <View className="flex-row">
-        <Button
-          label={t('nav.me')}
-          icon={ArrowLeft}
-          variant="ghost"
-          onPress={() => (router.canGoBack() ? router.back() : router.replace('/student/me'))}
-        />
-      </View>
-      <Heading variant="title">{t('myAttendance.title')}</Heading>
-      <ChoiceChips
+    <>
+      <Segmented
         label={t('myAttendance.period')}
-        oneLine
         options={[
           { value: 'month' as const, label: t('myAttendance.month') },
           { value: 'year' as const, label: t('myAttendance.year') },
@@ -100,76 +116,78 @@ export function MyAttendanceScreen() {
         {all.length === 0 ? (
           <EmptyState icon={ClipboardCheck} message={t('myAttendance.none')} />
         ) : (
-          <View className="w-full max-w-reading gap-4">
-            <Card className="gap-1">
-              <Text variant="title">
-                {total.percent === null
-                  ? t('myAttendance.noneMarked')
-                  : t('myAttendance.percent', { percent: total.percent })}
-              </Text>
-              <Text tone="secondary">
-                {t('myAttendance.summary', {
-                  attended: total.attended,
-                  count: total.marked,
-                  late: total.late,
-                  absent: total.absent,
-                })}
-                {total.onLeave > 0
-                  ? ` · ${t('attendance.onLeaveCount', { count: total.onLeave })}`
-                  : ''}
-              </Text>
+          <>
+            <Card tone="accent" className="flex-row items-center gap-4.5">
+              <Ring percent={total.percent ?? 0} />
+              <View className="min-w-0 flex-1">
+                <Text tone="onAccent" className="font-extrabold text-title">
+                  {total.percent === null
+                    ? t('myAttendance.noneMarked')
+                    : t('myAttendance.percent', { percent: total.percent })}
+                </Text>
+                <Text tone="onAccent" className="font-medium text-label">
+                  {t('myAttendance.summary', {
+                    attended: total.attended,
+                    count: total.marked,
+                    late: total.late,
+                    absent: total.absent,
+                  })}
+                  {total.onLeave > 0
+                    ? ` · ${t('attendance.onLeaveCount', { count: total.onLeave })}`
+                    : ''}
+                </Text>
+              </View>
             </Card>
-            <View className="gap-2">
-              <Heading variant="heading">{t('myAttendance.bySubject')}</Heading>
-              <Card padded={false} className="gap-0">
-                {subjects.map((subject, index) => {
-                  const part = summarise(all.filter((mark) => mark.subjectName === subject));
-                  return (
-                    <ListItem
-                      key={subject}
-                      title={subject}
-                      right={
-                        <Text tone="secondary">
-                          {part.percent === null
-                            ? t('myAttendance.notMarked')
-                            : t('myAttendance.subjectLine', {
-                                attended: part.attended,
-                                count: part.marked,
-                                percent: part.percent,
-                              })}
+            <Eyebrow>{t('myAttendance.bySubject')}</Eyebrow>
+            <Card className="gap-3.5">
+              {subjects.map((subject) => {
+                const part = summarise(all.filter((mark) => mark.subjectName === subject));
+                return (
+                  <View key={subject} className="gap-1.5">
+                    <View className="flex-row items-center justify-between gap-2">
+                      <View className="min-w-0 flex-1 flex-row items-center gap-2">
+                        <SubjectTile name={subject} size={28} />
+                        <Text className="font-semibold" numberOfLines={1}>
+                          {subject}
                         </Text>
-                      }
-                      className={
-                        index < subjects.length - 1 ? 'border-b border-default' : undefined
-                      }
-                    />
-                  );
-                })}
-              </Card>
-            </View>
-            <View className="gap-2">
-              <Heading variant="heading">{t('myAttendance.lectures')}</Heading>
-              <Card padded={false} className="gap-0">
-                {all.map((mark, index) => (
-                  <ListItem
-                    key={mark.lectureId}
-                    title={mark.subjectName}
-                    subtitle={`${formatDayShort(istDate(mark.startsAt))} · ${formatIstTime(mark.startsAt)}`}
-                    right={
-                      mark.status ? (
-                        <StatusLabel status={markStyle(mark.status)} />
-                      ) : (
-                        <StatusLabel status="notYet" label={t('myAttendance.notMarked')} />
-                      )
-                    }
-                    className={index < all.length - 1 ? 'border-b border-default' : undefined}
-                  />
-                ))}
-              </Card>
-            </View>
-          </View>
+                      </View>
+                      <Text variant="small" tone="muted" numeric>
+                        {part.percent === null
+                          ? t('myAttendance.notMarked')
+                          : t('myAttendance.subjectLine', {
+                              attended: part.attended,
+                              count: part.marked,
+                              percent: part.percent,
+                            })}
+                      </Text>
+                    </View>
+                    <SubjectBar name={subject} percent={part.percent ?? 0} />
+                  </View>
+                );
+              })}
+            </Card>
+            <Eyebrow>{t('myAttendance.lectures')}</Eyebrow>
+            <Card padded={false}>
+              {all.map((mark, index) => (
+                <ListItem
+                  key={mark.lectureId}
+                  left={<SubjectTile name={mark.subjectName} size={36} />}
+                  title={`${mark.subjectName} · ${formatDayShort(istDate(mark.startsAt))}`}
+                  subtitle={formatIstTime(mark.startsAt).toUpperCase()}
+                  divider={index > 0}
+                  right={
+                    mark.status ? (
+                      <StatusLabel status={markStyle(mark.status)} />
+                    ) : (
+                      <StatusLabel status="notYet" label={t('myAttendance.notMarked')} />
+                    )
+                  }
+                />
+              ))}
+            </Card>
+          </>
         )}
       </QueryView>
-    </PageBody>
+    </>
   );
 }
