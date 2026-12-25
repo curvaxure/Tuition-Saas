@@ -5,6 +5,8 @@
 44 files · 507 exports
 43 files · 516 exports
 42 files · 513 exports
+42 files · 542 exports
+43 files · 573 exports
 
 ## Backend used
 
@@ -15,7 +17,16 @@
 | Edge Function | `export-report` |  | [src/services/reportsApi.ts](../../src/services/reportsApi.ts) |
 | Edge Function | `export-student-data` |  | [src/services/dataRequestsApi.ts](../../src/services/dataRequestsApi.ts) |
 | Edge Function | `import-students` |  | [src/services/studentImportApi.ts](../../src/services/studentImportApi.ts) |
+| Edge Function | `billing-checkout` |  | [src/services/billingApi.ts](../../src/services/billingApi.ts) |
+| Edge Function | `close-centre` |  | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
+| Edge Function | `create-centre` |  | [src/services/centreApi.ts](../../src/services/centreApi.ts) |
+| Edge Function | `delete-my-account` |  | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
+| Edge Function | `export-centre-data` |  | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
+| Edge Function | `export-report` |  | [src/services/reportsApi.ts](../../src/services/reportsApi.ts) |
+| Edge Function | `export-student-data` |  | [src/services/dataRequestsApi.ts](../../src/services/dataRequestsApi.ts) |
+| Edge Function | `invoice-pdf` |  | [src/services/billingApi.ts](../../src/services/billingApi.ts) |
 | Edge Function | `make-report-card` |  | [src/services/examsApi.ts](../../src/services/examsApi.ts) |
+| Edge Function | `platform-team` |  | [src/services/platformApi.ts](../../src/services/platformApi.ts) |
 | Edge Function | `record-payment` |  | [src/services/feesApi.ts](../../src/services/feesApi.ts) |
 | Edge Function | `request-reset` |  | [src/services/authService.ts](../../src/services/authService.ts) |
 | Edge Function | `reverse-payment` |  | [src/services/feesApi.ts](../../src/services/feesApi.ts) |
@@ -38,11 +49,13 @@
 | SQL function | `audience_count` ([supabase/migrations/20261211001500_announcements.sql:136](../../supabase/migrations/20261211001500_announcements.sql#L136)) | `p_branch uuid, p_class uuid, p_batch uuid, p_role text` | [src/services/announcementsApi.ts](../../src/services/announcementsApi.ts) |
 | SQL function | `audit_list` ([supabase/migrations/20261214000300_audit_money_scope.sql:30](../../supabase/migrations/20261214000300_audit_money_scope.sql#L30)) | `p_branch uuid default null, p_table text default null, p_from date default null, p_to date default null, p_before bigint default null, p_limit integer default 50` | [src/services/auditApi.ts](../../src/services/auditApi.ts) |
 | SQL function | `audit_tables` ([supabase/migrations/20261214000300_audit_money_scope.sql:86](../../supabase/migrations/20261214000300_audit_money_scope.sql#L86)) | `—` | [src/services/auditApi.ts](../../src/services/auditApi.ts) |
+| SQL function | `billing_quote` ([supabase/migrations/20261224120100_billing.sql:705](../../supabase/migrations/20261224120100_billing.sql#L705)) | `p_plan text, p_cycle text` | [src/services/billingApi.ts](../../src/services/billingApi.ts) |
 | SQL function | `branch_pay_terms` ([supabase/migrations/20261214002500_branch_pay_terms.sql:120](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L120)) | `p_branch uuid, p_month date default null` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
-| SQL function | `can_manage_person` ([supabase/migrations/20261214001500_shared_teacher_rights.sql:7](../../supabase/migrations/20261214001500_shared_teacher_rights.sql#L7)) | `p_user uuid, p_action text default 'edit'` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
+| SQL function | `can_manage_person` ([supabase/migrations/20261224130400_close_centre.sql:207](../../supabase/migrations/20261224130400_close_centre.sql#L207)) | `p_user uuid, p_action text default 'edit'` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `cancel_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:277](../../supabase/migrations/20261211000400_lecture_changes.sql#L277)) | `p_id uuid, p_reason text` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | SQL function | `cancel_payout` ([supabase/migrations/20261213000100_teacher_pay.sql:466](../../supabase/migrations/20261213000100_teacher_pay.sql#L466)) | `p_payout uuid, p_reason text` | [src/services/teacherPayApi.ts](../../src/services/teacherPayApi.ts) |
 | SQL function | `centre_code_available` ([supabase/migrations/20261224000200_centre_signup.sql:30](../../supabase/migrations/20261224000200_centre_signup.sql#L30)) | `p_code text` | [src/services/centreApi.ts](../../src/services/centreApi.ts) |
+| SQL function | `centre_policies_get` ([supabase/migrations/20261224130300_centre_policies.sql:64](../../supabase/migrations/20261224130300_centre_policies.sql#L64)) | `—` | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
 | SQL function | `centre_public` ([supabase/migrations/20261224000200_centre_signup.sql:16](../../supabase/migrations/20261224000200_centre_signup.sql#L16)) | `p_code text` | [src/services/centreApi.ts](../../src/services/centreApi.ts) |
 | SQL function | `chat_common_groups` ([supabase/migrations/20261224150100_chat.sql:742](../../supabase/migrations/20261224150100_chat.sql#L742)) | `p_conversation uuid` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
 | SQL function | `chat_conversation` ([supabase/migrations/20261224150100_chat.sql:593](../../supabase/migrations/20261224150100_chat.sql#L593)) | `p_conversation uuid` | [src/services/chatApi.ts](../../src/services/chatApi.ts) |
@@ -71,6 +84,7 @@
 | SQL function | `dashboard_trend` ([supabase/migrations/20261211001600_dashboard.sql:303](../../supabase/migrations/20261211001600_dashboard.sql#L303)) | `p_branch uuid default null, p_period text default 'month'` | [src/services/dashboardApi.ts](../../src/services/dashboardApi.ts) |
 | SQL function | `decide_announcement` ([supabase/migrations/20261211001500_announcements.sql:500](../../supabase/migrations/20261211001500_announcements.sql#L500)) | `p_id uuid, p_approve boolean, p_reason text` | [src/services/announcementsApi.ts](../../src/services/announcementsApi.ts) |
 | SQL function | `decide_leave` ([supabase/migrations/20261211000700_leave_pages.sql:16](../../supabase/migrations/20261211000700_leave_pages.sql#L16)) | `p_id uuid, p_approve boolean, p_call_note text` | [src/services/leaveApi.ts](../../src/services/leaveApi.ts) |
+| SQL function | `decide_lecture_change` ([supabase/migrations/20261224130300_centre_policies.sql:268](../../supabase/migrations/20261224130300_centre_policies.sql#L268)) | `p_id uuid, p_approve boolean, p_note text default null` | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
 | SQL function | `decide_teacher_leave` ([supabase/migrations/20261214000100_gate_fail_closed.sql:822](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L822)) | `p_id uuid, p_approve boolean, p_note text` | [src/services/teacherLeaveApi.ts](../../src/services/teacherLeaveApi.ts) |
 | SQL function | `delete_announcement` ([supabase/migrations/20261214000100_gate_fail_closed.sql:566](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L566)) | `p_id uuid` | [src/services/announcementsApi.ts](../../src/services/announcementsApi.ts) |
 | SQL function | `delete_assignment` ([supabase/migrations/20261211001400_assignments.sql:368](../../supabase/migrations/20261211001400_assignments.sql#L368)) | `p_id uuid` | [src/services/assignmentsApi.ts](../../src/services/assignmentsApi.ts) |
@@ -98,6 +112,7 @@
 | SQL function | `grade_quiz_attempt` ([supabase/migrations/20261213000300_quizzes.sql:378](../../supabase/migrations/20261213000300_quizzes.sql#L378)) | `p_attempt uuid, p_marks jsonb, p_reply text` | [src/services/quizzesApi.ts](../../src/services/quizzesApi.ts) |
 | SQL function | `grade_submission` ([supabase/migrations/20261211001400_assignments.sql:392](../../supabase/migrations/20261211001400_assignments.sql#L392)) | `p_submission uuid, p_marks numeric, p_reply text` | [src/services/assignmentsApi.ts](../../src/services/assignmentsApi.ts) |
 | SQL function | `grading_queue` ([supabase/migrations/20261211001400_assignments.sql:602](../../supabase/migrations/20261211001400_assignments.sql#L602)) | `p_assignment uuid` | [src/services/assignmentsApi.ts](../../src/services/assignmentsApi.ts) |
+| SQL function | `grant_support_access` ([supabase/migrations/20261224120100_billing.sql:829](../../supabase/migrations/20261224120100_billing.sql#L829)) | `p_minutes integer, p_note text default null` | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
 | SQL function | `handle_data_request` ([supabase/migrations/20261215000200_data_requests.sql:181](../../supabase/migrations/20261215000200_data_requests.sql#L181)) | `p_request uuid, p_status text, p_note text default null` | [src/services/dataRequestsApi.ts](../../src/services/dataRequestsApi.ts) |
 | SQL function | `hide_doubt` ([supabase/migrations/20261213000600_doubt_forum.sql:413](../../supabase/migrations/20261213000600_doubt_forum.sql#L413)) | `p_doubt uuid, p_reason text` | [src/services/doubtsApi.ts](../../src/services/doubtsApi.ts) |
 | SQL function | `hide_doubt_reply` ([supabase/migrations/20261213000600_doubt_forum.sql:439](../../supabase/migrations/20261213000600_doubt_forum.sql#L439)) | `p_reply uuid, p_reason text` | [src/services/doubtsApi.ts](../../src/services/doubtsApi.ts) |
@@ -111,27 +126,35 @@
 | SQL function | `my_answer_draft` ([supabase/migrations/20261214002200_undo_turn_in.sql:67](../../supabase/migrations/20261214002200_undo_turn_in.sql#L67)) | `p_assignment uuid` | [src/services/assignmentsApi.ts](../../src/services/assignmentsApi.ts) |
 | SQL function | `my_centre_setup` ([supabase/migrations/20261224140100_m1_onboarding.sql:337](../../supabase/migrations/20261224140100_m1_onboarding.sql#L337)) | `—` | [src/services/onboardingApi.ts](../../src/services/onboardingApi.ts) |
 | SQL function | `my_children` ([supabase/migrations/20261224160100_parent_role.sql:202](../../supabase/migrations/20261224160100_parent_role.sql#L202)) | `—` | [src/services/authService.ts](../../src/services/authService.ts)<br>[src/services/parentApi.ts](../../src/services/parentApi.ts) |
+| SQL function | `my_billing` ([supabase/migrations/20261224120100_billing.sql:616](../../supabase/migrations/20261224120100_billing.sql#L616)) | `—` | [src/services/billingApi.ts](../../src/services/billingApi.ts) |
+| SQL function | `my_centre_code` ([supabase/migrations/20261224000200_centre_signup.sql:45](../../supabase/migrations/20261224000200_centre_signup.sql#L45)) | `—` | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
+| SQL function | `my_centre_state` ([supabase/migrations/20261224120100_billing.sql:158](../../supabase/migrations/20261224120100_billing.sql#L158)) | `—` | [src/services/billingApi.ts](../../src/services/billingApi.ts) |
 | SQL function | `my_due_work` ([supabase/migrations/20261214003100_my_due_work.sql:5](../../supabase/migrations/20261214003100_my_due_work.sql#L5)) | `—` | [src/services/assignmentsApi.ts](../../src/services/assignmentsApi.ts) |
-| SQL function | `my_gate` ([supabase/migrations/20261209001100_gates.sql:75](../../supabase/migrations/20261209001100_gates.sql#L75)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
+| SQL function | `my_gate` ([supabase/migrations/20261224120100_billing.sql:193](../../supabase/migrations/20261224120100_billing.sql#L193)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `my_pay` ([supabase/migrations/20261213000100_teacher_pay.sql:633](../../supabase/migrations/20261213000100_teacher_pay.sql#L633)) | `—` | [src/services/teacherPayApi.ts](../../src/services/teacherPayApi.ts) |
+| SQL function | `my_plan` ([supabase/migrations/20261224120100_billing.sql:273](../../supabase/migrations/20261224120100_billing.sql#L273)) | `—` | [src/services/billingApi.ts](../../src/services/billingApi.ts) |
 | SQL function | `my_profile` ([supabase/migrations/20261214003200_person_info.sql:91](../../supabase/migrations/20261214003200_person_info.sql#L91)) | `—` | [src/services/profileApi.ts](../../src/services/profileApi.ts) |
 | SQL function | `my_submission` ([supabase/migrations/20261211001400_assignments.sql:651](../../supabase/migrations/20261211001400_assignments.sql#L651)) | `p_assignment uuid` | [src/services/assignmentsApi.ts](../../src/services/assignmentsApi.ts) |
+| SQL function | `my_teaching` ([supabase/migrations/20261224130500_centre_head_teaching.sql:79](../../supabase/migrations/20261224130500_centre_head_teaching.sql#L79)) | `—` | [src/services/api.ts](../../src/services/api.ts)<br>[src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
 | SQL function | `open_pay_period` ([supabase/migrations/20261213000100_teacher_pay.sql:301](../../supabase/migrations/20261213000100_teacher_pay.sql#L301)) | `p_branch uuid, p_month date` | [src/services/teacherPayApi.ts](../../src/services/teacherPayApi.ts) |
 | SQL function | `pay_line_lectures` ([supabase/migrations/20261214002500_branch_pay_terms.sql:273](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L273)) | `p_line uuid` | [src/services/teacherPayApi.ts](../../src/services/teacherPayApi.ts) |
 | SQL function | `pay_line_payouts` ([supabase/migrations/20261213000100_teacher_pay.sql:609](../../supabase/migrations/20261213000100_teacher_pay.sql#L609)) | `p_line uuid` | [src/services/teacherPayApi.ts](../../src/services/teacherPayApi.ts) |
 | SQL function | `pay_period_lines` ([supabase/migrations/20261213000100_teacher_pay.sql:525](../../supabase/migrations/20261213000100_teacher_pay.sql#L525)) | `p_period uuid` | [src/services/teacherPayApi.ts](../../src/services/teacherPayApi.ts) |
 | SQL function | `pay_period_list` ([supabase/migrations/20261213000100_teacher_pay.sql:497](../../supabase/migrations/20261213000100_teacher_pay.sql#L497)) | `p_branch uuid` | [src/services/teacherPayApi.ts](../../src/services/teacherPayApi.ts) |
 | SQL function | `payments_between` ([supabase/migrations/20261211000800_fees.sql:929](../../supabase/migrations/20261211000800_fees.sql#L929)) | `p_branch uuid, p_from date, p_to date` | [src/services/feesApi.ts](../../src/services/feesApi.ts) |
+| SQL function | `platform_me` ([supabase/migrations/20261224120200_platform_console.sql:118](../../supabase/migrations/20261224120200_platform_console.sql#L118)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `problem_list` ([supabase/migrations/20261211001700_audit_and_problems.sql:217](../../supabase/migrations/20261211001700_audit_and_problems.sql#L217)) | `p_status text default null` | [src/services/problemsApi.ts](../../src/services/problemsApi.ts) |
 | SQL function | `promote_students` ([supabase/migrations/20261215000100_branch_transfers.sql:324](../../supabase/migrations/20261215000100_branch_transfers.sql#L324)) | `p_from_batch uuid, p_to_year uuid, p_moves jsonb` | [src/services/rolloverApi.ts](../../src/services/rolloverApi.ts) |
 | SQL function | `promotion_batches` ([supabase/migrations/20261214002700_class_start_dates.sql:473](../../supabase/migrations/20261214002700_class_start_dates.sql#L473)) | `p_branch uuid, p_year uuid` | [src/services/rolloverApi.ts](../../src/services/rolloverApi.ts) |
 | SQL function | `promotion_candidates` ([supabase/migrations/20261214002700_class_start_dates.sql:405](../../supabase/migrations/20261214002700_class_start_dates.sql#L405)) | `p_batch uuid, p_to_year uuid` | [src/services/rolloverApi.ts](../../src/services/rolloverApi.ts) |
+| SQL function | `public_plans` ([supabase/migrations/20261224120100_billing.sql:665](../../supabase/migrations/20261224120100_billing.sql#L665)) | `—` | [src/services/billingApi.ts](../../src/services/billingApi.ts) |
 | SQL function | `publish_exam_results` ([supabase/migrations/20261213000400_exams.sql:277](../../supabase/migrations/20261213000400_exams.sql#L277)) | `p_id uuid` | [src/services/examsApi.ts](../../src/services/examsApi.ts) |
 | SQL function | `publish_quiz` ([supabase/migrations/20261213000300_quizzes.sql:317](../../supabase/migrations/20261213000300_quizzes.sql#L317)) | `p_id uuid` | [src/services/quizzesApi.ts](../../src/services/quizzesApi.ts) |
 | SQL function | `quiz_attempt_list` ([supabase/migrations/20261213000300_quizzes.sql:632](../../supabase/migrations/20261213000300_quizzes.sql#L632)) | `p_quiz uuid` | [src/services/quizzesApi.ts](../../src/services/quizzesApi.ts) |
 | SQL function | `quiz_attempt_view` ([supabase/migrations/20261214001700_quiz_feedback_after_close.sql:5](../../supabase/migrations/20261214001700_quiz_feedback_after_close.sql#L5)) | `p_quiz uuid, p_attempt uuid default null` | [src/services/quizzesApi.ts](../../src/services/quizzesApi.ts) |
 | SQL function | `quiz_detail` ([supabase/migrations/20261213000300_quizzes.sql:591](../../supabase/migrations/20261213000300_quizzes.sql#L591)) | `p_id uuid` | [src/services/quizzesApi.ts](../../src/services/quizzesApi.ts) |
 | SQL function | `quiz_list` ([supabase/migrations/20261213000300_quizzes.sql:536](../../supabase/migrations/20261213000300_quizzes.sql#L536)) | `p_batch uuid, p_subject uuid` | [src/services/quizzesApi.ts](../../src/services/quizzesApi.ts) |
+| SQL function | `raise_ticket` ([supabase/migrations/20261224120100_billing.sql:937](../../supabase/migrations/20261224120100_billing.sql#L937)) | `p_subject text, p_body text` | [src/services/billingApi.ts](../../src/services/billingApi.ts)<br>[src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
 | SQL function | `record_payout` ([supabase/migrations/20261213000100_teacher_pay.sql:407](../../supabase/migrations/20261213000100_teacher_pay.sql#L407)) | `p_line uuid, p_amount bigint, p_mode text, p_reference text default null, p_paid_on date default null, p_note text default null` | [src/services/teacherPayApi.ts](../../src/services/teacherPayApi.ts) |
 | SQL function | `record_refund` ([supabase/migrations/20261213000200_late_fines_refunds.sql:188](../../supabase/migrations/20261213000200_late_fines_refunds.sql#L188)) | `p_plan uuid, p_amount bigint, p_mode text, p_reason text, p_reference text default null, p_refunded_on date default null` | [src/services/feesApi.ts](../../src/services/feesApi.ts) |
 | SQL function | `refresh_pay_period` ([supabase/migrations/20261213000100_teacher_pay.sql:326](../../supabase/migrations/20261213000100_teacher_pay.sql#L326)) | `p_period uuid` | [src/services/teacherPayApi.ts](../../src/services/teacherPayApi.ts) |
@@ -143,20 +166,24 @@
 | SQL function | `remove_teacher_branch` ([supabase/migrations/20261214000200_teacher_branch_removal.sql:102](../../supabase/migrations/20261214000200_teacher_branch_removal.sql#L102)) | `p_user uuid, p_branch uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `reopen_pay_period` ([supabase/migrations/20261214002500_branch_pay_terms.sql:258](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L258)) | `p_period uuid` | [src/services/teacherPayApi.ts](../../src/services/teacherPayApi.ts) |
 | SQL function | `reply_doubt` ([supabase/migrations/20261213000600_doubt_forum.sql:323](../../supabase/migrations/20261213000600_doubt_forum.sql#L323)) | `p_doubt uuid, p_body text, p_file uuid default null` | [src/services/doubtsApi.ts](../../src/services/doubtsApi.ts) |
+| SQL function | `reply_my_ticket` ([supabase/migrations/20261224120100_billing.sql:959](../../supabase/migrations/20261224120100_billing.sql#L959)) | `p_ticket uuid, p_body text` | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
 | SQL function | `report_card_list` ([supabase/migrations/20261214002100_report_card_outdated.sql:115](../../supabase/migrations/20261214002100_report_card_outdated.sql#L115)) | `p_exam uuid` | [src/services/examsApi.ts](../../src/services/examsApi.ts) |
 | SQL function | `report_problem` ([supabase/migrations/20261211001700_audit_and_problems.sql:141](../../supabase/migrations/20261211001700_audit_and_problems.sql#L141)) | `p_message text, p_screen text, p_platform text, p_version text` | [src/services/problemsApi.ts](../../src/services/problemsApi.ts) |
 | SQL function | `request_child_leave` ([supabase/migrations/20261224160100_parent_role.sql:410](../../supabase/migrations/20261224160100_parent_role.sql#L410)) | `p_student uuid, p_from date, p_to date, p_reason text` | [src/services/parentApi.ts](../../src/services/parentApi.ts) |
 | SQL function | `request_leave` ([supabase/migrations/20261214001300_self_absence_flag.sql:5](../../supabase/migrations/20261214001300_self_absence_flag.sql#L5)) | `p_from date, p_to date, p_reason text` | [src/services/leaveApi.ts](../../src/services/leaveApi.ts) |
+| SQL function | `request_lecture_change` ([supabase/migrations/20261224130300_centre_policies.sql:208](../../supabase/migrations/20261224130300_centre_policies.sql#L208)) | `p_lecture uuid, p_kind text, p_reason text, p_starts_at timestamptz default null, p_ends_at timestamptz default null, p_room uuid default null` | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
 | SQL function | `request_teacher_leave` ([supabase/migrations/20261212000100_teacher_leave.sql:287](../../supabase/migrations/20261212000100_teacher_leave.sql#L287)) | `p_from date, p_to date, p_reason text` | [src/services/teacherLeaveApi.ts](../../src/services/teacherLeaveApi.ts) |
 | SQL function | `reschedule_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:328](../../supabase/migrations/20261211000400_lecture_changes.sql#L328)) | `p_id uuid, p_starts_at timestamptz, p_ends_at timestamptz, p_room uuid, p_reason text default null` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | SQL function | `resolve_problem` ([supabase/migrations/20261211001700_audit_and_problems.sql:195](../../supabase/migrations/20261211001700_audit_and_problems.sql#L195)) | `p_id uuid, p_resolved boolean` | [src/services/problemsApi.ts](../../src/services/problemsApi.ts) |
 | SQL function | `restore_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:306](../../supabase/migrations/20261211000400_lecture_changes.sql#L306)) | `p_id uuid` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | SQL function | `restore_person` ([supabase/migrations/20261210000400_accounts.sql:525](../../supabase/migrations/20261210000400_accounts.sql#L525)) | `p_user uuid` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
+| SQL function | `revoke_support_access` ([supabase/migrations/20261224120100_billing.sql:854](../../supabase/migrations/20261224120100_billing.sql#L854)) | `p_id uuid` | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
 | SQL function | `save_announcement` ([supabase/migrations/20261214000100_gate_fail_closed.sql:426](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L426)) | `p_id uuid, p_branch uuid, p_class uuid, p_batch uuid, p_role text, p_title text, p_body text, p_file uuid, p_action text, p_publish_at timestamptz` | [src/services/announcementsApi.ts](../../src/services/announcementsApi.ts) |
 | SQL function | `save_assignment` ([supabase/migrations/20261214002800_answer_draft_cleanup.sql:133](../../supabase/migrations/20261214002800_answer_draft_cleanup.sql#L133)) | `p_id uuid, p_batch uuid, p_subject uuid, p_title text, p_instructions text, p_due_at timestamptz, p_max_marks integer, p_file uuid, p_closes_at timestamptz` | [src/services/assignmentsApi.ts](../../src/services/assignmentsApi.ts) |
 | SQL function | `save_attendance` ([supabase/migrations/20261214001900_attendance_sheet_audit.sql:5](../../supabase/migrations/20261214001900_attendance_sheet_audit.sql#L5)) | `p_lecture uuid, p_absent uuid[] default '{}', p_late uuid[] default '{}'` | [src/services/attendanceApi.ts](../../src/services/attendanceApi.ts) |
 | SQL function | `save_centre_brand` ([supabase/migrations/20261224140100_m1_onboarding.sql:410](../../supabase/migrations/20261224140100_m1_onboarding.sql#L410)) | `p_colour text, p_code text` | [src/services/onboardingApi.ts](../../src/services/onboardingApi.ts) |
 | SQL function | `save_centre_profile` ([supabase/migrations/20261224140100_m1_onboarding.sql:370](../../supabase/migrations/20261224140100_m1_onboarding.sql#L370)) | `p_name text, p_kind text, p_city text default null, p_gstin text default null` | [src/services/onboardingApi.ts](../../src/services/onboardingApi.ts) |
+| SQL function | `save_billing_details` ([supabase/migrations/20261224120100_billing.sql:682](../../supabase/migrations/20261224120100_billing.sql#L682)) | `p_name text, p_address text, p_state text, p_gstin text` | [src/services/billingApi.ts](../../src/services/billingApi.ts) |
 | SQL function | `save_class_note` ([supabase/migrations/20261211001100_content.sql:435](../../supabase/migrations/20261211001100_content.sql#L435)) | `p_lecture uuid, p_body text, p_file uuid` | [src/services/contentApi.ts](../../src/services/contentApi.ts) |
 | SQL function | `save_enquiry` ([supabase/migrations/20261213000700_enquiries.sql:87](../../supabase/migrations/20261213000700_enquiries.sql#L87)) | `p_id uuid, p_branch uuid, p_student_name text, p_parent_name text, p_phone text, p_email text, p_class uuid, p_school text, p_source text, p_status text, p_follow_up_on date, p_notes text` | [src/services/enquiriesApi.ts](../../src/services/enquiriesApi.ts) |
 | SQL function | `save_exam` ([supabase/migrations/20261213000400_exams.sql:157](../../supabase/migrations/20261213000400_exams.sql#L157)) | `p_id uuid, p_batch uuid, p_name text, p_starts_on date, p_ends_on date, p_subjects jsonb` | [src/services/examsApi.ts](../../src/services/examsApi.ts) |
@@ -172,18 +199,21 @@
 | SQL function | `save_recording` ([supabase/migrations/20261211001100_content.sql:372](../../supabase/migrations/20261211001100_content.sql#L372)) | `p_id uuid, p_batch uuid, p_subject uuid, p_lecture uuid, p_title text, p_link text` | [src/services/contentApi.ts](../../src/services/contentApi.ts) |
 | SQL function | `save_series` ([supabase/migrations/20261211000300_timetable.sql:760](../../supabase/migrations/20261211000300_timetable.sql#L760)) | `p_id uuid, p_batch uuid, p_subject uuid, p_teacher uuid, p_room uuid, p_weekday smallint, p_starts_at time, p_ends_at time, p_meet_link text, p_starts_on date, p_ends_on date default null` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | SQL function | `series_clashes` ([supabase/migrations/20261214000500_clash_checks.sql:76](../../supabase/migrations/20261214000500_clash_checks.sql#L76)) | `p_id uuid, p_batch uuid, p_teacher uuid, p_room uuid, p_weekday smallint, p_starts_at time, p_ends_at time, p_starts_on date, p_ends_on date` | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
-| SQL function | `set_admin_permissions` ([supabase/migrations/20261214001100_replace_sets.sql:7](../../supabase/migrations/20261214001100_replace_sets.sql#L7)) | `p_user uuid, p_permissions text[]` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `set_branch_logo` ([supabase/migrations/20261211000100_files.sql:224](../../supabase/migrations/20261211000100_files.sql#L224)) | `p_branch uuid, p_file uuid` | [src/services/setupApi.ts](../../src/services/setupApi.ts) |
+| SQL function | `set_centre_policies` ([supabase/migrations/20261224130300_centre_policies.sql:102](../../supabase/migrations/20261224130300_centre_policies.sql#L102)) | `p_policies jsonb` | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
 | SQL function | `set_current_year` ([supabase/migrations/20261210000300_setup_functions.sql:7](../../supabase/migrations/20261210000300_setup_functions.sql#L7)) | `p_year_id uuid` | [src/services/setupApi.ts](../../src/services/setupApi.ts) |
 | SQL function | `set_my_avatar` ([supabase/migrations/20261214003000_profile_photo.sql:184](../../supabase/migrations/20261214003000_profile_photo.sql#L184)) | `p_file uuid` | [src/services/profileApi.ts](../../src/services/profileApi.ts) |
+| SQL function | `set_my_teaching` ([supabase/migrations/20261224130500_centre_head_teaching.sql:41](../../supabase/migrations/20261224130500_centre_head_teaching.sql#L41)) | `p_subjects uuid[]` | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
 | SQL function | `set_org_logo` ([supabase/migrations/20261211001000_org_logo.sql:128](../../supabase/migrations/20261211001000_org_logo.sql#L128)) | `p_file uuid` | [src/services/setupApi.ts](../../src/services/setupApi.ts) |
 | SQL function | `set_pay_terms` ([supabase/migrations/20261214002500_branch_pay_terms.sql:75](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L75)) | `p_teacher uuid, p_branch uuid, p_month date, p_model text, p_rate bigint` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `set_person_active` ([supabase/migrations/20261210000400_accounts.sql:490](../../supabase/migrations/20261210000400_accounts.sql#L490)) | `p_user uuid, p_active boolean` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `set_person_info` ([supabase/migrations/20261214003200_person_info.sql:46](../../supabase/migrations/20261214003200_person_info.sql#L46)) | `p_user uuid, p_date_of_birth date default null, p_address text default null` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
+| SQL function | `set_staff_levels` ([supabase/migrations/20261224130100_staff_levels.sql:175](../../supabase/migrations/20261224130100_staff_levels.sql#L175)) | `p_user uuid, p_levels jsonb` | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
 | SQL function | `set_substitute` ([supabase/migrations/20261212000100_teacher_leave.sql:635](../../supabase/migrations/20261212000100_teacher_leave.sql#L635)) | `p_lecture uuid, p_teacher uuid` | [src/services/teacherLeaveApi.ts](../../src/services/teacherLeaveApi.ts) |
 | SQL function | `set_teacher_subjects` ([supabase/migrations/20261214001100_replace_sets.sql:22](../../supabase/migrations/20261214001100_replace_sets.sql#L22)) | `p_user uuid, p_subjects uuid[]` | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | SQL function | `settle_assignment` ([supabase/migrations/20261214002900_settle_due_drafts.sql:81](../../supabase/migrations/20261214002900_settle_due_drafts.sql#L81)) | `p_assignment uuid` | [src/services/assignmentsApi.ts](../../src/services/assignmentsApi.ts) |
 | SQL function | `skip_onboarding` ([supabase/migrations/20261224140100_m1_onboarding.sql:676](../../supabase/migrations/20261224140100_m1_onboarding.sql#L676)) | `—` | [src/services/signupApi.ts](../../src/services/signupApi.ts) |
+| SQL function | `staff_levels` ([supabase/migrations/20261224130100_staff_levels.sql:237](../../supabase/migrations/20261224130100_staff_levels.sql#L237)) | `p_user uuid default null` | [src/services/api.ts](../../src/services/api.ts)<br>[src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
 | SQL function | `student_attendance` ([supabase/migrations/20261214000100_gate_fail_closed.sql:594](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L594)) | `p_student uuid, p_from date, p_to date` | [src/services/attendanceApi.ts](../../src/services/attendanceApi.ts) |
 | SQL function | `student_consents` ([supabase/migrations/20261215000200_data_requests.sql:84](../../supabase/migrations/20261215000200_data_requests.sql#L84)) | `p_student uuid` | [src/services/dataRequestsApi.ts](../../src/services/dataRequestsApi.ts) |
 | SQL function | `student_exam_results` ([supabase/migrations/20261214002100_report_card_outdated.sql:151](../../supabase/migrations/20261214002100_report_card_outdated.sql#L151)) | `p_student uuid default null, p_year uuid default null` | [src/services/examsApi.ts](../../src/services/examsApi.ts) |
@@ -194,6 +224,7 @@
 | SQL function | `submit_site_lead` ([supabase/migrations/20261224140100_m1_onboarding.sql:85](../../supabase/migrations/20261224140100_m1_onboarding.sql#L85)) | `p_kind text, p_name text, p_phone text default null, p_email text default null, p_centre_name text default null, p_centre_kind text default null, p_size text default null, p_best_time text default null, p_topic text default null, p_message text default null, p_website text default null` | [src/services/siteApi.ts](../../src/services/siteApi.ts) |
 | SQL function | `substitute_options` ([supabase/migrations/20261214000100_gate_fail_closed.sql:883](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L883)) | `p_lecture uuid` | [src/services/teacherLeaveApi.ts](../../src/services/teacherLeaveApi.ts) |
 | SQL function | `suggest_centre_code` ([supabase/migrations/20261224140100_m1_onboarding.sql:208](../../supabase/migrations/20261224140100_m1_onboarding.sql#L208)) | `p_name text` | [src/services/signupApi.ts](../../src/services/signupApi.ts) |
+| SQL function | `support_access_status` ([supabase/migrations/20261224120100_billing.sql:872](../../supabase/migrations/20261224120100_billing.sql#L872)) | `—` | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
 | SQL function | `teacher_leave_lectures` ([supabase/migrations/20261212000100_teacher_leave.sql:435](../../supabase/migrations/20261212000100_teacher_leave.sql#L435)) | `p_leave uuid, p_branch uuid default null` | [src/services/teacherLeaveApi.ts](../../src/services/teacherLeaveApi.ts) |
 | SQL function | `teacher_leave_list` ([supabase/migrations/20261212000100_teacher_leave.sql:379](../../supabase/migrations/20261212000100_teacher_leave.sql#L379)) | `p_branch uuid default null, p_open boolean default true` | [src/services/teacherLeaveApi.ts](../../src/services/teacherLeaveApi.ts) |
 | SQL function | `teacher_leave_preview` ([supabase/migrations/20261212000100_teacher_leave.sql:247](../../supabase/migrations/20261212000100_teacher_leave.sql#L247)) | `p_from date, p_to date` | [src/services/teacherLeaveApi.ts](../../src/services/teacherLeaveApi.ts) |
@@ -208,10 +239,10 @@
 | SQL function | `waive_fine` ([supabase/migrations/20261213000200_late_fines_refunds.sql:153](../../supabase/migrations/20261213000200_late_fines_refunds.sql#L153)) | `p_fine uuid, p_reason text` | [src/services/feesApi.ts](../../src/services/feesApi.ts) |
 | SQL function | `withdraw_child_leave` ([supabase/migrations/20261224160100_parent_role.sql:483](../../supabase/migrations/20261224160100_parent_role.sql#L483)) | `p_id uuid` | [src/services/parentApi.ts](../../src/services/parentApi.ts) |
 | SQL function | `withdraw_leave` ([supabase/migrations/20261211000600_leave_requests.sql:495](../../supabase/migrations/20261211000600_leave_requests.sql#L495)) | `p_id uuid` | [src/services/leaveApi.ts](../../src/services/leaveApi.ts) |
+| SQL function | `withdraw_lecture_change` ([supabase/migrations/20261224130300_centre_policies.sql:311](../../supabase/migrations/20261224130300_centre_policies.sql#L311)) | `p_id uuid` | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
 | SQL function | `withdraw_teacher_leave` ([supabase/migrations/20261212000100_teacher_leave.sql:345](../../supabase/migrations/20261212000100_teacher_leave.sql#L345)) | `p_id uuid` | [src/services/teacherLeaveApi.ts](../../src/services/teacherLeaveApi.ts) |
 | table | `academic_years` |  | [src/services/api.ts](../../src/services/api.ts)<br>[src/services/setupApi.ts](../../src/services/setupApi.ts) |
 | table | `admin_permissions` |  | [src/services/api.ts](../../src/services/api.ts) |
-| table | `app_settings` |  | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | table | `batch_fees` |  | [src/services/feesApi.ts](../../src/services/feesApi.ts) |
 | table | `batch_holidays` |  | [src/services/setupApi.ts](../../src/services/setupApi.ts) |
 | table | `batches` |  | [src/services/feesApi.ts](../../src/services/feesApi.ts)<br>[src/services/setupApi.ts](../../src/services/setupApi.ts)<br>[src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
@@ -224,6 +255,9 @@
 | table | `enrolments` |  | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | table | `fee_plans` |  | [src/services/feesApi.ts](../../src/services/feesApi.ts) |
 | table | `leave_requests` |  | [src/services/leaveApi.ts](../../src/services/leaveApi.ts)<br>[src/services/parentApi.ts](../../src/services/parentApi.ts) |
+| table | `invoices` |  | [src/services/billingApi.ts](../../src/services/billingApi.ts) |
+| table | `leave_requests` |  | [src/services/leaveApi.ts](../../src/services/leaveApi.ts) |
+| table | `lecture_change_requests` |  | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
 | table | `lecture_series` |  | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | table | `lectures` |  | [src/services/contentApi.ts](../../src/services/contentApi.ts)<br>[src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | table | `notification_settings` |  | [src/services/notificationsApi.ts](../../src/services/notificationsApi.ts) |
@@ -235,6 +269,7 @@
 | table | `staff_branches` |  | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | table | `students` |  | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
 | table | `subjects` |  | [src/services/setupApi.ts](../../src/services/setupApi.ts) |
+| table | `support_tickets` |  | [src/services/policiesApi.ts](../../src/services/policiesApi.ts) |
 | table | `teacher_assignments` |  | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) |
 | table | `teacher_leaves` |  | [src/services/teacherLeaveApi.ts](../../src/services/teacherLeaveApi.ts) |
 | table | `teacher_subjects` |  | [src/services/accountsApi.ts](../../src/services/accountsApi.ts) |
@@ -243,8 +278,10 @@
 
 - [src/services/accountsApi.ts](#srcservicesaccountsapits) — PERMISSION_PRESETS, PayModel, NewAccount, CreatedAccount, createAccount, resetPassword, changeUsername, usernameAvailable, setPersonActive, deletePerson, restorePerson, updatePersonDetails, PersonInfo, setPersonInfo, PersonStatus, AdminAccount, listAdmins, setAdminPermissions, TeacherAccount, listTeachers, findTeacher, addTeacherBranch, removeTeacherBranch, setPayTerms, TeacherSubject, setTeacherSubjects, canManagePerson, StudentDetails, StudentAccount, listStudents, getStudent, updateStudent, batchHeadcounts
 - [src/services/accountVault.ts](#srcservicesaccountvaultts) — MAX_CHILDREN, SavedRole, SavedAccount, MAX_PARENTS, roleOf, listSaved, putSaved, removeSaved
+- [src/services/accountsApi.ts](#srcservicesaccountsapits) — PayModel, NewAccount, CreatedAccount, createAccount, resetPassword, changeUsername, usernameAvailable, setPersonActive, deletePerson, restorePerson, updatePersonDetails, PersonInfo, setPersonInfo, PersonStatus, AdminAccount, listAdmins, TeacherAccount, listTeachers, findTeacher, addTeacherBranch, removeTeacherBranch, setPayTerms, TeacherSubject, setTeacherSubjects, canManagePerson, StudentDetails, StudentAccount, listStudents, getStudent, updateStudent, batchHeadcounts
+- [src/services/accountVault.ts](#srcservicesaccountvaultts) — MAX_CHILDREN, SavedAccount, SavedCentre, listSaved, putSaved, removeSaved
 - [src/services/announcementsApi.ts](#srcservicesannouncementsapits) — AnnouncementStatus, AudienceRole, AnnouncementAction, Announcement, listAnnouncements, Audience, audienceCount, AnnouncementInput, saveAnnouncement, AnnouncementDecision, decideAnnouncement, deleteAnnouncement
-- [src/services/api.ts](#srcservicesapits) — ROLES, Role, MyProfile, ADMIN_PERMISSIONS, AdminPermission, GATES, Gate, getMyProfile, Branch, listBranches, AcademicYear, listAcademicYears, PolicySection, Policy, getCurrentPolicy, RELATIONS, Relation, ConsentInput, giveConsent
+- [src/services/api.ts](#srcservicesapits) — ROLES, Role, PLATFORM_ROLES, PlatformRole, MyProfile, ADMIN_PERMISSIONS, AdminPermission, GATES, Gate, getMyProfile, Branch, listBranches, AcademicYear, listAcademicYears, PolicySection, Policy, getCurrentPolicy, RELATIONS, Relation, ConsentInput, giveConsent
 - [src/services/assignmentsApi.ts](#srcservicesassignmentsapits) — AssignmentRow, AssignmentDetail, AnswerFile, QueueRow, MySubmission, ToGradeRow, listAssignments, getAssignment, AssignmentInput, saveAssignment, deleteAssignment, listQueue, gradeSubmission, getMySubmission, submitAssignment, AnswerDraft, undoTurnIn, settleAssignment, removeAnswerFile, getAnswerDraft, DueWork, listDueWork, listToGrade
 - [src/services/attendanceApi.ts](#srcservicesattendanceapits) — AttendanceStatus, MarkStatus, SheetRow, getSheet, SheetInput, saveSheet, BoardRow, BoardFilter, getBoard, StudentMark, listStudentAttendance
 - [src/services/auditApi.ts](#srcservicesauditapits) — AuditAction, AuditEntry, AuditFilter, AUDIT_PAGE, listAudit, listAuditTables
@@ -252,6 +289,8 @@
 - [src/services/centreApi.ts](#srcservicescentreapits) — lookupCentre, isCentreCodeAvailable, CreateCentreInput, createCentre
 - [src/services/chatApi.ts](#srcserviceschatapits) — ChatRole, ChatKind, MessageKind, SystemEvent, ChatListRow, ChatConversation, ChatMessage, ChatMember, ChatPerson, CommonGroup, GroupRequest, NewMessage, fetchChatList, fetchChatUnread, fetchConversation, fetchMessages, fetchMembers, fetchCommonGroups, fetchChatPeople, fetchGroupRequests, openDirectChat, sendMessage, markRead, setChatFlags, clearChat, deleteChat, setBlocked, leaveGroup, reportChat, decideGroup, addMembers, removeMember, renameGroup, createGroup, ChatAbilities, fetchChatAbilities, ChatReportStatus, ReportedMessage, ChatReport, fetchChatReports, fetchChatReport, setReportClosed
 - [src/services/authService.ts](#srcservicesauthservicets) — SignedInUser, loginAddress, signIn, changePassword, requestPasswordReset, openResetLink, OtherAccount, listOtherAccounts, switchAccount, addAccount, signOut, forgetAccount, getSignedInUser, onAuthChange, MAX_CHILDREN, MAX_PARENTS
+- [src/services/authService.ts](#srcservicesauthservicets) — SignedInUser, loginAddress, signIn, changePassword, requestPasswordReset, openResetLink, OtherAccount, listOtherAccounts, switchAccount, addAccount, addCentreAccount, signOut, getSignedInUser, onAuthChange, MAX_CHILDREN
+- [src/services/billingApi.ts](#srcservicesbillingapits) — PLAN_FEATURES, PlanFeature, CENTRE_STATES, CentreState, Cycle, MyPlan, getMyPlan, CentreStateInfo, getMyCentreState, Billing, getBilling, Plan, listPlans, Quote, getQuote, BillingDetails, saveBillingDetails, Invoice, listInvoices, getInvoice, getInvoicePdfLink, CheckoutResult, checkout, cancelPlan, keepPlan, raiseTicket, CheckoutStatus, checkoutStatus
 - [src/services/centreApi.ts](#srcservicescentreapits) — lookupCentre, isCentreCodeAvailable, CreateCentreInput, createCentre
 - [src/services/contentApi.ts](#srcservicescontentapits) — ContentKind, ContentSubject, ContentItem, listContentSubjects, listContent, NoteInput, saveNote, RecordingInput, saveRecording, ClassNoteInput, saveClassNote, LectureClassNote, getClassNote, deleteContent
 - [src/services/dashboardApi.ts](#srcservicesdashboardapits) — BranchToday, getOverview, Period, TrendPoint, getTrend
@@ -272,6 +311,8 @@
 - [src/services/openFile.web.ts](#srcservicesopenfilewebts) — openLink, openFile
 - [src/services/parentApi.ts](#srcservicesparentapits) — Relation, RELATIONS, Child, listMyChildren, LectureStatus, ChildLecture, listChildLectures, ChildUpdate, listChildUpdates, ChildReceipt, getChildReceipt, ChildLeave, listChildLeave, previewChildLeave, ChildLeaveInput, requestChildLeave, withdrawChildLeave, ChildDataRequest, listChildDataRequests, askChildDataRequest, LinkedParent, listStudentParents, FoundParent, findParents, linkParent, unlinkParent, NewParentLogin, CreatedParentLogin, createParentLogin
 - [src/services/parentPin.ts](#srcservicesparentpints) — PIN_LENGTH, MAX_PIN_TRIES, hashPin, isPin, hasPin, setPin, clearPin, PinCheck, checkPin
+- [src/services/platformApi.ts](#srcservicesplatformapits) — Overview, getOverview, CentreRow, listCentres, CentreDetail, getCentre, extendTrial, changeCentrePlan, setPaused, scheduleDelete, cancelDelete, saveNote, PlatformPlan, listPlatformPlans, PlanInput, savePlan, deletePlan, Revenue, getRevenue, retryPayment, Coupon, listCoupons, CouponInput, saveCoupon, setCouponLive, deleteCoupon, TICKET_STATUSES, TicketStatus, TicketRow, listTickets, Ticket, getTicket, replyTicket, setTicket, startSupport, endSupport, SupportView, getSupportView, StaffMember, listTeam, addStaff, saveStaff
+- [src/services/policiesApi.ts](#srcservicespoliciesapits) — getStaffLevels, setStaffLevels, Answer3, OnOff, CentrePolicies, POLICY_DEFAULTS, getCentrePolicies, setCentrePolicies, LectureChangeRequest, listLectureRequests, requestLectureChange, decideLectureChange, withdrawLectureChange, SupportGrant, SupportVisit, SupportAccess, getSupportAccess, grantSupportAccess, endSupportAccess, TicketStatus, TicketMessage, SupportTicket, listTickets, openTicket, replyTicket, exportCentreData, closeCentre, deleteMyAccount, getMyCentreCode, MyTeaching, getMyTeaching, setMyTeaching
 - [src/services/problemsApi.ts](#srcservicesproblemsapits) — ProblemInput, reportProblem, ProblemStatus, Problem, listProblems, resolveProblem
 - [src/services/profileApi.ts](#srcservicesprofileapits) — MyStudentDetails, MyDetails, getMyDetails, setMyAvatar
 - [src/services/pushService.ts](#srcservicespushservicets) — pushProjectId, canUsePush, showWhileOpen, registerForPush, unregisterPush, PushTarget, targetOf, onPushTapped, launchTarget
@@ -291,11 +332,12 @@
 - [src/services/textExport.ts](#srcservicestextexportts) — shareText
 - [src/services/textExport.web.ts](#srcservicestextexportwebts) — shareText
 - [src/services/timetableApi.ts](#srcservicestimetableapits) — Assignment, listAssignments, AssignmentInput, saveAssignment, removeAssignment, LectureStatus, Lecture, TimetableFilter, listLectures, getLecture, Series, getSeries, SeriesInput, ClashKind, Clash, seriesClashes, saveSeries, endSeries, LectureInput, lectureClashes, saveLecture, cancelLecture, restoreLecture, MoveInput, rescheduleLecture, teachersCanChangeLectures, branchOfBatch
+- [src/services/timetableApi.ts](#srcservicestimetableapits) — Assignment, listAssignments, AssignmentInput, saveAssignment, removeAssignment, LectureStatus, Lecture, TimetableFilter, listLectures, getLecture, Series, getSeries, SeriesInput, ClashKind, Clash, seriesClashes, saveSeries, endSeries, LectureInput, lectureClashes, saveLecture, cancelLecture, restoreLecture, MoveInput, rescheduleLecture, branchOfBatch
 - [src/services/transfersApi.ts](#srcservicestransfersapits) — Transfer, listTransfers, TransferPreview, transferPreview, transferStudent
 
 ### src/services/accountsApi.ts
 
-[src/services/accountsApi.ts](../../src/services/accountsApi.ts) · 489 lines
+[src/services/accountsApi.ts](../../src/services/accountsApi.ts) · 460 lines
 
 **Imports**
 
@@ -310,28 +352,27 @@
 
 | Kind | Name | Line |
 |---|---|---|
-| SQL function | `username_available` ([supabase/migrations/20261214000100_gate_fail_closed.sql:1077](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L1077)) | [103](../../src/services/accountsApi.ts#L103) |
-| SQL function | `set_person_active` ([supabase/migrations/20261210000400_accounts.sql:490](../../supabase/migrations/20261210000400_accounts.sql#L490)) | [109](../../src/services/accountsApi.ts#L109) |
-| SQL function | `delete_person` ([supabase/migrations/20261210000400_accounts.sql:508](../../supabase/migrations/20261210000400_accounts.sql#L508)) | [115](../../src/services/accountsApi.ts#L115) |
-| SQL function | `restore_person` ([supabase/migrations/20261210000400_accounts.sql:525](../../supabase/migrations/20261210000400_accounts.sql#L525)) | [120](../../src/services/accountsApi.ts#L120) |
-| SQL function | `update_person_details` ([supabase/migrations/20261214003200_person_info.sql:20](../../supabase/migrations/20261214003200_person_info.sql#L20)) | [128](../../src/services/accountsApi.ts#L128) |
-| SQL function | `set_person_info` ([supabase/migrations/20261214003200_person_info.sql:46](../../supabase/migrations/20261214003200_person_info.sql#L46)) | [145](../../src/services/accountsApi.ts#L145) |
-| table | `profiles` | [176](../../src/services/accountsApi.ts#L176) |
-| SQL function | `set_admin_permissions` ([supabase/migrations/20261214001100_replace_sets.sql:7](../../supabase/migrations/20261214001100_replace_sets.sql#L7)) | [207](../../src/services/accountsApi.ts#L207) |
-| table | `profiles` | [234](../../src/services/accountsApi.ts#L234) |
-| table | `staff_branches` | [248](../../src/services/accountsApi.ts#L248) |
-| table | `teacher_subjects` | [249](../../src/services/accountsApi.ts#L249) |
-| SQL function | `branch_pay_terms` ([supabase/migrations/20261214002500_branch_pay_terms.sql:120](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L120)) | [253](../../src/services/accountsApi.ts#L253) |
-| SQL function | `find_teacher` ([supabase/migrations/20261214000100_gate_fail_closed.sql:1101](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L1101)) | [282](../../src/services/accountsApi.ts#L282) |
-| SQL function | `add_teacher_branch` ([supabase/migrations/20261210000600_teacher_branches.sql:30](../../supabase/migrations/20261210000600_teacher_branches.sql#L30)) | [289](../../src/services/accountsApi.ts#L289) |
-| SQL function | `remove_teacher_branch` ([supabase/migrations/20261214000200_teacher_branch_removal.sql:102](../../supabase/migrations/20261214000200_teacher_branch_removal.sql#L102)) | [298](../../src/services/accountsApi.ts#L298) |
-| SQL function | `set_pay_terms` ([supabase/migrations/20261214002500_branch_pay_terms.sql:75](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L75)) | [313](../../src/services/accountsApi.ts#L313) |
-| SQL function | `set_teacher_subjects` ([supabase/migrations/20261214001100_replace_sets.sql:22](../../supabase/migrations/20261214001100_replace_sets.sql#L22)) | [337](../../src/services/accountsApi.ts#L337) |
-| SQL function | `can_manage_person` ([supabase/migrations/20261214001500_shared_teacher_rights.sql:7](../../supabase/migrations/20261214001500_shared_teacher_rights.sql#L7)) | [349](../../src/services/accountsApi.ts#L349) |
-| table | `students` | [431](../../src/services/accountsApi.ts#L431) |
-| table | `students` | [442](../../src/services/accountsApi.ts#L442) |
-| table | `students` | [462](../../src/services/accountsApi.ts#L462) |
-| table | `enrolments` | [479](../../src/services/accountsApi.ts#L479) |
+| SQL function | `username_available` ([supabase/migrations/20261214000100_gate_fail_closed.sql:1077](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L1077)) | [85](../../src/services/accountsApi.ts#L85) |
+| SQL function | `set_person_active` ([supabase/migrations/20261210000400_accounts.sql:490](../../supabase/migrations/20261210000400_accounts.sql#L490)) | [91](../../src/services/accountsApi.ts#L91) |
+| SQL function | `delete_person` ([supabase/migrations/20261210000400_accounts.sql:508](../../supabase/migrations/20261210000400_accounts.sql#L508)) | [97](../../src/services/accountsApi.ts#L97) |
+| SQL function | `restore_person` ([supabase/migrations/20261210000400_accounts.sql:525](../../supabase/migrations/20261210000400_accounts.sql#L525)) | [102](../../src/services/accountsApi.ts#L102) |
+| SQL function | `update_person_details` ([supabase/migrations/20261214003200_person_info.sql:20](../../supabase/migrations/20261214003200_person_info.sql#L20)) | [110](../../src/services/accountsApi.ts#L110) |
+| SQL function | `set_person_info` ([supabase/migrations/20261214003200_person_info.sql:46](../../supabase/migrations/20261214003200_person_info.sql#L46)) | [127](../../src/services/accountsApi.ts#L127) |
+| table | `profiles` | [158](../../src/services/accountsApi.ts#L158) |
+| table | `profiles` | [203](../../src/services/accountsApi.ts#L203) |
+| table | `staff_branches` | [218](../../src/services/accountsApi.ts#L218) |
+| table | `teacher_subjects` | [219](../../src/services/accountsApi.ts#L219) |
+| SQL function | `branch_pay_terms` ([supabase/migrations/20261214002500_branch_pay_terms.sql:120](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L120)) | [223](../../src/services/accountsApi.ts#L223) |
+| SQL function | `find_teacher` ([supabase/migrations/20261214000100_gate_fail_closed.sql:1101](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L1101)) | [253](../../src/services/accountsApi.ts#L253) |
+| SQL function | `add_teacher_branch` ([supabase/migrations/20261210000600_teacher_branches.sql:30](../../supabase/migrations/20261210000600_teacher_branches.sql#L30)) | [260](../../src/services/accountsApi.ts#L260) |
+| SQL function | `remove_teacher_branch` ([supabase/migrations/20261214000200_teacher_branch_removal.sql:102](../../supabase/migrations/20261214000200_teacher_branch_removal.sql#L102)) | [269](../../src/services/accountsApi.ts#L269) |
+| SQL function | `set_pay_terms` ([supabase/migrations/20261214002500_branch_pay_terms.sql:75](../../supabase/migrations/20261214002500_branch_pay_terms.sql#L75)) | [284](../../src/services/accountsApi.ts#L284) |
+| SQL function | `set_teacher_subjects` ([supabase/migrations/20261214001100_replace_sets.sql:22](../../supabase/migrations/20261214001100_replace_sets.sql#L22)) | [308](../../src/services/accountsApi.ts#L308) |
+| SQL function | `can_manage_person` ([supabase/migrations/20261224130400_close_centre.sql:207](../../supabase/migrations/20261224130400_close_centre.sql#L207)) | [320](../../src/services/accountsApi.ts#L320) |
+| table | `students` | [402](../../src/services/accountsApi.ts#L402) |
+| table | `students` | [413](../../src/services/accountsApi.ts#L413) |
+| table | `students` | [433](../../src/services/accountsApi.ts#L433) |
+| table | `enrolments` | [450](../../src/services/accountsApi.ts#L450) |
 
 **Exports**
 
@@ -345,13 +386,14 @@ Starting points for an Admin's switches (ui-context.md "Create admin"); the Supe
   - [src/features/onboarding/steps/StaffStep.tsx](../../src/features/onboarding/steps/StaffStep.tsx) lines [111](../../src/features/onboarding/steps/StaffStep.tsx#L111)
 
 #### `PayModel` — type · [line 28](../../src/services/accountsApi.ts#L28)
+#### `PayModel` — type · [line 10](../../src/services/accountsApi.ts#L10)
 
 - **Type:** `PayModel`
 - **Used in** 2 files, 2 places:
-  - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [301](../../src/features/accounts/TeachersScreen.tsx#L301)
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [155](../../src/features/accounts/queries.ts#L155)
+  - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [303](../../src/features/accounts/TeachersScreen.tsx#L303)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [163](../../src/features/accounts/queries.ts#L163)
 
-#### `NewAccount` — type · [line 36](../../src/services/accountsApi.ts#L36)
+#### `NewAccount` — type · [line 18](../../src/services/accountsApi.ts#L18)
 
 Body of create-account (validated again by the function).
 
@@ -363,7 +405,7 @@ Body of create-account (validated again by the function).
 
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `CreatedAccount` — interface · [line 74](../../src/services/accountsApi.ts#L74)
+#### `CreatedAccount` — interface · [line 56](../../src/services/accountsApi.ts#L56)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -378,8 +420,12 @@ Body of create-account (validated again by the function).
   - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [121](../../src/features/accounts/AdmitStudentScreen.tsx#L121), [185](../../src/features/accounts/AdmitStudentScreen.tsx#L185)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [88](../../src/features/accounts/TeachersScreen.tsx#L88), [368](../../src/features/accounts/TeachersScreen.tsx#L368)
   - [src/features/onboarding/steps/StaffStep.tsx](../../src/features/onboarding/steps/StaffStep.tsx) lines [37](../../src/features/onboarding/steps/StaffStep.tsx#L37)
+- **Used in** 3 files, 6 places:
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [80](../../src/features/accounts/AdminsScreen.tsx#L80), [192](../../src/features/accounts/AdminsScreen.tsx#L192)
+  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [121](../../src/features/accounts/AdmitStudentScreen.tsx#L121), [185](../../src/features/accounts/AdmitStudentScreen.tsx#L185)
+  - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [90](../../src/features/accounts/TeachersScreen.tsx#L90), [370](../../src/features/accounts/TeachersScreen.tsx#L370)
 
-#### `createAccount` — function · [line 85](../../src/services/accountsApi.ts#L85)
+#### `createAccount` — function · [line 67](../../src/services/accountsApi.ts#L67)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -387,9 +433,9 @@ Body of create-account (validated again by the function).
 
 - **Returns:** `Promise<CreatedAccount>`
 - **Used in** 1 file, 3 places:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [88](../../src/features/accounts/queries.ts#L88), [100](../../src/features/accounts/queries.ts#L100), [103](../../src/features/accounts/queries.ts#L103)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [89](../../src/features/accounts/queries.ts#L89), [101](../../src/features/accounts/queries.ts#L101), [106](../../src/features/accounts/queries.ts#L106)
 
-#### `resetPassword` — function · [line 90](../../src/services/accountsApi.ts#L90)
+#### `resetPassword` — function · [line 72](../../src/services/accountsApi.ts#L72)
 
 Returns the new temporary password, to show once.
 
@@ -399,9 +445,9 @@ Returns the new temporary password, to show once.
 
 - **Returns:** `Promise<string>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [199](../../src/features/accounts/queries.ts#L199)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [207](../../src/features/accounts/queries.ts#L207)
 
-#### `changeUsername` — function · [line 97](../../src/services/accountsApi.ts#L97)
+#### `changeUsername` — function · [line 79](../../src/services/accountsApi.ts#L79)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -410,9 +456,9 @@ Returns the new temporary password, to show once.
 
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [206](../../src/features/accounts/queries.ts#L206)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [214](../../src/features/accounts/queries.ts#L214)
 
-#### `usernameAvailable` — function · [line 102](../../src/services/accountsApi.ts#L102)
+#### `usernameAvailable` — function · [line 84](../../src/services/accountsApi.ts#L84)
 
 False when taken (ignoring case) or not in the username format.
 
@@ -422,9 +468,9 @@ False when taken (ignoring case) or not in the username format.
 
 - **Returns:** `Promise<boolean>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [75](../../src/features/accounts/queries.ts#L75)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [76](../../src/features/accounts/queries.ts#L76)
 
-#### `setPersonActive` — function · [line 108](../../src/services/accountsApi.ts#L108)
+#### `setPersonActive` — function · [line 90](../../src/services/accountsApi.ts#L90)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -433,9 +479,9 @@ False when taken (ignoring case) or not in the username format.
 
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 2 places:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [224](../../src/features/accounts/queries.ts#L224), [226](../../src/features/accounts/queries.ts#L226)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [232](../../src/features/accounts/queries.ts#L232), [234](../../src/features/accounts/queries.ts#L234)
 
-#### `deletePerson` — function · [line 114](../../src/services/accountsApi.ts#L114)
+#### `deletePerson` — function · [line 96](../../src/services/accountsApi.ts#L96)
 
 Hidden at once; can be restored for 30 days, then anonymised.
 
@@ -445,9 +491,9 @@ Hidden at once; can be restored for 30 days, then anonymised.
 
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [228](../../src/features/accounts/queries.ts#L228)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [236](../../src/features/accounts/queries.ts#L236)
 
-#### `restorePerson` — function · [line 119](../../src/services/accountsApi.ts#L119)
+#### `restorePerson` — function · [line 101](../../src/services/accountsApi.ts#L101)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -455,9 +501,9 @@ Hidden at once; can be restored for 30 days, then anonymised.
 
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [230](../../src/features/accounts/queries.ts#L230)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [238](../../src/features/accounts/queries.ts#L238)
 
-#### `updatePersonDetails` — function · [line 124](../../src/services/accountsApi.ts#L124)
+#### `updatePersonDetails` — function · [line 106](../../src/services/accountsApi.ts#L106)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -466,10 +512,10 @@ Hidden at once; can be restored for 30 days, then anonymised.
 
 - **Returns:** `Promise<void>`
 - **Used in** 2 files, 3 places:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [125](../../src/features/accounts/queries.ts#L125), [161](../../src/features/accounts/queries.ts#L161)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [134](../../src/features/accounts/queries.ts#L134), [169](../../src/features/accounts/queries.ts#L169)
   - [src/features/profile/queries.ts](../../src/features/profile/queries.ts) lines [33](../../src/features/profile/queries.ts#L33)
 
-#### `PersonInfo` — interface · [line 137](../../src/services/accountsApi.ts#L137)
+#### `PersonInfo` — interface · [line 119](../../src/services/accountsApi.ts#L119)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -477,10 +523,10 @@ Hidden at once; can be restored for 30 days, then anonymised.
 | `address` | `string` | yes |  |
 
 - **Used in** 2 files, 4 places:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [101](../../src/features/accounts/queries.ts#L101), [122](../../src/features/accounts/queries.ts#L122), [150](../../src/features/accounts/queries.ts#L150)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [102](../../src/features/accounts/queries.ts#L102), [131](../../src/features/accounts/queries.ts#L131), [158](../../src/features/accounts/queries.ts#L158)
   - [src/features/profile/queries.ts](../../src/features/profile/queries.ts) lines [31](../../src/features/profile/queries.ts#L31)
 
-#### `setPersonInfo` — function · [line 144](../../src/services/accountsApi.ts#L144)
+#### `setPersonInfo` — function · [line 126](../../src/services/accountsApi.ts#L126)
 
 A staff member's date of birth and address.
 
@@ -491,20 +537,20 @@ A staff member's date of birth and address.
 
 - **Returns:** `Promise<void>`
 - **Used in** 2 files, 4 places:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [106](../../src/features/accounts/queries.ts#L106), [126](../../src/features/accounts/queries.ts#L126), [162](../../src/features/accounts/queries.ts#L162)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [114](../../src/features/accounts/queries.ts#L114), [135](../../src/features/accounts/queries.ts#L135), [170](../../src/features/accounts/queries.ts#L170)
   - [src/features/profile/queries.ts](../../src/features/profile/queries.ts) lines [34](../../src/features/profile/queries.ts#L34)
 
-#### `PersonStatus` — type · [line 154](../../src/services/accountsApi.ts#L154)
+#### `PersonStatus` — type · [line 136](../../src/services/accountsApi.ts#L136)
 
 Active, deactivated or deleted (can be restored for 30 days).
 
 - **Type:** `PersonStatus`
 - **Used in** 3 files, 4 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [32](../../src/features/accounts/AdminsScreen.tsx#L32), [43](../../src/features/accounts/AdminsScreen.tsx#L43)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [34](../../src/features/accounts/AdminsScreen.tsx#L34), [45](../../src/features/accounts/AdminsScreen.tsx#L45)
   - [src/features/accounts/PersonActions.tsx](../../src/features/accounts/PersonActions.tsx) lines [20](../../src/features/accounts/PersonActions.tsx#L20)
   - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [52](../../src/features/accounts/StudentsScreen.tsx#L52)
 
-#### `AdminAccount` — interface · [line 156](../../src/services/accountsApi.ts#L156)
+#### `AdminAccount` — interface · [line 138](../../src/services/accountsApi.ts#L138)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -517,35 +563,21 @@ Active, deactivated or deleted (can be restored for 30 days).
 | `address` | `string \| null` | yes |  |
 | `status` | `PersonStatus` | yes |  |
 | `branchId` | `string \| null` | yes |  |
-| `permissions` | `("enquiries" \| "announcements" \| "fees" \| "teacher_pay" \| "accounts" \| "academics" \| "reports")[]` | yes |  |
+| `permissions` | `("enquiries" \| "announcements" \| "teacher_pay" \| "reports" \| "fees" \| "accounts" \| "academics")[]` | yes |  |
 
-- **Used in** 1 file, 2 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [77](../../src/features/accounts/AdminsScreen.tsx#L77), [275](../../src/features/accounts/AdminsScreen.tsx#L275)
+- **Used in** 1 file, 3 places:
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [79](../../src/features/accounts/AdminsScreen.tsx#L79), [283](../../src/features/accounts/AdminsScreen.tsx#L283), [301](../../src/features/accounts/AdminsScreen.tsx#L301)
 
-#### `listAdmins` — function · [line 175](../../src/services/accountsApi.ts#L175)
+#### `listAdmins` — function · [line 157](../../src/services/accountsApi.ts#L157)
 
 SuperAdmin: every Admin, by name. Anonymised people are left out.
 
 - **Parameters:** none
 - **Returns:** `Promise<AdminAccount[]>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [20](../../src/features/accounts/queries.ts#L20)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [21](../../src/features/accounts/queries.ts#L21)
 
-#### `setAdminPermissions` — function · [line 200](../../src/services/accountsApi.ts#L200)
-
-SuperAdmin: sets an Admin's switches to exactly this list (one transaction).
-
-| Parameter | Type | Required | Notes |
-|---|---|---|---|
-| `userId` | `string` | yes |  |
-| `current` | `readonly ("enquiries" \| "announcements" \| "fees" \| "teacher_pay" \| "accounts" \| "academics" \| "reports")[]` | yes |  |
-| `next` | `readonly ("enquiries" \| "announcements" \| "fees" \| "teacher_pay" \| "accounts" \| "academics" \| "reports")[]` | yes |  |
-
-- **Returns:** `Promise<void>`
-- **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [127](../../src/features/accounts/queries.ts#L127)
-
-#### `TeacherAccount` — interface · [line 214](../../src/services/accountsApi.ts#L214)
+#### `TeacherAccount` — interface · [line 181](../../src/services/accountsApi.ts#L181)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -561,11 +593,12 @@ SuperAdmin: sets an Admin's switches to exactly this list (one transaction).
 | `ratePaise` | `number \| null` | yes |  |
 | `branchIds` | `string[]` | yes | Branches the caller can see: all for the SuperAdmin, their own for an Admin. |
 | `subjects` | `TeacherSubject[]` | yes | Subjects in those branches. |
+| `isCentreHead` | `boolean` | yes | SaaS M5: a Centre head who also teaches (picked in lessons, not edited on Teachers). |
 
 - **Used in** 1 file, 5 places:
-  - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [73](../../src/features/accounts/TeachersScreen.tsx#L73), [108](../../src/features/accounts/TeachersScreen.tsx#L108), [447](../../src/features/accounts/TeachersScreen.tsx#L447), [570](../../src/features/accounts/TeachersScreen.tsx#L570), [640](../../src/features/accounts/TeachersScreen.tsx#L640)
+  - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [73](../../src/features/accounts/TeachersScreen.tsx#L73), [110](../../src/features/accounts/TeachersScreen.tsx#L110), [449](../../src/features/accounts/TeachersScreen.tsx#L449), [572](../../src/features/accounts/TeachersScreen.tsx#L572), [642](../../src/features/accounts/TeachersScreen.tsx#L642)
 
-#### `listTeachers` — function · [line 233](../../src/services/accountsApi.ts#L233)
+#### `listTeachers` — function · [line 202](../../src/services/accountsApi.ts#L202)
 
 Teachers who work in the branch, by name. Anonymised people are left out.
 
@@ -575,9 +608,9 @@ Teachers who work in the branch, by name. Anonymised people are left out.
 
 - **Returns:** `Promise<TeacherAccount[]>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [26](../../src/features/accounts/queries.ts#L26)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [27](../../src/features/accounts/queries.ts#L27)
 
-#### `findTeacher` — function · [line 279](../../src/services/accountsApi.ts#L279)
+#### `findTeacher` — function · [line 250](../../src/services/accountsApi.ts#L250)
 
 A teacher by exact username (any case), for adding them to a branch.
 
@@ -587,9 +620,9 @@ A teacher by exact username (any case), for adding them to a branch.
 
 - **Returns:** `Promise<{ id: string; fullName: string; } \| null>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [183](../../src/features/accounts/queries.ts#L183)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [191](../../src/features/accounts/queries.ts#L191)
 
-#### `addTeacherBranch` — function · [line 288](../../src/services/accountsApi.ts#L288)
+#### `addTeacherBranch` — function · [line 259](../../src/services/accountsApi.ts#L259)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -598,9 +631,9 @@ A teacher by exact username (any case), for adding them to a branch.
 
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 2 places:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [166](../../src/features/accounts/queries.ts#L166), [192](../../src/features/accounts/queries.ts#L192)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [174](../../src/features/accounts/queries.ts#L174), [200](../../src/features/accounts/queries.ts#L200)
 
-#### `removeTeacherBranch` — function · [line 297](../../src/services/accountsApi.ts#L297)
+#### `removeTeacherBranch` — function · [line 268](../../src/services/accountsApi.ts#L268)
 
 Also drops their subjects of that branch. Refused for the last branch.
 
@@ -611,9 +644,9 @@ Also drops their subjects of that branch. Refused for the last branch.
 
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 2 places:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [175](../../src/features/accounts/queries.ts#L175), [193](../../src/features/accounts/queries.ts#L193)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [183](../../src/features/accounts/queries.ts#L183), [201](../../src/features/accounts/queries.ts#L201)
 
-#### `setPayTerms` — function · [line 306](../../src/services/accountsApi.ts#L306)
+#### `setPayTerms` — function · [line 277](../../src/services/accountsApi.ts#L277)
 
 A teacher's pay in one branch from a month on (its first day is used).
 
@@ -623,9 +656,9 @@ A teacher's pay in one branch from a month on (its first day is used).
 
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [163](../../src/features/accounts/queries.ts#L163)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [171](../../src/features/accounts/queries.ts#L171)
 
-#### `TeacherSubject` — interface · [line 323](../../src/services/accountsApi.ts#L323)
+#### `TeacherSubject` — interface · [line 294](../../src/services/accountsApi.ts#L294)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -633,10 +666,10 @@ A teacher's pay in one branch from a month on (its first day is used).
 | `branchId` | `string` | yes |  |
 
 - **Used in** 2 files, 2 places:
-  - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [250](../../src/features/accounts/TeachersScreen.tsx#L250)
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [159](../../src/features/accounts/queries.ts#L159)
+  - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [252](../../src/features/accounts/TeachersScreen.tsx#L252)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [167](../../src/features/accounts/queries.ts#L167)
 
-#### `setTeacherSubjects` — function · [line 329](../../src/services/accountsApi.ts#L329)
+#### `setTeacherSubjects` — function · [line 300](../../src/services/accountsApi.ts#L300)
 
 Sets the teacher's subjects to `next` (one transaction).
 
@@ -648,9 +681,9 @@ Sets the teacher's subjects to `next` (one transaction).
 
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [169](../../src/features/accounts/queries.ts#L169)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [177](../../src/features/accounts/queries.ts#L177)
 
-#### `canManagePerson` — function · [line 345](../../src/services/accountsApi.ts#L345)
+#### `canManagePerson` — function · [line 316](../../src/services/accountsApi.ts#L316)
 
 Whether the caller may do this to the person (same rule the database applies).
 
@@ -661,9 +694,9 @@ Whether the caller may do this to the person (same rule the database applies).
 
 - **Returns:** `Promise<boolean>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [65](../../src/features/accounts/queries.ts#L65)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [66](../../src/features/accounts/queries.ts#L66)
 
-#### `StudentDetails` — interface · [line 357](../../src/services/accountsApi.ts#L357)
+#### `StudentDetails` — interface · [line 328](../../src/services/accountsApi.ts#L328)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -676,9 +709,9 @@ Whether the caller may do this to the person (same rule the database applies).
 | `schoolName` | `string` | yes |  |
 
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [55](../../src/features/accounts/queries.ts#L55)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [56](../../src/features/accounts/queries.ts#L56)
 
-#### `StudentAccount` — interface · [line 368](../../src/services/accountsApi.ts#L368)
+#### `StudentAccount` — interface · [line 339](../../src/services/accountsApi.ts#L339)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -705,7 +738,7 @@ Whether the caller may do this to the person (same rule the database applies).
   - [src/features/dataRequests/ConsentRequestsScreen.tsx](../../src/features/dataRequests/ConsentRequestsScreen.tsx) lines [269](../../src/features/dataRequests/ConsentRequestsScreen.tsx#L269)
   - [src/features/transfers/TransfersScreen.tsx](../../src/features/transfers/TransfersScreen.tsx) lines [91](../../src/features/transfers/TransfersScreen.tsx#L91), [131](../../src/features/transfers/TransfersScreen.tsx#L131)
 
-#### `listStudents` — function · [line 430](../../src/services/accountsApi.ts#L430)
+#### `listStudents` — function · [line 401](../../src/services/accountsApi.ts#L401)
 
 Students of the branch, by name. Anonymised people are left out.
 
@@ -715,9 +748,9 @@ Students of the branch, by name. Anonymised people are left out.
 
 - **Returns:** `Promise<StudentAccount[]>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [34](../../src/features/accounts/queries.ts#L34)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [35](../../src/features/accounts/queries.ts#L35)
 
-#### `getStudent` — function · [line 441](../../src/services/accountsApi.ts#L441)
+#### `getStudent` — function · [line 412](../../src/services/accountsApi.ts#L412)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -725,9 +758,9 @@ Students of the branch, by name. Anonymised people are left out.
 
 - **Returns:** `Promise<StudentAccount \| null>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [40](../../src/features/accounts/queries.ts#L40)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [41](../../src/features/accounts/queries.ts#L41)
 
-#### `updateStudent` — function · [line 456](../../src/services/accountsApi.ts#L456)
+#### `updateStudent` — function · [line 427](../../src/services/accountsApi.ts#L427)
 
 Name (profiles) and the student and parent details (students).
 
@@ -739,9 +772,9 @@ Name (profiles) and the student and parent details (students).
 
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [56](../../src/features/accounts/queries.ts#L56)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [57](../../src/features/accounts/queries.ts#L57)
 
-#### `batchHeadcounts` — function · [line 478](../../src/services/accountsApi.ts#L478)
+#### `batchHeadcounts` — function · [line 449](../../src/services/accountsApi.ts#L449)
 
 Active students per batch of the branch (batch id → count).
 
@@ -751,11 +784,12 @@ Active students per batch of the branch (batch id → count).
 
 - **Returns:** `Promise<Record<string, number>>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [47](../../src/features/accounts/queries.ts#L47)
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [48](../../src/features/accounts/queries.ts#L48)
 
 ### src/services/accountVault.ts
 
 [src/services/accountVault.ts](../../src/services/accountVault.ts) · 74 lines
+[src/services/accountVault.ts](../../src/services/accountVault.ts) · 72 lines
 
 **Imports**
 
@@ -779,6 +813,7 @@ Children's accounts per device, the active one included (owner, 2026-12-10).
   - [src/services/authService.ts](../../src/services/authService.ts) lines [16](../../src/services/authService.ts#L16), [271](../../src/services/authService.ts#L271)
 
 #### `SavedRole` — type · [line 14](../../src/services/accountVault.ts#L14)
+  - [src/services/authService.ts](../../src/services/authService.ts) lines [15](../../src/services/authService.ts#L15), [243](../../src/services/authService.ts#L243)
 
 Who a saved login is: a child, or (M3) a parent sharing the phone.
 
@@ -822,6 +857,28 @@ Parent logins per device (M3): one parent shares the phone with the children.
   - [src/services/authService.ts](../../src/services/authService.ts) lines [131](../../src/services/authService.ts#L131), [226](../../src/services/authService.ts#L226), [268](../../src/services/authService.ts#L268), [270](../../src/services/authService.ts#L270)
 
 #### `listSaved` — function · [line 45](../../src/services/accountVault.ts#L45)
+| `centre` | `SavedCentre \| undefined` | no | Staff and teachers (SaaS M5): the centre this login belongs to. |
+| `role` | `string \| undefined` | no | The account's role, so the centre list can leave students out. |
+
+- **Used in** 1 file, 2 places:
+  - [src/services/authService.ts](../../src/services/authService.ts) lines [144](../../src/services/authService.ts#L144), [163](../../src/services/authService.ts#L163)
+
+#### `SavedCentre` — interface · [line 26](../../src/services/accountVault.ts#L26)
+
+The centre summary saved with a staff login (same shape as the centre store).
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `code` | `string` | yes |  |
+| `name` | `string` | yes |  |
+| `brandPrimary` | `string \| null` | yes |  |
+| `brandAccent` | `string \| null` | yes |  |
+| `status` | `string` | yes |  |
+
+- **Used in** 1 file, 2 places:
+  - [src/services/authService.ts](../../src/services/authService.ts) lines [123](../../src/services/authService.ts#L123), [283](../../src/services/authService.ts#L283)
+
+#### `listSaved` — function · [line 43](../../src/services/accountVault.ts#L43)
 
 Saved (inactive) accounts, oldest first. Unreadable data counts as none.
 
@@ -832,6 +889,9 @@ Saved (inactive) accounts, oldest first. Unreadable data counts as none.
   - [src/services/authService.ts](../../src/services/authService.ts) lines [127](../../src/services/authService.ts#L127), [196](../../src/services/authService.ts#L196), [208](../../src/services/authService.ts#L208), [224](../../src/services/authService.ts#L224), [266](../../src/services/authService.ts#L266)
 
 #### `putSaved` — function · [line 64](../../src/services/accountVault.ts#L64)
+  - [src/services/authService.ts](../../src/services/authService.ts) lines [128](../../src/services/authService.ts#L128), [196](../../src/services/authService.ts#L196), [208](../../src/services/authService.ts#L208), [220](../../src/services/authService.ts#L220), [243](../../src/services/authService.ts#L243)
+
+#### `putSaved` — function · [line 62](../../src/services/accountVault.ts#L62)
 
 Adds an account, replacing an older entry for the same person.
 
@@ -845,6 +905,10 @@ Adds an account, replacing an older entry for the same person.
   - [src/services/authService.ts](../../src/services/authService.ts) lines [182](../../src/services/authService.ts#L182), [239](../../src/services/authService.ts#L239), [280](../../src/services/authService.ts#L280)
 
 #### `removeSaved` — function · [line 69](../../src/services/accountVault.ts#L69)
+- **Used in** 1 file, 4 places:
+  - [src/services/authService.ts](../../src/services/authService.ts) lines [182](../../src/services/authService.ts#L182), [223](../../src/services/authService.ts#L223), [249](../../src/services/authService.ts#L249), [293](../../src/services/authService.ts#L293)
+
+#### `removeSaved` — function · [line 67](../../src/services/accountVault.ts#L67)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -855,6 +919,8 @@ Adds an account, replacing an older entry for the same person.
   - [src/services/authService.ts](../../src/services/authService.ts) lines [161](../../src/services/authService.ts#L161), [165](../../src/services/authService.ts#L165), [242](../../src/services/authService.ts#L242), [247](../../src/services/authService.ts#L247), [260](../../src/services/authService.ts#L260)
 - **Used in** 1 file, 8 places:
   - [src/services/authService.ts](../../src/services/authService.ts) lines [172](../../src/services/authService.ts#L172), [176](../../src/services/authService.ts#L176), [229](../../src/services/authService.ts#L229), [233](../../src/services/authService.ts#L233), [284](../../src/services/authService.ts#L284), [289](../../src/services/authService.ts#L289), [307](../../src/services/authService.ts#L307), [334](../../src/services/authService.ts#L334)
+- **Used in** 1 file, 8 places:
+  - [src/services/authService.ts](../../src/services/authService.ts) lines [170](../../src/services/authService.ts#L170), [174](../../src/services/authService.ts#L174), [253](../../src/services/authService.ts#L253), [258](../../src/services/authService.ts#L258), [271](../../src/services/authService.ts#L271), [297](../../src/services/authService.ts#L297), [303](../../src/services/authService.ts#L303), [317](../../src/services/authService.ts#L317)
 
 ### src/services/announcementsApi.ts
 
@@ -1033,35 +1099,39 @@ An Admin approves a waiting post (it goes out now) or rejects it with a reason.
 
 ### src/services/api.ts
 
-[src/services/api.ts](../../src/services/api.ts) · 188 lines
+[src/services/api.ts](../../src/services/api.ts) · 267 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
 | [src/lib/errors.ts](../../src/lib/errors.ts) | `AppError`, `toAppError` |
+| [src/lib/staffLevels.ts](../../src/lib/staffLevels.ts) | `fullLevels`, `levelsFromSwitches`, `noLevels`, `parseLevels`, `StaffLevels` |
 | [src/services/supabaseClient.ts](../../src/services/supabaseClient.ts) | `supabase` |
 
 **Backend calls**
 
 | Kind | Name | Line |
 |---|---|---|
-| table | `profiles` | [53](../../src/services/api.ts#L53) |
-| SQL function | `my_gate` ([supabase/migrations/20261209001100_gates.sql:75](../../supabase/migrations/20261209001100_gates.sql#L75)) | [58](../../src/services/api.ts#L58) |
-| table | `admin_permissions` | [59](../../src/services/api.ts#L59) |
-| table | `branches` | [91](../../src/services/api.ts#L91) |
-| table | `academic_years` | [106](../../src/services/api.ts#L106) |
-| table | `policy_versions` | [150](../../src/services/api.ts#L150) |
-| SQL function | `give_consent` ([supabase/migrations/20261209001100_gates.sql:174](../../supabase/migrations/20261209001100_gates.sql#L174)) | [180](../../src/services/api.ts#L180) |
+| SQL function | `my_teaching` ([supabase/migrations/20261224130500_centre_head_teaching.sql:79](../../supabase/migrations/20261224130500_centre_head_teaching.sql#L79)) | [48](../../src/services/api.ts#L48) |
+| SQL function | `staff_levels` ([supabase/migrations/20261224130100_staff_levels.sql:237](../../supabase/migrations/20261224130100_staff_levels.sql#L237)) | [59](../../src/services/api.ts#L59) |
+| table | `profiles` | [96](../../src/services/api.ts#L96) |
+| SQL function | `my_gate` ([supabase/migrations/20261224120100_billing.sql:193](../../supabase/migrations/20261224120100_billing.sql#L193)) | [101](../../src/services/api.ts#L101) |
+| table | `admin_permissions` | [102](../../src/services/api.ts#L102) |
+| SQL function | `platform_me` ([supabase/migrations/20261224120200_platform_console.sql:118](../../supabase/migrations/20261224120200_platform_console.sql#L118)) | [145](../../src/services/api.ts#L145) |
+| table | `branches` | [170](../../src/services/api.ts#L170) |
+| table | `academic_years` | [185](../../src/services/api.ts#L185) |
+| table | `policy_versions` | [229](../../src/services/api.ts#L229) |
+| SQL function | `give_consent` ([supabase/migrations/20261209001100_gates.sql:174](../../supabase/migrations/20261209001100_gates.sql#L174)) | [259](../../src/services/api.ts#L259) |
 
 **Exports**
 
-#### `ROLES` — constant · [line 7](../../src/services/api.ts#L7)
+#### `ROLES` — constant · [line 14](../../src/services/api.ts#L14)
 
 - **Type:** `readonly ["super_admin", "admin", "teacher", "student", "parent"]`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `Role` — type · [line 8](../../src/services/api.ts#L8)
+#### `Role` — type · [line 15](../../src/services/api.ts#L15)
 
 - **Type:** `"super_admin" \| "admin" \| "teacher" \| "student"`
 - **Used in** 8 files, 15 places:
@@ -1075,35 +1145,63 @@ An Admin approves a waiting post (it goes out now) or rejects it with a reason.
   - [src/features/auth/roleHome.ts](../../src/features/auth/roleHome.ts) lines [6](../../src/features/auth/roleHome.ts#L6), [20](../../src/features/auth/roleHome.ts#L20), [33](../../src/features/auth/roleHome.ts#L33)
   - [src/features/shell/ScopePickers.tsx](../../src/features/shell/ScopePickers.tsx) lines [20](../../src/features/shell/ScopePickers.tsx#L20)
   - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [229](../../src/features/shell/navConfig.ts#L229), [239](../../src/features/shell/navConfig.ts#L239), [259](../../src/features/shell/navConfig.ts#L259), [264](../../src/features/shell/navConfig.ts#L264), [273](../../src/features/shell/navConfig.ts#L273)
+- **Used in** 5 files, 12 places:
+  - [src/features/auth/roleHome.ts](../../src/features/auth/roleHome.ts) lines [6](../../src/features/auth/roleHome.ts#L6), [20](../../src/features/auth/roleHome.ts#L20), [34](../../src/features/auth/roleHome.ts#L34)
+  - [src/features/shell/ScopePickers.tsx](../../src/features/shell/ScopePickers.tsx) lines [20](../../src/features/shell/ScopePickers.tsx#L20)
+  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [302](../../src/features/shell/navConfig.ts#L302), [312](../../src/features/shell/navConfig.ts#L312), [330](../../src/features/shell/navConfig.ts#L330), [335](../../src/features/shell/navConfig.ts#L335), [344](../../src/features/shell/navConfig.ts#L344)
   - [src/features/shell/useNavKeep.ts](../../src/features/shell/useNavKeep.ts) lines [13](../../src/features/shell/useNavKeep.ts#L13)
   - [src/services/chatApi.ts](../../src/services/chatApi.ts) lines [14](../../src/services/chatApi.ts#L14)
   - [src/services/profileApi.ts](../../src/services/profileApi.ts) lines [28](../../src/services/profileApi.ts#L28), [60](../../src/services/profileApi.ts#L60)
 
-#### `MyProfile` — interface · [line 14](../../src/services/api.ts#L14)
+#### `PLATFORM_ROLES` — constant · [line 22](../../src/services/api.ts#L22)
+
+The company's own team (platform owner console, SaaS M2).
+
+- **Type:** `readonly ["owner", "support", "sales", "billing"]`
+- **Used in** 1 file, 2 places:
+  - [src/features/platform/TeamScreen.tsx](../../src/features/platform/TeamScreen.tsx) lines [113](../../src/features/platform/TeamScreen.tsx#L113), [178](../../src/features/platform/TeamScreen.tsx#L178)
+
+#### `PlatformRole` — type · [line 23](../../src/services/api.ts#L23)
+
+- **Type:** `"owner" \| "support" \| "sales" \| "billing"`
+- **Used in** 5 files, 9 places:
+  - [src/features/platform/PlatformShell.tsx](../../src/features/platform/PlatformShell.tsx) lines [74](../../src/features/platform/PlatformShell.tsx#L74)
+  - [src/features/platform/RequirePlatformRole.tsx](../../src/features/platform/RequirePlatformRole.tsx) lines [12](../../src/features/platform/RequirePlatformRole.tsx#L12), [22](../../src/features/platform/RequirePlatformRole.tsx#L22)
+  - [src/features/platform/TeamScreen.tsx](../../src/features/platform/TeamScreen.tsx) lines [115](../../src/features/platform/TeamScreen.tsx#L115), [148](../../src/features/platform/TeamScreen.tsx#L148)
+  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [119](../../src/features/shell/navConfig.ts#L119), [269](../../src/features/shell/navConfig.ts#L269)
+  - [src/services/platformApi.ts](../../src/services/platformApi.ts) lines [474](../../src/services/platformApi.ts#L474), [481](../../src/services/platformApi.ts#L481)
+
+#### `MyProfile` — interface · [line 25](../../src/services/api.ts#L25)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `id` | `string` | yes |  |
 | `role` | `"super_admin" \| "admin" \| "teacher" \| "student" \| "parent"` | yes |  |
+| `role` | `"platform" \| "super_admin" \| "admin" \| "teacher" \| "student"` | yes | A centre role, or 'platform' for the company's team (no centre). |
+| `platformRole` | `"owner" \| "support" \| "sales" \| "billing" \| undefined` | no | Set for the company's team only. |
 | `username` | `string` | yes |  |
 | `fullName` | `string` | yes |  |
-| `gate` | `"change_password" \| "consent" \| "ok"` | yes | Next first-login gate; 'ok' once the password is changed and (students) consent given. |
-| `permissions` | `("enquiries" \| "announcements" \| "fees" \| "teacher_pay" \| "accounts" \| "academics" \| "reports")[]` | yes | Admin switches that are on. A SuperAdmin has every switch; other roles none. |
+| `gate` | `"paused" \| "change_password" \| "consent" \| "ok"` | yes | Next first-login gate; 'ok' once the password is changed and (students) consent given. |
+| `permissions` | `("enquiries" \| "announcements" \| "teacher_pay" \| "reports" \| "fees" \| "accounts" \| "academics")[]` | yes | Admin switches that are on. A SuperAdmin has every switch; other roles none. |
+| `levels` | `StaffLevels` | yes | Office staff permission levels (0 none - 3 full); every level Full for a SuperAdmin, None for other roles. The server applies the same rules. |
+| `teaches` | `boolean` | yes | A Centre head who also teaches (has subjects); they can open the Teacher view. |
 
 - **Used in** 1 file, 2 places:
 - **Used in** 2 files, 3 places:
   - [src/features/chat/useMe.ts](../../src/features/chat/useMe.ts) lines [5](../../src/features/chat/useMe.ts#L5)
   - [src/services/authService.ts](../../src/services/authService.ts) lines [19](../../src/services/authService.ts#L19), [250](../../src/services/authService.ts#L250)
   - [src/services/authService.ts](../../src/services/authService.ts) lines [20](../../src/services/authService.ts#L20), [292](../../src/services/authService.ts#L292)
+  - [src/services/authService.ts](../../src/services/authService.ts) lines [19](../../src/services/authService.ts#L19), [250](../../src/services/authService.ts#L250)
+- **Used in** 1 file, 3 places:
+  - [src/services/authService.ts](../../src/services/authService.ts) lines [19](../../src/services/authService.ts#L19), [261](../../src/services/authService.ts#L261), [307](../../src/services/authService.ts#L307)
 
-#### `ADMIN_PERMISSIONS` — constant · [line 25](../../src/services/api.ts#L25)
+#### `ADMIN_PERMISSIONS` — constant · [line 67](../../src/services/api.ts#L67)
 
 - **Type:** `readonly ["fees", "teacher_pay", "accounts", "academics", "enquiries", "reports", "announcements"]`
-- **Used in** 2 files, 3 places:
-  - [src/features/accounts/PermissionSwitches.tsx](../../src/features/accounts/PermissionSwitches.tsx) lines [50](../../src/features/accounts/PermissionSwitches.tsx#L50), [59](../../src/features/accounts/PermissionSwitches.tsx#L59)
+- **Used in** 1 file, 1 place:
   - [src/features/accounts/schema.ts](../../src/features/accounts/schema.ts) lines [55](../../src/features/accounts/schema.ts#L55)
 
-#### `AdminPermission` — type · [line 34](../../src/services/api.ts#L34)
+#### `AdminPermission` — type · [line 76](../../src/services/api.ts#L76)
 
 - **Type:** `"enquiries" \| "announcements" \| "fees" \| "teacher_pay" \| "accounts" \| "academics" \| "reports"`
 - **Used in** 6 files, 17 places:
@@ -1112,22 +1210,28 @@ An Admin approves a waiting post (it goes out now) or rejects it with a reason.
   - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [123](../../src/features/accounts/queries.ts#L123)
   - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [90](../../src/features/shell/navConfig.ts#L90), [225](../../src/features/shell/navConfig.ts#L225), [234](../../src/features/shell/navConfig.ts#L234)
   - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [90](../../src/features/shell/navConfig.ts#L90), [230](../../src/features/shell/navConfig.ts#L230), [239](../../src/features/shell/navConfig.ts#L239)
+  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [104](../../src/features/shell/navConfig.ts#L104), [287](../../src/features/shell/navConfig.ts#L287), [296](../../src/features/shell/navConfig.ts#L296)
   - [src/services/accountsApi.ts](../../src/services/accountsApi.ts) lines [26](../../src/services/accountsApi.ts#L26), [42](../../src/services/accountsApi.ts#L42), [166](../../src/services/accountsApi.ts#L166), [195](../../src/services/accountsApi.ts#L195), [202](../../src/services/accountsApi.ts#L202), [203](../../src/services/accountsApi.ts#L203)
+- **Type:** `"enquiries" \| "announcements" \| "teacher_pay" \| "reports" \| "fees" \| "accounts" \| "academics"`
+- **Used in** 3 files, 8 places:
+  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [112](../../src/features/shell/navConfig.ts#L112), [303](../../src/features/shell/navConfig.ts#L303), [312](../../src/features/shell/navConfig.ts#L312)
+  - [src/services/accountsApi.ts](../../src/services/accountsApi.ts) lines [24](../../src/services/accountsApi.ts#L24), [148](../../src/services/accountsApi.ts#L148), [177](../../src/services/accountsApi.ts#L177)
   - [src/services/profileApi.ts](../../src/services/profileApi.ts) lines [44](../../src/services/profileApi.ts#L44), [86](../../src/services/profileApi.ts#L86)
 
-#### `GATES` — constant · [line 40](../../src/services/api.ts#L40)
+#### `GATES` — constant · [line 83](../../src/services/api.ts#L83)
 
-- **Type:** `readonly ["change_password", "consent", "ok"]`
+- **Type:** `readonly ["paused", "change_password", "consent", "ok"]`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `Gate` — type · [line 41](../../src/services/api.ts#L41)
+#### `Gate` — type · [line 84](../../src/services/api.ts#L84)
 
-- **Type:** `"change_password" \| "consent" \| "ok"`
+- **Type:** `"paused" \| "change_password" \| "consent" \| "ok"`
 - **Used in** 2 files, 3 places:
   - [src/features/auth/RequireGate.tsx](../../src/features/auth/RequireGate.tsx) lines [14](../../src/features/auth/RequireGate.tsx#L14)
   - [src/features/auth/roleHome.ts](../../src/features/auth/roleHome.ts) lines [27](../../src/features/auth/roleHome.ts#L27), [33](../../src/features/auth/roleHome.ts#L33)
+  - [src/features/auth/roleHome.ts](../../src/features/auth/roleHome.ts) lines [28](../../src/features/auth/roleHome.ts#L28), [34](../../src/features/auth/roleHome.ts#L34)
 
-#### `getMyProfile` — function · [line 51](../../src/services/api.ts#L51)
+#### `getMyProfile` — function · [line 94](../../src/services/api.ts#L94)
 
 The signed-in user's profile. RLS hides it when the account is deactivated or deleted, so "no row" means the account cannot be used.
 
@@ -1139,8 +1243,10 @@ The signed-in user's profile. RLS hides it when the account is deactivated or de
 - **Used in** 1 file, 5 places:
   - [src/services/authService.ts](../../src/services/authService.ts) lines [45](../../src/services/authService.ts#L45), [167](../../src/services/authService.ts#L167), [248](../../src/services/authService.ts#L248), [252](../../src/services/authService.ts#L252), [283](../../src/services/authService.ts#L283)
   - [src/services/authService.ts](../../src/services/authService.ts) lines [46](../../src/services/authService.ts#L46), [178](../../src/services/authService.ts#L178), [290](../../src/services/authService.ts#L290), [294](../../src/services/authService.ts#L294), [343](../../src/services/authService.ts#L343)
+- **Used in** 1 file, 7 places:
+  - [src/services/authService.ts](../../src/services/authService.ts) lines [45](../../src/services/authService.ts#L45), [178](../../src/services/authService.ts#L178), [259](../../src/services/authService.ts#L259), [263](../../src/services/authService.ts#L263), [305](../../src/services/authService.ts#L305), [309](../../src/services/authService.ts#L309), [340](../../src/services/authService.ts#L340)
 
-#### `Branch` — interface · [line 83](../../src/services/api.ts#L83)
+#### `Branch` — interface · [line 162](../../src/services/api.ts#L162)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -1152,7 +1258,7 @@ The signed-in user's profile. RLS hides it when the account is deactivated or de
   - [src/features/setup/ClassesSection.tsx](../../src/features/setup/ClassesSection.tsx) lines [21](../../src/features/setup/ClassesSection.tsx#L21), [96](../../src/features/setup/ClassesSection.tsx#L96)
   - [src/features/setup/SubjectsSection.tsx](../../src/features/setup/SubjectsSection.tsx) lines [22](../../src/features/setup/SubjectsSection.tsx#L22), [128](../../src/features/setup/SubjectsSection.tsx#L128)
 
-#### `listBranches` — function · [line 90](../../src/services/api.ts#L90)
+#### `listBranches` — function · [line 169](../../src/services/api.ts#L169)
 
 Branches the user may see (RLS): all for a SuperAdmin, their own for staff.
 
@@ -1161,7 +1267,7 @@ Branches the user may see (RLS): all for a SuperAdmin, their own for staff.
 - **Used in** 1 file, 1 place:
   - [src/features/shell/queries.ts](../../src/features/shell/queries.ts) lines [11](../../src/features/shell/queries.ts#L11)
 
-#### `AcademicYear` — interface · [line 96](../../src/services/api.ts#L96)
+#### `AcademicYear` — interface · [line 175](../../src/services/api.ts#L175)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -1183,7 +1289,7 @@ Branches the user may see (RLS): all for a SuperAdmin, their own for staff.
   - [src/features/timetable/LectureEditor.tsx](../../src/features/timetable/LectureEditor.tsx) lines [54](../../src/features/timetable/LectureEditor.tsx#L54), [116](../../src/features/timetable/LectureEditor.tsx#L116), [181](../../src/features/timetable/LectureEditor.tsx#L181)
   - [src/features/timetable/WeekSection.tsx](../../src/features/timetable/WeekSection.tsx) lines [13](../../src/features/timetable/WeekSection.tsx#L13), [28](../../src/features/timetable/WeekSection.tsx#L28)
 
-#### `listAcademicYears` — function · [line 105](../../src/services/api.ts#L105)
+#### `listAcademicYears` — function · [line 184](../../src/services/api.ts#L184)
 
 Every academic year, newest first.
 
@@ -1192,7 +1298,7 @@ Every academic year, newest first.
 - **Used in** 1 file, 1 place:
   - [src/features/shell/queries.ts](../../src/features/shell/queries.ts) lines [15](../../src/features/shell/queries.ts#L15)
 
-#### `PolicySection` — interface · [line 120](../../src/services/api.ts#L120)
+#### `PolicySection` — interface · [line 199](../../src/services/api.ts#L199)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -1201,7 +1307,7 @@ Every academic year, newest first.
 
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `Policy` — interface · [line 125](../../src/services/api.ts#L125)
+#### `Policy` — interface · [line 204](../../src/services/api.ts#L204)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -1213,7 +1319,7 @@ Every academic year, newest first.
 
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `getCurrentPolicy` — function · [line 149](../../src/services/api.ts#L149)
+#### `getCurrentPolicy` — function · [line 228](../../src/services/api.ts#L228)
 
 The privacy policy version students consent to.
 
@@ -1222,20 +1328,20 @@ The privacy policy version students consent to.
 - **Used in** 1 file, 1 place:
   - [src/features/auth/queries.ts](../../src/features/auth/queries.ts) lines [10](../../src/features/auth/queries.ts#L10)
 
-#### `RELATIONS` — constant · [line 167](../../src/services/api.ts#L167)
+#### `RELATIONS` — constant · [line 246](../../src/services/api.ts#L246)
 
 - **Type:** `readonly ["mother", "father", "guardian"]`
 - **Used in** 2 files, 2 places:
   - [src/features/auth/ConsentScreen.tsx](../../src/features/auth/ConsentScreen.tsx) lines [52](../../src/features/auth/ConsentScreen.tsx#L52)
   - [src/features/auth/consentSchema.ts](../../src/features/auth/consentSchema.ts) lines [18](../../src/features/auth/consentSchema.ts#L18)
 
-#### `Relation` — type · [line 168](../../src/services/api.ts#L168)
+#### `Relation` — type · [line 247](../../src/services/api.ts#L247)
 
 - **Type:** `"mother" \| "father" \| "guardian"`
 - **Used in** 1 file, 1 place:
   - [src/features/auth/ConsentScreen.tsx](../../src/features/auth/ConsentScreen.tsx) lines [52](../../src/features/auth/ConsentScreen.tsx#L52)
 
-#### `ConsentInput` — interface · [line 170](../../src/services/api.ts#L170)
+#### `ConsentInput` — interface · [line 249](../../src/services/api.ts#L249)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -1246,7 +1352,7 @@ The privacy policy version students consent to.
 
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `giveConsent` — function · [line 179](../../src/services/api.ts#L179)
+#### `giveConsent` — function · [line 258](../../src/services/api.ts#L258)
 
 Records the parent's in-app consent; the server sets the time, student and method.
 
@@ -1617,7 +1723,7 @@ What a sheet can mark; 'on_leave' comes only from an approved leave (Unit 17).
 
 - **Type:** `MarkStatus`
 - **Used in** 1 file, 5 places:
-  - [src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) lines [30](../../src/features/attendance/AttendanceSheetScreen.tsx#L30), [111](../../src/features/attendance/AttendanceSheetScreen.tsx#L111), [113](../../src/features/attendance/AttendanceSheetScreen.tsx#L113), [132](../../src/features/attendance/AttendanceSheetScreen.tsx#L132), [144](../../src/features/attendance/AttendanceSheetScreen.tsx#L144)
+  - [src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) lines [32](../../src/features/attendance/AttendanceSheetScreen.tsx#L32), [111](../../src/features/attendance/AttendanceSheetScreen.tsx#L111), [113](../../src/features/attendance/AttendanceSheetScreen.tsx#L113), [134](../../src/features/attendance/AttendanceSheetScreen.tsx#L134), [146](../../src/features/attendance/AttendanceSheetScreen.tsx#L146)
 
 #### `SheetRow` — interface · [line 17](../../src/services/attendanceApi.ts#L17)
 
@@ -1693,7 +1799,7 @@ Saves the whole sheet (everyone not absent or late is present). Safe to repeat.
 
 - **Used in** 2 files, 2 places:
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [157](../../src/features/attendance/StaffAttendanceScreen.tsx#L157)
-  - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [133](../../src/features/attendance/TeacherTodayScreen.tsx#L133)
+  - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [135](../../src/features/attendance/TeacherTodayScreen.tsx#L135)
 
 #### `BoardFilter` — interface · [line 78](../../src/services/attendanceApi.ts#L78)
 
@@ -1832,6 +1938,7 @@ Tables with rows the caller may read (for the filter).
 
 [src/services/authService.ts](../../src/services/authService.ts) · 298 lines
 [src/services/authService.ts](../../src/services/authService.ts) · 358 lines
+[src/services/authService.ts](../../src/services/authService.ts) · 355 lines
 
 **Imports**
 
@@ -1906,8 +2013,22 @@ The login address for what was typed: an email as it is, a username at the centr
 
 - **Returns:** `string`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
+- **Used in** 1 file, 5 places:
+  - [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) lines [15](../../src/features/auth/SessionProvider.tsx#L15), [27](../../src/features/auth/SessionProvider.tsx#L27), [28](../../src/features/auth/SessionProvider.tsx#L28), [33](../../src/features/auth/SessionProvider.tsx#L33), [47](../../src/features/auth/SessionProvider.tsx#L47)
 
 #### `signIn` — function · [line 40](../../src/services/authService.ts#L40)
+#### `loginAddress` — function · [line 32](../../src/services/authService.ts#L32)
+
+The login address for what was typed: an email as it is, a username at the centre picked on this device (SaaS). AppError centre_required when a username is typed before a centre is picked.
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `username` | `string` | yes |  |
+
+- **Returns:** `string`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `signIn` — function · [line 39](../../src/services/authService.ts#L39)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -1917,6 +2038,7 @@ The login address for what was typed: an email as it is, a username at the centr
 - **Returns:** `Promise<SignedInUser>`
 - **Used in** 1 file, 1 place:
   - [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) lines [88](../../src/features/auth/SessionProvider.tsx#L88)
+  - [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) lines [86](../../src/features/auth/SessionProvider.tsx#L86)
 
 #### `changePassword` — function · [line 58](../../src/services/authService.ts#L58)
 #### `changePassword` — function · [line 59](../../src/services/authService.ts#L59)
@@ -1961,6 +2083,7 @@ Opens the link from the reset email: signs in as that person for this session so
 #### `OtherAccount` — interface · [line 119](../../src/services/authService.ts#L119)
 
 A login saved on this device that is not the one shown now: a child or (M3) a parent.
+A child (or a staff login at another centre) saved on this device, not shown now.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -1982,6 +2105,20 @@ A login saved on this device that is not the one shown now: a child or (M3) a pa
 
 #### `switchAccount` — function · [line 205](../../src/services/authService.ts#L205)
 #### `switchAccount` — function · [line 219](../../src/services/authService.ts#L219)
+| `centre` | `vault.SavedCentre \| undefined` | no | Staff and teachers: the centre of that login. |
+| `role` | `string \| undefined` | no |  |
+
+- **Used in** 1 file, 2 places:
+  - [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) lines [22](../../src/features/auth/SessionProvider.tsx#L22), [44](../../src/features/auth/SessionProvider.tsx#L44)
+
+#### `listOtherAccounts` — function · [line 127](../../src/services/authService.ts#L127)
+
+- **Parameters:** none
+- **Returns:** `Promise<OtherAccount[]>`
+- **Used in** 1 file, 1 place:
+  - [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) lines [50](../../src/features/auth/SessionProvider.tsx#L50)
+
+#### `switchAccount` — function · [line 216](../../src/services/authService.ts#L216)
 
 Shows another login saved on this device. The current one is saved first, so a failed switch puts them back. From a child to the parent (M3) the parent's PIN is needed: a wrong one counts a try, the fifth signs the parent out of this phone (AppError pin_locked); a parent with no PIN on this phone must sign in again (pin_required).
 
@@ -1997,6 +2134,9 @@ Shows another login saved on this device. The current one is saved first, so a f
 
 #### `addAccount` — function · [line 226](../../src/services/authService.ts#L226)
 #### `addAccount` — function · [line 257](../../src/services/authService.ts#L257)
+  - [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) lines [144](../../src/features/auth/SessionProvider.tsx#L144)
+
+#### `addAccount` — function · [line 237](../../src/services/authService.ts#L237)
 
 "Add another child" (Unit 06b) and, with the parent role (M3), the parent's login on a child's phone or a child's login on the parent's: signs in another login while the current one stays saved on this device. A parent may add only their own children, and a child only their own parent. At most MAX_CHILDREN children and MAX_PARENTS parent per device. Staff accounts sign in alone.
 
@@ -2013,6 +2153,24 @@ Shows another login saved on this device. The current one is saved first, so a f
 
 #### `signOut` — function · [line 270](../../src/services/authService.ts#L270)
 #### `signOut` — function · [line 317](../../src/services/authService.ts#L317)
+  - [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) lines [113](../../src/features/auth/SessionProvider.tsx#L113)
+
+#### `addCentreAccount` — function · [line 281](../../src/services/authService.ts#L281)
+
+"Add another centre" (SaaS M5): a teacher or staff member who works at several centres signs in to another centre while the current login stays saved on this device; the account menu's Switch centre moves between them.
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `current` | `SignedInUser` | yes |  |
+| `centre` | `vault.SavedCentre` | yes |  |
+| `username` | `string` | yes |  |
+| `password` | `string` | yes |  |
+
+- **Returns:** `Promise<SignedInUser>`
+- **Used in** 1 file, 1 place:
+  - [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) lines [129](../../src/features/auth/SessionProvider.tsx#L129)
+
+#### `signOut` — function · [line 327](../../src/services/authService.ts#L327)
 
 Signs the shown child out on this device only (other devices stay signed in). Another child saved on the device becomes active; null when none is left.
 
@@ -2035,6 +2193,9 @@ Drops a saved login from this device without showing it (M3: a parent who forgot
   - [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) lines [146](../../src/features/auth/SessionProvider.tsx#L146)
 
 #### `getSignedInUser` — function · [line 339](../../src/services/authService.ts#L339)
+  - [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) lines [64](../../src/features/auth/SessionProvider.tsx#L64), [100](../../src/features/auth/SessionProvider.tsx#L100)
+
+#### `getSignedInUser` — function · [line 336](../../src/services/authService.ts#L336)
 
 The user restored from storage, or null when signed out.
 
@@ -2045,6 +2206,9 @@ The user restored from storage, or null when signed out.
 
 #### `onAuthChange` — function · [line 289](../../src/services/authService.ts#L289)
 #### `onAuthChange` — function · [line 349](../../src/services/authService.ts#L349)
+  - [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) lines [57](../../src/features/auth/SessionProvider.tsx#L57), [93](../../src/features/auth/SessionProvider.tsx#L93), [157](../../src/features/auth/SessionProvider.tsx#L157)
+
+#### `onAuthChange` — function · [line 346](../../src/services/authService.ts#L346)
 
 Calls back with the user id on sign-in and null on sign-out. Returns an unsubscribe function.
 
@@ -2055,8 +2219,439 @@ Calls back with the user id on sign-in and null on sign-out. Returns an unsubscr
 - **Returns:** `() => void`
 - **Used in** 1 file, 1 place:
   - [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) lines [80](../../src/features/auth/SessionProvider.tsx#L80)
+  - [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) lines [78](../../src/features/auth/SessionProvider.tsx#L78)
 
 ### src/services/centreApi.ts
+### src/services/billingApi.ts
+
+[src/services/billingApi.ts](../../src/services/billingApi.ts) · 300 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| `zod` | `z` |
+| [src/lib/errors.ts](../../src/lib/errors.ts) | `AppError`, `toAppError` |
+| [src/services/functions.ts](../../src/services/functions.ts) | `invokeFunction` |
+| [src/services/supabaseClient.ts](../../src/services/supabaseClient.ts) | `supabase` |
+
+**Backend calls**
+
+| Kind | Name | Line |
+|---|---|---|
+| SQL function | `my_plan` ([supabase/migrations/20261224120100_billing.sql:273](../../supabase/migrations/20261224120100_billing.sql#L273)) | [61](../../src/services/billingApi.ts#L61) |
+| SQL function | `my_centre_state` ([supabase/migrations/20261224120100_billing.sql:158](../../supabase/migrations/20261224120100_billing.sql#L158)) | [82](../../src/services/billingApi.ts#L82) |
+| SQL function | `my_billing` ([supabase/migrations/20261224120100_billing.sql:616](../../supabase/migrations/20261224120100_billing.sql#L616)) | [132](../../src/services/billingApi.ts#L132) |
+| SQL function | `public_plans` ([supabase/migrations/20261224120100_billing.sql:665](../../supabase/migrations/20261224120100_billing.sql#L665)) | [156](../../src/services/billingApi.ts#L156) |
+| SQL function | `billing_quote` ([supabase/migrations/20261224120100_billing.sql:705](../../supabase/migrations/20261224120100_billing.sql#L705)) | [182](../../src/services/billingApi.ts#L182) |
+| SQL function | `save_billing_details` ([supabase/migrations/20261224120100_billing.sql:682](../../supabase/migrations/20261224120100_billing.sql#L682)) | [195](../../src/services/billingApi.ts#L195) |
+| table | `invoices` | [230](../../src/services/billingApi.ts#L230) |
+| table | `invoices` | [240](../../src/services/billingApi.ts#L240) |
+| Edge Function | `invoice-pdf` | [252](../../src/services/billingApi.ts#L252) |
+| Edge Function | `billing-checkout` | [267](../../src/services/billingApi.ts#L267) |
+| Edge Function | `billing-checkout` | [276](../../src/services/billingApi.ts#L276) |
+| Edge Function | `billing-checkout` | [280](../../src/services/billingApi.ts#L280) |
+| SQL function | `raise_ticket` ([supabase/migrations/20261224120100_billing.sql:937](../../supabase/migrations/20261224120100_billing.sql#L937)) | [285](../../src/services/billingApi.ts#L285) |
+| Edge Function | `billing-checkout` | [298](../../src/services/billingApi.ts#L298) |
+
+**Exports**
+
+#### `PLAN_FEATURES` — constant · [line 11](../../src/services/billingApi.ts#L11)
+
+- **Type:** `readonly ["attendance", "fees", "content", "chat", "exams", "teacherPayLeave", "enquiries", "customDomain", "auditExport", "prioritySupport"]`
+- **Used in** 1 file, 2 places:
+  - [src/features/platform/PlansScreen.tsx](../../src/features/platform/PlansScreen.tsx) lines [55](../../src/features/platform/PlansScreen.tsx#L55), [331](../../src/features/platform/PlansScreen.tsx#L331)
+
+#### `PlanFeature` — type · [line 23](../../src/services/billingApi.ts#L23)
+
+- **Type:** `"enquiries" \| "attendance" \| "content" \| "fees" \| "exams" \| "chat" \| "teacherPayLeave" \| "customDomain" \| "auditExport" \| "prioritySupport"`
+- **Used in** 3 files, 6 places:
+  - [src/features/billing/PlanStates.tsx](../../src/features/billing/PlanStates.tsx) lines [87](../../src/features/billing/PlanStates.tsx#L87), [154](../../src/features/billing/PlanStates.tsx#L154)
+  - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [48](../../src/features/billing/queries.ts#L48)
+  - [src/features/platform/PlansScreen.tsx](../../src/features/platform/PlansScreen.tsx) lines [35](../../src/features/platform/PlansScreen.tsx#L35), [54](../../src/features/platform/PlansScreen.tsx#L54), [211](../../src/features/platform/PlansScreen.tsx#L211)
+
+#### `CENTRE_STATES` — constant · [line 25](../../src/services/billingApi.ts#L25)
+
+- **Type:** `readonly ["trial", "active", "past_due", "cancelled", "paused", "closed"]`
+- **Used in** 1 file, 1 place:
+  - [src/services/platformApi.ts](../../src/services/platformApi.ts) lines [13](../../src/services/platformApi.ts#L13)
+
+#### `CentreState` — type · [line 33](../../src/services/billingApi.ts#L33)
+
+- **Type:** `"cancelled" \| "paused" \| "active" \| "trial" \| "past_due" \| "closed"`
+- **Used in** 4 files, 5 places:
+  - [src/features/billing/parts.tsx](../../src/features/billing/parts.tsx) lines [150](../../src/features/billing/parts.tsx#L150), [160](../../src/features/billing/parts.tsx#L160)
+  - [src/features/billing/summary.ts](../../src/features/billing/summary.ts) lines [11](../../src/features/billing/summary.ts#L11)
+  - [src/features/platform/InstitutesScreen.tsx](../../src/features/platform/InstitutesScreen.tsx) lines [25](../../src/features/platform/InstitutesScreen.tsx#L25)
+  - [src/services/platformApi.ts](../../src/services/platformApi.ts) lines [166](../../src/services/platformApi.ts#L166)
+
+#### `Cycle` — type · [line 35](../../src/services/billingApi.ts#L35)
+
+- **Type:** `Cycle`
+- **Used in** 4 files, 10 places:
+  - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [30](../../src/features/billing/ChangePlanCard.tsx#L30)
+  - [src/features/billing/ChangePlanParts.tsx](../../src/features/billing/ChangePlanParts.tsx) lines [20](../../src/features/billing/ChangePlanParts.tsx#L20), [21](../../src/features/billing/ChangePlanParts.tsx#L21), [25](../../src/features/billing/ChangePlanParts.tsx#L25), [96](../../src/features/billing/ChangePlanParts.tsx#L96)
+  - [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) lines [22](../../src/features/billing/ChangePlanScreen.tsx#L22), [32](../../src/features/billing/ChangePlanScreen.tsx#L32)
+  - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [12](../../src/features/billing/queries.ts#L12), [34](../../src/features/billing/queries.ts#L34), [71](../../src/features/billing/queries.ts#L71)
+
+#### `MyPlan` — type · [line 57](../../src/services/billingApi.ts#L57)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `plan` | `string` | yes |  |
+| `plan_name` | `string` | yes |  |
+| `state` | `"cancelled" \| "paused" \| "active" \| "trial" \| "past_due" \| "closed"` | yes |  |
+| `features` | `string[]` | yes |  |
+| `trial_ends_at` | `string \| null` | yes |  |
+| `limits` | `{ students: number \| null; branches: number \| null; staff: number \| null; }` | yes |  |
+| `usage` | `{ students: number; branches: number; staff: number; }` | yes |  |
+| `next_plan` | `{ code: string; name: string; } \| null` | yes |  |
+| `feature_plans` | `Record<string, string \| null> \| null` | yes |  |
+
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `getMyPlan` — function · [line 60](../../src/services/billingApi.ts#L60)
+
+The caller's plan: name, state, features, and which plan unlocks what.
+
+- **Parameters:** none
+- **Returns:** `Promise<{ plan: string; plan_name: string; state: "cancelled" \| "paused" \| "active" \| "trial" \| "past_due" \| "closed"; features: string[]; trial_ends_at: strin…`
+- **Used in** 1 file, 1 place:
+  - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [44](../../src/features/billing/queries.ts#L44)
+
+#### `CentreStateInfo` — type · [line 78](../../src/services/billingApi.ts#L78)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `centre_id` | `string` | yes |  |
+| `code` | `string` | yes |  |
+| `name` | `string` | yes |  |
+| `state` | `"cancelled" \| "paused" \| "active" \| "trial" \| "past_due" \| "closed"` | yes |  |
+| `trial_ends_at` | `string \| null` | yes |  |
+| `cancel_at` | `string \| null` | yes |  |
+| `paused_reason` | `"cancelled" \| "platform" \| "trial_ended" \| "unpaid" \| null` | yes |  |
+| `data_kept_until` | `string \| null` | yes |  |
+
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `getMyCentreState` — function · [line 81](../../src/services/billingApi.ts#L81)
+
+The centre's name and state; works while paused (the paused page).
+
+- **Parameters:** none
+- **Returns:** `Promise<{ centre_id: string; code: string; name: string; state: "cancelled" \| "paused" \| "active" \| "trial" \| "past_due" \| "closed"; trial_ends_at: string \| nu…`
+- **Used in** 1 file, 1 place:
+  - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [55](../../src/features/billing/queries.ts#L55)
+
+#### `Billing` — type · [line 129](../../src/services/billingApi.ts#L129)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `centre` | `{ name: string; code: string; kind: string; }` | yes |  |
+| `plan` | `{ code: string; name: string; is_internal: boolean; is_custom: boolean; monthly_price_paise: number \| null; yearly_price_paise: number \| null; }` | yes |  |
+| `state` | `"cancelled" \| "paused" \| "active" \| "trial" \| "past_due" \| "closed"` | yes |  |
+| `cycle` | `"monthly" \| "yearly" \| null` | yes |  |
+| `trial_ends_at` | `string \| null` | yes |  |
+| `current_period_end` | `string \| null` | yes |  |
+| `cancel_at` | `string \| null` | yes |  |
+| `pending_plan` | `string \| null` | yes |  |
+| `pending_cycle` | `"monthly" \| "yearly" \| null` | yes |  |
+| `payment_method` | `string \| null` | yes |  |
+| `has_subscription` | `boolean` | yes |  |
+| `billing` | `{ name: string \| null; address: string \| null; state: string \| null; gstin: string \| null; }` | yes |  |
+| `limits` | `{ students: number \| null; branches: number \| null; staff: number \| null; storage_gb: number \| null; }` | yes |  |
+| `usage` | `{ students: number; branches: number; staff: number; storage_bytes: number; }` | yes |  |
+| `yearly_saving_pct` | `number \| null` | yes |  |
+| `paused_data_days` | `number \| null` | yes |  |
+
+- **Used in** 4 files, 4 places:
+  - [src/features/billing/BillingDetailsForm.tsx](../../src/features/billing/BillingDetailsForm.tsx) lines [18](../../src/features/billing/BillingDetailsForm.tsx#L18)
+  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [17](../../src/features/billing/BillingPhone.tsx#L17)
+  - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [29](../../src/features/billing/ChangePlanCard.tsx#L29)
+  - [src/features/billing/summary.ts](../../src/features/billing/summary.ts) lines [33](../../src/features/billing/summary.ts#L33)
+
+#### `getBilling` — function · [line 131](../../src/services/billingApi.ts#L131)
+
+- **Parameters:** none
+- **Returns:** `Promise<{ centre: { name: string; code: string; kind: string; }; plan: { code: string; name: string; is_internal: boolean; is_custom: boolean; monthly_price_pa…`
+- **Used in** 1 file, 1 place:
+  - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [19](../../src/features/billing/queries.ts#L19)
+
+#### `Plan` — type · [line 152](../../src/services/billingApi.ts#L152)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `code` | `string` | yes |  |
+| `name` | `string` | yes |  |
+| `audience` | `string` | yes |  |
+| `sort` | `number` | yes |  |
+| `monthly_price_paise` | `number \| null` | yes |  |
+| `yearly_price_paise` | `number \| null` | yes |  |
+| `student_limit` | `number \| null` | yes |  |
+| `branch_limit` | `number \| null` | yes |  |
+| `staff_limit` | `number \| null` | yes |  |
+| `storage_gb` | `number \| null` | yes |  |
+| `features` | `string[]` | yes |  |
+| `is_custom` | `boolean` | yes |  |
+
+- **Used in** 1 file, 3 places:
+  - [src/features/billing/ChangePlanParts.tsx](../../src/features/billing/ChangePlanParts.tsx) lines [63](../../src/features/billing/ChangePlanParts.tsx#L63), [80](../../src/features/billing/ChangePlanParts.tsx#L80), [95](../../src/features/billing/ChangePlanParts.tsx#L95)
+
+#### `listPlans` — function · [line 155](../../src/services/billingApi.ts#L155)
+
+Plans a centre can pick (also the website's pricing page).
+
+- **Parameters:** none
+- **Returns:** `Promise<{ code: string; name: string; audience: string; sort: number; monthly_price_paise: number \| null; yearly_price_paise: number \| null; student_limit: num…`
+- **Used in** 1 file, 1 place:
+  - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [23](../../src/features/billing/queries.ts#L23)
+
+#### `Quote` — type · [line 179](../../src/services/billingApi.ts#L179)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `kind` | `"custom" \| "yearly" \| "same" \| "new" \| "upgrade" \| "downgrade"` | yes |  |
+| `fits` | `boolean` | yes |  |
+| `students` | `number` | yes |  |
+| `branches` | `number` | yes |  |
+| `staff` | `number` | yes |  |
+| `plan` | `{ code: string; name: string; student_limit: number \| null; branch_limit: number \| null; staff_limit: number \| null; }` | yes |  |
+| `price_paise` | `number \| null` | yes |  |
+| `renews_on` | `string \| null` | yes |  |
+| `can_buy` | `boolean` | yes |  |
+
+- **Used in** 1 file, 1 place:
+  - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [28](../../src/features/billing/ChangePlanCard.tsx#L28)
+
+#### `getQuote` — function · [line 181](../../src/services/billingApi.ts#L181)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `plan` | `string` | yes |  |
+| `period` | `Cycle` | yes |  |
+
+- **Returns:** `Promise<{ kind: "custom" \| "yearly" \| "same" \| "new" \| "upgrade" \| "downgrade"; fits: boolean; students: number; branches: number; staff: number; plan: { code:…`
+- **Used in** 1 file, 1 place:
+  - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [37](../../src/features/billing/queries.ts#L37)
+
+#### `BillingDetails` — interface · [line 187](../../src/services/billingApi.ts#L187)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `name` | `string` | yes |  |
+| `address` | `string` | yes |  |
+| `state` | `string` | yes |  |
+| `gstin` | `string` | yes |  |
+
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `saveBillingDetails` — function · [line 194](../../src/services/billingApi.ts#L194)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `input` | `BillingDetails` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [65](../../src/features/billing/queries.ts#L65)
+
+#### `Invoice` — type · [line 224](../../src/services/billingApi.ts#L224)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `number` | `string` | yes |  |
+| `issued_on` | `string` | yes |  |
+| `period_start` | `string \| null` | yes |  |
+| `period_end` | `string \| null` | yes |  |
+| `plan_code` | `string \| null` | yes |  |
+| `cycle` | `"monthly" \| "yearly" \| null` | yes |  |
+| `description` | `string` | yes |  |
+| `taxable_paise` | `number` | yes |  |
+| `cgst_paise` | `number` | yes |  |
+| `sgst_paise` | `number` | yes |  |
+| `igst_paise` | `number` | yes |  |
+| `total_paise` | `number` | yes |  |
+| `status` | `"paid" \| "void" \| "due" \| "failed" \| "refunded"` | yes |  |
+| `paid_via` | `string \| null` | yes |  |
+| `billed_to` | `Record<string, string \| null>` | yes |  |
+| `supplier` | `Record<string, string \| null>` | yes |  |
+
+- **Used in** 3 files, 6 places:
+  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [19](../../src/features/billing/BillingPhone.tsx#L19)
+  - [src/features/billing/InvoiceList.tsx](../../src/features/billing/InvoiceList.tsx) lines [16](../../src/features/billing/InvoiceList.tsx#L16), [24](../../src/features/billing/InvoiceList.tsx#L24), [26](../../src/features/billing/InvoiceList.tsx#L26), [69](../../src/features/billing/InvoiceList.tsx#L69)
+  - [src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) lines [50](../../src/features/billing/InvoiceScreen.tsx#L50)
+
+#### `listInvoices` — function · [line 229](../../src/services/billingApi.ts#L229)
+
+- **Parameters:** none
+- **Returns:** `Promise<{ id: string; number: string; issued_on: string; period_start: string \| null; period_end: string \| null; plan_code: string \| null; cycle: "monthly" \| "…`
+- **Used in** 1 file, 1 place:
+  - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [27](../../src/features/billing/queries.ts#L27)
+
+#### `getInvoice` — function · [line 239](../../src/services/billingApi.ts#L239)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+
+- **Returns:** `Promise<{ id: string; number: string; issued_on: string; period_start: string \| null; period_end: string \| null; plan_code: string \| null; cycle: "monthly" \| "…`
+- **Used in** 1 file, 1 place:
+  - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [31](../../src/features/billing/queries.ts#L31)
+
+#### `getInvoicePdfLink` — function · [line 251](../../src/services/billingApi.ts#L251)
+
+A short-lived link to the invoice PDF.
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+
+- **Returns:** `Promise<string>`
+- **Used in** 1 file, 1 place:
+  - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [88](../../src/features/billing/queries.ts#L88)
+
+#### `CheckoutResult` — interface · [line 256](../../src/services/billingApi.ts#L256)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `kind` | `"new" \| "upgrade" \| "downgrade"` | yes |  |
+| `payment_url` | `string \| null` | yes |  |
+
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `checkout` — function · [line 262](../../src/services/billingApi.ts#L262)
+
+Picks or changes the plan. A new subscription answers Razorpay's page.
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `plan` | `string` | yes |  |
+| `period` | `Cycle` | yes |  |
+| `coupon` | `string \| undefined` | no |  |
+
+- **Returns:** `Promise<CheckoutResult>`
+- **Used in** 1 file, 1 place:
+  - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [72](../../src/features/billing/queries.ts#L72)
+
+#### `cancelPlan` — function · [line 275](../../src/services/billingApi.ts#L275)
+
+- **Parameters:** none
+- **Returns:** `Promise<{ cancel_at: string; }>`
+- **Used in** 1 file, 1 place:
+  - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [79](../../src/features/billing/queries.ts#L79)
+
+#### `keepPlan` — function · [line 279](../../src/services/billingApi.ts#L279)
+
+- **Parameters:** none
+- **Returns:** `Promise<{ payment_url: string \| null; }>`
+- **Used in** 1 file, 1 place:
+  - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [84](../../src/features/billing/queries.ts#L84)
+
+#### `raiseTicket` — function · [line 284](../../src/services/billingApi.ts#L284)
+
+Ask the company for help (tickets; the centre's Help screen).
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `subject` | `string` | yes |  |
+| `body` | `string` | yes |  |
+
+- **Returns:** `Promise<string>`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `CheckoutStatus` — interface · [line 290](../../src/services/billingApi.ts#L290)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `status` | `string` | yes | Razorpay's subscription status, or 'none'. |
+| `state` | `"cancelled" \| "paused" \| "active" \| "trial" \| "past_due" \| "closed"` | yes |  |
+
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `checkoutStatus` — function · [line 297](../../src/services/billingApi.ts#L297)
+
+The subscription as Razorpay sees it (payment result screen).
+
+- **Parameters:** none
+- **Returns:** `Promise<CheckoutStatus>`
+- **Used in** 1 file, 1 place:
+  - [src/features/billing/CheckoutReturnScreen.tsx](../../src/features/billing/CheckoutReturnScreen.tsx) lines [28](../../src/features/billing/CheckoutReturnScreen.tsx#L28)
+
+### src/services/centreApi.ts
+
+[src/services/centreApi.ts](../../src/services/centreApi.ts) · 44 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/lib/errors.ts](../../src/lib/errors.ts) | `toAppError` |
+| [src/stores/centre.ts](../../src/stores/centre.ts) (types) | `CentreSummary` |
+| [src/services/functions.ts](../../src/services/functions.ts) | `invokeFunction` |
+| [src/services/supabaseClient.ts](../../src/services/supabaseClient.ts) | `supabase` |
+
+**Backend calls**
+
+| Kind | Name | Line |
+|---|---|---|
+| SQL function | `centre_public` ([supabase/migrations/20261224000200_centre_signup.sql:16](../../supabase/migrations/20261224000200_centre_signup.sql#L16)) | [10](../../src/services/centreApi.ts#L10) |
+| SQL function | `centre_code_available` ([supabase/migrations/20261224000200_centre_signup.sql:30](../../supabase/migrations/20261224000200_centre_signup.sql#L30)) | [25](../../src/services/centreApi.ts#L25) |
+| Edge Function | `create-centre` | [42](../../src/services/centreApi.ts#L42) |
+
+**Exports**
+
+#### `lookupCentre` — function · [line 9](../../src/services/centreApi.ts#L9)
+
+The centre with this code, or null when there is none (or it is closed).
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `code` | `string` | yes |  |
+
+- **Returns:** `Promise<CentreSummary \| null>`
+- **Used in** 3 files, 3 places:
+  - [src/features/auth/FindCentreForm.tsx](../../src/features/auth/FindCentreForm.tsx) lines [45](../../src/features/auth/FindCentreForm.tsx#L45)
+  - [src/features/auth/useCentreFromHost.ts](../../src/features/auth/useCentreFromHost.ts) lines [17](../../src/features/auth/useCentreFromHost.ts#L17)
+  - [src/features/policies/ChooseCentreScreen.tsx](../../src/features/policies/ChooseCentreScreen.tsx) lines [105](../../src/features/policies/ChooseCentreScreen.tsx#L105)
+
+#### `isCentreCodeAvailable` — function · [line 24](../../src/services/centreApi.ts#L24)
+
+True when the code is free as a new centre's web address.
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `code` | `string` | yes |  |
+
+- **Returns:** `Promise<boolean>`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `CreateCentreInput` — type · [line 30](../../src/services/centreApi.ts#L30)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `code` | `string` | yes |  |
+| `name` | `string` | yes |  |
+| `kind` | `"solo" \| "institute"` | yes |  |
+| `owner_name` | `string` | yes |  |
+| `city` | `string \| undefined` | no |  |
+| `phone` | `string \| undefined` | no |  |
+| `students` | `"up_to_50" \| "up_to_300" \| "up_to_1000" \| "more" \| undefined` | no |  |
+
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `createCentre` — function · [line 41](../../src/services/centreApi.ts#L41)
+
+Step 3 of sign up: makes the centre for the signed-in (email-verified) owner.
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `input` | `CreateCentreInput` | yes |  |
+
+- **Returns:** `Promise<{ centre_id: string; }>`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+### src/services/contentApi.ts
 
 [src/services/centreApi.ts](../../src/services/centreApi.ts) · 44 lines
 
@@ -2250,6 +2845,9 @@ Roles that appear in chats (parents arrive with M3).
   - [src/features/chat/NewGroupScreen.tsx](../../src/features/chat/NewGroupScreen.tsx) lines [26](../../src/features/chat/NewGroupScreen.tsx#L26)
   - [src/features/chat/RequestsSheet.tsx](../../src/features/chat/RequestsSheet.tsx) lines [15](../../src/features/chat/RequestsSheet.tsx#L15), [19](../../src/features/chat/RequestsSheet.tsx#L19)
   - [src/features/chat/format.ts](../../src/features/chat/format.ts) lines [20](../../src/features/chat/format.ts#L20), [30](../../src/features/chat/format.ts#L30)
+- **Used in** 2 files, 3 places:
+  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [380](../../src/features/dashboard/DashboardScreen.tsx#L380)
+  - [src/features/dashboard/stats.ts](../../src/features/dashboard/stats.ts) lines [18](../../src/features/dashboard/stats.ts#L18), [21](../../src/features/dashboard/stats.ts#L21)
 
 #### `ChatKind` — type · [line 15](../../src/services/chatApi.ts#L15)
 
@@ -2267,6 +2865,10 @@ Roles that appear in chats (parents arrive with M3).
 - **Type:** `SystemEvent`
 - **Used in** 1 file, 1 place:
   - [src/features/chat/format.ts](../../src/features/chat/format.ts) lines [54](../../src/features/chat/format.ts#L54)
+- **Type:** `Period`
+- **Used in** 2 files, 3 places:
+  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [65](../../src/features/dashboard/DashboardScreen.tsx#L65)
+  - [src/features/dashboard/queries.ts](../../src/features/dashboard/queries.ts) lines [8](../../src/features/dashboard/queries.ts#L8), [22](../../src/features/dashboard/queries.ts#L22)
 
 #### `ChatListRow` — interface · [line 21](../../src/services/chatApi.ts#L21)
 
@@ -2668,6 +3270,7 @@ Newest first; pass the oldest createdAt you have to page back.
 #### `ChatReportStatus` — type · [line 375](../../src/services/chatApi.ts#L375)
 
 - **Type:** `ChatReportStatus`
+- **Type:** `"trial" \| "new" \| "joined" \| "lost" \| "contacted"`
 - **Used in** 2 files, 3 places:
   - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [55](../../src/features/chat/ChatReportsScreen.tsx#L55)
   - [src/features/chat/queries.ts](../../src/features/chat/queries.ts) lines [228](../../src/features/chat/queries.ts#L228), [232](../../src/features/chat/queries.ts#L232)
@@ -2688,6 +3291,8 @@ One message in a report's copy of the chat's last messages.
 
 - **Used in** 1 file, 2 places:
   - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [161](../../src/features/chat/ChatReportsScreen.tsx#L161), [307](../../src/features/chat/ChatReportsScreen.tsx#L307)
+- **Type:** `"phone" \| "other" \| "walk_in" \| "website" \| "referral" \| "social" \| "newspaper"`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
 
 #### `ChatReport` — interface · [line 388](../../src/services/chatApi.ts#L388)
 
@@ -2695,6 +3300,22 @@ One message in a report's copy of the chat's last messages.
 |---|---|---|---|
 | `id` | `string` | yes |  |
 | `status` | `ChatReportStatus` | yes |  |
+| `branchId` | `string` | yes |  |
+| `branchName` | `string` | yes |  |
+| `studentName` | `string` | yes |  |
+| `parentName` | `string \| null` | yes |  |
+| `phone` | `string` | yes |  |
+| `email` | `string \| null` | yes |  |
+| `classId` | `string \| null` | yes |  |
+| `className` | `string \| null` | yes |  |
+| `schoolName` | `string \| null` | yes |  |
+| `source` | `"phone" \| "other" \| "walk_in" \| "website" \| "referral" \| "social" \| "newspaper"` | yes |  |
+| `status` | `"trial" \| "new" \| "joined" \| "lost" \| "contacted"` | yes |  |
+| `followUpOn` | `string \| null` | yes |  |
+| `notes` | `string \| null` | yes |  |
+| `convertedStudentId` | `string \| null` | yes |  |
+| `convertedStudentName` | `string \| null` | yes |  |
+| `createdByName` | `string \| null` | yes |  |
 | `createdAt` | `string` | yes |  |
 | `conversationId` | `string` | yes |  |
 | `conversationKind` | `ChatKind` | yes |  |
@@ -2729,6 +3350,36 @@ One message in a report's copy of the chat's last messages.
 | `id` | `string` | yes |  |
 
 - **Returns:** `Promise<ChatReport \| null>`
+- **Returns:** `Promise<Enquiry \| null>`
+- **Used in** 1 file, 1 place:
+  - [src/features/enquiries/queries.ts](../../src/features/enquiries/queries.ts) lines [34](../../src/features/enquiries/queries.ts#L34)
+
+#### `EnquiryInput` — interface · [line 85](../../src/services/enquiriesApi.ts#L85)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string \| null` | yes |  |
+| `branchId` | `string` | yes |  |
+| `studentName` | `string` | yes |  |
+| `parentName` | `string` | yes |  |
+| `phone` | `string` | yes |  |
+| `email` | `string` | yes |  |
+| `classId` | `string \| null` | yes |  |
+| `schoolName` | `string` | yes |  |
+| `source` | `"phone" \| "other" \| "walk_in" \| "website" \| "referral" \| "social" \| "newspaper"` | yes |  |
+| `status` | `"trial" \| "new" \| "joined" \| "lost" \| "contacted"` | yes |  |
+| `followUpOn` | `string \| null` | yes |  |
+| `notes` | `string` | yes |  |
+
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `saveEnquiry` — function · [line 100](../../src/services/enquiriesApi.ts#L100)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `input` | `EnquiryInput` | yes |  |
+
+- **Returns:** `Promise<string>`
 - **Used in** 1 file, 1 place:
   - [src/features/chat/queries.ts](../../src/features/chat/queries.ts) lines [243](../../src/features/chat/queries.ts#L243)
 
@@ -5269,6 +5920,7 @@ Opens a link made on demand (an export that downloads as a file).
 ### src/services/openFile.web.ts
 
 [src/services/openFile.web.ts](../../src/services/openFile.web.ts) · 25 lines
+[src/services/functions.ts](../../src/services/functions.ts) · 42 lines
 
 **Imports**
 
@@ -5279,6 +5931,9 @@ Opens a link made on demand (an export that downloads as a file).
 **Exports**
 
 #### `openLink` — function · [line 6](../../src/services/openFile.web.ts#L6)
+#### `functionError` — function · [line 21](../../src/services/functions.ts#L21)
+
+The function's { error: code } as an AppError.
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -5288,6 +5943,7 @@ Opens a link made on demand (an export that downloads as a file).
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
 #### `openFile` — function · [line 22](../../src/services/openFile.web.ts#L22)
+#### `invokeFunction` — function · [line 36](../../src/services/functions.ts#L36)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -5295,6 +5951,19 @@ Opens a link made on demand (an export that downloads as a file).
 
 - **Returns:** `Promise<void>`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
+- **Returns:** `Promise<T>`
+- **Used in** 11 files, 24 places:
+  - [src/services/accountsApi.ts](../../src/services/accountsApi.ts) lines [68](../../src/services/accountsApi.ts#L68), [73](../../src/services/accountsApi.ts#L73), [80](../../src/services/accountsApi.ts#L80)
+  - [src/services/authService.ts](../../src/services/authService.ts) lines [79](../../src/services/authService.ts#L79)
+  - [src/services/billingApi.ts](../../src/services/billingApi.ts) lines [252](../../src/services/billingApi.ts#L252), [267](../../src/services/billingApi.ts#L267), [276](../../src/services/billingApi.ts#L276), [280](../../src/services/billingApi.ts#L280), [298](../../src/services/billingApi.ts#L298)
+  - [src/services/centreApi.ts](../../src/services/centreApi.ts) lines [42](../../src/services/centreApi.ts#L42)
+  - [src/services/dataRequestsApi.ts](../../src/services/dataRequestsApi.ts) lines [154](../../src/services/dataRequestsApi.ts#L154)
+  - [src/services/examsApi.ts](../../src/services/examsApi.ts) lines [308](../../src/services/examsApi.ts#L308)
+  - [src/services/feesApi.ts](../../src/services/feesApi.ts) lines [354](../../src/services/feesApi.ts#L354), [380](../../src/services/feesApi.ts#L380), [389](../../src/services/feesApi.ts#L389), [424](../../src/services/feesApi.ts#L424)
+  - [src/services/fileService.ts](../../src/services/fileService.ts) lines [62](../../src/services/fileService.ts#L62), [71](../../src/services/fileService.ts#L71), [79](../../src/services/fileService.ts#L79)
+  - [src/services/platformApi.ts](../../src/services/platformApi.ts) lines [475](../../src/services/platformApi.ts#L475)
+  - [src/services/policiesApi.ts](../../src/services/policiesApi.ts) lines [343](../../src/services/policiesApi.ts#L343), [348](../../src/services/policiesApi.ts#L348), [352](../../src/services/policiesApi.ts#L352)
+  - [src/services/reportsApi.ts](../../src/services/reportsApi.ts) lines [93](../../src/services/reportsApi.ts#L93)
 
 ### src/services/parentApi.ts
 
@@ -5730,6 +6399,12 @@ Exported for tests.
 
 - **Returns:** `string`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
+- **Returns:** `Promise<void>`
+- **Used in** 4 files, 4 places:
+  - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [88](../../src/features/billing/queries.ts#L88)
+  - [src/features/dataRequests/queries.ts](../../src/features/dataRequests/queries.ts) lines [50](../../src/features/dataRequests/queries.ts#L50)
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [127](../../src/features/policies/queries.ts#L127)
+  - [src/features/reports/queries.ts](../../src/features/reports/queries.ts) lines [49](../../src/features/reports/queries.ts#L49)
 
 #### `isPin` — function · [line 51](../../src/services/parentPin.ts#L51)
 
@@ -5790,6 +6465,915 @@ Checks a PIN; counts wrong tries and locks (clears) at the limit.
 - **Returns:** `Promise<PinCheck>`
 - **Used in** 1 file, 1 place:
   - [src/services/authService.ts](../../src/services/authService.ts) lines [227](../../src/services/authService.ts#L227)
+
+### src/services/platformApi.ts
+
+[src/services/platformApi.ts](../../src/services/platformApi.ts) · 491 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| `zod` | `z` |
+| [src/lib/errors.ts](../../src/lib/errors.ts) | `toAppError` |
+| [src/services/billingApi.ts](../../src/services/billingApi.ts) | `CENTRE_STATES`, `CentreState` |
+| [src/services/functions.ts](../../src/services/functions.ts) | `invokeFunction` |
+| [src/services/supabaseClient.ts](../../src/services/supabaseClient.ts) | `supabase` |
+| [src/services/api.ts](../../src/services/api.ts) (types) | `PlatformRole` |
+
+**Backend calls**
+
+| Kind | Name | Line |
+|---|---|---|
+| Edge Function | `platform-team` | [475](../../src/services/platformApi.ts#L475) |
+
+**Exports**
+
+#### `Overview` — type · [line 63](../../src/services/platformApi.ts#L63)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `paying` | `number` | yes |  |
+| `paying_new_this_month` | `number` | yes |  |
+| `trials` | `number` | yes |  |
+| `trials_ending_week` | `number` | yes |  |
+| `monthly_revenue_paise` | `number \| null` | yes |  |
+| `prices_set` | `boolean` | yes |  |
+| `open_tickets` | `number` | yes |  |
+| `tickets_over_day` | `number` | yes |  |
+| `oldest_ticket_centre` | `string \| null` | yes |  |
+| `paying_by_month` | `number[]` | yes |  |
+| `year` | `number` | yes |  |
+| `trials_ending` | `{ id: string; name: string; kind: string; trial_ends_at: string \| null; students: number; }[]` | yes |  |
+| `signups` | `{ id: string; name: string; kind: string; city: string \| null; created_at: string; }[]` | yes |  |
+| `failed` | `{ count: number; names: string[]; }` | yes |  |
+| `near_limit` | `number` | yes |  |
+
+- **Used in** 1 file, 3 places:
+  - [src/features/platform/OverviewScreen.tsx](../../src/features/platform/OverviewScreen.tsx) lines [19](../../src/features/platform/OverviewScreen.tsx#L19), [56](../../src/features/platform/OverviewScreen.tsx#L56), [111](../../src/features/platform/OverviewScreen.tsx#L111)
+
+#### `getOverview` — function · [line 65](../../src/services/platformApi.ts#L65)
+
+- **Parameters:** none
+- **Returns:** `Promise<{ paying: number; paying_new_this_month: number; trials: number; trials_ending_week: number; monthly_revenue_paise: number \| null; prices_set: boolean;…`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/queries.ts](../../src/features/platform/queries.ts) lines [20](../../src/features/platform/queries.ts#L20)
+
+#### `CentreRow` — type · [line 90](../../src/services/platformApi.ts#L90)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `name` | `string` | yes |  |
+| `code` | `string` | yes |  |
+| `kind` | `string` | yes |  |
+| `city` | `string \| null` | yes |  |
+| `plan` | `string` | yes |  |
+| `plan_name` | `string` | yes |  |
+| `students` | `number` | yes |  |
+| `state` | `"cancelled" \| "paused" \| "active" \| "trial" \| "past_due" \| "closed"` | yes |  |
+| `trial_ends_at` | `string \| null` | yes |  |
+| `current_period_end` | `string \| null` | yes |  |
+| `paused_at` | `string \| null` | yes |  |
+| `cancel_at` | `string \| null` | yes |  |
+| `retry_requested_at` | `string \| null` | yes |  |
+| `created_at` | `string` | yes |  |
+
+- **Used in** 1 file, 3 places:
+  - [src/features/platform/InstitutesScreen.tsx](../../src/features/platform/InstitutesScreen.tsx) lines [32](../../src/features/platform/InstitutesScreen.tsx#L32), [87](../../src/features/platform/InstitutesScreen.tsx#L87), [88](../../src/features/platform/InstitutesScreen.tsx#L88)
+
+#### `listCentres` — function · [line 92](../../src/services/platformApi.ts#L92)
+
+- **Parameters:** none
+- **Returns:** `Promise<{ id: string; name: string; code: string; kind: string; city: string \| null; plan: string; plan_name: string; students: number; state: "cancelled" \| "p…`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/queries.ts](../../src/features/platform/queries.ts) lines [22](../../src/features/platform/queries.ts#L22)
+
+#### `CentreDetail` — type · [line 148](../../src/services/platformApi.ts#L148)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `name` | `string` | yes |  |
+| `code` | `string` | yes |  |
+| `kind` | `string` | yes |  |
+| `city` | `string \| null` | yes |  |
+| `created_at` | `string` | yes |  |
+| `state` | `"cancelled" \| "paused" \| "active" \| "trial" \| "past_due" \| "closed"` | yes |  |
+| `plan` | `string` | yes |  |
+| `plan_name` | `string \| null` | yes |  |
+| `cycle` | `"monthly" \| "yearly" \| null` | yes |  |
+| `trial_ends_at` | `string \| null` | yes |  |
+| `current_period_end` | `string \| null` | yes |  |
+| `cancel_at` | `string \| null` | yes |  |
+| `payment_method` | `string \| null` | yes |  |
+| `delete_after` | `string \| null` | yes |  |
+| `brand_primary` | `string \| null` | yes |  |
+| `owner` | `{ name: string \| null; phone: string \| null; email: string \| null; }` | yes |  |
+| `limits` | `{ students: number \| null; branches: number \| null; staff: number \| null; storage_gb: number \| null; }` | yes |  |
+| `usage` | `{ students: number; branches: number; staff: number; storage_bytes: number; }` | yes |  |
+| `activity_stats` | `{ staff_active_7d: number; students_active_7d: number; attendance_marked_pct: number \| null; receipts_this_year: number; }` | yes |  |
+| `invoices` | `{ id: string; number: string; issued_on: string; total_paise: number; status: string; }[]` | yes |  |
+| `activity` | `{ kind: string; at: string; by: string \| null; detail: Record<string, unknown> \| null; }[]` | yes |  |
+| `note` | `string \| null` | yes |  |
+| `grant` | `{ id: string; ends_at: string; } \| null` | yes |  |
+
+- **Used in** 2 files, 10 places:
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [54](../../src/features/platform/InstituteScreen.tsx#L54), [81](../../src/features/platform/InstituteScreen.tsx#L81), [235](../../src/features/platform/InstituteScreen.tsx#L235), [291](../../src/features/platform/InstituteScreen.tsx#L291), [330](../../src/features/platform/InstituteScreen.tsx#L330), [361](../../src/features/platform/InstituteScreen.tsx#L361), [390](../../src/features/platform/InstituteScreen.tsx#L390), [425](../../src/features/platform/InstituteScreen.tsx#L425), [607](../../src/features/platform/InstituteScreen.tsx#L607)
+  - [src/features/platform/SupportScreen.tsx](../../src/features/platform/SupportScreen.tsx) lines [93](../../src/features/platform/SupportScreen.tsx#L93)
+
+#### `getCentre` — function · [line 150](../../src/services/platformApi.ts#L150)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+
+- **Returns:** `Promise<{ id: string; name: string; code: string; kind: string; city: string \| null; created_at: string; state: "cancelled" \| "paused" \| "active" \| "trial" \| "…`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/queries.ts](../../src/features/platform/queries.ts) lines [24](../../src/features/platform/queries.ts#L24)
+
+#### `extendTrial` — function · [line 154](../../src/services/platformApi.ts#L154)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `days` | `number` | no | default `7` |
+
+- **Returns:** `Promise<string>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [442](../../src/features/platform/InstituteScreen.tsx#L442)
+
+#### `changeCentrePlan` — function · [line 158](../../src/services/platformApi.ts#L158)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `plan` | `string` | yes |  |
+| `cycle` | `"monthly" \| "yearly" \| null` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [483](../../src/features/platform/InstituteScreen.tsx#L483)
+
+#### `setPaused` — function · [line 166](../../src/services/platformApi.ts#L166)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `paused` | `boolean` | yes |  |
+
+- **Returns:** `Promise<"cancelled" \| "paused" \| "active" \| "trial" \| "past_due" \| "closed">`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [529](../../src/features/platform/InstituteScreen.tsx#L529)
+
+#### `scheduleDelete` — function · [line 170](../../src/services/platformApi.ts#L170)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `confirm` | `string` | yes |  |
+
+- **Returns:** `Promise<string>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [562](../../src/features/platform/InstituteScreen.tsx#L562)
+
+#### `cancelDelete` — function · [line 174](../../src/services/platformApi.ts#L174)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [610](../../src/features/platform/InstituteScreen.tsx#L610)
+
+#### `saveNote` — function · [line 178](../../src/services/platformApi.ts#L178)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `body` | `string` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [394](../../src/features/platform/InstituteScreen.tsx#L394)
+
+#### `PlatformPlan` — type · [line 204](../../src/services/platformApi.ts#L204)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `code` | `string` | yes |  |
+| `name` | `string` | yes |  |
+| `audience` | `string` | yes |  |
+| `sort` | `number` | yes |  |
+| `monthly_price_paise` | `number \| null` | yes |  |
+| `yearly_price_paise` | `number \| null` | yes |  |
+| `student_limit` | `number \| null` | yes |  |
+| `branch_limit` | `number \| null` | yes |  |
+| `staff_limit` | `number \| null` | yes |  |
+| `storage_gb` | `number \| null` | yes |  |
+| `features` | `string[]` | yes |  |
+| `show_on_website` | `boolean` | yes |  |
+| `is_custom` | `boolean` | yes |  |
+| `razorpay_plan_monthly` | `string \| null` | yes |  |
+| `razorpay_plan_yearly` | `string \| null` | yes |  |
+| `centres` | `number` | yes |  |
+
+- **Used in** 2 files, 5 places:
+  - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [151](../../src/features/platform/CouponsScreen.tsx#L151), [317](../../src/features/platform/CouponsScreen.tsx#L317)
+  - [src/features/platform/PlansScreen.tsx](../../src/features/platform/PlansScreen.tsx) lines [44](../../src/features/platform/PlansScreen.tsx#L44), [116](../../src/features/platform/PlansScreen.tsx#L116), [185](../../src/features/platform/PlansScreen.tsx#L185)
+
+#### `listPlatformPlans` — function · [line 206](../../src/services/platformApi.ts#L206)
+
+- **Parameters:** none
+- **Returns:** `Promise<{ code: string; name: string; audience: string; sort: number; monthly_price_paise: number \| null; yearly_price_paise: number \| null; student_limit: num…`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/queries.ts](../../src/features/platform/queries.ts) lines [26](../../src/features/platform/queries.ts#L26)
+
+#### `PlanInput` — interface · [line 210](../../src/services/platformApi.ts#L210)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `code` | `string \| null` | yes |  |
+| `name` | `string` | yes |  |
+| `audience` | `string` | yes |  |
+| `monthly_price_paise` | `number \| null` | yes |  |
+| `yearly_price_paise` | `number \| null` | yes |  |
+| `student_limit` | `number \| null` | yes |  |
+| `branch_limit` | `number \| null` | yes |  |
+| `staff_limit` | `number \| null` | yes |  |
+| `storage_gb` | `number \| null` | yes |  |
+| `features` | `string[]` | yes |  |
+| `show_on_website` | `boolean` | yes |  |
+| `razorpay_plan_monthly` | `string \| null` | yes |  |
+| `razorpay_plan_yearly` | `string \| null` | yes |  |
+
+- **Used in** 1 file, 3 places:
+  - [src/features/platform/PlansScreen.tsx](../../src/features/platform/PlansScreen.tsx) lines [70](../../src/features/platform/PlansScreen.tsx#L70), [200](../../src/features/platform/PlansScreen.tsx#L200), [218](../../src/features/platform/PlansScreen.tsx#L218)
+
+#### `savePlan` — function · [line 226](../../src/services/platformApi.ts#L226)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `input` | `PlanInput` | yes |  |
+
+- **Returns:** `Promise<string>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/PlansScreen.tsx](../../src/features/platform/PlansScreen.tsx) lines [200](../../src/features/platform/PlansScreen.tsx#L200)
+
+#### `deletePlan` — function · [line 246](../../src/services/platformApi.ts#L246)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `code` | `string` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/PlansScreen.tsx](../../src/features/platform/PlansScreen.tsx) lines [201](../../src/features/platform/PlansScreen.tsx#L201)
+
+#### `Revenue` — type · [line 284](../../src/services/platformApi.ts#L284)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `monthly_revenue_paise` | `number \| null` | yes |  |
+| `prices_set` | `boolean` | yes |  |
+| `renewals_30d` | `number` | yes |  |
+| `renewals_30d_paise` | `number \| null` | yes |  |
+| `cancelled_this_month` | `number` | yes |  |
+| `paying` | `number` | yes |  |
+| `renewals` | `{ id: string; name: string; plan_name: string \| null; cycle: string \| null; renews_at: string \| null; pays_by: string \| null; }[]` | yes |  |
+| `failed` | `{ id: string; name: string; plan_name: string \| null; cycle: string \| null; since: string \| null; retry_requested_at: string \| null; reason: string \| null; }[]` | yes |  |
+| `by_plan` | `{ code: string; name: string; centres: number; }[]` | yes |  |
+
+- **Used in** 1 file, 3 places:
+  - [src/features/platform/RevenueScreen.tsx](../../src/features/platform/RevenueScreen.tsx) lines [23](../../src/features/platform/RevenueScreen.tsx#L23), [61](../../src/features/platform/RevenueScreen.tsx#L61), [171](../../src/features/platform/RevenueScreen.tsx#L171)
+
+#### `getRevenue` — function · [line 286](../../src/services/platformApi.ts#L286)
+
+- **Parameters:** none
+- **Returns:** `Promise<{ monthly_revenue_paise: number \| null; prices_set: boolean; renewals_30d: number; renewals_30d_paise: number \| null; cancelled_this_month: number; pay…`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/queries.ts](../../src/features/platform/queries.ts) lines [28](../../src/features/platform/queries.ts#L28)
+
+#### `retryPayment` — function · [line 290](../../src/services/platformApi.ts#L290)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/RevenueScreen.tsx](../../src/features/platform/RevenueScreen.tsx) lines [174](../../src/features/platform/RevenueScreen.tsx#L174)
+
+#### `Coupon` — type · [line 310](../../src/services/platformApi.ts#L310)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `code` | `string` | yes |  |
+| `kind` | `"amount" \| "percent" \| "free_months"` | yes |  |
+| `value` | `number` | yes |  |
+| `plans` | `string[]` | yes |  |
+| `valid_until` | `string \| null` | yes |  |
+| `max_uses` | `number \| null` | yes |  |
+| `uses` | `number` | yes |  |
+| `is_live` | `boolean` | yes |  |
+| `razorpay_offer_id` | `string \| null` | yes |  |
+
+- **Used in** 1 file, 14 places:
+  - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [25](../../src/features/platform/CouponsScreen.tsx#L25), [34](../../src/features/platform/CouponsScreen.tsx#L34), [52](../../src/features/platform/CouponsScreen.tsx#L52), [65](../../src/features/platform/CouponsScreen.tsx#L65), [96](../../src/features/platform/CouponsScreen.tsx#L96), [150](../../src/features/platform/CouponsScreen.tsx#L150), [152](../../src/features/platform/CouponsScreen.tsx#L152), [156](../../src/features/platform/CouponsScreen.tsx#L156), [161](../../src/features/platform/CouponsScreen.tsx#L161), [165](../../src/features/platform/CouponsScreen.tsx#L165), [178](../../src/features/platform/CouponsScreen.tsx#L178), [255](../../src/features/platform/CouponsScreen.tsx#L255), [271](../../src/features/platform/CouponsScreen.tsx#L271), [316](../../src/features/platform/CouponsScreen.tsx#L316)
+
+#### `listCoupons` — function · [line 312](../../src/services/platformApi.ts#L312)
+
+- **Parameters:** none
+- **Returns:** `Promise<{ id: string; code: string; kind: "amount" \| "percent" \| "free_months"; value: number; plans: string[]; valid_until: string \| null; max_uses: number \| …`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/queries.ts](../../src/features/platform/queries.ts) lines [30](../../src/features/platform/queries.ts#L30)
+
+#### `CouponInput` — interface · [line 316](../../src/services/platformApi.ts#L316)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string \| null` | yes |  |
+| `code` | `string` | yes |  |
+| `kind` | `"amount" \| "percent" \| "free_months"` | yes |  |
+| `value` | `number` | yes |  |
+| `plans` | `string[]` | yes |  |
+| `valid_until` | `string \| null` | yes |  |
+| `max_uses` | `number \| null` | yes |  |
+| `razorpay_offer_id` | `string \| null` | yes |  |
+
+- **Used in** 1 file, 2 places:
+  - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [72](../../src/features/platform/CouponsScreen.tsx#L72), [324](../../src/features/platform/CouponsScreen.tsx#L324)
+
+#### `saveCoupon` — function · [line 327](../../src/services/platformApi.ts#L327)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `input` | `CouponInput` | yes |  |
+
+- **Returns:** `Promise<string>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [324](../../src/features/platform/CouponsScreen.tsx#L324)
+
+#### `setCouponLive` — function · [line 342](../../src/services/platformApi.ts#L342)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `live` | `boolean` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [257](../../src/features/platform/CouponsScreen.tsx#L257)
+
+#### `deleteCoupon` — function · [line 346](../../src/services/platformApi.ts#L346)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [274](../../src/features/platform/CouponsScreen.tsx#L274)
+
+#### `TICKET_STATUSES` — constant · [line 354](../../src/services/platformApi.ts#L354)
+
+- **Type:** `readonly ["open", "waiting", "solved"]`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/TicketsScreen.tsx](../../src/features/platform/TicketsScreen.tsx) lines [188](../../src/features/platform/TicketsScreen.tsx#L188)
+
+#### `TicketStatus` — type · [line 355](../../src/services/platformApi.ts#L355)
+
+- **Type:** `"open" \| "waiting" \| "solved"`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `TicketRow` — type · [line 368](../../src/services/platformApi.ts#L368)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `subject` | `string` | yes |  |
+| `centre_id` | `string` | yes |  |
+| `centre_name` | `string` | yes |  |
+| `status` | `"open" \| "waiting" \| "solved"` | yes |  |
+| `priority` | `"normal" \| "high"` | yes |  |
+| `waiting_since` | `string \| null` | yes |  |
+| `created_at` | `string` | yes |  |
+| `updated_at` | `string` | yes |  |
+
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/TicketsScreen.tsx](../../src/features/platform/TicketsScreen.tsx) lines [72](../../src/features/platform/TicketsScreen.tsx#L72)
+
+#### `listTickets` — function · [line 370](../../src/services/platformApi.ts#L370)
+
+- **Parameters:** none
+- **Returns:** `Promise<{ id: string; subject: string; centre_id: string; centre_name: string; status: "open" \| "waiting" \| "solved"; priority: "normal" \| "high"; waiting_sinc…`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/queries.ts](../../src/features/platform/queries.ts) lines [32](../../src/features/platform/queries.ts#L32)
+
+#### `Ticket` — type · [line 394](../../src/services/platformApi.ts#L394)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `subject` | `string` | yes |  |
+| `status` | `"open" \| "waiting" \| "solved"` | yes |  |
+| `priority` | `"normal" \| "high"` | yes |  |
+| `centre_id` | `string` | yes |  |
+| `centre_name` | `string` | yes |  |
+| `created_at` | `string` | yes |  |
+| `messages` | `{ id: string; from_centre: boolean; author_name: string; author_role: string \| null; body: string; is_private: boolean; created_at: string; }[]` | yes |  |
+
+- **Used in** 1 file, 2 places:
+  - [src/features/platform/TicketsScreen.tsx](../../src/features/platform/TicketsScreen.tsx) lines [137](../../src/features/platform/TicketsScreen.tsx#L137), [142](../../src/features/platform/TicketsScreen.tsx#L142)
+
+#### `getTicket` — function · [line 396](../../src/services/platformApi.ts#L396)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+
+- **Returns:** `Promise<{ id: string; subject: string; status: "open" \| "waiting" \| "solved"; priority: "normal" \| "high"; centre_id: string; centre_name: string; created_at: …`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/queries.ts](../../src/features/platform/queries.ts) lines [36](../../src/features/platform/queries.ts#L36)
+
+#### `replyTicket` — function · [line 400](../../src/services/platformApi.ts#L400)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `body` | `string` | yes |  |
+| `isPrivate` | `boolean` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/TicketsScreen.tsx](../../src/features/platform/TicketsScreen.tsx) lines [146](../../src/features/platform/TicketsScreen.tsx#L146)
+
+#### `setTicket` — function · [line 404](../../src/services/platformApi.ts#L404)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `status` | `"open" \| "waiting" \| "solved"` | yes |  |
+| `priority` | `"normal" \| "high" \| undefined` | no |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/TicketsScreen.tsx](../../src/features/platform/TicketsScreen.tsx) lines [143](../../src/features/platform/TicketsScreen.tsx#L143)
+
+#### `startSupport` — function · [line 416](../../src/services/platformApi.ts#L416)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `centreId` | `string` | yes |  |
+| `reason` | `string` | yes |  |
+| `minutes` | `60 \| 30 \| 15` | yes |  |
+
+- **Returns:** `Promise<{ id: string; ends_at: string; }>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/SupportScreen.tsx](../../src/features/platform/SupportScreen.tsx) lines [100](../../src/features/platform/SupportScreen.tsx#L100)
+
+#### `endSupport` — function · [line 430](../../src/services/platformApi.ts#L430)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `sessionId` | `string` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/SupportScreen.tsx](../../src/features/platform/SupportScreen.tsx) lines [205](../../src/features/platform/SupportScreen.tsx#L205)
+
+#### `SupportView` — type · [line 449](../../src/services/platformApi.ts#L449)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `session` | `{ id: string; reason: string; ends_at: string; }` | yes |  |
+| `centre` | `{ id: string; name: string; code: string; owner: string \| null; }` | yes |  |
+| `students` | `number` | yes |  |
+| `branches` | `number` | yes |  |
+| `staff` | `number` | yes |  |
+| `present_today_pct` | `number \| null` | yes |  |
+| `lectures_today` | `number` | yes |  |
+| `fees_this_month_paise` | `number` | yes |  |
+
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/SupportScreen.tsx](../../src/features/platform/SupportScreen.tsx) lines [202](../../src/features/platform/SupportScreen.tsx#L202)
+
+#### `getSupportView` — function · [line 451](../../src/services/platformApi.ts#L451)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `sessionId` | `string` | yes |  |
+
+- **Returns:** `Promise<{ session: { id: string; reason: string; ends_at: string; }; centre: { id: string; name: string; code: string; owner: string \| null; }; students: numbe…`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/queries.ts](../../src/features/platform/queries.ts) lines [42](../../src/features/platform/queries.ts#L42)
+
+#### `StaffMember` — type · [line 468](../../src/services/platformApi.ts#L468)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `user_id` | `string` | yes |  |
+| `full_name` | `string` | yes |  |
+| `email` | `string \| null` | yes |  |
+| `role` | `"owner" \| "support" \| "sales" \| "billing"` | yes |  |
+| `is_active` | `boolean` | yes |  |
+| `last_sign_in_at` | `string \| null` | yes |  |
+| `created_at` | `string` | yes |  |
+
+- **Used in** 1 file, 8 places:
+  - [src/features/platform/TeamScreen.tsx](../../src/features/platform/TeamScreen.tsx) lines [39](../../src/features/platform/TeamScreen.tsx#L39), [44](../../src/features/platform/TeamScreen.tsx#L44), [46](../../src/features/platform/TeamScreen.tsx#L46), [88](../../src/features/platform/TeamScreen.tsx#L88), [91](../../src/features/platform/TeamScreen.tsx#L91), [99](../../src/features/platform/TeamScreen.tsx#L99), [107](../../src/features/platform/TeamScreen.tsx#L107), [121](../../src/features/platform/TeamScreen.tsx#L121)
+
+#### `listTeam` — function · [line 470](../../src/services/platformApi.ts#L470)
+
+- **Parameters:** none
+- **Returns:** `Promise<{ user_id: string; full_name: string; email: string \| null; role: "owner" \| "support" \| "sales" \| "billing"; is_active: boolean; last_sign_in_at: strin…`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/queries.ts](../../src/features/platform/queries.ts) lines [46](../../src/features/platform/queries.ts#L46)
+
+#### `addStaff` — function · [line 474](../../src/services/platformApi.ts#L474)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `input` | `{ email: string; full_name: string; role: PlatformRole; }` | yes |  |
+
+- **Returns:** `Promise<{ user_id: string; }>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/TeamScreen.tsx](../../src/features/platform/TeamScreen.tsx) lines [151](../../src/features/platform/TeamScreen.tsx#L151)
+
+#### `saveStaff` — function · [line 478](../../src/services/platformApi.ts#L478)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `input` | `{ user_id: string; full_name: string; role: PlatformRole; is_active: boolean; }` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/platform/TeamScreen.tsx](../../src/features/platform/TeamScreen.tsx) lines [92](../../src/features/platform/TeamScreen.tsx#L92)
+
+### src/services/policiesApi.ts
+
+[src/services/policiesApi.ts](../../src/services/policiesApi.ts) · 391 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [src/lib/errors.ts](../../src/lib/errors.ts) | `AppError`, `toAppError` |
+| [src/lib/staffLevels.ts](../../src/lib/staffLevels.ts) | `parseLevels`, `StaffLevels` |
+| [src/services/functions.ts](../../src/services/functions.ts) | `invokeFunction` |
+| [src/services/supabaseClient.ts](../../src/services/supabaseClient.ts) | `supabase` |
+
+**Backend calls**
+
+| Kind | Name | Line |
+|---|---|---|
+| SQL function | `staff_levels` ([supabase/migrations/20261224130100_staff_levels.sql:237](../../supabase/migrations/20261224130100_staff_levels.sql#L237)) | [16](../../src/services/policiesApi.ts#L16) |
+| SQL function | `set_staff_levels` ([supabase/migrations/20261224130100_staff_levels.sql:175](../../supabase/migrations/20261224130100_staff_levels.sql#L175)) | [22](../../src/services/policiesApi.ts#L22) |
+| SQL function | `centre_policies_get` ([supabase/migrations/20261224130300_centre_policies.sql:64](../../supabase/migrations/20261224130300_centre_policies.sql#L64)) | [71](../../src/services/policiesApi.ts#L71) |
+| SQL function | `set_centre_policies` ([supabase/migrations/20261224130300_centre_policies.sql:102](../../supabase/migrations/20261224130300_centre_policies.sql#L102)) | [77](../../src/services/policiesApi.ts#L77) |
+| table | `lecture_change_requests` | [151](../../src/services/policiesApi.ts#L151) |
+| SQL function | `request_lecture_change` ([supabase/migrations/20261224130300_centre_policies.sql:208](../../supabase/migrations/20261224130300_centre_policies.sql#L208)) | [171](../../src/services/policiesApi.ts#L171) |
+| SQL function | `decide_lecture_change` ([supabase/migrations/20261224130300_centre_policies.sql:268](../../supabase/migrations/20261224130300_centre_policies.sql#L268)) | [187](../../src/services/policiesApi.ts#L187) |
+| SQL function | `withdraw_lecture_change` ([supabase/migrations/20261224130300_centre_policies.sql:311](../../supabase/migrations/20261224130300_centre_policies.sql#L311)) | [196](../../src/services/policiesApi.ts#L196) |
+| SQL function | `support_access_status` ([supabase/migrations/20261224120100_billing.sql:872](../../supabase/migrations/20261224120100_billing.sql#L872)) | [231](../../src/services/policiesApi.ts#L231) |
+| SQL function | `grant_support_access` ([supabase/migrations/20261224120100_billing.sql:829](../../supabase/migrations/20261224120100_billing.sql#L829)) | [249](../../src/services/policiesApi.ts#L249) |
+| SQL function | `revoke_support_access` ([supabase/migrations/20261224120100_billing.sql:854](../../supabase/migrations/20261224120100_billing.sql#L854)) | [257](../../src/services/policiesApi.ts#L257) |
+| table | `support_tickets` | [296](../../src/services/policiesApi.ts#L296) |
+| SQL function | `raise_ticket` ([supabase/migrations/20261224120100_billing.sql:937](../../supabase/migrations/20261224120100_billing.sql#L937)) | [323](../../src/services/policiesApi.ts#L323) |
+| SQL function | `reply_my_ticket` ([supabase/migrations/20261224120100_billing.sql:959](../../supabase/migrations/20261224120100_billing.sql#L959)) | [331](../../src/services/policiesApi.ts#L331) |
+| Edge Function | `export-centre-data` | [343](../../src/services/policiesApi.ts#L343) |
+| Edge Function | `close-centre` | [348](../../src/services/policiesApi.ts#L348) |
+| Edge Function | `delete-my-account` | [352](../../src/services/policiesApi.ts#L352) |
+| SQL function | `my_centre_code` ([supabase/migrations/20261224000200_centre_signup.sql:45](../../supabase/migrations/20261224000200_centre_signup.sql#L45)) | [360](../../src/services/policiesApi.ts#L360) |
+| SQL function | `my_teaching` ([supabase/migrations/20261224130500_centre_head_teaching.sql:79](../../supabase/migrations/20261224130500_centre_head_teaching.sql#L79)) | [380](../../src/services/policiesApi.ts#L380) |
+| SQL function | `set_my_teaching` ([supabase/migrations/20261224130500_centre_head_teaching.sql:41](../../supabase/migrations/20261224130500_centre_head_teaching.sql#L41)) | [387](../../src/services/policiesApi.ts#L387) |
+
+**Exports**
+
+#### `getStaffLevels` — function · [line 15](../../src/services/policiesApi.ts#L15)
+
+One person's levels (the caller's own when userId is omitted).
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `userId` | `string \| undefined` | no |  |
+
+- **Returns:** `Promise<StaffLevels>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [34](../../src/features/policies/queries.ts#L34)
+
+#### `setStaffLevels` — function · [line 21](../../src/services/policiesApi.ts#L21)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `userId` | `string` | yes |  |
+| `levels` | `StaffLevels` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 2 files, 3 places:
+  - [src/features/accounts/queries.ts](../../src/features/accounts/queries.ts) lines [109](../../src/features/accounts/queries.ts#L109), [136](../../src/features/accounts/queries.ts#L136)
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [43](../../src/features/policies/queries.ts#L43)
+
+#### `Answer3` — type · [line 30](../../src/services/policiesApi.ts#L30)
+
+- **Type:** `Answer3`
+- **Used in** 1 file, 3 places:
+  - [src/features/policies/CentrePoliciesScreen.tsx](../../src/features/policies/CentrePoliciesScreen.tsx) lines [80](../../src/features/policies/CentrePoliciesScreen.tsx#L80), [142](../../src/features/policies/CentrePoliciesScreen.tsx#L142), [162](../../src/features/policies/CentrePoliciesScreen.tsx#L162)
+
+#### `OnOff` — type · [line 31](../../src/services/policiesApi.ts#L31)
+
+- **Type:** `OnOff`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `CentrePolicies` — interface · [line 33](../../src/services/policiesApi.ts#L33)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `attendance_marking` | `"office" \| "teacher_window" \| "teacher_any"` | yes |  |
+| `attendance_window_hours` | `number` | yes |  |
+| `student_self_absence` | `"off" \| "approval"` | yes |  |
+| `teacher_lecture_changes` | `Answer3` | yes |  |
+| `teacher_announcements` | `Answer3` | yes |  |
+| `teacher_chat_groups` | `Answer3` | yes |  |
+| `student_chat_groups` | `"off"` | yes |  |
+| `students_message_students` | `OnOff` | yes |  |
+| `parents_message_parents` | `OnOff` | yes |  |
+| `parents_message_teachers` | `OnOff` | yes |  |
+| `doubts_without_names` | `OnOff` | yes |  |
+| `teacher_content_library` | `"own_subjects" \| "all"` | yes |  |
+| `student_fee_alerts` | `OnOff` | yes |  |
+
+- **Used in** 1 file, 5 places:
+  - [src/features/policies/CentrePoliciesScreen.tsx](../../src/features/policies/CentrePoliciesScreen.tsx) lines [30](../../src/features/policies/CentrePoliciesScreen.tsx#L30), [76](../../src/features/policies/CentrePoliciesScreen.tsx#L76), [77](../../src/features/policies/CentrePoliciesScreen.tsx#L77), [84](../../src/features/policies/CentrePoliciesScreen.tsx#L84), [87](../../src/features/policies/CentrePoliciesScreen.tsx#L87)
+
+#### `POLICY_DEFAULTS` — constant · [line 49](../../src/services/policiesApi.ts#L49)
+
+- **Type:** `CentrePolicies`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `getCentrePolicies` — function · [line 70](../../src/services/policiesApi.ts#L70)
+
+- **Parameters:** none
+- **Returns:** `Promise<CentrePolicies>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [20](../../src/features/policies/queries.ts#L20)
+
+#### `setCentrePolicies` — function · [line 76](../../src/services/policiesApi.ts#L76)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `change` | `Partial<CentrePolicies>` | yes |  |
+
+- **Returns:** `Promise<CentrePolicies>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [26](../../src/features/policies/queries.ts#L26)
+
+#### `LectureChangeRequest` — interface · [line 86](../../src/services/policiesApi.ts#L86)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `lectureId` | `string` | yes |  |
+| `branchId` | `string` | yes |  |
+| `teacherName` | `string` | yes |  |
+| `kind` | `"cancel" \| "move"` | yes |  |
+| `newStartsAt` | `string \| null` | yes |  |
+| `newEndsAt` | `string \| null` | yes |  |
+| `reason` | `string` | yes |  |
+| `status` | `"approved" \| "pending" \| "declined" \| "withdrawn"` | yes |  |
+| `decisionNote` | `string \| null` | yes |  |
+| `createdAt` | `string` | yes |  |
+| `lectureStartsAt` | `string \| null` | yes |  |
+| `subjectName` | `string` | yes |  |
+| `batchName` | `string` | yes |  |
+
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/LectureRequestsQueue.tsx](../../src/features/policies/LectureRequestsQueue.tsx) lines [36](../../src/features/policies/LectureRequestsQueue.tsx#L36)
+
+#### `listLectureRequests` — function · [line 147](../../src/services/policiesApi.ts#L147)
+
+Pending requests of a branch (office), or the caller's own (teacher).
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `options` | `{ branchId?: string; status?: LectureChangeRequest["status"]; }` | yes |  |
+
+- **Returns:** `Promise<LectureChangeRequest[]>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [53](../../src/features/policies/queries.ts#L53)
+
+#### `requestLectureChange` — function · [line 163](../../src/services/policiesApi.ts#L163)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `input` | `{ lectureId: string; kind: "cancel" \| "move"; reason: string; startsAt?: string; endsAt?: string; roomId?: string \| null; }` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [67](../../src/features/policies/queries.ts#L67)
+
+#### `decideLectureChange` — function · [line 182](../../src/services/policiesApi.ts#L182)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `input` | `{ id: string; approve: boolean; note?: string; }` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [74](../../src/features/policies/queries.ts#L74)
+
+#### `withdrawLectureChange` — function · [line 195](../../src/services/policiesApi.ts#L195)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [81](../../src/features/policies/queries.ts#L81)
+
+#### `SupportGrant` — interface · [line 206](../../src/services/policiesApi.ts#L206)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `endsAt` | `string` | yes |  |
+| `note` | `string \| null` | yes |  |
+
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `SupportVisit` — interface · [line 212](../../src/services/policiesApi.ts#L212)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `staffName` | `string` | yes | Who from the support team, by name. |
+| `reason` | `string` | yes |  |
+| `startedAt` | `string` | yes |  |
+| `endedAt` | `string` | yes |  |
+
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `SupportAccess` — interface · [line 220](../../src/services/policiesApi.ts#L220)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `grant` | `SupportGrant \| null` | yes |  |
+| `visits` | `SupportVisit[]` | yes |  |
+
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `getSupportAccess` — function · [line 230](../../src/services/policiesApi.ts#L230)
+
+- **Parameters:** none
+- **Returns:** `Promise<SupportAccess>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [85](../../src/features/policies/queries.ts#L85)
+
+#### `grantSupportAccess` — function · [line 248](../../src/services/policiesApi.ts#L248)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `input` | `{ hours: number; note: string; }` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [95](../../src/features/policies/queries.ts#L95)
+
+#### `endSupportAccess` — function · [line 256](../../src/services/policiesApi.ts#L256)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `grantId` | `string` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [100](../../src/features/policies/queries.ts#L100)
+
+#### `TicketStatus` — type · [line 261](../../src/services/policiesApi.ts#L261)
+
+- **Type:** `TicketStatus`
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `TicketMessage` — interface · [line 263](../../src/services/policiesApi.ts#L263)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `authorName` | `string` | yes |  |
+| `fromPlatform` | `boolean` | yes |  |
+| `body` | `string` | yes |  |
+| `createdAt` | `string` | yes |  |
+
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `SupportTicket` — interface · [line 271](../../src/services/policiesApi.ts#L271)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `subject` | `string` | yes |  |
+| `status` | `TicketStatus` | yes |  |
+| `createdAt` | `string` | yes |  |
+| `updatedAt` | `string` | yes |  |
+| `messages` | `TicketMessage[]` | yes |  |
+
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/SupportTicketsScreen.tsx](../../src/features/policies/SupportTicketsScreen.tsx) lines [150](../../src/features/policies/SupportTicketsScreen.tsx#L150)
+
+#### `listTickets` — function · [line 295](../../src/services/policiesApi.ts#L295)
+
+- **Parameters:** none
+- **Returns:** `Promise<SupportTicket[]>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [104](../../src/features/policies/queries.ts#L104)
+
+#### `openTicket` — function · [line 322](../../src/services/policiesApi.ts#L322)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `input` | `{ subject: string; body: string; }` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [114](../../src/features/policies/queries.ts#L114)
+
+#### `replyTicket` — function · [line 330](../../src/services/policiesApi.ts#L330)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `input` | `{ id: string; body: string; }` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [119](../../src/features/policies/queries.ts#L119)
+
+#### `exportCentreData` — function · [line 342](../../src/services/policiesApi.ts#L342)
+
+- **Parameters:** none
+- **Returns:** `Promise<string>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [127](../../src/features/policies/queries.ts#L127)
+
+#### `closeCentre` — function · [line 347](../../src/services/policiesApi.ts#L347)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `input` | `{ code: string; reason: string; }` | yes |  |
+
+- **Returns:** `Promise<void>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [131](../../src/features/policies/queries.ts#L131)
+
+#### `deleteMyAccount` — function · [line 351](../../src/services/policiesApi.ts#L351)
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `reason` | `string` | yes |  |
+
+- **Returns:** `Promise<"deleted" \| "requested">`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [135](../../src/features/policies/queries.ts#L135)
+
+#### `getMyCentreCode` — function · [line 359](../../src/services/policiesApi.ts#L359)
+
+The caller's centre code (for the close confirmation).
+
+- **Parameters:** none
+- **Returns:** `Promise<string>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [123](../../src/features/policies/queries.ts#L123)
+
+#### `MyTeaching` — interface · [line 368](../../src/services/policiesApi.ts#L368)
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `teaching` | `boolean` | yes |  |
+| `subjectIds` | `string[]` | yes |  |
+
+- **Used in:** nowhere else (local, tests only, or used by the framework).
+
+#### `getMyTeaching` — function · [line 379](../../src/services/policiesApi.ts#L379)
+
+Whether the Centre head teaches, and which subjects.
+
+- **Parameters:** none
+- **Returns:** `Promise<MyTeaching>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [139](../../src/features/policies/queries.ts#L139)
+
+#### `setMyTeaching` — function · [line 386](../../src/services/policiesApi.ts#L386)
+
+The Centre head picks the subjects they teach; an empty list stops teaching.
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `subjectIds` | `string[]` | yes |  |
+
+- **Returns:** `Promise<MyTeaching>`
+- **Used in** 1 file, 1 place:
+  - [src/features/policies/queries.ts](../../src/features/policies/queries.ts) lines [146](../../src/features/policies/queries.ts#L146)
 
 ### src/services/problemsApi.ts
 
@@ -5939,11 +7523,11 @@ SuperAdmin: reports, newest first.
 | `branches` | `string[]` | yes |  |
 | `student` | `MyStudentDetails \| null` | yes |  |
 | `subjects` | `string[] \| null` | yes | Teachers only. |
-| `permissions` | `("enquiries" \| "announcements" \| "fees" \| "teacher_pay" \| "accounts" \| "academics" \| "reports")[] \| null` | yes | Admins only. |
+| `permissions` | `("enquiries" \| "announcements" \| "teacher_pay" \| "reports" \| "fees" \| "accounts" \| "academics")[] \| null` | yes | Admins only. |
 
 - **Used in** 2 files, 4 places:
   - [src/features/profile/EditMyDetails.tsx](../../src/features/profile/EditMyDetails.tsx) lines [15](../../src/features/profile/EditMyDetails.tsx#L15)
-  - [src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) lines [62](../../src/features/profile/ProfileScreen.tsx#L62), [178](../../src/features/profile/ProfileScreen.tsx#L178), [206](../../src/features/profile/ProfileScreen.tsx#L206)
+  - [src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) lines [64](../../src/features/profile/ProfileScreen.tsx#L64), [180](../../src/features/profile/ProfileScreen.tsx#L180), [208](../../src/features/profile/ProfileScreen.tsx#L208)
 
 #### `getMyDetails` — function · [line 52](../../src/services/profileApi.ts#L52)
 
@@ -6029,6 +7613,7 @@ Signing out: no more push for this person on this device.
 - **Returns:** `Promise<void>`
 - **Used in** 1 file, 1 place:
   - [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) lines [101](../../src/features/auth/SessionProvider.tsx#L101)
+  - [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) lines [99](../../src/features/auth/SessionProvider.tsx#L99)
 
 #### `PushTarget` — interface · [line 86](../../src/services/pushService.ts#L86)
 
@@ -6460,7 +8045,7 @@ Chat (M4): the caller's private Broadcast topic `chat:<user id>`. The database s
 
 #### `ReportName` — type · [line 18](../../src/services/reportsApi.ts#L18)
 
-- **Type:** `"attendance" \| "dues" \| "fee_collection" \| "class_performance" \| "teacher_performance"`
+- **Type:** `"attendance" \| "fee_collection" \| "dues" \| "class_performance" \| "teacher_performance"`
 - **Used in** 3 files, 7 places:
   - [src/features/reports/ReportsScreen.tsx](../../src/features/reports/ReportsScreen.tsx) lines [71](../../src/features/reports/ReportsScreen.tsx#L71), [72](../../src/features/reports/ReportsScreen.tsx#L72)
   - [src/features/reports/queries.ts](../../src/features/reports/queries.ts) lines [10](../../src/features/reports/queries.ts#L10), [37](../../src/features/reports/queries.ts#L37)
@@ -6470,7 +8055,7 @@ Chat (M4): the caller's private Broadcast topic `chat:<user id>`. The database s
 
 Reports for a period (the others are for an academic year).
 
-- **Type:** `readonly ("attendance" \| "dues" \| "fee_collection" \| "class_performance" \| "teacher_performance")[]`
+- **Type:** `readonly ("attendance" \| "fee_collection" \| "dues" \| "class_performance" \| "teacher_performance")[]`
 - **Used in** 1 file, 1 place:
   - [src/features/reports/ReportsScreen.tsx](../../src/features/reports/ReportsScreen.tsx) lines [78](../../src/features/reports/ReportsScreen.tsx#L78)
 
@@ -6478,7 +8063,7 @@ Reports for a period (the others are for an academic year).
 
 Reports that also need the Fees switch.
 
-- **Type:** `readonly ("attendance" \| "dues" \| "fee_collection" \| "class_performance" \| "teacher_performance")[]`
+- **Type:** `readonly ("attendance" \| "fee_collection" \| "dues" \| "class_performance" \| "teacher_performance")[]`
 - **Used in** 1 file, 1 place:
   - [src/features/reports/ReportsScreen.tsx](../../src/features/reports/ReportsScreen.tsx) lines [70](../../src/features/reports/ReportsScreen.tsx#L70)
 
@@ -6722,6 +8307,8 @@ Saved sibling accounts (Unit 06b) are encrypted the same way.
 - **Used in** 2 files, 8 places:
   - [src/services/accountVault.ts](../../src/services/accountVault.ts) lines [47](../../src/services/accountVault.ts#L47), [57](../../src/services/accountVault.ts#L57), [59](../../src/services/accountVault.ts#L59)
   - [src/services/parentPin.ts](../../src/services/parentPin.ts) lines [57](../../src/services/parentPin.ts#L57), [73](../../src/services/parentPin.ts#L73), [77](../../src/services/parentPin.ts#L77), [88](../../src/services/parentPin.ts#L88), [96](../../src/services/parentPin.ts#L96)
+- **Used in** 1 file, 3 places:
+  - [src/services/accountVault.ts](../../src/services/accountVault.ts) lines [45](../../src/services/accountVault.ts#L45), [55](../../src/services/accountVault.ts#L55), [57](../../src/services/accountVault.ts#L57)
 
 #### `refreshWhileActive` — function · [line 50](../../src/services/sessionStorage.ts#L50)
 
@@ -7049,7 +8636,7 @@ Sets the organisation logo to an uploaded file, or removes it (null).
 | `isActive` | `boolean` | yes |  |
 
 - **Used in** 2 files, 5 places:
-  - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [249](../../src/features/accounts/TeachersScreen.tsx#L249), [265](../../src/features/accounts/TeachersScreen.tsx#L265)
+  - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [251](../../src/features/accounts/TeachersScreen.tsx#L251), [267](../../src/features/accounts/TeachersScreen.tsx#L267)
   - [src/features/setup/SubjectsSection.tsx](../../src/features/setup/SubjectsSection.tsx) lines [45](../../src/features/setup/SubjectsSection.tsx#L45), [51](../../src/features/setup/SubjectsSection.tsx#L51), [127](../../src/features/setup/SubjectsSection.tsx#L127)
 
 #### `listClasses` — function · [line 226](../../src/services/setupApi.ts#L226)
@@ -7601,9 +9188,12 @@ Makes up to IMPORT_BATCH checked rows (rows with problems are left out by the ca
 - **Used in** 33 files, 241 places:
 - **Used in** 31 files, 245 places:
 - **Used in** 31 files, 243 places:
+- **Used in** 32 files, 238 places:
   - [src/services/accountsApi.ts](../../src/services/accountsApi.ts) lines [103](../../src/services/accountsApi.ts#L103), [109](../../src/services/accountsApi.ts#L109), [115](../../src/services/accountsApi.ts#L115), [120](../../src/services/accountsApi.ts#L120), [128](../../src/services/accountsApi.ts#L128), [145](../../src/services/accountsApi.ts#L145), [176](../../src/services/accountsApi.ts#L176), [207](../../src/services/accountsApi.ts#L207), [234](../../src/services/accountsApi.ts#L234), [248](../../src/services/accountsApi.ts#L248), [249](../../src/services/accountsApi.ts#L249), [253](../../src/services/accountsApi.ts#L253), [282](../../src/services/accountsApi.ts#L282), [289](../../src/services/accountsApi.ts#L289), [298](../../src/services/accountsApi.ts#L298), [313](../../src/services/accountsApi.ts#L313), [337](../../src/services/accountsApi.ts#L337), [349](../../src/services/accountsApi.ts#L349), [431](../../src/services/accountsApi.ts#L431), [442](../../src/services/accountsApi.ts#L442), [462](../../src/services/accountsApi.ts#L462), [479](../../src/services/accountsApi.ts#L479)
+- **Used in** 33 files, 257 places:
+  - [src/services/accountsApi.ts](../../src/services/accountsApi.ts) lines [85](../../src/services/accountsApi.ts#L85), [91](../../src/services/accountsApi.ts#L91), [97](../../src/services/accountsApi.ts#L97), [102](../../src/services/accountsApi.ts#L102), [110](../../src/services/accountsApi.ts#L110), [127](../../src/services/accountsApi.ts#L127), [158](../../src/services/accountsApi.ts#L158), [203](../../src/services/accountsApi.ts#L203), [218](../../src/services/accountsApi.ts#L218), [219](../../src/services/accountsApi.ts#L219), [223](../../src/services/accountsApi.ts#L223), [253](../../src/services/accountsApi.ts#L253), [260](../../src/services/accountsApi.ts#L260), [269](../../src/services/accountsApi.ts#L269), [284](../../src/services/accountsApi.ts#L284), [308](../../src/services/accountsApi.ts#L308), [320](../../src/services/accountsApi.ts#L320), [402](../../src/services/accountsApi.ts#L402), [413](../../src/services/accountsApi.ts#L413), [433](../../src/services/accountsApi.ts#L433), [450](../../src/services/accountsApi.ts#L450)
   - [src/services/announcementsApi.ts](../../src/services/announcementsApi.ts) lines [55](../../src/services/announcementsApi.ts#L55), [96](../../src/services/announcementsApi.ts#L96), [119](../../src/services/announcementsApi.ts#L119), [143](../../src/services/announcementsApi.ts#L143), [152](../../src/services/announcementsApi.ts#L152)
-  - [src/services/api.ts](../../src/services/api.ts) lines [53](../../src/services/api.ts#L53), [58](../../src/services/api.ts#L58), [59](../../src/services/api.ts#L59), [91](../../src/services/api.ts#L91), [106](../../src/services/api.ts#L106), [150](../../src/services/api.ts#L150), [180](../../src/services/api.ts#L180)
+  - [src/services/api.ts](../../src/services/api.ts) lines [48](../../src/services/api.ts#L48), [59](../../src/services/api.ts#L59), [96](../../src/services/api.ts#L96), [101](../../src/services/api.ts#L101), [102](../../src/services/api.ts#L102), [145](../../src/services/api.ts#L145), [170](../../src/services/api.ts#L170), [185](../../src/services/api.ts#L185), [229](../../src/services/api.ts#L229), [259](../../src/services/api.ts#L259)
   - [src/services/assignmentsApi.ts](../../src/services/assignmentsApi.ts) lines [109](../../src/services/assignmentsApi.ts#L109), [137](../../src/services/assignmentsApi.ts#L137), [177](../../src/services/assignmentsApi.ts#L177), [193](../../src/services/assignmentsApi.ts#L193), [198](../../src/services/assignmentsApi.ts#L198), [220](../../src/services/assignmentsApi.ts#L220), [229](../../src/services/assignmentsApi.ts#L229), [250](../../src/services/assignmentsApi.ts#L250), [273](../../src/services/assignmentsApi.ts#L273), [280](../../src/services/assignmentsApi.ts#L280), [290](../../src/services/assignmentsApi.ts#L290), [299](../../src/services/assignmentsApi.ts#L299), [314](../../src/services/assignmentsApi.ts#L314), [326](../../src/services/assignmentsApi.ts#L326)
   - [src/services/attendanceApi.ts](../../src/services/attendanceApi.ts) lines [29](../../src/services/attendanceApi.ts#L29), [48](../../src/services/attendanceApi.ts#L48), [85](../../src/services/attendanceApi.ts#L85), [127](../../src/services/attendanceApi.ts#L127)
   - [src/services/auditApi.ts](../../src/services/auditApi.ts) lines [40](../../src/services/auditApi.ts#L40), [65](../../src/services/auditApi.ts#L65)
@@ -7611,6 +9201,8 @@ Makes up to IMPORT_BATCH checked rows (rows with problems are left out by the ca
   - [src/services/centreApi.ts](../../src/services/centreApi.ts) lines [10](../../src/services/centreApi.ts#L10), [25](../../src/services/centreApi.ts#L25)
   - [src/services/chatApi.ts](../../src/services/chatApi.ts) lines [139](../../src/services/chatApi.ts#L139), [169](../../src/services/chatApi.ts#L169), [175](../../src/services/chatApi.ts#L175), [209](../../src/services/chatApi.ts#L209), [237](../../src/services/chatApi.ts#L237), [251](../../src/services/chatApi.ts#L251), [257](../../src/services/chatApi.ts#L257), [270](../../src/services/chatApi.ts#L270), [289](../../src/services/chatApi.ts#L289), [299](../../src/services/chatApi.ts#L299), [311](../../src/services/chatApi.ts#L311), [312](../../src/services/chatApi.ts#L312), [346](../../src/services/chatApi.ts#L346), [363](../../src/services/chatApi.ts#L363), [409](../../src/services/chatApi.ts#L409), [438](../../src/services/chatApi.ts#L438)
   - [src/services/authService.ts](../../src/services/authService.ts) lines [42](../../src/services/authService.ts#L42), [49](../../src/services/authService.ts#L49), [60](../../src/services/authService.ts#L60), [72](../../src/services/authService.ts#L72), [97](../../src/services/authService.ts#L97), [137](../../src/services/authService.ts#L137), [143](../../src/services/authService.ts#L143), [166](../../src/services/authService.ts#L166), [188](../../src/services/authService.ts#L188), [281](../../src/services/authService.ts#L281), [302](../../src/services/authService.ts#L302), [320](../../src/services/authService.ts#L320), [322](../../src/services/authService.ts#L322), [340](../../src/services/authService.ts#L340), [350](../../src/services/authService.ts#L350)
+  - [src/services/authService.ts](../../src/services/authService.ts) lines [41](../../src/services/authService.ts#L41), [48](../../src/services/authService.ts#L48), [59](../../src/services/authService.ts#L59), [71](../../src/services/authService.ts#L71), [96](../../src/services/authService.ts#L96), [138](../../src/services/authService.ts#L138), [164](../../src/services/authService.ts#L164), [188](../../src/services/authService.ts#L188), [250](../../src/services/authService.ts#L250), [266](../../src/services/authService.ts#L266), [295](../../src/services/authService.ts#L295), [312](../../src/services/authService.ts#L312), [329](../../src/services/authService.ts#L329), [337](../../src/services/authService.ts#L337), [347](../../src/services/authService.ts#L347)
+  - [src/services/billingApi.ts](../../src/services/billingApi.ts) lines [61](../../src/services/billingApi.ts#L61), [82](../../src/services/billingApi.ts#L82), [132](../../src/services/billingApi.ts#L132), [156](../../src/services/billingApi.ts#L156), [182](../../src/services/billingApi.ts#L182), [195](../../src/services/billingApi.ts#L195), [230](../../src/services/billingApi.ts#L230), [240](../../src/services/billingApi.ts#L240), [285](../../src/services/billingApi.ts#L285)
   - [src/services/centreApi.ts](../../src/services/centreApi.ts) lines [10](../../src/services/centreApi.ts#L10), [25](../../src/services/centreApi.ts#L25)
   - [src/services/contentApi.ts](../../src/services/contentApi.ts) lines [63](../../src/services/contentApi.ts#L63), [85](../../src/services/contentApi.ts#L85), [120](../../src/services/contentApi.ts#L120), [143](../../src/services/contentApi.ts#L143), [163](../../src/services/contentApi.ts#L163), [180](../../src/services/contentApi.ts#L180), [195](../../src/services/contentApi.ts#L195)
   - [src/services/dashboardApi.ts](../../src/services/dashboardApi.ts) lines [32](../../src/services/dashboardApi.ts#L32), [68](../../src/services/dashboardApi.ts#L68)
@@ -7619,11 +9211,13 @@ Makes up to IMPORT_BATCH checked rows (rows with problems are left out by the ca
   - [src/services/enquiriesApi.ts](../../src/services/enquiriesApi.ts) lines [53](../../src/services/enquiriesApi.ts#L53), [101](../../src/services/enquiriesApi.ts#L101), [120](../../src/services/enquiriesApi.ts#L120), [126](../../src/services/enquiriesApi.ts#L126), [135](../../src/services/enquiriesApi.ts#L135)
   - [src/services/examsApi.ts](../../src/services/examsApi.ts) lines [102](../../src/services/examsApi.ts#L102), [153](../../src/services/examsApi.ts#L153), [159](../../src/services/examsApi.ts#L159), [194](../../src/services/examsApi.ts#L194), [219](../../src/services/examsApi.ts#L219), [237](../../src/services/examsApi.ts#L237), [242](../../src/services/examsApi.ts#L242), [260](../../src/services/examsApi.ts#L260), [288](../../src/services/examsApi.ts#L288)
   - [src/services/feesApi.ts](../../src/services/feesApi.ts) lines [201](../../src/services/feesApi.ts#L201), [211](../../src/services/feesApi.ts#L211), [238](../../src/services/feesApi.ts#L238), [268](../../src/services/feesApi.ts#L268), [304](../../src/services/feesApi.ts#L304), [323](../../src/services/feesApi.ts#L323), [406](../../src/services/feesApi.ts#L406), [447](../../src/services/feesApi.ts#L447), [498](../../src/services/feesApi.ts#L498), [521](../../src/services/feesApi.ts#L521), [540](../../src/services/feesApi.ts#L540), [551](../../src/services/feesApi.ts#L551), [566](../../src/services/feesApi.ts#L566), [590](../../src/services/feesApi.ts#L590)
-  - [src/services/functions.ts](../../src/services/functions.ts) lines [36](../../src/services/functions.ts#L36)
+  - [src/services/functions.ts](../../src/services/functions.ts) lines [37](../../src/services/functions.ts#L37)
   - [src/services/leaveApi.ts](../../src/services/leaveApi.ts) lines [28](../../src/services/leaveApi.ts#L28), [54](../../src/services/leaveApi.ts#L54), [71](../../src/services/leaveApi.ts#L71), [82](../../src/services/leaveApi.ts#L82), [116](../../src/services/leaveApi.ts#L116), [151](../../src/services/leaveApi.ts#L151)
   - [src/services/notificationsApi.ts](../../src/services/notificationsApi.ts) lines [41](../../src/services/notificationsApi.ts#L41), [65](../../src/services/notificationsApi.ts#L65), [74](../../src/services/notificationsApi.ts#L74), [83](../../src/services/notificationsApi.ts#L83), [92](../../src/services/notificationsApi.ts#L92), [106](../../src/services/notificationsApi.ts#L106), [113](../../src/services/notificationsApi.ts#L113)
   - [src/services/onboardingApi.ts](../../src/services/onboardingApi.ts) lines [65](../../src/services/onboardingApi.ts#L65), [104](../../src/services/onboardingApi.ts#L104), [114](../../src/services/onboardingApi.ts#L114), [125](../../src/services/onboardingApi.ts#L125), [137](../../src/services/onboardingApi.ts#L137), [158](../../src/services/onboardingApi.ts#L158), [170](../../src/services/onboardingApi.ts#L170), [174](../../src/services/onboardingApi.ts#L174)
   - [src/services/parentApi.ts](../../src/services/parentApi.ts) lines [32](../../src/services/parentApi.ts#L32), [66](../../src/services/parentApi.ts#L66), [97](../../src/services/parentApi.ts#L97), [150](../../src/services/parentApi.ts#L150), [184](../../src/services/parentApi.ts#L184), [209](../../src/services/parentApi.ts#L209), [230](../../src/services/parentApi.ts#L230), [241](../../src/services/parentApi.ts#L241), [254](../../src/services/parentApi.ts#L254), [274](../../src/services/parentApi.ts#L274), [300](../../src/services/parentApi.ts#L300), [325](../../src/services/parentApi.ts#L325), [337](../../src/services/parentApi.ts#L337), [346](../../src/services/parentApi.ts#L346)
+  - [src/services/platformApi.ts](../../src/services/platformApi.ts) lines [20](../../src/services/platformApi.ts#L20)
+  - [src/services/policiesApi.ts](../../src/services/policiesApi.ts) lines [16](../../src/services/policiesApi.ts#L16), [22](../../src/services/policiesApi.ts#L22), [71](../../src/services/policiesApi.ts#L71), [77](../../src/services/policiesApi.ts#L77), [151](../../src/services/policiesApi.ts#L151), [171](../../src/services/policiesApi.ts#L171), [187](../../src/services/policiesApi.ts#L187), [196](../../src/services/policiesApi.ts#L196), [231](../../src/services/policiesApi.ts#L231), [249](../../src/services/policiesApi.ts#L249), [257](../../src/services/policiesApi.ts#L257), [296](../../src/services/policiesApi.ts#L296), [323](../../src/services/policiesApi.ts#L323), [331](../../src/services/policiesApi.ts#L331), [360](../../src/services/policiesApi.ts#L360), [380](../../src/services/policiesApi.ts#L380), [387](../../src/services/policiesApi.ts#L387)
   - [src/services/problemsApi.ts](../../src/services/problemsApi.ts) lines [23](../../src/services/problemsApi.ts#L23), [52](../../src/services/problemsApi.ts#L52), [71](../../src/services/problemsApi.ts#L71)
   - [src/services/profileApi.ts](../../src/services/profileApi.ts) lines [53](../../src/services/profileApi.ts#L53), [93](../../src/services/profileApi.ts#L93)
   - [src/services/pushService.ts](../../src/services/pushService.ts) lines [67](../../src/services/pushService.ts#L67), [82](../../src/services/pushService.ts#L82)
@@ -7636,7 +9230,7 @@ Makes up to IMPORT_BATCH checked rows (rows with problems are left out by the ca
   - [src/services/siteApi.ts](../../src/services/siteApi.ts) lines [36](../../src/services/siteApi.ts#L36), [76](../../src/services/siteApi.ts#L76)
   - [src/services/teacherLeaveApi.ts](../../src/services/teacherLeaveApi.ts) lines [27](../../src/services/teacherLeaveApi.ts#L27), [59](../../src/services/teacherLeaveApi.ts#L59), [77](../../src/services/teacherLeaveApi.ts#L77), [87](../../src/services/teacherLeaveApi.ts#L87), [107](../../src/services/teacherLeaveApi.ts#L107), [137](../../src/services/teacherLeaveApi.ts#L137), [165](../../src/services/teacherLeaveApi.ts#L165), [195](../../src/services/teacherLeaveApi.ts#L195), [207](../../src/services/teacherLeaveApi.ts#L207), [215](../../src/services/teacherLeaveApi.ts#L215)
   - [src/services/teacherPayApi.ts](../../src/services/teacherPayApi.ts) lines [28](../../src/services/teacherPayApi.ts#L28), [41](../../src/services/teacherPayApi.ts#L41), [66](../../src/services/teacherPayApi.ts#L66), [91](../../src/services/teacherPayApi.ts#L91), [93](../../src/services/teacherPayApi.ts#L93), [95](../../src/services/teacherPayApi.ts#L95), [106](../../src/services/teacherPayApi.ts#L106), [119](../../src/services/teacherPayApi.ts#L119), [132](../../src/services/teacherPayApi.ts#L132), [145](../../src/services/teacherPayApi.ts#L145), [171](../../src/services/teacherPayApi.ts#L171), [202](../../src/services/teacherPayApi.ts#L202)
-  - [src/services/timetableApi.ts](../../src/services/timetableApi.ts) lines [29](../../src/services/timetableApi.ts#L29), [56](../../src/services/timetableApi.ts#L56), [72](../../src/services/timetableApi.ts#L72), [79](../../src/services/timetableApi.ts#L79), [122](../../src/services/timetableApi.ts#L122), [154](../../src/services/timetableApi.ts#L154), [183](../../src/services/timetableApi.ts#L183), [257](../../src/services/timetableApi.ts#L257), [273](../../src/services/timetableApi.ts#L273), [292](../../src/services/timetableApi.ts#L292), [315](../../src/services/timetableApi.ts#L315), [328](../../src/services/timetableApi.ts#L328), [348](../../src/services/timetableApi.ts#L348), [354](../../src/services/timetableApi.ts#L354), [367](../../src/services/timetableApi.ts#L367), [379](../../src/services/timetableApi.ts#L379), [390](../../src/services/timetableApi.ts#L390)
+  - [src/services/timetableApi.ts](../../src/services/timetableApi.ts) lines [29](../../src/services/timetableApi.ts#L29), [56](../../src/services/timetableApi.ts#L56), [72](../../src/services/timetableApi.ts#L72), [79](../../src/services/timetableApi.ts#L79), [122](../../src/services/timetableApi.ts#L122), [154](../../src/services/timetableApi.ts#L154), [183](../../src/services/timetableApi.ts#L183), [257](../../src/services/timetableApi.ts#L257), [273](../../src/services/timetableApi.ts#L273), [292](../../src/services/timetableApi.ts#L292), [315](../../src/services/timetableApi.ts#L315), [328](../../src/services/timetableApi.ts#L328), [348](../../src/services/timetableApi.ts#L348), [354](../../src/services/timetableApi.ts#L354), [367](../../src/services/timetableApi.ts#L367), [379](../../src/services/timetableApi.ts#L379)
   - [src/services/transfersApi.ts](../../src/services/transfersApi.ts) lines [38](../../src/services/transfersApi.ts#L38), [82](../../src/services/transfersApi.ts#L82), [103](../../src/services/transfersApi.ts#L103)
 
 ### src/services/teacherLeaveApi.ts
@@ -8197,7 +9791,7 @@ Teachers of the lecture's branch who could take it; free subject teachers first.
 
 ### src/services/timetableApi.ts
 
-[src/services/timetableApi.ts](../../src/services/timetableApi.ts) · 398 lines
+[src/services/timetableApi.ts](../../src/services/timetableApi.ts) · 387 lines
 
 **Imports**
 
@@ -8226,8 +9820,7 @@ Teachers of the lecture's branch who could take it; free subject teachers first.
 | SQL function | `cancel_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:277](../../supabase/migrations/20261211000400_lecture_changes.sql#L277)) | [348](../../src/services/timetableApi.ts#L348) |
 | SQL function | `restore_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:306](../../supabase/migrations/20261211000400_lecture_changes.sql#L306)) | [354](../../src/services/timetableApi.ts#L354) |
 | SQL function | `reschedule_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:328](../../supabase/migrations/20261211000400_lecture_changes.sql#L328)) | [367](../../src/services/timetableApi.ts#L367) |
-| table | `app_settings` | [379](../../src/services/timetableApi.ts#L379) |
-| table | `batches` | [390](../../src/services/timetableApi.ts#L390) |
+| table | `batches` | [379](../../src/services/timetableApi.ts#L379) |
 
 **Exports**
 
@@ -8319,9 +9912,10 @@ Adds an assignment (no id) or changes its dates.
 | `onHoliday` | `boolean` | yes |  |
 | `holidayReason` | `string \| null` | yes |  |
 
-- **Used in** 6 files, 13 places:
+- **Used in** 7 files, 15 places:
   - [src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) lines [95](../../src/features/attendance/AttendanceSheetScreen.tsx#L95)
   - [src/features/content/ClassNoteCard.tsx](../../src/features/content/ClassNoteCard.tsx) lines [22](../../src/features/content/ClassNoteCard.tsx#L22)
+  - [src/features/policies/LectureRequestCard.tsx](../../src/features/policies/LectureRequestCard.tsx) lines [23](../../src/features/policies/LectureRequestCard.tsx#L23), [97](../../src/features/policies/LectureRequestCard.tsx#L97)
   - [src/features/timetable/LectureCard.tsx](../../src/features/timetable/LectureCard.tsx) lines [18](../../src/features/timetable/LectureCard.tsx#L18)
   - [src/features/timetable/LectureChanges.tsx](../../src/features/timetable/LectureChanges.tsx) lines [41](../../src/features/timetable/LectureChanges.tsx#L41), [135](../../src/features/timetable/LectureChanges.tsx#L135), [190](../../src/features/timetable/LectureChanges.tsx#L190)
   - [src/features/timetable/LectureEditor.tsx](../../src/features/timetable/LectureEditor.tsx) lines [38](../../src/features/timetable/LectureEditor.tsx#L38), [117](../../src/features/timetable/LectureEditor.tsx#L117), [182](../../src/features/timetable/LectureEditor.tsx#L182)
@@ -8561,16 +10155,7 @@ Moves one lecture to another time and/or room (null: online).
 - **Used in** 1 file, 1 place:
   - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [117](../../src/features/timetable/queries.ts#L117)
 
-#### `teachersCanChangeLectures` — function · [line 378](../../src/services/timetableApi.ts#L378)
-
-False only when the SuperAdmin turned off teachers changing their own lectures.
-
-- **Parameters:** none
-- **Returns:** `Promise<boolean>`
-- **Used in** 1 file, 1 place:
-  - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [125](../../src/features/timetable/queries.ts#L125)
-
-#### `branchOfBatch` — function · [line 389](../../src/services/timetableApi.ts#L389)
+#### `branchOfBatch` — function · [line 378](../../src/services/timetableApi.ts#L378)
 
 The branch of a batch the user can see (rooms for moving a lecture).
 
@@ -8580,7 +10165,7 @@ The branch of a batch the user can see (rooms for moving a lecture).
 
 - **Returns:** `Promise<string>`
 - **Used in** 1 file, 1 place:
-  - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [133](../../src/features/timetable/queries.ts#L133)
+  - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [125](../../src/features/timetable/queries.ts#L125)
 
 ### src/services/transfersApi.ts
 

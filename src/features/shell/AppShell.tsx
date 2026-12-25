@@ -36,14 +36,19 @@ export function AppShell({ section }: { section: RoleSection }) {
   const pathname = usePathname();
   const breakpoint = useBreakpoint();
   const { state } = useSession();
-  const profile = state.status === 'signedIn' ? state.user.profile : null;
+  const signedIn = state.status === 'signedIn' ? state.user.profile : null;
+  // The company's team has its own console shell (/platform).
+  const profile =
+    signedIn && signedIn.role !== 'platform' ? { ...signedIn, role: signedIn.role } : null;
   const staff = section === 'staff';
   const { isPastYear } = useActiveYear();
   const keep = useNavKeep(profile?.role ?? null);
 
   if (!profile) return null;
 
-  const items = navItemsFor(profile.role, profile.permissions, keep);
+  // A Centre head who teaches opens the teacher section with teacher menus.
+  const navRole = section === 'teacher' ? 'teacher' : profile.role;
+  const items = navItemsFor(navRole, profile.permissions, keep);
   const allowed = [...items, PROFILE_ITEMS[section], ...(staff ? [MORE_ITEM] : [])];
   const active = activeItem(pathname, allowed);
   // A route this person may not open (switch off, SuperAdmin only): go home.
@@ -58,7 +63,7 @@ export function AppShell({ section }: { section: RoleSection }) {
   // Branch and year do not apply to your own profile.
   // Pages about the whole organisation have no branch or year picker.
   const scoped =
-    staff && !['profile', 'transfers', 'consentRequests'].includes(active?.label ?? '');
+    staff && !['profile', 'transfers', 'consentRequests', 'billing'].includes(active?.label ?? '');
 
   return (
     <Tabs style={{ flex: 1, flexDirection: wide ? 'row' : 'column' }}>
@@ -100,7 +105,7 @@ export function AppShell({ section }: { section: RoleSection }) {
               stops screens from scrolling on web; keep it to the space left. */}
           <TabSlot style={{ flex: 1, minHeight: 0 }} />
         </View>
-        {wide ? null : <BottomTabBar tabs={phoneTabsFor(profile.role, items)} active={active} />}
+        {wide ? null : <BottomTabBar tabs={phoneTabsFor(navRole, items)} active={active} />}
       </View>
     </Tabs>
   );

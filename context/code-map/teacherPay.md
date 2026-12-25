@@ -66,7 +66,7 @@ Teacher: their pay per month and branch, read only. A month still open is "not f
 - **Parameters:** none
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [app/teacher/pay.tsx](../../app/teacher/pay.tsx) lines [4](../../app/teacher/pay.tsx#L4)
+  - [app/teacher/pay.tsx](../../app/teacher/pay.tsx) lines [7](../../app/teacher/pay.tsx#L7)
 
 ### src/features/teacherPay/parts.tsx
 
@@ -322,5 +322,5 @@ Admin (Teacher pay switch): months of the branch, newest first. A month opens it
 - **Parameters:** none
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [app/staff/teacher-pay.tsx](../../app/staff/teacher-pay.tsx) lines [4](../../app/staff/teacher-pay.tsx#L4)
+  - [app/staff/teacher-pay.tsx](../../app/staff/teacher-pay.tsx) lines [7](../../app/staff/teacher-pay.tsx#L7)
 

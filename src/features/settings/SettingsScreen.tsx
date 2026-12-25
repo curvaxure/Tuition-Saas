@@ -18,6 +18,7 @@ import {
 } from '@/components/ui';
 import { sectionFor } from '@/features/auth/roleHome';
 import { useSession } from '@/features/auth/SessionProvider';
+import { DeleteAccountCard } from '@/features/policies/DeleteAccountCard';
 import { useNotificationSettings, useSetMuteAnnouncements } from '@/features/notifications/queries';
 import { useMyDetails } from '@/features/profile/queries';
 import { StandaloneScreen } from '@/features/shell/StandaloneScreen';
@@ -122,6 +123,7 @@ export function SettingsScreen() {
           })}
         </Text>
       </View>
+      <DeleteAccountCard />
     </StandaloneScreen>
   );
 }

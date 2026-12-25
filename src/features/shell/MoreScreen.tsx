@@ -33,10 +33,12 @@ const openSettings = () => router.push('/settings');
 export function MoreScreen() {
   const { t } = useTranslation();
   const { state } = useSession();
-  const keep = useNavKeep(state.status === 'signedIn' ? state.user.profile.role : null);
+  const centreRole = state.status === 'signedIn' ? state.user.profile.role : null;
+  const keep = useNavKeep(centreRole === 'platform' ? null : centreRole);
   const photo = useMyDetails(state.status === 'signedIn').data?.avatarFileId ?? null;
   if (state.status !== 'signedIn') return null;
   const { role, permissions, fullName } = state.user.profile;
+  if (role === 'platform') return null;
   return (
     <ScrollView contentContainerClassName="w-full max-w-content self-center gap-3 px-4 pb-7 pt-2">
       <OverflowTiles items={overflowItems(role, navItemsFor(role, permissions, keep))} />
@@ -71,6 +73,7 @@ export function MeScreen() {
   const phone = useBreakpoint() === 'phone';
   if (state.status !== 'signedIn') return null;
   const { role, permissions } = state.user.profile;
+  if (role === 'platform') return null;
   // Students reach Updates from their own card below, not the overflow list.
   const items: NavItem[] = overflowItems(role, navItemsFor(role, permissions)).filter(
     (entry) => !(role === 'student' && entry.label === 'updates'),

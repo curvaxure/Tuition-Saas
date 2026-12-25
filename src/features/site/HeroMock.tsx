@@ -12,7 +12,7 @@ function Stat({ label, value, soft }: { label: string; value: string; soft?: boo
       style={{ flex: 1 }}
       className={
         soft
-          ? 'border-accent-soft gap-0.5 rounded-card border bg-accent-soft p-3'
+          ? 'gap-0.5 rounded-card border border-accent-soft bg-accent-soft p-3'
           : 'gap-0.5 rounded-card border border-default bg-surface p-3'
       }
     >

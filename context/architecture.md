@@ -753,6 +753,64 @@ Spec: `context/specs/M4-chat.md`. Migration `20261224150100_chat.sql`.
   audio uploads; lecture recordings go to YouTube. Max 10 MB, images
   compressed on device first.
 
+## SaaS: plans, billing and platform console (M2)
+
+- `plans` (codes `trial`, `starter`=Solo, `growth`=Institute, `pro`,
+  `enterprise`; limits and feature keys) and `platform_settings` are
+  platform tables: everyone reads plans through functions, only the
+  platform owner writes them (`platform_save_plan`).
+- Centre state comes from the dates (`internal.centre_state`): trial,
+  active, past_due (grace 7 days), cancelled (runs to `cancel_at`),
+  paused, closed. `my_gate()` returns `paused` first, so every gated
+  policy refuses a paused centre; the app sends it to `/paused`.
+- Limits: AFTER triggers on branches and profiles raise `plan_limit`;
+  features: `plan_feature_enabled()` and the app's `RequirePlanFeature`.
+- Billing: Razorpay subscriptions (web only) through `billing-checkout`;
+  `razorpay-webhook` verifies the HMAC signature and records payments
+  idempotently into `invoices` (GST split CGST/SGST or IGST,
+  `INV-YYYY-NNNN`); `invoice-pdf` writes the PDF to R2. Live keys are
+  refused unless `RAZORPAY_ALLOW_LIVE=true`.
+- Hourly cron `billing-tick` writes paused states and logs closed centres
+  due for deletion.
+- Platform console `/platform` for `platform_staff` (owner, support,
+  sales, billing). Cross-centre `platform_*` functions are postgres-owned,
+  listed in `internal.cross_centre_functions`, check the role, and return
+  counts and the owner's contact, never students' or staff names.
+- Support sign-in needs the Centre head's live grant
+  (`support_access_grants`); each visit (`support_sessions`, 15-60
+  minutes, reason required) is audited in the centre's audit log. v1
+  shows a read-only summary, not the owner's login.
+
+## SaaS: centre policies, staff levels and closing a centre (M5)
+
+- Office staff levels: `staff_permission_levels` (user, one of 13
+  permissions, level 0-3 = None/View/Edit/Full). `staff_level(perm)`
+  falls back to the old `admin_permissions` switches (counted as Full)
+  for staff with no rows; `has_perm()` takes old names, new names (Edit
+  or more) and `:view` / `:full`. Only the Centre head writes levels
+  (`set_staff_levels`, never their own). Fee changes need `fees_adjust`
+  (`require_fees_adjust`); recording needs `fees_record`.
+  `can_manage_person` needs Full to delete or deactivate.
+- Centre policies: one `centre_policies` row per centre, read through
+  `centre_policies_get()` (defaults merged in) and `centre_policy(key)`;
+  written by the Centre head (`set_centre_policies`). Attendance marking,
+  the window, self absence, lecture changes, teacher announcements,
+  anonymous doubts and the content library are checked inside the
+  existing functions. Lecture change requests:
+  `lecture_change_requests` with `request_lecture_change`,
+  `decide_lecture_change`, `withdraw_lecture_change`.
+- Support access and tickets use M2's functions (see above).
+- Closing: `centre_closures`, `centre_data_export()`, `close_centre(code,
+  reason)` (sets `closed`, `delete_after` +30 days, switches logins off),
+  finished by the `close-centre` Edge Function as the service role
+  (`finish_centre_close`). `delete_my_account()` plus
+  `finish_account_deletion()` in `delete-my-account`; students raise a
+  delete data request instead.
+- Solo tutor: `set_my_teaching(subjects)` / `my_teaching()`; a Centre head
+  may hold `staff_branches` rows for teaching. Staff who work at several
+  centres keep one login per centre in the device vault, with the centre
+  saved beside it (Choose centre).
+
 ## Invariants
 
 1. Every business table has RLS enabled with explicit policies. A table

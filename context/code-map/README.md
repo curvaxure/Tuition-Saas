@@ -11,13 +11,14 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 
 | Page | Files | Exports |
 |---|---|---|
-| [Feature: accounts](accounts.md) | 14 | 61 |
+| [Feature: accounts](accounts.md) | 13 | 60 |
 | [Feature: announcements](announcements.md) | 5 | 24 |
 | [Feature: assignments](assignments.md) | 5 | 34 |
 | [Feature: attendance](attendance.md) | 8 | 26 |
 | [Feature: audit](audit.md) | 2 | 6 |
 | [Feature: auth](auth.md) | 20 | 43 |
 | [Feature: chat](chat.md) | 27 | 93 |
+| [Feature: billing](billing.md) | 19 | 61 |
 | [Feature: content](content.md) | 9 | 28 |
 | [Feature: dashboard](dashboard.md) | 3 | 13 |
 | [Feature: dataRequests](dataRequests.md) | 3 | 9 |
@@ -31,6 +32,8 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Feature: notifications](notifications.md) | 4 | 12 |
 | [Feature: onboarding](onboarding.md) | 12 | 26 |
 | [Feature: parent](parent.md) | 23 | 69 |
+| [Feature: platform](platform.md) | 16 | 48 |
+| [Feature: policies](policies.md) | 14 | 36 |
 | [Feature: problems](problems.md) | 3 | 6 |
 | [Feature: profile](profile.md) | 4 | 7 |
 | [Feature: promotion](promotion.md) | 2 | 8 |
@@ -42,9 +45,10 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Feature: signup](signup.md) | 2 | 8 |
 | [Feature: site](site.md) | 16 | 47 |
 | [Feature: studentImport](studentImport.md) | 2 | 4 |
+| [Feature: shell](shell.md) | 15 | 30 |
 | [Feature: teacherLeave](teacherLeave.md) | 3 | 13 |
 | [Feature: teacherPay](teacherPay.md) | 4 | 21 |
-| [Feature: timetable](timetable.md) | 11 | 39 |
+| [Feature: timetable](timetable.md) | 11 | 38 |
 | [Feature: transfers](transfers.md) | 2 | 5 |
 | [Shared components](components.md) | 42 | 161 |
 | [Edge Functions (supabase/functions)](edge-functions.md) | 29 | 120 |
@@ -64,3 +68,9 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Routes (app/ folder, Expo Router)](routes.md) | 106 | 123 |
 | [Services (data access: Supabase, Edge Functions, R2)](services.md) | 42 | 513 |
 | [Database functions](database.md) | 70 migrations | 324 |
+| [Shared components](components.md) | 42 | 159 |
+| [Edge Functions (supabase/functions)](edge-functions.md) | 33 | 117 |
+| [Library, stores, theme and types](lib.md) | 24 | 109 |
+| [Routes (app/ folder, Expo Router)](routes.md) | 114 | 131 |
+| [Services (data access: Supabase, Edge Functions, R2)](services.md) | 43 | 573 |
+| [Database functions](database.md) | 77 migrations | 381 |

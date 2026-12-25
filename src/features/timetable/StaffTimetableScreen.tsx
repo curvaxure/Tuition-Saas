@@ -10,6 +10,8 @@ import { useBatches } from '@/features/setup/queries';
 import { useWorkingBranch } from '@/features/setup/parts';
 import { useActiveYear } from '@/features/shell/useActiveYear';
 
+import { LectureRequestsQueue } from '@/features/policies/LectureRequestsQueue';
+
 import { AssignmentsSection } from './AssignmentsSection';
 import { WeekSection } from './WeekSection';
 
@@ -25,9 +27,9 @@ export function useCanEditTimetable(): boolean {
   const { state } = useSession();
   const { isPastYear } = useActiveYear();
   if (state.status !== 'signedIn') return false;
-  const { role, permissions } = state.user.profile;
+  const { role, levels } = state.user.profile;
   if (role === 'super_admin') return true;
-  return role === 'admin' && permissions.includes('academics') && !isPastYear;
+  return role === 'admin' && levels.timetable >= 2 && !isPastYear;
 }
 
 /**
@@ -61,6 +63,7 @@ export function StaffTimetableScreen() {
           <EmptyState icon={CalendarDays} message={t('timetable.noBatches')} />
         ) : (
           <View className="gap-4">
+            {canEdit ? <LectureRequestsQueue branchId={branchId} /> : null}
             <View className="flex-row items-center gap-3">
               <Select
                 label={t('timetable.batch')}

@@ -17,6 +17,7 @@ import {
   useToast,
   type MenuItem,
 } from '@/components/ui';
+import { MyTeachingCard } from '@/features/policies/MyTeachingCard';
 import { ageOn, formatDate, toIsoDate } from '@/lib/dates';
 import { toAppError } from '@/lib/errors';
 import { useBreakpoint } from '@/lib/useBreakpoint';
@@ -51,6 +52,7 @@ export function ProfileScreen() {
             </View>
             <View className={wide ? 'min-w-0 flex-1 gap-4' : 'w-full gap-4'}>
               <Details me={details.data} />
+              {details.data.role === 'super_admin' ? <MyTeachingCard /> : null}
             </View>
           </View>
         ) : null}

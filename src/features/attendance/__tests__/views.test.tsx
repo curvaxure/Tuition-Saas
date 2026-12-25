@@ -26,6 +26,18 @@ jest.mock('expo-router', () => ({
   },
 }));
 jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
+jest.mock('@/services/policiesApi', () => ({
+  ...jest.requireActual('@/services/policiesApi'),
+  // The rules these tests were written for: teachers mark their own
+  // lectures for 48 hours and change their own lectures.
+  getCentrePolicies: () =>
+    Promise.resolve({
+      ...jest.requireActual('@/services/policiesApi').POLICY_DEFAULTS,
+      attendance_marking: 'teacher_window',
+      attendance_window_hours: 48,
+      teacher_lecture_changes: 'allowed',
+    }),
+}));
 jest.mock('@/features/shell/queries', () => ({
   useAcademicYears: () => ({ data: [] }),
 }));
@@ -34,7 +46,9 @@ jest.mock('@/services/attendanceApi', () => ({
   getBoard: (day: string, filter: unknown) => mockBoard(day, filter),
 }));
 jest.mock('@/features/auth/SessionProvider', () => ({
-  useSession: () => ({ state: { status: 'signedIn', user: { userId: 'st1' } } }),
+  useSession: () => ({
+    state: { status: 'signedIn', user: { userId: 'st1', profile: { role: 'teacher' } } },
+  }),
 }));
 jest.mock('@/features/setup/parts', () => ({
   useWorkingBranch: () => ({ branchId: 'br1', loading: false }),

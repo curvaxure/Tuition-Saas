@@ -12,7 +12,13 @@ import { formatDate, formatIstTime, isoWeekday, istDate, weekdayName } from '@/l
 import { ClassNoteCard } from '@/features/content/ClassNoteCard';
 
 import { LectureChanges } from './LectureChanges';
-import { useLecture, useTeachersCanChangeLectures } from './queries';
+import { LectureRequestCard } from '@/features/policies/LectureRequestCard';
+import {
+  useAttendanceWindow,
+  useLectureChangePolicy,
+} from '@/features/policies/useTeacherPolicies';
+
+import { useLecture } from './queries';
 
 function hostOf(link: string): string {
   return /^https:\/\/([^/?#]+)/.exec(link)?.[1] ?? link;
@@ -32,26 +38,32 @@ export function LectureDetailScreen({ section }: { section: 'student' | 'teacher
   const [openedAt] = useState(() => Date.now());
   const { state } = useSession();
   const userId = state.status === 'signedIn' ? state.user.userId : '';
-  const teachersCanChange = useTeachersCanChangeLectures(section === 'teacher');
+  const changePolicy = useLectureChangePolicy();
+  const window = useAttendanceWindow();
   const goBack = () =>
     router.canGoBack() ? router.back() : router.replace(`/${section}/timetable`);
 
   const data = lecture.data;
   const day = data ? istDate(data.startsAt) : '';
   const live = data !== undefined && data.status === 'scheduled' && !data.onHoliday;
-  const canChange =
+  const ownUpcoming =
     section === 'teacher' &&
     data !== undefined &&
     data.teacherId === userId &&
-    new Date(data.startsAt).getTime() > openedAt &&
-    teachersCanChange.data === true;
-  // Attendance: the lecture's teacher, from its start until 48 hours after it.
+    new Date(data.startsAt).getTime() > openedAt;
+  // Policy "Teachers cancel or move their own lecture": allowed changes it
+  // here; needs approval sends a request to the office.
+  const canChange = ownUpcoming && changePolicy === 'allowed';
+  const canRequest = ownUpcoming && changePolicy === 'approval' && data.status === 'scheduled';
+  // Attendance: the lecture's teacher, from its start, when the centre's
+  // policy lets teachers mark and within its window.
   const canMark =
     section === 'teacher' &&
     live &&
     data.teacherId === userId &&
+    window.allowed &&
     Date.parse(data.startsAt) <= openedAt &&
-    Date.parse(data.endsAt) + 48 * 60 * 60 * 1000 > openedAt;
+    Date.parse(data.endsAt) + window.closesAfterMs > openedAt;
 
   const join = (link: string) =>
     Linking.openURL(link).catch(() => toast.show(t('timetable.detail.openFailed'), 'error'));
@@ -133,6 +145,7 @@ export function LectureDetailScreen({ section }: { section: 'student' | 'teacher
           />
         ) : null}
         {data && canChange ? <LectureChanges lecture={data} allowMove /> : null}
+        {data && canRequest ? <LectureRequestCard lecture={data} /> : null}
       </QueryView>
     </PageBody>
   );

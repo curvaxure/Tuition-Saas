@@ -8,8 +8,9 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { Button, ChipGroup, Icon, Text, TextField, useToast } from '@/components/ui';
-import { PERMISSION_PRESETS, type CreatedAccount } from '@/services/accountsApi';
-import { useCreateAccount, useUsernameAvailable } from '@/features/accounts/queries';
+import type { CreatedAccount } from '@/services/accountsApi';
+import { useCreateStaff, useUsernameAvailable } from '@/features/accounts/queries';
+import { legacySwitches, presetLevels } from '@/lib/staffLevels';
 import { isValidUsername, normaliseUsername } from '@/lib/username';
 import { toAppError } from '@/lib/errors';
 import { markOnboardingStep, type CentreSetup } from '@/services/onboardingApi';
@@ -40,7 +41,7 @@ interface Added {
 export function StaffStep({ setup }: { setup: CentreSetup }) {
   const { t } = useTranslation();
   const toast = useToast();
-  const create = useCreateAccount();
+  const create = useCreateStaff();
   const mark = useSaveStep(() => markOnboardingStep('staff'));
   const [added, setAdded] = useState<Added[]>([]);
   const [open, setOpen] = useState(true);
@@ -91,27 +92,33 @@ export function StaffStep({ setup }: { setup: CentreSetup }) {
     setError(null);
     const contact = { contact_phone: phone.trim(), contact_email: email.trim() };
     try {
-      const account = await create.mutateAsync(
-        role === 'teacher'
-          ? {
-              role,
-              username: normaliseUsername(shownUsername),
-              full_name: name.trim(),
-              branch_ids: [branchId],
-              pay_model: 'fixed_monthly',
-              rate_paise: 0,
-              subject_ids: [],
-              ...contact,
-            }
-          : {
-              role,
-              username: normaliseUsername(shownUsername),
-              full_name: name.trim(),
-              branch_id: branchId,
-              permissions: [...PERMISSION_PRESETS.branchManager],
-              ...contact,
-            },
-      );
+      // Office staff added in the wizard start as branch managers (full
+      // control of their branch, roles doc "Office staff presets").
+      const managerLevels = presetLevels('branchManager');
+      const { account } = await create.mutateAsync({
+        info: { dateOfBirth: '', address: '' },
+        levels: role === 'admin' ? managerLevels : undefined,
+        account:
+          role === 'teacher'
+            ? {
+                role,
+                username: normaliseUsername(shownUsername),
+                full_name: name.trim(),
+                branch_ids: [branchId],
+                pay_model: 'fixed_monthly',
+                rate_paise: 0,
+                subject_ids: [],
+                ...contact,
+              }
+            : {
+                role,
+                username: normaliseUsername(shownUsername),
+                full_name: name.trim(),
+                branch_id: branchId,
+                permissions: legacySwitches(managerLevels),
+                ...contact,
+              },
+      });
       setAdded((list) => [...list, { name: name.trim(), role, account }]);
       reset();
       setOpen(false);

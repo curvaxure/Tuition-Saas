@@ -123,6 +123,21 @@ export type AppErrorCode =
   | 'onboarding_order'
   | 'import_file'
   | 'import_headings'
+  | 'own_permissions'
+  | 'fees_adjust_needed'
+  | 'lecture_requests_off'
+  | 'centre_code'
+  | 'last_centre_head'
+  | 'plan_limit'
+  | 'plan_feature'
+  | 'coupon_invalid'
+  | 'payments_not_set_up'
+  | 'support_no_grant'
+  | 'plan_in_use'
+  | 'last_owner'
+  | 'not_on_trial'
+  | 'confirm_text'
+  | 'reason_required'
   | 'unknown';
 
 const MESSAGE_KEYS = {
@@ -182,6 +197,11 @@ const MESSAGE_KEYS = {
   pin_locked: 'errors.pinLocked',
   pin_required: 'errors.pinRequired',
   request_handled: 'errors.requestHandled',
+  own_permissions: 'errors.ownPermissions',
+  fees_adjust_needed: 'errors.feesAdjustNeeded',
+  lecture_requests_off: 'errors.lectureRequestsOff',
+  centre_code: 'errors.centreCode',
+  last_centre_head: 'errors.lastCentreHead',
   transfer_no_batch: 'errors.transferNoBatch',
   transfer_same_branch: 'errors.transferSameBranch',
   transfer_other_year: 'errors.transferOtherYear',
@@ -247,6 +267,16 @@ const MESSAGE_KEYS = {
   chat_pending: 'errors.chatPending',
   chat_policy_off: 'errors.chatPolicyOff',
   chat_members: 'errors.chatMembers',
+  plan_limit: 'errors.planLimit',
+  plan_feature: 'errors.planFeature',
+  coupon_invalid: 'errors.couponInvalid',
+  payments_not_set_up: 'errors.paymentsNotSetUp',
+  support_no_grant: 'errors.supportNoGrant',
+  plan_in_use: 'errors.planInUse',
+  last_owner: 'errors.lastOwner',
+  not_on_trial: 'errors.notOnTrial',
+  confirm_text: 'errors.confirmText',
+  reason_required: 'errors.reasonRequired',
   unknown: 'errors.somethingWentWrong',
 } as const;
 
@@ -297,6 +327,15 @@ const PG_CODES: Record<string, AppErrorCode> = {
 
 // Hints our triggers and functions raise (timetable, setup).
 const HINTS: Record<string, AppErrorCode> = {
+  // Plans and billing (M2).
+  plan_limit: 'plan_limit',
+  plan_feature: 'plan_feature',
+  coupon_invalid: 'coupon_invalid',
+  support_no_grant: 'support_no_grant',
+  plan_in_use: 'plan_in_use',
+  last_owner: 'last_owner',
+  not_on_trial: 'not_on_trial',
+  confirm: 'confirm_text',
   past_year: 'past_year',
   not_assigned: 'not_assigned',
   subject_not_in_batch: 'subject_not_in_batch',
@@ -332,6 +371,16 @@ const HINTS: Record<string, AppErrorCode> = {
   already_linked: 'already_linked',
   relation: 'validation',
   request_handled: 'request_handled',
+  // Policies and permissions (SaaS M5).
+  own_permissions: 'own_permissions',
+  not_office_staff: 'not_allowed',
+  fees_adjust: 'fees_adjust_needed',
+  lecture_requests_off: 'lecture_requests_off',
+  lecture_time: 'validation',
+  centre_code: 'centre_code',
+  centre_closed: 'conflict',
+  last_centre_head: 'last_centre_head',
+  body_required: 'validation',
   requested_by: 'validation',
   transfer_no_batch: 'transfer_no_batch',
   transfer_same_branch: 'transfer_same_branch',

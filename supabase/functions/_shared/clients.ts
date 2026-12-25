@@ -51,3 +51,13 @@ export async function clientsFor(req: Request): Promise<Clients> {
   );
   return { asCaller, admin, callerEmail: data.user.email, callerId: data.user.id };
 }
+
+/** The service-role client alone, for calls with no signed-in caller
+ *  (the Razorpay webhook, unit M2b). */
+export function adminClient(): SupabaseClient {
+  return createClient(
+    env('SUPABASE_URL'),
+    env('SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_SECRET_KEYS'),
+    options,
+  );
+}

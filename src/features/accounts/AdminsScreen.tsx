@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ShieldCheck } from 'lucide-react-native';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -13,9 +13,11 @@ import { Card, EmptyState, ListItem, Select, StatusLabel, Text, useToast } from 
 import { useBranches } from '@/features/shell/queries';
 import { matchesText } from '@/lib/search';
 import type { AdminAccount, CreatedAccount, PersonStatus } from '@/services/accountsApi';
-import type { AdminPermission } from '@/services/api';
+import { StaffLevelsGrid } from '@/features/policies/StaffLevelsGrid';
+import { useStaffLevels } from '@/features/policies/queries';
+import { useStaffPermissionsNotInPlan } from '@/features/policies/useTeacherPolicies';
+import { legacySwitches, presetLevels, type StaffLevels } from '@/lib/staffLevels';
 
-import { PermissionSwitches } from './PermissionSwitches';
 import { PersonActions } from './PersonActions';
 import { PersonInfoFields } from './PersonInfoFields';
 import { useAdmins, useCreateStaff, useSaveAdmin } from './queries';
@@ -158,11 +160,7 @@ export function AdminsScreen() {
                   <ListItem
                     key={admin.id}
                     title={admin.fullName}
-                    subtitle={[
-                      admin.username,
-                      branchName(admin.branchId),
-                      t('accounts.admins.switchCount', { count: admin.permissions.length }),
-                    ]
+                    subtitle={[admin.username, branchName(admin.branchId)]
                       .filter(Boolean)
                       .join(' · ')}
                     subtitleLines={2}
@@ -199,7 +197,8 @@ function NewAdminEditor({
   const toast = useToast();
   const branches = useBranches();
   const error = useSaveError(create.error);
-  const [permissions, setPermissions] = useState<AdminPermission[]>([]);
+  const [levels, setLevels] = useState<StaffLevels>(() => presetLevels('frontDesk'));
+  const notInPlan = useStaffPermissionsNotInPlan();
   const { control, handleSubmit } = useForm<NewAdminForm>({
     resolver: zodResolver(newAdminSchema),
     defaultValues: {
@@ -214,17 +213,20 @@ function NewAdminEditor({
     },
   });
 
+  const fullName = useWatch({ control, name: 'fullName' });
+
   const onSave = handleSubmit(async (values) => {
     let result;
     try {
       result = await create.mutateAsync({
+        levels,
         info: { dateOfBirth: values.dateOfBirth, address: values.address },
         account: {
           role: 'admin',
           username: values.username.trim(),
           full_name: values.fullName.trim(),
           branch_id: values.branchId,
-          permissions,
+          permissions: legacySwitches(levels),
           contact_email: values.contactEmail.trim(),
           contact_phone: values.contactPhone.trim(),
         },
@@ -267,17 +269,45 @@ function NewAdminEditor({
         keyboardType="phone-pad"
       />
       <PersonInfoFields control={control} />
-      <PermissionSwitches value={permissions} onChange={setPermissions} />
+      <StaffLevelsGrid
+        name={fullName.trim() || t('policies.staff.thisPerson')}
+        value={levels}
+        onChange={setLevels}
+        notInPlan={notInPlan}
+      />
     </EditorCard>
   );
 }
 
+/** Loads the person's levels before the editor opens, so nothing is saved over them. */
 function AdminEditor({ admin, onDone }: { admin: AdminAccount; onDone: () => void }) {
+  const levels = useStaffLevels(admin.id);
+  return (
+    <QueryView
+      pending={levels.isPending}
+      error={levels.isError}
+      onRetry={() => void levels.refetch()}
+    >
+      {levels.data ? <AdminEditorForm admin={admin} initial={levels.data} onDone={onDone} /> : null}
+    </QueryView>
+  );
+}
+
+function AdminEditorForm({
+  admin,
+  initial,
+  onDone,
+}: {
+  admin: AdminAccount;
+  initial: StaffLevels;
+  onDone: () => void;
+}) {
   const { t } = useTranslation();
   const toast = useToast();
   const save = useSaveAdmin();
   const error = useSaveError(save.error);
-  const [permissions, setPermissions] = useState<AdminPermission[]>(admin.permissions);
+  const [levels, setLevels] = useState<StaffLevels>(initial);
+  const notInPlan = useStaffPermissionsNotInPlan();
   const { control, handleSubmit } = useForm<StaffDetailsForm>({
     resolver: zodResolver(staffDetailsSchema),
     defaultValues: {
@@ -295,7 +325,7 @@ function AdminEditor({ admin, onDone }: { admin: AdminAccount; onDone: () => voi
         id: admin.id,
         details: values,
         info: { dateOfBirth: values.dateOfBirth, address: values.address },
-        permissions: { current: admin.permissions, next: permissions },
+        levels,
       });
     } catch {
       return;
@@ -327,7 +357,12 @@ function AdminEditor({ admin, onDone }: { admin: AdminAccount; onDone: () => voi
         keyboardType="phone-pad"
       />
       <PersonInfoFields control={control} />
-      <PermissionSwitches value={permissions} onChange={setPermissions} />
+      <StaffLevelsGrid
+        name={admin.fullName}
+        value={levels}
+        onChange={setLevels}
+        notInPlan={notInPlan}
+      />
       <PersonActions person={admin} onDeleted={onDone} />
     </EditorCard>
   );

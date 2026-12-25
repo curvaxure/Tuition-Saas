@@ -1,5 +1,15 @@
 import {
   ArrowUpRight,
+  BadgePercent,
+  Globe,
+  Headset,
+  KeyRound,
+  LineChart,
+  MessageCircleQuestion,
+  MessagesSquare,
+  Power,
+  SlidersHorizontal,
+  UsersRound,
   PhoneCall,
   BarChart3,
   BookOpen,
@@ -9,6 +19,7 @@ import {
   CalendarDays,
   CalendarOff,
   ClipboardCheck,
+  CreditCard,
   FileCheck2,
   FolderOpen,
   GraduationCap,
@@ -21,7 +32,6 @@ import {
   Megaphone,
   Menu as MenuIcon,
   MessageSquareWarning,
-  MessagesSquare,
   Repeat,
   Settings2,
   ShieldCheck,
@@ -36,7 +46,7 @@ import type { FeatureName } from '../../../clients/types';
 import type { IconTileTone } from '@/components/ui';
 import type { RoleSection } from '@/features/auth/roleHome';
 import { isFeatureEnabled } from '@/lib/clientConfig';
-import type { AdminPermission, Role } from '@/services/api';
+import type { AdminPermission, PlatformRole, Role } from '@/services/api';
 
 // ui-context.md "Navigation per role", matched to the SaaS canvas boards:
 // phone bottom bars from S-Home, T-Today, A-Dashboard and SA-People (the
@@ -82,7 +92,22 @@ export type NavLabel =
   | 'promotion'
   | 'chat'
   | 'chatReports'
-  | 'progress';
+  | 'progress'
+  | 'policies'
+  | 'supportAccess'
+  | 'contactSupport'
+  | 'closeCentre'
+  | 'billing'
+  // Platform owner console (SaaS M2).
+  | 'overview'
+  | 'institutes'
+  | 'revenue'
+  | 'plansFeatures'
+  | 'coupons'
+  | 'tickets'
+  | 'supportSignIn'
+  | 'team'
+  | 'website';
 
 export interface NavItem {
   /** Route name inside the section folder (file path without extension). */
@@ -99,6 +124,10 @@ export interface NavItem {
   adminOnly?: boolean;
   /** Shown only when this client has the feature switched on. */
   feature?: FeatureName;
+  /** Console: only these company roles (the owner sees everything). */
+  platformRoles?: PlatformRole[];
+  /** Console: the side nav group it sits under. */
+  group?: 'platform' | 'public';
 }
 
 const item = (
@@ -214,6 +243,16 @@ const STAFF: NavItem[] = [
   item('staff', 'super/transfers', { label: 'transfers', icon: Repeat, superAdminOnly: true }),
   item('staff', 'super/years', { label: 'years', icon: CalendarDays, superAdminOnly: true }),
   item('staff', 'super/boards', { label: 'boards', icon: BookOpen, superAdminOnly: true }),
+  item('staff', 'super/policies', {
+    label: 'policies',
+    icon: SlidersHorizontal,
+    superAdminOnly: true,
+  }),
+  item('staff', 'super/support', { label: 'supportAccess', icon: Headset, superAdminOnly: true }),
+  item('staff', 'support', { label: 'contactSupport', icon: MessageCircleQuestion }),
+  item('staff', 'super/close-centre', { label: 'closeCentre', icon: Power, superAdminOnly: true }),
+  // The Centre head's plan, usage and invoices (SaaS unit M2).
+  item('staff', 'billing', { label: 'billing', icon: CreditCard, superAdminOnly: true }),
 ];
 
 /**
@@ -266,7 +305,10 @@ const SIDE_NAV_GROUPS: Partial<Record<Role, readonly NavSectionSpec[]>> = {
       ],
     },
     { group: 'tools', names: ['exams', 'enquiries', 'teacher-pay', 'promotion', 'reports'] },
-    { group: 'centre', names: ['setup', 'audit-log', 'super/consent-requests', 'chat-reports'] },
+    {
+      group: 'centre',
+      names: ['setup', 'audit-log', 'super/consent-requests', 'chat-reports', 'support'],
+    },
   ],
   super_admin: [
     { names: ['index', 'super/branches', 'super/people', 'reports', 'chat'] },
@@ -280,6 +322,11 @@ const SIDE_NAV_GROUPS: Partial<Record<Role, readonly NavSectionSpec[]>> = {
         'super/consent-requests',
         'chat-reports',
         'problems',
+        'super/policies',
+        'super/support',
+        'billing',
+        'support',
+        'super/close-centre',
       ],
     },
     {
@@ -330,6 +377,53 @@ export function sideNavSections(role: Role, items: readonly NavItem[]): NavSecti
   return sections.filter((section) => section.items.length > 0);
 }
 
+// The platform owner console (canvas W-P-*): one side nav on every width.
+export const PLATFORM: NavItem[] = [
+  item('platform', 'index', { label: 'overview', icon: LayoutDashboard, group: 'platform' }),
+  item('platform', 'institutes', { label: 'institutes', icon: Building2, group: 'platform' }),
+  item('platform', 'revenue', {
+    label: 'revenue',
+    icon: LineChart,
+    group: 'platform',
+    platformRoles: ['billing'],
+  }),
+  item('platform', 'plans', { label: 'plansFeatures', icon: Layers, group: 'platform' }),
+  item('platform', 'coupons', {
+    label: 'coupons',
+    icon: BadgePercent,
+    group: 'platform',
+    platformRoles: ['billing', 'sales'],
+  }),
+  item('platform', 'tickets', {
+    label: 'tickets',
+    icon: MessagesSquare,
+    group: 'platform',
+    platformRoles: ['support'],
+  }),
+  item('platform', 'support', {
+    label: 'supportSignIn',
+    icon: KeyRound,
+    group: 'platform',
+    platformRoles: ['support'],
+  }),
+  item('platform', 'team', {
+    label: 'team',
+    icon: UsersRound,
+    group: 'platform',
+    platformRoles: [],
+  }),
+];
+
+/** Console items a company role may open (owner: all; team: owner only). */
+export function platformItemsFor(role: PlatformRole): NavItem[] {
+  return PLATFORM.filter(
+    (entry) =>
+      role === 'owner' || entry.platformRoles === undefined || entry.platformRoles.includes(role),
+  );
+}
+
+export const PLATFORM_WEBSITE_ICON = Globe;
+
 /** Staff phones get a "More" tab listing the items that are not tabs. */
 export const MORE_ITEM: NavItem = item('staff', 'more', { label: 'more', icon: MenuIcon });
 
@@ -339,6 +433,7 @@ export const PROFILE_ITEMS: Record<RoleSection, NavItem> = {
   teacher: item('teacher', 'profile', { label: 'profile', icon: UserRound }),
   staff: item('staff', 'profile', { label: 'profile', icon: UserRound }),
   parent: item('parent', 'profile', { label: 'profile', icon: UserRound }),
+  platform: item('platform', 'profile', { label: 'profile', icon: UserRound }),
 };
 
 /** Every route a section's navigator knows about (filtered menus come from navItemsFor). */
@@ -347,6 +442,7 @@ export const SECTION_ROUTES: Record<RoleSection, NavItem[]> = {
   teacher: [...TEACHER, PROFILE_ITEMS.teacher],
   staff: [...STAFF, MORE_ITEM, PROFILE_ITEMS.staff],
   parent: [...PARENT, PROFILE_ITEMS.parent],
+  platform: PLATFORM,
 };
 
 /**
