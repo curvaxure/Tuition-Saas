@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import { Heading, RadioGroup, Skeleton, Switch, useToast, type RadioOption } from '@/components/ui';
 import { useSession } from '@/features/auth/SessionProvider';
+import { DeleteAccountCard } from '@/features/policies/DeleteAccountCard';
 import { useNotificationSettings, useSetMuteAnnouncements } from '@/features/notifications/queries';
 import { StandaloneScreen } from '@/features/shell/StandaloneScreen';
 import { toAppError } from '@/lib/errors';
@@ -31,6 +32,7 @@ export function SettingsScreen() {
         />
       </View>
       <NotificationChoices />
+      <DeleteAccountCard />
     </StandaloneScreen>
   );
 }

@@ -115,12 +115,14 @@ async function whileSwapping<T>(work: () => Promise<T>): Promise<T> {
   }
 }
 
-/** A login saved on this device that is not the one shown now: a child or (M3) a parent. */
+/** A login saved on this device, not shown now: a child, (M3) a parent, or (M5) a staff login at another centre. */
 export interface OtherAccount {
   userId: string;
   username: string;
   fullName: string;
   role: vault.SavedRole;
+  /** Staff and teachers: the centre of that login. */
+  centre?: vault.SavedCentre;
 }
 
 export async function listOtherAccounts(): Promise<OtherAccount[]> {
@@ -129,6 +131,7 @@ export async function listOtherAccounts(): Promise<OtherAccount[]> {
     username: account.username,
     fullName: account.fullName,
     role: vault.roleOf(account),
+    ...(account.centre ? { centre: account.centre } : {}),
   }));
 }
 
@@ -147,13 +150,20 @@ async function activeSession(): Promise<Session> {
 }
 
 function toSaved(user: SignedInUser, session: Session): vault.SavedAccount {
+  // Children and parents are saved within one centre; staff logins remember
+  // theirs (Choose centre).
+  const { role } = user.profile;
+  // Platform staff sign in with their email and never share a device login.
+  if (role === 'platform') throw new AppError('unknown');
+  const centre = role === 'student' || role === 'parent' ? null : useCentre.getState().centre;
   return {
     userId: user.userId,
     username: user.profile.username,
     fullName: user.profile.fullName,
     accessToken: session.access_token,
     refreshToken: session.refresh_token,
-    role: user.profile.role === 'parent' ? 'parent' : 'student',
+    ...(centre ? { centre } : {}),
+    role,
   };
 }
 
@@ -174,6 +184,8 @@ async function activate(account: vault.SavedAccount): Promise<SignedInUser> {
   }
   const session = data.session;
   await vault.removeSaved(account.userId);
+  // A staff login from another centre brings its centre back on this device.
+  if (account.centre) useCentre.getState().setCentre(account.centre);
   try {
     return { userId: session.user.id, profile: await getMyProfile(session.user.id) };
   } catch (profileError) {
@@ -304,6 +316,52 @@ export async function addAccount(
       throw toAppError(profileError);
     }
     // An older saved session of the same person is replaced by this one.
+    await vault.removeSaved(userId);
+    return { userId, profile };
+  });
+}
+
+/**
+ * "Add another centre" (SaaS M5): a teacher or staff member who works at
+ * several centres signs in to another centre while the current login stays
+ * saved on this device; the account menu's Switch centre moves between them.
+ */
+export async function addCentreAccount(
+  current: SignedInUser,
+  centre: vault.SavedCentre,
+  username: string,
+  password: string,
+): Promise<SignedInUser> {
+  if (current.profile.role === 'student') throw new AppError('not_allowed');
+  const previous = useCentre.getState().centre;
+  const email = isEmailLogin(username)
+    ? loginEmail(username, '', getClientConfig().appDomain)
+    : loginEmail(username, centre.code, getClientConfig().appDomain);
+  return whileSwapping(async () => {
+    await vault.putSaved(toSaved(current, await activeSession()));
+    useCentre.getState().setCentre(centre);
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      await vault.removeSaved(current.userId);
+      if (previous) useCentre.getState().setCentre(previous);
+      throw toAppError(error);
+    }
+    const userId = data.user.id;
+    if (userId === current.userId) {
+      await vault.removeSaved(userId);
+      if (previous) useCentre.getState().setCentre(previous);
+      return { userId, profile: await getMyProfile(userId) };
+    }
+    let profile: MyProfile;
+    try {
+      profile = await getMyProfile(userId);
+      if (profile.role === 'student') throw new AppError('not_allowed');
+    } catch (profileError) {
+      await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined);
+      if (previous) useCentre.getState().setCentre(previous);
+      await restore(current.userId);
+      throw toAppError(profileError);
+    }
     await vault.removeSaved(userId);
     return { userId, profile };
   });

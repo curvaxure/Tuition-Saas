@@ -6,6 +6,7 @@
 24 files · 90 exports
 26 files · 94 exports
 30 files · 117 exports
+33 files · 117 exports
 
 ## Backend used
 
@@ -32,9 +33,11 @@
 | SQL function | `billing_redeem_coupon` ([supabase/migrations/20261224120300_billing_backend.sql:148](../../supabase/migrations/20261224120300_billing_backend.sql#L148)) | `p_centre uuid, p_coupon uuid, p_plan text` | [supabase/functions/billing-checkout/index.ts](../../supabase/functions/billing-checkout/index.ts) |
 | SQL function | `billing_set_cancel` ([supabase/migrations/20261224120300_billing_backend.sql:75](../../supabase/migrations/20261224120300_billing_backend.sql#L75)) | `p_centre uuid, p_cancel_at timestamptz` | [supabase/functions/billing-checkout/index.ts](../../supabase/functions/billing-checkout/index.ts) |
 | SQL function | `billing_set_subscription` ([supabase/migrations/20261224120300_billing_backend.sql:48](../../supabase/migrations/20261224120300_billing_backend.sql#L48)) | `p_centre uuid, p_subscription text, p_pending_plan text default null, p_pending_cycle text default null` | [supabase/functions/billing-checkout/index.ts](../../supabase/functions/billing-checkout/index.ts) |
-| SQL function | `can_manage_person` ([supabase/migrations/20261214001500_shared_teacher_rights.sql:7](../../supabase/migrations/20261214001500_shared_teacher_rights.sql#L7)) | `p_user uuid, p_action text default 'edit'` | [supabase/functions/change-username/index.ts](../../supabase/functions/change-username/index.ts)<br>[supabase/functions/reset-password/index.ts](../../supabase/functions/reset-password/index.ts) |
+| SQL function | `can_manage_person` ([supabase/migrations/20261224130400_close_centre.sql:207](../../supabase/migrations/20261224130400_close_centre.sql#L207)) | `p_user uuid, p_action text default 'edit'` | [supabase/functions/change-username/index.ts](../../supabase/functions/change-username/index.ts)<br>[supabase/functions/reset-password/index.ts](../../supabase/functions/reset-password/index.ts) |
 | SQL function | `centre_code_available` ([supabase/migrations/20261224000200_centre_signup.sql:30](../../supabase/migrations/20261224000200_centre_signup.sql#L30)) | `p_code text` | [supabase/functions/create-centre/index.ts](../../supabase/functions/create-centre/index.ts) |
+| SQL function | `centre_data_export` ([supabase/migrations/20261224130400_close_centre.sql:43](../../supabase/migrations/20261224130400_close_centre.sql#L43)) | `—` | [supabase/functions/export-centre-data/index.ts](../../supabase/functions/export-centre-data/index.ts) |
 | SQL function | `claim_outbox` ([supabase/migrations/20261211000200_notifications.sql:221](../../supabase/migrations/20261211000200_notifications.sql#L221)) | `p_limit integer default 50` | [supabase/functions/dispatch-notifications/index.ts](../../supabase/functions/dispatch-notifications/index.ts) |
+| SQL function | `close_centre` ([supabase/migrations/20261224130400_close_centre.sql:80](../../supabase/migrations/20261224130400_close_centre.sql#L80)) | `p_code text, p_reason text default null` | [supabase/functions/close-centre/index.ts](../../supabase/functions/close-centre/index.ts) |
 | SQL function | `coupon_quote` ([supabase/migrations/20261224120100_billing.sql:578](../../supabase/migrations/20261224120100_billing.sql#L578)) | `p_code text, p_plan text` | [supabase/functions/billing-checkout/index.ts](../../supabase/functions/billing-checkout/index.ts) |
 | SQL function | `create_account_rows` ([supabase/migrations/20261210000400_accounts.sql:331](../../supabase/migrations/20261210000400_accounts.sql#L331)) | `p_user_id uuid, p_role text, p_username text, p_full_name text, p_branch_ids uuid[], p_details jsonb default '{}'` | [supabase/functions/create-account/index.ts](../../supabase/functions/create-account/index.ts) |
 | SQL function | `create_centre` ([supabase/migrations/20261224000200_centre_signup.sql:81](../../supabase/migrations/20261224000200_centre_signup.sql#L81)) | `p_user_id uuid, p_code text, p_name text, p_kind text, p_owner_name text, p_city text default null, p_phone text default null, p_students text default null` | [supabase/functions/create-centre/index.ts](../../supabase/functions/create-centre/index.ts) |
@@ -42,6 +45,11 @@
 | SQL function | `drop_push_tokens` ([supabase/migrations/20261211000200_notifications.sql:297](../../supabase/migrations/20261211000200_notifications.sql#L297)) | `p_tokens text[]` | [supabase/functions/dispatch-notifications/index.ts](../../supabase/functions/dispatch-notifications/index.ts) |
 | SQL function | `email_of` ([supabase/migrations/20261211000200_notifications.sql:144](../../supabase/migrations/20261211000200_notifications.sql#L144)) | `p_user uuid` | [supabase/functions/record-payment/index.ts](../../supabase/functions/record-payment/index.ts)<br>[supabase/functions/request-reset/index.ts](../../supabase/functions/request-reset/index.ts) |
 | SQL function | `finish_chat_push` ([supabase/migrations/20261224150100_chat.sql:1784](../../supabase/migrations/20261224150100_chat.sql#L1784)) | `p_id uuid, p_ok boolean, p_error text default null` | [supabase/functions/dispatch-notifications/index.ts](../../supabase/functions/dispatch-notifications/index.ts) |
+| SQL function | `delete_my_account` ([supabase/migrations/20261224130400_close_centre.sql:149](../../supabase/migrations/20261224130400_close_centre.sql#L149)) | `p_reason text default null` | [supabase/functions/delete-my-account/index.ts](../../supabase/functions/delete-my-account/index.ts) |
+| SQL function | `drop_push_tokens` ([supabase/migrations/20261211000200_notifications.sql:297](../../supabase/migrations/20261211000200_notifications.sql#L297)) | `p_tokens text[]` | [supabase/functions/dispatch-notifications/index.ts](../../supabase/functions/dispatch-notifications/index.ts) |
+| SQL function | `email_of` ([supabase/migrations/20261211000200_notifications.sql:144](../../supabase/migrations/20261211000200_notifications.sql#L144)) | `p_user uuid` | [supabase/functions/record-payment/index.ts](../../supabase/functions/record-payment/index.ts)<br>[supabase/functions/request-reset/index.ts](../../supabase/functions/request-reset/index.ts) |
+| SQL function | `finish_account_deletion` ([supabase/migrations/20261224130400_close_centre.sql:186](../../supabase/migrations/20261224130400_close_centre.sql#L186)) | `p_user uuid` | [supabase/functions/delete-my-account/index.ts](../../supabase/functions/delete-my-account/index.ts) |
+| SQL function | `finish_centre_close` ([supabase/migrations/20261224130400_close_centre.sql:129](../../supabase/migrations/20261224130400_close_centre.sql#L129)) | `p_centre uuid` | [supabase/functions/close-centre/index.ts](../../supabase/functions/close-centre/index.ts) |
 | SQL function | `finish_outbox` ([supabase/migrations/20261211000200_notifications.sql:272](../../supabase/migrations/20261211000200_notifications.sql#L272)) | `p_id uuid, p_ok boolean, p_error text default null` | [supabase/functions/dispatch-notifications/index.ts](../../supabase/functions/dispatch-notifications/index.ts) |
 | SQL function | `finish_upload` ([supabase/migrations/20261211000100_files.sql:193](../../supabase/migrations/20261211000100_files.sql#L193)) | `p_file uuid, p_user uuid, p_size integer` | [supabase/functions/sign-file-url/index.ts](../../supabase/functions/sign-file-url/index.ts) |
 | SQL function | `my_centre_code` ([supabase/migrations/20261224000200_centre_signup.sql:45](../../supabase/migrations/20261224000200_centre_signup.sql#L45)) | `—` | [supabase/functions/create-account/index.ts](../../supabase/functions/create-account/index.ts)<br>[supabase/functions/import-students/index.ts](../../supabase/functions/import-students/index.ts) |
@@ -112,9 +120,12 @@
 - [supabase/functions/import-students/index.ts](#supabasefunctionsimport-studentsindexts) — no exports
 - [supabase/functions/billing-checkout/index.ts](#supabasefunctionsbilling-checkoutindexts) — no exports
 - [supabase/functions/change-username/index.ts](#supabasefunctionschange-usernameindexts) — no exports
+- [supabase/functions/close-centre/index.ts](#supabasefunctionsclose-centreindexts) — no exports
 - [supabase/functions/create-account/index.ts](#supabasefunctionscreate-accountindexts) — no exports
 - [supabase/functions/create-centre/index.ts](#supabasefunctionscreate-centreindexts) — no exports
+- [supabase/functions/delete-my-account/index.ts](#supabasefunctionsdelete-my-accountindexts) — no exports
 - [supabase/functions/dispatch-notifications/index.ts](#supabasefunctionsdispatch-notificationsindexts) — no exports
+- [supabase/functions/export-centre-data/index.ts](#supabasefunctionsexport-centre-dataindexts) — no exports
 - [supabase/functions/export-report/index.ts](#supabasefunctionsexport-reportindexts) — no exports
 - [supabase/functions/export-student-data/index.ts](#supabasefunctionsexport-student-dataindexts) — no exports
 - [supabase/functions/invoice-pdf/index.ts](#supabasefunctionsinvoice-pdfindexts) — no exports
@@ -188,7 +199,7 @@ Arguments for create_account_rows().
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `input` | `{ role: "admin"; username: string; full_name: string; branch_id: string; permissions: ("enquiries" \| "announcements" \| "fees" \| "teacher_pay" \| "accounts" \| "a…` | yes |  |
+| `input` | `{ role: "admin"; username: string; full_name: string; branch_id: string; permissions: ("enquiries" \| "announcements" \| "teacher_pay" \| "reports" \| "fees" \| "ac…` | yes |  |
 | `userId` | `string` | yes |  |
 
 - **Returns:** `{ p_user_id: string; p_role: "admin" \| "teacher" \| "student"; p_username: string; p_full_name: string; p_branch_ids: string[]; p_details: Record<string, unknow…`
@@ -340,10 +351,14 @@ A temporary password: 12 characters without look-alikes (0/O, 1/l/I), at least o
   - [supabase/functions/export-student-data/index.ts](../../supabase/functions/export-student-data/index.ts) lines [26](../../supabase/functions/export-student-data/index.ts#L26)
   - [supabase/functions/import-students/index.ts](../../supabase/functions/import-students/index.ts) lines [55](../../supabase/functions/import-students/index.ts#L55)
 - **Used in** 14 files, 14 places:
+- **Used in** 17 files, 17 places:
   - [supabase/functions/billing-checkout/index.ts](../../supabase/functions/billing-checkout/index.ts) lines [170](../../supabase/functions/billing-checkout/index.ts#L170)
   - [supabase/functions/change-username/index.ts](../../supabase/functions/change-username/index.ts) lines [14](../../supabase/functions/change-username/index.ts#L14)
+  - [supabase/functions/close-centre/index.ts](../../supabase/functions/close-centre/index.ts) lines [21](../../supabase/functions/close-centre/index.ts#L21)
   - [supabase/functions/create-account/index.ts](../../supabase/functions/create-account/index.ts) lines [50](../../supabase/functions/create-account/index.ts#L50)
   - [supabase/functions/create-centre/index.ts](../../supabase/functions/create-centre/index.ts) lines [34](../../supabase/functions/create-centre/index.ts#L34)
+  - [supabase/functions/delete-my-account/index.ts](../../supabase/functions/delete-my-account/index.ts) lines [19](../../supabase/functions/delete-my-account/index.ts#L19)
+  - [supabase/functions/export-centre-data/index.ts](../../supabase/functions/export-centre-data/index.ts) lines [19](../../supabase/functions/export-centre-data/index.ts#L19)
   - [supabase/functions/export-report/index.ts](../../supabase/functions/export-report/index.ts) lines [46](../../supabase/functions/export-report/index.ts#L46)
   - [supabase/functions/export-student-data/index.ts](../../supabase/functions/export-student-data/index.ts) lines [26](../../supabase/functions/export-student-data/index.ts#L26)
   - [supabase/functions/invoice-pdf/index.ts](../../supabase/functions/invoice-pdf/index.ts) lines [15](../../supabase/functions/invoice-pdf/index.ts#L15)
@@ -531,7 +546,8 @@ Content-Disposition for a download that keeps the original name.
 | `name` | `string` | yes |  |
 
 - **Returns:** `string`
-- **Used in** 4 files, 4 places:
+- **Used in** 5 files, 5 places:
+  - [supabase/functions/export-centre-data/index.ts](../../supabase/functions/export-centre-data/index.ts) lines [37](../../supabase/functions/export-centre-data/index.ts#L37)
   - [supabase/functions/export-report/index.ts](../../supabase/functions/export-report/index.ts) lines [92](../../supabase/functions/export-report/index.ts#L92)
   - [supabase/functions/export-student-data/index.ts](../../supabase/functions/export-student-data/index.ts) lines [46](../../supabase/functions/export-student-data/index.ts#L46)
   - [supabase/functions/import-students/index.ts](../../supabase/functions/import-students/index.ts) lines [79](../../supabase/functions/import-students/index.ts#L79)
@@ -607,11 +623,15 @@ Whether a file's first bytes match its declared type (PDF, image or Office signa
   - [supabase/functions/export-student-data/index.ts](../../supabase/functions/export-student-data/index.ts) lines [25](../../supabase/functions/export-student-data/index.ts#L25), [31](../../supabase/functions/export-student-data/index.ts#L31), [41](../../supabase/functions/export-student-data/index.ts#L41)
   - [supabase/functions/import-students/index.ts](../../supabase/functions/import-students/index.ts) lines [53](../../supabase/functions/import-students/index.ts#L53), [60](../../supabase/functions/import-students/index.ts#L60), [77](../../supabase/functions/import-students/index.ts#L77), [109](../../supabase/functions/import-students/index.ts#L109), [117](../../supabase/functions/import-students/index.ts#L117), [131](../../supabase/functions/import-students/index.ts#L131), [138](../../supabase/functions/import-students/index.ts#L138)
 - **Used in** 16 files, 84 places:
+- **Used in** 19 files, 93 places:
   - [supabase/functions/_shared/clients.ts](../../supabase/functions/_shared/clients.ts) lines [37](../../supabase/functions/_shared/clients.ts#L37), [46](../../supabase/functions/_shared/clients.ts#L46)
   - [supabase/functions/billing-checkout/index.ts](../../supabase/functions/billing-checkout/index.ts) lines [50](../../supabase/functions/billing-checkout/index.ts#L50), [64](../../supabase/functions/billing-checkout/index.ts#L64), [79](../../supabase/functions/billing-checkout/index.ts#L79), [81](../../supabase/functions/billing-checkout/index.ts#L81), [82](../../supabase/functions/billing-checkout/index.ts#L82), [85](../../supabase/functions/billing-checkout/index.ts#L85), [92](../../supabase/functions/billing-checkout/index.ts#L92), [108](../../supabase/functions/billing-checkout/index.ts#L108), [131](../../supabase/functions/billing-checkout/index.ts#L131), [157](../../supabase/functions/billing-checkout/index.ts#L157), [168](../../supabase/functions/billing-checkout/index.ts#L168), [174](../../supabase/functions/billing-checkout/index.ts#L174), [176](../../supabase/functions/billing-checkout/index.ts#L176), [178](../../supabase/functions/billing-checkout/index.ts#L178), [181](../../supabase/functions/billing-checkout/index.ts#L181), [189](../../supabase/functions/billing-checkout/index.ts#L189), [198](../../supabase/functions/billing-checkout/index.ts#L198), [207](../../supabase/functions/billing-checkout/index.ts#L207), [208](../../supabase/functions/billing-checkout/index.ts#L208), [221](../../supabase/functions/billing-checkout/index.ts#L221), [226](../../supabase/functions/billing-checkout/index.ts#L226)
   - [supabase/functions/change-username/index.ts](../../supabase/functions/change-username/index.ts) lines [12](../../supabase/functions/change-username/index.ts#L12), [17](../../supabase/functions/change-username/index.ts#L17), [18](../../supabase/functions/change-username/index.ts#L18), [22](../../supabase/functions/change-username/index.ts#L22), [33](../../supabase/functions/change-username/index.ts#L33), [34](../../supabase/functions/change-username/index.ts#L34), [40](../../supabase/functions/change-username/index.ts#L40), [51](../../supabase/functions/change-username/index.ts#L51)
+  - [supabase/functions/close-centre/index.ts](../../supabase/functions/close-centre/index.ts) lines [20](../../supabase/functions/close-centre/index.ts#L20), [27](../../supabase/functions/close-centre/index.ts#L27), [30](../../supabase/functions/close-centre/index.ts#L30)
   - [supabase/functions/create-account/index.ts](../../supabase/functions/create-account/index.ts) lines [48](../../supabase/functions/create-account/index.ts#L48), [55](../../supabase/functions/create-account/index.ts#L55), [56](../../supabase/functions/create-account/index.ts#L56), [60](../../supabase/functions/create-account/index.ts#L60), [71](../../supabase/functions/create-account/index.ts#L71), [81](../../supabase/functions/create-account/index.ts#L81)
   - [supabase/functions/create-centre/index.ts](../../supabase/functions/create-centre/index.ts) lines [32](../../supabase/functions/create-centre/index.ts#L32), [37](../../supabase/functions/create-centre/index.ts#L37), [38](../../supabase/functions/create-centre/index.ts#L38), [50](../../supabase/functions/create-centre/index.ts#L50)
+  - [supabase/functions/delete-my-account/index.ts](../../supabase/functions/delete-my-account/index.ts) lines [18](../../supabase/functions/delete-my-account/index.ts#L18), [24](../../supabase/functions/delete-my-account/index.ts#L24), [28](../../supabase/functions/delete-my-account/index.ts#L28), [30](../../supabase/functions/delete-my-account/index.ts#L30)
+  - [supabase/functions/export-centre-data/index.ts](../../supabase/functions/export-centre-data/index.ts) lines [22](../../supabase/functions/export-centre-data/index.ts#L22), [32](../../supabase/functions/export-centre-data/index.ts#L32)
   - [supabase/functions/export-report/index.ts](../../supabase/functions/export-report/index.ts) lines [44](../../supabase/functions/export-report/index.ts#L44), [53](../../supabase/functions/export-report/index.ts#L53), [56](../../supabase/functions/export-report/index.ts#L56), [88](../../supabase/functions/export-report/index.ts#L88)
   - [supabase/functions/export-student-data/index.ts](../../supabase/functions/export-student-data/index.ts) lines [25](../../supabase/functions/export-student-data/index.ts#L25), [31](../../supabase/functions/export-student-data/index.ts#L31), [41](../../supabase/functions/export-student-data/index.ts#L41)
   - [supabase/functions/invoice-pdf/index.ts](../../supabase/functions/invoice-pdf/index.ts) lines [14](../../supabase/functions/invoice-pdf/index.ts#L14), [18](../../supabase/functions/invoice-pdf/index.ts#L18), [19](../../supabase/functions/invoice-pdf/index.ts#L19)
@@ -643,16 +663,20 @@ Whether a file's first bytes match its declared type (PDF, image or Office signa
   - [supabase/functions/create-centre/index.ts](../../supabase/functions/create-centre/index.ts) lines [51](../../supabase/functions/create-centre/index.ts#L51)
   - [supabase/functions/create-parent-login/index.ts](../../supabase/functions/create-parent-login/index.ts) lines [74](../../supabase/functions/create-parent-login/index.ts#L74)
 - **Used in** 17 files, 40 places:
+- **Used in** 20 files, 44 places:
   - [supabase/functions/billing-checkout/index.ts](../../supabase/functions/billing-checkout/index.ts) lines [185](../../supabase/functions/billing-checkout/index.ts#L185), [199](../../supabase/functions/billing-checkout/index.ts#L199), [228](../../supabase/functions/billing-checkout/index.ts#L228), [233](../../supabase/functions/billing-checkout/index.ts#L233), [235](../../supabase/functions/billing-checkout/index.ts#L235)
   - [supabase/functions/change-username/index.ts](../../supabase/functions/change-username/index.ts) lines [53](../../supabase/functions/change-username/index.ts#L53)
+  - [supabase/functions/close-centre/index.ts](../../supabase/functions/close-centre/index.ts) lines [33](../../supabase/functions/close-centre/index.ts#L33)
   - [supabase/functions/create-account/index.ts](../../supabase/functions/create-account/index.ts) lines [85](../../supabase/functions/create-account/index.ts#L85)
   - [supabase/functions/create-centre/index.ts](../../supabase/functions/create-centre/index.ts) lines [51](../../supabase/functions/create-centre/index.ts#L51)
+  - [supabase/functions/delete-my-account/index.ts](../../supabase/functions/delete-my-account/index.ts) lines [25](../../supabase/functions/delete-my-account/index.ts#L25), [33](../../supabase/functions/delete-my-account/index.ts#L33)
   - [supabase/functions/dispatch-notifications/index.ts](../../supabase/functions/dispatch-notifications/index.ts) lines [48](../../supabase/functions/dispatch-notifications/index.ts#L48), [65](../../supabase/functions/dispatch-notifications/index.ts#L65), [137](../../supabase/functions/dispatch-notifications/index.ts#L137)
 - **Used in** 13 files, 28 places:
   - [supabase/functions/change-username/index.ts](../../supabase/functions/change-username/index.ts) lines [53](../../supabase/functions/change-username/index.ts#L53)
   - [supabase/functions/create-account/index.ts](../../supabase/functions/create-account/index.ts) lines [85](../../supabase/functions/create-account/index.ts#L85)
   - [supabase/functions/create-centre/index.ts](../../supabase/functions/create-centre/index.ts) lines [51](../../supabase/functions/create-centre/index.ts#L51)
   - [supabase/functions/dispatch-notifications/index.ts](../../supabase/functions/dispatch-notifications/index.ts) lines [61](../../supabase/functions/dispatch-notifications/index.ts#L61), [78](../../supabase/functions/dispatch-notifications/index.ts#L78), [188](../../supabase/functions/dispatch-notifications/index.ts#L188)
+  - [supabase/functions/export-centre-data/index.ts](../../supabase/functions/export-centre-data/index.ts) lines [39](../../supabase/functions/export-centre-data/index.ts#L39)
   - [supabase/functions/export-report/index.ts](../../supabase/functions/export-report/index.ts) lines [94](../../supabase/functions/export-report/index.ts#L94)
   - [supabase/functions/export-student-data/index.ts](../../supabase/functions/export-student-data/index.ts) lines [48](../../supabase/functions/export-student-data/index.ts#L48)
   - [supabase/functions/import-students/index.ts](../../supabase/functions/import-students/index.ts) lines [81](../../supabase/functions/import-students/index.ts#L81), [95](../../supabase/functions/import-students/index.ts#L95), [101](../../supabase/functions/import-students/index.ts#L101), [133](../../supabase/functions/import-students/index.ts#L133), [205](../../supabase/functions/import-students/index.ts#L205)
@@ -691,10 +715,14 @@ Postgres / PostgREST error codes from our SQL functions.
   - [supabase/functions/export-student-data/index.ts](../../supabase/functions/export-student-data/index.ts) lines [31](../../supabase/functions/export-student-data/index.ts#L31)
   - [supabase/functions/import-students/index.ts](../../supabase/functions/import-students/index.ts) lines [117](../../supabase/functions/import-students/index.ts#L117), [131](../../supabase/functions/import-students/index.ts#L131), [171](../../supabase/functions/import-students/index.ts#L171), [198](../../supabase/functions/import-students/index.ts#L198)
 - **Used in** 14 files, 34 places:
+- **Used in** 17 files, 39 places:
   - [supabase/functions/billing-checkout/index.ts](../../supabase/functions/billing-checkout/index.ts) lines [50](../../supabase/functions/billing-checkout/index.ts#L50), [79](../../supabase/functions/billing-checkout/index.ts#L79), [92](../../supabase/functions/billing-checkout/index.ts#L92), [131](../../supabase/functions/billing-checkout/index.ts#L131), [157](../../supabase/functions/billing-checkout/index.ts#L157), [174](../../supabase/functions/billing-checkout/index.ts#L174), [176](../../supabase/functions/billing-checkout/index.ts#L176), [198](../../supabase/functions/billing-checkout/index.ts#L198), [221](../../supabase/functions/billing-checkout/index.ts#L221), [226](../../supabase/functions/billing-checkout/index.ts#L226)
   - [supabase/functions/change-username/index.ts](../../supabase/functions/change-username/index.ts) lines [17](../../supabase/functions/change-username/index.ts#L17), [33](../../supabase/functions/change-username/index.ts#L33), [50](../../supabase/functions/change-username/index.ts#L50)
+  - [supabase/functions/close-centre/index.ts](../../supabase/functions/close-centre/index.ts) lines [27](../../supabase/functions/close-centre/index.ts#L27), [30](../../supabase/functions/close-centre/index.ts#L30)
   - [supabase/functions/create-account/index.ts](../../supabase/functions/create-account/index.ts) lines [55](../../supabase/functions/create-account/index.ts#L55), [80](../../supabase/functions/create-account/index.ts#L80)
   - [supabase/functions/create-centre/index.ts](../../supabase/functions/create-centre/index.ts) lines [37](../../supabase/functions/create-centre/index.ts#L37), [50](../../supabase/functions/create-centre/index.ts#L50)
+  - [supabase/functions/delete-my-account/index.ts](../../supabase/functions/delete-my-account/index.ts) lines [24](../../supabase/functions/delete-my-account/index.ts#L24), [28](../../supabase/functions/delete-my-account/index.ts#L28)
+  - [supabase/functions/export-centre-data/index.ts](../../supabase/functions/export-centre-data/index.ts) lines [22](../../supabase/functions/export-centre-data/index.ts#L22)
   - [supabase/functions/export-report/index.ts](../../supabase/functions/export-report/index.ts) lines [53](../../supabase/functions/export-report/index.ts#L53)
   - [supabase/functions/export-student-data/index.ts](../../supabase/functions/export-student-data/index.ts) lines [31](../../supabase/functions/export-student-data/index.ts#L31)
   - [supabase/functions/invoice-pdf/index.ts](../../supabase/functions/invoice-pdf/index.ts) lines [18](../../supabase/functions/invoice-pdf/index.ts#L18)
@@ -729,10 +757,14 @@ POST only; CORS preflight answered; errors become { error: code }.
   - [supabase/functions/export-student-data/index.ts](../../supabase/functions/export-student-data/index.ts) lines [23](../../supabase/functions/export-student-data/index.ts#L23)
   - [supabase/functions/import-students/index.ts](../../supabase/functions/import-students/index.ts) lines [51](../../supabase/functions/import-students/index.ts#L51)
 - **Used in** 15 files, 15 places:
+- **Used in** 18 files, 18 places:
   - [supabase/functions/billing-checkout/index.ts](../../supabase/functions/billing-checkout/index.ts) lines [166](../../supabase/functions/billing-checkout/index.ts#L166)
   - [supabase/functions/change-username/index.ts](../../supabase/functions/change-username/index.ts) lines [10](../../supabase/functions/change-username/index.ts#L10)
+  - [supabase/functions/close-centre/index.ts](../../supabase/functions/close-centre/index.ts) lines [18](../../supabase/functions/close-centre/index.ts#L18)
   - [supabase/functions/create-account/index.ts](../../supabase/functions/create-account/index.ts) lines [46](../../supabase/functions/create-account/index.ts#L46)
   - [supabase/functions/create-centre/index.ts](../../supabase/functions/create-centre/index.ts) lines [30](../../supabase/functions/create-centre/index.ts#L30)
+  - [supabase/functions/delete-my-account/index.ts](../../supabase/functions/delete-my-account/index.ts) lines [16](../../supabase/functions/delete-my-account/index.ts#L16)
+  - [supabase/functions/export-centre-data/index.ts](../../supabase/functions/export-centre-data/index.ts) lines [18](../../supabase/functions/export-centre-data/index.ts#L18)
   - [supabase/functions/export-report/index.ts](../../supabase/functions/export-report/index.ts) lines [42](../../supabase/functions/export-report/index.ts#L42)
   - [supabase/functions/export-student-data/index.ts](../../supabase/functions/export-student-data/index.ts) lines [23](../../supabase/functions/export-student-data/index.ts#L23)
   - [supabase/functions/invoice-pdf/index.ts](../../supabase/functions/invoice-pdf/index.ts) lines [12](../../supabase/functions/invoice-pdf/index.ts#L12)
@@ -767,10 +799,13 @@ POST only; CORS preflight answered; errors become { error: code }.
   - [supabase/functions/export-student-data/index.ts](../../supabase/functions/export-student-data/index.ts) lines [24](../../supabase/functions/export-student-data/index.ts#L24)
   - [supabase/functions/import-students/index.ts](../../supabase/functions/import-students/index.ts) lines [52](../../supabase/functions/import-students/index.ts#L52)
 - **Used in** 15 files, 15 places:
+- **Used in** 17 files, 17 places:
   - [supabase/functions/billing-checkout/index.ts](../../supabase/functions/billing-checkout/index.ts) lines [167](../../supabase/functions/billing-checkout/index.ts#L167)
   - [supabase/functions/change-username/index.ts](../../supabase/functions/change-username/index.ts) lines [11](../../supabase/functions/change-username/index.ts#L11)
+  - [supabase/functions/close-centre/index.ts](../../supabase/functions/close-centre/index.ts) lines [19](../../supabase/functions/close-centre/index.ts#L19)
   - [supabase/functions/create-account/index.ts](../../supabase/functions/create-account/index.ts) lines [47](../../supabase/functions/create-account/index.ts#L47)
   - [supabase/functions/create-centre/index.ts](../../supabase/functions/create-centre/index.ts) lines [31](../../supabase/functions/create-centre/index.ts#L31)
+  - [supabase/functions/delete-my-account/index.ts](../../supabase/functions/delete-my-account/index.ts) lines [17](../../supabase/functions/delete-my-account/index.ts#L17)
   - [supabase/functions/export-report/index.ts](../../supabase/functions/export-report/index.ts) lines [43](../../supabase/functions/export-report/index.ts#L43)
   - [supabase/functions/export-student-data/index.ts](../../supabase/functions/export-student-data/index.ts) lines [24](../../supabase/functions/export-student-data/index.ts#L24)
   - [supabase/functions/invoice-pdf/index.ts](../../supabase/functions/invoice-pdf/index.ts) lines [13](../../supabase/functions/invoice-pdf/index.ts#L13)
@@ -1053,7 +1088,8 @@ The client's bucket, from the R2_* secrets.
 | `get` | `(name: string) => string \| undefined` | yes |  |
 
 - **Returns:** `Bucket`
-- **Used in** 6 files, 8 places:
+- **Used in** 7 files, 9 places:
+  - [supabase/functions/export-centre-data/index.ts](../../supabase/functions/export-centre-data/index.ts) lines [25](../../supabase/functions/export-centre-data/index.ts#L25)
   - [supabase/functions/export-report/index.ts](../../supabase/functions/export-report/index.ts) lines [81](../../supabase/functions/export-report/index.ts#L81)
   - [supabase/functions/export-student-data/index.ts](../../supabase/functions/export-student-data/index.ts) lines [34](../../supabase/functions/export-student-data/index.ts#L34)
   - [supabase/functions/import-students/index.ts](../../supabase/functions/import-students/index.ts) lines [71](../../supabase/functions/import-students/index.ts#L71)
@@ -1277,7 +1313,7 @@ The day before (period end shown on the invoice).
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `action` | `"status" \| "subscribe" \| "keep" \| "cancel"` | yes |  |
+| `action` | `"status" \| "cancel" \| "subscribe" \| "keep"` | yes |  |
 
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
@@ -1608,19 +1644,19 @@ The A4 report card (595 × 842 points).
 
 #### `ReportName` — type · [line 18](../../supabase/functions/_shared/reportExport.ts#L18)
 
-- **Type:** `"attendance" \| "dues" \| "fee_collection" \| "class_performance" \| "teacher_performance"`
+- **Type:** `"attendance" \| "fee_collection" \| "dues" \| "class_performance" \| "teacher_performance"`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
 #### `PERIOD_REPORTS` — constant · [line 21](../../supabase/functions/_shared/reportExport.ts#L21)
 
 Reports for a period (the others are for an academic year).
 
-- **Type:** `readonly ("attendance" \| "dues" \| "fee_collection" \| "class_performance" \| "teacher_performance")[]`
+- **Type:** `readonly ("attendance" \| "fee_collection" \| "dues" \| "class_performance" \| "teacher_performance")[]`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
 #### `exportReportInput` — constant · [line 29](../../supabase/functions/_shared/reportExport.ts#L29)
 
-- **Type:** `z.ZodObject<{ report: z.ZodEnum<{ attendance: "attendance"; dues: "dues"; fee_collection: "fee_collection"; class_performance: "class_performance"; teacher_per…`
+- **Type:** `z.ZodObject<{ report: z.ZodEnum<{ attendance: "attendance"; fee_collection: "fee_collection"; dues: "dues"; class_performance: "class_performance"; teacher_per…`
 - **Used in** 1 file, 1 place:
   - [supabase/functions/export-report/index.ts](../../supabase/functions/export-report/index.ts) lines [43](../../supabase/functions/export-report/index.ts#L43)
 
@@ -1628,7 +1664,7 @@ Reports for a period (the others are for an academic year).
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `report` | `"attendance" \| "dues" \| "fee_collection" \| "class_performance" \| "teacher_performance"` | yes |  |
+| `report` | `"attendance" \| "fee_collection" \| "dues" \| "class_performance" \| "teacher_performance"` | yes |  |
 | `branch_id` | `string \| null` | yes |  |
 | `format` | `"pdf" \| "xlsx"` | yes |  |
 | `org_name` | `string` | yes |  |
@@ -1652,13 +1688,13 @@ Reports for a period (the others are for an academic year).
 
 #### `REPORT_TITLES` — constant · [line 61](../../supabase/functions/_shared/reportExport.ts#L61)
 
-- **Type:** `Record<"attendance" \| "dues" \| "fee_collection" \| "class_performance" \| "teacher_performance", string>`
+- **Type:** `Record<"attendance" \| "fee_collection" \| "dues" \| "class_performance" \| "teacher_performance", string>`
 - **Used in** 1 file, 1 place:
   - [supabase/functions/export-report/index.ts](../../supabase/functions/export-report/index.ts) lines [69](../../supabase/functions/export-report/index.ts#L69)
 
 #### `REPORT_COLUMNS` — constant · [line 69](../../supabase/functions/_shared/reportExport.ts#L69)
 
-- **Type:** `Record<"attendance" \| "dues" \| "fee_collection" \| "class_performance" \| "teacher_performance", Column[]>`
+- **Type:** `Record<"attendance" \| "fee_collection" \| "dues" \| "class_performance" \| "teacher_performance", Column[]>`
 - **Used in** 1 file, 1 place:
   - [supabase/functions/export-report/index.ts](../../supabase/functions/export-report/index.ts) lines [67](../../supabase/functions/export-report/index.ts#L67)
 
@@ -1668,7 +1704,7 @@ The SQL function and its arguments for a report.
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `input` | `{ report: "attendance" \| "dues" \| "fee_collection" \| "class_performance" \| "teacher_performance"; branch_id: string \| null; format: "pdf" \| "xlsx"; org_name: s…` | yes |  |
+| `input` | `{ report: "attendance" \| "fee_collection" \| "dues" \| "class_performance" \| "teacher_performance"; branch_id: string \| null; format: "pdf" \| "xlsx"; org_name: s…` | yes |  |
 
 - **Returns:** `{ fn: string; args: Record<string, unknown>; }`
 - **Used in** 1 file, 1 place:
@@ -1704,7 +1740,7 @@ Header plus rows, ready for SheetJS (aoa_to_sheet).
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `report` | `"attendance" \| "dues" \| "fee_collection" \| "class_performance" \| "teacher_performance"` | yes |  |
+| `report` | `"attendance" \| "fee_collection" \| "dues" \| "class_performance" \| "teacher_performance"` | yes |  |
 | `rows` | `Row[]` | yes |  |
 
 - **Returns:** `(string \| number \| null)[][]`
@@ -1717,7 +1753,7 @@ A line of totals under the money reports (sums of the rupee columns).
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `report` | `"attendance" \| "dues" \| "fee_collection" \| "class_performance" \| "teacher_performance"` | yes |  |
+| `report` | `"attendance" \| "fee_collection" \| "dues" \| "class_performance" \| "teacher_performance"` | yes |  |
 | `rows` | `Row[]` | yes |  |
 
 - **Returns:** `Row \| null`
@@ -1730,7 +1766,7 @@ A line of totals under the money reports (sums of the rupee columns).
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `report` | `"attendance" \| "dues" \| "fee_collection" \| "class_performance" \| "teacher_performance"` | yes |  |
+| `report` | `"attendance" \| "fee_collection" \| "dues" \| "class_performance" \| "teacher_performance"` | yes |  |
 | `today` | `string` | yes |  |
 | `format` | `"pdf" \| "xlsx"` | yes |  |
 
@@ -1756,7 +1792,7 @@ Cuts text with "..." so it fits `width` points.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `report` | `"attendance" \| "dues" \| "fee_collection" \| "class_performance" \| "teacher_performance"` | yes |  |
+| `report` | `"attendance" \| "fee_collection" \| "dues" \| "class_performance" \| "teacher_performance"` | yes |  |
 | `orgName` | `string` | yes |  |
 | `subtitle` | `string \| undefined` | no |  |
 | `madeOn` | `string` | yes |  |
@@ -2177,9 +2213,28 @@ The sheet in an uploaded file, by its name (.xlsx or .csv).
 
 | Kind | Name | Line |
 |---|---|---|
-| SQL function | `can_manage_person` ([supabase/migrations/20261214001500_shared_teacher_rights.sql:7](../../supabase/migrations/20261214001500_shared_teacher_rights.sql#L7)) | [16](../../supabase/functions/change-username/index.ts#L16) |
+| SQL function | `can_manage_person` ([supabase/migrations/20261224130400_close_centre.sql:207](../../supabase/migrations/20261224130400_close_centre.sql#L207)) | [16](../../supabase/functions/change-username/index.ts#L16) |
 | SQL function | `username_available` ([supabase/migrations/20261214000100_gate_fail_closed.sql:1077](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L1077)) | [32](../../supabase/functions/change-username/index.ts#L32) |
 | SQL function | `rename_person` ([supabase/migrations/20261210000400_accounts.sql:471](../../supabase/migrations/20261210000400_accounts.sql#L471)) | [46](../../supabase/functions/change-username/index.ts#L46) |
+
+### supabase/functions/close-centre/index.ts
+
+[supabase/functions/close-centre/index.ts](../../supabase/functions/close-centre/index.ts) · 36 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| `npm:zod@4` | `z` |
+| [supabase/functions/_shared/clients.ts](../../supabase/functions/_shared/clients.ts) | `clientsFor` |
+| [supabase/functions/_shared/http.ts](../../supabase/functions/_shared/http.ts) | `FunctionError`, `fromDbError`, `handle`, `json`, `readJson` |
+
+**Backend calls**
+
+| Kind | Name | Line |
+|---|---|---|
+| SQL function | `close_centre` ([supabase/migrations/20261224130400_close_centre.sql:80](../../supabase/migrations/20261224130400_close_centre.sql#L80)) | [23](../../supabase/functions/close-centre/index.ts#L23) |
+| SQL function | `finish_centre_close` ([supabase/migrations/20261224130400_close_centre.sql:129](../../supabase/migrations/20261224130400_close_centre.sql#L129)) | [29](../../supabase/functions/close-centre/index.ts#L29) |
 
 ### supabase/functions/create-account/index.ts
 
@@ -2224,6 +2279,9 @@ The sheet in an uploaded file, by its name (.xlsx or .csv).
 ### supabase/functions/create-parent-login/index.ts
 
 [supabase/functions/create-parent-login/index.ts](../../supabase/functions/create-parent-login/index.ts) · 82 lines
+### supabase/functions/delete-my-account/index.ts
+
+[supabase/functions/delete-my-account/index.ts](../../supabase/functions/delete-my-account/index.ts) · 36 lines
 
 **Imports**
 
@@ -2234,6 +2292,9 @@ The sheet in an uploaded file, by its name (.xlsx or .csv).
 | [supabase/functions/_shared/email.ts](../../supabase/functions/_shared/email.ts) | `loginDetailsEmail`, `mailerFromEnv` |
 | [supabase/functions/_shared/http.ts](../../supabase/functions/_shared/http.ts) | `FunctionError`, `fromDbError`, `handle`, `json`, `readJson` |
 | [supabase/functions/_shared/parents.ts](../../supabase/functions/_shared/parents.ts) | `createParentArgs`, `createParentLoginInput`, `CreateParentLoginInput` |
+| `npm:zod@4` | `z` |
+| [supabase/functions/_shared/clients.ts](../../supabase/functions/_shared/clients.ts) | `clientsFor` |
+| [supabase/functions/_shared/http.ts](../../supabase/functions/_shared/http.ts) | `FunctionError`, `fromDbError`, `handle`, `json`, `readJson` |
 
 **Backend calls**
 
@@ -2242,6 +2303,8 @@ The sheet in an uploaded file, by its name (.xlsx or .csv).
 | SQL function | `username_available` ([supabase/migrations/20261214000100_gate_fail_closed.sql:1077](../../supabase/migrations/20261214000100_gate_fail_closed.sql#L1077)) | [45](../../supabase/functions/create-parent-login/index.ts#L45) |
 | SQL function | `my_centre_code` ([supabase/migrations/20261224000200_centre_signup.sql:45](../../supabase/migrations/20261224000200_centre_signup.sql#L45)) | [49](../../supabase/functions/create-parent-login/index.ts#L49) |
 | SQL function | `create_parent_rows` ([supabase/migrations/20261224160100_parent_role.sql:682](../../supabase/migrations/20261224160100_parent_role.sql#L682)) | [67](../../supabase/functions/create-parent-login/index.ts#L67) |
+| SQL function | `delete_my_account` ([supabase/migrations/20261224130400_close_centre.sql:149](../../supabase/migrations/20261224130400_close_centre.sql#L149)) | [21](../../supabase/functions/delete-my-account/index.ts#L21) |
+| SQL function | `finish_account_deletion` ([supabase/migrations/20261224130400_close_centre.sql:186](../../supabase/migrations/20261224130400_close_centre.sql#L186)) | [27](../../supabase/functions/delete-my-account/index.ts#L27) |
 
 ### supabase/functions/dispatch-notifications/index.ts
 
@@ -2268,6 +2331,25 @@ The sheet in an uploaded file, by its name (.xlsx or .csv).
 | SQL function | `claim_chat_push` ([supabase/migrations/20261224150100_chat.sql:1720](../../supabase/migrations/20261224150100_chat.sql#L1720)) | [150](../../supabase/functions/dispatch-notifications/index.ts#L150) |
 | SQL function | `drop_push_tokens` ([supabase/migrations/20261211000200_notifications.sql:297](../../supabase/migrations/20261211000200_notifications.sql#L297)) | [170](../../supabase/functions/dispatch-notifications/index.ts#L170) |
 | SQL function | `finish_chat_push` ([supabase/migrations/20261224150100_chat.sql:1784](../../supabase/migrations/20261224150100_chat.sql#L1784)) | [174](../../supabase/functions/dispatch-notifications/index.ts#L174) |
+
+### supabase/functions/export-centre-data/index.ts
+
+[supabase/functions/export-centre-data/index.ts](../../supabase/functions/export-centre-data/index.ts) · 42 lines
+
+**Imports**
+
+| From | Names |
+|---|---|
+| [supabase/functions/_shared/clients.ts](../../supabase/functions/_shared/clients.ts) | `clientsFor` |
+| [supabase/functions/_shared/files.ts](../../supabase/functions/_shared/files.ts) | `attachmentHeader` |
+| [supabase/functions/_shared/http.ts](../../supabase/functions/_shared/http.ts) | `FunctionError`, `fromDbError`, `handle`, `json` |
+| [supabase/functions/_shared/r2.ts](../../supabase/functions/_shared/r2.ts) | `bucketFromEnv` |
+
+**Backend calls**
+
+| Kind | Name | Line |
+|---|---|---|
+| SQL function | `centre_data_export` ([supabase/migrations/20261224130400_close_centre.sql:43](../../supabase/migrations/20261224130400_close_centre.sql#L43)) | [21](../../supabase/functions/export-centre-data/index.ts#L21) |
 
 ### supabase/functions/export-report/index.ts
 
@@ -2471,7 +2553,7 @@ The sheet in an uploaded file, by its name (.xlsx or .csv).
 
 | Kind | Name | Line |
 |---|---|---|
-| SQL function | `can_manage_person` ([supabase/migrations/20261214001500_shared_teacher_rights.sql:7](../../supabase/migrations/20261214001500_shared_teacher_rights.sql#L7)) | [15](../../supabase/functions/reset-password/index.ts#L15) |
+| SQL function | `can_manage_person` ([supabase/migrations/20261224130400_close_centre.sql:207](../../supabase/migrations/20261224130400_close_centre.sql#L207)) | [15](../../supabase/functions/reset-password/index.ts#L15) |
 | SQL function | `require_password_change` ([supabase/migrations/20261214001500_shared_teacher_rights.sql:42](../../supabase/migrations/20261214001500_shared_teacher_rights.sql#L42)) | [26](../../supabase/functions/reset-password/index.ts#L26) |
 
 ### supabase/functions/reverse-payment/index.ts

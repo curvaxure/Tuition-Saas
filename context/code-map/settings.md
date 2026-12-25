@@ -16,7 +16,7 @@
 
 ### src/features/settings/SettingsScreen.tsx
 
-[src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) · 68 lines
+[src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) · 70 lines
 
 **Imports**
 
@@ -26,6 +26,7 @@
 | `react-native` | `View` |
 | [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Heading`, `RadioGroup`, `Skeleton`, `Switch`, `useToast`, `RadioOption` |
 | [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) | `useSession` |
+| [src/features/policies/DeleteAccountCard.tsx](../../src/features/policies/DeleteAccountCard.tsx) | `DeleteAccountCard` |
 | [src/features/notifications/queries.ts](../../src/features/notifications/queries.ts) | `useNotificationSettings`, `useSetMuteAnnouncements` |
 | [src/features/shell/StandaloneScreen.tsx](../../src/features/shell/StandaloneScreen.tsx) | `StandaloneScreen` |
 | [src/lib/errors.ts](../../src/lib/errors.ts) | `toAppError` |
@@ -34,7 +35,7 @@
 
 **Exports**
 
-#### `SettingsScreen` — component · [line 14](../../src/features/settings/SettingsScreen.tsx#L14)
+#### `SettingsScreen` — component · [line 15](../../src/features/settings/SettingsScreen.tsx#L15)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`

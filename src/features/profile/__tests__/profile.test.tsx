@@ -13,6 +13,8 @@ const mockUpdate = jest.fn().mockResolvedValue(undefined);
 const mockSetInfo = jest.fn().mockResolvedValue(undefined);
 
 jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
+// The Centre head's teaching card has its own test (policies).
+jest.mock('@/features/policies/MyTeachingCard', () => ({ MyTeachingCard: () => null }));
 jest.mock('@/services/profileApi', () => ({
   getMyDetails: () => mockDetails(),
   setMyAvatar: (id: string | null) => mockSetAvatar(id),

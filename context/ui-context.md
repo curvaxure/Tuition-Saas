@@ -309,7 +309,17 @@ Composite components (`src/components/` and feature folders):
   `SubmissionRow`, `GradeForm`, `FileUploader` (pick, shrink images to
   1600 px, progress bar, retry; Unit 09), `FileViewer` (image inline;
   PDF and Office files as a row opened by the system),
-  `ConsentScreen`, `PermissionSwitches`, `ClashWarning`, `PersonHeader`
+  `ConsentScreen`, `ClashWarning`, `PersonHeader`
+- Policies (SaaS M5, `src/features/policies/`): `StaffLevelsGrid`
+  (preset chips, then a None/View/Edit/Full `LevelPicker` per permission;
+  plan-locked rows), `SegmentedChoice` (canvas `.seg`),
+  `CentrePoliciesScreen`, `LectureRequestCard` (teacher asks to cancel or
+  move), `LectureRequestsQueue` (office approve/decline, top of
+  Timetable), `SupportAccessScreen`, `SupportTicketsScreen`,
+  `CloseCentreScreen`, `DeleteAccountCard` (Settings), `MyTeachingCard`
+  (Centre head profile), `ChooseCentreScreen` (`/choose-centre`). The
+  staff account menu adds "Switch centre" and, for a Centre head who
+  teaches, "Switch to Teacher view" / "Switch to Centre head view".
 
 - SaaS website, sign up and wizard (M1, 2026-12-24): `Chip` and
   `ChipGroup` (canvas `fchip`, one or many values). Shared names

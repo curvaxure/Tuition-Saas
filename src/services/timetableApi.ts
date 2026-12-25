@@ -374,17 +374,6 @@ export async function rescheduleLecture(id: string, input: MoveInput): Promise<v
   if (error) fail(error);
 }
 
-/** False only when the SuperAdmin turned off teachers changing their own lectures. */
-export async function teachersCanChangeLectures(): Promise<boolean> {
-  const { data, error } = await supabase
-    .from('app_settings')
-    .select('value')
-    .eq('key', 'teachers_change_lectures')
-    .maybeSingle();
-  if (error) fail(error);
-  return data?.value !== false;
-}
-
 /** The branch of a batch the user can see (rooms for moving a lecture). */
 export async function branchOfBatch(batchId: string): Promise<string> {
   const { data, error } = await supabase

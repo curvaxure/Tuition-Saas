@@ -71,7 +71,11 @@
     "tickets": "Support tickets",
     "supportSignIn": "Sign in as institute",
     "team": "Your team",
-    "website": "Website"
+    "website": "Website",
+    "policies": "Centre policies",
+    "supportAccess": "Support access",
+    "contactSupport": "Contact support",
+    "closeCentre": "Close centre"
   },
   "shell": {
     "back": "Back",
@@ -428,7 +432,12 @@
     "lastOwner": "Keep at least one platform owner.",
     "notOnTrial": "Only an institute on the free trial can have it extended.",
     "confirmText": "Type the web address exactly to confirm.",
-    "reasonRequired": "A reason is needed."
+    "reasonRequired": "A reason is needed.",
+    "ownPermissions": "Nobody can change their own permissions. Ask another Centre head.",
+    "feesAdjustNeeded": "Refunds, cancelled payments and waived fines need the refunds permission.",
+    "lectureRequestsOff": "Your centre does not take lecture change requests.",
+    "centreCode": "Type the centre code exactly as shown.",
+    "lastCentreHead": "You are the only Centre head. Close the centre instead."
   },
   "files": {
     "uploading": "Uploading {{name}}",
@@ -704,35 +713,7 @@
       "new": "New admin",
       "edit": "Edit {{name}}",
       "empty": "No admins yet. Add one for each branch.",
-      "switchCount_one": "{{count}} switch on",
-      "switchCount_other": "{{count}} switches on",
       "searchHint": "Name, username or phone"
-    },
-    "permissions": {
-      "title": "Permissions",
-      "presets": "Start from a preset",
-      "fees": "Fees",
-      "teacher_pay": "Teacher pay",
-      "accounts": "Accounts",
-      "academics": "Academics",
-      "enquiries": "Enquiries",
-      "reports": "Reports",
-      "announcements": "Announcements"
-    },
-    "permissionHints": {
-      "fees": "Batch fees, payments, dues and receipts.",
-      "teacher_pay": "Teachers' pay rates and payouts.",
-      "accounts": "Add students and teachers, reset passwords, deactivate and delete.",
-      "academics": "Classes, subjects, batches, holidays, rooms and the timetable.",
-      "enquiries": "Enquiries from new families.",
-      "reports": "Branch reports and exports.",
-      "announcements": "Publish announcements and approve teachers' posts."
-    },
-    "presets": {
-      "branchManager": "Branch manager",
-      "frontDesk": "Front desk",
-      "academicCoordinator": "Academic coordinator",
-      "custom": "Custom"
     },
     "actions": {
       "title": "Account",
@@ -4285,5 +4266,265 @@
       "emailInvalid": "Enter a work email, like anil@yourcompany.in"
     },
     "csvCopied": "Copied as CSV. Paste it into a spreadsheet."
+  },
+  "policies": {
+    "levels": {
+      "0": "None",
+      "1": "View",
+      "2": "Edit",
+      "3": "Full"
+    },
+    "staff": {
+      "preset": "Preset",
+      "whatCanDo": "What {{name}} can do",
+      "thisPerson": "this person",
+      "fullMeans": "Full also allows deleting and archiving. Nobody can change their own permissions.",
+      "notInPlan": "Not in your plan. Move to a bigger plan to use this."
+    },
+    "presets": {
+      "frontDesk": "Front desk",
+      "accountant": "Accountant",
+      "academicCoordinator": "Academic coordinator",
+      "branchManager": "Branch manager",
+      "custom": "Custom"
+    },
+    "presetHints": {
+      "frontDesk": "Admissions, attendance, leave and fee collection. Sees refunds but can't make them.",
+      "accountant": "Fees, refunds and teacher pay, with fee reports.",
+      "academicCoordinator": "Timetable, content, exams and branch setup, with academic reports.",
+      "branchManager": "Everything in their branch.",
+      "custom": "Changed by hand from a preset."
+    },
+    "permissions": {
+      "enquiries": "Enquiries and admissions",
+      "students": "Students and parents",
+      "teachers": "Teachers",
+      "attendance": "Attendance",
+      "timetable": "Timetable and substitutes",
+      "content": "Syllabus, content and exams",
+      "leave": "Leave approval",
+      "announcements": "Announcements",
+      "fees_record": "Fee payments",
+      "fees_adjust": "Refunds and discounts",
+      "teacher_pay": "Teacher pay",
+      "reports": "Reports and exports",
+      "setup": "Branch setup"
+    },
+    "permissionHints": {
+      "enquiries": "Leads, follow-ups and new admissions",
+      "students": "Add, edit and deactivate students",
+      "teachers": "Add and edit teachers, assign batches",
+      "attendance": "Mark attendance and teacher login times",
+      "timetable": "Lectures, changes and substitute teachers",
+      "content": "Notes, recordings, exams, results and report cards",
+      "leave": "Approve student and teacher leave",
+      "announcements": "Post and approve teacher posts",
+      "fees_record": "Record payments and send reminders",
+      "fees_adjust": "Refund, cancel payments, waive fines, fee plans",
+      "teacher_pay": "Pay months, bonuses and payouts",
+      "reports": "Reports for their branches",
+      "setup": "Batches, rooms and holidays"
+    },
+    "centre": {
+      "title": "Centre policies",
+      "sub": "For the whole centre",
+      "intro": "These rules apply to every branch. Office staff permissions are set for each person under Admins.",
+      "groups": {
+        "attendance": "Attendance",
+        "lessons": "Lectures and announcements",
+        "messages": "Messages",
+        "learning": "Doubts, content and fees"
+      },
+      "saved": "Saved.",
+      "answers": {
+        "off": "Off",
+        "on": "On",
+        "approval": "Needs approval",
+        "allowed": "Allowed"
+      },
+      "items": {
+        "attendance_marking": {
+          "title": "Who marks and edits attendance",
+          "office": "Office staff only",
+          "teacher_window": "Teachers, for their own lectures, for a set time",
+          "teacher_any": "Teachers, for their own lectures, any time"
+        },
+        "attendance_window_hours": {
+          "title": "Teachers can mark until",
+          "value_one": "{{count}} hour after the lecture",
+          "value_other": "{{count}} hours after the lecture"
+        },
+        "student_self_absence": {
+          "title": "Students mark themselves absent in advance",
+          "off": "Off",
+          "approval": "On, as a leave request the office approves"
+        },
+        "teacher_lecture_changes": {
+          "title": "Teachers cancel or move their own lecture"
+        },
+        "teacher_announcements": {
+          "title": "Teachers send announcements to their batches"
+        },
+        "teacher_chat_groups": {
+          "title": "Teachers create chat groups"
+        },
+        "student_chat_groups": {
+          "title": "Students create chat groups",
+          "fixed": "Always off, to keep students safe"
+        },
+        "students_message_students": {
+          "title": "Students message other students"
+        },
+        "parents_message_parents": {
+          "title": "Parents message other parents"
+        },
+        "parents_message_teachers": {
+          "title": "Parents message their child's teachers"
+        },
+        "doubts_without_names": {
+          "title": "Classmates see each other's doubts without names"
+        },
+        "teacher_content_library": {
+          "title": "Teachers see other teachers' notes and recordings",
+          "own_subjects": "Only their own batches",
+          "all": "Everything in their branches"
+        },
+        "student_fee_alerts": {
+          "title": "Fee alerts shown to students"
+        }
+      },
+      "fixedTitle": "Always on for every centre",
+      "fixed": "A parent sees only their own children. Payments are reversed with a reason, never deleted. Changes to permissions, fees, marks and attendance always go in the audit log.",
+      "chatNotInPlan": "Chat is not in your plan."
+    },
+    "requests": {
+      "title": "Lecture change requests",
+      "none": "No requests waiting.",
+      "cancel": "{{teacher}} asks to cancel {{subject}} · {{batch}} on {{when}}",
+      "move": "{{teacher}} asks to move {{subject}} · {{batch}} on {{when}} to {{to}}",
+      "reason": "Reason: {{reason}}",
+      "approve": "Approve",
+      "decline": "Decline",
+      "declineReason": "Why are you declining?",
+      "approved": "Approved. The lecture is changed.",
+      "declined": "Declined. The teacher has been told.",
+      "ask": "Request change",
+      "askTitle": "Ask the office to change this lecture",
+      "askCancel": "Cancel the lecture",
+      "askMove": "Move it to another time",
+      "askReason": "Reason",
+      "newDate": "New date",
+      "newStart": "Starts",
+      "newEnd": "Ends",
+      "send": "Send request",
+      "sent": "Request sent to the office.",
+      "withdraw": "Withdraw request",
+      "withdrawn": "Request withdrawn.",
+      "status": {
+        "pending": "Waiting for the office",
+        "approved": "Approved",
+        "declined": "Declined",
+        "withdrawn": "Withdrawn"
+      },
+      "mine": "My change requests"
+    },
+    "support": {
+      "title": "Support access",
+      "sub": "Let our support team see your centre",
+      "offTitle": "Support can't see your centre",
+      "offBody": "When you contact support about a problem, you can let them in for a few hours. Every visit is logged here.",
+      "letIn": "Let support in",
+      "hours": "For how long?",
+      "hoursOption_one": "{{count}} hour",
+      "hoursOption_other": "{{count}} hours",
+      "note": "Note for support (optional)",
+      "grant": "Let support in",
+      "onTitle": "Support can open your centre until {{time}}",
+      "onBody": "They see what you see, and can't change payments, passwords or your plan.",
+      "end": "End access now",
+      "ended": "Support access ended.",
+      "granted": "Support can open your centre until {{time}}.",
+      "visits": "Visit log",
+      "noVisits": "No visits yet.",
+      "visitTime": "{{from}} to {{to}}",
+      "contact": "Contact support",
+      "contactHint": "Ask a question or report a problem to our team."
+    },
+    "tickets": {
+      "title": "Contact support",
+      "new": "New message",
+      "subject": "Subject",
+      "body": "Message",
+      "send": "Send",
+      "sent": "Sent. Our team replies here and by email.",
+      "none": "No messages yet. Write to us if something isn't working.",
+      "status": {
+        "open": "Waiting for support",
+        "waiting": "Waiting for your reply",
+        "solved": "Solved"
+      },
+      "reply": "Reply",
+      "replyPlaceholder": "Write a reply",
+      "support": "Support team",
+      "subjectRequired": "Write a subject of at least 3 letters.",
+      "bodyRequired": "Write your message."
+    },
+    "close": {
+      "title": "Close centre",
+      "sub": "Download your data, then close",
+      "step1": "Download all your data",
+      "step1Body": "One file with every student, teacher, fee, mark and attendance record. Notes and receipts are listed by name.",
+      "download": "Download data",
+      "step2": "Close the centre",
+      "step2Body": "Everyone in your centre is signed out and can't sign in again. Your data is deleted 30 days later. Until then our team can reopen the centre if you ask.",
+      "code": "Type {{code}} to confirm",
+      "reason": "Why are you leaving? (optional)",
+      "closeButton": "Close centre",
+      "confirmTitle": "Close the centre?",
+      "confirmBody": "Everyone is signed out now. After 30 days your data can't be brought back.",
+      "closed": "The centre is closed."
+    },
+    "deleteAccount": {
+      "row": "Delete my account",
+      "title": "Delete your account?",
+      "bodyStudent": "Your centre's office gets a request to delete your account. Fee and marks records stay with the centre.",
+      "bodyStaff": "Your account closes now and you are signed out. After 30 days your name and contact details are removed. Records you made stay with the centre.",
+      "bodyHead": "Your account closes now and you are signed out. Another Centre head keeps running the centre.",
+      "reason": "Reason (optional)",
+      "confirm": "Delete account",
+      "requested": "Request sent to your centre."
+    },
+    "centres": {
+      "title": "Choose centre",
+      "yours": "Your centres",
+      "help": "Teach or work at more than one centre? Keep a login for each here and switch between them.",
+      "signedInAs": "Signed in as {{name}}",
+      "current": "{{name}}, the centre you are in now",
+      "switchHint": "Opens the app for this centre",
+      "nowAt": "Now at {{name}}",
+      "add": "Add another centre",
+      "addHelp": "Type the code or web address of the other centre. You stay signed in here too.",
+      "signInAt": "Sign in to {{name}} with the username and password that centre gave you.",
+      "username": "Username",
+      "password": "Password",
+      "signIn": "Sign in",
+      "otherCentre": "Use another centre",
+      "fillBoth": "Type your username and password"
+    },
+    "view": {
+      "switchCentre": "Switch centre",
+      "toTeacher": "Switch to Teacher view",
+      "toHead": "Switch to Centre head view"
+    },
+    "teaching": {
+      "title": "I teach too",
+      "help": "Tick the subjects you teach. You can then be given batches and lectures like any teacher.",
+      "noSubjects": "Add subjects in Setup first.",
+      "none": "You are not teaching any subject.",
+      "viewHint": "Open the Teacher view from your account menu to see your lectures and mark attendance.",
+      "save": "Save subjects",
+      "saved": "Your teaching subjects are saved",
+      "stopped": "You no longer teach any subject"
+    }
   }
 }

@@ -139,7 +139,12 @@ Then in parallel (one agent each, own branch, merged into feat/saas-build):
   `feat/saas-parent`, waiting for merge (spec `M3-parent.md`).
 - M4 Chat.
 - M5 Centre policies (12), office staff presets grid, support access
-  grant, close centre / export / delete account.
+  grant, close centre / export / delete account. BUILT on
+  `feat/saas-policies` (2026-12-25): migrations 2026122413xxxx, pgTAP
+  65-68, Centre policies, Office staff levels, Support access and
+  Contact support (on M2's data layer), Close centre, Delete my account,
+  Choose centre and the Centre head's Teacher view. Spec
+  `M5-policies-permissions.md`.
 - M6 Pixel match of student, teacher, staff screens to the canvas.
 - Missing pages list (from review): parent pages, policies screen, staff
   presets, support access, platform team, choose centre / solo tutor

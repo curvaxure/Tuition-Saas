@@ -40,7 +40,7 @@
 
 #### `reportKeys` — constant · [line 8](../../src/features/reports/queries.ts#L8)
 
-- **Type:** `{ all: readonly ["reports"]; one: (report: ReportName, params: ReportParams) => readonly ["reports", "attendance" \| "dues" \| "fee_collection" \| "class_performa…`
+- **Type:** `{ all: readonly ["reports"]; one: (report: ReportName, params: ReportParams) => readonly ["reports", "attendance" \| "fee_collection" \| "dues" \| "class_performa…`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
 #### `ReportRights` — interface · [line 21](../../src/features/reports/queries.ts#L21)
@@ -168,7 +168,7 @@ Staff → Reports: fee collection, dues, attendance and class performance.
 
 #### `COLUMNS` — constant · [line 60](../../src/features/reports/reportTable.ts#L60)
 
-- **Type:** `Record<"attendance" \| "dues" \| "fee_collection" \| "class_performance" \| "teacher_performance", ReportColumn[]>`
+- **Type:** `Record<"attendance" \| "fee_collection" \| "dues" \| "class_performance" \| "teacher_performance", ReportColumn[]>`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
 #### `visibleColumns` — function · [line 128](../../src/features/reports/reportTable.ts#L128)
@@ -177,7 +177,7 @@ The columns to show: the branch column only across all branches.
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `report` | `"attendance" \| "dues" \| "fee_collection" \| "class_performance" \| "teacher_performance"` | yes |  |
+| `report` | `"attendance" \| "fee_collection" \| "dues" \| "class_performance" \| "teacher_performance"` | yes |  |
 | `allBranches` | `boolean` | yes |  |
 
 - **Returns:** `ReportColumn[]`

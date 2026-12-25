@@ -32,10 +32,12 @@
 | SQL function | `my_centre_state` ([supabase/migrations/20261224120100_billing.sql:158](../../supabase/migrations/20261224120100_billing.sql#L158)) | `—` | [src/services/billingApi.ts](../../src/services/billingApi.ts) |
 | SQL function | `my_gate` ([supabase/migrations/20261224120100_billing.sql:193](../../supabase/migrations/20261224120100_billing.sql#L193)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `my_plan` ([supabase/migrations/20261224120100_billing.sql:273](../../supabase/migrations/20261224120100_billing.sql#L273)) | `—` | [src/services/billingApi.ts](../../src/services/billingApi.ts) |
+| SQL function | `my_teaching` ([supabase/migrations/20261224130500_centre_head_teaching.sql:79](../../supabase/migrations/20261224130500_centre_head_teaching.sql#L79)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `platform_me` ([supabase/migrations/20261224120200_platform_console.sql:118](../../supabase/migrations/20261224120200_platform_console.sql#L118)) | `—` | [src/services/api.ts](../../src/services/api.ts) |
 | SQL function | `public_plans` ([supabase/migrations/20261224120100_billing.sql:665](../../supabase/migrations/20261224120100_billing.sql#L665)) | `—` | [src/services/billingApi.ts](../../src/services/billingApi.ts) |
 | SQL function | `raise_ticket` ([supabase/migrations/20261224120100_billing.sql:937](../../supabase/migrations/20261224120100_billing.sql#L937)) | `p_subject text, p_body text` | [src/services/billingApi.ts](../../src/services/billingApi.ts) |
 | SQL function | `save_billing_details` ([supabase/migrations/20261224120100_billing.sql:682](../../supabase/migrations/20261224120100_billing.sql#L682)) | `p_name text, p_address text, p_state text, p_gstin text` | [src/services/billingApi.ts](../../src/services/billingApi.ts) |
+| SQL function | `staff_levels` ([supabase/migrations/20261224130100_staff_levels.sql:237](../../supabase/migrations/20261224130100_staff_levels.sql#L237)) | `p_user uuid default null` | [src/services/api.ts](../../src/services/api.ts) |
 | table | `academic_years` |  | [src/services/api.ts](../../src/services/api.ts) |
 | table | `admin_permissions` |  | [src/services/api.ts](../../src/services/api.ts) |
 | table | `branches` |  | [src/services/api.ts](../../src/services/api.ts) |
@@ -699,7 +701,7 @@ Whole number or empty (null); undefined when the text is not a number.
 #### `useTickets` — hook · [line 31](../../src/features/platform/queries.ts#L31)
 
 - **Parameters:** none
-- **Returns:** `UseQueryResult<{ id: string; subject: string; centre_id: string; centre_name: string; status: "waiting" \| "open" \| "solved"; priority: "normal" \| "high"; waiti…`
+- **Returns:** `UseQueryResult<{ id: string; subject: string; centre_id: string; centre_name: string; status: "open" \| "waiting" \| "solved"; priority: "normal" \| "high"; waiti…`
 - **Used in** 1 file, 1 place:
   - [src/features/platform/TicketsScreen.tsx](../../src/features/platform/TicketsScreen.tsx) lines [32](../../src/features/platform/TicketsScreen.tsx#L32)
 
@@ -709,7 +711,7 @@ Whole number or empty (null); undefined when the text is not a number.
 |---|---|---|---|
 | `id` | `string \| null` | yes |  |
 
-- **Returns:** `UseQueryResult<{ id: string; subject: string; status: "waiting" \| "open" \| "solved"; priority: "normal" \| "high"; centre_id: string; centre_name: string; creat…`
+- **Returns:** `UseQueryResult<{ id: string; subject: string; status: "open" \| "waiting" \| "solved"; priority: "normal" \| "high"; centre_id: string; centre_name: string; creat…`
 - **Used in** 1 file, 1 place:
   - [src/features/platform/TicketsScreen.tsx](../../src/features/platform/TicketsScreen.tsx) lines [125](../../src/features/platform/TicketsScreen.tsx#L125)
 

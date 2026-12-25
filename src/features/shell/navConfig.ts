@@ -2,9 +2,13 @@ import {
   ArrowUpRight,
   BadgePercent,
   Globe,
+  Headset,
   KeyRound,
   LineChart,
+  MessageCircleQuestion,
   MessagesSquare,
+  Power,
+  SlidersHorizontal,
   UsersRound,
   PhoneCall,
   BarChart3,
@@ -85,6 +89,10 @@ export type NavLabel =
   | 'chat'
   | 'chatReports'
   | 'progress'
+  | 'policies'
+  | 'supportAccess'
+  | 'contactSupport'
+  | 'closeCentre'
   | 'billing'
   // Platform owner console (SaaS M2).
   | 'overview'
@@ -230,6 +238,14 @@ const STAFF: NavItem[] = [
   // Chats people reported: the Centre head and the branch's office staff.
   item('staff', 'chat-reports', { label: 'chatReports', icon: MessageSquareWarning }),
   item('staff', 'problems', { label: 'problems', icon: LifeBuoy, superAdminOnly: true }),
+  item('staff', 'super/policies', {
+    label: 'policies',
+    icon: SlidersHorizontal,
+    superAdminOnly: true,
+  }),
+  item('staff', 'super/support', { label: 'supportAccess', icon: Headset, superAdminOnly: true }),
+  item('staff', 'support', { label: 'contactSupport', icon: MessageCircleQuestion }),
+  item('staff', 'super/close-centre', { label: 'closeCentre', icon: Power, superAdminOnly: true }),
   // The Centre head's plan, usage and invoices (SaaS unit M2).
   item('staff', 'billing', { label: 'billing', icon: CreditCard, superAdminOnly: true }),
 ];

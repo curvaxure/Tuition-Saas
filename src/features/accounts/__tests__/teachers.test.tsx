@@ -99,6 +99,7 @@ const teacher: TeacherAccount = {
   ratePaise: 60000,
   branchIds: ['b1'],
   subjects: [{ id: 's1', branchId: 'b1' }],
+  isCentreHead: false,
 };
 
 function renderScreen() {

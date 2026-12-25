@@ -4,6 +4,7 @@ import { AppError, toAppError } from '@/lib/errors';
 import { queryClient } from '@/lib/queryClient';
 import { useParentChild } from '@/stores/parentChild';
 import { useScope } from '@/stores/scope';
+import type { CentreSummary } from '@/stores/centre';
 import * as authService from '@/services/authService';
 import * as pushService from '@/services/pushService';
 
@@ -30,6 +31,11 @@ interface SessionContextValue {
     expect?: 'student' | 'parent',
   ) => Promise<authService.SignedInUser>;
   switchAccount: (userId: string, pin?: string) => Promise<authService.SignedInUser>;
+  addCentreAccount: (
+    centre: CentreSummary,
+    username: string,
+    password: string,
+  ) => Promise<authService.SignedInUser>;
   /** Reloads the profile and gate, e.g. after a password change or consent. */
   refresh: () => Promise<void>;
   /** Signs a saved (not shown) login out of this device, e.g. a parent who forgot their PIN. */
@@ -124,6 +130,21 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [current, show, resync],
   );
 
+  const addCentreAccount = useCallback(
+    async (centre: CentreSummary, username: string, password: string) => {
+      if (!current) throw new AppError('session_expired');
+      try {
+        const user = await authService.addCentreAccount(current, centre, username, password);
+        await show(user);
+        return user;
+      } catch (error) {
+        if (toAppError(error).code !== 'invalid_credentials') await resync();
+        throw error;
+      }
+    },
+    [current, show, resync],
+  );
+
   const switchAccount = useCallback(
     async (userId: string, pin?: string) => {
       if (!current) throw new AppError('session_expired');
@@ -166,6 +187,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       signOut,
       addAccount,
       switchAccount,
+      addCentreAccount,
       refresh,
       forgetAccount,
       retry,
@@ -177,6 +199,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       signOut,
       addAccount,
       switchAccount,
+      addCentreAccount,
       refresh,
       forgetAccount,
       retry,

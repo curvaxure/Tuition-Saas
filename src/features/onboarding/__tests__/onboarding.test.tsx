@@ -53,9 +53,12 @@ jest.mock('@/features/setup/queries', () => ({
   useBranchDetails: () => mockBranches(),
 }));
 jest.mock('@/services/accountsApi', () => ({
-  PERMISSION_PRESETS: { branchManager: ['fees', 'accounts'] },
   createAccount: (v: unknown) => mockCreateAccount(v),
   usernameAvailable: () => Promise.resolve(true),
+  setPersonInfo: () => Promise.resolve(),
+}));
+jest.mock('@/services/policiesApi', () => ({
+  setStaffLevels: () => Promise.resolve(),
 }));
 
 const SETUP: CentreSetup = {
