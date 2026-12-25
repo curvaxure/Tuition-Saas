@@ -144,7 +144,7 @@ describe('StaffTeacherLeave', () => {
   it('is read-only without the Academics switch', async () => {
     await wrap(<StaffTeacherLeave branchId="br1" canDecide={false} initialId="l1" />);
     expect(
-      await screen.findByText('Only Admins with the Academics switch can approve or reject.'),
+      await screen.findByText('Only office staff with the Academics switch can approve or reject.'),
     ).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Approve' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Pick substitute' })).toBeNull();

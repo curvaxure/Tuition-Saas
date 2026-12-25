@@ -1,18 +1,21 @@
 import { ArrowRight, Repeat } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
-import { PageBody, QueryView, SectionHeader } from '@/components/editor';
+import { QueryView } from '@/components/editor';
 import { useSaveError } from '@/components/formFields';
 import {
+  Avatar,
   Button,
   Card,
   DateField,
   EmptyState,
   Icon,
   ListItem,
+  Heading,
   Select,
+  StatusLabel,
   Text,
   TextField,
   useToast,
@@ -22,52 +25,75 @@ import { useBatches } from '@/features/setup/queries';
 import { useBranches } from '@/features/shell/queries';
 import { formatDate, todayIst } from '@/lib/dates';
 import { formatRupees } from '@/lib/money';
+import { useBreakpoint } from '@/lib/useBreakpoint';
 import type { StudentAccount } from '@/services/accountsApi';
 import type { Transfer } from '@/services/transfersApi';
 
 import { useTransferPreview, useTransfers, useTransferStudent } from './queries';
 
 /**
- * SuperAdmin: move a student to a batch in another branch, and the list of
- * past transfers. The unpaid fee of the year moves with the student.
+ * Centre head Transfers (canvas SA-Transfers, W-SA-Transfers): the "Move a
+ * student" card (pick the branch and the student, then where to), and the
+ * recent transfers. Wide: the card beside the Recent list. The unpaid fee
+ * of the year moves with the student.
  */
 export function TransfersScreen() {
   const { t } = useTranslation();
+  const wide = useBreakpoint() !== 'phone';
   const transfers = useTransfers();
-  const [open, setOpen] = useState(false);
+  // A new key resets the card after a transfer.
+  const [round, setRound] = useState(0);
+  const rows = transfers.data ?? [];
 
+  const recent = (
+    <QueryView
+      pending={transfers.isPending}
+      error={transfers.isError}
+      onRetry={() => void transfers.refetch()}
+    >
+      {rows.length === 0 ? (
+        <EmptyState icon={Repeat} message={t('transfers.none')} />
+      ) : (
+        <Card padded={false}>
+          {wide ? (
+            <View className="px-4 pb-2 pt-4">
+              <Heading variant="heading">{t('transfers.recent')}</Heading>
+            </View>
+          ) : null}
+          {rows.map((row, index) => (
+            <TransferItem key={row.id} row={row} divider={wide || index > 0} />
+          ))}
+        </Card>
+      )}
+    </QueryView>
+  );
+  const form = <TransferForm key={round} onDone={() => setRound((n) => n + 1)} />;
+
+  if (wide) {
+    return (
+      <ScrollView contentContainerClassName="w-full max-w-content self-center gap-4.5 px-8 pb-10 pt-2">
+        <View className="flex-row items-start gap-4.5">
+          <View className="min-w-0 flex-1">{form}</View>
+          <View className="w-aside">{recent}</View>
+        </View>
+      </ScrollView>
+    );
+  }
   return (
-    <PageBody>
-      <SectionHeader
-        title={t('transfers.title')}
-        pageTitle
-        actionLabel={open ? undefined : t('transfers.new')}
-        onAction={open ? undefined : () => setOpen(true)}
-      />
-      {open ? <TransferForm onDone={() => setOpen(false)} /> : null}
-      <QueryView
-        pending={transfers.isPending}
-        error={transfers.isError}
-        onRetry={() => void transfers.refetch()}
-      >
-        {(transfers.data ?? []).length === 0 ? (
-          <EmptyState icon={Repeat} message={t('transfers.none')} />
-        ) : (
-          <Card padded={false} className="gap-0">
-            {(transfers.data ?? []).map((row) => (
-              <TransferItem key={row.id} row={row} />
-            ))}
-          </Card>
-        )}
-      </QueryView>
-    </PageBody>
+    <ScrollView contentContainerClassName="w-full gap-3 px-4 pb-7 pt-2">
+      {form}
+      <Text variant="eyebrow" tone="muted" className="mx-0.5 mt-2.5">
+        {t('transfers.recent')}
+      </Text>
+      {recent}
+    </ScrollView>
   );
 }
 
-function TransferItem({ row }: { row: Transfer }) {
+function TransferItem({ row, divider }: { row: Transfer; divider: boolean }) {
   const { t } = useTranslation();
   const parts = [
-    `${row.fromBranch} (${row.fromBatch}) → ${row.toBranch} (${row.toBatch})`,
+    `${row.fromBranch} → ${row.toBranch} (${row.toBatch})`,
     formatDate(row.transferredOn),
     row.carriedPaise > 0
       ? t('transfers.feeMoved', { amount: formatRupees(row.carriedPaise) })
@@ -76,10 +102,13 @@ function TransferItem({ row }: { row: Transfer }) {
   ].filter(Boolean);
   return (
     <ListItem
-      title={`${row.studentName} · ${row.admissionNo}`}
+      left={<Avatar name={row.studentName} size="sm" tone="soft" />}
+      title={row.studentName}
       subtitle={parts.join(' · ')}
       subtitleLines={3}
-      icon={Repeat}
+      divider={divider}
+      right={<StatusLabel status="approved" label={t('transfers.doneLabel')} />}
+      accessibilityLabel={`${row.studentName}, ${row.admissionNo}`}
     />
   );
 }
@@ -93,8 +122,8 @@ function TransferForm({ onDone }: { onDone: () => void }) {
   const branchOptions = (branches.data ?? []).map((b) => ({ value: b.id, label: b.name }));
 
   return (
-    <Card className="w-full max-w-reading gap-4">
-      <Text variant="heading">{t('transfers.new')}</Text>
+    <Card className="gap-3.5">
+      <Heading variant="heading">{t('transfers.move')}</Heading>
       {student ? (
         <Destination
           student={student}
@@ -114,7 +143,6 @@ function TransferForm({ onDone }: { onDone: () => void }) {
             onChange={setFromBranch}
           />
           {fromBranch ? <StudentSearch branchId={fromBranch} onPick={setStudent} /> : null}
-          <Button label={t('setup.cancel')} variant="ghost" align="start" onPress={onDone} />
         </>
       )}
     </Card>
@@ -136,6 +164,7 @@ function Destination({
 }) {
   const { t } = useTranslation();
   const toast = useToast();
+  const wide = useBreakpoint() !== 'phone';
   const preview = useTransferPreview(student.id);
   const transfer = useTransferStudent();
   const error = useSaveError(transfer.error);
@@ -163,15 +192,21 @@ function Destination({
     );
 
   return (
-    <View className="gap-4">
-      <View className="flex-row flex-wrap items-center justify-between gap-2">
+    <View className="gap-3.5">
+      <View className="flex-row items-center gap-2.5">
+        <Avatar name={student.fullName} />
         <View className="min-w-0 flex-1">
           <Text variant="bodyStrong">{student.fullName}</Text>
-          <Text variant="small" tone="secondary">
-            {[student.admissionNo, fromName, student.batch?.name].filter(Boolean).join(' · ')}
+          <Text variant="small" tone="muted">
+            {[student.batch?.name, fromName, student.admissionNo].filter(Boolean).join(' · ')}
           </Text>
         </View>
-        <Button label={t('transfers.changeStudent')} variant="ghost" onPress={onChangeStudent} />
+        <Button
+          label={t('transfers.changeStudent')}
+          variant="ghost"
+          size="sm"
+          onPress={onChangeStudent}
+        />
       </View>
       <QueryView
         pending={preview.isPending}
@@ -179,18 +214,29 @@ function Destination({
         onRetry={() => void preview.refetch()}
       >
         {preview.data ? (
-          <View className="gap-4">
-            <Select
-              variant="field"
-              label={t('transfers.toBranch')}
-              placeholder={t('transfers.choose')}
-              options={targets}
-              value={toBranch}
-              onChange={(value) => {
-                setToBranch(value);
-                setToBatch('');
-              }}
-            />
+          <View className="gap-3.5">
+            {/* Canvas: the student's branch, an arrow, then the new branch. */}
+            <View className="flex-row items-center gap-2.5">
+              <View className="h-9 justify-center rounded-full border border-ink bg-ink px-3.5">
+                <Text tone="onInk" className="font-semibold text-label" numberOfLines={1}>
+                  {fromName}
+                </Text>
+              </View>
+              <Icon icon={ArrowRight} size={20} tone="accent" />
+              <View className="min-w-0 flex-1">
+                <Select
+                  variant="field"
+                  label={t('transfers.toBranch')}
+                  placeholder={t('transfers.choose')}
+                  options={targets}
+                  value={toBranch}
+                  onChange={(value) => {
+                    setToBranch(value);
+                    setToBatch('');
+                  }}
+                />
+              </View>
+            </View>
             {toBranch ? (
               <Select
                 variant="field"
@@ -222,9 +268,8 @@ function Destination({
               onChangeText={setReason}
               maxLength={300}
             />
-            <View className="flex-row items-start gap-2 rounded-md bg-subtle p-3">
-              <Icon icon={ArrowRight} size={16} tone="secondary" />
-              <Text variant="small" tone="secondary" className="flex-1">
+            <View>
+              <Text variant="small" tone="muted">
                 {!preview.data.hasPlan
                   ? t('transfers.noPlan')
                   : preview.data.carriedPaise > 0
@@ -243,21 +288,15 @@ function Destination({
           {error}
         </Text>
       ) : null}
-      <View className="flex-row flex-wrap gap-2">
-        <Button
-          label={toName ? t('transfers.confirm', { branch: toName }) : t('transfers.submit')}
-          icon={Repeat}
-          disabled={!toBatch || !on}
-          loading={transfer.isPending}
-          onPress={submit}
-        />
-        <Button
-          label={t('setup.cancel')}
-          variant="ghost"
-          disabled={transfer.isPending}
-          onPress={onDone}
-        />
-      </View>
+      <Button
+        label={toName ? t('transfers.confirm', { branch: toName }) : t('transfers.submit')}
+        icon={Repeat}
+        size={wide ? 'lg' : 'md'}
+        className={wide ? 'self-start' : undefined}
+        disabled={!toBatch || !on}
+        loading={transfer.isPending}
+        onPress={submit}
+      />
     </View>
   );
 }

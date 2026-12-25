@@ -731,7 +731,7 @@ Where the reset email's link lands (Unit 12): the one-time token signs the perso
 - **Used in** 3 files, 5 places:
   - [src/features/auth/RequireSection.tsx](../../src/features/auth/RequireSection.tsx) lines [19](../../src/features/auth/RequireSection.tsx#L19)
   - [src/features/shell/AppShell.tsx](../../src/features/shell/AppShell.tsx) lines [35](../../src/features/shell/AppShell.tsx#L35)
-  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [140](../../src/features/shell/navConfig.ts#L140), [440](../../src/features/shell/navConfig.ts#L440), [449](../../src/features/shell/navConfig.ts#L449)
+  - [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) lines [147](../../src/features/shell/navConfig.ts#L147), [459](../../src/features/shell/navConfig.ts#L459), [468](../../src/features/shell/navConfig.ts#L468)
 
 #### `sectionFor` — function · [line 6](../../src/features/auth/roleHome.ts#L6)
 
@@ -817,7 +817,7 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
 
 - **Parameters:** none
 - **Returns:** `SessionContextValue`
-- **Used in** 68 files, 79 places:
+- **Used in** 72 files, 83 places:
   - [app/(auth)/add-child.tsx](../../app/(auth)/add-child.tsx) lines [10](../../app/(auth)/add-child.tsx#L10)
   - [app/(auth)/add-parent.tsx](../../app/(auth)/add-parent.tsx) lines [10](../../app/(auth)/add-parent.tsx#L10)
   - [app/(auth)/forgot-password.tsx](../../app/(auth)/forgot-password.tsx) lines [7](../../app/(auth)/forgot-password.tsx#L7)
@@ -830,6 +830,7 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
   - [src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) lines [103](../../src/features/attendance/AttendanceSheetScreen.tsx#L103)
   - [src/features/attendance/AttendanceSync.tsx](../../src/features/attendance/AttendanceSync.tsx) lines [21](../../src/features/attendance/AttendanceSync.tsx#L21)
   - [src/features/attendance/MyAttendanceScreen.tsx](../../src/features/attendance/MyAttendanceScreen.tsx) lines [87](../../src/features/attendance/MyAttendanceScreen.tsx#L87)
+  - [src/features/attendance/StaffSheetScreen.tsx](../../src/features/attendance/StaffSheetScreen.tsx) lines [86](../../src/features/attendance/StaffSheetScreen.tsx#L86)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [62](../../src/features/attendance/TeacherTodayScreen.tsx#L62)
   - [src/features/auth/AddChildScreen.tsx](../../src/features/auth/AddChildScreen.tsx) lines [33](../../src/features/auth/AddChildScreen.tsx#L33)
   - [src/features/auth/ChangePasswordScreen.tsx](../../src/features/auth/ChangePasswordScreen.tsx) lines [30](../../src/features/auth/ChangePasswordScreen.tsx#L30)
@@ -843,15 +844,18 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
   - [src/features/chat/ChatRealtimeBridge.tsx](../../src/features/chat/ChatRealtimeBridge.tsx) lines [17](../../src/features/chat/ChatRealtimeBridge.tsx#L17)
   - [src/features/chat/ChatReportsScreen.tsx](../../src/features/chat/ChatReportsScreen.tsx) lines [32](../../src/features/chat/ChatReportsScreen.tsx#L32)
   - [src/features/chat/useMe.ts](../../src/features/chat/useMe.ts) lines [9](../../src/features/chat/useMe.ts#L9)
-  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [68](../../src/features/content/TeacherSubjectBody.tsx#L68)
+  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [67](../../src/features/content/TeacherSubjectBody.tsx#L67)
+  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [133](../../src/features/dashboard/DashboardScreen.tsx#L133)
   - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [30](../../src/features/dataRequests/MyDataScreen.tsx#L30)
+  - [src/features/deleted/queries.ts](../../src/features/deleted/queries.ts) lines [17](../../src/features/deleted/queries.ts#L17)
+  - [src/features/enquiries/EnquiryDetail.tsx](../../src/features/enquiries/EnquiryDetail.tsx) lines [122](../../src/features/enquiries/EnquiryDetail.tsx#L122)
   - [src/features/enquiries/queries.ts](../../src/features/enquiries/queries.ts) lines [16](../../src/features/enquiries/queries.ts#L16)
   - [src/features/exams/queries.ts](../../src/features/exams/queries.ts) lines [19](../../src/features/exams/queries.ts#L19)
   - [src/features/fees/MyFeesScreen.tsx](../../src/features/fees/MyFeesScreen.tsx) lines [25](../../src/features/fees/MyFeesScreen.tsx#L25)
   - [src/features/fees/StudentReceiptScreen.tsx](../../src/features/fees/StudentReceiptScreen.tsx) lines [44](../../src/features/fees/StudentReceiptScreen.tsx#L44)
   - [src/features/fees/queries.ts](../../src/features/fees/queries.ts) lines [23](../../src/features/fees/queries.ts#L23)
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [59](../../src/features/home/StudentHomeScreen.tsx#L59)
-  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [30](../../src/features/leave/StaffLeaveScreen.tsx#L30)
+  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [48](../../src/features/leave/StaffLeaveScreen.tsx#L48)
   - [src/features/notifications/PushBridge.tsx](../../src/features/notifications/PushBridge.tsx) lines [15](../../src/features/notifications/PushBridge.tsx#L15)
   - [src/features/parent/ChildSwitchSheet.tsx](../../src/features/parent/ChildSwitchSheet.tsx) lines [46](../../src/features/parent/ChildSwitchSheet.tsx#L46)
   - [src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) lines [47](../../src/features/parent/ParentFrame.tsx#L47)
@@ -869,7 +873,7 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
   - [src/features/policies/DeleteAccountCard.tsx](../../src/features/policies/DeleteAccountCard.tsx) lines [19](../../src/features/policies/DeleteAccountCard.tsx#L19)
   - [src/features/policies/MyTeachingCard.tsx](../../src/features/policies/MyTeachingCard.tsx) lines [23](../../src/features/policies/MyTeachingCard.tsx#L23)
   - [src/features/policies/useTeacherPolicies.ts](../../src/features/policies/useTeacherPolicies.ts) lines [14](../../src/features/policies/useTeacherPolicies.ts#L14), [28](../../src/features/policies/useTeacherPolicies.ts#L28)
-  - [src/features/problems/ProblemsScreen.tsx](../../src/features/problems/ProblemsScreen.tsx) lines [21](../../src/features/problems/ProblemsScreen.tsx#L21)
+  - [src/features/problems/ProblemsScreen.tsx](../../src/features/problems/ProblemsScreen.tsx) lines [26](../../src/features/problems/ProblemsScreen.tsx#L26)
   - [src/features/promotion/queries.ts](../../src/features/promotion/queries.ts) lines [16](../../src/features/promotion/queries.ts#L16)
   - [src/features/reports/queries.ts](../../src/features/reports/queries.ts) lines [29](../../src/features/reports/queries.ts#L29)
   - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [40](../../src/features/settings/SettingsScreen.tsx#L40), [135](../../src/features/settings/SettingsScreen.tsx#L135)
@@ -883,7 +887,7 @@ Where a signed-in person goes next (ui-context.md, root guard order): change pas
   - [src/features/student/StudentMeScreen.tsx](../../src/features/student/StudentMeScreen.tsx) lines [63](../../src/features/student/StudentMeScreen.tsx#L63), [101](../../src/features/student/StudentMeScreen.tsx#L101), [464](../../src/features/student/StudentMeScreen.tsx#L464)
   - [src/features/timetable/LectureDetailScreen.tsx](../../src/features/timetable/LectureDetailScreen.tsx) lines [39](../../src/features/timetable/LectureDetailScreen.tsx#L39)
   - [src/features/timetable/MyTimetableScreen.tsx](../../src/features/timetable/MyTimetableScreen.tsx) lines [13](../../src/features/timetable/MyTimetableScreen.tsx#L13)
-  - [src/features/timetable/StaffTimetableScreen.tsx](../../src/features/timetable/StaffTimetableScreen.tsx) lines [27](../../src/features/timetable/StaffTimetableScreen.tsx#L27)
+  - [src/features/timetable/StaffTimetableScreen.tsx](../../src/features/timetable/StaffTimetableScreen.tsx) lines [28](../../src/features/timetable/StaffTimetableScreen.tsx#L28)
   - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [42](../../src/features/timetable/TeacherLectureScreen.tsx#L42)
   - [src/features/timetable/TeacherTimetableScreen.tsx](../../src/features/timetable/TeacherTimetableScreen.tsx) lines [46](../../src/features/timetable/TeacherTimetableScreen.tsx#L46)
 

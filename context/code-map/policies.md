@@ -229,7 +229,7 @@ Policy "Teachers cancel or move their own lecture: needs approval". The teacher 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
   - [src/features/timetable/LectureDetailScreen.tsx](../../src/features/timetable/LectureDetailScreen.tsx) lines [148](../../src/features/timetable/LectureDetailScreen.tsx#L148)
-  - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [131](../../src/features/timetable/TeacherLectureScreen.tsx#L131)
+  - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [132](../../src/features/timetable/TeacherLectureScreen.tsx#L132)
 
 ### src/features/policies/LectureRequestsQueue.tsx
 
@@ -260,7 +260,7 @@ Office (timetable permission) and Centre head: teachers' requests to cancel or m
 
 - **Returns:** `JSX.Element \| null`
 - **Used in** 1 file, 1 place:
-  - [src/features/timetable/StaffTimetableScreen.tsx](../../src/features/timetable/StaffTimetableScreen.tsx) lines [66](../../src/features/timetable/StaffTimetableScreen.tsx#L66)
+  - [src/features/timetable/StaffTimetableScreen.tsx](../../src/features/timetable/StaffTimetableScreen.tsx) lines [68](../../src/features/timetable/StaffTimetableScreen.tsx#L68)
 
 ### src/features/policies/LevelPicker.tsx
 
@@ -365,7 +365,7 @@ None / View / Edit / Full for one office staff permission.
 
 - **Returns:** `UseQueryResult<StaffLevels, Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [284](../../src/features/accounts/AdminsScreen.tsx#L284)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [405](../../src/features/accounts/AdminsScreen.tsx#L405)
 
 #### `useSetStaffLevels` — hook · [line 39](../../src/features/policies/queries.ts#L39)
 
@@ -560,7 +560,7 @@ An office staff member's permissions (roles doc "Office staff presets"): a prese
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 2 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [272](../../src/features/accounts/AdminsScreen.tsx#L272), [360](../../src/features/accounts/AdminsScreen.tsx#L360)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [307](../../src/features/accounts/AdminsScreen.tsx#L307), [481](../../src/features/accounts/AdminsScreen.tsx#L481)
 
 ### src/features/policies/SupportAccessScreen.tsx
 
@@ -668,5 +668,5 @@ Permissions whose feature the centre's plan leaves out (SaaS M2 plan features): 
 - **Parameters:** none
 - **Returns:** `("enquiries" \| "students" \| "teachers" \| "attendance" \| "timetable" \| "content" \| "leave" \| "announcements" \| "fees_record" \| "fees_adjust" \| "teacher_pay" \| "…`
 - **Used in** 1 file, 2 places:
-  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [201](../../src/features/accounts/AdminsScreen.tsx#L201), [310](../../src/features/accounts/AdminsScreen.tsx#L310)
+  - [src/features/accounts/AdminsScreen.tsx](../../src/features/accounts/AdminsScreen.tsx) lines [222](../../src/features/accounts/AdminsScreen.tsx#L222), [431](../../src/features/accounts/AdminsScreen.tsx#L431)
 

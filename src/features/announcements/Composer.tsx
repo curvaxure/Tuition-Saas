@@ -1,22 +1,35 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { FileText, Send, Users, X } from 'lucide-react-native';
+import { Bell, FileText, Send, Users, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import type { z } from 'zod';
 
 import { ChoiceChips } from '@/components/editor';
 import { FileUploader } from '@/components/files/FileUploader';
 import { FormDateField, FormSelect, FormTextField, useSaveError } from '@/components/formFields';
-import { Button, Card, ListItem, RadioGroup, Select, Text, useToast } from '@/components/ui';
+import {
+  Button,
+  Card,
+  ChipGroup,
+  Heading,
+  Icon,
+  ListItem,
+  Segmented,
+  Select,
+  Text,
+  useToast,
+} from '@/components/ui';
 import { DeleteButton } from '@/features/content/parts';
 import { useContentSubjects } from '@/features/content/queries';
+import { StickyBar, SubHeader } from '@/features/setup/manage';
 import { useBatches, useClasses } from '@/features/setup/queries';
 import { useActiveYear } from '@/features/shell/useActiveYear';
 import { toAppError } from '@/lib/errors';
 import { addDays, formatIstTime, istClock, istDate, istInstant, todayIst } from '@/lib/dates';
 import { formatBytes } from '@/lib/files';
+import { useBreakpoint } from '@/lib/useBreakpoint';
 import type {
   Announcement,
   AnnouncementAction,
@@ -67,6 +80,7 @@ export function AnnouncementComposer({
   item,
   branchId,
   isSuperAdmin = false,
+  layout = 'card',
   onDone,
 }: {
   mode: 'admin' | 'teacher';
@@ -75,10 +89,13 @@ export function AnnouncementComposer({
   /** Admin: the working branch (null = SuperAdmin with "All branches"). */
   branchId: string | null;
   isSuperAdmin?: boolean;
+  /** page: a screen of its own (canvas A-Compose, office); card: inline (teachers). */
+  layout?: 'card' | 'page';
   onDone: () => void;
 }) {
   const { t } = useTranslation();
   const toast = useToast();
+  const wide = useBreakpoint() !== 'phone';
   const save = useSaveAnnouncement();
   const remove = useDeleteAnnouncement();
   const saveError = useSaveError(save.error);
@@ -193,105 +210,97 @@ export function AnnouncementComposer({
     ? t('announcements.sendApproved')
     : t(`announcements.action.${primary}`);
 
-  return (
-    <Card className="w-full max-w-reading gap-4">
-      <Text variant={admin ? 'bodyStrong' : 'heading'}>
-        {reviewing
-          ? t('announcements.reviewTitle', { name: item.authorName })
-          : item
-            ? t('announcements.editTitle')
-            : t('announcements.newTitle')}
-      </Text>
+  const title = reviewing
+    ? t('announcements.reviewTitle', { name: item.authorName })
+    : item
+      ? t('announcements.editTitle')
+      : t('announcements.newTitle');
 
-      {admin ? (
-        <View className="gap-3">
-          {whereOptions.length > 1 ? (
-            <ChoiceChips
-              label={t('announcements.whereLabel')}
-              options={whereOptions}
-              value={where}
-              onChange={(value) => {
-                setWhere(value);
-                setAudienceError(false);
-              }}
-            />
-          ) : null}
-          {where === 'class' ? (
-            <Select
-              variant="field"
-              label={t('announcements.class')}
-              value={classId}
-              onChange={(value) => {
-                setClassId(value);
-                setAudienceError(false);
-              }}
-              options={(classes.data ?? [])
-                .filter((entry) => entry.isActive || entry.id === classId)
-                .map((entry) => ({ value: entry.id, label: entry.name }))}
-              placeholder={t('setup.batches.choose')}
-            />
-          ) : null}
-          {where === 'batch' ? (
-            <Select
-              variant="field"
-              label={t('announcements.batch')}
-              value={batchId}
-              onChange={(value) => {
-                setBatchId(value);
-                setAudienceError(false);
-              }}
-              options={(batches.data ?? [])
-                .filter((entry) => entry.isActive || entry.id === batchId)
-                .map((entry) => ({ value: entry.id, label: entry.name }))}
-              placeholder={t('setup.batches.choose')}
-            />
-          ) : null}
-          <RadioGroup
-            label={t('announcements.whoLabel')}
-            options={(['everyone', 'students', 'teachers'] as const).map((value) => ({
-              value,
-              label: t(`announcements.who.${value}`),
-            }))}
-            value={role}
-            onChange={setRole}
-          />
-        </View>
-      ) : teacherBatches.length !== 1 ? (
-        // Canvas T-Announcements / W-T-Announce: the teacher's batches as
-        // filter chips under "To".
-        <View className="gap-1.5">
-          <Text variant="label" tone="secondary">
-            {t('announcements.to_short')}
-          </Text>
-          <ChoiceChips
-            label={t('announcements.batch')}
-            options={teacherBatches.map((entry) => ({ value: entry.id, label: entry.name }))}
-            value={batchId}
-            onChange={(value) => {
-              setBatchId(value);
-              setAudienceError(false);
-            }}
-          />
-          {audienceError ? (
-            <Text variant="small" tone="error" accessibilityRole="alert">
-              {t('announcements.errors.audience')}
-            </Text>
-          ) : null}
-        </View>
+  const audienceBlock = admin ? (
+    <View className="gap-4">
+      {whereOptions.length > 1 ? (
+        <ChipGroup
+          label={t('announcements.whereLabel')}
+          options={whereOptions}
+          value={where}
+          onChange={(value) => {
+            setWhere(value);
+            setAudienceError(false);
+          }}
+        />
       ) : null}
-      {admin && audienceError ? (
+      {where === 'class' ? (
+        <Select
+          variant="field"
+          label={t('announcements.class')}
+          value={classId}
+          onChange={(value) => {
+            setClassId(value);
+            setAudienceError(false);
+          }}
+          options={(classes.data ?? [])
+            .filter((entry) => entry.isActive || entry.id === classId)
+            .map((entry) => ({ value: entry.id, label: entry.name }))}
+          placeholder={t('setup.batches.choose')}
+        />
+      ) : null}
+      {where === 'batch' ? (
+        <Select
+          variant="field"
+          label={t('announcements.batch')}
+          value={batchId}
+          onChange={(value) => {
+            setBatchId(value);
+            setAudienceError(false);
+          }}
+          options={(batches.data ?? [])
+            .filter((entry) => entry.isActive || entry.id === batchId)
+            .map((entry) => ({ value: entry.id, label: entry.name }))}
+          placeholder={t('setup.batches.choose')}
+        />
+      ) : null}
+      {/* Canvas A-Compose "Who gets it": filter chips. */}
+      <ChipGroup
+        label={t('announcements.whoLabel')}
+        options={(['everyone', 'students', 'teachers'] as const).map((value) => ({
+          value,
+          label: t(`announcements.who.${value}`),
+        }))}
+        value={role}
+        onChange={setRole}
+      />
+      {audienceError ? (
         <Text variant="small" tone="error" accessibilityRole="alert">
           {t('announcements.errors.audience')}
         </Text>
       ) : null}
-      {audienceReady && reach.data !== undefined ? (
-        <ListItem
-          icon={Users}
-          title={t('announcements.reach', { count: reach.data })}
-          subtitle={admin ? undefined : t('announcements.teacherHint')}
-        />
+    </View>
+  ) : teacherBatches.length !== 1 ? (
+    // Canvas T-Announcements / W-T-Announce: the teacher's batches as
+    // filter chips under "To".
+    <View className="gap-1.5">
+      <Text variant="label" tone="secondary">
+        {t('announcements.to_short')}
+      </Text>
+      <ChoiceChips
+        label={t('announcements.batch')}
+        options={teacherBatches.map((entry) => ({ value: entry.id, label: entry.name }))}
+        value={batchId}
+        onChange={(value) => {
+          setBatchId(value);
+          setAudienceError(false);
+        }}
+      />
+      {audienceError ? (
+        <Text variant="small" tone="error" accessibilityRole="alert">
+          {t('announcements.errors.audience')}
+        </Text>
       ) : null}
+    </View>
+  ) : null;
 
+  const textFields = (
+    <>
       <FormTextField
         control={control}
         name="title"
@@ -305,41 +314,51 @@ export function AnnouncementComposer({
         multiline
         maxLength={4000}
       />
+    </>
+  );
 
-      <View className="gap-2">
-        <Text variant="small" tone="secondary" className="font-semibold">
-          {t('announcements.attachment')}
-        </Text>
-        {file ? (
-          <View className="flex-row items-center">
-            <View className="min-w-0 flex-1">
-              <ListItem icon={FileText} title={file.name} subtitle={formatBytes(file.size)} />
-            </View>
-            <Button
-              label={t('announcements.removeFile')}
-              icon={X}
-              variant="ghost"
-              onPress={() => setFile(null)}
-            />
+  const attachment = (
+    <View className="gap-2">
+      <Text tone="secondary" className="font-semibold text-label">
+        {t('announcements.attachment')}
+      </Text>
+      {file ? (
+        <View className="flex-row items-center">
+          <View className="min-w-0 flex-1">
+            <ListItem icon={FileText} title={file.name} subtitle={formatBytes(file.size)} />
           </View>
-        ) : null}
-        {audienceBranch ? (
-          <FileUploader
-            target={{ area: 'announcement', branchId: audienceBranch }}
-            label={file ? t('content.note.replace') : t('announcements.addFile')}
-            disabled={save.isPending}
-            onUploaded={(id, picked) => setFile({ id, name: picked.name, size: picked.size })}
+          <Button
+            label={t('announcements.removeFile')}
+            icon={X}
+            variant="ghost"
+            onPress={() => setFile(null)}
           />
-        ) : (
-          <Text variant="small" tone="muted">
-            {admin ? t('announcements.allBranchesNoFile') : t('announcements.pickBatchFirst')}
-          </Text>
-        )}
-      </View>
+        </View>
+      ) : null}
+      {audienceBranch ? (
+        <FileUploader
+          target={{ area: 'announcement', branchId: audienceBranch }}
+          label={file ? t('content.note.replace') : t('announcements.addFile')}
+          disabled={save.isPending}
+          onUploaded={(id, picked) => setFile({ id, name: picked.name, size: picked.size })}
+        />
+      ) : (
+        <Text variant="small" tone="muted">
+          {admin ? t('announcements.allBranchesNoFile') : t('announcements.pickBatchFirst')}
+        </Text>
+      )}
+    </View>
+  );
 
-      {admin && !reviewing ? (
-        <View className="gap-3">
-          <ChoiceChips
+  const whenBlock =
+    admin && !reviewing ? (
+      <View className="gap-4">
+        {/* Canvas "When": a segmented Now / Schedule. */}
+        <View className="gap-1.5">
+          <Text tone="secondary" className="font-semibold text-label">
+            {t('announcements.whenLabel')}
+          </Text>
+          <Segmented
             label={t('announcements.whenLabel')}
             options={[
               { value: 'now' as const, label: t('announcements.when.now') },
@@ -348,79 +367,150 @@ export function AnnouncementComposer({
             value={when}
             onChange={setWhen}
           />
-          {when === 'schedule' ? (
-            <View className="gap-4 tablet:flex-row">
-              <FormDateField
-                control={control}
-                name="sendOn"
-                label={t('announcements.sendOn')}
-                min={todayIst()}
-                max={addDays(todayIst(), 60)}
-              />
-              <View className="tablet:flex-1">
-                <FormSelect
-                  control={control}
-                  name="sendTime"
-                  label={t('announcements.sendTime')}
-                  options={SCHEDULE_TIMES.map((clock) => ({
-                    value: clock,
-                    label: formatIstTime(istInstant('2026-01-01', clock)),
-                  }))}
-                />
-              </View>
-            </View>
-          ) : null}
         </View>
-      ) : null}
+        {when === 'schedule' ? (
+          <View className="gap-4 tablet:flex-row">
+            <FormDateField
+              control={control}
+              name="sendOn"
+              label={t('announcements.sendOn')}
+              min={todayIst()}
+              max={addDays(todayIst(), 60)}
+            />
+            <View className="tablet:flex-1">
+              <FormSelect
+                control={control}
+                name="sendTime"
+                label={t('announcements.sendTime')}
+                options={SCHEDULE_TIMES.map((clock) => ({
+                  value: clock,
+                  label: formatIstTime(istInstant('2026-01-01', clock)),
+                }))}
+              />
+            </View>
+          </View>
+        ) : null}
+      </View>
+    ) : null;
 
-      <Text variant="small" tone="muted">
-        {admin ? t('announcements.adminHint') : t('announcements.approvalHint')}
-      </Text>
-      {saveError ? (
-        <Text tone="error" accessibilityRole="alert" accessibilityLiveRegion="polite">
-          {saveError}
+  // Canvas yellow note: how it goes out and how many people it reaches.
+  const reachNote = (
+    <Card tone="accentSoft" className="flex-row items-center gap-2.5">
+      <Icon icon={admin ? Bell : Users} size={18} tone="warning" />
+      <View className="min-w-0 flex-1">
+        <Text variant="small" tone="secondary">
+          {admin ? t('announcements.pushNote') : t('announcements.approvalHint')}
         </Text>
-      ) : null}
-      <View className="flex-row flex-wrap gap-2">
-        <Button
-          label={primaryLabel}
-          icon={admin ? undefined : Send}
-          loading={save.isPending && save.variables?.action === primary}
-          disabled={save.isPending}
-          onPress={() => run(primary)}
-        />
-        {reviewing ? null : (
-          <Button
-            label={t('announcements.action.draft')}
-            variant="secondary"
-            loading={save.isPending && save.variables?.action === 'draft'}
-            disabled={save.isPending}
-            onPress={() => run('draft')}
-          />
-        )}
+        {audienceReady && reach.data !== undefined ? (
+          <Text variant="small" className="font-semibold">
+            {t('announcements.reach', { count: reach.data })}
+          </Text>
+        ) : null}
+      </View>
+    </Card>
+  );
+
+  const errorLine = saveError ? (
+    <Text tone="error" accessibilityRole="alert" accessibilityLiveRegion="polite">
+      {saveError}
+    </Text>
+  ) : null;
+
+  const deleteButton =
+    item && !reviewing && !(admin && layout === 'page') ? (
+      <DeleteButton
+        label={t('announcements.delete')}
+        question={t('announcements.deleteConfirm', { title: item.title })}
+        deleting={remove.isPending}
+        onDelete={() =>
+          remove.mutate(item.id, {
+            onSuccess: () => {
+              toast.show(t('announcements.deleted'));
+              onDone();
+            },
+            onError: (error) => toast.show(t(toAppError(error).messageKey), 'error'),
+          })
+        }
+      />
+    ) : null;
+
+  const draftButton = reviewing ? null : (
+    <Button
+      label={t('announcements.action.draft')}
+      variant="outline"
+      loading={save.isPending && save.variables?.action === 'draft'}
+      disabled={save.isPending}
+      onPress={() => run('draft')}
+    />
+  );
+  const primaryButton = (
+    <Button
+      label={primaryLabel}
+      icon={Send}
+      size={wide ? 'md' : 'lg'}
+      className={wide ? undefined : 'flex-1'}
+      loading={save.isPending && save.variables?.action === primary}
+      disabled={save.isPending}
+      onPress={() => run(primary)}
+    />
+  );
+  const fields = (
+    <>
+      {textFields}
+      {audienceBlock}
+      {attachment}
+      {whenBlock}
+      {reachNote}
+      {errorLine}
+    </>
+  );
+
+  if (layout === 'page' && !wide) {
+    return (
+      <View className="flex-1">
+        <SubHeader title={title} icon={X} backLabel={t('setup.manage.closeForm')} onBack={onDone} />
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          contentContainerClassName="w-full gap-4 px-4 pb-7 pt-2"
+        >
+          {fields}
+          {deleteButton}
+        </ScrollView>
+        <StickyBar>
+          {draftButton}
+          {primaryButton}
+        </StickyBar>
+      </View>
+    );
+  }
+
+  const body = (
+    <Card className="w-full max-w-reading gap-4">
+      {layout === 'page' ? null : <Text variant={admin ? 'bodyStrong' : 'heading'}>{title}</Text>}
+      {fields}
+      <View className="flex-row flex-wrap justify-end gap-2.5">
         <Button
           label={t('setup.cancel')}
           variant="ghost"
           disabled={save.isPending}
           onPress={onDone}
         />
+        {draftButton}
+        {primaryButton}
       </View>
-      {item && !reviewing ? (
-        <DeleteButton
-          label={t('announcements.delete')}
-          question={t('announcements.deleteConfirm', { title: item.title })}
-          deleting={remove.isPending}
-          onDelete={() =>
-            remove.mutate(item.id, {
-              onSuccess: () => {
-                toast.show(t('announcements.deleted'));
-                onDone();
-              },
-              onError: (error) => toast.show(t(toAppError(error).messageKey), 'error'),
-            })
-          }
-        />
-      ) : null}
+      {deleteButton}
     </Card>
   );
+  if (layout === 'page') {
+    return (
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerClassName="w-full max-w-content self-center gap-4 px-8 pb-10 pt-2"
+      >
+        <Heading variant="page">{title}</Heading>
+        {body}
+      </ScrollView>
+    );
+  }
+  return body;
 }

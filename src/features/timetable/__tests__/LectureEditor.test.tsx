@@ -52,7 +52,7 @@ jest.mock('@/features/accounts/queries', () => ({
   useBatchHeadcounts: () => ({ data: { b1: 3 } }),
 }));
 
-const batch = { id: 'b1', branchId: 'br1', subjectIds: ['s1'] } as Batch;
+const batch = { id: 'b1', branchId: 'br1', name: '9 Morning', subjectIds: ['s1'] } as Batch;
 const year = {
   id: 'y1',
   label: '2026-27',
@@ -86,10 +86,8 @@ async function fillWeekly() {
   );
   await fireEvent.press(await screen.findByRole('button', { name: /^Subject:/ }));
   await fireEvent.press(await screen.findByText('Mathematics'));
-  await fireEvent.press(screen.getByRole('button', { name: /^Teacher:/ }));
-  await fireEvent.press(await screen.findByText('Rahul Deshmukh'));
-  await fireEvent.press(screen.getByRole('button', { name: /^Room:/ }));
-  await fireEvent.press(await screen.findByText('Room 1 · 2 seats'));
+  await fireEvent.press(await screen.findByRole('radio', { name: 'Rahul Deshmukh' }));
+  await fireEvent.press(screen.getByRole('radio', { name: 'Room 1 · 2 seats' }));
   await fireEvent.changeText(screen.getByLabelText('Starts'), '16:00');
   await fireEvent.changeText(screen.getByLabelText('Ends'), '17:00');
 }
@@ -102,7 +100,7 @@ describe('LectureEditor', () => {
     mockSaveSeries.mockResolvedValue('new-id');
     await fillWeekly();
     expect(screen.getByText(/Room 1 has 2 seats but this batch has 3 students/)).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Save lecture' }));
     await waitFor(() => expect(mockSaveSeries).toHaveBeenCalled());
     expect(mockSaveSeries.mock.calls[0]).toEqual([
       null,
@@ -133,7 +131,7 @@ describe('LectureEditor', () => {
       },
     ]);
     await fillWeekly();
-    await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Save lecture' }));
     expect(
       await screen.findByText(/The room is used by 10 CBSE Science on Mon, 14 Dec, 4:00\s?pm\./),
     ).toBeTruthy();
@@ -149,8 +147,11 @@ describe('LectureEditor', () => {
       seriesId: null,
       batchId: 'b1',
       subjectId: 's1',
+      subjectName: 'Mathematics',
       teacherId: 't1',
+      teacherName: 'Rahul Deshmukh',
       roomId: 'r1',
+      roomName: 'Room 1',
       startsAt,
       endsAt: new Date(Date.parse(startsAt) + 60 * 60 * 1000).toISOString(),
       meetLink: null,
@@ -166,7 +167,7 @@ describe('LectureEditor', () => {
       />,
     );
     expect(screen.queryByRole('button', { name: 'Move lecture' })).toBeNull();
-    await fireEvent.press(await screen.findByRole('button', { name: 'Cancel lecture' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Cancel one lecture' }));
     await fireEvent.changeText(screen.getByLabelText('Reason'), 'Exam hall booked');
     await fireEvent.press(screen.getByRole('button', { name: 'Cancel lecture' }));
     await waitFor(() => expect(mockCancel).toHaveBeenCalledWith('l9', 'Exam hall booked'));

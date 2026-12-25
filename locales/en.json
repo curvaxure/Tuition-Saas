@@ -78,7 +78,8 @@
     "closeCentre": "Close centre",
     "assignments": "Assignments",
     "quizzes": "Quizzes",
-    "doubts": "Doubts"
+    "doubts": "Doubts",
+    "deleted": "Recently deleted"
   },
   "shell": {
     "back": "Back",
@@ -173,10 +174,19 @@
     "cancelled": "Cancelled",
     "holiday": "Holiday: {{reason}}",
     "week": {
-      "add": "Add lecture"
+      "add": "Add lecture",
+      "previous": "Previous week",
+      "next": "Next week",
+      "of": "Week of {{day}}",
+      "days": "Day",
+      "noLectures": "No lectures on this day.",
+      "weekly": "weekly",
+      "once": "once",
+      "addOn": "Add a lecture on {{day}}",
+      "hint": "Click an empty slot to add a lecture. Clashes with a teacher or room, and rooms that are too small, are shown before you save."
     },
     "edit": {
-      "scopeLabel": "What to change",
+      "scopeLabel": "Change",
       "everyWeek": "Every week",
       "onlyThis": "Only this lecture",
       "addTitle": "Add a lecture",
@@ -195,14 +205,20 @@
       "startsAt": "Starts",
       "endsAt": "Ends",
       "timeHint": "24-hour time, e.g. 16:00",
-      "meetLink": "Meet link (optional)",
+      "meetLink": "Meeting link (optional)",
       "meetLinkHint": "For online classes, e.g. https://meet.google.com/abc-defg-hij",
       "startsOn": "From",
       "endsOn": "Until",
       "seriesNote": "Lectures already taken, and lectures changed on their own, stay as they are.",
-      "stop": "Stop this weekly lecture from today",
-      "stopConfirm": "Tap again to stop it from today",
-      "stopped": "Weekly lecture stopped"
+      "stop": "Remove from timetable",
+      "stopped": "Weekly lecture stopped",
+      "stopHint": "Future lectures go. Past attendance stays.",
+      "editTitle": "Edit lecture",
+      "summary": "{{subject}} · {{from}} to {{to}}",
+      "save": "Save lecture",
+      "removeTitle": "Remove {{subject}} on {{day}}s?",
+      "removeBody": "Lectures from today on are removed. Attendance already taken stays in reports.",
+      "remove": "Remove"
     },
     "clash": {
       "title": "Can't save: this clashes with",
@@ -239,7 +255,9 @@
       "moved": "Lecture moved. The batch has been told.",
       "restored": "Lecture restored. The batch has been told.",
       "restoreHint": "It goes back to its time and room, if they are still free.",
-      "reschedule": "Reschedule"
+      "reschedule": "Reschedule",
+      "cancelOne": "Cancel one lecture",
+      "cancelOneHint": "Students get a push alert"
     },
     "calendar": {
       "previous": "Previous month",
@@ -582,7 +600,13 @@
       "capacity": "Seats",
       "capacityValue_one": "{{count}} seat",
       "capacityValue_other": "{{count}} seats",
-      "empty": "No rooms yet."
+      "empty": "No rooms yet.",
+      "search": "Search rooms",
+      "count_one": "{{count}} room",
+      "count_other": "{{count}} rooms",
+      "pickTitle": "Pick a room to see it here",
+      "pickBody": "Or add a new one. Every room can be viewed, edited and made inactive.",
+      "noMatch": "Try another word, or add a new room."
     },
     "classes": {
       "title": "Classes",
@@ -594,7 +618,13 @@
       "sortOrderHint": "Lower numbers come first, e.g. 9 for Class 9.",
       "empty": "No classes yet.",
       "inBranches": "In: {{branches}}",
-      "applyHint": "Ticked branches get this class, or have it changed if they already have one with this name."
+      "applyHint": "Ticked branches get this class, or have it changed if they already have one with this name.",
+      "search": "Search classes",
+      "count_one": "{{count}} class",
+      "count_other": "{{count}} classes",
+      "pickTitle": "Pick a class to see it here",
+      "pickBody": "Or add a new one. Every class can be viewed, edited and made inactive.",
+      "noMatch": "Try another word, or add a new class."
     },
     "subjects": {
       "title": "Subjects",
@@ -608,7 +638,15 @@
       "batchCount_other": "{{count}} batches this year",
       "applyHint": "Ticked branches get this subject, or have it changed if they already have one with this name.",
       "batchesNeedOneBranch": "Pick one branch in the top bar to choose which batches study it.",
-      "searchHint": "Subject name"
+      "searchHint": "Subject name",
+      "search": "Search subjects",
+      "count_one": "{{count}} subject",
+      "count_other": "{{count}} subjects",
+      "pickTitle": "Pick a subject to see it here",
+      "pickBody": "Or add a new one. Every subject can be viewed, edited and made inactive.",
+      "noMatch": "Try another word, or add a new subject.",
+      "batchesHead": "Batches",
+      "noBatches": "No batch studies it this year yet. Use Edit to pick the batches."
     },
     "batches": {
       "title": "Batches",
@@ -637,7 +675,16 @@
       "classStartsHint": "A class can start later than the year. Its batches start then unless a batch has its own date. Students promoted into a batch move on its start date.",
       "withYear": "Starts with the year ({{date}})",
       "classStartLabel": "{{class}} starts on",
-      "useYearStart": "Use the year's start"
+      "useYearStart": "Use the year's start",
+      "search": "Search batches",
+      "count_one": "{{count}} batch",
+      "count_other": "{{count}} batches",
+      "pickTitle": "Pick a batch to see it here",
+      "pickBody": "Or add a new one. Every batch can be viewed, edited and made inactive.",
+      "noMatch": "Try another word, or add a new batch.",
+      "starts": "Starts on",
+      "subjectsIn": "Subjects in this batch",
+      "noSubjects": "None yet. Pick its batches on a subject to add it here."
     },
     "holidays": {
       "title": "Holidays",
@@ -658,7 +705,15 @@
       "days_other": "{{count}} days",
       "batchList": "For: {{batches}}",
       "needBatches": "Add batches first.",
-      "deleted": "Holiday deleted"
+      "deleted": "Holiday deleted",
+      "search": "Search holidays",
+      "count_one": "{{count}} holiday",
+      "count_other": "{{count}} holidays",
+      "pickTitle": "Pick a holiday to see it here",
+      "pickBody": "Or add a new one. Every holiday can be viewed, edited and deleted.",
+      "noMatch": "Try another word, or add a new holiday.",
+      "dates": "Dates",
+      "appliesTo": "Applies to"
     },
     "orgLogo": {
       "title": "Organisation logo",
@@ -687,7 +742,16 @@
       "logoRemoved": "Logo removed.",
       "logoAlt": "{{name}} logo",
       "logoHint": "Optional. Replaces the organisation logo on this branch's receipts and report cards. Saved straight away.",
-      "empty": "No branches yet."
+      "empty": "No branches yet.",
+      "search": "Search branches",
+      "count_one": "{{count}} branch",
+      "count_other": "{{count}} branches",
+      "pickTitle": "Pick a branch to see it here",
+      "pickBody": "Or add a new one. Every branch can be viewed, edited and made inactive.",
+      "noMatch": "Try another word, or add a new branch.",
+      "rooms": "Rooms in this branch",
+      "noRooms": "None yet. Add rooms on Setup > Rooms with this branch picked.",
+      "inactiveBody": "Its students, batches and receipts stay as they are, but it is hidden from new choices. You can make it active again from Edit."
     },
     "years": {
       "title": "Academic years",
@@ -708,21 +772,71 @@
       "copyNoLater": "Add a later year first",
       "copy": "Copy batches, subjects and fees",
       "copyNothing": "That year has no batches to copy.",
-      "copyResult": "{{branch}}: {{copied}} batches copied, {{skipped}} already there, {{fees}} fees copied."
+      "copyResult": "{{branch}}: {{copied}} batches copied, {{skipped}} already there, {{fees}} fees copied.",
+      "search": "Search academic years",
+      "count_one": "{{count}} academic year",
+      "count_other": "{{count}} academic years",
+      "pickTitle": "Pick a year to see it here",
+      "pickBody": "Or add a new one. Every year can be viewed and edited.",
+      "noMatch": "Try another word, or add a new year.",
+      "upcoming": "Upcoming",
+      "closed": "Closed",
+      "currentLock": "{{label}} is the current year, so it can’t be removed. Make another year current first.",
+      "new": {
+        "title": "Start a new year",
+        "titleNamed": "Start {{label}}",
+        "sub": "New academic year",
+        "dates": "Dates",
+        "copy": "Copy",
+        "check": "Check",
+        "progress": "Step {{step}} of {{count}}",
+        "starts": "Starts",
+        "ends": "Ends",
+        "stillOpen": "{{label}} stays open until you finish promotion. Then it becomes read only.",
+        "copyFrom": "Copy from {{label}}",
+        "copyBatches": "Batches, with their subjects and fees",
+        "copyHint": "Batches already in the new year by name are left alone. Timetable and holidays are not copied.",
+        "nothingToCopy": "There is no current year to copy from.",
+        "range": "{{from}} to {{to}}",
+        "copied": "Copied",
+        "copiedList": "Batches, subjects, fee settings",
+        "none": "Nothing",
+        "notCopied": "Not copied",
+        "notCopiedList": "Timetable, holidays",
+        "next": "Next",
+        "nextHint": "Promote each class, then close {{label}}",
+        "back": "Back",
+        "nextStep": "Next",
+        "start": "Start year",
+        "done": "{{label}} started."
+      }
     },
     "boards": {
       "title": "Boards",
       "add": "Add board",
       "edit": "Edit board",
       "name": "Board name",
-      "empty": "No boards yet."
+      "empty": "No boards yet.",
+      "listsLabel": "Boards or mediums",
+      "search": "Search boards",
+      "count_one": "{{count}} board",
+      "count_other": "{{count}} boards",
+      "pickTitle": "Pick a board to see it here",
+      "pickBody": "Or add a new one. Every batch picks one board and one medium.",
+      "noMatch": "Try another word, or add a new board."
     },
     "mediums": {
       "title": "Mediums",
       "add": "Add medium",
       "edit": "Edit medium",
       "name": "Medium name",
-      "empty": "No mediums yet."
+      "empty": "No mediums yet.",
+      "search": "Search mediums",
+      "count_one": "{{count}} medium",
+      "count_other": "{{count}} mediums",
+      "pickTitle": "Pick a medium to see it here",
+      "pickBody": "Or add a new one. Every batch picks one board and one medium.",
+      "noMatch": "Try another word, or add a new medium."
     },
     "catalogLabel": "Boards and mediums",
     "errors": {
@@ -738,6 +852,62 @@
       "pickBranch": "Pick at least one branch.",
       "pickBatch": "Pick at least one batch.",
       "pick": "Choose one."
+    },
+    "manage": {
+      "back": "Back",
+      "close": "Close",
+      "closeForm": "Close without saving",
+      "edit": "Edit",
+      "keep": "Keep it",
+      "actions": "Actions",
+      "viewItem": "View {{name}}",
+      "editItem": "Edit {{name}}",
+      "deleteItem": "Delete {{name}}",
+      "nothingMatches": "Nothing matches",
+      "status": "Status",
+      "branches": "Branches",
+      "makeInactive": "Make inactive",
+      "makeInactiveTitle": "Make {{name}} inactive?",
+      "makeInactiveBody": "It stays in old records and reports, but is hidden from new choices. You can make it active again from Edit.",
+      "saveChanges": "Save changes",
+      "deleteTitle": "Delete {{name}}?",
+      "deleteNote": "You can bring it back from Recently deleted for 30 days.",
+      "notSet": "Not set"
+    },
+    "chips": {
+      "classes": "Classes",
+      "subjects": "Subjects",
+      "batches": "Batches",
+      "rooms": "Rooms",
+      "holidays": "Holidays",
+      "fees": "Fee plans",
+      "branding": "Branding"
+    },
+    "branding": {
+      "colourHint": "Buttons, tabs and highlights use this colour for your students and staff.",
+      "address": "Your web address",
+      "addressHint": "Students and staff sign in at this address. Letters, numbers and dashes only."
+    },
+    "feePlans": {
+      "add": "Add fee plan",
+      "edit": "Edit fee of {{batch}}",
+      "search": "Search fee plans",
+      "count_one": "{{count}} fee plan",
+      "count_other": "{{count}} fee plans",
+      "batch": "Batch",
+      "class": "Class",
+      "amount": "Amount for the year",
+      "installments": "Installments",
+      "dueDates": "Due on",
+      "installment": "Installment {{number}}",
+      "installmentValue": "{{amount}} by {{due}}",
+      "subtitle": "{{amount}} · 2 installments",
+      "year": "Fee for {{year}}",
+      "pickTitle": "Pick a fee plan to see it here",
+      "pickBody": "Or add one for a batch that has none. Every fee plan can be viewed and edited.",
+      "empty": "No fee plans yet. Add one for each batch.",
+      "noMatch": "Try another word, or add a new fee plan.",
+      "lock": "A batch's fee can be changed but not removed. New students copy it; plans already made keep what they copied."
     }
   },
   "accounts": {
@@ -778,12 +948,15 @@
       "deleted": "Deleted"
     },
     "admins": {
-      "title": "Admins",
-      "add": "Add admin",
-      "new": "New admin",
+      "title": "Office staff",
+      "add": "Add office staff",
+      "new": "Add office staff",
       "edit": "Edit {{name}}",
-      "empty": "No admins yet. Add one for each branch.",
-      "searchHint": "Name, username or phone"
+      "empty": "No office staff yet. Add one for each branch.",
+      "searchHint": "Name, username or phone",
+      "create": "Create office staff",
+      "newHint": "Makes the login and emails it",
+      "cardTitle": "Office staff"
     },
     "actions": {
       "title": "Account",
@@ -845,7 +1018,7 @@
       "noSubjects": "This branch has no subjects yet. Add them in Setup, then tick them here.",
       "subjectCount_one": "{{count}} subject",
       "subjectCount_other": "{{count}} subjects",
-      "otherBranchNote": "Also works in another branch, so only the SuperAdmin can delete this account. You can take them off {{branch}}.",
+      "otherBranchNote": "Also works in another branch, so only the Centre head can delete this account. You can take them off {{branch}}.",
       "branches": "Branches",
       "allBranches": "All branches",
       "subjectsAll": "Subjects",
@@ -862,10 +1035,34 @@
       "removeBody": "They stop working in {{branch}} and lose their subjects here. Their account stays for their other branches.",
       "removed": "{{name}} no longer works in {{branch}}.",
       "searchHint": "Name, username or phone",
-      "payFrom": "Pay change applies from",
-      "payThisMonth": "This month",
-      "payNextMonth": "Next month",
-      "payBranchNote": "Pay is set for {{branch}} only. Closed months do not change."
+      "payFrom": "From",
+      "payBranchNote": "Pay is set for {{branch}} only. Closed months do not change.",
+      "call": "Call",
+      "callA11y": "Call {{name}} on {{phone}}",
+      "all": "All teachers",
+      "allTitle": "All teachers",
+      "noneYet": "None yet",
+      "details": "Details",
+      "account": "Account",
+      "col": {
+        "teacher": "Teacher",
+        "pay": "Pay model"
+      },
+      "payHints": {
+        "fixed_monthly": "Same amount every month",
+        "per_lecture": "Fixed amount per lecture",
+        "per_hour": "Hours of lectures taken × rate"
+      },
+      "form": {
+        "addSub": "Makes the login and emails it",
+        "editTitle": "Edit teacher",
+        "subjectsAndBranches": "Subjects and branches",
+        "teaches": "Teaches",
+        "assign": "Assign a batch and subject",
+        "assignHint": "In the timetable's Teachers tab, which checks clashes",
+        "payNote": "Pay is worked out from lectures actually taken, after cancellations and substitutions.",
+        "create": "Create account"
+      }
     },
     "students": {
       "title": "Students",
@@ -888,7 +1085,21 @@
       "readOnly": "You can see students here. Admitting and changing them needs the Accounts switch.",
       "noBatch": "No batch",
       "count_one": "{{count}} student",
-      "count_other": "{{count}} students"
+      "count_other": "{{count}} students",
+      "fee": {
+        "paid": "Paid",
+        "pending": "Pending",
+        "overdue": "Overdue"
+      },
+      "col": {
+        "student": "Student",
+        "admission": "Admission",
+        "batch": "Batch",
+        "fees": "Fees"
+      },
+      "edit": "Edit",
+      "openProfile": "Profile and fee history",
+      "openProfileHint": "Details, fees, parent logins"
     },
     "studentFields": {
       "dateOfBirth": "Date of birth",
@@ -918,7 +1129,20 @@
       "parent": "Parent",
       "edit": "Edit details",
       "editTitle": "Edit {{name}}",
-      "notFound": "This student isn't here. They may have been removed, or belong to another branch."
+      "notFound": "This student isn't here. They may have been removed, or belong to another branch.",
+      "sections": "Sections",
+      "tab": {
+        "overview": "Overview",
+        "fees": "Fees",
+        "logins": "Parent logins"
+      },
+      "moreActions": "More actions",
+      "feeBalance": "Fee balance",
+      "dueNow": "{{amount}} due now",
+      "branch": "Branch",
+      "branchLine": "{{branch}} · admitted {{date}}",
+      "parentTitle": "Parent or guardian",
+      "saveChanges": "Save changes"
     },
     "admit": {
       "title": "Admit student",
@@ -956,7 +1180,8 @@
       "enquiryLinking": "Marking the enquiry as joined…",
       "enquiryLinked": "The enquiry is marked as joined.",
       "enquiryLinkFailed": "The student was admitted, but the enquiry was not marked as joined: {{error}}",
-      "enquiryRetry": "Mark the enquiry again"
+      "enquiryRetry": "Mark the enquiry again",
+      "nextTo": "Next: {{step}}"
     },
     "infoNotSaved": "The account was created, but the date of birth and address were not saved. Add them from Edit.",
     "studentSearch": {
@@ -1044,7 +1269,28 @@
       "notMarked": "Not marked",
       "searchHint": "Subject, batch, teacher or room",
       "show": "Show",
-      "stillToMark": "Still to mark"
+      "stillToMark": "Still to mark",
+      "allDay": "All ({{count}})",
+      "live": "Live now ({{count}})",
+      "earlier": "Earlier today ({{count}})",
+      "later": "Later today ({{count}})",
+      "runningNow": "Running now",
+      "laterToday": "Later today",
+      "finishedToday": "Finished today",
+      "present": "Present",
+      "lectures": "Lectures"
+    },
+    "students": "Students",
+    "short": {
+      "present": "{{count}} P",
+      "absent": "{{count}} A",
+      "late": "{{count}} Late",
+      "leave": "{{count}} leave"
+    },
+    "mark": {
+      "present": "P",
+      "absent": "A",
+      "late": "Late"
     }
   },
   "myAttendance": {
@@ -1126,7 +1372,6 @@
     "decided": "Decided",
     "noneOpen": "No requests are waiting.",
     "noneDecided": "No requests decided in the last 90 days.",
-    "pick": "Pick a request to see it.",
     "backToList": "All requests",
     "lectures_one": "{{count}} lecture on these days",
     "lectures_other": "{{count}} lectures on these days",
@@ -1142,11 +1387,13 @@
     "reject": "Reject",
     "approvedToast": "Leave approved. The student has been told.",
     "rejectedToast": "Leave rejected. The student has been told.",
-    "readOnly": "Only Admins with the Academics switch can approve or reject.",
+    "readOnly": "Only office staff with the Academics switch can approve or reject.",
     "withdrawnHint": "The student withdrew this request.",
     "decidedBy": "Decided by {{name}}, {{when}}",
     "someone": "a staff member",
-    "searchHint": "Name, admission no. or batch"
+    "teacherLeave": "Teacher leave",
+    "teacherLeaveCount_one": "{{count}} teacher leave to decide",
+    "teacherLeaveCount_other": "{{count}} teacher leaves to decide"
   },
   "fees": {
     "title": "Fees",
@@ -1205,19 +1452,22 @@
       "show": "Show",
       "all": "All dues",
       "overdue": "Overdue",
-      "search": "Search students",
       "clearSearch": "Clear search",
       "none": "Nobody owes fees right now.",
-      "pickAll": "Select all {{count}}",
       "total": "Total due: {{amount}}",
-      "remind_one": "Send reminder to {{count}} student",
-      "remind_other": "Send reminder to {{count}} students",
       "overdueDays_one": "Overdue {{count}} day",
       "overdueDays_other": "Overdue {{count}} days",
       "installments_one": "{{count}} installment due",
       "installments_other": "{{count}} installments due",
       "lastPaid": "Last paid {{date}}",
-      "neverPaid": "No payment yet"
+      "neverPaid": "No payment yet",
+      "recordFor": "Record payment for {{name}}",
+      "col": {
+        "student": "Student",
+        "batch": "Batch",
+        "due": "Due",
+        "amount": "Amount"
+      }
     },
     "remind": {
       "title": "Send fee reminder",
@@ -1225,10 +1475,17 @@
       "sentToday": "Already reminded today; skipped.",
       "nothingDue_one": "{{count}} student has nothing due and is left out.",
       "nothingDue_other": "{{count}} students have nothing due and are left out.",
-      "send_one": "Send to {{count}} student",
-      "send_other": "Send to {{count}} students",
+      "send_one": "Send to {{count}} parent",
+      "send_other": "Send to {{count}} parents",
       "sent_one": "Reminder sent to {{count}} student.",
-      "sent_other": "Reminders sent to {{count}} students."
+      "sent_other": "Reminders sent to {{count}} students.",
+      "open": "Send fee reminder",
+      "note": "Reminders go only when you send them. Students never see a due alert on Home.",
+      "who": "Parents to remind · {{count}}",
+      "all": "Tick all",
+      "none": "Untick all",
+      "message": "Message",
+      "pickFirst": "Tick parents to see the message each one gets."
     },
     "payments": {
       "from": "From",
@@ -1255,7 +1512,6 @@
       "none": "No batches this year.",
       "notSet": "No fee set yet",
       "summary": "{{total}} · {{first}} by {{firstDue}}, {{second}} by {{secondDue}}",
-      "edit": "Fee of {{batch}}",
       "amount": "Installment {{number}} (₹)",
       "dueOn": "Installment {{number}} due on",
       "hint": "Installment 2 must be due after installment 1."
@@ -1313,7 +1569,12 @@
       "reason": "Reason",
       "adjustHint": "A discount, scholarship or waiver lowers what is owed; a fine adds to it. Entries cannot be edited later.",
       "adjustSaved": "Saved.",
-      "carried": "Carried to next year's plan"
+      "carried": "Carried to next year's plan",
+      "balance": "Balance",
+      "balanceOf": "of {{amount}} for the year",
+      "balanceDue": "{{amount}} due now",
+      "plan": "Fee plan",
+      "receipt": "Receipt"
     },
     "admit": {
       "noSwitch": "The fee plan is set up from the student's profile by someone with the Fees switch.",
@@ -1354,6 +1615,26 @@
       "saved": "Refund recorded.",
       "total_one": "{{count}} refund · {{amount}}",
       "total_other": "{{count}} refunds · {{amount}}"
+    },
+    "tiles": {
+      "collected": "Collected this month",
+      "payments_one": "{{count}} payment",
+      "payments_other": "{{count}} payments",
+      "overdue": "Overdue",
+      "students_one": "{{count}} student",
+      "students_other": "{{count}} students",
+      "dueNow": "Due now",
+      "refunds": "Refunds this year",
+      "refundCount_one": "{{count}} refund",
+      "refundCount_other": "{{count}} refunds"
+    },
+    "receipt": {
+      "title": "Fee receipt",
+      "date": "Date",
+      "student": "Student",
+      "mode": "Mode",
+      "receivedBy": "Received by",
+      "amount": "Amount"
     }
   },
   "myFees": {
@@ -1532,6 +1813,16 @@
       "toGrade_other": "{{count}} to grade",
       "library": "Content library",
       "notFound": "This class is not yours or was removed."
+    },
+    "office": {
+      "library": "Content library · office",
+      "shared": "Shared with the subject’s teacher. You and the teacher can both add, edit or delete here, and students see it straight away.",
+      "homeNote": "Notes, class notes and YouTube links are shared with each teacher. Either of you can add them.",
+      "about": "Notes, recordings and class notes per batch and subject",
+      "classes": "Classes",
+      "allClasses": "All classes",
+      "find": "Find a subject or batch",
+      "pick": "Pick a subject to see its content here."
     }
   },
   "assignments": {
@@ -1714,7 +2005,7 @@
     },
     "class": "Class",
     "batch": "Batch",
-    "whoLabel": "Who reads it",
+    "whoLabel": "Who gets it",
     "reach_one": "Reaches {{count}} person now",
     "reach_other": "Reaches {{count}} people now",
     "teacherHint": "Students of the batch see it once an Admin approves it.",
@@ -1785,7 +2076,19 @@
       "fromCentre": "From your centre",
       "approvalNote": "Office staff approve a post before students see it",
       "officeSaid": "Office: “{{reason}}”"
-    }
+    },
+    "add": "Add announcement",
+    "search": "Search announcements",
+    "count_one": "{{count}} announcement",
+    "count_other": "{{count}} announcements",
+    "pickTitle": "Pick an announcement to see it here",
+    "pickBody": "Or add a new one. Every announcement can be viewed, edited and deleted.",
+    "noMatch": "Try another word, or add a new announcement.",
+    "sendTo": "Send to",
+    "writtenBy": "Written by",
+    "deleteBody": "It has not gone out yet, so nobody has seen it.",
+    "deletePublishedBody": "It leaves everyone’s feed. Notifications already sent stay.",
+    "pushNote": "Goes as a push notification and in Updates."
   },
   "dashboard": {
     "title": "Dashboard",
@@ -1828,19 +2131,42 @@
     "col": {
       "branch": "Branch",
       "students": "Students",
-      "attendance": "Present today",
-      "collected": "Collected (month)",
+      "attendance": "Attendance today",
       "dues": "Dues",
       "overdue": "Overdue",
-      "leave": "Leave requests"
+      "leave": "Leave requests",
+      "needs": "Needs action",
+      "time": "Time",
+      "batch": "Batch",
+      "subject": "Subject",
+      "teacher": "Teacher",
+      "room": "Room",
+      "marked": "Attendance",
+      "collectedIn": "Collected {{month}}"
     },
     "branchLine": "{{students}} students · {{attendance}} present today · dues {{dues}} · {{leave}} leave requests",
     "lecturesTitle": "Today's lectures",
     "noLectures": "No lectures today.",
-    "present": "{{present}}/{{total}} present",
+    "present": "{{present}} of {{total}}",
     "notMarked": "Not marked",
-    "upcoming": "Not yet",
-    "allLectures": "See all {{count}} lectures"
+    "upcoming": "Upcoming",
+    "allLectures": "See all {{count}} lectures",
+    "vsValue": "vs {{value}} in {{period}}",
+    "ofTotal": "{{done}} of {{total}}",
+    "open": "Open",
+    "allCount": "All {{count}}",
+    "branchesNote": "Click a branch to open its dashboard",
+    "toDecide": "{{count}} to decide",
+    "allClear": "All clear",
+    "lowAttendance": "Low attendance",
+    "allBranches": "All branches",
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}"
+    },
+    "changeThisMonth": "{{change}} this month",
+    "changeVs": "{{change}} vs {{period}}"
   },
   "audit": {
     "title": "Audit log",
@@ -1861,7 +2187,14 @@
       "delete": "Removed"
     },
     "searchHint": "Who, or a name or value in the change",
-    "noMatchLoaded": "Nothing matches in the entries loaded so far. Show older entries or change the filters."
+    "noMatchLoaded": "Nothing matches in the entries loaded so far. Show older entries or change the filters.",
+    "changes": "Changes",
+    "col": {
+      "when": "When",
+      "who": "Who",
+      "what": "What",
+      "details": "Details"
+    }
   },
   "problems": {
     "title": "Problem reports",
@@ -1877,22 +2210,22 @@
     },
     "send": "Send report",
     "sent": "Thank you. Your report was sent.",
-    "ownerOnly": "Only the owner (SuperAdmin) reads problem reports.",
+    "ownerOnly": "Only the Centre head reads problem reports.",
     "show": "Show",
     "open": "Open",
-    "resolved": "Resolved",
+    "resolved": "Fixed",
     "noneOpen": "No open reports.",
-    "noneResolved": "No resolved reports yet.",
+    "noneResolved": "No fixed reports yet.",
     "role": {
       "student": "Student",
       "teacher": "Teacher",
-      "admin": "Admin",
-      "super_admin": "SuperAdmin"
+      "admin": "Office staff",
+      "super_admin": "Centre head"
     },
     "where": "From {{where}}",
-    "markResolved": "Mark resolved",
+    "markResolved": "Mark fixed",
     "reopen": "Open again",
-    "resolvedToast": "Marked resolved.",
+    "resolvedToast": "Marked fixed.",
     "reopenedToast": "Opened again.",
     "errors": {
       "message": "Write 10 to 1000 characters."
@@ -1900,7 +2233,16 @@
     "searchHint": "Message, person, branch or screen",
     "sentTitle": "Thanks, it's sent",
     "sentBody": "The centre will look into it. You'll get a notification when it's fixed.",
-    "done": "Done"
+    "done": "Done",
+    "openCount": "Open · {{count}}",
+    "tableTitle": "Reports from the app",
+    "col": {
+      "problem": "Problem",
+      "from": "From",
+      "device": "Device",
+      "when": "When",
+      "status": "Status"
+    }
   },
   "teacherLeave": {
     "title": "My leave",
@@ -1919,7 +2261,6 @@
       "teachers": "Teachers",
       "noneOpen": "No teacher leave is waiting.",
       "noneDecided": "No teacher leave decided in the last 90 days.",
-      "searchHint": "Teacher name or reason",
       "needCount_one": "{{count}} lecture needs a substitute",
       "needCount_other": "{{count}} lectures need a substitute",
       "lectureCount_one": "{{count}} lecture",
@@ -1943,7 +2284,9 @@
       "busy": "Has another lecture then",
       "teaches": "Teaches this subject · free",
       "free": "Free",
-      "set": "{{name}} will take this lecture"
+      "set": "{{name}} will take this lecture",
+      "pickEach": "Pick a substitute for each lecture",
+      "approveCovered": "Approve, {{covered}} of {{count}} covered"
     },
     "myRequests": "My requests",
     "daysTaken_one": "day of leave taken",
@@ -2055,7 +2398,12 @@
     "rateHour": "{{rate}} an hour",
     "rateLecture": "{{rate}} a lecture",
     "lectureCount_one": "{{count}} lecture",
-    "lectureCount_other": "{{count}} lectures"
+    "lectureCount_other": "{{count}} lectures",
+    "pay": "Pay",
+    "toPay": "To pay",
+    "workedOutFrom": "Worked out from lectures actually taken",
+    "bonus": "Bonus",
+    "deduction": "Deduction"
   },
   "quizzes": {
     "add": "New quiz",
@@ -2221,7 +2569,7 @@
     "published": "Results published",
     "notPublished": "Results not published",
     "newTitle": "New exam",
-    "editTitle": "Change exam",
+    "editTitle": "Edit exam",
     "created": "Exam created. Teachers can now enter marks.",
     "saved": "Exam saved.",
     "name": "Exam name",
@@ -2281,6 +2629,40 @@
       "average": "Average",
       "averageSoFar": "Average so far",
       "enterFor": "{{batch}} · enter marks"
+    },
+    "addExam": "Add exam",
+    "search": "Search exams",
+    "count_one": "{{count}} exam",
+    "count_other": "{{count}} exams",
+    "pickTitle": "Pick an exam to see it here",
+    "pickBody": "Or add a new one. Every exam can be viewed, edited and deleted.",
+    "noMatch": "Try another word, or add a new exam.",
+    "results": "Results",
+    "dates": "Dates",
+    "marksIn": "Marks entered",
+    "publishedOn": "Published on {{date}}",
+    "deleteBody": "Its papers and marks are hidden with it. Students no longer see it.",
+    "papers": "Papers",
+    "seeResults": "See results",
+    "create": "Create exam",
+    "examCard": "Exam",
+    "outOfShort": "out of {{max}}",
+    "notInExam": "Not in this exam",
+    "maxMarksShort": "Out of",
+    "passMarksShort": "Pass marks",
+    "resultsTitle": "{{name}} · results",
+    "resultsSub": "{{batch}} · out of {{max}} each",
+    "student": "Student",
+    "total": "Total",
+    "publishCard": "Publish",
+    "publishHint": "Students see marks after you publish",
+    "publishedShort": "Published",
+    "notYet": "Not yet",
+    "stats": {
+      "average": "Average",
+      "passRate": "Pass rate",
+      "students": "Students",
+      "absent": "Absent in a paper"
     }
   },
   "reportCards": {
@@ -2358,7 +2740,9 @@
     "answeredLine_other": "Answered · {{count}} replies",
     "whoSees": "Your teachers and the other students in {{batch}} can read your doubt and its answers.",
     "student": {
-      "title": "Doubt"
+      "title": "Doubt",
+      "listTitle": "Doubts",
+      "listSub": "Ask your subject teacher"
     },
     "teacher": {
       "notAnswered": "Not answered",
@@ -2435,7 +2819,35 @@
       "email": "Enter a valid email address, or leave it empty.",
       "source": "Choose how they heard of us.",
       "notes": "Notes can be up to 2,000 characters."
-    }
+    },
+    "admitShort": "Admit",
+    "detailSub": "Enquiry",
+    "followUpToday": "Follow up today",
+    "followUpShort": "Follow up {{date}}",
+    "stats": {
+      "due": "Follow up today",
+      "month": "This month",
+      "joined": "Admitted",
+      "joinedShare": "{{percent}}% of enquiries",
+      "topSource": "Top source",
+      "topShare": "{{count}} of {{total}}"
+    },
+    "noteAdded": "Note added.",
+    "addNote": "Add a note",
+    "notePlaceholder": "What was said",
+    "addNoteButton": "Add",
+    "deleteTitle": "Delete this enquiry?",
+    "deleteBody": "{{name}} is taken off the enquiries list.",
+    "keep": "Keep",
+    "delete": "Delete enquiry",
+    "deleteSub": "For a duplicate or a wrong entry",
+    "editDetails": "Edit details",
+    "editDetailsSub": "Name, phone, email, class and school",
+    "parent": "Parent",
+    "wants": "Wants",
+    "notSaid": "Not said yet",
+    "parentLine": "parent {{name}}, {{phone}}",
+    "allEnquiries": "All enquiries"
   },
   "promotion": {
     "title": "Promotion",
@@ -2476,7 +2888,9 @@
     "feePlansMissing_one": "{{count}} student has no fee plan yet: the new batch has no fee. Set the batch fee, then make the plan from the student's profile.",
     "feePlansMissing_other": "{{count}} students have no fee plan yet: the new batch has no fee. Set the batch fee, then make the plans from the students' profiles.",
     "scheduled_one": "{{count}} student moves on the new batch's start date. Until then they stay in this batch.",
-    "scheduled_other": "{{count}} students move on the new batch's start date. Until then they stay in this batch."
+    "scheduled_other": "{{count}} students move on the new batch's start date. Until then they stay in this batch.",
+    "willMove": "{{count}} of {{total}} will move up",
+    "tickAll": "Tick all"
   },
   "reports": {
     "title": "Reports",
@@ -2565,7 +2979,17 @@
       "carried_paise": "Carried to next year",
       "on_leave": "On leave"
     },
-    "partial": "These figures cover only the first {{max}} rows. Download the Excel file for the whole period."
+    "partial": "These figures cover only the first {{max}} rows. Download the Excel file for the whole period.",
+    "teachers": {
+      "average": "Class average",
+      "homework": "Homework done",
+      "onTime": "Marked on time",
+      "privacy": "Only office staff and the Centre head see this. Teachers see their own pay, not this page.",
+      "teacher": "Teacher",
+      "lecturesHead": "Lectures",
+      "lectures_one": "{{count}} lecture",
+      "lectures_other": "{{count}} lectures"
+    }
   },
   "profile": {
     "title": "My profile",
@@ -2682,14 +3106,17 @@
     "feeMoved": "{{amount}} fee moved",
     "submit": "Transfer",
     "confirm": "Transfer to {{branch}}",
-    "done": "{{name}} moved to {{branch}}."
+    "done": "{{name}} moved to {{branch}}.",
+    "move": "Move a student",
+    "recent": "Recent",
+    "doneLabel": "Done"
   },
   "dataRequests": {
     "title": "Consent and data requests",
     "log": "Log a request",
     "show": "Show",
     "open": "Open",
-    "handled": "Handled",
+    "handled": "Done",
     "noneOpen": "No open requests.",
     "noneHandled": "No handled requests yet.",
     "kinds": {
@@ -2735,7 +3162,8 @@
     "requestedBy": "Asked by (parent’s name)",
     "note": "Note (optional)",
     "save": "Save request",
-    "logged": "Request saved."
+    "logged": "Request saved.",
+    "openCount": "Waiting · {{count}}"
   },
   "myData": {
     "title": "My data",
@@ -4999,5 +5427,58 @@
     "replaceSub": "Students see the new one",
     "deleteNote": "Delete note",
     "deleteNoteSub": "Removes it for the students too"
+  },
+  "people": {
+    "search": "Anyone, any branch",
+    "show": "Show",
+    "filters": {
+      "all": "Everyone",
+      "student": "Students",
+      "teacher": "Teachers",
+      "admin": "Office staff"
+    },
+    "roles": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "admin": "Office staff"
+    },
+    "allBranches": "Across all branches",
+    "name": "Name",
+    "role": "Role",
+    "branch": "Branch",
+    "what": "Class or subject",
+    "active": "Active",
+    "inactive": "Inactive",
+    "noBatch": "No batch",
+    "noSubjects": "No subjects yet",
+    "officeWork": "Office",
+    "none": "Nobody here yet."
+  },
+  "deleted": {
+    "note": "After 30 days, a person's name, phone and email are removed. Fee and marks records stay, without the name.",
+    "empty": "Nothing was deleted in the last 30 days.",
+    "restore": "Restore",
+    "restoreItem": "Restore {{name}}",
+    "restored": "Restored",
+    "restoredToast": "{{name}} restored.",
+    "failed": "Could not restore it. Try again.",
+    "deletedOn": "deleted {{date}}",
+    "madeInactive": "made inactive",
+    "daysLeft_one": "{{count}} day left to restore",
+    "daysLeft_other": "{{count}} days left to restore",
+    "kinds": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "admin": "Office staff",
+      "room": "Room"
+    },
+    "columns": {
+      "item": "Item",
+      "kind": "Kind",
+      "where": "Where",
+      "when": "Deleted",
+      "left": "Days left",
+      "action": "Restore"
+    }
   }
 }

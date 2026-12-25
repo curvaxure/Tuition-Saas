@@ -1,4 +1,5 @@
 import {
+  ArchiveRestore,
   ArrowUpRight,
   BadgePercent,
   Globe,
@@ -99,6 +100,7 @@ export type NavLabel =
   | 'assignments'
   | 'quizzes'
   | 'doubts'
+  | 'deleted'
   | 'policies'
   | 'supportAccess'
   | 'contactSupport'
@@ -134,6 +136,11 @@ export interface NavItem {
   platformRoles?: PlatformRole[];
   /** Console: the side nav group it sits under. */
   group?: 'platform' | 'public';
+  /**
+   * A page inside another tab's folder (e.g. me/exams): the menu opens it
+   * by its address; it is not a tab route of the section's navigator.
+   */
+  nested?: boolean;
 }
 
 const item = (
@@ -153,6 +160,15 @@ const STUDENT: NavItem[] = [
   // Canvas S-Home: Updates is no longer a tab; Home ("See all updates")
   // and Me (the Updates row) open it.
   item('student', 'announcements', { label: 'updates', icon: Megaphone, tone: 'y' }),
+  // Canvas W-S-Home side nav: Exams and Doubts (wide screens; on phones
+  // they open from Me and Classroom).
+  item('student', 'me/exams', { label: 'exams', icon: FileCheck2, tone: 'p', nested: true }),
+  item('student', 'classroom/doubts', {
+    label: 'doubts',
+    icon: CircleHelp,
+    tone: 'a',
+    nested: true,
+  }),
   item('student', 'chat', { label: 'chat', icon: MessagesSquare }),
   item('student', 'me', { label: 'me', icon: User }),
 ];
@@ -241,6 +257,8 @@ const STAFF: NavItem[] = [
     tone: 'y',
     permission: 'accounts',
   }),
+  // Canvas A-Deleted: enquiries and notes deleted in the last 30 days.
+  item('staff', 'deleted', { label: 'deleted', icon: ArchiveRestore, tone: 'a' }),
   // Chats people reported (M4): the Centre head and the branch's office staff.
   item('staff', 'chat-reports', { label: 'chatReports', icon: MessageSquareWarning, tone: 'a' }),
   item('staff', 'problems', {
@@ -316,7 +334,7 @@ const SIDE_NAV_GROUPS: Partial<Record<Role, readonly NavSectionSpec[]>> = {
     { group: 'tools', names: ['exams', 'enquiries', 'teacher-pay', 'promotion', 'reports'] },
     {
       group: 'centre',
-      names: ['setup', 'audit-log', 'super/consent-requests', 'chat-reports', 'support'],
+      names: ['setup', 'audit-log', 'super/consent-requests', 'chat-reports', 'deleted', 'support'],
     },
   ],
   super_admin: [
@@ -331,6 +349,7 @@ const SIDE_NAV_GROUPS: Partial<Record<Role, readonly NavSectionSpec[]>> = {
         'super/consent-requests',
         'chat-reports',
         'problems',
+        'deleted',
         'super/policies',
         'super/support',
         'billing',

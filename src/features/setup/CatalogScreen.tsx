@@ -1,70 +1,110 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { BookOpen } from 'lucide-react-native';
-import { useState } from 'react';
+import { Flag, Languages } from 'lucide-react-native';
+import { useState, type ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
 import type { z } from 'zod';
 
-import { Card, EmptyState, ListItem, useToast } from '@/components/ui';
+import { useToast } from '@/components/ui';
 import type { CatalogEntry, CatalogTable } from '@/services/setupApi';
 
 import { FormCheckbox, FormTextField, useSaveError } from '@/components/formFields';
-import { EditorCard, QueryView, SectionHeader, PageBody } from '@/components/editor';
+import { ChoiceChips } from '@/components/editor';
+import { ManageForm, ManagePage } from './manage';
 import { useCatalog, useSaveCatalogEntry } from './queries';
 import { catalogSchema, type CatalogForm } from './schema';
 
 /**
- * SuperAdmin: boards (CBSE, State Board…) and mediums (English,
- * Marathi…). Two separate lists shared by every branch; a batch picks one
- * of each, so any board can go with any medium.
+ * Centre head: boards (CBSE, State Board…) and mediums (English,
+ * Marathi…), canvas SA-Boards. Two separate lists shared by every branch;
+ * a batch picks one of each, so any board can go with any medium. Chips
+ * switch between the two lists.
  */
 export function CatalogScreen() {
-  return (
-    <PageBody>
-      <CatalogSection table="boards" />
-      <CatalogSection table="mediums" />
-    </PageBody>
+  const { t } = useTranslation();
+  const [table, setTable] = useState<CatalogTable>('boards');
+  const nav = (
+    <ChoiceChips<CatalogTable>
+      label={t('setup.boards.listsLabel')}
+      oneLine
+      options={(['boards', 'mediums'] as const).map((value) => ({
+        value,
+        label: t(`setup.${value}.title`),
+      }))}
+      value={table}
+      onChange={setTable}
+    />
   );
+  return <CatalogSection key={table} table={table} nav={nav} />;
 }
 
-function CatalogSection({ table }: { table: CatalogTable }) {
+function CatalogSection({ table, nav }: { table: CatalogTable; nav: ReactNode }) {
   const { t } = useTranslation();
   const list = useCatalog(table);
-  const [editing, setEditing] = useState<CatalogEntry | 'new' | null>(null);
+  const save = useSaveCatalogEntry(table);
+  const all = list.data ?? [];
+  const byId = new Map(all.map((entry) => [entry.id, entry]));
+  const status = (entry: CatalogEntry) => t(entry.isActive ? 'setup.active' : 'setup.inactive');
 
   return (
-    <View className="gap-3">
-      <SectionHeader
-        title={t(`setup.${table}.title`)}
-        actionLabel={editing ? undefined : t(`setup.${table}.add`)}
-        onAction={() => setEditing('new')}
-      />
-      {editing ? (
+    <ManagePage
+      nav={nav}
+      icon={table === 'boards' ? Flag : Languages}
+      iconTone="b"
+      labels={{
+        add: t(`setup.${table}.add`),
+        search: t(`setup.${table}.search`),
+        count: t(`setup.${table}.count`, { count: all.length }),
+        name: t(`setup.${table}.name`),
+        pickTitle: t(`setup.${table}.pickTitle`),
+        pickBody: t(`setup.${table}.pickBody`),
+        empty: t(`setup.${table}.empty`),
+        noMatch: t(`setup.${table}.noMatch`),
+      }}
+      columns={[t('setup.manage.status')]}
+      rows={all.map((entry) => ({
+        key: entry.id,
+        title: entry.name,
+        subtitle: status(entry),
+        cells: [status(entry)],
+      }))}
+      pending={list.isPending}
+      error={list.isError}
+      onRetry={() => void list.refetch()}
+      detail={(key) => {
+        const entry = byId.get(key);
+        if (!entry) return null;
+        return {
+          title: entry.name,
+          subtitle: status(entry),
+          fields: [
+            { label: t(`setup.${table}.name`), value: entry.name },
+            { label: t('setup.manage.status'), value: status(entry) },
+          ],
+        };
+      }}
+      form={(key, done) => (
         <CatalogEditor
-          key={editing === 'new' ? 'new' : editing.id}
+          key={key ?? 'new'}
           table={table}
-          entry={editing === 'new' ? null : editing}
-          onDone={() => setEditing(null)}
+          entry={key ? (byId.get(key) ?? null) : null}
+          onDone={done}
         />
-      ) : null}
-      <QueryView pending={list.isPending} error={list.isError} onRetry={() => void list.refetch()}>
-        {list.data?.length ? (
-          <Card padded={false}>
-            {list.data.map((entry) => (
-              <ListItem
-                key={entry.id}
-                title={entry.name}
-                subtitle={entry.isActive ? undefined : t('setup.inactive')}
-                onPress={() => setEditing(entry)}
-              />
-            ))}
-          </Card>
-        ) : (
-          <EmptyState icon={BookOpen} message={t(`setup.${table}.empty`)} />
-        )}
-      </QueryView>
-    </View>
+      )}
+      danger={(key) => {
+        const entry = byId.get(key);
+        if (!entry?.isActive) return null;
+        return {
+          label: t('setup.manage.makeInactive'),
+          confirmTitle: t('setup.manage.makeInactiveTitle', { name: entry.name }),
+          body: t('setup.manage.makeInactiveBody'),
+          confirmLabel: t('setup.manage.makeInactive'),
+          run: async () => {
+            await save.mutateAsync({ id: entry.id, input: { name: entry.name, isActive: false } });
+          },
+        };
+      }}
+    />
   );
 }
 
@@ -97,8 +137,9 @@ function CatalogEditor({
   });
 
   return (
-    <EditorCard
+    <ManageForm
       title={t(entry ? `setup.${table}.edit` : `setup.${table}.add`)}
+      saveLabel={t(entry ? 'setup.manage.saveChanges' : `setup.${table}.add`)}
       onSave={() => void onSave()}
       onCancel={onDone}
       saving={save.isPending}
@@ -106,6 +147,6 @@ function CatalogEditor({
     >
       <FormTextField control={control} name="name" label={t(`setup.${table}.name`)} />
       {entry ? <FormCheckbox control={control} name="isActive" label={t('setup.active')} /> : null}
-    </EditorCard>
+    </ManageForm>
   );
 }

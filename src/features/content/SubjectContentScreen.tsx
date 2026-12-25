@@ -1,7 +1,9 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import {
   ArrowLeft,
+  ChevronLeft,
   FileText,
+  Info,
   NotebookPen,
   Pencil,
   Play,
@@ -9,7 +11,7 @@ import {
   Search,
   Video,
 } from 'lucide-react-native';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -17,7 +19,17 @@ import { ChoiceChips, PageBody, QueryView } from '@/components/editor';
 import { SubjectBanner } from '@/components/SubjectArt';
 import { ListSearch } from '@/components/listSearch';
 import { FileViewer } from '@/components/files/FileViewer';
-import { Button, Card, EmptyState, IconButton, ListItem, Text, useToast } from '@/components/ui';
+import {
+  Button,
+  Card,
+  EmptyState,
+  Heading,
+  Icon,
+  IconButton,
+  ListItem,
+  Text,
+  useToast,
+} from '@/components/ui';
 import { useActiveYear } from '@/features/shell/useActiveYear';
 import { formatDate, formatIstTime, istDate } from '@/lib/dates';
 import { toAppError } from '@/lib/errors';
@@ -50,11 +62,30 @@ type Editing =
  * written from the lecture page and can be changed here.
  */
 export function SubjectContentScreen({ section }: { section: ContentSection }) {
-  const { t } = useTranslation();
   const { batchId = '', subjectId = '' } = useLocalSearchParams<{
     batchId: string;
     subjectId: string;
   }>();
+  return <SubjectContentBody section={section} batchId={batchId} subjectId={subjectId} />;
+}
+
+/**
+ * The page body for one batch and subject. `embedded`: inside the wide
+ * office Content page (canvas W-A-Content right column), without the back
+ * row and page padding.
+ */
+export function SubjectContentBody({
+  section,
+  batchId,
+  subjectId,
+  embedded = false,
+}: {
+  section: ContentSection;
+  batchId: string;
+  subjectId: string;
+  embedded?: boolean;
+}) {
+  const { t } = useTranslation();
   const scope = useContentScope(section);
   const { isPastYear } = useActiveYear();
   const subjects = useContentSubjects(scope.branchId, scope.yearId, scope.ready);
@@ -84,21 +115,45 @@ export function SubjectContentScreen({ section }: { section: ContentSection }) {
   const goBack = () => (router.canGoBack() ? router.back() : router.replace(home as never));
   const done = () => setEditing(null);
 
+  const staff = section === 'staff';
+  const Frame = embedded ? EmbeddedFrame : PageBody;
   return (
-    <PageBody>
-      <View className="flex-row">
-        <Button
-          label={t(`content.home.${section}`)}
-          icon={ArrowLeft}
-          variant="ghost"
-          onPress={goBack}
-        />
-      </View>
+    <Frame>
+      {embedded ? null : staff ? (
+        // Canvas A-Subject .top: back, "Batch · Subject", "Content library · office".
+        <View className="flex-row items-center gap-2.5">
+          <IconButton
+            icon={ChevronLeft}
+            size={24}
+            accessibilityLabel={t('content.home.staff')}
+            onPress={goBack}
+            className="-ml-2"
+          />
+          <View className="min-w-0 flex-1">
+            <Heading variant="title" numberOfLines={1}>
+              {subject ? `${subject.batchName} · ${subject.subjectName}` : t('content.home.staff')}
+            </Heading>
+            <Text variant="small" tone="muted" className="font-medium">
+              {t('content.office.library')}
+            </Text>
+          </View>
+        </View>
+      ) : (
+        <View className="flex-row">
+          <Button
+            label={t(`content.home.${section}`)}
+            icon={ArrowLeft}
+            variant="ghost"
+            onPress={goBack}
+          />
+        </View>
+      )}
       {subject ? (
         <View accessibilityRole="header">
           <SubjectBanner name={subject.subjectName} subtitle={subject.batchName} size="page" />
         </View>
       ) : null}
+      {staff ? <SharedNote text={t('content.office.shared')} /> : null}
       <ChoiceChips
         label={t('content.show')}
         oneLine
@@ -200,7 +255,23 @@ export function SubjectContentScreen({ section }: { section: ContentSection }) {
           )}
         </QueryView>
       )}
-    </PageBody>
+    </Frame>
+  );
+}
+
+function EmbeddedFrame({ children }: { children: ReactNode }) {
+  return <View className="gap-3.5">{children}</View>;
+}
+
+/** Canvas blue note (A-Content, A-Subject): content is shared with the teachers. */
+export function SharedNote({ text }: { text: string }) {
+  return (
+    <Card tone="info" padded={false} className="flex-row items-center gap-2.5 px-3.5 py-2.5">
+      <Icon icon={Info} size={18} tone="accent2" />
+      <Text variant="small" className="flex-1">
+        {text}
+      </Text>
+    </Card>
   );
 }
 

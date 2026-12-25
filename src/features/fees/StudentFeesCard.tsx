@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { FileText, IndianRupee, Plus, Undo2 } from 'lucide-react-native';
+import { IndianRupee, Plus, RefreshCw } from 'lucide-react-native';
 import { useState } from 'react';
 import { useForm, useWatch, type Control, type FieldValues, type Path } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -8,12 +8,11 @@ import type { z } from 'zod';
 
 import { QueryView } from '@/components/editor';
 import { FormDateField, FormSelect, FormTextField, useSaveError } from '@/components/formFields';
-import { Button, Card, Text, TextField, useToast } from '@/components/ui';
-import { addDays, formatDate, formatMoment, todayIst } from '@/lib/dates';
-import { toAppError } from '@/lib/errors';
+import { Button, Card, Text, useToast } from '@/components/ui';
+import { addDays, todayIst } from '@/lib/dates';
+import { useBreakpoint } from '@/lib/useBreakpoint';
 import { formatRupees, rupeesToPaise } from '@/lib/money';
-import type { Adjustment, StudentFees } from '@/services/feesApi';
-import { openFile } from '@/services/openFile';
+import type { StudentFees } from '@/services/feesApi';
 
 import { PaymentForm } from './PaymentForm';
 import {
@@ -22,7 +21,6 @@ import {
   useCreateFeePlan,
   useRecordRefund,
   useStudentFees,
-  useWaiveFine,
 } from './queries';
 import {
   adjustmentSchema,
@@ -33,18 +31,27 @@ import {
   type PlanForm,
   type RefundForm,
 } from './schema';
-import { InstallmentStatusLabel } from './status';
+import {
+  BalanceTile,
+  InstallmentsCard,
+  OtherHistory,
+  PaymentsList,
+  PlanLines,
+} from './StudentFeesParts';
 
 type Panel = 'pay' | 'adjust' | 'refund' | null;
 
 /**
- * The student's fees on their profile (Fees switch, or SuperAdmin): set
- * up the year's plan from the batch fee, then installments, payments
- * with receipts, discounts and fines (late fees can be waived), refunds,
- * and the reminders sent.
+ * The student's fees on their profile (Fees switch, or Centre head; canvas
+ * A-StudentFees, W-A-StudentFees): set up the year's plan from the batch
+ * fee, then the balance, installments, payments with receipts, discounts
+ * and fines (late fees can be waived), refunds and the reminders sent.
+ * Phones stack them; wide screens put the balance, plan and actions in a
+ * side column.
  */
 export function StudentFeesCard({ studentId, fullName }: { studentId: string; fullName: string }) {
   const { t } = useTranslation();
+  const wide = useBreakpoint() !== 'phone';
   const canHandle = useCanHandleFees();
   const fees = useStudentFees(canHandle ? studentId : null);
   const [panel, setPanel] = useState<Panel>(null);
@@ -53,205 +60,78 @@ export function StudentFeesCard({ studentId, fullName }: { studentId: string; fu
   if (panel === 'pay')
     return <PaymentForm studentId={studentId} fullName={fullName} onDone={() => setPanel(null)} />;
 
+  const data = fees.data;
+  const actions = data ? (
+    panel === 'adjust' ? (
+      <AdjustmentEditor planId={data.planId} onDone={() => setPanel(null)} />
+    ) : panel === 'refund' ? (
+      <RefundEditor fees={data} onDone={() => setPanel(null)} />
+    ) : (
+      <View className="gap-2.5">
+        <View className="flex-row gap-3">
+          <Button
+            label={t('fees.recordPayment')}
+            icon={Plus}
+            className="flex-1"
+            onPress={() => setPanel('pay')}
+          />
+          {data.totals.paidPaise - data.totals.refundedPaise > 0 ? (
+            <Button
+              label={t('fees.refund.action')}
+              icon={RefreshCw}
+              variant="outline"
+              className="flex-1"
+              onPress={() => setPanel('refund')}
+            />
+          ) : null}
+        </View>
+        <Button
+          label={t('fees.card.adjust')}
+          icon={IndianRupee}
+          variant="secondary"
+          fullWidth
+          onPress={() => setPanel('adjust')}
+        />
+      </View>
+    )
+  ) : null;
+
   return (
-    <Card className="gap-4">
-      <Text variant="heading">
-        {fees.data ? t('fees.card.titleYear', { year: fees.data.yearLabel }) : t('fees.title')}
+    <View className="gap-3">
+      <Text accessibilityRole="header" variant="heading">
+        {data ? t('fees.card.titleYear', { year: data.yearLabel }) : t('fees.title')}
       </Text>
       <QueryView pending={fees.isPending} error={fees.isError} onRetry={() => void fees.refetch()}>
-        {fees.data ? (
-          <View className="gap-4">
-            <Summary fees={fees.data} />
-            {panel === 'adjust' ? (
-              <AdjustmentEditor planId={fees.data.planId} onDone={() => setPanel(null)} />
-            ) : panel === 'refund' ? (
-              <RefundEditor fees={fees.data} onDone={() => setPanel(null)} />
-            ) : (
-              <View className="flex-row flex-wrap gap-2">
-                <Button
-                  label={t('fees.recordPayment')}
-                  icon={IndianRupee}
-                  onPress={() => setPanel('pay')}
-                />
-                <Button
-                  label={t('fees.card.adjust')}
-                  icon={Plus}
-                  variant="secondary"
-                  onPress={() => setPanel('adjust')}
-                />
-                {fees.data.totals.paidPaise - fees.data.totals.refundedPaise > 0 ? (
-                  <Button
-                    label={t('fees.refund.action')}
-                    icon={Undo2}
-                    variant="secondary"
-                    onPress={() => setPanel('refund')}
-                  />
-                ) : null}
+        {data ? (
+          wide ? (
+            <View className="flex-row items-start gap-4.5">
+              <View className="min-w-0 flex-1 gap-3">
+                <InstallmentsCard fees={data} />
+                <PaymentsList fees={data} />
+                <OtherHistory fees={data} />
               </View>
-            )}
-            <History fees={fees.data} />
-          </View>
+              <View className="w-aside gap-4">
+                <BalanceTile fees={data} />
+                {actions}
+                <PlanLines fees={data} />
+              </View>
+            </View>
+          ) : (
+            <>
+              <BalanceTile fees={data} />
+              <InstallmentsCard fees={data} />
+              <PaymentsList fees={data} />
+              {actions}
+              <PlanLines fees={data} />
+              <OtherHistory fees={data} />
+            </>
+          )
         ) : (
-          <PlanSetup studentId={studentId} />
+          <Card>
+            <PlanSetup studentId={studentId} />
+          </Card>
         )}
       </QueryView>
-    </Card>
-  );
-}
-
-function Line({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
-  return (
-    <View className="flex-row items-center justify-between gap-3">
-      <Text tone="secondary" className="flex-1">
-        {label}
-      </Text>
-      <Text variant={strong ? 'bodyStrong' : 'body'} numeric>
-        {value}
-      </Text>
-    </View>
-  );
-}
-
-function Summary({ fees }: { fees: StudentFees }) {
-  const { t } = useTranslation();
-  const x = fees.totals;
-  const reductions = x.discountsPaise + x.scholarshipsPaise + x.waiversPaise;
-  return (
-    <View className="w-full max-w-reading gap-4">
-      <View className="gap-1">
-        <Text tone="secondary">{fees.batchName}</Text>
-        <Line label={t('fees.card.yearFee')} value={formatRupees(x.installmentsPaise)} />
-        {x.openingPaise > 0 ? (
-          <Line label={t('fees.opening')} value={formatRupees(x.openingPaise)} />
-        ) : null}
-        {reductions > 0 ? (
-          <Line label={t('fees.card.reductions')} value={`− ${formatRupees(reductions)}`} />
-        ) : null}
-        {x.finesPaise > 0 ? (
-          <Line label={t('fees.card.fines')} value={formatRupees(x.finesPaise)} />
-        ) : null}
-        {x.carriedPaise > 0 ? (
-          <Line label={t('fees.card.carried')} value={`− ${formatRupees(x.carriedPaise)}`} />
-        ) : null}
-        <Line label={t('fees.card.paid')} value={formatRupees(x.paidPaise - x.refundedPaise)} />
-        <Line
-          label={t('fees.card.dueNow')}
-          value={formatRupees(Math.max(x.dueNowPaise, 0))}
-          strong
-        />
-        <Line label={t('fees.card.left')} value={formatRupees(x.outstandingPaise)} />
-      </View>
-      <View className="gap-2">
-        {fees.installments.map((i) => (
-          <View
-            key={i.id}
-            className="flex-row flex-wrap items-center justify-between gap-2 rounded-md border border-default p-3"
-          >
-            <View className="min-w-0 flex-1">
-              <Text variant="bodyStrong">{t('fees.installment', { number: i.seq })}</Text>
-              <Text variant="small" tone="secondary">
-                {t('fees.card.installmentLine', {
-                  amount: formatRupees(i.amountPaise),
-                  date: formatDate(i.dueOn),
-                })}
-              </Text>
-            </View>
-            <InstallmentStatusLabel status={i.status} />
-          </View>
-        ))}
-      </View>
-    </View>
-  );
-}
-
-function History({ fees }: { fees: StudentFees }) {
-  const { t } = useTranslation();
-  const toast = useToast();
-  return (
-    <View className="gap-4">
-      {fees.payments.length ? (
-        <View className="gap-2">
-          <Text variant="small" tone="secondary" className="font-semibold">
-            {t('fees.card.payments')}
-          </Text>
-          {fees.payments.map((p) => (
-            <View key={p.id} className="flex-row flex-wrap items-center justify-between gap-2">
-              <View className="min-w-0 flex-1">
-                <Text numeric>
-                  {p.amountPaise < 0
-                    ? t('fees.card.cancelled', { amount: formatRupees(-p.amountPaise) })
-                    : formatRupees(p.amountPaise)}
-                </Text>
-                <Text variant="small" tone="secondary">
-                  {[formatDate(p.paidOn), t(`fees.mode.${p.mode}`), p.receiptNumber, p.reason]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </Text>
-              </View>
-              {p.receiptFileId ? (
-                <Button
-                  label={t('fees.viewPdf')}
-                  icon={FileText}
-                  variant="ghost"
-                  onPress={() =>
-                    openFile(p.receiptFileId ?? '').catch((error: unknown) =>
-                      toast.show(t(toAppError(error).messageKey), 'error'),
-                    )
-                  }
-                />
-              ) : null}
-            </View>
-          ))}
-        </View>
-      ) : null}
-      {fees.adjustments.length ? (
-        <View className="gap-2">
-          <Text variant="small" tone="secondary" className="font-semibold">
-            {t('fees.card.adjustments')}
-          </Text>
-          {fees.adjustments.map((a) => (
-            <AdjustmentRow key={a.id} adjustment={a} />
-          ))}
-        </View>
-      ) : null}
-      {fees.refunds.length ? (
-        <View className="gap-2">
-          <Text variant="small" tone="secondary" className="font-semibold">
-            {t('fees.refund.title')}
-          </Text>
-          {fees.refunds.map((r) => (
-            <View key={r.id}>
-              <Text numeric>{`− ${formatRupees(r.amountPaise)}`}</Text>
-              <Text variant="small" tone="secondary">
-                {[formatDate(r.refundedOn), t(`fees.mode.${r.mode}`), r.reference, r.reason]
-                  .filter(Boolean)
-                  .join(' · ')}
-              </Text>
-            </View>
-          ))}
-        </View>
-      ) : null}
-      {fees.reminders.length ? (
-        <View className="gap-2">
-          <Text variant="small" tone="secondary" className="font-semibold">
-            {t('fees.card.reminders')}
-          </Text>
-          {fees.reminders.map((r) => (
-            <View key={r.id}>
-              <Text>{r.message}</Text>
-              <Text variant="small" tone="secondary">
-                {[
-                  formatMoment(r.sentAt),
-                  r.sentBy,
-                  r.channel === 'app_email' ? t('fees.card.alsoEmailed') : null,
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-              </Text>
-            </View>
-          ))}
-        </View>
-      ) : null}
     </View>
   );
 }
@@ -436,81 +316,6 @@ function AdjustmentEditor({ planId, onDone }: { planId: string; onDone: () => vo
 }
 
 /** One discount, fine or waiver; an unwaived fine can be waived with a reason. */
-function AdjustmentRow({ adjustment: a }: { adjustment: Adjustment }) {
-  const { t } = useTranslation();
-  const toast = useToast();
-  const waive = useWaiveFine();
-  const error = useSaveError(waive.error);
-  const [open, setOpen] = useState(false);
-  const [reason, setReason] = useState('');
-  const label = a.lateFee ? t('fees.lateFee.label') : t(`fees.kind.${a.kind}`);
-  const sign = a.kind === 'fine' ? '' : '− ';
-  const canWaive = a.kind === 'fine' && !a.waived;
-  const tooShort = reason.trim().length < 3;
-
-  return (
-    <View className="gap-2">
-      <View className="flex-row flex-wrap items-center justify-between gap-2">
-        <View className="min-w-0 flex-1">
-          <Text numeric>{`${label}: ${sign}${formatRupees(a.amountPaise)}`}</Text>
-          <Text variant="small" tone="secondary">
-            {[
-              a.reason,
-              formatDate(a.createdAt.slice(0, 10)),
-              a.waived ? t('fees.lateFee.waived') : null,
-            ]
-              .filter(Boolean)
-              .join(' · ')}
-          </Text>
-        </View>
-        {canWaive && !open ? (
-          <Button label={t('fees.lateFee.waive')} variant="ghost" onPress={() => setOpen(true)} />
-        ) : null}
-      </View>
-      {open ? (
-        <View className="gap-3 rounded-md border border-default p-3">
-          <TextField
-            label={t('fees.lateFee.waiveReason')}
-            value={reason}
-            onChangeText={setReason}
-            maxLength={300}
-          />
-          {error ? (
-            <Text tone="error" accessibilityRole="alert">
-              {error}
-            </Text>
-          ) : null}
-          <View className="flex-row flex-wrap gap-2">
-            <Button
-              label={t('fees.lateFee.waiveConfirm', { amount: formatRupees(a.amountPaise) })}
-              disabled={tooShort}
-              loading={waive.isPending}
-              onPress={() =>
-                waive.mutate(
-                  { fineId: a.id, reason: reason.trim() },
-                  {
-                    onSuccess: () => {
-                      toast.show(t('fees.lateFee.waivedToast'), 'success');
-                      setOpen(false);
-                      setReason('');
-                    },
-                  },
-                )
-              }
-            />
-            <Button
-              label={t('fees.form.cancel')}
-              variant="ghost"
-              disabled={waive.isPending}
-              onPress={() => setOpen(false)}
-            />
-          </View>
-        </View>
-      ) : null}
-    </View>
-  );
-}
-
 /** Money given back to the family; at most what they have paid (less earlier refunds). */
 function RefundEditor({ fees, onDone }: { fees: StudentFees; onDone: () => void }) {
   const { t } = useTranslation();

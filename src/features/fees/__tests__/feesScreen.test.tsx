@@ -145,18 +145,18 @@ describe('FeesScreen', () => {
     mockSend.mockResolvedValue({ sent: 1, skipped: [] });
     await wrap(<FeesScreen />);
     expect(await screen.findByText('Diya Patil')).toBeTruthy();
-    expect(screen.getByText('Overdue 12 days')).toBeTruthy();
+    expect(screen.getByText(/Overdue 12 days/)).toBeTruthy();
 
     await fireEvent.press(screen.getByLabelText('Filter: All dues'));
     await fireEvent.press(screen.getByRole('radio', { name: 'Overdue' }));
     await waitFor(() => expect(screen.queryByText('Diya Patil')).toBeNull());
 
+    await fireEvent.press(screen.getByText('Send fee reminder'));
     await fireEvent.press(screen.getByRole('checkbox', { name: 'Aarav Shah' }));
-    await fireEvent.press(screen.getByText('Send reminder to 1 student'));
     expect(
       await screen.findByText('Installment 1 of ₹30,000 is pending. Please pay at the front desk.'),
     ).toBeTruthy();
-    await fireEvent.press(screen.getByText('Send to 1 student'));
+    await fireEvent.press(screen.getByText('Send to 1 parent'));
     await waitFor(() => expect(mockSend).toHaveBeenCalledWith(['p1']));
     expect(await screen.findByText('Reminder sent to 1 student.')).toBeTruthy();
   });
@@ -171,7 +171,7 @@ describe('FeesScreen', () => {
     });
     await wrap(<FeesScreen />);
     await screen.findByText('Aarav Shah');
-    await fireEvent.press(screen.getAllByText('Record payment')[1]);
+    await fireEvent.press(screen.getByLabelText('Record payment for Aarav Shah'));
     expect(await screen.findByText('Due now: ₹30,000')).toBeTruthy();
 
     await fireEvent.changeText(screen.getByLabelText('Amount (₹)'), '35000');

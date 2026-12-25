@@ -192,8 +192,8 @@ Requests for the Admin screen (waiting, or decided in the last 90 days).
 | `enabled` | `boolean` | no | default `true` |
 
 - **Returns:** `UseQueryResult<leaveApi.LeaveRequest[], Error>`
-- **Used in** 2 files, 2 places:
-  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [97](../../src/features/leave/StaffLeaveScreen.tsx#L97)
+- **Used in** 2 files, 3 places:
+  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [69](../../src/features/leave/StaffLeaveScreen.tsx#L69), [185](../../src/features/leave/StaffLeaveScreen.tsx#L185)
   - [src/features/shell/useNavKeep.ts](../../src/features/shell/useNavKeep.ts) lines [16](../../src/features/shell/useNavKeep.ts#L16)
 
 #### `useDecideLeave` — hook · [line 55](../../src/features/leave/queries.ts#L55)
@@ -201,7 +201,7 @@ Requests for the Admin screen (waiting, or decided in the last 90 days).
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, leaveApi.Decision, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [205](../../src/features/leave/StaffLeaveScreen.tsx#L205)
+  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [244](../../src/features/leave/StaffLeaveScreen.tsx#L244)
 
 #### `useLeaveRealtime` — hook · [line 68](../../src/features/leave/queries.ts#L68)
 
@@ -214,7 +214,7 @@ Staff only: refetch the request lists when a request of the branch changes.
 
 - **Returns:** `void`
 - **Used in** 1 file, 1 place:
-  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [98](../../src/features/leave/StaffLeaveScreen.tsx#L98)
+  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [186](../../src/features/leave/StaffLeaveScreen.tsx#L186)
 
 ### src/features/leave/schema.ts
 
@@ -261,7 +261,7 @@ The Admin's note about the call with the parent.
 
 - **Type:** `z.ZodObject<{ callNote: z.ZodString; }, z.core.$strip>`
 - **Used in** 1 file, 1 place:
-  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [208](../../src/features/leave/StaffLeaveScreen.tsx#L208)
+  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [247](../../src/features/leave/StaffLeaveScreen.tsx#L247)
 
 #### `DecisionForm` — type · [line 61](../../src/features/leave/schema.ts#L61)
 
@@ -270,7 +270,7 @@ The Admin's note about the call with the parent.
 | `callNote` | `string` | yes |  |
 
 - **Used in** 1 file, 1 place:
-  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [207](../../src/features/leave/StaffLeaveScreen.tsx#L207)
+  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [246](../../src/features/leave/StaffLeaveScreen.tsx#L246)
 
 #### `isRequestableRange` — function · [line 64](../../src/features/leave/schema.ts#L64)
 
@@ -289,7 +289,7 @@ True when the range is one the database would accept (for the preview).
 
 ### src/features/leave/StaffLeaveScreen.tsx
 
-[src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) · 330 lines
+[src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) · 393 lines
 
 **Imports**
 
@@ -297,20 +297,20 @@ True when the range is one the database would accept (for the preview).
 |---|---|
 | `@hookform/resolvers/zod` | `zodResolver` |
 | `expo-router` | `useLocalSearchParams` |
-| `lucide-react-native` | `ArrowLeft`, `CalendarOff`, `Check`, `Phone`, `X` |
+| `lucide-react-native` | `ArrowLeft`, `CalendarOff`, `Check`, `ChevronRight`, `Phone`, `UserRoundX` |
 | `react` | `useState` |
 | `react-hook-form` | `useForm` |
 | `react-i18next` | `useTranslation` |
-| `react-native` | `Linking`, `View` |
-| [src/components/editor.tsx](../../src/components/editor.tsx) | `ChoiceChips`, `PageBody`, `QueryView` |
+| `react-native` | `Linking`, `Pressable`, `View` |
+| [src/components/editor.tsx](../../src/components/editor.tsx) | `QueryView` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `FormTextField`, `useSaveError` |
-| [src/components/listSearch.tsx](../../src/components/listSearch.tsx) | `ListSearch` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `EmptyState`, `Heading`, `ListItem`, `Text`, `useToast` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Avatar`, `Button`, `Card`, `EmptyState`, `Heading`, `Icon`, `ListItem`, `Segmented`, `Text`, `useToast` |
 | [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) | `useSession` |
+| [src/features/office/index.ts](../../src/features/office/index.ts) | `OfficePage` |
 | [src/features/setup/parts.tsx](../../src/features/setup/parts.tsx) | `useWorkingBranch` |
 | [src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) | `StaffTeacherLeave` |
+| [src/features/teacherLeave/queries.ts](../../src/features/teacherLeave/queries.ts) | `useTeacherLeaves` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `formatDateRange`, `formatMoment` |
-| [src/lib/search.ts](../../src/lib/search.ts) | `matchesText` |
 | [src/lib/useBreakpoint.ts](../../src/lib/useBreakpoint.ts) | `useBreakpoint` |
 | [src/services/leaveApi.ts](../../src/services/leaveApi.ts) (types) | `LeaveRequest` |
 | [src/features/leave/queries.ts](../../src/features/leave/queries.ts) | `useDecideLeave`, `useLeaveRealtime`, `useLeaveRequests` |
@@ -319,17 +319,17 @@ True when the range is one the database would accept (for the preview).
 
 **Exports**
 
-#### `useCanDecideLeave` — hook · [line 29](../../src/features/leave/StaffLeaveScreen.tsx#L29)
+#### `useCanDecideLeave` — hook · [line 47](../../src/features/leave/StaffLeaveScreen.tsx#L47)
 
-Whether the signed-in person may approve or reject (Academics switch, or SuperAdmin).
+Whether the signed-in person may approve or reject (Academics switch, or Centre head).
 
 - **Parameters:** none
 - **Returns:** `boolean`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `StaffLeaveScreen` — component · [line 41](../../src/features/leave/StaffLeaveScreen.tsx#L41)
+#### `StaffLeaveScreen` — component · [line 61](../../src/features/leave/StaffLeaveScreen.tsx#L61)
 
-Admin leave requests: waiting (oldest first) or decided. List on the left and the request on the right on wide screens; on phones the request opens in place of the list. New requests arrive live.
+Office leave requests (canvas A-LeaveRequests, W-A-LeaveRequests, A-TeacherLeave, W-A-TeacherLeave). Students' requests: waiting (oldest first) or decided; phones show each request as a card with its call and decision, and a yellow card leads to teacher leave; wide screens show the list (340) beside the open request. New requests arrive live.
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -361,8 +361,8 @@ A leave request's status in style B (withdrawn shows like cancelled).
 - **Returns:** `JSX.Element`
 - **Used in** 5 files, 7 places:
   - [src/features/leave/MyLeaveScreen.tsx](../../src/features/leave/MyLeaveScreen.tsx) lines [77](../../src/features/leave/MyLeaveScreen.tsx#L77)
-  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [127](../../src/features/leave/StaffLeaveScreen.tsx#L127), [233](../../src/features/leave/StaffLeaveScreen.tsx#L233)
+  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [210](../../src/features/leave/StaffLeaveScreen.tsx#L210), [282](../../src/features/leave/StaffLeaveScreen.tsx#L282)
   - [src/features/student/StudentMeScreen.tsx](../../src/features/student/StudentMeScreen.tsx) lines [452](../../src/features/student/StudentMeScreen.tsx#L452)
-  - [src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) lines [88](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L88), [193](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L193)
+  - [src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) lines [81](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L81), [179](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L179)
   - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [309](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L309)
 

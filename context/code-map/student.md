@@ -160,7 +160,7 @@ A lecture row inside a web card (canvas W-S-Home "Today"): the time in bold, a 4
 
 ### src/features/student/parts.tsx
 
-[src/features/student/parts.tsx](../../src/features/student/parts.tsx) · 466 lines
+[src/features/student/parts.tsx](../../src/features/student/parts.tsx) · 469 lines
 
 **Imports**
 
@@ -191,7 +191,7 @@ The scrolling page (canvas `.scroll`: 8 / 16 / 28 padding, 12 gap; web `.main`: 
 | `reading` | `boolean \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 20 files, 66 places:
+- **Used in** 21 files, 70 places:
   - [src/features/announcements/StudentUpdatesScreen.tsx](../../src/features/announcements/StudentUpdatesScreen.tsx) lines [32](../../src/features/announcements/StudentUpdatesScreen.tsx#L32), [58](../../src/features/announcements/StudentUpdatesScreen.tsx#L58)
   - [src/features/assignments/StudentAnswer.tsx](../../src/features/assignments/StudentAnswer.tsx) lines [128](../../src/features/assignments/StudentAnswer.tsx#L128), [131](../../src/features/assignments/StudentAnswer.tsx#L131), [179](../../src/features/assignments/StudentAnswer.tsx#L179), [257](../../src/features/assignments/StudentAnswer.tsx#L257)
   - [src/features/assignments/StudentAssignmentScreen.tsx](../../src/features/assignments/StudentAssignmentScreen.tsx) lines [38](../../src/features/assignments/StudentAssignmentScreen.tsx#L38), [40](../../src/features/assignments/StudentAssignmentScreen.tsx#L40)
@@ -201,6 +201,7 @@ The scrolling page (canvas `.scroll`: 8 / 16 / 28 padding, 12 gap; web `.main`: 
   - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [42](../../src/features/dataRequests/MyDataScreen.tsx#L42), [148](../../src/features/dataRequests/MyDataScreen.tsx#L148)
   - [src/features/doubts/AskDoubtScreen.tsx](../../src/features/doubts/AskDoubtScreen.tsx) lines [82](../../src/features/doubts/AskDoubtScreen.tsx#L82), [84](../../src/features/doubts/AskDoubtScreen.tsx#L84), [181](../../src/features/doubts/AskDoubtScreen.tsx#L181), [203](../../src/features/doubts/AskDoubtScreen.tsx#L203), [206](../../src/features/doubts/AskDoubtScreen.tsx#L206), [218](../../src/features/doubts/AskDoubtScreen.tsx#L218)
   - [src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) lines [63](../../src/features/doubts/StudentDoubtScreen.tsx#L63), [65](../../src/features/doubts/StudentDoubtScreen.tsx#L65), [71](../../src/features/doubts/StudentDoubtScreen.tsx#L71), [88](../../src/features/doubts/StudentDoubtScreen.tsx#L88)
+  - [src/features/doubts/StudentDoubtsScreen.tsx](../../src/features/doubts/StudentDoubtsScreen.tsx) lines [52](../../src/features/doubts/StudentDoubtsScreen.tsx#L52), [54](../../src/features/doubts/StudentDoubtsScreen.tsx#L54), [90](../../src/features/doubts/StudentDoubtsScreen.tsx#L90), [117](../../src/features/doubts/StudentDoubtsScreen.tsx#L117)
   - [src/features/exams/MyExamsScreen.tsx](../../src/features/exams/MyExamsScreen.tsx) lines [68](../../src/features/exams/MyExamsScreen.tsx#L68), [116](../../src/features/exams/MyExamsScreen.tsx#L116)
   - [src/features/fees/MyFeesScreen.tsx](../../src/features/fees/MyFeesScreen.tsx) lines [30](../../src/features/fees/MyFeesScreen.tsx#L30), [51](../../src/features/fees/MyFeesScreen.tsx#L51)
   - [src/features/fees/StudentReceiptScreen.tsx](../../src/features/fees/StudentReceiptScreen.tsx) lines [50](../../src/features/fees/StudentReceiptScreen.tsx#L50), [59](../../src/features/fees/StudentReceiptScreen.tsx#L59)
@@ -213,18 +214,18 @@ The scrolling page (canvas `.scroll`: 8 / 16 / 28 padding, 12 gap; web `.main`: 
   - [src/features/timetable/StudentLectureScreen.tsx](../../src/features/timetable/StudentLectureScreen.tsx) lines [64](../../src/features/timetable/StudentLectureScreen.tsx#L64), [73](../../src/features/timetable/StudentLectureScreen.tsx#L73)
   - [src/features/timetable/StudentTimetableScreen.tsx](../../src/features/timetable/StudentTimetableScreen.tsx) lines [93](../../src/features/timetable/StudentTimetableScreen.tsx#L93), [112](../../src/features/timetable/StudentTimetableScreen.tsx#L112), [118](../../src/features/timetable/StudentTimetableScreen.tsx#L118), [193](../../src/features/timetable/StudentTimetableScreen.tsx#L193)
 
-#### `PageHeader` — component · [line 49](../../src/features/student/parts.tsx#L49)
+#### `PageHeader` — component · [line 50](../../src/features/student/parts.tsx#L50)
 
-A sub-page's head (canvas `.top` with `.back`): the back arrow, the page title (20/26 bold) and a muted line under it. Back goes to `fallback` when there is no history (a link opened straight).
+A sub-page's head (canvas `.top` with `.back`): the back arrow, the page title (20/26 bold) and a muted line under it. Back goes to `fallback` when there is no history (a link opened straight). Without `fallback` (a page of the side nav) there is no back arrow.
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
 | `title` | `string` | yes |  |
 | `sub` | `string \| undefined` | no |  |
-| `fallback` | `string` | yes |  |
+| `fallback` | `string \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 15 files, 17 places:
+- **Used in** 16 files, 18 places:
   - [src/features/announcements/StudentUpdatesScreen.tsx](../../src/features/announcements/StudentUpdatesScreen.tsx) lines [33](../../src/features/announcements/StudentUpdatesScreen.tsx#L33)
   - [src/features/assignments/StudentAssignmentScreen.tsx](../../src/features/assignments/StudentAssignmentScreen.tsx) lines [53](../../src/features/assignments/StudentAssignmentScreen.tsx#L53)
   - [src/features/attendance/MyAttendanceScreen.tsx](../../src/features/attendance/MyAttendanceScreen.tsx) lines [77](../../src/features/attendance/MyAttendanceScreen.tsx#L77)
@@ -232,6 +233,7 @@ A sub-page's head (canvas `.top` with `.back`): the back arrow, the page title (
   - [src/features/dataRequests/MyDataScreen.tsx](../../src/features/dataRequests/MyDataScreen.tsx) lines [43](../../src/features/dataRequests/MyDataScreen.tsx#L43)
   - [src/features/doubts/AskDoubtScreen.tsx](../../src/features/doubts/AskDoubtScreen.tsx) lines [88](../../src/features/doubts/AskDoubtScreen.tsx#L88)
   - [src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) lines [72](../../src/features/doubts/StudentDoubtScreen.tsx#L72)
+  - [src/features/doubts/StudentDoubtsScreen.tsx](../../src/features/doubts/StudentDoubtsScreen.tsx) lines [91](../../src/features/doubts/StudentDoubtsScreen.tsx#L91)
   - [src/features/exams/MyExamsScreen.tsx](../../src/features/exams/MyExamsScreen.tsx) lines [69](../../src/features/exams/MyExamsScreen.tsx#L69)
   - [src/features/fees/MyFeesScreen.tsx](../../src/features/fees/MyFeesScreen.tsx) lines [31](../../src/features/fees/MyFeesScreen.tsx#L31)
   - [src/features/fees/StudentReceiptScreen.tsx](../../src/features/fees/StudentReceiptScreen.tsx) lines [51](../../src/features/fees/StudentReceiptScreen.tsx#L51)
@@ -241,7 +243,7 @@ A sub-page's head (canvas `.top` with `.back`): the back arrow, the page title (
   - [src/features/quizzes/StudentQuizScreen.tsx](../../src/features/quizzes/StudentQuizScreen.tsx) lines [61](../../src/features/quizzes/StudentQuizScreen.tsx#L61), [117](../../src/features/quizzes/StudentQuizScreen.tsx#L117), [277](../../src/features/quizzes/StudentQuizScreen.tsx#L277)
   - [src/features/timetable/StudentLectureScreen.tsx](../../src/features/timetable/StudentLectureScreen.tsx) lines [65](../../src/features/timetable/StudentLectureScreen.tsx#L65)
 
-#### `Eyebrow` — component · [line 83](../../src/features/student/parts.tsx#L83)
+#### `Eyebrow` — component · [line 86](../../src/features/student/parts.tsx#L86)
 
 Canvas `.eyebrow`: 12/16 bold upper case, 10 above (none when `flush`).
 
@@ -263,7 +265,7 @@ Canvas `.eyebrow`: 12/16 bold upper case, 10 above (none when `flush`).
   - [src/features/timetable/StudentLectureScreen.tsx](../../src/features/timetable/StudentLectureScreen.tsx) lines [180](../../src/features/timetable/StudentLectureScreen.tsx#L180)
   - [src/features/timetable/StudentTimetableScreen.tsx](../../src/features/timetable/StudentTimetableScreen.tsx) lines [162](../../src/features/timetable/StudentTimetableScreen.tsx#L162)
 
-#### `TextLink` — component · [line 97](../../src/features/student/parts.tsx#L97)
+#### `TextLink` — component · [line 100](../../src/features/student/parts.tsx#L100)
 
 Canvas `.link`: 14/18 semibold in the yellow text colour, 48 high to press.
 
@@ -276,7 +278,7 @@ Canvas `.link`: 14/18 semibold in the yellow text colour, 48 high to press.
 - **Used in** 1 file, 3 places:
   - [src/features/student/StudentMeScreen.tsx](../../src/features/student/StudentMeScreen.tsx) lines [360](../../src/features/student/StudentMeScreen.tsx#L360), [514](../../src/features/student/StudentMeScreen.tsx#L514), [594](../../src/features/student/StudentMeScreen.tsx#L594)
 
-#### `SectionHead` — component · [line 113](../../src/features/student/parts.tsx#L113)
+#### `SectionHead` — component · [line 116](../../src/features/student/parts.tsx#L116)
 
 Canvas `.sec`: an eyebrow with a link or a caption on the right.
 
@@ -292,7 +294,7 @@ Canvas `.sec`: an eyebrow with a link or a caption on the right.
   - [src/features/exams/MyExamsScreen.tsx](../../src/features/exams/MyExamsScreen.tsx) lines [206](../../src/features/exams/MyExamsScreen.tsx#L206)
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [241](../../src/features/home/StudentHomeScreen.tsx#L241), [249](../../src/features/home/StudentHomeScreen.tsx#L249)
 
-#### `CardHead` — component · [line 133](../../src/features/student/parts.tsx#L133)
+#### `CardHead` — component · [line 136](../../src/features/student/parts.tsx#L136)
 
 Web card header (`.ph`: 16 / 16 / 8 padding): an `.h2` title and a link.
 
@@ -309,7 +311,7 @@ Web card header (`.ph`: 16 / 16 / 8 padding): an `.h2` title and a link.
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [206](../../src/features/home/StudentHomeScreen.tsx#L206), [214](../../src/features/home/StudentHomeScreen.tsx#L214), [220](../../src/features/home/StudentHomeScreen.tsx#L220)
   - [src/features/student/StudentMeScreen.tsx](../../src/features/student/StudentMeScreen.tsx) lines [327](../../src/features/student/StudentMeScreen.tsx#L327), [378](../../src/features/student/StudentMeScreen.tsx#L378), [539](../../src/features/student/StudentMeScreen.tsx#L539)
 
-#### `SubjectTile` — component · [line 160](../../src/features/student/parts.tsx#L160)
+#### `SubjectTile` — component · [line 163](../../src/features/student/parts.tsx#L163)
 
 Canvas `.subj`: the subject's colour square (radius 12) with its picture.
 
@@ -320,18 +322,19 @@ Canvas `.subj`: the subject's colour square (radius 12) with its picture.
 | `muted` | `boolean \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 9 files, 11 places:
+- **Used in** 10 files, 12 places:
   - [src/features/assignments/StudentAssignmentScreen.tsx](../../src/features/assignments/StudentAssignmentScreen.tsx) lines [56](../../src/features/assignments/StudentAssignmentScreen.tsx#L56)
   - [src/features/attendance/MyAttendanceScreen.tsx](../../src/features/attendance/MyAttendanceScreen.tsx) lines [149](../../src/features/attendance/MyAttendanceScreen.tsx#L149), [174](../../src/features/attendance/MyAttendanceScreen.tsx#L174)
   - [src/features/content/StudentClassroomScreen.tsx](../../src/features/content/StudentClassroomScreen.tsx) lines [84](../../src/features/content/StudentClassroomScreen.tsx#L84)
-  - [src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) lines [110](../../src/features/doubts/StudentDoubtScreen.tsx#L110)
+  - [src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) lines [132](../../src/features/doubts/StudentDoubtScreen.tsx#L132)
+  - [src/features/doubts/StudentDoubtsScreen.tsx](../../src/features/doubts/StudentDoubtsScreen.tsx) lines [73](../../src/features/doubts/StudentDoubtsScreen.tsx#L73)
   - [src/features/exams/MyExamsScreen.tsx](../../src/features/exams/MyExamsScreen.tsx) lines [214](../../src/features/exams/MyExamsScreen.tsx#L214)
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [184](../../src/features/home/StudentHomeScreen.tsx#L184)
   - [src/features/leave/NewLeaveScreen.tsx](../../src/features/leave/NewLeaveScreen.tsx) lines [169](../../src/features/leave/NewLeaveScreen.tsx#L169)
   - [src/features/student/StudentMeScreen.tsx](../../src/features/student/StudentMeScreen.tsx) lines [342](../../src/features/student/StudentMeScreen.tsx#L342)
   - [src/features/student/lectures.tsx](../../src/features/student/lectures.tsx) lines [147](../../src/features/student/lectures.tsx#L147), [209](../../src/features/student/lectures.tsx#L209)
 
-#### `timeParts` — function · [line 186](../../src/features/student/parts.tsx#L186)
+#### `timeParts` — function · [line 189](../../src/features/student/parts.tsx#L189)
 
 "4:00 pm" → ["4:00", "PM"] for the canvas time column.
 
@@ -343,7 +346,7 @@ Canvas `.subj`: the subject's colour square (radius 12) with its picture.
 - **Used in** 1 file, 2 places:
   - [src/features/timetable/StudentLectureScreen.tsx](../../src/features/timetable/StudentLectureScreen.tsx) lines [120](../../src/features/timetable/StudentLectureScreen.tsx#L120), [121](../../src/features/timetable/StudentLectureScreen.tsx#L121)
 
-#### `TimeColumn` — component · [line 195](../../src/features/student/parts.tsx#L195)
+#### `TimeColumn` — component · [line 198](../../src/features/student/parts.tsx#L198)
 
 Canvas `.lec .time`: 54 wide. Home: the clock in bold with AM / PM under it; the week view: the start ("4:00 PM") with the end clock under it.
 
@@ -356,7 +359,7 @@ Canvas `.lec .time`: 54 wide. Home: the clock in bold with AM / PM under it; the
 - **Used in** 1 file, 1 place:
   - [src/features/student/lectures.tsx](../../src/features/student/lectures.tsx) lines [146](../../src/features/student/lectures.tsx#L146)
 
-#### `StatTile` — component · [line 213](../../src/features/student/parts.tsx#L213)
+#### `StatTile` — component · [line 216](../../src/features/student/parts.tsx#L216)
 
 A stat tile of Home (canvas `.card` / `.card.y`): a 13 px bold label with an icon, the 34 px extra-bold number and a line under it.
 
@@ -374,7 +377,7 @@ A stat tile of Home (canvas `.card` / `.card.y`): a 13 px bold label with an ico
 - **Used in** 1 file, 3 places:
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [87](../../src/features/home/StudentHomeScreen.tsx#L87), [95](../../src/features/home/StudentHomeScreen.tsx#L95), [103](../../src/features/home/StudentHomeScreen.tsx#L103)
 
-#### `StickyBar` — component · [line 282](../../src/features/student/parts.tsx#L282)
+#### `StickyBar` — component · [line 285](../../src/features/student/parts.tsx#L285)
 
 Canvas `.sticky`: the action bar under a page (12 / 16 / 18, hairline above).
 
@@ -386,12 +389,12 @@ Canvas `.sticky`: the action bar under a page (12 / 16 / 18, hairline above).
 - **Used in** 6 files, 11 places:
   - [src/features/assignments/StudentAnswer.tsx](../../src/features/assignments/StudentAnswer.tsx) lines [258](../../src/features/assignments/StudentAnswer.tsx#L258), [266](../../src/features/assignments/StudentAnswer.tsx#L266)
   - [src/features/doubts/AskDoubtScreen.tsx](../../src/features/doubts/AskDoubtScreen.tsx) lines [219](../../src/features/doubts/AskDoubtScreen.tsx#L219), [228](../../src/features/doubts/AskDoubtScreen.tsx#L228)
-  - [src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) lines [304](../../src/features/doubts/StudentDoubtScreen.tsx#L304)
+  - [src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) lines [326](../../src/features/doubts/StudentDoubtScreen.tsx#L326)
   - [src/features/leave/NewLeaveScreen.tsx](../../src/features/leave/NewLeaveScreen.tsx) lines [230](../../src/features/leave/NewLeaveScreen.tsx#L230), [239](../../src/features/leave/NewLeaveScreen.tsx#L239)
   - [src/features/quizzes/StudentQuizScreen.tsx](../../src/features/quizzes/StudentQuizScreen.tsx) lines [192](../../src/features/quizzes/StudentQuizScreen.tsx#L192), [213](../../src/features/quizzes/StudentQuizScreen.tsx#L213)
   - [src/features/timetable/StudentLectureScreen.tsx](../../src/features/timetable/StudentLectureScreen.tsx) lines [75](../../src/features/timetable/StudentLectureScreen.tsx#L75), [88](../../src/features/timetable/StudentLectureScreen.tsx#L88)
 
-#### `SubjectHero` — component · [line 294](../../src/features/student/parts.tsx#L294)
+#### `SubjectHero` — component · [line 297](../../src/features/student/parts.tsx#L297)
 
 Canvas `.banner`: a block in the subject's colour (radius 20, 18 padding) with its picture, a 20/26 bold title and a 13 px line, text at the foot.
 
@@ -406,7 +409,7 @@ Canvas `.banner`: a block in the subject's colour (radius 20, 18 padding) with i
   - [src/features/content/StudentSubjectContent.tsx](../../src/features/content/StudentSubjectContent.tsx) lines [115](../../src/features/content/StudentSubjectContent.tsx#L115)
   - [src/features/timetable/StudentLectureScreen.tsx](../../src/features/timetable/StudentLectureScreen.tsx) lines [135](../../src/features/timetable/StudentLectureScreen.tsx#L135)
 
-#### `Ring` — component · [line 323](../../src/features/student/parts.tsx#L323)
+#### `Ring` — component · [line 326](../../src/features/student/parts.tsx#L326)
 
 Canvas `.ring` (76 px, stroke 9) on the yellow card: an ink arc on a pale track.
 
@@ -418,7 +421,7 @@ Canvas `.ring` (76 px, stroke 9) on the yellow card: an ink arc on a pale track.
 - **Used in** 1 file, 1 place:
   - [src/features/attendance/MyAttendanceScreen.tsx](../../src/features/attendance/MyAttendanceScreen.tsx) lines [121](../../src/features/attendance/MyAttendanceScreen.tsx#L121)
 
-#### `SubjectBar` — component · [line 356](../../src/features/student/parts.tsx#L356)
+#### `SubjectBar` — component · [line 359](../../src/features/student/parts.tsx#L359)
 
 Canvas `.bar` filled in the subject's colour (attendance by subject).
 
@@ -431,7 +434,7 @@ Canvas `.bar` filled in the subject's colour (attendance by subject).
 - **Used in** 1 file, 1 place:
   - [src/features/attendance/MyAttendanceScreen.tsx](../../src/features/attendance/MyAttendanceScreen.tsx) lines [164](../../src/features/attendance/MyAttendanceScreen.tsx#L164)
 
-#### `Fab` — component · [line 375](../../src/features/student/parts.tsx#L375)
+#### `Fab` — component · [line 378](../../src/features/student/parts.tsx#L378)
 
 Canvas `.fab`: the yellow 56 high action at the bottom right of a page (radius 18, 20 sides, 16 px bold label with an icon). Put it after the page body inside a `flex-1` view.
 
@@ -445,7 +448,7 @@ Canvas `.fab`: the yellow 56 high action at the bottom right of a page (radius 1
 - **Used in** 1 file, 1 place:
   - [src/features/leave/MyLeaveScreen.tsx](../../src/features/leave/MyLeaveScreen.tsx) lines [48](../../src/features/leave/MyLeaveScreen.tsx#L48)
 
-#### `TableHead` — component · [line 400](../../src/features/student/parts.tsx#L400)
+#### `TableHead` — component · [line 403](../../src/features/student/parts.tsx#L403)
 
 Canvas `.tbl th`: 12 px bold upper case, muted, 10 / 14 padding. `wide` cells share the rest.
 
@@ -460,7 +463,7 @@ Canvas `.tbl th`: 12 px bold upper case, muted, 10 / 14 padding. `wide` cells sh
   - [src/features/exams/MarksTable.tsx](../../src/features/exams/MarksTable.tsx) lines [45](../../src/features/exams/MarksTable.tsx#L45), [47](../../src/features/exams/MarksTable.tsx#L47), [49](../../src/features/exams/MarksTable.tsx#L49), [50](../../src/features/exams/MarksTable.tsx#L50)
   - [src/features/student/StudentMeScreen.tsx](../../src/features/student/StudentMeScreen.tsx) lines [331](../../src/features/student/StudentMeScreen.tsx#L331), [332](../../src/features/student/StudentMeScreen.tsx#L332), [333](../../src/features/student/StudentMeScreen.tsx#L333)
 
-#### `TableCell` — component · [line 423](../../src/features/student/parts.tsx#L423)
+#### `TableCell` — component · [line 426](../../src/features/student/parts.tsx#L426)
 
 Canvas `.tbl td`: 12 / 14 padding; same widths as TableHead.
 
@@ -475,7 +478,7 @@ Canvas `.tbl td`: 12 / 14 padding; same widths as TableHead.
   - [src/features/exams/MarksTable.tsx](../../src/features/exams/MarksTable.tsx) lines [58](../../src/features/exams/MarksTable.tsx#L58), [62](../../src/features/exams/MarksTable.tsx#L62), [66](../../src/features/exams/MarksTable.tsx#L66), [74](../../src/features/exams/MarksTable.tsx#L74), [77](../../src/features/exams/MarksTable.tsx#L77), [79](../../src/features/exams/MarksTable.tsx#L79), [80](../../src/features/exams/MarksTable.tsx#L80), [103](../../src/features/exams/MarksTable.tsx#L103)
   - [src/features/student/StudentMeScreen.tsx](../../src/features/student/StudentMeScreen.tsx) lines [340](../../src/features/student/StudentMeScreen.tsx#L340), [345](../../src/features/student/StudentMeScreen.tsx#L345), [346](../../src/features/student/StudentMeScreen.tsx#L346), [350](../../src/features/student/StudentMeScreen.tsx#L350), [351](../../src/features/student/StudentMeScreen.tsx#L351), [353](../../src/features/student/StudentMeScreen.tsx#L353)
 
-#### `SimpleTable` — component · [line 446](../../src/features/student/parts.tsx#L446)
+#### `SimpleTable` — component · [line 449](../../src/features/student/parts.tsx#L449)
 
 Canvas `.tbl`: a head row and hairline rows; scrolls sideways when narrow.
 

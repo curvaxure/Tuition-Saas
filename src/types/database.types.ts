@@ -737,6 +737,44 @@ isOneToOne: false
       referencedColumns: ["code"]
     }
                   ]
+                },"chapters": {
+                  Row: {
+                    "branch_id": string,"centre_id": string,"class_id": string,"created_at": string,"id": string,"is_active": boolean,"name": string,"sort": number,"subject_id": string,"topics": (string)[],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "branch_id": string,"centre_id"?: string,"class_id": string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"name": string,"sort"?: number,"subject_id": string,"topics"?: (string)[],"updated_at"?: string
+                  }
+                  Update: {
+                    "branch_id"?: string,"centre_id"?: string,"class_id"?: string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"name"?: string,"sort"?: number,"subject_id"?: string,"topics"?: (string)[],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chapters_branch_id_fkey"
+      columns: ["branch_id"]
+isOneToOne: false
+      referencedRelation: "branches"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chapters_centre_id_fkey"
+      columns: ["centre_id"]
+isOneToOne: false
+      referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chapters_class_id_fkey"
+      columns: ["class_id"]
+isOneToOne: false
+      referencedRelation: "classes"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chapters_subject_id_fkey"
+      columns: ["subject_id"]
+isOneToOne: false
+      referencedRelation: "subjects"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"chat_conversations": {
                   Row: {
                     "branch_id": string | null,"centre_id": string,"created_at": string,"created_by": string,"decided_at": string | null,"decided_by": string | null,"direct_key": string | null,"id": string,"kind": string,"last_message_at": string | null,"name": string | null,"status": string,"updated_at": string
@@ -2155,14 +2193,14 @@ isOneToOne: false
                   ]
                 },"notes": {
                   Row: {
-                    "academic_year_id": string,"batch_id": string,"branch_id": string,"centre_id": string,"created_at": string,"created_by": string,"deleted_at": string | null,"description": string | null,"file_id": string,"id": string,"subject_id": string,"title": string,"updated_at": string
+                    "academic_year_id": string,"batch_id": string,"branch_id": string,"centre_id": string,"chapter_id": string | null,"created_at": string,"created_by": string,"deleted_at": string | null,"description": string | null,"file_id": string,"id": string,"subject_id": string,"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "academic_year_id": string,"batch_id": string,"branch_id": string,"centre_id"?: string,"created_at"?: string,"created_by": string,"deleted_at"?: string | null,"description"?: string | null,"file_id": string,"id"?: string,"subject_id": string,"title": string,"updated_at"?: string
+                    "academic_year_id": string,"batch_id": string,"branch_id": string,"centre_id"?: string,"chapter_id"?: string | null,"created_at"?: string,"created_by": string,"deleted_at"?: string | null,"description"?: string | null,"file_id": string,"id"?: string,"subject_id": string,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "academic_year_id"?: string,"batch_id"?: string,"branch_id"?: string,"centre_id"?: string,"created_at"?: string,"created_by"?: string,"deleted_at"?: string | null,"description"?: string | null,"file_id"?: string,"id"?: string,"subject_id"?: string,"title"?: string,"updated_at"?: string
+                    "academic_year_id"?: string,"batch_id"?: string,"branch_id"?: string,"centre_id"?: string,"chapter_id"?: string | null,"created_at"?: string,"created_by"?: string,"deleted_at"?: string | null,"description"?: string | null,"file_id"?: string,"id"?: string,"subject_id"?: string,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -2188,6 +2226,12 @@ isOneToOne: false
       columns: ["centre_id"]
 isOneToOne: false
       referencedRelation: "centres"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notes_chapter_id_fkey"
+      columns: ["chapter_id"]
+isOneToOne: false
+      referencedRelation: "chapters"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "notes_created_by_fkey"
@@ -3997,6 +4041,9 @@ isOneToOne: false
 "can_read_audit_row":
 { Args: { "p_branch": string,"p_table": string }; Returns: boolean
                            },
+"can_read_branch":
+{ Args: { "p_branch": string }; Returns: boolean
+                           },
 "can_read_pay_line":
 { Args: { "p_line": string }; Returns: boolean
                            },
@@ -4397,6 +4444,11 @@ isOneToOne: false
                            },
 "delete_quiz":
 { Args: { "p_id": string }; Returns: undefined
+                           },
+"deleted_items":
+{ Args: { "p_branch": string }; Returns: {
+              "deleted_at": string,"detail": string,"id": string,"kind": string,"title": string
+            }[]
                            },
 "doubt_detail":
 { Args: { "p_doubt": string }; Returns: Json
@@ -5163,6 +5215,9 @@ isOneToOne: false
                            },
 "resolve_problem":
 { Args: { "p_id": string,"p_resolved": boolean }; Returns: undefined
+                           },
+"restore_item":
+{ Args: { "p_id": string,"p_kind": string }; Returns: undefined
                            },
 "restore_lecture":
 { Args: { "p_id": string }; Returns: undefined

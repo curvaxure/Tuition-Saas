@@ -79,9 +79,11 @@ export function AppShell({ section }: { section: RoleSection }) {
   return (
     <Tabs style={{ flex: 1, flexDirection: wide ? 'row' : 'column' }}>
       <TabList style={{ display: 'none' }}>
-        {SECTION_ROUTES[section].map((route) => (
-          <TabTrigger key={route.name} name={route.name} href={route.href as never} />
-        ))}
+        {SECTION_ROUTES[section]
+          .filter((route) => !route.nested)
+          .map((route) => (
+            <TabTrigger key={route.name} name={route.name} href={route.href as never} />
+          ))}
       </TabList>
       {wide ? <SideNav sections={sideNavSections(profile.role, items)} active={active} /> : null}
       <View className="flex-1">

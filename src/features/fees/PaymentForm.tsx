@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckCircle2, FileText, IndianRupee } from 'lucide-react-native';
+import { CheckCircle2, FileText, IndianRupee, ReceiptIndianRupee } from 'lucide-react-native';
 import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -8,8 +8,8 @@ import type { z } from 'zod';
 
 import { QueryView } from '@/components/editor';
 import { FormDateField, FormSelect, FormTextField, useSaveError } from '@/components/formFields';
-import { Button, Card, EmptyState, Icon, Text, useToast } from '@/components/ui';
-import { addDays, todayIst } from '@/lib/dates';
+import { Button, Card, EmptyState, Icon, StatusLabel, Text, useToast } from '@/components/ui';
+import { addDays, formatDate, todayIst } from '@/lib/dates';
 import { toAppError } from '@/lib/errors';
 import { formatRupees, RUPEES_PATTERN, rupeesToPaise } from '@/lib/money';
 import { newRequestKey } from '@/lib/requestKey';
@@ -54,7 +54,12 @@ export function PaymentForm({
         onRetry={() => void (planYear.isError ? planYear.refetch() : fees.refetch())}
       >
         {recorded ? (
-          <Recorded result={recorded} fees={fees.data ?? null} onDone={onDone} />
+          <Recorded
+            result={recorded}
+            fees={fees.data ?? null}
+            fullName={fullName}
+            onDone={onDone}
+          />
         ) : fees.data ? (
           <Fields fees={fees.data} onRecorded={setRecorded} onCancel={onDone} />
         ) : (
@@ -193,43 +198,101 @@ function Fields({
   );
 }
 
+/** Canvas receipt row: a caption on the left, the value on the right. */
+function ReceiptLine({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
+  return (
+    <View className="flex-row items-center justify-between gap-3">
+      <Text variant="caption" tone="muted">
+        {label}
+      </Text>
+      <Text mono={mono} variant={mono ? 'bodyStrong' : 'body'} className="flex-1 text-right">
+        {value}
+      </Text>
+    </View>
+  );
+}
+
+/**
+ * The receipt after saving (canvas A-Receipt): a dashed card with the
+ * receipt number, date, student, mode, who received it and the amount;
+ * whether the parent was emailed; the PDF and Done.
+ */
 function Recorded({
   result,
   fees,
+  fullName,
   onDone,
 }: {
   result: RecordedPayment;
   fees: StudentFees | null;
+  fullName: string;
   onDone: () => void;
 }) {
   const { t } = useTranslation();
   const toast = useToast();
   const remake = useRemakeReceipt();
-  // The ledger is fetched again after saving; the PDF's file id comes from it.
-  const fileId = fees?.payments.find((p) => p.receiptId === result.receiptId)?.receiptFileId;
+  // The ledger is fetched again after saving; the payment and PDF come from it.
+  const payment = fees?.payments.find((p) => p.receiptId === result.receiptId);
+  const fileId = payment?.receiptFileId;
   const pdfReady = result.pdf || remake.data === true;
 
   return (
-    <View className="gap-4" accessibilityLiveRegion="polite">
+    <View className="gap-3" accessibilityLiveRegion="polite">
       <View className="flex-row items-center gap-2">
         <Icon icon={CheckCircle2} tone="success" />
         <Text variant="bodyStrong">{t('fees.form.saved')}</Text>
       </View>
-      <View className="gap-1">
-        <Text variant="small" tone="secondary">
-          {t('fees.receiptNumber')}
-        </Text>
-        <Text mono>{result.receiptNumber}</Text>
-      </View>
-      <Text tone="secondary">
-        {result.emailed ? t('fees.form.emailed') : t('fees.form.notEmailed')}
-      </Text>
-      <View className="flex-row flex-wrap gap-2">
+      <Card className="gap-3 border-1.5 border-dashed border-strong">
+        <View className="flex-row items-center gap-3">
+          <View className="h-10 w-10 items-center justify-center rounded-lg bg-ink">
+            <Icon icon={ReceiptIndianRupee} size={20} tone="accent" />
+          </View>
+          <View className="min-w-0 flex-1">
+            <Text variant="bodyStrong">{t('fees.receipt.title')}</Text>
+            {fees ? (
+              <Text variant="caption" tone="muted">
+                {fees.batchName}
+              </Text>
+            ) : null}
+          </View>
+        </View>
+        <ReceiptLine label={t('fees.receiptNumber')} value={result.receiptNumber} mono />
+        {payment ? (
+          <ReceiptLine label={t('fees.receipt.date')} value={formatDate(payment.paidOn)} />
+        ) : null}
+        <ReceiptLine label={t('fees.receipt.student')} value={fullName} />
+        {payment ? (
+          <ReceiptLine
+            label={t('fees.receipt.mode')}
+            value={[t(`fees.mode.${payment.mode}`), payment.reference].filter(Boolean).join(' · ')}
+          />
+        ) : null}
+        {payment?.receivedBy ? (
+          <ReceiptLine label={t('fees.receipt.receivedBy')} value={payment.receivedBy} />
+        ) : null}
+        {payment ? (
+          <>
+            <View className="h-px bg-line" />
+            <View className="flex-row items-center justify-between gap-3">
+              <Text variant="bodyStrong">{t('fees.receipt.amount')}</Text>
+              <Text numeric className="font-bold text-stat-sm">
+                {formatRupees(payment.amountPaise)}
+              </Text>
+            </View>
+          </>
+        ) : null}
+      </Card>
+      <StatusLabel
+        status={result.emailed ? 'paid' : 'notYet'}
+        label={result.emailed ? t('fees.form.emailed') : t('fees.form.notEmailed')}
+      />
+      <View className="flex-row gap-2.5">
         {pdfReady ? (
           <Button
             label={t('fees.viewPdf')}
             icon={FileText}
-            variant="secondary"
+            variant="outline"
+            className="flex-1"
             disabled={!fileId}
             onPress={() =>
               fileId &&
@@ -242,14 +305,19 @@ function Recorded({
           <Button
             label={t('fees.makePdf')}
             icon={FileText}
-            variant="secondary"
+            variant="outline"
+            className="flex-1"
             loading={remake.isPending}
             onPress={() => remake.mutate(result.receiptId)}
           />
         )}
-        <Button label={t('fees.form.done')} onPress={onDone} />
+        <Button label={t('fees.form.done')} className="flex-1" onPress={onDone} />
       </View>
-      {!pdfReady ? <Text tone="secondary">{t('fees.form.pdfLater')}</Text> : null}
+      {!pdfReady ? (
+        <Text variant="small" tone="secondary">
+          {t('fees.form.pdfLater')}
+        </Text>
+      ) : null}
     </View>
   );
 }

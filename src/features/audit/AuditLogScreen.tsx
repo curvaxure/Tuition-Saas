@@ -1,14 +1,25 @@
-import { History, X } from 'lucide-react-native';
+import { History, Pencil, Plus, Trash2, X, type LucideIcon } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
-import { PageBody, QueryView } from '@/components/editor';
+import { QueryView } from '@/components/editor';
+import { FilterButton } from '@/components/filterButton';
 import { ListSearch } from '@/components/listSearch';
-import { Button, Card, DateField, EmptyState, Heading, Select, Text } from '@/components/ui';
+import {
+  Avatar,
+  Button,
+  DateField,
+  EmptyState,
+  IconTile,
+  Text,
+  type IconTileTone,
+} from '@/components/ui';
 import { useWorkingBranch } from '@/features/setup/parts';
+import { TableCard } from '@/features/setup/tableCard';
 import { formatMoment } from '@/lib/dates';
 import { matchesText } from '@/lib/search';
+import { useBreakpoint } from '@/lib/useBreakpoint';
 import type { AuditEntry } from '@/services/auditApi';
 
 import { useAuditLog, useAuditTables } from './queries';
@@ -45,6 +56,7 @@ function auditText(row: AuditEntry): string[] {
 
 export function AuditLogScreen() {
   const { t } = useTranslation();
+  const wide = useBreakpoint() !== 'phone';
   const { branchId, loading } = useWorkingBranch();
   const [table, setTable] = useState(ALL);
   const [day, setDay] = useState('');
@@ -57,22 +69,28 @@ export function AuditLogScreen() {
   const rows = loaded.filter((row) => matchesText(query, auditText(row)));
 
   return (
-    <PageBody>
-      <Heading variant="title">{t('audit.title')}</Heading>
-      <Text tone="secondary" className="max-w-reading">
+    <ScrollView contentContainerClassName="w-full max-w-content self-center gap-3 px-4 pb-7 pt-2 tablet:gap-4.5 tablet:px-8 tablet:pb-10">
+      <Text variant="small" tone="muted" className="max-w-reading">
         {t('audit.about')}
       </Text>
-      <View className="gap-4 tablet:flex-row tablet:items-end">
-        <View className="tablet:w-64">
-          <Select
-            variant="field"
-            label={t('audit.table')}
-            value={table}
-            onChange={setTable}
-            options={[
-              { value: ALL, label: t('audit.allTables') },
-              ...(tables.data ?? []).map((name) => ({ value: name, label: tableLabel(name) })),
-            ]}
+      {/* Canvas: search with a filter button; the day sits beside it (W-A-Audit). */}
+      <View className="gap-3 tablet:flex-row tablet:items-center">
+        <View className="tablet:flex-1">
+          <ListSearch
+            value={query}
+            onChangeText={setQuery}
+            hint={t('audit.searchHint')}
+            filter={
+              <FilterButton
+                title={t('audit.table')}
+                options={[
+                  { value: ALL, label: t('audit.allTables') },
+                  ...(tables.data ?? []).map((name) => ({ value: name, label: tableLabel(name) })),
+                ]}
+                value={table}
+                onChange={setTable}
+              />
+            }
           />
         </View>
         <View className="flex-row items-end gap-2 tablet:w-72">
@@ -94,7 +112,6 @@ export function AuditLogScreen() {
           ) : null}
         </View>
       </View>
-      <ListSearch value={query} onChangeText={setQuery} hint={t('audit.searchHint')} />
       <QueryView
         pending={loading || log.isPending}
         error={log.isError}
@@ -106,12 +123,14 @@ export function AuditLogScreen() {
           <View className="gap-3">
             {rows.length === 0 ? (
               <EmptyState icon={History} message={t('audit.noMatchLoaded')} />
+            ) : wide ? (
+              <AuditTable rows={rows} />
             ) : (
-              <Card padded={false} className="gap-0">
+              <View>
                 {rows.map((row, index) => (
                   <AuditRow key={row.id} row={row} last={index === rows.length - 1} />
                 ))}
-              </Card>
+              </View>
             )}
             {log.hasNextPage ? (
               <View className="flex-row">
@@ -126,19 +145,37 @@ export function AuditLogScreen() {
           </View>
         )}
       </QueryView>
-    </PageBody>
+    </ScrollView>
   );
 }
 
+const ACTION_LOOK: Record<AuditEntry['action'], { icon: LucideIcon; tone: IconTileTone }> = {
+  insert: { icon: Plus, tone: 'g' },
+  update: { icon: Pencil, tone: 'b' },
+  delete: { icon: Trash2, tone: 'r' },
+};
+
+/** The fields shown when a row opens: changed ones, or all of an added or removed row. */
+function fieldsOf(row: AuditEntry): string[] {
+  return row.action === 'update'
+    ? (row.changed ?? [])
+    : Object.keys((row.action === 'delete' ? row.before : row.after) ?? {}).filter(
+        (key) => !['created_at', 'updated_at'].includes(key),
+      );
+}
+
+function fieldLine(row: AuditEntry, key: string): string {
+  return row.action === 'update'
+    ? `${key}: ${valueText(row.before?.[key])} → ${valueText(row.after?.[key])}`
+    : `${key}: ${valueText((row.action === 'delete' ? row.before : row.after)?.[key])}`;
+}
+
+/** Canvas A-AuditLog: a timeline entry (tile and rail, what, when, who). */
 function AuditRow({ row, last }: { row: AuditEntry; last: boolean }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const fields =
-    row.action === 'update'
-      ? (row.changed ?? [])
-      : Object.keys((row.action === 'delete' ? row.before : row.after) ?? {}).filter(
-          (key) => !['created_at', 'updated_at'].includes(key),
-        );
+  const fields = fieldsOf(row);
+  const look = ACTION_LOOK[row.action];
   const summary =
     row.action === 'update'
       ? fields.length > 0
@@ -147,44 +184,97 @@ function AuditRow({ row, last }: { row: AuditEntry; last: boolean }) {
       : '';
 
   return (
-    <View className={last ? undefined : 'border-b border-default'}>
-      <Pressable
-        accessibilityRole="button"
-        aria-expanded={open}
-        onPress={() => setOpen(!open)}
-        className="min-h-14 justify-center gap-1 px-4 py-2 active:bg-subtle"
-      >
-        <Text variant="bodyStrong">
-          {`${t(`audit.action.${row.action}`)} · ${tableLabel(row.tableName)}`}
-        </Text>
-        <Text variant="small" tone="secondary">
-          {[row.actorName ?? t('audit.system'), formatMoment(row.occurredAt), row.branchName]
-            .filter(Boolean)
-            .join(' · ')}
-        </Text>
-        {summary ? (
-          <Text variant="small" tone="muted" numberOfLines={1}>
-            {summary}
-          </Text>
-        ) : null}
-      </Pressable>
-      {open ? (
-        <View className="gap-1 px-4 pb-3">
-          {fields.length === 0 ? (
-            <Text variant="small" tone="muted">
-              {t('audit.noFieldChange')}
+    <View className="flex-row gap-3">
+      <View className="items-center">
+        <IconTile icon={look.icon} tone={look.tone} />
+        {last ? null : <View className="mt-1 w-0.5 flex-1 bg-line" aria-hidden />}
+      </View>
+      <View className="flex-1 pb-4">
+        <Pressable
+          accessibilityRole="button"
+          aria-expanded={open}
+          onPress={() => setOpen(!open)}
+          className="gap-0.5 rounded-lg active:bg-subtle"
+        >
+          <View className="flex-row items-start justify-between gap-2">
+            <Text variant="bodyStrong" className="min-w-0 flex-1">
+              {`${t(`audit.action.${row.action}`)} · ${tableLabel(row.tableName)}`}
             </Text>
-          ) : (
-            fields.map((key) => (
-              <Text key={key} variant="small" className="font-mono">
-                {row.action === 'update'
-                  ? `${key}: ${valueText(row.before?.[key])} → ${valueText(row.after?.[key])}`
-                  : `${key}: ${valueText((row.action === 'delete' ? row.before : row.after)?.[key])}`}
+            <Text variant="caption" tone="muted">
+              {formatMoment(row.occurredAt)}
+            </Text>
+          </View>
+          <Text variant="small" tone="muted">
+            {[row.actorName ?? t('audit.system'), row.branchName].filter(Boolean).join(' · ')}
+          </Text>
+          {summary ? (
+            <Text variant="small" tone="muted" numberOfLines={1}>
+              {summary}
+            </Text>
+          ) : null}
+        </Pressable>
+        {open ? (
+          <View className="gap-1 pt-2">
+            {fields.length === 0 ? (
+              <Text variant="small" tone="muted">
+                {t('audit.noFieldChange')}
               </Text>
-            ))
-          )}
-        </View>
-      ) : null}
+            ) : (
+              fields.map((key) => (
+                <Text key={key} variant="small" mono>
+                  {fieldLine(row, key)}
+                </Text>
+              ))
+            )}
+          </View>
+        ) : null}
+      </View>
     </View>
+  );
+}
+
+/** Canvas W-A-Audit: the "Changes" table (When, Who, What, Details). */
+function AuditTable({ rows }: { rows: readonly AuditEntry[] }) {
+  const { t } = useTranslation();
+  return (
+    <TableCard
+      title={t('audit.changes')}
+      columns={[
+        { key: 'when', label: t('audit.col.when'), width: 'w-36' },
+        { key: 'who', label: t('audit.col.who'), width: 'w-64' },
+        { key: 'what', label: t('audit.col.what') },
+        { key: 'details', label: t('audit.col.details'), width: 'min-w-48 flex-2' },
+      ]}
+      rows={rows.map((row) => {
+        const who = row.actorName ?? t('audit.system');
+        const fields = fieldsOf(row);
+        return {
+          key: String(row.id),
+          cells: {
+            when: formatMoment(row.occurredAt),
+            who: (
+              <View className="flex-row items-center gap-2">
+                <Avatar name={who} size="sm" tone="soft" />
+                <Text numberOfLines={1} className="flex-1">
+                  {who}
+                </Text>
+              </View>
+            ),
+            what: (
+              <Text variant="bodyStrong" numberOfLines={1}>
+                {`${t(`audit.action.${row.action}`)} · ${tableLabel(row.tableName)}`}
+              </Text>
+            ),
+            details: (
+              <Text variant="small" tone="secondary" numberOfLines={2}>
+                {[row.branchName, ...fields.slice(0, 3).map((key) => fieldLine(row, key))]
+                  .filter(Boolean)
+                  .join(' · ') || t('audit.noFieldChange')}
+              </Text>
+            ),
+          },
+        };
+      })}
+    />
   );
 }

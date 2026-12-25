@@ -808,7 +808,7 @@ Dashboard banner in the last 7 days of the trial; Centre head only.
 
 - **Returns:** `JSX.Element \| null`
 - **Used in** 1 file, 1 place:
-  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [79](../../src/features/dashboard/DashboardScreen.tsx#L79)
+  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [73](../../src/features/dashboard/DashboardScreen.tsx#L73)
 
 #### `LockedFeature` — component · [line 87](../../src/features/billing/PlanStates.tsx#L87)
 
