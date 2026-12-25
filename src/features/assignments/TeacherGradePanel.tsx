@@ -47,11 +47,7 @@ export function TeacherGradePanel({
   const grade = useGrade();
   const saveError = useSaveError(grade.error);
   const schema = gradeSchema(maxMarks);
-  const { control, handleSubmit, setValue } = useForm<
-    GradeForm,
-    unknown,
-    z.output<typeof schema>
-  >({
+  const { control, handleSubmit, setValue } = useForm<GradeForm, unknown, z.output<typeof schema>>({
     resolver: zodResolver(schema),
     defaultValues: {
       marks: row.marks === null ? '' : formatMarks(row.marks),
