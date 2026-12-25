@@ -5,6 +5,21 @@
 See `context/saas-plan.md` for the plan, decisions, tenancy design and
 unit list. Status 2026-12-25:
 
+
+## Hand-over (2026-12-25)
+
+`feat/saas-build` is merged into `main` after the reviewer's final sign-off
+(every `feat/saas-*` branch merged; 575 Jest tests, web export, 1,575 pgTAP
+tests; hosted schema matches a local reset). Owner checks, in order:
+
+1. Not yet checked by anyone: every screen at 360, 768 and 1280 px in
+   light and dark, and on a real device (no session could open a browser).
+2. Razorpay test keys, then `RAZORPAY_ALLOW_LIVE` when ready.
+3. Real plan prices, brand name, domain and `APP_DOMAIN`.
+4. R2 keys, an SMS provider, EAS and push keys.
+5. Later units: the 30-day wipe of closed centres (only `delete_due` is
+   logged now), and teachers browsing other batches' content.
+
 - Done and merged into `feat/saas-build`: S01-S04 (scaffold and port,
   tenancy, centre sign up and sign in, design tokens), M1 website, sign
   up, onboarding wizard and student import, M2 plans, billing and the
