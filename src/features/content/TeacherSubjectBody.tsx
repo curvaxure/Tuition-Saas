@@ -44,9 +44,10 @@ import type { ContentItem, ContentSubject } from '@/services/contentApi';
 import { openFile } from '@/services/openFile';
 import { SUBJECT_INK, subjectColour, subjectKind } from '@/theme/subjects';
 
-import { ClassNoteEditor, NoteEditor, RecordingEditor } from './editors';
+import { ClassNoteEditor, RecordingEditor } from './editors';
 import { useContentList } from './queries';
 import { RecordingPlayer } from './RecordingPlayer';
+import { TeacherNoteEditor } from './TeacherNoteEditor';
 
 type Kind = 'all' | 'notes' | 'recordings' | 'classNotes' | 'assignments' | 'quizzes' | 'doubts';
 type Editing =
@@ -84,15 +85,21 @@ export function TeacherSubjectBody({ subject }: { subject: ContentSubject }) {
   const done = () => setEditing(null);
   const show = (next: Kind) => kind === 'all' || kind === next;
 
-  const editor =
-    editing === null ? null : editing.kind === 'note' ? (
-      <NoteEditor
+  // A note opens in place as its own page (canvas T-ContentItem): the class
+  // content steps aside until it is saved or closed.
+  if (editing?.kind === 'note')
+    return (
+      <TeacherNoteEditor
         key={editing.item?.id ?? 'new'}
         target={target}
         item={editing.item}
+        className={className(subject)}
         onDone={done}
       />
-    ) : editing.kind === 'recording' ? (
+    );
+
+  const editor =
+    editing === null ? null : editing.kind === 'recording' ? (
       <RecordingEditor
         key={editing.item?.id ?? 'new'}
         target={target}

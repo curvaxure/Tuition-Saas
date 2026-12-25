@@ -4801,6 +4801,13 @@
     "published": "Quiz published. {{batch}} has been told.",
     "summary": "Summary",
     "questionsLabel": "Questions",
-    "totalMarks": "Total marks"
+    "totalMarks": "Total marks",
+    "note": "Note",
+    "noteOf": "Note · {{name}}",
+    "sharedWith": "Shared with",
+    "more": "More",
+    "replaceSub": "Students see the new one",
+    "deleteNote": "Delete note",
+    "deleteNoteSub": "Removes it for the students too"
   }
 }
