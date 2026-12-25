@@ -1757,22 +1757,22 @@
     },
     "send": "Send report",
     "sent": "Thank you. Your report was sent.",
-    "ownerOnly": "Only the owner (SuperAdmin) reads problem reports.",
+    "ownerOnly": "Only the Centre head reads problem reports.",
     "show": "Show",
     "open": "Open",
-    "resolved": "Resolved",
+    "resolved": "Fixed",
     "noneOpen": "No open reports.",
-    "noneResolved": "No resolved reports yet.",
+    "noneResolved": "No fixed reports yet.",
     "role": {
       "student": "Student",
       "teacher": "Teacher",
-      "admin": "Admin",
-      "super_admin": "SuperAdmin"
+      "admin": "Office staff",
+      "super_admin": "Centre head"
     },
     "where": "From {{where}}",
-    "markResolved": "Mark resolved",
+    "markResolved": "Mark fixed",
     "reopen": "Open again",
-    "resolvedToast": "Marked resolved.",
+    "resolvedToast": "Marked fixed.",
     "reopenedToast": "Opened again.",
     "errors": {
       "message": "Write 10 to 1000 characters."
@@ -1780,7 +1780,16 @@
     "searchHint": "Message, person, branch or screen",
     "sentTitle": "Thanks, it's sent",
     "sentBody": "The centre will look into it. You'll get a notification when it's fixed.",
-    "done": "Done"
+    "done": "Done",
+    "openCount": "Open · {{count}}",
+    "tableTitle": "Reports from the app",
+    "col": {
+      "problem": "Problem",
+      "from": "From",
+      "device": "Device",
+      "when": "When",
+      "status": "Status"
+    }
   },
   "teacherLeave": {
     "title": "My leave",
