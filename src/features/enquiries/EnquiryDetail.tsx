@@ -125,7 +125,8 @@ export function EnquiryDetail({
   const remove = useDeleteEnquiry();
   const [note, setNote] = useState('');
   const [asking, setAsking] = useState(false);
-  const open = enquiry.status === 'new' || enquiry.status === 'contacted' || enquiry.status === 'trial';
+  const open =
+    enquiry.status === 'new' || enquiry.status === 'contacted' || enquiry.status === 'trial';
   const notes = noteRows(enquiry.notes);
   const subtitle = [t('enquiries.detailSub'), enquiry.className].filter(Boolean).join(' · ');
 
@@ -182,8 +183,7 @@ export function EnquiryDetail({
           {
             status: value,
             // A closed enquiry has no follow-up (as in the form).
-            followUpOn:
-              value === 'joined' || value === 'lost' ? null : enquiry.followUpOn,
+            followUpOn: value === 'joined' || value === 'lost' ? null : enquiry.followUpOn,
           },
           t('enquiries.saved'),
         )

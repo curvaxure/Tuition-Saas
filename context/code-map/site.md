@@ -468,7 +468,7 @@ Canvas .ico: a 40 px tinted tile with an icon.
 | Prop | Type | Required | Notes |
 |---|---|---|---|
 | `icon` | `LucideIcon` | yes |  |
-| `tone` | `"b" \| "g" \| "n" \| "p" \| "y" \| undefined` | no |  |
+| `tone` | `"y" \| "b" \| "p" \| "g" \| "n" \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
 - **Used in** 5 files, 5 places:
@@ -514,7 +514,7 @@ A feature card: tile (optional), bold title, small text.
 | Prop | Type | Required | Notes |
 |---|---|---|---|
 | `icon` | `LucideIcon \| undefined` | no |  |
-| `tone` | `"b" \| "g" \| "n" \| "p" \| "y" \| undefined` | no |  |
+| `tone` | `"y" \| "b" \| "p" \| "g" \| "n" \| undefined` | no |  |
 | `title` | `string` | yes |  |
 | `text` | `string` | yes |  |
 | `large` | `boolean \| undefined` | no | Landing "Who it is for" cards: 20 px title, body text. |
@@ -620,7 +620,7 @@ A cell of the compare table: a word key, plain text, or included / not.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `kind` | `"text" \| "no" \| "word" \| "yes"` | yes |  |
+| `kind` | `"text" \| "yes" \| "no" \| "word"` | yes |  |
 
 - **Used in** 2 files, 3 places:
   - [src/features/site/PricingScreen.tsx](../../src/features/site/PricingScreen.tsx) lines [152](../../src/features/site/PricingScreen.tsx#L152)

@@ -115,7 +115,7 @@ How the amount was worked out, in one line.
 - **Returns:** `string`
 - **Used in** 2 files, 3 places:
   - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [95](../../src/features/teacherPay/MyPayScreen.tsx#L95)
-  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [221](../../src/features/teacherPay/TeacherPayScreen.tsx#L221), [352](../../src/features/teacherPay/TeacherPayScreen.tsx#L352)
+  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [242](../../src/features/teacherPay/TeacherPayScreen.tsx#L242), [403](../../src/features/teacherPay/TeacherPayScreen.tsx#L403)
 
 #### `PayStatusLabel` — component · [line 44](../../src/features/teacherPay/parts.tsx#L44)
 
@@ -124,9 +124,9 @@ How the amount was worked out, in one line.
 | `status` | `PayStatus` | yes |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 2 files, 4 places:
+- **Used in** 2 files, 3 places:
   - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [63](../../src/features/teacherPay/MyPayScreen.tsx#L63), [93](../../src/features/teacherPay/MyPayScreen.tsx#L93)
-  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [134](../../src/features/teacherPay/TeacherPayScreen.tsx#L134), [266](../../src/features/teacherPay/TeacherPayScreen.tsx#L266)
+  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [141](../../src/features/teacherPay/TeacherPayScreen.tsx#L141)
 
 #### `PayTotals` — component · [line 54](../../src/features/teacherPay/parts.tsx#L54)
 
@@ -140,7 +140,7 @@ Total, paid and what is left (or paid too much), one per row.
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
   - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [104](../../src/features/teacherPay/MyPayScreen.tsx#L104)
-  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [369](../../src/features/teacherPay/TeacherPayScreen.tsx#L369)
+  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [427](../../src/features/teacherPay/TeacherPayScreen.tsx#L427)
 
 #### `PayLectures` — component · [line 92](../../src/features/teacherPay/parts.tsx#L92)
 
@@ -153,7 +153,7 @@ The lectures a line counts, with "not marked" and "as substitute".
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
   - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [112](../../src/features/teacherPay/MyPayScreen.tsx#L112)
-  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [391](../../src/features/teacherPay/TeacherPayScreen.tsx#L391)
+  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [449](../../src/features/teacherPay/TeacherPayScreen.tsx#L449)
 
 #### `PayoutList` — component · [line 143](../../src/features/teacherPay/parts.tsx#L143)
 
@@ -167,7 +167,7 @@ Payouts of a line; Admins may cancel one with a reason.
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
   - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [111](../../src/features/teacherPay/MyPayScreen.tsx#L111)
-  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [390](../../src/features/teacherPay/TeacherPayScreen.tsx#L390)
+  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [448](../../src/features/teacherPay/TeacherPayScreen.tsx#L448)
 
 ### src/features/teacherPay/queries.ts
 
@@ -196,7 +196,7 @@ Payouts of a line; Admins may cancel one with a reason.
 
 - **Returns:** `UseQueryResult<api.PayPeriod[], Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [54](../../src/features/teacherPay/TeacherPayScreen.tsx#L54)
+  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [65](../../src/features/teacherPay/TeacherPayScreen.tsx#L65)
 
 #### `usePayLines` — hook · [line 22](../../src/features/teacherPay/queries.ts#L22)
 
@@ -206,7 +206,7 @@ Payouts of a line; Admins may cancel one with a reason.
 
 - **Returns:** `UseQueryResult<api.PayLine[], Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [198](../../src/features/teacherPay/TeacherPayScreen.tsx#L198)
+  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [215](../../src/features/teacherPay/TeacherPayScreen.tsx#L215)
 
 #### `usePayLectures` — hook · [line 30](../../src/features/teacherPay/queries.ts#L30)
 
@@ -240,42 +240,42 @@ Payouts of a line; Admins may cancel one with a reason.
 - **Parameters:** none
 - **Returns:** `UseMutationResult<string, Error, { branchId: string; month: string; }, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [156](../../src/features/teacherPay/TeacherPayScreen.tsx#L156)
+  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [173](../../src/features/teacherPay/TeacherPayScreen.tsx#L173)
 
 #### `useRefreshPayPeriod` — hook · [line 63](../../src/features/teacherPay/queries.ts#L63)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, string, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [199](../../src/features/teacherPay/TeacherPayScreen.tsx#L199)
+  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [216](../../src/features/teacherPay/TeacherPayScreen.tsx#L216)
 
 #### `useClosePayPeriod` — hook · [line 64](../../src/features/teacherPay/queries.ts#L64)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, string, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [200](../../src/features/teacherPay/TeacherPayScreen.tsx#L200)
+  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [217](../../src/features/teacherPay/TeacherPayScreen.tsx#L217)
 
 #### `useReopenPayPeriod` — hook · [line 65](../../src/features/teacherPay/queries.ts#L65)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, string, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [201](../../src/features/teacherPay/TeacherPayScreen.tsx#L201)
+  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [218](../../src/features/teacherPay/TeacherPayScreen.tsx#L218)
 
 #### `useAdjustPayLine` — hook · [line 66](../../src/features/teacherPay/queries.ts#L66)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, api.PayAdjustment, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [401](../../src/features/teacherPay/TeacherPayScreen.tsx#L401)
+  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [459](../../src/features/teacherPay/TeacherPayScreen.tsx#L459)
 
 #### `useRecordPayout` — hook · [line 67](../../src/features/teacherPay/queries.ts#L67)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<string, Error, api.PayoutInput, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [482](../../src/features/teacherPay/TeacherPayScreen.tsx#L482)
+  - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [540](../../src/features/teacherPay/TeacherPayScreen.tsx#L540)
 
 #### `useCancelPayout` — hook · [line 68](../../src/features/teacherPay/queries.ts#L68)
 
@@ -286,7 +286,7 @@ Payouts of a line; Admins may cancel one with a reason.
 
 ### src/features/teacherPay/TeacherPayScreen.tsx
 
-[src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) · 587 lines
+[src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) · 645 lines
 
 **Imports**
 
@@ -294,7 +294,7 @@ Payouts of a line; Admins may cancel one with a reason.
 |---|---|
 | `@hookform/resolvers/zod` | `zodResolver` |
 | `expo-router` | `Redirect` |
-| `lucide-react-native` | `ArrowLeft`, `Building2`, `Calculator`, `Lock`, `LockOpen`, `Wallet` |
+| `lucide-react-native` | `ArrowLeft`, `Building2`, `Calculator`, `CalendarCheck`, `Gift`, `Lock`, `LockOpen`, `Wallet` |
 | `react` | `useState` |
 | `react-hook-form` | `useForm`, `useWatch` |
 | `react-i18next` | `useTranslation` |
@@ -302,7 +302,7 @@ Payouts of a line; Admins may cancel one with a reason.
 | `zod` (types) | `z` |
 | [src/components/editor.tsx](../../src/components/editor.tsx) | `ChoiceChips`, `PageBody`, `QueryView` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `FormDateField`, `FormSelect`, `FormTextField`, `useSaveError` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Banner`, `Button`, `Card`, `EmptyState`, `Heading`, `ListItem`, `Select`, `Text`, `TextField`, `useToast` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Avatar`, `Banner`, `Button`, `Card`, `EmptyState`, `ListItem`, `ProgressBar`, `Select`, `StatusLabel`, `Text`, `TextField`, `useToast` |
 | [src/features/fees/schema.ts](../../src/features/fees/schema.ts) | `paymentSchema`, `PaymentForm as PaymentValues` |
 | [src/features/setup/parts.tsx](../../src/features/setup/parts.tsx) | `useWorkingBranch` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `addDays`, `formatMonth`, `recentMonths`, `todayIst` |
@@ -315,7 +315,7 @@ Payouts of a line; Admins may cancel one with a reason.
 
 **Exports**
 
-#### `TeacherPayScreen` — component · [line 49](../../src/features/teacherPay/TeacherPayScreen.tsx#L49)
+#### `TeacherPayScreen` — component · [line 60](../../src/features/teacherPay/TeacherPayScreen.tsx#L60)
 
 Admin (Teacher pay switch): months of the branch, newest first. A month opens its teachers; a teacher opens how the pay was worked out, the adjustment, payouts and the lectures counted.
 

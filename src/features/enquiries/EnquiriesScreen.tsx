@@ -90,7 +90,8 @@ export function EnquiriesScreen() {
     );
 
   // The opened enquiry as the list has it now (details save at once).
-  const opened = editing && editing !== 'new' ? (all.find((row) => row.id === editing.id) ?? editing) : null;
+  const opened =
+    editing && editing !== 'new' ? (all.find((row) => row.id === editing.id) ?? editing) : null;
   const close = () => {
     setForm(false);
     setEditing(null);

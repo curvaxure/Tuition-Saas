@@ -45,8 +45,10 @@ const ITEMS: DeletedItem[] = [
   { key: 'room:r1', kind: 'room', id: 'r1', name: 'Room 5', where: 'Andheri', deletedAt: null },
 ];
 
-function wrap(ui: ReactElement) {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } });
+async function wrap(ui: ReactElement) {
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false, gcTime: Infinity } },
+  });
   return render(
     <QueryClientProvider client={client}>
       <ToastProvider>{ui}</ToastProvider>
@@ -62,14 +64,14 @@ beforeEach(() => {
 });
 
 test('shows people with the days left and restores in place', async () => {
-  wrap(<DeletedScreen />);
+  await wrap(<DeletedScreen />);
   expect(await screen.findByText('Om Kulkarni')).toBeTruthy();
   expect(mockList).toHaveBeenCalledWith('b1', 'Andheri');
   expect(screen.getByText('28 days left to restore')).toBeTruthy();
   // Rooms need the Academics switch.
   expect(screen.queryByText('Room 5')).toBeNull();
   mockList.mockResolvedValue([]);
-  fireEvent.press(screen.getByLabelText('Restore Om Kulkarni'));
+  await fireEvent.press(screen.getByLabelText('Restore Om Kulkarni'));
   await waitFor(() => expect(mockRestore).toHaveBeenCalledWith({ kind: 'student', id: 's1' }));
   expect(await screen.findByText('Restored')).toBeTruthy();
   expect(screen.getByText('Om Kulkarni')).toBeTruthy();
@@ -78,7 +80,7 @@ test('shows people with the days left and restores in place', async () => {
 test('the Centre head sees rooms too', async () => {
   mockProfile.role = 'super_admin';
   mockProfile.permissions = [];
-  wrap(<DeletedScreen />);
+  await wrap(<DeletedScreen />);
   expect(await screen.findByText('Room 5')).toBeTruthy();
   expect(screen.getByText(/made inactive/)).toBeTruthy();
 });

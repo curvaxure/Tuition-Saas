@@ -173,12 +173,18 @@ describe('EnquiriesScreen', () => {
     await fireEvent.press(await screen.findByText('Kabir Shah'));
     await fireEvent.press(screen.getByRole('tab', { name: 'Lost' }));
     await waitFor(() =>
-      expect(mockSave.mock.calls[0]?.[0]).toMatchObject({ id: 'e1', status: 'lost', followUpOn: null }),
+      expect(mockSave.mock.calls[0]?.[0]).toMatchObject({
+        id: 'e1',
+        status: 'lost',
+        followUpOn: null,
+      }),
     );
     await fireEvent.changeText(screen.getByLabelText('Add a note'), 'Asked about a trial');
     await fireEvent.press(screen.getByRole('button', { name: 'Add' }));
     await waitFor(() => expect(mockSave).toHaveBeenCalledTimes(2));
-    expect(mockSave.mock.calls[1]?.[0].notes).toMatch(/^\d{1,2} [A-Za-z]{3} \d{4}(, [^:]+)?: Asked about a trial$/);
+    expect(mockSave.mock.calls[1]?.[0].notes).toMatch(
+      /^\d{1,2} [A-Za-z]{3} \d{4}(, [^:]+)?: Asked about a trial$/,
+    );
   });
 });
 

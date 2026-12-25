@@ -184,7 +184,7 @@ The Assignments tab of a subject page: list, and for posters add and change.
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [169](../../src/features/content/SubjectContentScreen.tsx#L169)
+  - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [224](../../src/features/content/SubjectContentScreen.tsx#L224)
 
 #### `AssignmentEditor` — component · [line 231](../../src/features/assignments/AssignmentsTab.tsx#L231)
 
@@ -193,8 +193,7 @@ Set or change an assignment.
 | Prop | Type | Required | Notes |
 |---|---|---|---|
 | `target` | `Target` | yes |  |
-| `row` | `Pick<AssignmentRow, "id" \| "title" \| "instructions" \| "maxMarks" \| "fileName" \| "fileId" \| "fileSize" \| "closesAt" \| "dueAt"> \| null` | yes | Null sets a new one. |
-| `row` | `Pick<AssignmentRow, "title" \| "id" \| "instructions" \| "maxMarks" \| "fileSize" \| "fileId" \| "closesAt" \| "dueAt" \| "fileName"> \| null` | yes | Null sets a new one. |
+| `row` | `Pick<AssignmentRow, "title" \| "id" \| "instructions" \| "maxMarks" \| "fileName" \| "fileId" \| "fileSize" \| "closesAt" \| "dueAt"> \| null` | yes | Null sets a new one. |
 | `onDone` | `() => void` | yes |  |
 
 - **Returns:** `JSX.Element`
@@ -463,11 +462,12 @@ Marks: a number with at most one decimal, in halves (checked against the maximum
 | `marks` | `number` | yes |  |
 
 - **Returns:** `string`
-- **Used in** 6 files, 16 places:
+- **Used in** 7 files, 18 places:
   - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [181](../../src/features/assignments/AssignmentScreen.tsx#L181), [275](../../src/features/assignments/AssignmentScreen.tsx#L275), [343](../../src/features/assignments/AssignmentScreen.tsx#L343), [382](../../src/features/assignments/AssignmentScreen.tsx#L382)
   - [src/features/assignments/AssignmentsTab.tsx](../../src/features/assignments/AssignmentsTab.tsx) lines [82](../../src/features/assignments/AssignmentsTab.tsx#L82)
-  - [src/features/exams/ExamsScreen.tsx](../../src/features/exams/ExamsScreen.tsx) lines [530](../../src/features/exams/ExamsScreen.tsx#L530), [810](../../src/features/exams/ExamsScreen.tsx#L810)
+  - [src/features/exams/ExamsScreen.tsx](../../src/features/exams/ExamsScreen.tsx) lines [292](../../src/features/exams/ExamsScreen.tsx#L292), [575](../../src/features/exams/ExamsScreen.tsx#L575)
   - [src/features/exams/MyExamsScreen.tsx](../../src/features/exams/MyExamsScreen.tsx) lines [88](../../src/features/exams/MyExamsScreen.tsx#L88), [92](../../src/features/exams/MyExamsScreen.tsx#L92), [130](../../src/features/exams/MyExamsScreen.tsx#L130), [141](../../src/features/exams/MyExamsScreen.tsx#L141)
+  - [src/features/exams/StaffExams.tsx](../../src/features/exams/StaffExams.tsx) lines [493](../../src/features/exams/StaffExams.tsx#L493), [539](../../src/features/exams/StaffExams.tsx#L539)
   - [src/features/quizzes/QuizScreen.tsx](../../src/features/quizzes/QuizScreen.tsx) lines [386](../../src/features/quizzes/QuizScreen.tsx#L386), [405](../../src/features/quizzes/QuizScreen.tsx#L405), [522](../../src/features/quizzes/QuizScreen.tsx#L522), [638](../../src/features/quizzes/QuizScreen.tsx#L638)
   - [src/features/quizzes/QuizzesTab.tsx](../../src/features/quizzes/QuizzesTab.tsx) lines [70](../../src/features/quizzes/QuizzesTab.tsx#L70)
 

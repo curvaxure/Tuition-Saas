@@ -477,7 +477,7 @@ True when the centre has more students or branches than the plan allows.
 | `react` (types) | `ReactNode` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `Pressable`, `View` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Icon`, `Text`, `IconTone` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Icon`, `Text`, `IconTone`, `TextTone` |
 | [src/lib/cn.ts](../../src/lib/cn.ts) | `cn` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `formatDate`, `istDate` |
 | [src/lib/money.ts](../../src/lib/money.ts) | `formatRupees` |
@@ -684,7 +684,7 @@ Canvas .card in its tints (.card.y, .card.ys): 18 radius, 16 padding.
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
-| `tone` | `"danger" \| "yellow" \| "plain" \| "soft" \| "subtle" \| undefined` | no |  |
+| `tone` | `"soft" \| "danger" \| "subtle" \| "plain" \| "yellow" \| undefined` | no |  |
 | `gap` | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 0.5 \| 1.5 \| 2.5 \| 3.5 \| undefined` | no | Space between children (canvas cards set their own gap). |
 | `className` | `string \| undefined` | no | Layout extras only (padding, direction); never colour, radius or gap. |
 | `children` | `ReactNode` | yes |  |
@@ -808,7 +808,7 @@ Dashboard banner in the last 7 days of the trial; Centre head only.
 
 - **Returns:** `JSX.Element \| null`
 - **Used in** 1 file, 1 place:
-  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [79](../../src/features/dashboard/DashboardScreen.tsx#L79)
+  - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [73](../../src/features/dashboard/DashboardScreen.tsx#L73)
 
 #### `LockedFeature` — component · [line 87](../../src/features/billing/PlanStates.tsx#L87)
 

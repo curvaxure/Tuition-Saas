@@ -146,13 +146,14 @@ The signed-in person's own details and photo.
 | `enabled` | `boolean` | no | default `true` |
 
 - **Returns:** `UseQueryResult<api.MyDetails, Error>`
-- **Used in** 5 files, 6 places:
+- **Used in** 7 files, 8 places:
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [37](../../src/features/home/StudentHomeScreen.tsx#L37)
   - [src/features/parent/ParentMeScreen.tsx](../../src/features/parent/ParentMeScreen.tsx) lines [67](../../src/features/parent/ParentMeScreen.tsx#L67), [226](../../src/features/parent/ParentMeScreen.tsx#L226)
-  - [src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) lines [37](../../src/features/profile/ProfileScreen.tsx#L37)
   - [src/features/profile/ProfileScreen.tsx](../../src/features/profile/ProfileScreen.tsx) lines [38](../../src/features/profile/ProfileScreen.tsx#L38)
-  - [src/features/shell/AccountSwitcher.tsx](../../src/features/shell/AccountSwitcher.tsx) lines [26](../../src/features/shell/AccountSwitcher.tsx#L26)
-  - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [69](../../src/features/shell/TopBar.tsx#L69)
+  - [src/features/settings/SettingsScreen.tsx](../../src/features/settings/SettingsScreen.tsx) lines [43](../../src/features/settings/SettingsScreen.tsx#L43)
+  - [src/features/shell/AccountSwitcher.tsx](../../src/features/shell/AccountSwitcher.tsx) lines [28](../../src/features/shell/AccountSwitcher.tsx#L28)
+  - [src/features/shell/MoreScreen.tsx](../../src/features/shell/MoreScreen.tsx) lines [38](../../src/features/shell/MoreScreen.tsx#L38)
+  - [src/features/shell/TopBar.tsx](../../src/features/shell/TopBar.tsx) lines [80](../../src/features/shell/TopBar.tsx#L80)
 
 #### `useSetMyAvatar` — hook · [line 16](../../src/features/profile/queries.ts#L16)
 

@@ -244,7 +244,7 @@ The Quizzes tab of a subject page (flag `quizzes`).
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [171](../../src/features/content/SubjectContentScreen.tsx#L171)
+  - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [226](../../src/features/content/SubjectContentScreen.tsx#L226)
 
 #### `QuizEditor` — component · [line 202](../../src/features/quizzes/QuizzesTab.tsx#L202)
 

@@ -305,23 +305,19 @@ The year's fee after discounts, fines and last year's balance (as My fees shows 
 
 ### src/features/parent/ParentChatsScreen.tsx
 
-[src/features/parent/ParentChatsScreen.tsx](../../src/features/parent/ParentChatsScreen.tsx) · 25 lines
+[src/features/parent/ParentChatsScreen.tsx](../../src/features/parent/ParentChatsScreen.tsx) · 10 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
-| `lucide-react-native` | `MessagesSquare` |
-| `react-i18next` | `useTranslation` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `EmptyState` |
-| [src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) | `ParentFrame` |
-| [src/features/parent/parts.tsx](../../src/features/parent/parts.tsx) | `Body` |
+| [src/features/chat/index.ts](../../src/features/chat/index.ts) | `ChatHome` |
 
 **Exports**
 
-#### `ParentChatsScreen` — component · [line 13](../../src/features/parent/ParentChatsScreen.tsx#L13)
+#### `ParentChatsScreen` — component · [line 7](../../src/features/parent/ParentChatsScreen.tsx#L7)
 
-The parent's Chat tab (canvas P-Chats). The chat itself is the chat module's (M4, saas-plan); until it is merged this tab says so.
+The parent's Chat tab (canvas P-Chats): the chat module's (M4) chat list and chat, the same screen every role uses.
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -450,8 +446,7 @@ The frame of every parent screen: the canvas top bar on phones (title, the child
 | `children` | `(child: Child, open: () => void) => ReactNode` | yes |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 9 files, 20 places:
-  - [src/features/parent/ParentChatsScreen.tsx](../../src/features/parent/ParentChatsScreen.tsx) lines [16](../../src/features/parent/ParentChatsScreen.tsx#L16), [22](../../src/features/parent/ParentChatsScreen.tsx#L22)
+- **Used in** 8 files, 18 places:
   - [src/features/parent/ParentDataScreen.tsx](../../src/features/parent/ParentDataScreen.tsx) lines [25](../../src/features/parent/ParentDataScreen.tsx#L25), [27](../../src/features/parent/ParentDataScreen.tsx#L27)
   - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [28](../../src/features/parent/ParentFeesScreen.tsx#L28), [30](../../src/features/parent/ParentFeesScreen.tsx#L30)
   - [src/features/parent/ParentHomeScreen.tsx](../../src/features/parent/ParentHomeScreen.tsx) lines [39](../../src/features/parent/ParentHomeScreen.tsx#L39), [47](../../src/features/parent/ParentHomeScreen.tsx#L47)
@@ -615,7 +610,7 @@ Parent logins on the student's profile (M3): who can sign in as this student's p
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [62](../../src/features/accounts/StudentProfileScreen.tsx#L62)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [106](../../src/features/accounts/StudentProfileScreen.tsx#L106)
 
 ### src/features/parent/ParentMeScreen.tsx
 
@@ -743,7 +738,7 @@ One receipt (canvas P-Receipt, W-P-Receipt): the slip, Save PDF, and Share or Pr
 
 ### src/features/parent/ParentShell.tsx
 
-[src/features/parent/ParentShell.tsx](../../src/features/parent/ParentShell.tsx) · 47 lines
+[src/features/parent/ParentShell.tsx](../../src/features/parent/ParentShell.tsx) · 48 lines
 
 **Imports**
 
@@ -753,13 +748,13 @@ One receipt (canvas P-Receipt, W-P-Receipt): the slip, Save PDF, and Share or Pr
 | `expo-router/ui` | `TabList`, `TabSlot`, `TabTrigger`, `Tabs` |
 | `react-native` | `View` |
 | [src/features/shell/BottomTabBar.tsx](../../src/features/shell/BottomTabBar.tsx) | `BottomTabBar` |
-| [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) | `activeItem`, `navItemsFor`, `phoneTabsFor`, `PROFILE_ITEMS`, `SECTION_ROUTES` |
+| [src/features/shell/navConfig.ts](../../src/features/shell/navConfig.ts) | `activeItem`, `navItemsFor`, `phoneTabsFor`, `PROFILE_ITEMS`, `SECTION_ROUTES`, `sideNavSections` |
 | [src/features/shell/SideNav.tsx](../../src/features/shell/SideNav.tsx) | `SideNav` |
 | [src/lib/useBreakpoint.ts](../../src/lib/useBreakpoint.ts) | `useBreakpoint` |
 
 **Exports**
 
-#### `ParentShell` — component · [line 23](../../src/features/parent/ParentShell.tsx#L23)
+#### `ParentShell` — component · [line 24](../../src/features/parent/ParentShell.tsx#L24)
 
 The frame around the parent screens (M3). Unlike the other roles' shell there is no shared top bar: every parent screen draws the canvas header itself (title, the child's name, the bell). Phones get the bottom tabs on the five tab pages only (the canvas sub pages have none); tablets and desktops the side menu.
 
@@ -827,8 +822,7 @@ The scrolling body of a parent screen (`.scroll`: 8 16 28, gap 12).
 | `wide` | `boolean \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 10 files, 38 places:
-  - [src/features/parent/ParentChatsScreen.tsx](../../src/features/parent/ParentChatsScreen.tsx) lines [18](../../src/features/parent/ParentChatsScreen.tsx#L18), [20](../../src/features/parent/ParentChatsScreen.tsx#L20)
+- **Used in** 9 files, 36 places:
   - [src/features/parent/ParentDataScreen.tsx](../../src/features/parent/ParentDataScreen.tsx) lines [43](../../src/features/parent/ParentDataScreen.tsx#L43), [161](../../src/features/parent/ParentDataScreen.tsx#L161)
   - [src/features/parent/ParentFeesScreen.tsx](../../src/features/parent/ParentFeesScreen.tsx) lines [44](../../src/features/parent/ParentFeesScreen.tsx#L44), [56](../../src/features/parent/ParentFeesScreen.tsx#L56), [59](../../src/features/parent/ParentFeesScreen.tsx#L59), [61](../../src/features/parent/ParentFeesScreen.tsx#L61), [167](../../src/features/parent/ParentFeesScreen.tsx#L167), [205](../../src/features/parent/ParentFeesScreen.tsx#L205)
   - [src/features/parent/ParentFrame.tsx](../../src/features/parent/ParentFrame.tsx) lines [104](../../src/features/parent/ParentFrame.tsx#L104), [106](../../src/features/parent/ParentFrame.tsx#L106)
@@ -900,7 +894,7 @@ Canvas `.avatar` (yellow, initials); `soft` for the pale one.
 | Prop | Type | Required | Notes |
 |---|---|---|---|
 | `name` | `string` | yes |  |
-| `size` | `"md" \| "lg" \| "sm" \| undefined` | no |  |
+| `size` | `"sm" \| "md" \| "lg" \| undefined` | no |  |
 | `soft` | `boolean \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
@@ -917,7 +911,7 @@ Canvas `.card` (hairline, 18 radius, 16 padding, gap 10); `flat` holds rows.
 | Prop | Type | Required | Notes |
 |---|---|---|---|
 | `children` | `ReactNode` | yes |  |
-| `tone` | `"plain" \| "yellow" \| "soft" \| undefined` | no |  |
+| `tone` | `"soft" \| "plain" \| "yellow" \| undefined` | no |  |
 | `flat` | `boolean \| undefined` | no |  |
 | `dashed` | `boolean \| undefined` | no |  |
 | `className` | `string \| undefined` | no |  |
@@ -1011,7 +1005,7 @@ Canvas `.bar`: a thin progress bar in ink, yellow or a subject's colour.
 |---|---|---|---|
 | `value` | `number` | yes |  |
 | `label` | `string` | yes |  |
-| `tone` | `"yellow" \| "ink" \| undefined` | no |  |
+| `tone` | `"ink" \| "yellow" \| undefined` | no |  |
 | `colour` | `string \| undefined` | no | A subject colour (from theme/subjects), for the per-subject bars. |
 
 - **Returns:** `JSX.Element`

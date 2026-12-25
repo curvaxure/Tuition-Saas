@@ -51,7 +51,9 @@ export async function listDeleted(
   const [students, staff, rooms] = await Promise.all([
     supabase
       .from('students')
-      .select('id, profiles!inner (full_name, deleted_at, anonymised_at), enrolments (status, batches (name))')
+      .select(
+        'id, profiles!inner (full_name, deleted_at, anonymised_at), enrolments (status, batches (name))',
+      )
       .eq('branch_id', branchId)
       .gt('profiles.deleted_at', since)
       .is('profiles.anonymised_at', null)

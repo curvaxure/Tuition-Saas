@@ -24,28 +24,31 @@
 
 ### src/features/audit/AuditLogScreen.tsx
 
-[src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) · 191 lines
+[src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) · 281 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
-| `lucide-react-native` | `History`, `X` |
+| `lucide-react-native` | `History`, `Pencil`, `Plus`, `Trash2`, `X`, `LucideIcon` |
 | `react` | `useState` |
 | `react-i18next` | `useTranslation` |
-| `react-native` | `Pressable`, `View` |
-| [src/components/editor.tsx](../../src/components/editor.tsx) | `PageBody`, `QueryView` |
+| `react-native` | `Pressable`, `ScrollView`, `View` |
+| [src/components/editor.tsx](../../src/components/editor.tsx) | `QueryView` |
+| [src/components/filterButton.tsx](../../src/components/filterButton.tsx) | `FilterButton` |
 | [src/components/listSearch.tsx](../../src/components/listSearch.tsx) | `ListSearch` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `DateField`, `EmptyState`, `Heading`, `Select`, `Text` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Avatar`, `Button`, `DateField`, `EmptyState`, `IconTile`, `Text`, `IconTileTone` |
 | [src/features/setup/parts.tsx](../../src/features/setup/parts.tsx) | `useWorkingBranch` |
+| [src/features/setup/tableCard.tsx](../../src/features/setup/tableCard.tsx) | `TableCard` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `formatMoment` |
 | [src/lib/search.ts](../../src/lib/search.ts) | `matchesText` |
+| [src/lib/useBreakpoint.ts](../../src/lib/useBreakpoint.ts) | `useBreakpoint` |
 | [src/services/auditApi.ts](../../src/services/auditApi.ts) (types) | `AuditEntry` |
 | [src/features/audit/queries.ts](../../src/features/audit/queries.ts) | `useAuditLog`, `useAuditTables` |
 
 **Exports**
 
-#### `tableLabel` — function · [line 19](../../src/features/audit/AuditLogScreen.tsx#L19)
+#### `tableLabel` — function · [line 30](../../src/features/audit/AuditLogScreen.tsx#L30)
 
 "fee_plans" → "Fee plans". Table names are technical, so they are not translated.
 
@@ -56,7 +59,7 @@
 - **Returns:** `string`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `valueText` — function · [line 25](../../src/features/audit/AuditLogScreen.tsx#L25)
+#### `valueText` — function · [line 36](../../src/features/audit/AuditLogScreen.tsx#L36)
 
 A stored value as short text.
 
@@ -67,7 +70,7 @@ A stored value as short text.
 - **Returns:** `string`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `AuditLogScreen` — component · [line 46](../../src/features/audit/AuditLogScreen.tsx#L46)
+#### `AuditLogScreen` — component · [line 57](../../src/features/audit/AuditLogScreen.tsx#L57)
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
@@ -103,12 +106,12 @@ Pages of 50, newest first; "Load more" asks for the next page.
 
 - **Returns:** `UseInfiniteQueryResult<InfiniteData<api.AuditEntry[], unknown>, Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) lines [53](../../src/features/audit/AuditLogScreen.tsx#L53)
+  - [src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) lines [65](../../src/features/audit/AuditLogScreen.tsx#L65)
 
 #### `useAuditTables` — hook · [line 24](../../src/features/audit/queries.ts#L24)
 
 - **Parameters:** none
 - **Returns:** `UseQueryResult<string[], Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) lines [54](../../src/features/audit/AuditLogScreen.tsx#L54)
+  - [src/features/audit/AuditLogScreen.tsx](../../src/features/audit/AuditLogScreen.tsx) lines [66](../../src/features/audit/AuditLogScreen.tsx#L66)
 

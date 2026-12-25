@@ -36,19 +36,19 @@
 
 ### src/features/promotion/PromotionScreen.tsx
 
-[src/features/promotion/PromotionScreen.tsx](../../src/features/promotion/PromotionScreen.tsx) · 345 lines
+[src/features/promotion/PromotionScreen.tsx](../../src/features/promotion/PromotionScreen.tsx) · 366 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
-| `lucide-react-native` | `ArrowLeft`, `ArrowUpRight`, `CheckCircle2` |
+| `lucide-react-native` | `ArrowLeft`, `ArrowUpRight`, `CheckCircle2`, `GraduationCap`, `Users` |
 | `react` | `useMemo`, `useState` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `View` |
 | [src/components/editor.tsx](../../src/components/editor.tsx) | `ChoiceChips`, `PageBody`, `QueryView` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `useSaveError` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Banner`, `Button`, `Card`, `Checkbox`, `EmptyState`, `Heading`, `ListItem`, `Select`, `StatusLabel`, `Text` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Banner`, `Button`, `Card`, `Checkbox`, `EmptyState`, `Icon`, `ListItem`, `Select`, `StatusLabel`, `Text` |
 | [src/features/setup/parts.tsx](../../src/features/setup/parts.tsx) | `useWorkingBranch` |
 | [src/features/setup/queries.ts](../../src/features/setup/queries.ts) | `useBatches` |
 | [src/features/shell/useActiveYear.ts](../../src/features/shell/useActiveYear.ts) | `useActiveYear` |
@@ -68,7 +68,7 @@ Admin → Promotion: at the change of year, move each batch's students into the 
 - **Used in** 1 file, 1 place:
   - [app/staff/promotion.tsx](../../app/staff/promotion.tsx) lines [4](../../app/staff/promotion.tsx#L4)
 
-#### `movesOf` — function · [line 123](../../src/features/promotion/PromotionScreen.tsx#L123)
+#### `movesOf` — function · [line 126](../../src/features/promotion/PromotionScreen.tsx#L126)
 
 What happens to each student, from the ticks and choices.
 
@@ -130,7 +130,7 @@ Academics switch, or SuperAdmin.
 
 - **Returns:** `UseQueryResult<api.Candidate[], Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/promotion/PromotionScreen.tsx](../../src/features/promotion/PromotionScreen.tsx) lines [153](../../src/features/promotion/PromotionScreen.tsx#L153)
+  - [src/features/promotion/PromotionScreen.tsx](../../src/features/promotion/PromotionScreen.tsx) lines [156](../../src/features/promotion/PromotionScreen.tsx#L156)
 
 #### `usePromoteStudents` — hook · [line 39](../../src/features/promotion/queries.ts#L39)
 
@@ -139,12 +139,12 @@ Moving students changes batches, enrolments and fees everywhere: refresh it all.
 - **Parameters:** none
 - **Returns:** `UseMutationResult<api.PromotionResult, Error, { fromBatchId: string; toYearId: string; moves: api.Move[]; }, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/promotion/PromotionScreen.tsx](../../src/features/promotion/PromotionScreen.tsx) lines [155](../../src/features/promotion/PromotionScreen.tsx#L155)
+  - [src/features/promotion/PromotionScreen.tsx](../../src/features/promotion/PromotionScreen.tsx) lines [158](../../src/features/promotion/PromotionScreen.tsx#L158)
 
 #### `useCopyYearSetup` — hook · [line 47](../../src/features/promotion/queries.ts#L47)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<api.CopyResult[], Error, { fromYearId: string; toYearId: string; }, unknown>`
-- **Used in** 1 file, 1 place:
-  - [src/features/setup/YearsScreen.tsx](../../src/features/setup/YearsScreen.tsx) lines [164](../../src/features/setup/YearsScreen.tsx#L164)
+- **Used in** 1 file, 2 places:
+  - [src/features/setup/YearsScreen.tsx](../../src/features/setup/YearsScreen.tsx) lines [200](../../src/features/setup/YearsScreen.tsx#L200), [407](../../src/features/setup/YearsScreen.tsx#L407)
 

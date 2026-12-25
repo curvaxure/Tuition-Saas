@@ -93,15 +93,16 @@
 | `enabled` | `boolean` | no | default `true` |
 
 - **Returns:** `UseQueryResult<api.StaffTeacherLeave[], Error>`
-- **Used in** 1 file, 1 place:
-  - [src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) lines [57](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L57)
+- **Used in** 2 files, 2 places:
+  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [70](../../src/features/leave/StaffLeaveScreen.tsx#L70)
+  - [src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) lines [58](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L58)
 
 #### `useDecideTeacherLeave` — hook · [line 54](../../src/features/teacherLeave/queries.ts#L54)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, api.TeacherLeaveDecision, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) lines [164](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L164)
+  - [src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) lines [133](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L133)
 
 #### `useLeaveLectures` — hook · [line 62](../../src/features/teacherLeave/queries.ts#L62)
 
@@ -111,8 +112,8 @@
 | `branchId` | `string \| null` | yes |  |
 
 - **Returns:** `UseQueryResult<api.LeaveLectureRow[], Error>`
-- **Used in** 1 file, 1 place:
-  - [src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) lines [264](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L264)
+- **Used in** 1 file, 2 places:
+  - [src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) lines [134](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L134), [265](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L265)
 
 #### `useSubstituteOptions` — hook · [line 69](../../src/features/teacherLeave/queries.ts#L69)
 
@@ -122,61 +123,61 @@
 
 - **Returns:** `UseQueryResult<api.SubstituteOption[], Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) lines [364](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L364)
+  - [src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) lines [370](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L370)
 
 #### `useSetSubstitute` — hook · [line 87](../../src/features/teacherLeave/queries.ts#L87)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, { lectureId: string; teacherId: string; }, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) lines [365](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L365)
+  - [src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) lines [371](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L371)
 
 #### `useRemoveSubstitute` — hook · [line 96](../../src/features/teacherLeave/queries.ts#L96)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, string, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) lines [304](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L304)
+  - [src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) lines [309](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L309)
 
 ### src/features/teacherLeave/StaffTeacherLeave.tsx
 
-[src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) · 429 lines
+[src/features/teacherLeave/StaffTeacherLeave.tsx](../../src/features/teacherLeave/StaffTeacherLeave.tsx) · 435 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
-| `lucide-react-native` | `ArrowLeft`, `CalendarOff`, `Check`, `UserRoundCheck`, `X` |
+| `lucide-react-native` | `ArrowLeft`, `CalendarOff`, `Check`, `UserRoundCheck` |
 | `react` | `useState` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `View` |
-| [src/components/editor.tsx](../../src/components/editor.tsx) | `ChoiceChips`, `QueryView` |
+| [src/components/editor.tsx](../../src/components/editor.tsx) | `QueryView` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `useSaveError` |
-| [src/components/listSearch.tsx](../../src/components/listSearch.tsx) | `ListSearch` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `EmptyState`, `Heading`, `ListItem`, `StatusLabel`, `Text`, `TextField`, `useToast` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Avatar`, `Button`, `Card`, `EmptyState`, `Heading`, `ListItem`, `StatusLabel`, `Text`, `TextField`, `useToast` |
 | [src/features/leave/status.tsx](../../src/features/leave/status.tsx) | `LeaveStatusLabel` |
+| [src/features/office/index.ts](../../src/features/office/index.ts) | `Eyebrow`, `SubjectSquare` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `formatDateRange`, `formatDayShort`, `formatIstTime`, `formatMoment`, `istDate` |
 | [src/lib/errors.ts](../../src/lib/errors.ts) | `toAppError` |
-| [src/lib/search.ts](../../src/lib/search.ts) | `matchesText` |
 | [src/lib/useBreakpoint.ts](../../src/lib/useBreakpoint.ts) | `useBreakpoint` |
 | [src/services/teacherLeaveApi.ts](../../src/services/teacherLeaveApi.ts) (types) | `LeaveLectureRow`, `StaffTeacherLeave as Leave` |
 | [src/features/teacherLeave/queries.ts](../../src/features/teacherLeave/queries.ts) | `useDecideTeacherLeave`, `useLeaveLectures`, `useRemoveSubstitute`, `useSetSubstitute`, `useSubstituteOptions`, `useTeacherLeaves` |
 
 **Exports**
 
-#### `StaffTeacherLeave` — component · [line 43](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L43)
+#### `StaffTeacherLeave` — component · [line 44](../../src/features/teacherLeave/StaffTeacherLeave.tsx#L44)
 
-Admin, Leave requests → Teachers: teachers' leaves of the branch, waiting or decided. A leave opens its lectures in the branch; each can get a substitute (free subject teachers listed first) or lose one.
+Office leave requests → Teachers (canvas A-TeacherLeave, W-A-TeacherLeave): teachers' leaves of the branch, waiting or decided (`open`). Phones show each leave with its lectures in place of the list; wide screens show the list (340) beside the open leave. Each lecture can get a substitute (free subject teachers listed first) or lose one; Approve says how many lectures are covered.
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
 | `branchId` | `string \| null` | yes |  |
 | `canDecide` | `boolean` | yes |  |
+| `open` | `boolean \| undefined` | no |  |
 | `initialId` | `string \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [63](../../src/features/leave/StaffLeaveScreen.tsx#L63)
+  - [src/features/leave/StaffLeaveScreen.tsx](../../src/features/leave/StaffLeaveScreen.tsx) lines [149](../../src/features/leave/StaffLeaveScreen.tsx#L149)
 
 ### src/features/teacherLeave/TeacherLeaveScreen.tsx
 

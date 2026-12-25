@@ -33,7 +33,7 @@
 
 ### src/features/announcements/AnnouncementsScreens.tsx
 
-[src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) · 407 lines
+[src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) · 417 lines
 
 **Imports**
 
@@ -41,35 +41,36 @@
 |---|---|
 | `@hookform/resolvers/zod` | `zodResolver` |
 | `expo-router` | `useLocalSearchParams` |
-| `lucide-react-native` | `Check`, `Inbox`, `Megaphone`, `Pencil`, `Plus`, `X` |
+| `lucide-react-native` | `Check`, `Megaphone`, `Pencil`, `Plus`, `X` |
 | `react` | `useState` |
 | `react-hook-form` | `useForm` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `View` |
 | [src/components/editor.tsx](../../src/components/editor.tsx) | `ChoiceChips`, `PageBody`, `QueryView` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `FormTextField`, `useSaveError` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `EmptyState`, `Heading`, `Text`, `useToast` |
-| [src/features/content/parts.tsx](../../src/features/content/parts.tsx) | `DeleteButton` |
+| [src/components/files/FileViewer.tsx](../../src/components/files/FileViewer.tsx) | `FileViewer` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `EmptyState`, `Heading`, `Segmented`, `Text`, `useToast` |
+| [src/features/setup/manage.tsx](../../src/features/setup/manage.tsx) | `ManagePage`, `ManageDanger` |
 | [src/features/setup/parts.tsx](../../src/features/setup/parts.tsx) | `useWorkingBranch` |
-| [src/lib/errors.ts](../../src/lib/errors.ts) | `toAppError` |
+| [src/lib/dates.ts](../../src/lib/dates.ts) | `formatMoment` |
 | [src/services/announcementsApi.ts](../../src/services/announcementsApi.ts) (types) | `Announcement` |
 | [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) | `AnnouncementComposer` |
-| [src/features/announcements/parts.tsx](../../src/features/announcements/parts.tsx) | `AnnouncementCard`, `AnnouncementFeed`, `matchesAnnouncement`, `PostFilters`, `useMyId`, `PostStatusFilter` |
+| [src/features/announcements/parts.tsx](../../src/features/announcements/parts.tsx) | `AnnouncementCard`, `AnnouncementFeed`, `matchesAnnouncement`, `PostFilters`, `useAudienceText`, `useMyId`, `PostStatusFilter` |
 | [src/features/announcements/queries.ts](../../src/features/announcements/queries.ts) | `useAnnouncements`, `useAnnouncementsRealtime`, `useDecideAnnouncement`, `useDeleteAnnouncement` |
 | [src/features/announcements/schema.ts](../../src/features/announcements/schema.ts) | `rejectSchema`, `RejectForm` |
 
 **Exports**
 
-#### `StaffAnnouncementsScreen` — component · [line 46](../../src/features/announcements/AnnouncementsScreens.tsx#L46)
+#### `StaffAnnouncementsScreen` — component · [line 51](../../src/features/announcements/AnnouncementsScreens.tsx#L51)
 
-Admin Announcements: every post of the branch with its status, and the teachers' posts waiting for approval. Write, schedule, approve, edit then send, reject with a reason.
+Office Announcements (canvas A-Announcements, A-Compose and W- boards): every post of the branch in the manage template (list, details, edit, delete), and the teachers' posts waiting for approval under their own tab. Writing or changing a post opens the composer page.
 
 - **Parameters:** none
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
   - [app/staff/announcements.tsx](../../app/staff/announcements.tsx) lines [4](../../app/staff/announcements.tsx#L4)
 
-#### `TeacherAnnouncementsScreen` — component · [line 287](../../src/features/announcements/AnnouncementsScreens.tsx#L287)
+#### `TeacherAnnouncementsScreen` — component · [line 297](../../src/features/announcements/AnnouncementsScreens.tsx#L297)
 
 Teacher Announcements: the feed (posts to them), and their own posts for their batches with where each one stands. A post waits for an Admin before students see it.
 
@@ -78,7 +79,7 @@ Teacher Announcements: the feed (posts to them), and their own posts for their b
 - **Used in** 1 file, 1 place:
   - [app/teacher/announcements.tsx](../../app/teacher/announcements.tsx) lines [4](../../app/teacher/announcements.tsx#L4)
 
-#### `StudentAnnouncementsScreen` — component · [line 390](../../src/features/announcements/AnnouncementsScreens.tsx#L390)
+#### `StudentAnnouncementsScreen` — component · [line 400](../../src/features/announcements/AnnouncementsScreens.tsx#L400)
 
 Student Updates: posts to their branch, class or batch, newest first.
 
@@ -89,37 +90,38 @@ Student Updates: posts to their branch, class or batch, newest first.
 
 ### src/features/announcements/Composer.tsx
 
-[src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) · 417 lines
+[src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) · 507 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
 | `@hookform/resolvers/zod` | `zodResolver` |
-| `lucide-react-native` | `FileText`, `Users`, `X` |
+| `lucide-react-native` | `Bell`, `FileText`, `Send`, `Users`, `X` |
 | `react` | `useState` |
 | `react-hook-form` | `useForm` |
 | `react-i18next` | `useTranslation` |
-| `react-native` | `View` |
+| `react-native` | `ScrollView`, `View` |
 | `zod` (types) | `z` |
-| [src/components/editor.tsx](../../src/components/editor.tsx) | `ChoiceChips` |
 | [src/components/files/FileUploader.tsx](../../src/components/files/FileUploader.tsx) | `FileUploader` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `FormDateField`, `FormSelect`, `FormTextField`, `useSaveError` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `ListItem`, `RadioGroup`, `Select`, `Text`, `useToast` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `ChipGroup`, `Heading`, `Icon`, `ListItem`, `Segmented`, `Select`, `Text`, `useToast` |
 | [src/features/content/parts.tsx](../../src/features/content/parts.tsx) | `DeleteButton` |
 | [src/features/content/queries.ts](../../src/features/content/queries.ts) | `useContentSubjects` |
+| [src/features/setup/manage.tsx](../../src/features/setup/manage.tsx) | `StickyBar`, `SubHeader` |
 | [src/features/setup/queries.ts](../../src/features/setup/queries.ts) | `useBatches`, `useClasses` |
 | [src/features/shell/useActiveYear.ts](../../src/features/shell/useActiveYear.ts) | `useActiveYear` |
 | [src/lib/errors.ts](../../src/lib/errors.ts) | `toAppError` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `addDays`, `formatIstTime`, `istClock`, `istDate`, `istInstant`, `todayIst` |
 | [src/lib/files.ts](../../src/lib/files.ts) | `formatBytes` |
+| [src/lib/useBreakpoint.ts](../../src/lib/useBreakpoint.ts) | `useBreakpoint` |
 | [src/services/announcementsApi.ts](../../src/services/announcementsApi.ts) (types) | `Announcement`, `AnnouncementAction`, `Audience`, `AudienceRole` |
 | [src/features/announcements/queries.ts](../../src/features/announcements/queries.ts) | `useAudienceReach`, `useDeleteAnnouncement`, `useSaveAnnouncement` |
 | [src/features/announcements/schema.ts](../../src/features/announcements/schema.ts) | `SCHEDULE_TIMES`, `announcementSchema`, `AnnouncementForm` |
 
 **Exports**
 
-#### `AnnouncementComposer` — component · [line 65](../../src/features/announcements/Composer.tsx#L65)
+#### `AnnouncementComposer` — component · [line 77](../../src/features/announcements/Composer.tsx#L77)
 
 Write or change a post. Admins (mode 'admin') pick the audience and send now, schedule or keep a draft; "Edit then send" on a teacher's waiting post sends it. Teachers (mode 'teacher') write for one of their batches and send it for approval.
 
@@ -129,11 +131,12 @@ Write or change a post. Admins (mode 'admin') pick the audience and send now, sc
 | `item` | `Announcement \| null` | yes | Null writes a new post. |
 | `branchId` | `string \| null` | yes | Admin: the working branch (null = SuperAdmin with "All branches"). |
 | `isSuperAdmin` | `boolean \| undefined` | no |  |
+| `layout` | `"page" \| "card" \| undefined` | no | page: a screen of its own (canvas A-Compose, office); card: inline (teachers). |
 | `onDone` | `() => void` | yes |  |
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 2 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [78](../../src/features/announcements/AnnouncementsScreens.tsx#L78), [319](../../src/features/announcements/AnnouncementsScreens.tsx#L319)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [70](../../src/features/announcements/AnnouncementsScreens.tsx#L70), [329](../../src/features/announcements/AnnouncementsScreens.tsx#L329)
 
 ### src/features/announcements/parts.tsx
 
@@ -166,7 +169,7 @@ The signed-in person's profile id (null while signed out).
 - **Parameters:** none
 - **Returns:** `string \| null`
 - **Used in** 1 file, 1 place:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [289](../../src/features/announcements/AnnouncementsScreens.tsx#L289)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [299](../../src/features/announcements/AnnouncementsScreens.tsx#L299)
 
 #### `useAudienceText` — hook · [line 23](../../src/features/announcements/parts.tsx#L23)
 
@@ -174,7 +177,8 @@ The signed-in person's profile id (null while signed out).
 
 - **Parameters:** none
 - **Returns:** `(row: Announcement) => string`
-- **Used in:** nowhere else (local, tests only, or used by the framework).
+- **Used in** 1 file, 1 place:
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [61](../../src/features/announcements/AnnouncementsScreens.tsx#L61)
 
 #### `AnnouncementStatusLabel` — component · [line 36](../../src/features/announcements/parts.tsx#L36)
 
@@ -199,14 +203,14 @@ One post: title, who and when, message, attachment, then any actions.
 | `children` | `ReactNode` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 1 file, 4 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [128](../../src/features/announcements/AnnouncementsScreens.tsx#L128), [140](../../src/features/announcements/AnnouncementsScreens.tsx#L140), [362](../../src/features/announcements/AnnouncementsScreens.tsx#L362), [377](../../src/features/announcements/AnnouncementsScreens.tsx#L377)
+- **Used in** 1 file, 2 places:
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [372](../../src/features/announcements/AnnouncementsScreens.tsx#L372), [387](../../src/features/announcements/AnnouncementsScreens.tsx#L387)
 
 #### `PostStatusFilter` — type · [line 118](../../src/features/announcements/parts.tsx#L118)
 
 - **Type:** `PostStatusFilter`
-- **Used in** 1 file, 2 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [53](../../src/features/announcements/AnnouncementsScreens.tsx#L53), [293](../../src/features/announcements/AnnouncementsScreens.tsx#L293)
+- **Used in** 1 file, 1 place:
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [303](../../src/features/announcements/AnnouncementsScreens.tsx#L303)
 
 #### `matchesAnnouncement` — function · [line 121](../../src/features/announcements/parts.tsx#L121)
 
@@ -218,8 +222,8 @@ Title, text, author, audience or attachment name.
 | `query` | `string` | yes |  |
 
 - **Returns:** `boolean`
-- **Used in** 1 file, 2 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [61](../../src/features/announcements/AnnouncementsScreens.tsx#L61), [300](../../src/features/announcements/AnnouncementsScreens.tsx#L300)
+- **Used in** 1 file, 1 place:
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [310](../../src/features/announcements/AnnouncementsScreens.tsx#L310)
 
 #### `PostFilters` — component · [line 134](../../src/features/announcements/parts.tsx#L134)
 
@@ -233,8 +237,8 @@ Search box, and a status pick for lists of one's own or all posts.
 | `onStatus` | `((value: PostStatusFilter) => void) \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 1 file, 2 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [103](../../src/features/announcements/AnnouncementsScreens.tsx#L103), [352](../../src/features/announcements/AnnouncementsScreens.tsx#L352)
+- **Used in** 1 file, 1 place:
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [362](../../src/features/announcements/AnnouncementsScreens.tsx#L362)
 
 #### `AnnouncementFeed` — component · [line 171](../../src/features/announcements/parts.tsx#L171)
 
@@ -248,7 +252,7 @@ Search box, and a status pick for lists of one's own or all posts.
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 2 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [338](../../src/features/announcements/AnnouncementsScreens.tsx#L338), [397](../../src/features/announcements/AnnouncementsScreens.tsx#L397)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [348](../../src/features/announcements/AnnouncementsScreens.tsx#L348), [407](../../src/features/announcements/AnnouncementsScreens.tsx#L407)
 
 ### src/features/announcements/queries.ts
 
@@ -286,7 +290,7 @@ Search box, and a status pick for lists of one's own or all posts.
 
 - **Returns:** `UseQueryResult<api.Announcement[], Error>`
 - **Used in** 2 files, 5 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [54](../../src/features/announcements/AnnouncementsScreens.tsx#L54), [55](../../src/features/announcements/AnnouncementsScreens.tsx#L55), [294](../../src/features/announcements/AnnouncementsScreens.tsx#L294), [393](../../src/features/announcements/AnnouncementsScreens.tsx#L393)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [57](../../src/features/announcements/AnnouncementsScreens.tsx#L57), [58](../../src/features/announcements/AnnouncementsScreens.tsx#L58), [304](../../src/features/announcements/AnnouncementsScreens.tsx#L304), [403](../../src/features/announcements/AnnouncementsScreens.tsx#L403)
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [46](../../src/features/home/StudentHomeScreen.tsx#L46)
 
 #### `useAudienceReach` — hook · [line 35](../../src/features/announcements/queries.ts#L35)
@@ -300,29 +304,29 @@ How many people the audience reaches now (composer preview).
 
 - **Returns:** `UseQueryResult<number, Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [135](../../src/features/announcements/Composer.tsx#L135)
+  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [151](../../src/features/announcements/Composer.tsx#L151)
 
 #### `useSaveAnnouncement` — hook · [line 43](../../src/features/announcements/queries.ts#L43)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<string, Error, api.AnnouncementInput, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [82](../../src/features/announcements/Composer.tsx#L82)
+  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [98](../../src/features/announcements/Composer.tsx#L98)
 
 #### `useDecideAnnouncement` — hook · [line 51](../../src/features/announcements/queries.ts#L51)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, api.AnnouncementDecision, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [194](../../src/features/announcements/AnnouncementsScreens.tsx#L194)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [204](../../src/features/announcements/AnnouncementsScreens.tsx#L204)
 
 #### `useDeleteAnnouncement` — hook · [line 59](../../src/features/announcements/queries.ts#L59)
 
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, string, unknown>`
 - **Used in** 2 files, 2 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [161](../../src/features/announcements/AnnouncementsScreens.tsx#L161)
-  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [83](../../src/features/announcements/Composer.tsx#L83)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [59](../../src/features/announcements/AnnouncementsScreens.tsx#L59)
+  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [99](../../src/features/announcements/Composer.tsx#L99)
 
 #### `useAnnouncementsRealtime` — hook · [line 68](../../src/features/announcements/queries.ts#L68)
 
@@ -334,7 +338,7 @@ Staff only (invariant 9): refetch when a post they can read changes.
 
 - **Returns:** `void`
 - **Used in** 1 file, 2 places:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [56](../../src/features/announcements/AnnouncementsScreens.tsx#L56), [295](../../src/features/announcements/AnnouncementsScreens.tsx#L295)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [62](../../src/features/announcements/AnnouncementsScreens.tsx#L62), [305](../../src/features/announcements/AnnouncementsScreens.tsx#L305)
 
 ### src/features/announcements/schema.ts
 
@@ -355,13 +359,13 @@ Times a post can be scheduled for, every half hour (IST).
 
 - **Type:** `readonly string[]`
 - **Used in** 1 file, 1 place:
-  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [356](../../src/features/announcements/Composer.tsx#L356)
+  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [375](../../src/features/announcements/Composer.tsx#L375)
 
 #### `announcementSchema` — constant · [line 11](../../src/features/announcements/schema.ts#L11)
 
 - **Type:** `z.ZodObject<{ title: z.ZodString; body: z.ZodString; sendOn: z.ZodString; sendTime: z.ZodString; }, z.core.$strip>`
 - **Used in** 1 file, 2 places:
-  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [141](../../src/features/announcements/Composer.tsx#L141), [143](../../src/features/announcements/Composer.tsx#L143)
+  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [157](../../src/features/announcements/Composer.tsx#L157), [159](../../src/features/announcements/Composer.tsx#L159)
 
 #### `AnnouncementForm` — type · [line 27](../../src/features/announcements/schema.ts#L27)
 
@@ -373,13 +377,13 @@ Times a post can be scheduled for, every half hour (IST).
 | `sendTime` | `string` | yes |  |
 
 - **Used in** 1 file, 1 place:
-  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [139](../../src/features/announcements/Composer.tsx#L139)
+  - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [155](../../src/features/announcements/Composer.tsx#L155)
 
 #### `rejectSchema` — constant · [line 29](../../src/features/announcements/schema.ts#L29)
 
 - **Type:** `z.ZodObject<{ reason: z.ZodString; }, z.core.$strip>`
 - **Used in** 1 file, 1 place:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [198](../../src/features/announcements/AnnouncementsScreens.tsx#L198)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [208](../../src/features/announcements/AnnouncementsScreens.tsx#L208)
 
 #### `RejectForm` — type · [line 37](../../src/features/announcements/schema.ts#L37)
 
@@ -388,5 +392,5 @@ Times a post can be scheduled for, every half hour (IST).
 | `reason` | `string` | yes |  |
 
 - **Used in** 1 file, 1 place:
-  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [197](../../src/features/announcements/AnnouncementsScreens.tsx#L197)
+  - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [207](../../src/features/announcements/AnnouncementsScreens.tsx#L207)
 

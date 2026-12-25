@@ -23,8 +23,7 @@ export function BatchFeesTab({ branchId }: { branchId: string }) {
   const fees = useBatchFees(branchId, year?.id);
   const canEdit = useCanHandleFees() && !isPastYear;
   const rows = fees.data ?? [];
-  const openPlans = () =>
-    router.push({ pathname: '/staff/setup', params: { section: 'fees' } });
+  const openPlans = () => router.push({ pathname: '/staff/setup', params: { section: 'fees' } });
 
   return (
     <View className="w-full gap-3">
