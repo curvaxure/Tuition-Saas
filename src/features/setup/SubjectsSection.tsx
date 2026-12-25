@@ -110,7 +110,9 @@ export function SubjectsSection({
           fields: [
             { label: t('setup.subjects.name'), value: group.name },
             { label: t('setup.manage.status'), value: status(group) },
-            ...(multiBranch ? [{ label: t('setup.manage.branches'), value: inBranches(group) }] : []),
+            ...(multiBranch
+              ? [{ label: t('setup.manage.branches'), value: inBranches(group) }]
+              : []),
           ],
           extra:
             branchId && year ? (

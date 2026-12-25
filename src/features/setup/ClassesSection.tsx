@@ -45,7 +45,8 @@ export function ClassesSection({
   const byKey = new Map(groups.map((group) => [group.key, group]));
   const inBranches = (group: NameGroup<ClassRow>) =>
     group.branchIds.map((id) => branchName.get(id) ?? '').join(', ');
-  const status = (group: NameGroup<ClassRow>) => t(group.isActive ? 'setup.active' : 'setup.inactive');
+  const status = (group: NameGroup<ClassRow>) =>
+    t(group.isActive ? 'setup.active' : 'setup.inactive');
 
   return (
     <ManagePage
@@ -96,7 +97,9 @@ export function ClassesSection({
             { label: t('setup.classes.name'), value: group.name },
             { label: t('setup.classes.sortOrder'), value: String(group.rows[0]?.sortOrder ?? 0) },
             { label: t('setup.manage.status'), value: status(group) },
-            ...(multiBranch ? [{ label: t('setup.manage.branches'), value: inBranches(group) }] : []),
+            ...(multiBranch
+              ? [{ label: t('setup.manage.branches'), value: inBranches(group) }]
+              : []),
           ],
         };
       }}

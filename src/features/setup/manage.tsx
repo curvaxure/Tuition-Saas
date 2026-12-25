@@ -90,7 +90,8 @@ export interface ManageLabels {
   noMatch: string;
 }
 
-type View_ = { kind: 'list' } | { kind: 'detail'; key: string } | { kind: 'form'; key: string | null };
+type View_ =
+  { kind: 'list' } | { kind: 'detail'; key: string } | { kind: 'form'; key: string | null };
 
 interface ManageContextValue {
   wide: boolean;
@@ -158,7 +159,9 @@ export function ManagePage({
   const edit = (key: string) => setView({ kind: 'form', key });
   const add = () => setView({ kind: 'form', key: null });
   const formDone = () =>
-    setView(view.kind === 'form' && view.key ? { kind: 'detail', key: view.key } : { kind: 'list' });
+    setView(
+      view.kind === 'form' && view.key ? { kind: 'detail', key: view.key } : { kind: 'list' },
+    );
   const toList = () => setView({ kind: 'list' });
 
   const askedDanger = asking ? (danger?.(asking) ?? null) : null;
@@ -210,11 +213,7 @@ export function ManagePage({
     </Dialog>
   ) : null;
 
-  const list = pending ? (
-    <SkeletonList />
-  ) : error ? (
-    <ErrorState onRetry={onRetry} />
-  ) : null;
+  const list = pending ? <SkeletonList /> : error ? <ErrorState onRetry={onRetry} /> : null;
 
   if (!wide) {
     if (view.kind === 'form') {
@@ -351,7 +350,10 @@ export function ManagePage({
                         <HeadCell key={column} label={column} />
                       ))}
                       <View className="w-36 items-end px-3.5 py-2.5">
-                        <Text tone="muted" className="font-bold text-caption uppercase tracking-eyebrow">
+                        <Text
+                          tone="muted"
+                          className="font-bold text-caption uppercase tracking-eyebrow"
+                        >
                           {t('setup.manage.actions')}
                         </Text>
                       </View>
@@ -372,7 +374,10 @@ export function ManagePage({
                           <Text variant="bodyStrong">{row.title}</Text>
                         </Pressable>
                         {row.cells.map((cell, index) => (
-                          <View key={columns[index] ?? index} className="min-w-36 flex-1 px-3.5 py-3">
+                          <View
+                            key={columns[index] ?? index}
+                            className="min-w-36 flex-1 px-3.5 py-3"
+                          >
                             <Text>{cell}</Text>
                           </View>
                         ))}
@@ -488,7 +493,9 @@ function WideDetail({
           </View>
         ))}
       </View>
-      {detail.extra ? <View className="gap-2 border-t border-default pt-3">{detail.extra}</View> : null}
+      {detail.extra ? (
+        <View className="gap-2 border-t border-default pt-3">{detail.extra}</View>
+      ) : null}
       {detail.lock ? <LockNote text={detail.lock} /> : null}
       {canEdit ? (
         <View className="flex-row gap-2">
@@ -545,19 +552,8 @@ export function ManageForm({
   ) : null;
   const buttons = (
     <>
-      <Button
-        label={t('setup.cancel')}
-        variant="ghost"
-        disabled={saving}
-        onPress={onCancel}
-      />
-      <Button
-        label={saveLabel}
-        icon={Check}
-        loading={saving}
-        className="flex-1"
-        onPress={onSave}
-      />
+      <Button label={t('setup.cancel')} variant="ghost" disabled={saving} onPress={onCancel} />
+      <Button label={saveLabel} icon={Check} loading={saving} className="flex-1" onPress={onSave} />
     </>
   );
   if (wide) {
@@ -577,12 +573,7 @@ export function ManageForm({
   }
   return (
     <View className="flex-1">
-      <SubHeader
-        title={title}
-        icon={X}
-        backLabel={t('setup.manage.closeForm')}
-        onBack={onCancel}
-      />
+      <SubHeader title={title} icon={X} backLabel={t('setup.manage.closeForm')} onBack={onCancel} />
       <ScrollView
         keyboardShouldPersistTaps="handled"
         contentContainerClassName="w-full gap-3 px-4 pb-7 pt-2"
@@ -613,7 +604,11 @@ export function ManageChildren({
   return (
     <View className="gap-2">
       <View className="mt-1.5 flex-row items-center justify-between gap-2">
-        {wide ? <Text variant="bodyStrong">{label}</Text> : <Heading variant="heading">{label}</Heading>}
+        {wide ? (
+          <Text variant="bodyStrong">{label}</Text>
+        ) : (
+          <Heading variant="heading">{label}</Heading>
+        )}
         {addLabel && onAdd ? (
           <Button label={addLabel} icon={Plus} variant="ghost" size="sm" onPress={onAdd} />
         ) : null}
@@ -648,7 +643,10 @@ export function ManageChildren({
           {items.map((item, index) => (
             <View
               key={item}
-              className={cn('min-h-13 justify-center px-4 py-3', index > 0 && 'border-t border-default')}
+              className={cn(
+                'min-h-13 justify-center px-4 py-3',
+                index > 0 && 'border-t border-default',
+              )}
             >
               <Text variant="bodyStrong" numberOfLines={1}>
                 {item}
@@ -679,7 +677,13 @@ export function SubHeader({
 }) {
   return (
     <View className="flex-row items-center gap-2.5 px-4 pb-2 pt-1">
-      <IconButton icon={icon} size={24} accessibilityLabel={backLabel} onPress={onBack} className="-ml-2" />
+      <IconButton
+        icon={icon}
+        size={24}
+        accessibilityLabel={backLabel}
+        onPress={onBack}
+        className="-ml-2"
+      />
       <View className="min-w-0 flex-1">
         <Heading variant="title" numberOfLines={1}>
           {title}

@@ -61,7 +61,8 @@ export function SetupScreen() {
       options={chips.map((value) => ({ value, label: t(`setup.chips.${value}`) }))}
       value={section}
       onChange={(value) => {
-        if (value === 'fees') router.push({ pathname: '/staff/fees', params: { tab: 'batchFees' } });
+        if (value === 'fees')
+          router.push({ pathname: '/staff/fees', params: { tab: 'batchFees' } });
         else router.setParams({ section: value });
       }}
     />

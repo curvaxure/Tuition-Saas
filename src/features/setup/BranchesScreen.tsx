@@ -25,8 +25,7 @@ export function BranchesScreen() {
   const save = useSaveBranch();
   const all = branches.data ?? [];
   const byId = new Map(all.map((branch) => [branch.id, branch]));
-  const status = (branch: BranchDetail) =>
-    t(branch.isActive ? 'setup.active' : 'setup.inactive');
+  const status = (branch: BranchDetail) => t(branch.isActive ? 'setup.active' : 'setup.inactive');
   const notSet = t('setup.manage.notSet');
 
   return (
