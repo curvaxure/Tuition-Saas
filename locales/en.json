@@ -108,7 +108,7 @@
     "appearance": "Appearance",
     "theme": "Theme",
     "themes": {
-      "system": "Same as this device",
+      "system": "System",
       "light": "Light",
       "dark": "Dark"
     },
@@ -125,7 +125,7 @@
   },
   "notifications": {
     "loading": "Loading notifications",
-    "markAllRead": "Mark all as read",
+    "markAllRead": "Mark all read",
     "showOlder": "Show older",
     "unread": "Unread",
     "bellUnread": "Notifications, {{count}} unread",
@@ -2413,6 +2413,7 @@
     "deduction": "Deduction"
   },
   "quizzes": {
+    "detailTitle": "Quiz",
     "add": "New quiz",
     "searchHint": "Search by title or teacher",
     "show": "Show",
@@ -2693,6 +2694,8 @@
     "makeOutdated": "Make the outdated ones again"
   },
   "doubts": {
+    "aStudent": "A classmate",
+    "detailTitle": "Doubt",
     "ask": "Ask a doubt",
     "askTitle": "Ask a doubt",
     "askHelp": "Your class and your teachers can read it. Add a photo of the question or your working if it helps.",

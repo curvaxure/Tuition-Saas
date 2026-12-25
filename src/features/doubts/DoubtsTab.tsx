@@ -245,7 +245,7 @@ export function DoubtsTab({
                 icon={MessageCircleQuestion}
                 title={row.body}
                 subtitle={[
-                  row.mine ? t('doubts.you') : row.studentName,
+                  row.mine ? t('doubts.you') : row.studentName || t('doubts.aStudent'),
                   formatMoment(row.createdAt),
                   t('doubts.replies', { count: row.replies }),
                   row.hasFile ? t('doubts.withPhoto') : null,

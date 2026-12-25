@@ -230,7 +230,7 @@ export const DoubtItem = memo(function DoubtItem({
       left={<IconTile icon={MessageCircleQuestion} tone="b" />}
       title={row.body}
       subtitle={[
-        row.mine ? t('doubts.you') : row.studentName,
+        row.mine ? t('doubts.you') : row.studentName || t('doubts.aStudent'),
         day(row.createdAt),
         t('doubts.replies', { count: row.replies }),
       ].join(' · ')}

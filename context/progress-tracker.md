@@ -36,9 +36,12 @@ tests; hosted schema matches a local reset). Owner checks, in order:
   saas-plan.md. Every migration is loaded (2026-12-25) and the hosted
   schema hashes the same as a local reset; security advisor shows no
   errors and only the expected warnings (listed there).
-- Not checked yet, by anyone: the screens at 360, 768 and 1280 px in
-  light and dark, and on a device (no browser could run in the build
-  sessions).
+- Browser visual check (M7, `feat/saas-visual-check`, spec
+  `M7-visual-check.md`, 2026-12-25): every route of every role at 390 and
+  1440 px, light and dark, in headless Chromium on the local stack.
+  Fixed platform staff sign-in (pre-request gate), seed logins, one page
+  head per screen, cut phone titles, hidden doubt names. Still not
+  checked: 360 and 768 px, and native builds on a device.
 - Owner set-up before launch: Razorpay test keys (then
   `RAZORPAY_ALLOW_LIVE`), real plan prices, R2 storage keys (files,
   import template), an SMS provider (sign up uses an email code for

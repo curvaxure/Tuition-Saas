@@ -1,7 +1,5 @@
-import { router } from 'expo-router';
 import {
   Building2,
-  ChevronLeft,
   Ellipsis,
   KeyRound,
   Pencil,
@@ -34,6 +32,7 @@ import { useWorkingBranch } from '@/features/setup/parts';
 import { formatDate } from '@/lib/dates';
 import { formatRupees } from '@/lib/money';
 import type { StudentAccount } from '@/services/accountsApi';
+import { useShellHeader } from '@/features/shell/shellHeader';
 
 import { PersonStatusLabel } from './AdminsScreen';
 import { PersonActions } from './PersonActions';
@@ -59,16 +58,11 @@ export function StudentProfileScreen({ id, edit = false }: { id: string; edit?: 
   const [editing, setEditing] = useState(edit && rights.manage);
   const [tab, setTab] = useState<Tab>('overview');
   const canFees = useCanHandleFees();
+  // Canvas A-StudentProfile .top: back and "Student".
+  useShellHeader({ title: t('accounts.profile.details'), back: true, hideTabs: true });
 
   return (
     <OfficePage narrow>
-      <Button
-        label={t('accounts.profile.back')}
-        icon={ChevronLeft}
-        variant="ghost"
-        size="sm"
-        onPress={() => (router.canGoBack() ? router.back() : router.replace('/staff/students'))}
-      />
       <QueryView
         pending={student.isPending}
         error={student.isError}

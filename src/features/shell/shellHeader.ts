@@ -1,5 +1,5 @@
 import { NavigationContext } from 'expo-router/react-navigation';
-import { useContext, useEffect } from 'react';
+import { createContext, useContext, useEffect } from 'react';
 import { create } from 'zustand';
 
 /**
@@ -52,10 +52,11 @@ export const useShellHeaderStore = create<ShellHeaderState>((set, get) => ({
  * mounted, so focus decides whose header shows). Outside a navigator (tests)
  * the header is set on mount.
  */
-export function useShellHeader(header: ShellHeader): void {
+export function useShellHeader(header: ShellHeader | null): void {
   const navigation = useContext(NavigationContext);
-  const key = JSON.stringify(header);
+  const key = header ? JSON.stringify(header) : '';
   useEffect(() => {
+    if (!key) return;
     const owner = Symbol('shell-header');
     const value = JSON.parse(key) as ShellHeader;
     const { show, hide } = useShellHeaderStore.getState();
@@ -72,6 +73,18 @@ export function useShellHeader(header: ShellHeader): void {
       hide(owner);
     };
   }, [navigation, key]);
+}
+
+/**
+ * True inside the role shell (AppShell), which draws the screen's header
+ * in its top bar. A shared screen used elsewhere (the parent shell, a
+ * standalone page) draws its own header instead.
+ */
+export const ShellHeaderHost = createContext(false);
+
+/** True when a shell will draw what useShellHeader asks for. */
+export function useHasShellHeader(): boolean {
+  return useContext(ShellHeaderHost);
 }
 
 /** The header the focused screen asked for, if any. */

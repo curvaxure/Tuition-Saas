@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { router, useLocalSearchParams } from 'expo-router';
-import { ArrowLeft, GraduationCap } from 'lucide-react-native';
+import { GraduationCap } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Controller, useForm, useWatch, type Control } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -8,7 +8,7 @@ import { Pressable, View } from 'react-native';
 
 import { ChoiceChips, QueryView } from '@/components/editor';
 import { FormCheckbox, FormTextField, useSaveError } from '@/components/formFields';
-import { Button, EmptyState, Heading, RadioGroup, Text } from '@/components/ui';
+import { Button, EmptyState, RadioGroup, Text } from '@/components/ui';
 import {
   useCanHandleEnquiries,
   useEnquiry,
@@ -28,6 +28,7 @@ import { toAppError } from '@/lib/errors';
 import { formatRupees } from '@/lib/money';
 import type { CreatedAccount } from '@/services/accountsApi';
 import type { Batch } from '@/services/setupApi';
+import { useShellHeader } from '@/features/shell/shellHeader';
 
 import { useBatchHeadcounts, useCreateAccount } from './queries';
 import { useAccountRights } from './rights';
@@ -77,15 +78,8 @@ export function AdmitStudentScreen() {
   const { year, isPastYear } = useActiveYear();
   const rights = useAccountRights();
 
-  const back = (
-    <Button
-      label={t('accounts.profile.back')}
-      icon={ArrowLeft}
-      variant="ghost"
-      align="start"
-      onPress={() => (router.canGoBack() ? router.back() : router.replace('/staff/students'))}
-    />
-  );
+  // Canvas A-Admit .top: back and "Admit student".
+  useShellHeader({ title: t('accounts.admit.title'), back: true, hideTabs: true });
 
   let blocked: string | null = null;
   if (!rights.manage) blocked = t('accounts.students.readOnly');
@@ -95,8 +89,6 @@ export function AdmitStudentScreen() {
   return (
     <OfficePage>
       <View className="gap-4">
-        {back}
-        <Heading>{t('accounts.admit.title')}</Heading>
         {blocked || !branchId || !year ? (
           <EmptyState icon={GraduationCap} message={blocked ?? ''} />
         ) : (

@@ -1,15 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { router, useLocalSearchParams } from 'expo-router';
-import {
-  ArrowLeft,
-  Camera,
-  ChevronRight,
-  FileText,
-  Pencil,
-  Send,
-  Undo2,
-  X,
-} from 'lucide-react-native';
+import { useLocalSearchParams } from 'expo-router';
+import { Camera, ChevronRight, FileText, Pencil, Send, Undo2, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -21,10 +12,11 @@ import { FileUploader } from '@/components/files/FileUploader';
 import { FileViewer } from '@/components/files/FileViewer';
 import { FormTextField, useSaveError } from '@/components/formFields';
 import { Button, Card, Heading, ListItem, StatusLabel, Text, useToast } from '@/components/ui';
-import { CONTENT_FOLDER, type ContentSection } from '@/features/content/ContentHomeScreen';
+import { type ContentSection } from '@/features/content/ContentHomeScreen';
 import { formatDate, formatIstTime, istDate } from '@/lib/dates';
 import { formatBytes, isImageType } from '@/lib/files';
 import type { AnswerFile, AssignmentDetail, QueueRow } from '@/services/assignmentsApi';
+import { useShellHeader } from '@/features/shell/shellHeader';
 
 import { AssignmentEditor, closeNote, dueWhen, isClosed } from './AssignmentsTab';
 import {
@@ -54,26 +46,16 @@ export function AssignmentScreen({ section }: { section: ContentSection }) {
   const assignment = useAssignment(id);
   const [editing, setEditing] = useState(false);
   const data = assignment.data;
-  const goBack = () => {
-    if (router.canGoBack()) router.back();
-    else if (data)
-      router.replace({
-        pathname: `/${section}/${CONTENT_FOLDER[section]}/[batchId]/[subjectId]`,
-        params: { batchId: data.batchId, subjectId: data.subjectId },
-      } as never);
-    else router.replace(`/${section}/${CONTENT_FOLDER[section]}` as never);
-  };
+
+  useShellHeader({
+    title: t('assignments.student.title'),
+    subtitle: data?.subjectName,
+    back: true,
+    hideTabs: true,
+  });
 
   return (
     <PageBody>
-      <View className="flex-row">
-        <Button
-          label={data?.subjectName ?? t(`content.home.${section}`)}
-          icon={ArrowLeft}
-          variant="ghost"
-          onPress={goBack}
-        />
-      </View>
       <QueryView
         pending={assignment.isPending}
         error={assignment.isError}

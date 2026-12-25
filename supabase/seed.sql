@@ -12,7 +12,7 @@
 --   PUNE26002, PUNE26003  Students past the gates (siblings, Unit 06b)
 -- Formats: students PUNE26001 (branch, admission year, serial); staff
 -- firstname.surnameYY (year of joining). See architecture.md.
--- Internal login addresses are {username}@login.tuition.test; the real
+-- Internal login addresses are {username}@demo.login.tuition.test (centre code demo); the real
 -- app domain is set per client in Unit 04.
 
 -- The demo centre (SaaS tenancy, unit S02). Every row below inherits it.
@@ -41,7 +41,7 @@ insert into auth.users (
 )
 select
   '00000000-0000-0000-0000-000000000000', u.id, 'authenticated', 'authenticated',
-  lower(u.username) || '@login.tuition.test',
+  lower(u.username) || '@demo.login.tuition.test',
   extensions.crypt('UJs8tPqxZOlWXuck', extensions.gen_salt('bf')),
   now(), '{"provider":"email","providers":["email"]}', '{}', now(), now(),
   '', '', '', ''
@@ -191,7 +191,7 @@ insert into auth.users (
 )
 select
   '00000000-0000-0000-0000-000000000000', u.id, 'authenticated', 'authenticated',
-  lower(u.username) || '@login.tuition.test',
+  lower(u.username) || '@demo.login.tuition.test',
   extensions.crypt('UJs8tPqxZOlWXuck', extensions.gen_salt('bf')),
   now(), '{"provider":"email","providers":["email"]}', '{}', now(), now(),
   '', '', '', ''

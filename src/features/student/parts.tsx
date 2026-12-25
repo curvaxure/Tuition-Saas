@@ -11,6 +11,7 @@ import Svg, { Circle } from 'react-native-svg';
 
 import { subjectIcon } from '@/components/SubjectArt';
 import { Icon, IconButton, Text } from '@/components/ui';
+import { useHasShellHeader, useShellHeader } from '@/features/shell/shellHeader';
 import { cn } from '@/lib/cn';
 import { formatIstTime } from '@/lib/dates';
 import { SUBJECT_INK, subjectColour } from '@/theme/subjects';
@@ -57,6 +58,15 @@ export function PageHeader({
   fallback?: string;
 }) {
   const { t } = useTranslation();
+  // Inside the role shell the top bar is the page head (canvas: one header
+  // per board, sub pages without the tab bar); elsewhere it is drawn here.
+  const hosted = useHasShellHeader();
+  useShellHeader(
+    hosted
+      ? { title, subtitle: sub, ...(fallback ? { back: fallback, hideTabs: true } : {}) }
+      : null,
+  );
+  if (hosted) return null;
   return (
     <View className="-mt-1 flex-row items-center gap-2.5">
       {fallback ? (

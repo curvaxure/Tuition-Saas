@@ -125,13 +125,13 @@ describe('NotificationsScreen', () => {
     await fireEvent.press(await screen.findByRole('button', { name: /^Title b/ }));
     expect(mockMarkRead).not.toHaveBeenCalled();
     expect(router.push).not.toHaveBeenCalled();
-    expect(screen.queryByRole('button', { name: 'Mark all as read' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Mark all read' })).toBeNull();
   });
 
   it('marks everything read', async () => {
     mockList.mockResolvedValue({ items: [item('a')], nextBefore: null });
     await wrap(<NotificationsScreen />);
-    await fireEvent.press(await screen.findByRole('button', { name: 'Mark all as read' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Mark all read' }));
     await waitFor(() => expect(mockMarkAll).toHaveBeenCalled());
   });
 
@@ -157,11 +157,12 @@ describe('NotificationsScreen', () => {
     expect(await screen.findByText(/No notifications yet/)).toBeTruthy();
   });
 
-  it('shows the unread count on the bell', async () => {
+  it('shows the unread count under the title (phones: no bell, canvas X-Notifications)', async () => {
     mockList.mockResolvedValue({ items: [item('a')], nextBefore: null });
     mockCount.mockResolvedValue(3);
     await wrap(<NotificationsScreen />);
-    expect(await screen.findByRole('button', { name: 'Notifications, 3 unread' })).toBeTruthy();
+    expect(await screen.findByText('3 unread')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Notifications, 3 unread' })).toBeNull();
   });
 });
 

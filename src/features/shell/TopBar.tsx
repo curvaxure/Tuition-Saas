@@ -176,7 +176,9 @@ export function TopBar({
             className="-ml-2"
           />
         ) : null}
-        <View className="min-w-0 flex-1">
+        {/* Phones: a short tab title keeps its width and the branch chip
+            beside it gives way (canvas A-Dashboard "Dashboard" + "Andheri"). */}
+        <View className={!wide && right ? 'min-w-0 shrink-0 grow' : 'min-w-0 flex-1'}>
           {caption ? (
             <Text variant="caption" tone="muted" numberOfLines={1} className="font-medium">
               {caption}

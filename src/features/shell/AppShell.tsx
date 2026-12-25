@@ -19,7 +19,7 @@ import {
   sideNavSections,
 } from './navConfig';
 import { ScopePickers } from './ScopePickers';
-import { useCurrentShellHeader } from './shellHeader';
+import { ShellHeaderHost, useCurrentShellHeader } from './shellHeader';
 import { SideNav } from './SideNav';
 import { TopBar } from './TopBar';
 import { useActiveYear } from './useActiveYear';
@@ -61,20 +61,53 @@ export function AppShell({ section }: { section: RoleSection }) {
   if (blocked) return <Redirect href={`/${section}`} />;
 
   const wide = breakpoint !== 'phone';
+  const tabs = phoneTabsFor(navRole, items);
+  // Phones: a page reached through More (staff) or Me (teacher) is a sub
+  // page on the canvas (A-Announcements, T-Assignments): back to that menu
+  // and no tab bar, unless the screen sets its own header.
+  const menuHome = staff ? '/staff/more' : section === 'teacher' ? '/teacher/me' : null;
+  const overflowPage =
+    !wide &&
+    menuHome !== null &&
+    active !== undefined &&
+    active !== MORE_ITEM &&
+    active !== PROFILE_ITEMS[section] &&
+    !tabs.includes(active) &&
+    activeItem(menuHome, allowed) !== active;
   const title = header?.title ?? (active ? t(`nav.${active.label}`) : '');
-  const back = header?.back;
+  const back = header?.back ?? (overflowPage ? true : undefined);
+  const fallback = overflowPage && menuHome ? menuHome : `/${section}`;
   const onBack =
     back === undefined || back === false
       ? undefined
       : () => {
           if (typeof back === 'string') router.replace(back as never);
           else if (router.canGoBack()) router.back();
-          else router.replace(`/${section}` as never);
+          else router.replace(fallback as never);
         };
+  const hideTabs = header?.hideTabs ?? overflowPage;
   // Branch and year do not apply to your own profile.
   // Pages about the whole organisation have no branch or year picker.
+  // Centre-wide setup pages (admins, years, boards, policies, support
+  // access, close centre, branches) read neither (browser check, Dec 25).
   const scoped =
-    staff && !['profile', 'transfers', 'consentRequests', 'billing'].includes(active?.label ?? '');
+    staff &&
+    ![
+      'profile',
+      'transfers',
+      'consentRequests',
+      'billing',
+      'admins',
+      'years',
+      'boards',
+      'policies',
+      'supportAccess',
+      'closeCentre',
+      'branches',
+    ].includes(active?.label ?? '');
+  // Canvas A-Dashboard: the branch chip sits in the phone top bar of the tab
+  // pages; on sub pages the title needs the room, so it joins the year row.
+  const branchInBar = scoped && !overflowPage && !back;
 
   return (
     <Tabs style={{ flex: 1, flexDirection: wide ? 'row' : 'column' }}>
@@ -93,24 +126,25 @@ export function AppShell({ section }: { section: RoleSection }) {
           caption={header?.caption}
           big={header?.big}
           onBack={onBack}
-          hideAvatar={header?.hideAvatar}
-          hideBell={header?.hideBell}
+          // Canvas sub pages (S-Assignment, T-Pay) have no bell or avatar.
+          hideAvatar={header?.hideAvatar ?? (!wide && onBack !== undefined)}
+          hideBell={header?.hideBell ?? (!wide && onBack !== undefined)}
           insetTop
           right={
             scoped ? (
               wide ? (
                 <ScopePickers role={profile.role} className="mr-1" />
-              ) : (
-                // Canvas A-Dashboard: the branch chip sits in the phone top bar.
+              ) : branchInBar ? (
                 <ScopePickers role={profile.role} size="sm" only="branch" className="shrink" />
-              )
+              ) : null
             ) : null
           }
         />
         {!wide && scoped ? (
           // The canvas phone boards show no year chip; the app keeps it (past
           // years are read only), on a slim row under the top bar.
-          <View className="flex-row justify-end px-4 pb-2">
+          <View className="flex-row justify-end gap-2 px-4 pb-2">
+            {branchInBar ? null : <ScopePickers role={profile.role} size="sm" only="branch" />}
             <ScopePickers role={profile.role} size="sm" only="year" />
           </View>
         ) : null}
@@ -122,11 +156,11 @@ export function AppShell({ section }: { section: RoleSection }) {
         <View className="w-full flex-1">
           {/* TabSlot grows to its content by default (flexShrink 0), which
               stops screens from scrolling on web; keep it to the space left. */}
-          <TabSlot style={{ flex: 1, minHeight: 0 }} />
+          <ShellHeaderHost.Provider value>
+            <TabSlot style={{ flex: 1, minHeight: 0 }} />
+          </ShellHeaderHost.Provider>
         </View>
-        {wide || header?.hideTabs ? null : (
-          <BottomTabBar tabs={phoneTabsFor(navRole, items)} active={active} />
-        )}
+        {wide || hideTabs ? null : <BottomTabBar tabs={tabs} active={active} />}
       </View>
     </Tabs>
   );

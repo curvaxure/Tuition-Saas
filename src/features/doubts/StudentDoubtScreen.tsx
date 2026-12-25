@@ -160,7 +160,7 @@ function Thread({ doubt, onDeleted }: { doubt: DoubtDetail; onDeleted: () => voi
         </View>
         <Text variant="small" tone="muted">
           {[
-            doubt.mine ? t('doubts.youAsked') : doubt.studentName,
+            doubt.mine ? t('doubts.youAsked') : doubt.studentName || t('doubts.aStudent'),
             formatDate(istDate(doubt.createdAt)),
             doubt.subjectName,
           ].join(' · ')}
@@ -220,11 +220,13 @@ function PhotoButton({ fileId }: { fileId: string }) {
 const Bubble = memo(function Bubble({ reply, doubt }: { reply: DoubtReply; doubt: DoubtDetail }) {
   const { t } = useTranslation();
   const mine = reply.authorRole === 'student' && reply.authorId === doubt.studentId && doubt.mine;
+  // The centre can hide classmates' names (policy doubts_without_names).
+  const name = reply.authorName || t('doubts.aStudent');
   const who = mine
     ? t('doubts.you')
     : reply.authorRole === 'student'
-      ? reply.authorName
-      : `${reply.authorName} · ${t(reply.authorRole === 'teacher' ? 'doubts.roleTeacher' : 'doubts.roleAdmin')}`;
+      ? name
+      : `${name} · ${t(reply.authorRole === 'teacher' ? 'doubts.roleTeacher' : 'doubts.roleAdmin')}`;
   return (
     <View className={cn('flex-row items-end gap-2.5', mine && 'flex-row-reverse')}>
       <View
@@ -235,7 +237,7 @@ const Bubble = memo(function Bubble({ reply, doubt }: { reply: DoubtReply; doubt
         )}
       >
         <Text variant="small" tone="onAccent" className="font-bold">
-          {initials(reply.authorName)}
+          {initials(name)}
         </Text>
       </View>
       <View

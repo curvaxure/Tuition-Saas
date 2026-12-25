@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { ArrowLeft, CheckCheck } from 'lucide-react-native';
+import { CheckCheck } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
@@ -25,6 +25,7 @@ import type { MarkStatus, SheetRow } from '@/services/attendanceApi';
 import type { Lecture } from '@/services/timetableApi';
 
 import { useAttendanceWindow } from '@/features/policies/useTeacherPolicies';
+import { useShellHeader } from '@/features/shell/shellHeader';
 
 import { useSaveSheet, useSheet } from './queries';
 import { markStyle } from './status';
@@ -58,11 +59,10 @@ export function AttendanceSheetScreen({
       ? router.back()
       : router.replace(section === 'teacher' ? '/teacher' : '/staff/attendance');
 
+  useShellHeader({ title: t('nav.attendance'), back: true, hideTabs: true });
+
   return (
     <View className="flex-1">
-      <View className="flex-row px-4 pt-4 tablet:px-6">
-        <Button label={t('attendance.back')} icon={ArrowLeft} variant="ghost" onPress={goBack} />
-      </View>
       <QueryView
         pending={lecture.isPending || sheet.isPending}
         error={lecture.isError || sheet.isError}
