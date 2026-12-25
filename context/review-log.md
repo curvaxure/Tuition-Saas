@@ -335,3 +335,5 @@ Sent to the lead:
   (332f09e), `-office` (1994a9d): no shared-kit edits except office's one
   `compare` width token; no arbitrary values; specs `M6-student.md`,
   `M6-teacher.md`, `M6-office-people.md`; commits clean.
+
+- Office c59e977 (office2 merged in): `npm run check` green on my side (96 suites / 542 tests, web export). Centre head pages from office2 left to the head agent.
