@@ -77,22 +77,21 @@ describe('ExamEditor', () => {
   it('asks for the details, then saves the exam with its subjects', async () => {
     const onDone = jest.fn();
     await wrap(<ExamEditor branchId="br1" yearId="y1" exam={null} onDone={onDone} />);
-    await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Create exam' }));
     expect(await screen.findByText('Write a name (up to 80 characters).')).toBeTruthy();
     expect(mockSave).not.toHaveBeenCalled();
 
-    await fireEvent.press(screen.getByRole('button', { name: 'Batch: Choose a batch' }));
-    await fireEvent.press(await screen.findByText('10 CBSE Morning'));
+    await fireEvent.press(await screen.findByRole('button', { name: '10 CBSE Morning' }));
     await fireEvent.changeText(screen.getByLabelText('Exam name'), 'Unit test 1');
     await fireEvent.press(screen.getByRole('button', { name: /^Starts on/ }));
     await fireEvent.changeText(screen.getByLabelText('Pick a date'), '2026-12-20');
     await fireEvent.press(screen.getByRole('button', { name: /^Ends on/ }));
     await fireEvent.changeText(screen.getByLabelText('Pick a date'), '2026-12-22');
-    await fireEvent.press(await screen.findByRole('checkbox', { name: 'Mathematics' }));
+    await fireEvent.press(await screen.findByRole('switch', { name: 'Mathematics' }));
     await fireEvent.changeText(screen.getByLabelText('Out of (Mathematics)'), '50');
     // Pass marks follow the maximum (35%, rounded up) until changed by hand.
     expect(screen.getByLabelText('Pass marks (Mathematics)').props.value).toBe('18');
-    await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Create exam' }));
     await waitFor(() =>
       expect(mockSave.mock.calls[0]?.[0]).toEqual({
         id: null,

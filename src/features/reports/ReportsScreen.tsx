@@ -1,20 +1,11 @@
 import Constants from 'expo-constants';
-import { BarChart3, FileSpreadsheet, FileText } from 'lucide-react-native';
+import { BarChart3, Download } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 
 import { ChoiceChips, PageBody, QueryView } from '@/components/editor';
-import {
-  Banner,
-  Button,
-  Card,
-  DateField,
-  EmptyState,
-  Heading,
-  Text,
-  useToast,
-} from '@/components/ui';
+import { Banner, Button, Card, DateField, EmptyState, Text, useToast } from '@/components/ui';
 import { useWorkingBranch } from '@/features/setup/parts';
 import { useAcademicYears } from '@/features/shell/queries';
 import { formatDate, todayIst } from '@/lib/dates';
@@ -26,10 +17,13 @@ import {
   SCREEN_ROWS,
   type ReportName,
   type ReportParams,
+  type ReportRows,
 } from '@/services/reportsApi';
+import { useBreakpoint } from '@/lib/useBreakpoint';
 import { useScope } from '@/stores/scope';
 
 import { useExportReport, useReport, useReportRights } from './queries';
+import { TeacherPerformance } from './TeacherPerformance';
 import {
   cellText,
   isNumeric,
@@ -66,6 +60,7 @@ export function ReportsScreen() {
   const yearId = useScope((scope) => scope.yearId);
   const years = useAcademicYears();
   const toast = useToast();
+  const wide = useBreakpoint() !== 'phone';
 
   const choices = REPORTS.filter((name) => rights.money || !MONEY_REPORTS.includes(name));
   const [picked, setPicked] = useState<ReportName | null>(null);
@@ -128,10 +123,9 @@ export function ReportsScreen() {
 
   return (
     <PageBody>
-      <View className="gap-1">
-        <Heading>{t('reports.title')}</Heading>
-        <Text tone="secondary">{subtitle}</Text>
-      </View>
+      <Text variant="small" tone="muted">
+        {subtitle}
+      </Text>
 
       <ChoiceChips
         label={t('reports.which')}
@@ -143,11 +137,12 @@ export function ReportsScreen() {
 
       {period ? (
         <View className="gap-2">
-          <View className="flex-row flex-wrap gap-4">
-            <View className="min-w-48 flex-1">
+          {/* Canvas A-Reports: From and To side by side (.grid2). */}
+          <View className="flex-row gap-3 tablet:max-w-reading">
+            <View className="min-w-0 flex-1">
               <DateField label={t('reports.from')} value={from} onChange={setFrom} max={today} />
             </View>
-            <View className="min-w-48 flex-1">
+            <View className="min-w-0 flex-1">
               <DateField label={t('reports.to')} value={to} onChange={setTo} max={today} />
             </View>
           </View>
@@ -168,30 +163,39 @@ export function ReportsScreen() {
           {(rows.data?.length ?? 0) >= SCREEN_ROWS ? (
             <Banner tone="warning" message={t('reports.partial', { max: SCREEN_ROWS })} />
           ) : null}
-          <Figures figures={figures} />
-          <View className="flex-row flex-wrap gap-3">
+          {report === 'teacher_performance' ? null : <Figures figures={figures} />}
+          {data.length === 0 ? (
+            <EmptyState icon={BarChart3} message={t('reports.empty')} />
+          ) : report === 'teacher_performance' ? (
+            <TeacherPerformance
+              rows={data as ReportRows['teacher_performance']}
+              wide={wide}
+              title={subtitle}
+              allBranches={allBranches}
+            />
+          ) : (
+            <Table rows={data} columns={columns} />
+          )}
+          <View className="flex-row gap-3 tablet:max-w-reading">
             <Button
               label={t('reports.excel')}
-              icon={FileSpreadsheet}
-              variant="secondary"
+              icon={Download}
+              variant="outline"
+              className="flex-1"
               loading={exporting === 'xlsx'}
               disabled={exporting !== null}
               onPress={() => runExport('xlsx')}
             />
             <Button
               label={t('reports.pdf')}
-              icon={FileText}
-              variant="secondary"
+              icon={Download}
+              variant="outline"
+              className="flex-1"
               loading={exporting === 'pdf'}
               disabled={exporting !== null}
               onPress={() => runExport('pdf')}
             />
           </View>
-          {data.length === 0 ? (
-            <EmptyState icon={BarChart3} message={t('reports.empty')} />
-          ) : (
-            <Table rows={data} columns={columns} />
-          )}
         </QueryView>
       )}
     </PageBody>
@@ -203,12 +207,17 @@ function Figures({ figures }: { figures: Figure[] }) {
   return (
     <View className="flex-row flex-wrap gap-3">
       {figures.map((figure) => (
-        <Card key={figure.key} className="min-w-36 flex-1 gap-1">
-          <Text tone="secondary" variant="small">
-            {t(`reports.figures.${figure.key}`)}
-          </Text>
-          <Text variant="heading">{figure.value}</Text>
-        </Card>
+        <View key={figure.key} className="min-w-48 flex-1">
+          {/* Canvas A-Reports total: bold label, 20 px extra-bold figure. */}
+          <Card className="flex-row items-center justify-between gap-2">
+            <Text variant="bodyStrong" className="min-w-0 flex-1">
+              {t(`reports.figures.${figure.key}`)}
+            </Text>
+            <Text numeric className="font-extrabold text-title">
+              {figure.value}
+            </Text>
+          </Card>
+        </View>
       ))}
     </View>
   );
@@ -222,13 +231,13 @@ function Table({ rows, columns }: { rows: readonly object[]; columns: ReportColu
       <Card padded={false}>
         <ScrollView horizontal>
           <View accessibilityRole="list">
-            <View className="flex-row border-b border-default bg-subtle">
+            <View className="flex-row border-b border-default">
               {columns.map((col) => (
                 <Text
                   key={col.key}
-                  variant="caption"
-                  tone="secondary"
-                  className={isNumeric(col) ? 'px-3 py-2 text-right' : 'px-3 py-2'}
+                  variant="eyebrow"
+                  tone="muted"
+                  className={isNumeric(col) ? 'px-3.5 py-2.5 text-right' : 'px-3.5 py-2.5'}
                   style={{ width: col.width }}
                 >
                   {t(`reports.columns.${col.key}`)}
@@ -244,9 +253,9 @@ function Table({ rows, columns }: { rows: readonly object[]; columns: ReportColu
                 {columns.map((col) => (
                   <Text
                     key={col.key}
-                    variant="small"
                     numberOfLines={1}
-                    className={isNumeric(col) ? 'px-3 py-2 text-right' : 'px-3 py-2'}
+                    numeric={isNumeric(col)}
+                    className={isNumeric(col) ? 'px-3.5 py-3 text-right' : 'px-3.5 py-3'}
                     style={{ width: col.width }}
                   >
                     {cellText(col, row[col.key])}

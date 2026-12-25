@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react-native';
+import { ArrowLeft, ArrowUpRight, CheckCircle2, GraduationCap, Users } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -11,7 +11,7 @@ import {
   Card,
   Checkbox,
   EmptyState,
-  Heading,
+  Icon,
   ListItem,
   Select,
   StatusLabel,
@@ -53,7 +53,6 @@ export function PromotionScreen() {
 
   return (
     <PageBody>
-      <Heading>{t('promotion.title')}</Heading>
       {blocked || !year || !toYear ? (
         <EmptyState icon={ArrowUpRight} message={blocked ?? ''} />
       ) : open ? (
@@ -67,7 +66,9 @@ export function PromotionScreen() {
         />
       ) : (
         <>
-          <Text tone="secondary">{t('promotion.help', { from: year.label })}</Text>
+          <Text variant="small" tone="muted">
+            {t('promotion.help', { from: year.label })}
+          </Text>
           {later.length > 1 ? (
             <Select
               variant="field"
@@ -91,6 +92,8 @@ export function PromotionScreen() {
                 {(batches.data ?? []).map((row, index, all) => (
                   <ListItem
                     key={row.batchId}
+                    icon={Users}
+                    iconTone="y"
                     title={row.name}
                     subtitle={[
                       t('promotion.toMove', { count: row.active }),
@@ -237,8 +240,26 @@ function BatchPromotion({
               value={target}
               onChange={setTargetId}
             />
-            <Text tone="secondary">{t('promotion.untickHelp')}</Text>
-            <Card padded={false} className="gap-0">
+            {/* Canvas A-Promotion: the hint on a yellow tint, then the count and Tick all. */}
+            <Card tone="accentSoft" className="flex-row items-center gap-3">
+              <Icon icon={GraduationCap} size={22} tone="accent" />
+              <Text variant="small" tone="secondary" className="flex-1">
+                {t('promotion.untickHelp')}
+              </Text>
+            </Card>
+            <View className="flex-row items-center justify-between gap-2">
+              <Text variant="bodyStrong">
+                {t('promotion.willMove', { count: count('promote'), total: rows.length })}
+              </Text>
+              <Button
+                label={t('promotion.tickAll')}
+                variant="ghost"
+                size="sm"
+                disabled={ticked.size === rows.length}
+                onPress={() => setPromoted(null)}
+              />
+            </View>
+            <Card padded={false}>
               {rows.map((row, index) => {
                 const on = ticked.has(row.studentId);
                 return (
@@ -327,14 +348,14 @@ function BatchPromotion({
                 </View>
               </Card>
             ) : (
-              <View className="flex-row">
-                <Button
-                  label={t('promotion.move', { count: moves.length })}
-                  icon={ArrowUpRight}
-                  disabled={rows.length === 0 || (count('promote') > 0 && !target)}
-                  onPress={() => setConfirming(true)}
-                />
-              </View>
+              <Button
+                label={t('promotion.move', { count: moves.length })}
+                icon={ArrowUpRight}
+                size="lg"
+                fullWidth
+                disabled={rows.length === 0 || (count('promote') > 0 && !target)}
+                onPress={() => setConfirming(true)}
+              />
             )}
           </>
         )}

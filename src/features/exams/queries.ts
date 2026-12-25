@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { useSession } from '@/features/auth/SessionProvider';
 import * as api from '@/services/examsApi';
@@ -43,6 +43,16 @@ export function useMarksSheet(examSubjectId: string | null) {
     queryKey: examKeys.sheet(examSubjectId ?? ''),
     queryFn: () => api.getMarksSheet(examSubjectId ?? ''),
     enabled: examSubjectId !== null,
+  });
+}
+
+/** Every paper's marks sheet of an exam, for the results table (staff). */
+export function useMarksSheets(examSubjectIds: readonly string[]) {
+  return useQueries({
+    queries: examSubjectIds.map((id) => ({
+      queryKey: examKeys.sheet(id),
+      queryFn: () => api.getMarksSheet(id),
+    })),
   });
 }
 
