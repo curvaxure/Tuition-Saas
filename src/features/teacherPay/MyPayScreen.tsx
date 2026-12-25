@@ -72,12 +72,11 @@ export function MyPayScreen() {
               divider={wide || index > 0}
               icon={Wallet}
               iconTone="g"
-              title={
-                branches > 1
-                  ? `${formatMonth(row.month)} · ${row.branchName}`
-                  : formatMonth(row.month)
-              }
+              // Canvas T-Pay: the month alone on the first line; with several
+              // branches the branch leads the second line (browser check).
+              title={formatMonth(row.month)}
               subtitle={[
+                ...(branches > 1 ? [row.branchName] : []),
                 t('teacherPay.lectureCount', { count: row.lectures }),
                 formatDuration(t, row.minutes),
                 formatRupees(row.totalPaise),
