@@ -714,6 +714,11 @@ pgTAP tests before every merge.
    FCM and APNs push keys; web hosting and DNS.
 10. Supabase on a paid plan with backups; Vault `dispatch_url` and
     `dispatch_secret`, and `DISPATCH_SECRET` on the function.
+11. Your own platform owner login: the live project has no logins yet.
+    Add a user in Supabase Auth with your email, then one row in
+    `public.platform_staff` (`user_id`, `role = 'owner'`, your name,
+    `is_active = true`). After that you add the rest of the team in
+    Console > Team.
 
 ## Known gaps
 

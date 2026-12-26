@@ -185,6 +185,11 @@ a local reset). Hosted history so far (2026-12-24):
   functions call are off the API; `pg_net` moved to `extensions`;
   `internal.cross_centre_functions.fn` is now schema-qualified text
   (trigger checks it). Hosted schema still hashes the same as local.
+- `platform_staff_requests` (2026-12-26, owner's yes): the pre-request
+  check lets active platform staff through, so the owner can sign in to
+  the console. Checked on the hosted project in a rolled-back
+  transaction: an active owner passes and `platform_me` answers; a login
+  with no profile is still stopped. The hosted project has no logins yet.
 - Supabase security advisor after that: no errors. Left, by design:
   - 294 `authenticated_security_definer_function_executable`: these are the
     app's API (the screens and Edge Functions call them by name). Test
