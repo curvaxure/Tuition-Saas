@@ -55,8 +55,23 @@ jest.mock('@/features/auth/SessionProvider', () => ({
   }),
 }));
 
+// A fixed clock (Wednesday 16 Dec 2026, 6 PM in India) that still moves
+// with real time, so the lecture times below and the screen's own
+// Date.now() agree however long the run takes.
+const NOW = Date.parse('2026-12-16T12:30:00Z');
+jest.useFakeTimers({ now: NOW, advanceTimers: true });
+
+/**
+ * The sheet opens read only until the centre's attendance policy has
+ * loaded (a separate query from the roster), so wait for the rows to take
+ * taps before pressing anything.
+ */
+async function sheetReady() {
+  await waitFor(() => expect(screen.getByLabelText(/^Aarav Shah, PUNE26001/)).toBeEnabled());
+}
+
 const HOUR = 60 * 60 * 1000;
-const iso = (offset: number) => new Date(Date.now() + offset).toISOString();
+const iso = (offset: number) => new Date(NOW + offset).toISOString();
 
 const lecture: Lecture = {
   id: 'l1',
@@ -127,6 +142,7 @@ describe('AttendanceSheetScreen', () => {
     mockGetLecture.mockResolvedValue(lecture);
     await wrap(<AttendanceSheetScreen section="teacher" />);
     expect(await screen.findByText('3 present · 0 late · 0 absent')).toBeTruthy();
+    await sheetReady();
     await fireEvent.press(screen.getByText('Diya Patel'));
     expect(screen.getByText('2 present · 0 late · 1 absent')).toBeTruthy();
     await fireEvent.press(screen.getByText('Kabir Rao'));
@@ -148,6 +164,7 @@ describe('AttendanceSheetScreen', () => {
     ]);
     await wrap(<AttendanceSheetScreen section="teacher" />);
     expect(await screen.findByText('2 present · 0 late · 0 absent · 1 on leave')).toBeTruthy();
+    await sheetReady();
     expect(screen.getByText('On leave')).toBeTruthy();
     await fireEvent.press(screen.getByText('Diya Patel'));
     expect(screen.getByText('2 present · 0 late · 0 absent · 1 on leave')).toBeTruthy();
@@ -161,7 +178,8 @@ describe('AttendanceSheetScreen', () => {
     mockGetLecture.mockResolvedValue(lecture);
     mockSave.mockRejectedValue(new AppError('network'));
     await wrap(<AttendanceSheetScreen section="teacher" />);
-    await fireEvent.press(await screen.findByText('Diya Patel'));
+    await sheetReady();
+    await fireEvent.press(screen.getByText('Diya Patel'));
     await fireEvent.press(screen.getByRole('button', { name: 'Save attendance' }));
     expect(
       await screen.findByText("Saved on this phone. It will be sent when you're back online."),
@@ -184,6 +202,7 @@ describe('AttendanceSheetScreen', () => {
     ]);
     await wrap(<AttendanceSheetScreen section="teacher" />);
     expect(await screen.findByText('1 present · 1 late · 1 absent')).toBeTruthy();
+    await sheetReady();
     await fireEvent.press(screen.getByRole('button', { name: 'All present' }));
     expect(screen.getByText('3 present · 0 late · 0 absent')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Save changes' })).toBeTruthy();
