@@ -32,6 +32,7 @@
 | SQL function | `grading_queue` ([supabase/migrations/20261211001400_assignments.sql:602](../../supabase/migrations/20261211001400_assignments.sql#L602)) | `p_assignment uuid` | [src/services/assignmentsApi.ts](../../src/services/assignmentsApi.ts) |
 | SQL function | `hide_doubt` ([supabase/migrations/20261213000600_doubt_forum.sql:413](../../supabase/migrations/20261213000600_doubt_forum.sql#L413)) | `p_doubt uuid, p_reason text` | [src/services/doubtsApi.ts](../../src/services/doubtsApi.ts) |
 | SQL function | `hide_doubt_reply` ([supabase/migrations/20261213000600_doubt_forum.sql:439](../../supabase/migrations/20261213000600_doubt_forum.sql#L439)) | `p_reply uuid, p_reason text` | [src/services/doubtsApi.ts](../../src/services/doubtsApi.ts) |
+| SQL function | `library_subjects` ([supabase/migrations/20261226000100_purge_and_library.sql:261](../../supabase/migrations/20261226000100_purge_and_library.sql#L261)) | `—` | [src/services/contentApi.ts](../../src/services/contentApi.ts) |
 | SQL function | `my_answer_draft` ([supabase/migrations/20261214002200_undo_turn_in.sql:67](../../supabase/migrations/20261214002200_undo_turn_in.sql#L67)) | `p_assignment uuid` | [src/services/assignmentsApi.ts](../../src/services/assignmentsApi.ts) |
 | SQL function | `my_due_work` ([supabase/migrations/20261214003100_my_due_work.sql:5](../../supabase/migrations/20261214003100_my_due_work.sql#L5)) | `—` | [src/services/assignmentsApi.ts](../../src/services/assignmentsApi.ts) |
 | SQL function | `my_submission` ([supabase/migrations/20261211001400_assignments.sql:651](../../supabase/migrations/20261211001400_assignments.sql#L651)) | `p_assignment uuid` | [src/services/assignmentsApi.ts](../../src/services/assignmentsApi.ts) |
@@ -268,7 +269,7 @@ True on tablet and desktop widths (the canvas web boards).
   - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [50](../../src/features/assignments/TeacherAssignmentScreen.tsx#L50)
   - [src/features/assignments/ToGradeCard.tsx](../../src/features/assignments/ToGradeCard.tsx) lines [22](../../src/features/assignments/ToGradeCard.tsx#L22)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [61](../../src/features/attendance/TeacherTodayScreen.tsx#L61)
-  - [src/features/content/TeacherClassesScreen.tsx](../../src/features/content/TeacherClassesScreen.tsx) lines [31](../../src/features/content/TeacherClassesScreen.tsx#L31)
+  - [src/features/content/TeacherClassesScreen.tsx](../../src/features/content/TeacherClassesScreen.tsx) lines [33](../../src/features/content/TeacherClassesScreen.tsx#L33)
   - [src/features/content/TeacherNoteEditor.tsx](../../src/features/content/TeacherNoteEditor.tsx) lines [56](../../src/features/content/TeacherNoteEditor.tsx#L56)
   - [src/features/doubts/TeacherDoubtsScreen.tsx](../../src/features/doubts/TeacherDoubtsScreen.tsx) lines [46](../../src/features/doubts/TeacherDoubtsScreen.tsx#L46)
   - [src/features/exams/TeacherExamsScreen.tsx](../../src/features/exams/TeacherExamsScreen.tsx) lines [282](../../src/features/exams/TeacherExamsScreen.tsx#L282)
@@ -294,14 +295,14 @@ The scrolling body of a teacher screen. Phone: canvas .scroll (8 16 28, gap 12).
   - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [348](../../src/features/announcements/AnnouncementsScreens.tsx#L348), [386](../../src/features/announcements/AnnouncementsScreens.tsx#L386)
   - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [72](../../src/features/assignments/TeacherAssignmentScreen.tsx#L72), [108](../../src/features/assignments/TeacherAssignmentScreen.tsx#L108)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [149](../../src/features/attendance/TeacherTodayScreen.tsx#L149), [266](../../src/features/attendance/TeacherTodayScreen.tsx#L266), [271](../../src/features/attendance/TeacherTodayScreen.tsx#L271), [334](../../src/features/attendance/TeacherTodayScreen.tsx#L334)
-  - [src/features/content/TeacherClassesScreen.tsx](../../src/features/content/TeacherClassesScreen.tsx) lines [71](../../src/features/content/TeacherClassesScreen.tsx#L71), [103](../../src/features/content/TeacherClassesScreen.tsx#L103), [108](../../src/features/content/TeacherClassesScreen.tsx#L108), [130](../../src/features/content/TeacherClassesScreen.tsx#L130)
-  - [src/features/content/TeacherSubjectScreen.tsx](../../src/features/content/TeacherSubjectScreen.tsx) lines [28](../../src/features/content/TeacherSubjectScreen.tsx#L28), [40](../../src/features/content/TeacherSubjectScreen.tsx#L40)
+  - [src/features/content/TeacherClassesScreen.tsx](../../src/features/content/TeacherClassesScreen.tsx) lines [87](../../src/features/content/TeacherClassesScreen.tsx#L87), [140](../../src/features/content/TeacherClassesScreen.tsx#L140), [145](../../src/features/content/TeacherClassesScreen.tsx#L145), [175](../../src/features/content/TeacherClassesScreen.tsx#L175)
+  - [src/features/content/TeacherSubjectScreen.tsx](../../src/features/content/TeacherSubjectScreen.tsx) lines [33](../../src/features/content/TeacherSubjectScreen.tsx#L33), [45](../../src/features/content/TeacherSubjectScreen.tsx#L45)
   - [src/features/doubts/TeacherDoubtsScreen.tsx](../../src/features/doubts/TeacherDoubtsScreen.tsx) lines [56](../../src/features/doubts/TeacherDoubtsScreen.tsx#L56), [58](../../src/features/doubts/TeacherDoubtsScreen.tsx#L58), [93](../../src/features/doubts/TeacherDoubtsScreen.tsx#L93), [120](../../src/features/doubts/TeacherDoubtsScreen.tsx#L120), [125](../../src/features/doubts/TeacherDoubtsScreen.tsx#L125), [131](../../src/features/doubts/TeacherDoubtsScreen.tsx#L131)
   - [src/features/exams/TeacherExamsScreen.tsx](../../src/features/exams/TeacherExamsScreen.tsx) lines [72](../../src/features/exams/TeacherExamsScreen.tsx#L72), [82](../../src/features/exams/TeacherExamsScreen.tsx#L82), [257](../../src/features/exams/TeacherExamsScreen.tsx#L257), [266](../../src/features/exams/TeacherExamsScreen.tsx#L266), [453](../../src/features/exams/TeacherExamsScreen.tsx#L453), [471](../../src/features/exams/TeacherExamsScreen.tsx#L471), [476](../../src/features/exams/TeacherExamsScreen.tsx#L476), [487](../../src/features/exams/TeacherExamsScreen.tsx#L487)
   - [src/features/quizzes/TeacherQuizScreen.tsx](../../src/features/quizzes/TeacherQuizScreen.tsx) lines [73](../../src/features/quizzes/TeacherQuizScreen.tsx#L73), [115](../../src/features/quizzes/TeacherQuizScreen.tsx#L115)
   - [src/features/teacher/TeacherWorkScreen.tsx](../../src/features/teacher/TeacherWorkScreen.tsx) lines [75](../../src/features/teacher/TeacherWorkScreen.tsx#L75), [77](../../src/features/teacher/TeacherWorkScreen.tsx#L77), [226](../../src/features/teacher/TeacherWorkScreen.tsx#L226), [254](../../src/features/teacher/TeacherWorkScreen.tsx#L254), [259](../../src/features/teacher/TeacherWorkScreen.tsx#L259), [269](../../src/features/teacher/TeacherWorkScreen.tsx#L269)
   - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [88](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L88), [98](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L98), [103](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L103), [107](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L107), [112](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L112), [116](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L116)
-  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [51](../../src/features/teacherPay/MyPayScreen.tsx#L51), [53](../../src/features/teacherPay/MyPayScreen.tsx#L53), [96](../../src/features/teacherPay/MyPayScreen.tsx#L96), [113](../../src/features/teacherPay/MyPayScreen.tsx#L113), [117](../../src/features/teacherPay/MyPayScreen.tsx#L117), [122](../../src/features/teacherPay/MyPayScreen.tsx#L122)
+  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [51](../../src/features/teacherPay/MyPayScreen.tsx#L51), [53](../../src/features/teacherPay/MyPayScreen.tsx#L53), [95](../../src/features/teacherPay/MyPayScreen.tsx#L95), [112](../../src/features/teacherPay/MyPayScreen.tsx#L112), [116](../../src/features/teacherPay/MyPayScreen.tsx#L116), [121](../../src/features/teacherPay/MyPayScreen.tsx#L121)
   - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [65](../../src/features/timetable/TeacherLectureScreen.tsx#L65), [137](../../src/features/timetable/TeacherLectureScreen.tsx#L137)
   - [src/features/timetable/TeacherTimetableScreen.tsx](../../src/features/timetable/TeacherTimetableScreen.tsx) lines [94](../../src/features/timetable/TeacherTimetableScreen.tsx#L94), [97](../../src/features/timetable/TeacherTimetableScreen.tsx#L97), [119](../../src/features/timetable/TeacherTimetableScreen.tsx#L119), [134](../../src/features/timetable/TeacherTimetableScreen.tsx#L134), [139](../../src/features/timetable/TeacherTimetableScreen.tsx#L139), [157](../../src/features/timetable/TeacherTimetableScreen.tsx#L157)
 
@@ -316,13 +317,14 @@ Canvas .eyebrow (12/16 bold, upper case, muted), with a link on the right (.sec)
 | `onLink` | `(() => void) \| undefined` | no |  |
 
 - **Returns:** `JSX.Element`
-- **Used in** 8 files, 12 places:
+- **Used in** 9 files, 13 places:
   - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [336](../../src/features/announcements/AnnouncementsScreens.tsx#L336), [375](../../src/features/announcements/AnnouncementsScreens.tsx#L375)
   - [src/features/assignments/ToGradeCard.tsx](../../src/features/assignments/ToGradeCard.tsx) lines [43](../../src/features/assignments/ToGradeCard.tsx#L43)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [302](../../src/features/attendance/TeacherTodayScreen.tsx#L302), [306](../../src/features/attendance/TeacherTodayScreen.tsx#L306), [310](../../src/features/attendance/TeacherTodayScreen.tsx#L310), [324](../../src/features/attendance/TeacherTodayScreen.tsx#L324)
-  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [217](../../src/features/content/TeacherSubjectBody.tsx#L217)
+  - [src/features/content/TeacherClassesScreen.tsx](../../src/features/content/TeacherClassesScreen.tsx) lines [76](../../src/features/content/TeacherClassesScreen.tsx#L76)
+  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [234](../../src/features/content/TeacherSubjectBody.tsx#L234)
   - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [219](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L219)
-  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [119](../../src/features/teacherPay/MyPayScreen.tsx#L119)
+  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [118](../../src/features/teacherPay/MyPayScreen.tsx#L118)
   - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [125](../../src/features/timetable/TeacherLectureScreen.tsx#L125)
   - [src/features/timetable/TeacherTimetableScreen.tsx](../../src/features/timetable/TeacherTimetableScreen.tsx) lines [148](../../src/features/timetable/TeacherTimetableScreen.tsx#L148)
 
@@ -339,7 +341,7 @@ Canvas .link: 14 semibold in the dark yellow, with a 48 px touch area.
 - **Used in** 3 files, 3 places:
   - [src/features/assignments/ToGradeCard.tsx](../../src/features/assignments/ToGradeCard.tsx) lines [35](../../src/features/assignments/ToGradeCard.tsx#L35)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [215](../../src/features/attendance/TeacherTodayScreen.tsx#L215)
-  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [310](../../src/features/content/TeacherSubjectBody.tsx#L310)
+  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [327](../../src/features/content/TeacherSubjectBody.tsx#L327)
 
 #### `PanelCard` — component · [line 104](../../src/features/teacher/parts.tsx#L104)
 
@@ -363,7 +365,7 @@ Canvas `.card` holding rows with a heading (`.ph`: 16 16 8, a 17/22 title and a 
   - [src/features/quizzes/TeacherQuizScreen.tsx](../../src/features/quizzes/TeacherQuizScreen.tsx) lines [296](../../src/features/quizzes/TeacherQuizScreen.tsx#L296), [312](../../src/features/quizzes/TeacherQuizScreen.tsx#L312), [425](../../src/features/quizzes/TeacherQuizScreen.tsx#L425), [450](../../src/features/quizzes/TeacherQuizScreen.tsx#L450)
   - [src/features/teacher/TeacherWorkScreen.tsx](../../src/features/teacher/TeacherWorkScreen.tsx) lines [166](../../src/features/teacher/TeacherWorkScreen.tsx#L166), [189](../../src/features/teacher/TeacherWorkScreen.tsx#L189)
   - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [75](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L75), [79](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L79)
-  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [68](../../src/features/teacherPay/MyPayScreen.tsx#L68), [89](../../src/features/teacherPay/MyPayScreen.tsx#L89)
+  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [68](../../src/features/teacherPay/MyPayScreen.tsx#L68), [88](../../src/features/teacherPay/MyPayScreen.tsx#L88)
 
 #### `SubjectSquare` — component · [line 134](../../src/features/teacher/parts.tsx#L134)
 
@@ -380,7 +382,7 @@ Canvas .subj: the subject's colour with its picture in white (40, or 44 at the h
 - **Used in** 4 files, 6 places:
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [200](../../src/features/attendance/TeacherTodayScreen.tsx#L200)
   - [src/features/attendance/TodayLectures.tsx](../../src/features/attendance/TodayLectures.tsx) lines [122](../../src/features/attendance/TodayLectures.tsx#L122), [200](../../src/features/attendance/TodayLectures.tsx#L200), [245](../../src/features/attendance/TodayLectures.tsx#L245)
-  - [src/features/content/TeacherClassesScreen.tsx](../../src/features/content/TeacherClassesScreen.tsx) lines [226](../../src/features/content/TeacherClassesScreen.tsx#L226)
+  - [src/features/content/TeacherClassesScreen.tsx](../../src/features/content/TeacherClassesScreen.tsx) lines [271](../../src/features/content/TeacherClassesScreen.tsx#L271)
   - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [229](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L229)
 
 #### `splitTime` — function · [line 163](../../src/features/teacher/parts.tsx#L163)
@@ -468,7 +470,7 @@ Canvas web two-column body (.md): main column and a 380 px side column.
   - [src/features/quizzes/TeacherQuizScreen.tsx](../../src/features/quizzes/TeacherQuizScreen.tsx) lines [186](../../src/features/quizzes/TeacherQuizScreen.tsx#L186), [325](../../src/features/quizzes/TeacherQuizScreen.tsx#L325)
   - [src/features/teacher/TeacherWorkScreen.tsx](../../src/features/teacher/TeacherWorkScreen.tsx) lines [238](../../src/features/teacher/TeacherWorkScreen.tsx#L238)
   - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [89](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L89)
-  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [97](../../src/features/teacherPay/MyPayScreen.tsx#L97)
+  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [96](../../src/features/teacherPay/MyPayScreen.tsx#L96)
 
 #### `greetingPart` — function · [line 305](../../src/features/teacher/parts.tsx#L305)
 
@@ -493,7 +495,7 @@ Canvas .top / .wtop of a page opened from a list: the shell's top bar shows the 
 - **Returns:** `void`
 - **Used in** 4 files, 4 places:
   - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [65](../../src/features/assignments/TeacherAssignmentScreen.tsx#L65)
-  - [src/features/content/TeacherSubjectScreen.tsx](../../src/features/content/TeacherSubjectScreen.tsx) lines [23](../../src/features/content/TeacherSubjectScreen.tsx#L23)
+  - [src/features/content/TeacherSubjectScreen.tsx](../../src/features/content/TeacherSubjectScreen.tsx) lines [28](../../src/features/content/TeacherSubjectScreen.tsx#L28)
   - [src/features/quizzes/TeacherQuizScreen.tsx](../../src/features/quizzes/TeacherQuizScreen.tsx) lines [66](../../src/features/quizzes/TeacherQuizScreen.tsx#L66)
   - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [62](../../src/features/timetable/TeacherLectureScreen.tsx#L62)
 
@@ -513,7 +515,7 @@ A state opened in place inside a page (a form, a month, a drill-down) (.back + t
   - [src/features/content/TeacherNoteEditor.tsx](../../src/features/content/TeacherNoteEditor.tsx) lines [191](../../src/features/content/TeacherNoteEditor.tsx#L191)
   - [src/features/exams/TeacherExamsScreen.tsx](../../src/features/exams/TeacherExamsScreen.tsx) lines [172](../../src/features/exams/TeacherExamsScreen.tsx#L172), [242](../../src/features/exams/TeacherExamsScreen.tsx#L242)
   - [src/features/teacherLeave/TeacherLeaveScreen.tsx](../../src/features/teacherLeave/TeacherLeaveScreen.tsx) lines [104](../../src/features/teacherLeave/TeacherLeaveScreen.tsx#L104)
-  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [196](../../src/features/teacherPay/MyPayScreen.tsx#L196)
+  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [195](../../src/features/teacherPay/MyPayScreen.tsx#L195)
 
 #### `StickyBar` — component · [line 369](../../src/features/teacher/parts.tsx#L369)
 
@@ -763,8 +765,8 @@ The main picture of each subject kind (the first of SubjectArt's three).
 
 - **Type:** `Record<SubjectKind, LucideIcon>`
 - **Used in** 4 files, 4 places:
-  - [src/features/content/TeacherClassesScreen.tsx](../../src/features/content/TeacherClassesScreen.tsx) lines [149](../../src/features/content/TeacherClassesScreen.tsx#L149)
-  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [265](../../src/features/content/TeacherSubjectBody.tsx#L265)
+  - [src/features/content/TeacherClassesScreen.tsx](../../src/features/content/TeacherClassesScreen.tsx) lines [194](../../src/features/content/TeacherClassesScreen.tsx#L194)
+  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [282](../../src/features/content/TeacherSubjectBody.tsx#L282)
   - [src/features/teacher/parts.tsx](../../src/features/teacher/parts.tsx) lines [146](../../src/features/teacher/parts.tsx#L146)
   - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [164](../../src/features/timetable/TeacherLectureScreen.tsx#L164)
 

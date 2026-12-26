@@ -246,7 +246,7 @@
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) lines [74](../../src/features/billing/ChangePlanScreen.tsx#L74)
+  - [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) lines [89](../../src/features/billing/ChangePlanScreen.tsx#L89)
 
 ### src/features/billing/ChangePlanParts.tsx
 
@@ -279,7 +279,7 @@ Canvas .seg: two segments on the subtle track.
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 2 places:
-  - [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) lines [97](../../src/features/billing/ChangePlanScreen.tsx#L97), [119](../../src/features/billing/ChangePlanScreen.tsx#L119)
+  - [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) lines [114](../../src/features/billing/ChangePlanScreen.tsx#L114), [145](../../src/features/billing/ChangePlanScreen.tsx#L145)
 
 #### `limitsLine` — function · [line 62](../../src/features/billing/ChangePlanParts.tsx#L62)
 
@@ -304,7 +304,7 @@ True when the centre has more students or branches than the plan allows.
 
 - **Returns:** `boolean`
 - **Used in** 1 file, 1 place:
-  - [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) lines [68](../../src/features/billing/ChangePlanScreen.tsx#L68)
+  - [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) lines [83](../../src/features/billing/ChangePlanScreen.tsx#L83)
 
 #### `PlanCard` — component · [line 87](../../src/features/billing/ChangePlanParts.tsx#L87)
 
@@ -319,11 +319,11 @@ True when the centre has more students or branches than the plan allows.
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) lines [63](../../src/features/billing/ChangePlanScreen.tsx#L63)
+  - [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) lines [78](../../src/features/billing/ChangePlanScreen.tsx#L78)
 
 ### src/features/billing/ChangePlanScreen.tsx
 
-[src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) · 131 lines
+[src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) · 157 lines
 
 **Imports**
 
@@ -338,13 +338,14 @@ True when the centre has more students or branches than the plan allows.
 | [src/components/ui/index.ts](../../src/components/ui/index.ts) | `IconButton`, `Text` |
 | [src/lib/useBreakpoint.ts](../../src/lib/useBreakpoint.ts) | `useBreakpoint` |
 | [src/services/billingApi.ts](../../src/services/billingApi.ts) (types) | `Cycle` |
+| [src/features/shell/shellHeader.ts](../../src/features/shell/shellHeader.ts) | `useHasShellHeader`, `useShellHeader` |
 | [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) | `ChangePlanCard` |
 | [src/features/billing/ChangePlanParts.tsx](../../src/features/billing/ChangePlanParts.tsx) | `PeriodSwitch`, `PlanCard`, `tooSmall` |
 | [src/features/billing/queries.ts](../../src/features/billing/queries.ts) | `useBilling`, `usePlans`, `useQuote` |
 
 **Exports**
 
-#### `ChangePlanScreen` — component · [line 17](../../src/features/billing/ChangePlanScreen.tsx#L17)
+#### `ChangePlanScreen` — component · [line 18](../../src/features/billing/ChangePlanScreen.tsx#L18)
 
 | Prop | Type | Required | Notes |
 |---|---|---|---|
@@ -903,7 +904,7 @@ Plan and billing (Centre head only).
 - **Returns:** `UseQueryResult<{ centre: { name: string; code: string; kind: string; }; plan: { code: string; name: string; is_internal: boolean; is_custom: boolean; monthly_p…`
 - **Used in** 3 files, 3 places:
   - [src/features/billing/BillingScreen.tsx](../../src/features/billing/BillingScreen.tsx) lines [23](../../src/features/billing/BillingScreen.tsx#L23)
-  - [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) lines [20](../../src/features/billing/ChangePlanScreen.tsx#L20)
+  - [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) lines [21](../../src/features/billing/ChangePlanScreen.tsx#L21)
   - [src/features/billing/CheckoutReturnScreen.tsx](../../src/features/billing/CheckoutReturnScreen.tsx) lines [34](../../src/features/billing/CheckoutReturnScreen.tsx#L34)
 
 #### `usePlans` — hook · [line 22](../../src/features/billing/queries.ts#L22)
@@ -911,7 +912,7 @@ Plan and billing (Centre head only).
 - **Parameters:** none
 - **Returns:** `UseQueryResult<{ code: string; name: string; audience: string; sort: number; monthly_price_paise: number \| null; yearly_price_paise: number \| null; student_lim…`
 - **Used in** 2 files, 2 places:
-  - [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) lines [21](../../src/features/billing/ChangePlanScreen.tsx#L21)
+  - [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) lines [22](../../src/features/billing/ChangePlanScreen.tsx#L22)
   - [src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) lines [53](../../src/features/billing/InvoiceScreen.tsx#L53)
 
 #### `useInvoices` — hook · [line 26](../../src/features/billing/queries.ts#L26)
@@ -940,7 +941,7 @@ Plan and billing (Centre head only).
 
 - **Returns:** `UseQueryResult<{ kind: "custom" \| "yearly" \| "same" \| "new" \| "upgrade" \| "downgrade"; fits: boolean; students: number; branches: number; staff: number; plan: …`
 - **Used in** 1 file, 1 place:
-  - [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) lines [33](../../src/features/billing/ChangePlanScreen.tsx#L33)
+  - [src/features/billing/ChangePlanScreen.tsx](../../src/features/billing/ChangePlanScreen.tsx) lines [34](../../src/features/billing/ChangePlanScreen.tsx#L34)
 
 #### `useMyPlan` — hook · [line 43](../../src/features/billing/queries.ts#L43)
 

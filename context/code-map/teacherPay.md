@@ -37,7 +37,7 @@
 
 ### src/features/teacherPay/MyPayScreen.tsx
 
-[src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) · 224 lines
+[src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) · 223 lines
 
 **Imports**
 
@@ -102,7 +102,7 @@ Teacher: their pay (canvas T-Pay, W-T-Pay), read only. The month in progress on 
 
 - **Returns:** `string`
 - **Used in** 1 file, 2 places:
-  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [82](../../src/features/teacherPay/MyPayScreen.tsx#L82), [136](../../src/features/teacherPay/MyPayScreen.tsx#L136)
+  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [81](../../src/features/teacherPay/MyPayScreen.tsx#L81), [135](../../src/features/teacherPay/MyPayScreen.tsx#L135)
 
 #### `payBasis` — function · [line 26](../../src/features/teacherPay/parts.tsx#L26)
 
@@ -116,7 +116,7 @@ How the amount was worked out, in one line.
 
 - **Returns:** `string`
 - **Used in** 2 files, 3 places:
-  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [203](../../src/features/teacherPay/MyPayScreen.tsx#L203)
+  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [202](../../src/features/teacherPay/MyPayScreen.tsx#L202)
   - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [242](../../src/features/teacherPay/TeacherPayScreen.tsx#L242), [403](../../src/features/teacherPay/TeacherPayScreen.tsx#L403)
 
 #### `PayStatusLabel` — component · [line 44](../../src/features/teacherPay/parts.tsx#L44)
@@ -140,7 +140,7 @@ Total, paid and what is left (or paid too much), one per row.
 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
-  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [212](../../src/features/teacherPay/MyPayScreen.tsx#L212)
+  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [211](../../src/features/teacherPay/MyPayScreen.tsx#L211)
   - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [427](../../src/features/teacherPay/TeacherPayScreen.tsx#L427)
 
 #### `PayLectures` — component · [line 92](../../src/features/teacherPay/parts.tsx#L92)
@@ -153,7 +153,7 @@ The lectures a line counts, with "not marked" and "as substitute".
 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
-  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [220](../../src/features/teacherPay/MyPayScreen.tsx#L220)
+  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [219](../../src/features/teacherPay/MyPayScreen.tsx#L219)
   - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [449](../../src/features/teacherPay/TeacherPayScreen.tsx#L449)
 
 #### `PayoutList` — component · [line 143](../../src/features/teacherPay/parts.tsx#L143)
@@ -167,7 +167,7 @@ Payouts of a line; Admins may cancel one with a reason.
 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
-  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [219](../../src/features/teacherPay/MyPayScreen.tsx#L219)
+  - [src/features/teacherPay/MyPayScreen.tsx](../../src/features/teacherPay/MyPayScreen.tsx) lines [218](../../src/features/teacherPay/MyPayScreen.tsx#L218)
   - [src/features/teacherPay/TeacherPayScreen.tsx](../../src/features/teacherPay/TeacherPayScreen.tsx) lines [448](../../src/features/teacherPay/TeacherPayScreen.tsx#L448)
 
 ### src/features/teacherPay/queries.ts

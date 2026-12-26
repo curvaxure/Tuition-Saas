@@ -83,7 +83,7 @@ Whether the chosen batch has a fee the plan can copy.
 
 - **Returns:** `boolean`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [220](../../src/features/accounts/AdmitStudentScreen.tsx#L220)
+  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [212](../../src/features/accounts/AdmitStudentScreen.tsx#L212)
 
 #### `AdmissionFeeStep` — component · [line 25](../../src/features/fees/AdmissionFeeStep.tsx#L25)
 
@@ -99,7 +99,7 @@ Admission, Fee step: the batch's two installments, and an optional discount or s
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [327](../../src/features/accounts/AdmitStudentScreen.tsx#L327)
+  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [319](../../src/features/accounts/AdmitStudentScreen.tsx#L319)
 
 ### src/features/fees/BatchFeesTab.tsx
 
@@ -487,9 +487,9 @@ Whether the signed-in person handles fees (Fees switch, or SuperAdmin).
 - **Parameters:** none
 - **Returns:** `boolean`
 - **Used in** 10 files, 12 places:
-  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [126](../../src/features/accounts/AdmitStudentScreen.tsx#L126)
+  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [118](../../src/features/accounts/AdmitStudentScreen.tsx#L118)
   - [src/features/accounts/StudentFeeStatus.tsx](../../src/features/accounts/StudentFeeStatus.tsx) lines [22](../../src/features/accounts/StudentFeeStatus.tsx#L22)
-  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [61](../../src/features/accounts/StudentProfileScreen.tsx#L61), [137](../../src/features/accounts/StudentProfileScreen.tsx#L137), [240](../../src/features/accounts/StudentProfileScreen.tsx#L240)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [60](../../src/features/accounts/StudentProfileScreen.tsx#L60), [131](../../src/features/accounts/StudentProfileScreen.tsx#L131), [234](../../src/features/accounts/StudentProfileScreen.tsx#L234)
   - [src/features/fees/AdmissionFeeStep.tsx](../../src/features/fees/AdmissionFeeStep.tsx) lines [39](../../src/features/fees/AdmissionFeeStep.tsx#L39)
   - [src/features/fees/BatchFeesTab.tsx](../../src/features/fees/BatchFeesTab.tsx) lines [24](../../src/features/fees/BatchFeesTab.tsx#L24)
   - [src/features/fees/FeesScreen.tsx](../../src/features/fees/FeesScreen.tsx) lines [48](../../src/features/fees/FeesScreen.tsx#L48)
@@ -510,7 +510,7 @@ A student's fees for the current year (or yearId); null when there is no plan ye
 
 - **Returns:** `UseQueryResult<feesApi.StudentFees \| null, Error>`
 - **Used in** 8 files, 8 places:
-  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [241](../../src/features/accounts/StudentProfileScreen.tsx#L241)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [235](../../src/features/accounts/StudentProfileScreen.tsx#L235)
   - [src/features/fees/MyFeesScreen.tsx](../../src/features/fees/MyFeesScreen.tsx) lines [27](../../src/features/fees/MyFeesScreen.tsx#L27)
   - [src/features/fees/PaymentForm.tsx](../../src/features/fees/PaymentForm.tsx) lines [42](../../src/features/fees/PaymentForm.tsx#L42)
   - [src/features/fees/StudentFeesCard.tsx](../../src/features/fees/StudentFeesCard.tsx) lines [56](../../src/features/fees/StudentFeesCard.tsx#L56)
@@ -589,7 +589,7 @@ The academic year of a fee plan (a Dues row may be last year's).
 
 - **Returns:** `UseQueryResult<feesApi.BatchFee[], Error>`
 - **Used in** 4 files, 4 places:
-  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [127](../../src/features/accounts/AdmitStudentScreen.tsx#L127)
+  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [119](../../src/features/accounts/AdmitStudentScreen.tsx#L119)
   - [src/features/fees/AdmissionFeeStep.tsx](../../src/features/fees/AdmissionFeeStep.tsx) lines [40](../../src/features/fees/AdmissionFeeStep.tsx#L40)
   - [src/features/fees/BatchFeesTab.tsx](../../src/features/fees/BatchFeesTab.tsx) lines [23](../../src/features/fees/BatchFeesTab.tsx#L23)
   - [src/features/setup/FeePlansSection.tsx](../../src/features/setup/FeePlansSection.tsx) lines [45](../../src/features/setup/FeePlansSection.tsx#L45)
@@ -645,7 +645,7 @@ The academic year of a fee plan (a Dues row may be last year's).
 - **Parameters:** none
 - **Returns:** `UseMutationResult<string, Error, feesApi.PlanInput, unknown>`
 - **Used in** 2 files, 2 places:
-  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [128](../../src/features/accounts/AdmitStudentScreen.tsx#L128)
+  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [120](../../src/features/accounts/AdmitStudentScreen.tsx#L120)
   - [src/features/fees/StudentFeesCard.tsx](../../src/features/fees/StudentFeesCard.tsx) lines [142](../../src/features/fees/StudentFeesCard.tsx#L142)
 
 #### `useAddAdjustment` — hook · [line 118](../../src/features/fees/queries.ts#L118)
@@ -779,7 +779,7 @@ Rupees or empty (an empty amount is zero).
 
 - **Returns:** `number`
 - **Used in** 3 files, 8 places:
-  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [224](../../src/features/accounts/AdmitStudentScreen.tsx#L224), [225](../../src/features/accounts/AdmitStudentScreen.tsx#L225), [643](../../src/features/accounts/AdmitStudentScreen.tsx#L643), [647](../../src/features/accounts/AdmitStudentScreen.tsx#L647)
+  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [216](../../src/features/accounts/AdmitStudentScreen.tsx#L216), [217](../../src/features/accounts/AdmitStudentScreen.tsx#L217), [635](../../src/features/accounts/AdmitStudentScreen.tsx#L635), [639](../../src/features/accounts/AdmitStudentScreen.tsx#L639)
   - [src/features/accounts/schema.ts](../../src/features/accounts/schema.ts) lines [123](../../src/features/accounts/schema.ts#L123)
   - [src/features/fees/StudentFeesCard.tsx](../../src/features/fees/StudentFeesCard.tsx) lines [152](../../src/features/fees/StudentFeesCard.tsx#L152), [153](../../src/features/fees/StudentFeesCard.tsx#L153), [154](../../src/features/fees/StudentFeesCard.tsx#L154)
 
@@ -907,7 +907,7 @@ The student's fees on their profile (Fees switch, or Centre head; canvas A-Stude
 
 - **Returns:** `JSX.Element \| null`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [104](../../src/features/accounts/StudentProfileScreen.tsx#L104)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [98](../../src/features/accounts/StudentProfileScreen.tsx#L98)
 
 #### `PlanFields` — component · [line 189](../../src/features/fees/StudentFeesCard.tsx#L189)
 

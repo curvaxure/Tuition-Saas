@@ -64,12 +64,12 @@ Canvas phone .scroll (8/16/28 padding, 12 gap) and web .main (24/32/40 padding, 
 
 - **Returns:** `JSX.Element`
 - **Used in** 12 files, 33 places:
-  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [96](../../src/features/accounts/AdmitStudentScreen.tsx#L96), [106](../../src/features/accounts/AdmitStudentScreen.tsx#L106)
-  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [64](../../src/features/accounts/StudentProfileScreen.tsx#L64), [121](../../src/features/accounts/StudentProfileScreen.tsx#L121)
+  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [90](../../src/features/accounts/AdmitStudentScreen.tsx#L90), [98](../../src/features/accounts/AdmitStudentScreen.tsx#L98)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [65](../../src/features/accounts/StudentProfileScreen.tsx#L65), [115](../../src/features/accounts/StudentProfileScreen.tsx#L115)
   - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [60](../../src/features/accounts/StudentsScreen.tsx#L60), [62](../../src/features/accounts/StudentsScreen.tsx#L62), [112](../../src/features/accounts/StudentsScreen.tsx#L112), [201](../../src/features/accounts/StudentsScreen.tsx#L201)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [107](../../src/features/accounts/TeachersScreen.tsx#L107), [109](../../src/features/accounts/TeachersScreen.tsx#L109), [158](../../src/features/accounts/TeachersScreen.tsx#L158), [167](../../src/features/accounts/TeachersScreen.tsx#L167), [173](../../src/features/accounts/TeachersScreen.tsx#L173), [198](../../src/features/accounts/TeachersScreen.tsx#L198), [204](../../src/features/accounts/TeachersScreen.tsx#L204), [299](../../src/features/accounts/TeachersScreen.tsx#L299)
   - [src/features/attendance/StaffAttendanceScreen.tsx](../../src/features/attendance/StaffAttendanceScreen.tsx) lines [79](../../src/features/attendance/StaffAttendanceScreen.tsx#L79), [194](../../src/features/attendance/StaffAttendanceScreen.tsx#L194)
-  - [src/features/attendance/StaffSheetScreen.tsx](../../src/features/attendance/StaffSheetScreen.tsx) lines [49](../../src/features/attendance/StaffSheetScreen.tsx#L49), [69](../../src/features/attendance/StaffSheetScreen.tsx#L69)
+  - [src/features/attendance/StaffSheetScreen.tsx](../../src/features/attendance/StaffSheetScreen.tsx) lines [52](../../src/features/attendance/StaffSheetScreen.tsx#L52), [65](../../src/features/attendance/StaffSheetScreen.tsx#L65)
   - [src/features/dashboard/DashboardScreen.tsx](../../src/features/dashboard/DashboardScreen.tsx) lines [72](../../src/features/dashboard/DashboardScreen.tsx#L72), [126](../../src/features/dashboard/DashboardScreen.tsx#L126)
   - [src/features/deleted/DeletedScreen.tsx](../../src/features/deleted/DeletedScreen.tsx) lines [114](../../src/features/deleted/DeletedScreen.tsx#L114), [185](../../src/features/deleted/DeletedScreen.tsx#L185)
   - [src/features/fees/FeesScreen.tsx](../../src/features/fees/FeesScreen.tsx) lines [60](../../src/features/fees/FeesScreen.tsx#L60), [72](../../src/features/fees/FeesScreen.tsx#L72), [80](../../src/features/fees/FeesScreen.tsx#L80), [128](../../src/features/fees/FeesScreen.tsx#L128)
@@ -253,7 +253,7 @@ A person's photo, or their initials on the yellow tint (canvas lists use .avatar
 - **Returns:** `JSX.Element`
 - **Used in** 6 files, 9 places:
   - [src/features/accounts/StudentPanel.tsx](../../src/features/accounts/StudentPanel.tsx) lines [51](../../src/features/accounts/StudentPanel.tsx#L51)
-  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [142](../../src/features/accounts/StudentProfileScreen.tsx#L142)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [136](../../src/features/accounts/StudentProfileScreen.tsx#L136)
   - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [178](../../src/features/accounts/StudentsScreen.tsx#L178), [247](../../src/features/accounts/StudentsScreen.tsx#L247)
   - [src/features/accounts/TeacherProfile.tsx](../../src/features/accounts/TeacherProfile.tsx) lines [153](../../src/features/accounts/TeacherProfile.tsx#L153), [161](../../src/features/accounts/TeacherProfile.tsx#L161)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [280](../../src/features/accounts/TeachersScreen.tsx#L280), [338](../../src/features/accounts/TeachersScreen.tsx#L338)

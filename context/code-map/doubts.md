@@ -83,7 +83,7 @@
 | From | Names |
 |---|---|
 | `expo-router` | `router`, `useLocalSearchParams` |
-| `lucide-react-native` | `ArrowLeft`, `Eye`, `EyeOff`, `FileText`, `X` |
+| `lucide-react-native` | `Eye`, `EyeOff`, `FileText`, `X` |
 | `react` | `useState` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `View` |
@@ -98,12 +98,13 @@
 | [src/lib/useFeature.ts](../../src/lib/useFeature.ts) | `useFeature` |
 | [src/services/doubtsApi.ts](../../src/services/doubtsApi.ts) (types) | `DoubtDetail`, `DoubtReply` |
 | [src/services/openFile.ts](../../src/services/openFile.ts) | `openFile` |
+| [src/features/shell/shellHeader.ts](../../src/features/shell/shellHeader.ts) | `useShellHeader` |
 | [src/features/doubts/DoubtsTab.tsx](../../src/features/doubts/DoubtsTab.tsx) | `DoubtComposer`, `DoubtStatus` |
 | [src/features/doubts/queries.ts](../../src/features/doubts/queries.ts) | `useDeleteDoubt`, `useDoubt`, `useHideDoubt`, `useHideReply`, `useReplyDoubt` |
 
 **Exports**
 
-#### `DoubtScreen` — component · [line 27](../../src/features/doubts/DoubtScreen.tsx#L27)
+#### `DoubtScreen` — component · [line 28](../../src/features/doubts/DoubtScreen.tsx#L28)
 
 One doubt with its answers. The subject's teachers and Academics Admins answer; the student who asked can add to it; Academics Admins hide or show it (or a reply) again with a reason.
 
@@ -162,7 +163,7 @@ The question, its answers and the reply box (also the right-hand side of the tea
 - **Type:** `2000`
 - **Used in** 2 files, 2 places:
   - [src/features/doubts/AskDoubtScreen.tsx](../../src/features/doubts/AskDoubtScreen.tsx) lines [119](../../src/features/doubts/AskDoubtScreen.tsx#L119)
-  - [src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) lines [304](../../src/features/doubts/StudentDoubtScreen.tsx#L304)
+  - [src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) lines [306](../../src/features/doubts/StudentDoubtScreen.tsx#L306)
 
 #### `doubtPath` — function · [line 37](../../src/features/doubts/DoubtsTab.tsx#L37)
 
@@ -224,8 +225,8 @@ The Doubts tab of a subject page (flag `doubtForum`). Students ask; staff answer
 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
-  - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [228](../../src/features/content/SubjectContentScreen.tsx#L228)
-  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [156](../../src/features/content/TeacherSubjectBody.tsx#L156)
+  - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [221](../../src/features/content/SubjectContentScreen.tsx#L221)
+  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [173](../../src/features/content/TeacherSubjectBody.tsx#L173)
 
 ### src/features/doubts/myDoubts.ts
 
@@ -312,7 +313,7 @@ The student's own doubts across every subject, latest activity first (tested in 
 
 - **Returns:** `UseQueryResult<api.DoubtDetail \| null, Error>`
 - **Used in** 3 files, 4 places:
-  - [src/features/doubts/DoubtScreen.tsx](../../src/features/doubts/DoubtScreen.tsx) lines [32](../../src/features/doubts/DoubtScreen.tsx#L32)
+  - [src/features/doubts/DoubtScreen.tsx](../../src/features/doubts/DoubtScreen.tsx) lines [33](../../src/features/doubts/DoubtScreen.tsx#L33)
   - [src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) lines [46](../../src/features/doubts/StudentDoubtScreen.tsx#L46), [100](../../src/features/doubts/StudentDoubtScreen.tsx#L100)
   - [src/features/doubts/TeacherDoubtsScreen.tsx](../../src/features/doubts/TeacherDoubtsScreen.tsx) lines [209](../../src/features/doubts/TeacherDoubtsScreen.tsx#L209)
 
@@ -330,7 +331,7 @@ The student's own doubts across every subject, latest activity first (tested in 
 - **Returns:** `UseMutationResult<string, Error, { doubtId: string; body: string; fileId: string \| null; }, unknown>`
 - **Used in** 2 files, 2 places:
   - [src/features/doubts/DoubtScreen.tsx](../../src/features/doubts/DoubtScreen.tsx) lines [319](../../src/features/doubts/DoubtScreen.tsx#L319)
-  - [src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) lines [261](../../src/features/doubts/StudentDoubtScreen.tsx#L261)
+  - [src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) lines [263](../../src/features/doubts/StudentDoubtScreen.tsx#L263)
 
 #### `useDeleteDoubt` — hook · [line 38](../../src/features/doubts/queries.ts#L38)
 
@@ -356,7 +357,7 @@ The student's own doubts across every subject, latest activity first (tested in 
 
 ### src/features/doubts/StudentDoubtScreen.tsx
 
-[src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) · 328 lines
+[src/features/doubts/StudentDoubtScreen.tsx](../../src/features/doubts/StudentDoubtScreen.tsx) · 330 lines
 
 **Imports**
 

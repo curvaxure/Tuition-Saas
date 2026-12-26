@@ -6,6 +6,12 @@ See `context/saas-plan.md` for the plan, decisions, tenancy design and
 unit list. Status 2026-12-25:
 
 
+## Closed-centre purge and teacher library (2026-12-26)
+
+Spec S05. Migration `20261226000100_purge_and_library`, Edge Function
+`purge-files`, pgTAP 91 (19 tests), Jest for the teacher library and the
+purge helpers. Both items leave the hand-over's "later units" list.
+
 ## Hand-over (2026-12-25)
 
 `feat/saas-build` is merged into `main` after the reviewer's final sign-off
@@ -17,8 +23,8 @@ tests; hosted schema matches a local reset). Owner checks, in order:
 2. Razorpay test keys, then `RAZORPAY_ALLOW_LIVE` when ready.
 3. Real plan prices, brand name, domain and `APP_DOMAIN`.
 4. R2 keys, an SMS provider, EAS and push keys.
-5. Later units: the 30-day wipe of closed centres (only `delete_due` is
-   logged now), and teachers browsing other batches' content.
+5. Later units: none from the hand-over list (the 30-day purge and the
+   teacher library are built, 2026-12-26).
 
 - Done and merged into `feat/saas-build`: S01-S04 (scaffold and port,
   tenancy, centre sign up and sign in, design tokens), M1 website, sign

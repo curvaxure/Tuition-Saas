@@ -115,10 +115,14 @@ is needed:
 | `snapshot-monthly-stats`   | daily 18:40     | Dashboard figures                                                                         |
 | `apply-late-fines`         | daily 19:30     | Adds late fines to overdue installments                                                   |
 | `anonymise-deleted-people` | daily 21:00     | Removes contact details of people deleted more than 30 days ago (fee and marks rows stay) |
+| `purge-closed-centres`     | daily 21:30     | Deletes the rows and sign-ins of every centre closed more than 30 days ago                |
+| `purge-files`              | hourly at :45   | Wakes the Edge Function that deletes those centres' files in R2, while any wait           |
 
 The notification jobs call the Edge Function through `pg_net`, with the
 URL and a shared secret kept in Supabase Vault as `dispatch_url` and
 `dispatch_secret`; the function checks it against `DISPATCH_SECRET`.
+`purge-files` uses the same secret, at `dispatch_url` with
+`dispatch-notifications` swapped for `purge-files`.
 
 ## Architecture
 
@@ -212,7 +216,7 @@ decisions.
 | Timetable                         | Weekly lectures with room, teacher and batch clash checks, cancel and reschedule with alerts, Meet links, holidays                                                                                                          | [13](context/specs/13-timetable-backend.md), [14](context/specs/14-timetable-screens.md), [15](context/specs/15-lecture-changes.md) |
 | Attendance                        | Per lecture (present, absent, late), self absence as a leave request, approvals with call notes                                                                                                                             | [16](context/specs/16-attendance.md), [17](context/specs/17-self-absence.md)                                                        |
 | Fees                              | Fee plans with installments, discounts, manual payments (cash, UPI, bank, cheque), numbered PDF receipts, dues, reversal instead of edit, reminders sent only by staff, late fines, refunds, carry forward                  | [18](context/specs/18-fees-backend.md), [19](context/specs/19-fees-screens.md), [29](context/specs/29-late-fines-refunds.md)        |
-| Content                           | Notes and files, YouTube recordings in an embedded player, chapters and topics per class subject                                                                                                                            | [20](context/specs/20-content.md)                                                                                                   |
+| Content                           | Notes and files, YouTube recordings in an embedded player, chapters and topics per class subject; teachers read other batches' notes and recordings in their branch when the library policy is "all"                        | [20](context/specs/20-content.md)                                                                                                   |
 | Assignments                       | File answers, grading with marks and a reply                                                                                                                                                                                | [21](context/specs/21-assignments.md)                                                                                               |
 | Announcements                     | To all, a branch, a class or a batch; teacher posts approved by the office (centre policy)                                                                                                                                  | [22](context/specs/22-announcements.md)                                                                                             |
 | Dashboards                        | Centre head across branches, office staff per branch                                                                                                                                                                        | [23](context/specs/23-dashboards.md)                                                                                                |
@@ -492,6 +496,12 @@ the group's branch with Announcements); students can't; parents never.
   and confirm. Support access ends, the centre becomes `closed` with
   `delete_after` 30 days ahead, every other login is switched off and the
   Centre head is signed out.
+- **Deletion after 30 days:** the daily `purge-closed-centres` job deletes
+  every row of a centre past `delete_after` and its sign-ins
+  (`purge_centre`), and queues its files for the `purge-files` Edge
+  Function, which deletes them in R2. The company keeps the centre row
+  (marked `purged_at`), invoices, centre events, notes on the centre and
+  coupon use. A centre reopened before `delete_after` is not touched.
 - **Delete my account:** staff and teachers are deleted at once; a
   student's request goes to the centre as a data request; the last Centre
   head is pointed to Close centre.
@@ -640,9 +650,12 @@ npm run code-map       # rebuild context/code-map/
 At hand-over (2026-12-25): 106 Jest suites with 575 tests, the web export,
 and 69 pgTAP files with 1,575 tests all passed. After the advisor
 hardening and the Recently deleted change: 107 Jest suites with 578 tests
-and 70 pgTAP files with 1,585 tests. pgTAP covers every role's
-row-level security, tenancy, billing, policies, staff levels, closing a
-centre, onboarding, import, chat, parents, chapters and restore
+and 70 pgTAP files with 1,585 tests. With the closed-centre purge and the
+teacher library (2026-12-26): 108 Jest suites with 581 tests and 72 pgTAP
+files with 1,608 tests. pgTAP
+covers every role's row-level security, tenancy, billing, policies, staff
+levels, closing and purging a centre, onboarding, import, chat, parents,
+chapters and restore
 (`supabase/tests/database/`).
 
 Browser visual check (2026-12-25): every screen of every role was opened
@@ -661,7 +674,8 @@ need a device check.
   and console; `2026122413…` policies and staff levels; `2026122414…`
   onboarding and import; `2026122415…` chat; `2026122416…` parent role;
   `2026122517…` tenancy guard, chapters and restore, advisor fixes and
-  hardening (`pg_net` in `extensions`).
+  hardening (`pg_net` in `extensions`); `20261225190100` platform staff
+  requests; `20261226000100` closed-centre purge and teacher library.
 - A new tenant table: create it, then
   `select internal.tenant_table('public.x');`. New definer functions: end
   the migration with `select public.adopt_definer_functions();`.
@@ -722,13 +736,9 @@ pgTAP tests before every merge.
 
 ## Known gaps
 
-- **Closed-centre wipe:** after 30 days `billing_tick` only logs
-  `delete_due`; the job that deletes rows, R2 files and logins is not
-  built (tenant foreign keys are `on delete restrict`, so it must delete
-  child rows first). The 60-day rule for paused centres is not acted on
-  either.
-- **Teachers browsing other batches' content:** the server allows it
-  under the shared library policy, but there is no screen for it yet.
+- **Paused centres:** the 60-day rule is not acted on by itself; the
+  company closes a long-paused centre from the console, and the 30-day
+  deletion then runs.
 - **Support sign-in** is a read-only summary; signing in as the centre
   owner is not built.
 - **Sign ups that stop after the email code** leave a login with no

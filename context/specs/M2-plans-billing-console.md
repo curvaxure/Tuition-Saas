@@ -135,8 +135,8 @@ Split:
   deleted after 30 days; can be undone until then), private notes.
 - **Deletion due:** the hourly `billing_tick` logs a `delete_due` event
   once for every closed centre past `delete_after`, whoever closed it
-  (the console, or M5's `close_centre`). The actual purge (rows, R2
-  files, sign-ins) is a follow-up job; nothing is hard-deleted yet.
+  (the console, or M5's `close_centre`). The purge (rows, R2 files,
+  sign-ins) is built in S05 (2026-12-26).
 - **Support data layer** (grants, sessions, tickets) is owned here; M5
   builds the centre screens on `grant_support_access`,
   `revoke_support_access`, `support_access_status`, `raise_ticket` and
@@ -185,8 +185,7 @@ Split:
   duplicate tables were dropped in favour of these functions.
 - Razorpay: `rzp_live_` keys are refused unless `RAZORPAY_ALLOW_LIVE=true`.
 - Deletion: `billing_tick` logs `delete_due`; the purge job (rows, R2
-  files, auth users) is still to build. Tenant FKs are `on delete
-  restrict`, so the purge must delete child rows first.
+  files, auth users) is built in S05 (2026-12-26).
 - Shared UI added: `Dialog`, `Tile`, `Row` (with `iconTone`),
   `Switch labelHidden`, Button variant `destructive` (with the shared
   `ink`, `inkOutline`, size `sm`, tones `onInk` / `onInkMuted`, colours

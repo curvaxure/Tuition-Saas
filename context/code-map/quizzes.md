@@ -76,7 +76,7 @@
 
 - **Returns:** `UseQueryResult<api.QuizDetail \| null, Error>`
 - **Used in** 3 files, 3 places:
-  - [src/features/quizzes/QuizScreen.tsx](../../src/features/quizzes/QuizScreen.tsx) lines [62](../../src/features/quizzes/QuizScreen.tsx#L62)
+  - [src/features/quizzes/QuizScreen.tsx](../../src/features/quizzes/QuizScreen.tsx) lines [63](../../src/features/quizzes/QuizScreen.tsx#L63)
   - [src/features/quizzes/StudentQuizScreen.tsx](../../src/features/quizzes/StudentQuizScreen.tsx) lines [42](../../src/features/quizzes/StudentQuizScreen.tsx#L42)
   - [src/features/quizzes/TeacherQuizScreen.tsx](../../src/features/quizzes/TeacherQuizScreen.tsx) lines [53](../../src/features/quizzes/TeacherQuizScreen.tsx#L53)
 
@@ -202,7 +202,7 @@ Build a new quiz (saved as a draft) or change one.
 | From | Names |
 |---|---|
 | `expo-router` | `router`, `useLocalSearchParams` |
-| `lucide-react-native` | `ArrowLeft`, `Check`, `ChevronRight`, `Pencil`, `Send`, `X` |
+| `lucide-react-native` | `Check`, `ChevronRight`, `Pencil`, `Send`, `X` |
 | `react` | `useState` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `View` |
@@ -216,6 +216,7 @@ Build a new quiz (saved as a draft) or change one.
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `formatDate`, `istDate` |
 | [src/lib/errors.ts](../../src/lib/errors.ts) | `toAppError` |
 | [src/lib/useFeature.ts](../../src/lib/useFeature.ts) | `useFeature` |
+| [src/features/shell/shellHeader.ts](../../src/features/shell/shellHeader.ts) | `useShellHeader` |
 | [src/services/quizzesApi.ts](../../src/services/quizzesApi.ts) (types) | `AttemptAnswer`, `AttemptRow`, `AttemptView`, `QuizDetail`, `QuizQuestion` |
 | [src/features/quizzes/queries.ts](../../src/features/quizzes/queries.ts) | `useDeleteQuiz`, `useGradeAttempt`, `usePublishQuiz`, `useQuiz`, `useQuizAttempt`, `useQuizAttempts`, `useSubmitQuiz` |
 | [src/features/quizzes/QuizzesTab.tsx](../../src/features/quizzes/QuizzesTab.tsx) | `QuizEditor`, `QuizStatus` |
@@ -223,7 +224,7 @@ Build a new quiz (saved as a draft) or change one.
 
 **Exports**
 
-#### `QuizScreen` — component · [line 58](../../src/features/quizzes/QuizScreen.tsx#L58)
+#### `QuizScreen` — component · [line 59](../../src/features/quizzes/QuizScreen.tsx#L59)
 
 One quiz. Staff see its questions, publish it, and mark the class's written answers; a student takes it once and later sees the result (the right options after the closing time).
 
@@ -327,8 +328,8 @@ The Quizzes tab of a subject page (flag `quizzes`).
 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
-  - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [226](../../src/features/content/SubjectContentScreen.tsx#L226)
-  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [154](../../src/features/content/TeacherSubjectBody.tsx#L154)
+  - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [219](../../src/features/content/SubjectContentScreen.tsx#L219)
+  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [171](../../src/features/content/TeacherSubjectBody.tsx#L171)
 
 ### src/features/quizzes/schema.ts
 

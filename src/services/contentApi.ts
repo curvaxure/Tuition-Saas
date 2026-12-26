@@ -33,6 +33,8 @@ export interface ContentSubject {
   assignments: number;
   lastPostedAt: string | null;
   canPost: boolean;
+  /** Another batch's notes and recordings, read through the shared library. */
+  library?: boolean;
 }
 
 export interface ContentItem {
@@ -77,6 +79,30 @@ export async function listContentSubjects(
     assignments: row.assignments,
     lastPostedAt: row.last_posted_at,
     canPost: row.can_post,
+  }));
+}
+
+/**
+ * Teacher: the other batches of their branches (current year) whose notes
+ * and recordings the centre lets them read, when its library policy is
+ * "all". Empty for everyone else.
+ */
+export async function listLibrarySubjects(): Promise<ContentSubject[]> {
+  const { data, error } = await supabase.rpc('library_subjects');
+  if (error) fail(error);
+  return (data ?? []).map((row) => ({
+    branchId: row.branch_id,
+    batchId: row.batch_id,
+    batchName: row.batch_name,
+    subjectId: row.subject_id,
+    subjectName: row.subject_name,
+    notes: row.notes,
+    recordings: row.recordings,
+    classNotes: 0,
+    assignments: 0,
+    lastPostedAt: row.last_posted_at,
+    canPost: false,
+    library: true,
   }));
 }
 
