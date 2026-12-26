@@ -482,3 +482,19 @@ Sent to the lead:
   4/4. Follow-up from the visual check, built on it rather than redone.
 - Open: `20261225190100_platform_staff_requests` is not on the hosted
   project yet (main build stopped since 19:52 UTC).
+
+### 2026-12-26 09:40 UTC: 63875f1 signed off (closed-centre purge, teacher library)
+
+- **SIGNED OFF**. Local reset + pgTAP 72 files / 1,608 PASS (test 91:
+  denied callers, due-date guard, no second purge, the other centre's
+  rows and login untouched, R2 queue). `purge_centre` /
+  `purge_due_centres` backend-only, revoked from the API, allow-listed;
+  ledger and receipt deletes only inside a backend purge of that
+  centre; `purge-files` checks the secret in constant time; keys come
+  only from the purged centre's rows. `library_subjects` teacher-only,
+  own branches, policy-gated; the screen is read only.
+- README, tracker, saas-plan, M2/M5 specs and S05 updated (README rule
+  met). Lead applies `20261226000100` to the hosted project after merge.
+- Flaky test (not from this change): attendance "no network" builds
+  lectures from `Date.now()`; fails about one run in two even alone.
+  Lead to make it deterministic.
