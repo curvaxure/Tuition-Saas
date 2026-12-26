@@ -458,3 +458,43 @@ Sent to the lead:
 - README rule met: the Recently deleted row was updated in the same
   commit; the rule is added to agent-guide, ai-workflow-rules,
   CLAUDE.md and AGENTS.md.
+
+### 2026-12-25 20:50 UTC: feat/saas-visual-check signed off (ea1b938)
+
+- **SIGNED OFF** for the merge into main. Checked as main 2f8f8bc + the
+  branch: clean merge; `npm run check` 107 suites / 578 tests, web
+  export (one attendance offline test is flaky under full load; passes
+  alone, same without the branch); local reset + pgTAP 71 files / 1,589
+  PASS (guard test 86 passes with `is_platform_staff`).
+- `20261225190100_platform_staff_requests` keeps the 170700
+  `check_request` body and adds the platform staff branch; the lead
+  applies it to the hosted project.
+- README: visual check note present; the pgTAP count must read 71 after
+  the merge (asked in the same merge).
+- First browser look at canvas vs app: close match. Follow-up, not
+  blocking: phone My pay rows cut the title; the canvas puts the month
+  alone on the first line.
+
+### 2026-12-25 20:55 UTC: fix/pay-row-title signed off (7efdd92)
+
+- **SIGNED OFF**. My pay rows: month alone as the title, branch leads
+  the second line (canvas T-Pay); one file; tsc clean; teacherPay Jest
+  4/4. Follow-up from the visual check, built on it rather than redone.
+- Open: `20261225190100_platform_staff_requests` is not on the hosted
+  project yet (main build stopped since 19:52 UTC).
+
+### 2026-12-26 09:40 UTC: 63875f1 signed off (closed-centre purge, teacher library)
+
+- **SIGNED OFF**. Local reset + pgTAP 72 files / 1,608 PASS (test 91:
+  denied callers, due-date guard, no second purge, the other centre's
+  rows and login untouched, R2 queue). `purge_centre` /
+  `purge_due_centres` backend-only, revoked from the API, allow-listed;
+  ledger and receipt deletes only inside a backend purge of that
+  centre; `purge-files` checks the secret in constant time; keys come
+  only from the purged centre's rows. `library_subjects` teacher-only,
+  own branches, policy-gated; the screen is read only.
+- README, tracker, saas-plan, M2/M5 specs and S05 updated (README rule
+  met). Lead applies `20261226000100` to the hosted project after merge.
+- Flaky test (not from this change): attendance "no network" builds
+  lectures from `Date.now()`; fails about one run in two even alone.
+  Lead to make it deterministic.
