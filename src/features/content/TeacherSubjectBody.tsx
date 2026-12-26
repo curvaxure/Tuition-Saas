@@ -5,6 +5,7 @@
 // The app has no chapters, so the canvas chapter list is not shown.
 import {
   ClipboardCheck,
+  Eye,
   FileText,
   CircleHelp,
   MessageCircleQuestion,
@@ -73,6 +74,8 @@ export function TeacherSubjectBody({ subject }: { subject: ContentSubject }) {
   const [kind, setKind] = useState<Kind>('all');
   const [editing, setEditing] = useState<Editing | null>(null);
   const canPost = subject.canPost;
+  // Another batch, read through the shared library: notes and recordings only.
+  const library = subject.library === true;
   const target = {
     branchId: subject.branchId,
     batchId: subject.batchId,
@@ -127,6 +130,14 @@ export function TeacherSubjectBody({ subject }: { subject: ContentSubject }) {
           </Text>
         </Card>
       ) : null}
+      {library ? (
+        <Card tone="info" padded={false} className="flex-row items-center gap-2.5 px-3.5 py-2.5">
+          <Icon icon={Eye} size={20} tone="accent2" />
+          <Text variant="small" className="flex-1">
+            {t('content.teacher.readOnly')}
+          </Text>
+        </Card>
+      ) : null}
       <ChoiceChips
         label={t('content.show')}
         oneLine
@@ -134,12 +145,18 @@ export function TeacherSubjectBody({ subject }: { subject: ContentSubject }) {
           { value: 'all' as const, label: t('content.teacher.all') },
           { value: 'notes' as const, label: t('content.teacher.notes') },
           { value: 'recordings' as const, label: t('content.teacher.recordings') },
-          { value: 'classNotes' as const, label: t('content.teacher.classNotes') },
-          { value: 'assignments' as const, label: t('content.teacher.assignments') },
-          ...(quizzesOn
-            ? [{ value: 'quizzes' as const, label: t('content.teacher.quizzes') }]
-            : []),
-          ...(doubtsOn ? [{ value: 'doubts' as const, label: t('content.teacher.doubts') }] : []),
+          ...(library
+            ? []
+            : [
+                { value: 'classNotes' as const, label: t('content.teacher.classNotes') },
+                { value: 'assignments' as const, label: t('content.teacher.assignments') },
+                ...(quizzesOn
+                  ? [{ value: 'quizzes' as const, label: t('content.teacher.quizzes') }]
+                  : []),
+                ...(doubtsOn
+                  ? [{ value: 'doubts' as const, label: t('content.teacher.doubts') }]
+                  : []),
+              ]),
         ]}
         value={kind}
         onChange={(next) => {
@@ -197,7 +214,7 @@ export function TeacherSubjectBody({ subject }: { subject: ContentSubject }) {
               ))}
             </Group>
           ) : null}
-          {show('classNotes') ? (
+          {show('classNotes') && !library ? (
             <Group title={t('content.teacher.classNotes')} empty={classNotes.length === 0}>
               <Card padded={false}>
                 {classNotes.map((item, index) => (
@@ -212,7 +229,7 @@ export function TeacherSubjectBody({ subject }: { subject: ContentSubject }) {
               </Card>
             </Group>
           ) : null}
-          {kind === 'all' ? (
+          {kind === 'all' && !library ? (
             <>
               <Eyebrow title={t('content.teacher.tasks')} />
               <Card padded={false}>

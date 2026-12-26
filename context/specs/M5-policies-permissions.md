@@ -161,7 +161,7 @@ Split:
   `centre_policies_get()` merges the row over a defaults object.
 - `check_staff_branch` now accepts a Centre head (teaching only; their
   reach is still every branch through `my_branches()`).
-- Not built here: a screen for teachers to browse other batches' content
-  (the server allows it under the policy); full "see the app as the
+- Teachers browsing other batches' content: built in S05 (2026-12-26).
+- Not built here: full "see the app as the
   owner" belongs to M2's support sign-in; office staff stay limited to
   one branch by the existing trigger.

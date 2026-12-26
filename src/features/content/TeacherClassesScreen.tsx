@@ -8,13 +8,13 @@ import { ChoiceChips, QueryView } from '@/components/editor';
 import { Card, EmptyState, Text } from '@/components/ui';
 import { useToGrade } from '@/features/assignments/queries';
 import { useBranches } from '@/features/shell/queries';
-import { SubjectSquare, TeacherPage, useWide } from '@/features/teacher/parts';
+import { Eyebrow, SubjectSquare, TeacherPage, useWide } from '@/features/teacher/parts';
 import { SUBJECT_GLYPH } from '@/features/teacher/subjectGlyph';
 import { cn } from '@/lib/cn';
 import type { ContentSubject } from '@/services/contentApi';
 import { SUBJECT_INK, subjectColour, subjectKind } from '@/theme/subjects';
 
-import { useContentSubjects } from './queries';
+import { useContentSubjects, useLibrarySubjects } from './queries';
 import { className, TeacherSubjectBody } from './TeacherSubjectBody';
 
 const keyOf = (row: Pick<ContentSubject, 'batchId' | 'subjectId'>) =>
@@ -24,12 +24,15 @@ const keyOf = (row: Pick<ContentSubject, 'batchId' | 'subjectId'>) =>
  * The teacher's Classes (canvas T-Classes, W-T-Classes): one card per batch
  * and subject in two columns, with how many answers wait for a grade, and
  * branch chips when they teach at more than one branch. Wide screens list
- * the classes beside the open class's content.
+ * the classes beside the open class's content. When the centre lets
+ * teachers see the whole library, the other batches of their branches
+ * follow under "Other batches in your branch", read only.
  */
 export function TeacherClassesScreen() {
   const { t } = useTranslation();
   const wide = useWide();
   const subjects = useContentSubjects(null, null);
+  const library = useLibrarySubjects();
   const toGrade = useToGrade(true);
   const branches = useBranches();
   const [branch, setBranch] = useState<string>('all');
@@ -37,6 +40,9 @@ export function TeacherClassesScreen() {
   const all = subjects.data ?? [];
   const branchIds = [...new Set(all.map((row) => row.branchId))];
   const rows = branch === 'all' ? all : all.filter((row) => row.branchId === branch);
+  const libraryAll = library.data ?? [];
+  const libraryRows =
+    branch === 'all' ? libraryAll : libraryAll.filter((row) => row.branchId === branch);
   const waiting = (row: ContentSubject) =>
     (toGrade.data ?? [])
       .filter((g) => g.batchName === row.batchName && g.subjectName === row.subjectName)
@@ -64,9 +70,19 @@ export function TeacherClassesScreen() {
       />
     ) : null;
   const empty = <EmptyState icon={BookOpen} message={t('content.home.teacherNone')} />;
+  const libraryHead =
+    libraryRows.length > 0 ? (
+      <View className="gap-1">
+        <Eyebrow title={t('content.teacher.otherBatches')} />
+        <Text variant="small" tone="muted" className="mx-0.5">
+          {t('content.teacher.otherBatchesNote')}
+        </Text>
+      </View>
+    ) : null;
 
   if (wide) {
-    const selected = rows.find((row) => keyOf(row) === openKey) ?? rows[0] ?? null;
+    const listed = [...rows, ...libraryRows];
+    const selected = listed.find((row) => keyOf(row) === openKey) ?? listed[0] ?? null;
     return (
       <TeacherPage>
         <Text variant="small" tone="muted">
@@ -78,22 +94,43 @@ export function TeacherClassesScreen() {
           error={subjects.isError}
           onRetry={() => void subjects.refetch()}
         >
-          {rows.length === 0 ? (
+          {listed.length === 0 ? (
             empty
           ) : (
             <View className="flex-row items-start gap-4.5">
-              <Card padded={false} className="w-console-list">
-                {rows.map((row, index) => (
-                  <ClassRow
-                    key={keyOf(row)}
-                    row={row}
-                    divider={index > 0}
-                    selected={selected !== null && keyOf(row) === keyOf(selected)}
-                    waiting={waiting(row)}
-                    onPress={() => setOpenKey(keyOf(row))}
-                  />
-                ))}
-              </Card>
+              <View className="w-console-list gap-3">
+                {rows.length > 0 ? (
+                  <Card padded={false}>
+                    {rows.map((row, index) => (
+                      <ClassRow
+                        key={keyOf(row)}
+                        row={row}
+                        divider={index > 0}
+                        selected={selected !== null && keyOf(row) === keyOf(selected)}
+                        waiting={waiting(row)}
+                        onPress={() => setOpenKey(keyOf(row))}
+                      />
+                    ))}
+                  </Card>
+                ) : (
+                  empty
+                )}
+                {libraryHead}
+                {libraryRows.length > 0 ? (
+                  <Card padded={false}>
+                    {libraryRows.map((row, index) => (
+                      <ClassRow
+                        key={keyOf(row)}
+                        row={row}
+                        divider={index > 0}
+                        selected={selected !== null && keyOf(row) === keyOf(selected)}
+                        waiting={0}
+                        onPress={() => setOpenKey(keyOf(row))}
+                      />
+                    ))}
+                  </Card>
+                ) : null}
+              </View>
               <View className="min-w-0 flex-1">
                 {selected ? <TeacherSubjectBody key={keyOf(selected)} subject={selected} /> : null}
               </View>
@@ -126,6 +163,14 @@ export function TeacherClassesScreen() {
             ))}
           </View>
         )}
+        {libraryHead}
+        {libraryRows.length > 0 ? (
+          <View className="flex-row flex-wrap gap-3">
+            {libraryRows.map((row) => (
+              <ClassCard key={keyOf(row)} row={row} waiting={0} onPress={() => open(row)} />
+            ))}
+          </View>
+        ) : null}
       </QueryView>
     </TeacherPage>
   );
@@ -147,7 +192,7 @@ const ClassCard = memo(function ClassCard({
 }) {
   const { t } = useTranslation();
   const Glyph = SUBJECT_GLYPH[subjectKind(row.subjectName)];
-  const detail = t('content.teacher.cardSub', {
+  const detail = t(row.library ? 'content.teacher.libraryCardSub' : 'content.teacher.cardSub', {
     notes: row.notes + row.classNotes,
     recordings: row.recordings,
   });
@@ -231,7 +276,7 @@ const ClassRow = memo(function ClassRow({
         <Text variant="small" tone="muted" numberOfLines={1}>
           {waiting > 0
             ? t('content.teacher.toGrade', { count: waiting })
-            : t('content.teacher.cardSub', {
+            : t(row.library ? 'content.teacher.libraryCardSub' : 'content.teacher.cardSub', {
                 notes: row.notes + row.classNotes,
                 recordings: row.recordings,
               })}

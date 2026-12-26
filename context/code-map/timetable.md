@@ -384,8 +384,8 @@ A student's timetable (their batch) or a teacher's (their own lectures, with the
 
 - **Returns:** `UseQueryResult<timetableApi.Lecture, Error>`
 - **Used in** 5 files, 5 places:
-  - [src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) lines [54](../../src/features/attendance/AttendanceSheetScreen.tsx#L54)
-  - [src/features/attendance/StaffSheetScreen.tsx](../../src/features/attendance/StaffSheetScreen.tsx) lines [44](../../src/features/attendance/StaffSheetScreen.tsx#L44)
+  - [src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) lines [55](../../src/features/attendance/AttendanceSheetScreen.tsx#L55)
+  - [src/features/attendance/StaffSheetScreen.tsx](../../src/features/attendance/StaffSheetScreen.tsx) lines [45](../../src/features/attendance/StaffSheetScreen.tsx#L45)
   - [src/features/timetable/LectureDetailScreen.tsx](../../src/features/timetable/LectureDetailScreen.tsx) lines [36](../../src/features/timetable/LectureDetailScreen.tsx#L36)
   - [src/features/timetable/StudentLectureScreen.tsx](../../src/features/timetable/StudentLectureScreen.tsx) lines [54](../../src/features/timetable/StudentLectureScreen.tsx#L54)
   - [src/features/timetable/TeacherLectureScreen.tsx](../../src/features/timetable/TeacherLectureScreen.tsx) lines [39](../../src/features/timetable/TeacherLectureScreen.tsx#L39)

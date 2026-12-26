@@ -791,8 +791,8 @@ The branch a setup page works on: an Admin's own branch; for the SuperAdmin the 
 - **Parameters:** none
 - **Returns:** `{ branchId: string \| null; branches: Branch[]; isSuperAdmin: boolean; loading: boolean; }`
 - **Used in** 23 files, 23 places:
-  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [76](../../src/features/accounts/AdmitStudentScreen.tsx#L76)
-  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [242](../../src/features/accounts/StudentProfileScreen.tsx#L242)
+  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [77](../../src/features/accounts/AdmitStudentScreen.tsx#L77)
+  - [src/features/accounts/StudentProfileScreen.tsx](../../src/features/accounts/StudentProfileScreen.tsx) lines [236](../../src/features/accounts/StudentProfileScreen.tsx#L236)
   - [src/features/accounts/StudentsScreen.tsx](../../src/features/accounts/StudentsScreen.tsx) lines [49](../../src/features/accounts/StudentsScreen.tsx#L49)
   - [src/features/accounts/TeachersScreen.tsx](../../src/features/accounts/TeachersScreen.tsx) lines [90](../../src/features/accounts/TeachersScreen.tsx#L90)
   - [src/features/announcements/AnnouncementsScreens.tsx](../../src/features/announcements/AnnouncementsScreens.tsx) lines [44](../../src/features/announcements/AnnouncementsScreens.tsx#L44)
@@ -918,7 +918,7 @@ Classes of these branches, or of every visible branch ('all').
 
 - **Returns:** `UseQueryResult<setupApi.Batch[], Error>`
 - **Used in** 10 files, 10 places:
-  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [123](../../src/features/accounts/AdmitStudentScreen.tsx#L123)
+  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [115](../../src/features/accounts/AdmitStudentScreen.tsx#L115)
   - [src/features/announcements/Composer.tsx](../../src/features/announcements/Composer.tsx) lines [121](../../src/features/announcements/Composer.tsx#L121)
   - [src/features/content/StaffContentScreen.tsx](../../src/features/content/StaffContentScreen.tsx) lines [34](../../src/features/content/StaffContentScreen.tsx#L34)
   - [src/features/exams/ExamEditor.tsx](../../src/features/exams/ExamEditor.tsx) lines [60](../../src/features/exams/ExamEditor.tsx#L60)

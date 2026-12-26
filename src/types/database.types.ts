@@ -713,14 +713,14 @@ isOneToOne: false
                   ]
                 },"centres": {
                   Row: {
-                    "billing_address": string | null,"billing_cycle": string | null,"billing_name": string | null,"billing_state": string | null,"branch_limit": number | null,"brand_accent": string | null,"brand_primary": string | null,"cancel_at": string | null,"city": string | null,"closed_at": string | null,"code": string,"created_at": string,"current_period_end": string | null,"delete_after": string | null,"gstin": string | null,"id": string,"kind": string,"name": string,"onboarding_status": string,"onboarding_steps": (string)[],"owner_email": string | null,"owner_name": string | null,"owner_phone": string | null,"past_due_since": string | null,"paused_at": string | null,"paused_reason": string | null,"payment_method": string | null,"pending_cycle": string | null,"pending_plan": string | null,"plan": string,"razorpay_customer_id": string | null,"razorpay_subscription_id": string | null,"retry_requested_at": string | null,"staff_limit": number | null,"status": string,"storage_gb": number | null,"student_limit": number | null,"trial_ends_at": string | null,"updated_at": string
+                    "billing_address": string | null,"billing_cycle": string | null,"billing_name": string | null,"billing_state": string | null,"branch_limit": number | null,"brand_accent": string | null,"brand_primary": string | null,"cancel_at": string | null,"city": string | null,"closed_at": string | null,"code": string,"created_at": string,"current_period_end": string | null,"delete_after": string | null,"gstin": string | null,"id": string,"kind": string,"name": string,"onboarding_status": string,"onboarding_steps": (string)[],"owner_email": string | null,"owner_name": string | null,"owner_phone": string | null,"past_due_since": string | null,"paused_at": string | null,"paused_reason": string | null,"payment_method": string | null,"pending_cycle": string | null,"pending_plan": string | null,"plan": string,"purged_at": string | null,"razorpay_customer_id": string | null,"razorpay_subscription_id": string | null,"retry_requested_at": string | null,"staff_limit": number | null,"status": string,"storage_gb": number | null,"student_limit": number | null,"trial_ends_at": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "billing_address"?: string | null,"billing_cycle"?: string | null,"billing_name"?: string | null,"billing_state"?: string | null,"branch_limit"?: number | null,"brand_accent"?: string | null,"brand_primary"?: string | null,"cancel_at"?: string | null,"city"?: string | null,"closed_at"?: string | null,"code": string,"created_at"?: string,"current_period_end"?: string | null,"delete_after"?: string | null,"gstin"?: string | null,"id"?: string,"kind"?: string,"name": string,"onboarding_status"?: string,"onboarding_steps"?: (string)[],"owner_email"?: string | null,"owner_name"?: string | null,"owner_phone"?: string | null,"past_due_since"?: string | null,"paused_at"?: string | null,"paused_reason"?: string | null,"payment_method"?: string | null,"pending_cycle"?: string | null,"pending_plan"?: string | null,"plan"?: string,"razorpay_customer_id"?: string | null,"razorpay_subscription_id"?: string | null,"retry_requested_at"?: string | null,"staff_limit"?: number | null,"status"?: string,"storage_gb"?: number | null,"student_limit"?: number | null,"trial_ends_at"?: string | null,"updated_at"?: string
+                    "billing_address"?: string | null,"billing_cycle"?: string | null,"billing_name"?: string | null,"billing_state"?: string | null,"branch_limit"?: number | null,"brand_accent"?: string | null,"brand_primary"?: string | null,"cancel_at"?: string | null,"city"?: string | null,"closed_at"?: string | null,"code": string,"created_at"?: string,"current_period_end"?: string | null,"delete_after"?: string | null,"gstin"?: string | null,"id"?: string,"kind"?: string,"name": string,"onboarding_status"?: string,"onboarding_steps"?: (string)[],"owner_email"?: string | null,"owner_name"?: string | null,"owner_phone"?: string | null,"past_due_since"?: string | null,"paused_at"?: string | null,"paused_reason"?: string | null,"payment_method"?: string | null,"pending_cycle"?: string | null,"pending_plan"?: string | null,"plan"?: string,"purged_at"?: string | null,"razorpay_customer_id"?: string | null,"razorpay_subscription_id"?: string | null,"retry_requested_at"?: string | null,"staff_limit"?: number | null,"status"?: string,"storage_gb"?: number | null,"student_limit"?: number | null,"trial_ends_at"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "billing_address"?: string | null,"billing_cycle"?: string | null,"billing_name"?: string | null,"billing_state"?: string | null,"branch_limit"?: number | null,"brand_accent"?: string | null,"brand_primary"?: string | null,"cancel_at"?: string | null,"city"?: string | null,"closed_at"?: string | null,"code"?: string,"created_at"?: string,"current_period_end"?: string | null,"delete_after"?: string | null,"gstin"?: string | null,"id"?: string,"kind"?: string,"name"?: string,"onboarding_status"?: string,"onboarding_steps"?: (string)[],"owner_email"?: string | null,"owner_name"?: string | null,"owner_phone"?: string | null,"past_due_since"?: string | null,"paused_at"?: string | null,"paused_reason"?: string | null,"payment_method"?: string | null,"pending_cycle"?: string | null,"pending_plan"?: string | null,"plan"?: string,"razorpay_customer_id"?: string | null,"razorpay_subscription_id"?: string | null,"retry_requested_at"?: string | null,"staff_limit"?: number | null,"status"?: string,"storage_gb"?: number | null,"student_limit"?: number | null,"trial_ends_at"?: string | null,"updated_at"?: string
+                    "billing_address"?: string | null,"billing_cycle"?: string | null,"billing_name"?: string | null,"billing_state"?: string | null,"branch_limit"?: number | null,"brand_accent"?: string | null,"brand_primary"?: string | null,"cancel_at"?: string | null,"city"?: string | null,"closed_at"?: string | null,"code"?: string,"created_at"?: string,"current_period_end"?: string | null,"delete_after"?: string | null,"gstin"?: string | null,"id"?: string,"kind"?: string,"name"?: string,"onboarding_status"?: string,"onboarding_steps"?: (string)[],"owner_email"?: string | null,"owner_name"?: string | null,"owner_phone"?: string | null,"past_due_since"?: string | null,"paused_at"?: string | null,"paused_reason"?: string | null,"payment_method"?: string | null,"pending_cycle"?: string | null,"pending_plan"?: string | null,"plan"?: string,"purged_at"?: string | null,"razorpay_customer_id"?: string | null,"razorpay_subscription_id"?: string | null,"retry_requested_at"?: string | null,"staff_limit"?: number | null,"status"?: string,"storage_gb"?: number | null,"student_limit"?: number | null,"trial_ends_at"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -4348,6 +4348,9 @@ isOneToOne: false
               "body": string,"channel": string,"data": Json,"email": string,"first_name": string,"id": string,"kind": string,"title": string,"tokens": (string)[],"user_id": string
             }[]
                            },
+"claim_purge_files":
+{ Args: { "p_limit"?: number }; Returns: string[]
+                           },
 "close_centre":
 { Args: { "p_code": string,"p_reason"?: string }; Returns: string
                            },
@@ -4573,6 +4576,9 @@ isOneToOne: false
 "finish_outbox":
 { Args: { "p_error"?: string,"p_id": string,"p_ok": boolean }; Returns: undefined
                            },
+"finish_purge_files":
+{ Args: { "p_keys": (string)[] }; Returns: number
+                           },
 "finish_upload":
 { Args: { "p_file": string,"p_size": number,"p_user": string }; Returns: undefined
                            },
@@ -4623,6 +4629,9 @@ isOneToOne: false
 "is_parent_of":
 { Args: { "p_student": string }; Returns: boolean
                            },
+"is_platform_staff":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "is_staff_of":
 { Args: { "branch": string }; Returns: boolean
                            },
@@ -4633,6 +4642,9 @@ isOneToOne: false
 { Args: { "p_now"?: boolean }; Returns: undefined
                            },
 "kick_dispatch":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"kick_purge_files":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "leave_days":
@@ -4716,6 +4728,11 @@ isOneToOne: false
 "lecture_roster":
 { Args: { "p_lecture": string }; Returns: {
               "student_id": string
+            }[]
+                           },
+"library_subjects":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "batch_id": string,"batch_name": string,"branch_id": string,"last_posted_at": string,"notes": number,"recordings": number,"subject_id": string,"subject_name": string
             }[]
                            },
 "link_enquiry_student":
@@ -5054,6 +5071,12 @@ isOneToOne: false
                            },
 "publish_quiz":
 { Args: { "p_id": string }; Returns: undefined
+                           },
+"purge_centre":
+{ Args: { "p_centre": string }; Returns: Json
+                           },
+"purge_due_centres":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "put_quiz_questions":
 { Args: { "p_questions": Json,"p_quiz": string }; Returns: undefined

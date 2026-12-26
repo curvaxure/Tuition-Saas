@@ -11,6 +11,7 @@ import { TeacherSubjectScreen } from '../TeacherSubjectScreen';
 const mockPush = jest.fn();
 const mockSubjects = jest.fn<Promise<ContentSubject[]>, unknown[]>();
 const mockList = jest.fn<Promise<ContentItem[]>, unknown[]>();
+const mockLibrary = jest.fn<Promise<ContentSubject[]>, unknown[]>().mockResolvedValue([]);
 const mockSaveRecording = jest.fn().mockResolvedValue('r2');
 
 jest.mock('expo-router', () => ({
@@ -28,6 +29,7 @@ jest.mock('@/services/openFile', () => ({ openFile: jest.fn() }));
 jest.mock('@/services/contentApi', () => ({
   listContentSubjects: (...args: unknown[]) => mockSubjects(...args),
   listContent: (...args: unknown[]) => mockList(...args),
+  listLibrarySubjects: (...args: unknown[]) => mockLibrary(...args),
   saveRecording: (input: unknown) => mockSaveRecording(input),
 }));
 jest.mock('@/services/assignmentsApi', () => ({
@@ -103,7 +105,10 @@ const note: ContentItem = {
   canEdit: true,
 };
 
-beforeEach(() => jest.clearAllMocks());
+beforeEach(() => {
+  jest.clearAllMocks();
+  mockLibrary.mockResolvedValue([]);
+});
 
 describe('teacher Classes (canvas T-Classes, T-Subject)', () => {
   it('shows a card per class with answers to grade, and opens it', async () => {
@@ -142,5 +147,34 @@ describe('teacher Classes (canvas T-Classes, T-Subject)', () => {
         link: 'https://youtu.be/abcdefghijk',
       }),
     );
+  });
+
+  it('lists other batches of the branch read only, and opens one without edit tools', async () => {
+    mockSubjects.mockResolvedValue([subject]);
+    const other: ContentSubject = {
+      ...subject,
+      batchId: 'b1',
+      batchName: '9 CBSE Evening',
+      subjectId: 's1',
+      canPost: false,
+      library: true,
+      notes: 2,
+    };
+    mockLibrary.mockResolvedValue([other]);
+    await wrap(<TeacherClassesScreen />);
+    expect(await screen.findByText('Other batches in your branch')).toBeTruthy();
+    expect(screen.getByText('9 CBSE Evening')).toBeTruthy();
+    expect(screen.getByText('2 notes · 0 videos · read only')).toBeTruthy();
+
+    mockSubjects.mockResolvedValue([]);
+    mockList.mockResolvedValue([{ ...note, canEdit: false, authorName: 'Neha Joshi' }]);
+    await wrap(<TeacherSubjectScreen />);
+    expect(
+      await screen.findByText('From another batch. You can read and download, but not change it.'),
+    ).toBeTruthy();
+    expect(await screen.findByText('Chapter 1')).toBeTruthy();
+    expect(screen.queryByText('Add YouTube link')).toBeNull();
+    expect(screen.queryByText('Class notes')).toBeNull();
+    expect(screen.queryByText('Assignments and quizzes')).toBeNull();
   });
 });

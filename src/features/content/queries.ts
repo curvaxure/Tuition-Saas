@@ -9,7 +9,17 @@ export const contentKeys = {
   list: (batchId: string, subjectId: string) =>
     [...contentKeys.all, 'list', batchId, subjectId] as const,
   classNote: (lectureId: string) => [...contentKeys.all, 'classNote', lectureId] as const,
+  library: () => [...contentKeys.all, 'library'] as const,
 };
+
+/** Teacher: other batches' notes and recordings they may read (shared library). */
+export function useLibrarySubjects(enabled = true) {
+  return useQuery({
+    queryKey: contentKeys.library(),
+    queryFn: contentApi.listLibrarySubjects,
+    enabled,
+  });
+}
 
 /**
  * The batches and subjects the caller sees content for. Staff pass the

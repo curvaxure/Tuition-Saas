@@ -98,22 +98,22 @@ Set or change an assignment.
 
 - **Returns:** `JSX.Element`
 - **Used in** 4 files, 5 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [86](../../src/features/assignments/AssignmentScreen.tsx#L86)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [68](../../src/features/assignments/AssignmentScreen.tsx#L68)
   - [src/features/assignments/AssignmentsTab.tsx](../../src/features/assignments/AssignmentsTab.tsx) lines [22](../../src/features/assignments/AssignmentsTab.tsx#L22), [124](../../src/features/assignments/AssignmentsTab.tsx#L124)
   - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [81](../../src/features/assignments/TeacherAssignmentScreen.tsx#L81)
   - [src/features/teacher/TeacherWorkScreen.tsx](../../src/features/teacher/TeacherWorkScreen.tsx) lines [193](../../src/features/teacher/TeacherWorkScreen.tsx#L193)
 
 ### src/features/assignments/AssignmentScreen.tsx
 
-[src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) · 606 lines
+[src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) · 588 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
 | `@hookform/resolvers/zod` | `zodResolver` |
-| `expo-router` | `router`, `useLocalSearchParams` |
-| `lucide-react-native` | `ArrowLeft`, `Camera`, `ChevronRight`, `FileText`, `Pencil`, `Send`, `Undo2`, `X` |
+| `expo-router` | `useLocalSearchParams` |
+| `lucide-react-native` | `Camera`, `ChevronRight`, `FileText`, `Pencil`, `Send`, `Undo2`, `X` |
 | `react` | `useState` |
 | `react-hook-form` | `useForm` |
 | `react-i18next` | `useTranslation` |
@@ -124,17 +124,18 @@ Set or change an assignment.
 | [src/components/files/FileViewer.tsx](../../src/components/files/FileViewer.tsx) | `FileViewer` |
 | [src/components/formFields.tsx](../../src/components/formFields.tsx) | `FormTextField`, `useSaveError` |
 | [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Button`, `Card`, `Heading`, `ListItem`, `StatusLabel`, `Text`, `useToast` |
-| [src/features/content/ContentHomeScreen.tsx](../../src/features/content/ContentHomeScreen.tsx) | `CONTENT_FOLDER`, `ContentSection` |
+| [src/features/content/ContentHomeScreen.tsx](../../src/features/content/ContentHomeScreen.tsx) | `ContentSection` |
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `formatDate`, `formatIstTime`, `istDate` |
 | [src/lib/files.ts](../../src/lib/files.ts) | `formatBytes`, `isImageType` |
 | [src/services/assignmentsApi.ts](../../src/services/assignmentsApi.ts) (types) | `AnswerFile`, `AssignmentDetail`, `QueueRow` |
+| [src/features/shell/shellHeader.ts](../../src/features/shell/shellHeader.ts) | `useShellHeader` |
 | [src/features/assignments/AssignmentsTab.tsx](../../src/features/assignments/AssignmentsTab.tsx) | `AssignmentEditor`, `closeNote`, `dueWhen`, `isClosed` |
 | [src/features/assignments/queries.ts](../../src/features/assignments/queries.ts) | `useAssignment`, `useGrade`, `useGradingQueue`, `useAnswerDraft`, `useMySubmission`, `useSubmitAnswer`, `useRemoveAnswerFile`, `useSettleAtDue`, `useUndoTurnIn` |
 | [src/features/assignments/schema.ts](../../src/features/assignments/schema.ts) | `answerSchema`, `formatMarks`, `gradeSchema`, `AnswerForm`, `GradeForm` |
 
 **Exports**
 
-#### `AssignmentScreen` — component · [line 51](../../src/features/assignments/AssignmentScreen.tsx#L51)
+#### `AssignmentScreen` — component · [line 43](../../src/features/assignments/AssignmentScreen.tsx#L43)
 
 One assignment. Staff see the class's answers and grade them; a student uploads their answer and later sees marks and reply.
 
@@ -189,7 +190,7 @@ One assignment. Staff see the class's answers and grade them; a student uploads 
 
 - **Returns:** `string`
 - **Used in** 8 files, 18 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [128](../../src/features/assignments/AssignmentScreen.tsx#L128)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [110](../../src/features/assignments/AssignmentScreen.tsx#L110)
   - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [68](../../src/features/assignments/TeacherAssignmentScreen.tsx#L68), [382](../../src/features/assignments/TeacherAssignmentScreen.tsx#L382)
   - [src/features/home/StudentHomeScreen.tsx](../../src/features/home/StudentHomeScreen.tsx) lines [186](../../src/features/home/StudentHomeScreen.tsx#L186)
   - [src/features/quizzes/QuizScreen.tsx](../../src/features/quizzes/QuizScreen.tsx) lines [179](../../src/features/quizzes/QuizScreen.tsx#L179), [460](../../src/features/quizzes/QuizScreen.tsx#L460), [553](../../src/features/quizzes/QuizScreen.tsx#L553), [642](../../src/features/quizzes/QuizScreen.tsx#L642), [647](../../src/features/quizzes/QuizScreen.tsx#L647)
@@ -209,7 +210,7 @@ True once no more turn-ins are taken.
 
 - **Returns:** `boolean`
 - **Used in** 2 files, 2 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [365](../../src/features/assignments/AssignmentScreen.tsx#L365)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [347](../../src/features/assignments/AssignmentScreen.tsx#L347)
   - [src/features/assignments/StudentAnswer.tsx](../../src/features/assignments/StudentAnswer.tsx) lines [62](../../src/features/assignments/StudentAnswer.tsx#L62)
 
 #### `closeNote` — function · [line 41](../../src/features/assignments/AssignmentsTab.tsx#L41)
@@ -223,7 +224,7 @@ True once no more turn-ins are taken.
 
 - **Returns:** `string \| null`
 - **Used in** 3 files, 3 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [131](../../src/features/assignments/AssignmentScreen.tsx#L131)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [113](../../src/features/assignments/AssignmentScreen.tsx#L113)
   - [src/features/assignments/StudentAssignmentScreen.tsx](../../src/features/assignments/StudentAssignmentScreen.tsx) lines [50](../../src/features/assignments/StudentAssignmentScreen.tsx#L50)
   - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [374](../../src/features/assignments/TeacherAssignmentScreen.tsx#L374)
 
@@ -251,8 +252,8 @@ The Assignments tab of a subject page: list, and for posters add and change.
 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
-  - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [224](../../src/features/content/SubjectContentScreen.tsx#L224)
-  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [152](../../src/features/content/TeacherSubjectBody.tsx#L152)
+  - [src/features/content/SubjectContentScreen.tsx](../../src/features/content/SubjectContentScreen.tsx) lines [217](../../src/features/content/SubjectContentScreen.tsx#L217)
+  - [src/features/content/TeacherSubjectBody.tsx](../../src/features/content/TeacherSubjectBody.tsx) lines [169](../../src/features/content/TeacherSubjectBody.tsx#L169)
 
 ### src/features/assignments/queries.ts
 
@@ -295,7 +296,7 @@ The Assignments tab of a subject page: list, and for posters add and change.
 
 - **Returns:** `UseQueryResult<api.AssignmentDetail, Error>`
 - **Used in** 3 files, 3 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [54](../../src/features/assignments/AssignmentScreen.tsx#L54)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [46](../../src/features/assignments/AssignmentScreen.tsx#L46)
   - [src/features/assignments/StudentAssignmentScreen.tsx](../../src/features/assignments/StudentAssignmentScreen.tsx) lines [27](../../src/features/assignments/StudentAssignmentScreen.tsx#L27)
   - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [52](../../src/features/assignments/TeacherAssignmentScreen.tsx#L52)
 
@@ -308,7 +309,7 @@ The Assignments tab of a subject page: list, and for posters add and change.
 
 - **Returns:** `UseQueryResult<api.QueueRow[], Error>`
 - **Used in** 2 files, 2 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [193](../../src/features/assignments/AssignmentScreen.tsx#L193)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [175](../../src/features/assignments/AssignmentScreen.tsx#L175)
   - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [124](../../src/features/assignments/TeacherAssignmentScreen.tsx#L124)
 
 #### `useMySubmission` — hook · [line 42](../../src/features/assignments/queries.ts#L42)
@@ -320,7 +321,7 @@ The Assignments tab of a subject page: list, and for posters add and change.
 
 - **Returns:** `UseQueryResult<api.MySubmission \| null, Error>`
 - **Used in** 2 files, 2 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [358](../../src/features/assignments/AssignmentScreen.tsx#L358)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [340](../../src/features/assignments/AssignmentScreen.tsx#L340)
   - [src/features/assignments/StudentAnswer.tsx](../../src/features/assignments/StudentAnswer.tsx) lines [57](../../src/features/assignments/StudentAnswer.tsx#L57)
 
 #### `useAnswerDraft` — hook · [line 51](../../src/features/assignments/queries.ts#L51)
@@ -334,7 +335,7 @@ The student's draft after Undo turn in (null when there is none).
 
 - **Returns:** `UseQueryResult<api.AnswerDraft \| null, Error>`
 - **Used in** 2 files, 2 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [361](../../src/features/assignments/AssignmentScreen.tsx#L361)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [343](../../src/features/assignments/AssignmentScreen.tsx#L343)
   - [src/features/assignments/StudentAnswer.tsx](../../src/features/assignments/StudentAnswer.tsx) lines [59](../../src/features/assignments/StudentAnswer.tsx#L59)
 
 #### `useDueWork` — hook · [line 59](../../src/features/assignments/queries.ts#L59)
@@ -358,7 +359,7 @@ The student's draft after Undo turn in (null when there is none).
 - **Used in** 3 files, 3 places:
   - [src/features/assignments/ToGradeCard.tsx](../../src/features/assignments/ToGradeCard.tsx) lines [23](../../src/features/assignments/ToGradeCard.tsx#L23)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [73](../../src/features/attendance/TeacherTodayScreen.tsx#L73)
-  - [src/features/content/TeacherClassesScreen.tsx](../../src/features/content/TeacherClassesScreen.tsx) lines [33](../../src/features/content/TeacherClassesScreen.tsx#L33)
+  - [src/features/content/TeacherClassesScreen.tsx](../../src/features/content/TeacherClassesScreen.tsx) lines [36](../../src/features/content/TeacherClassesScreen.tsx#L36)
 
 #### `useSaveAssignment` — hook · [line 80](../../src/features/assignments/queries.ts#L80)
 
@@ -380,7 +381,7 @@ The student's draft after Undo turn in (null when there is none).
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, { submissionId: string; marks: number; reply: string; }, unknown>`
 - **Used in** 2 files, 2 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [269](../../src/features/assignments/AssignmentScreen.tsx#L269)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [251](../../src/features/assignments/AssignmentScreen.tsx#L251)
   - [src/features/assignments/TeacherGradePanel.tsx](../../src/features/assignments/TeacherGradePanel.tsx) lines [47](../../src/features/assignments/TeacherGradePanel.tsx#L47)
 
 #### `useSubmitAnswer` — hook · [line 83](../../src/features/assignments/queries.ts#L83)
@@ -388,7 +389,7 @@ The student's draft after Undo turn in (null when there is none).
 - **Parameters:** none
 - **Returns:** `UseMutationResult<string, Error, { assignmentId: string; fileIds: string[]; note: string; }, unknown>`
 - **Used in** 2 files, 2 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [479](../../src/features/assignments/AssignmentScreen.tsx#L479)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [461](../../src/features/assignments/AssignmentScreen.tsx#L461)
   - [src/features/assignments/StudentAnswer.tsx](../../src/features/assignments/StudentAnswer.tsx) lines [146](../../src/features/assignments/StudentAnswer.tsx#L146)
 
 #### `useUndoTurnIn` — hook · [line 84](../../src/features/assignments/queries.ts#L84)
@@ -396,7 +397,7 @@ The student's draft after Undo turn in (null when there is none).
 - **Parameters:** none
 - **Returns:** `UseMutationResult<api.AnswerDraft \| null, Error, string, unknown>`
 - **Used in** 2 files, 2 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [362](../../src/features/assignments/AssignmentScreen.tsx#L362)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [344](../../src/features/assignments/AssignmentScreen.tsx#L344)
   - [src/features/assignments/StudentAnswer.tsx](../../src/features/assignments/StudentAnswer.tsx) lines [60](../../src/features/assignments/StudentAnswer.tsx#L60)
 
 #### `useSettleAtDue` — hook · [line 94](../../src/features/assignments/queries.ts#L94)
@@ -410,7 +411,7 @@ Drafts left after Undo turn in become turned in at the due time: when the screen
 
 - **Returns:** `void`
 - **Used in** 3 files, 4 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [194](../../src/features/assignments/AssignmentScreen.tsx#L194), [367](../../src/features/assignments/AssignmentScreen.tsx#L367)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [176](../../src/features/assignments/AssignmentScreen.tsx#L176), [349](../../src/features/assignments/AssignmentScreen.tsx#L349)
   - [src/features/assignments/StudentAnswer.tsx](../../src/features/assignments/StudentAnswer.tsx) lines [63](../../src/features/assignments/StudentAnswer.tsx#L63)
   - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [125](../../src/features/assignments/TeacherAssignmentScreen.tsx#L125)
 
@@ -421,7 +422,7 @@ Removes an answer file before turning in (deleted at once); the draft is read ag
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, { assignmentId: string; fileId: string; }, unknown>`
 - **Used in** 2 files, 2 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [480](../../src/features/assignments/AssignmentScreen.tsx#L480)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [462](../../src/features/assignments/AssignmentScreen.tsx#L462)
   - [src/features/assignments/StudentAnswer.tsx](../../src/features/assignments/StudentAnswer.tsx) lines [147](../../src/features/assignments/StudentAnswer.tsx#L147)
 
 ### src/features/assignments/schema.ts
@@ -495,7 +496,7 @@ Marks: a number with at most one decimal, in halves (checked against the maximum
 
 - **Returns:** `z.ZodObject<{ marks: z.ZodString; reply: z.ZodString; }, z.core.$strip>`
 - **Used in** 2 files, 2 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [271](../../src/features/assignments/AssignmentScreen.tsx#L271)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [253](../../src/features/assignments/AssignmentScreen.tsx#L253)
   - [src/features/assignments/TeacherGradePanel.tsx](../../src/features/assignments/TeacherGradePanel.tsx) lines [49](../../src/features/assignments/TeacherGradePanel.tsx#L49)
 
 #### `GradeForm` — type · [line 54](../../src/features/assignments/schema.ts#L54)
@@ -506,14 +507,14 @@ Marks: a number with at most one decimal, in halves (checked against the maximum
 | `reply` | `string` | yes |  |
 
 - **Used in** 2 files, 2 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [272](../../src/features/assignments/AssignmentScreen.tsx#L272)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [254](../../src/features/assignments/AssignmentScreen.tsx#L254)
   - [src/features/assignments/TeacherGradePanel.tsx](../../src/features/assignments/TeacherGradePanel.tsx) lines [50](../../src/features/assignments/TeacherGradePanel.tsx#L50)
 
 #### `answerSchema` — constant · [line 56](../../src/features/assignments/schema.ts#L56)
 
 - **Type:** `z.ZodObject<{ note: z.ZodString; }, z.core.$strip>`
 - **Used in** 2 files, 4 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [486](../../src/features/assignments/AssignmentScreen.tsx#L486), [487](../../src/features/assignments/AssignmentScreen.tsx#L487)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [468](../../src/features/assignments/AssignmentScreen.tsx#L468), [469](../../src/features/assignments/AssignmentScreen.tsx#L469)
   - [src/features/assignments/StudentAnswer.tsx](../../src/features/assignments/StudentAnswer.tsx) lines [153](../../src/features/assignments/StudentAnswer.tsx#L153), [154](../../src/features/assignments/StudentAnswer.tsx#L154)
 
 #### `AnswerForm` — type · [line 60](../../src/features/assignments/schema.ts#L60)
@@ -523,7 +524,7 @@ Marks: a number with at most one decimal, in halves (checked against the maximum
 | `note` | `string` | yes |  |
 
 - **Used in** 2 files, 2 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [486](../../src/features/assignments/AssignmentScreen.tsx#L486)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [468](../../src/features/assignments/AssignmentScreen.tsx#L468)
   - [src/features/assignments/StudentAnswer.tsx](../../src/features/assignments/StudentAnswer.tsx) lines [153](../../src/features/assignments/StudentAnswer.tsx#L153)
 
 #### `formatMarks` — function · [line 63](../../src/features/assignments/schema.ts#L63)
@@ -536,7 +537,7 @@ Marks: a number with at most one decimal, in halves (checked against the maximum
 
 - **Returns:** `string`
 - **Used in** 16 files, 38 places:
-  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [181](../../src/features/assignments/AssignmentScreen.tsx#L181), [275](../../src/features/assignments/AssignmentScreen.tsx#L275), [343](../../src/features/assignments/AssignmentScreen.tsx#L343), [382](../../src/features/assignments/AssignmentScreen.tsx#L382)
+  - [src/features/assignments/AssignmentScreen.tsx](../../src/features/assignments/AssignmentScreen.tsx) lines [163](../../src/features/assignments/AssignmentScreen.tsx#L163), [257](../../src/features/assignments/AssignmentScreen.tsx#L257), [325](../../src/features/assignments/AssignmentScreen.tsx#L325), [364](../../src/features/assignments/AssignmentScreen.tsx#L364)
   - [src/features/assignments/AssignmentsTab.tsx](../../src/features/assignments/AssignmentsTab.tsx) lines [62](../../src/features/assignments/AssignmentsTab.tsx#L62)
   - [src/features/assignments/TeacherAssignmentScreen.tsx](../../src/features/assignments/TeacherAssignmentScreen.tsx) lines [317](../../src/features/assignments/TeacherAssignmentScreen.tsx#L317)
   - [src/features/assignments/TeacherGradePanel.tsx](../../src/features/assignments/TeacherGradePanel.tsx) lines [53](../../src/features/assignments/TeacherGradePanel.tsx#L53), [60](../../src/features/assignments/TeacherGradePanel.tsx#L60), [149](../../src/features/assignments/TeacherGradePanel.tsx#L149), [150](../../src/features/assignments/TeacherGradePanel.tsx#L150), [159](../../src/features/assignments/TeacherGradePanel.tsx#L159)

@@ -19,7 +19,7 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Feature: auth](auth.md) | 21 | 47 |
 | [Feature: billing](billing.md) | 19 | 61 |
 | [Feature: chat](chat.md) | 27 | 94 |
-| [Feature: content](content.md) | 18 | 48 |
+| [Feature: content](content.md) | 18 | 49 |
 | [Feature: dashboard](dashboard.md) | 6 | 17 |
 | [Feature: dataRequests](dataRequests.md) | 3 | 9 |
 | [Feature: deleted](deleted.md) | 2 | 5 |
@@ -44,7 +44,7 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Feature: reports](reports.md) | 4 | 20 |
 | [Feature: settings](settings.md) | 1 | 1 |
 | [Feature: setup](setup.md) | 21 | 77 |
-| [Feature: shell](shell.md) | 16 | 38 |
+| [Feature: shell](shell.md) | 16 | 40 |
 | [Feature: signup](signup.md) | 2 | 8 |
 | [Feature: site](site.md) | 16 | 47 |
 | [Feature: student](student.md) | 4 | 31 |
@@ -55,8 +55,8 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Feature: timetable](timetable.md) | 18 | 50 |
 | [Feature: transfers](transfers.md) | 2 | 5 |
 | [Shared components](components.md) | 45 | 183 |
-| [Edge Functions (supabase/functions)](edge-functions.md) | 40 | 151 |
+| [Edge Functions (supabase/functions)](edge-functions.md) | 42 | 153 |
 | [Library, stores, theme and types](lib.md) | 28 | 114 |
 | [Routes (app/ folder, Expo Router)](routes.md) | 160 | 184 |
-| [Services (data access: Supabase, Edge Functions, R2)](services.md) | 53 | 705 |
-| [Database functions](database.md) | 83 migrations | 467 |
+| [Services (data access: Supabase, Edge Functions, R2)](services.md) | 53 | 706 |
+| [Database functions](database.md) | 84 migrations | 474 |

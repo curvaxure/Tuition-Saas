@@ -23,19 +23,19 @@
 
 ### src/features/studentImport/ImportStudentsScreen.tsx
 
-[src/features/studentImport/ImportStudentsScreen.tsx](../../src/features/studentImport/ImportStudentsScreen.tsx) · 38 lines
+[src/features/studentImport/ImportStudentsScreen.tsx](../../src/features/studentImport/ImportStudentsScreen.tsx) · 33 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
-| `expo-router` | `router` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `View` |
-| [src/components/editor.tsx](../../src/components/editor.tsx) | `PageBody`, `SectionHeader` |
-| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Banner`, `Button`, `Text` |
+| [src/components/editor.tsx](../../src/components/editor.tsx) | `PageBody` |
+| [src/components/ui/index.ts](../../src/components/ui/index.ts) | `Banner`, `Text` |
 | [src/features/accounts/rights.ts](../../src/features/accounts/rights.ts) | `useAccountRights` |
 | [src/features/setup/parts.tsx](../../src/features/setup/parts.tsx) | `useWorkingBranch` |
+| [src/features/shell/shellHeader.ts](../../src/features/shell/shellHeader.ts) | `useShellHeader` |
 | [src/features/studentImport/StudentImport.tsx](../../src/features/studentImport/StudentImport.tsx) | `StudentImport` |
 
 **Exports**

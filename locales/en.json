@@ -1819,7 +1819,11 @@
       "toGrade_one": "{{count}} to grade",
       "toGrade_other": "{{count}} to grade",
       "library": "Content library",
-      "notFound": "This class is not yours or was removed."
+      "notFound": "This class is not yours or was removed.",
+      "otherBatches": "Other batches in your branch",
+      "otherBatchesNote": "Notes and recordings from batches you don't teach. You can read and download them.",
+      "readOnly": "From another batch. You can read and download, but not change it.",
+      "libraryCardSub": "{{notes}} notes · {{recordings}} videos · read only"
     },
     "office": {
       "library": "Content library · office",

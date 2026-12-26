@@ -69,7 +69,7 @@
 | From | Names |
 |---|---|
 | `expo-router` | `router`, `useLocalSearchParams` |
-| `lucide-react-native` | `ArrowLeft`, `CheckCheck` |
+| `lucide-react-native` | `CheckCheck` |
 | `react` | `useState` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `ScrollView`, `View` |
@@ -83,12 +83,13 @@
 | [src/services/attendanceApi.ts](../../src/services/attendanceApi.ts) (types) | `MarkStatus`, `SheetRow` |
 | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) (types) | `Lecture` |
 | [src/features/policies/useTeacherPolicies.ts](../../src/features/policies/useTeacherPolicies.ts) | `useAttendanceWindow` |
+| [src/features/shell/shellHeader.ts](../../src/features/shell/shellHeader.ts) | `useShellHeader` |
 | [src/features/attendance/queries.ts](../../src/features/attendance/queries.ts) | `useSaveSheet`, `useSheet` |
 | [src/features/attendance/status.ts](../../src/features/attendance/status.ts) | `markStyle` |
 
 **Exports**
 
-#### `AttendanceSheetScreen` — component · [line 44](../../src/features/attendance/AttendanceSheetScreen.tsx#L44)
+#### `AttendanceSheetScreen` — component · [line 45](../../src/features/attendance/AttendanceSheetScreen.tsx#L45)
 
 The attendance sheet of one lecture: everyone starts present (or as saved); tapping a row goes present → absent → late → present. Saving sends the whole sheet. Students with approved leave (Unit 17) are locked as "On leave"; the database stores them so whatever is sent.
 
@@ -346,8 +347,8 @@ Sends the queued sheets, oldest first. Stops at the first network error (still o
 
 - **Returns:** `UseQueryResult<attendanceApi.SheetRow[], Error>`
 - **Used in** 2 files, 2 places:
-  - [src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) lines [55](../../src/features/attendance/AttendanceSheetScreen.tsx#L55)
-  - [src/features/attendance/StaffSheetScreen.tsx](../../src/features/attendance/StaffSheetScreen.tsx) lines [45](../../src/features/attendance/StaffSheetScreen.tsx#L45)
+  - [src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) lines [56](../../src/features/attendance/AttendanceSheetScreen.tsx#L56)
+  - [src/features/attendance/StaffSheetScreen.tsx](../../src/features/attendance/StaffSheetScreen.tsx) lines [46](../../src/features/attendance/StaffSheetScreen.tsx#L46)
 
 #### `SaveResult` — type · [line 25](../../src/features/attendance/queries.ts#L25)
 
@@ -377,7 +378,7 @@ Saves a sheet. With offline attendance on, a sheet that cannot reach the server 
 - **Returns:** `UseMutationResult<SaveResult, Error, SheetToSave, unknown>`
 - **Used in** 2 files, 2 places:
   - [src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) lines [106](../../src/features/attendance/AttendanceSheetScreen.tsx#L106)
-  - [src/features/attendance/StaffSheetScreen.tsx](../../src/features/attendance/StaffSheetScreen.tsx) lines [88](../../src/features/attendance/StaffSheetScreen.tsx#L88)
+  - [src/features/attendance/StaffSheetScreen.tsx](../../src/features/attendance/StaffSheetScreen.tsx) lines [84](../../src/features/attendance/StaffSheetScreen.tsx#L84)
 
 #### `useOfflineQueue` — hook · [line 59](../../src/features/attendance/queries.ts#L59)
 
@@ -472,14 +473,14 @@ Office staff attendance (canvas A-Attendance, W-A-Attendance): one day's lecture
 
 ### src/features/attendance/StaffSheetScreen.tsx
 
-[src/features/attendance/StaffSheetScreen.tsx](../../src/features/attendance/StaffSheetScreen.tsx) · 325 lines
+[src/features/attendance/StaffSheetScreen.tsx](../../src/features/attendance/StaffSheetScreen.tsx) · 321 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
 | `expo-router` | `router`, `useLocalSearchParams` |
-| `lucide-react-native` | `Check`, `ChevronLeft` |
+| `lucide-react-native` | `Check` |
 | `react` | `useState` |
 | `react-i18next` | `useTranslation` |
 | `react-native` | `Pressable`, `View` |
@@ -493,12 +494,13 @@ Office staff attendance (canvas A-Attendance, W-A-Attendance): one day's lecture
 | [src/lib/dates.ts](../../src/lib/dates.ts) | `formatDayShort`, `formatIstTime`, `istDate` |
 | [src/services/attendanceApi.ts](../../src/services/attendanceApi.ts) (types) | `MarkStatus`, `SheetRow` |
 | [src/services/timetableApi.ts](../../src/services/timetableApi.ts) (types) | `Lecture` |
+| [src/features/shell/shellHeader.ts](../../src/features/shell/shellHeader.ts) | `useShellHeader` |
 | [src/features/attendance/queries.ts](../../src/features/attendance/queries.ts) | `useSaveSheet`, `useSheet` |
 | [src/features/attendance/status.ts](../../src/features/attendance/status.ts) | `markStyle` |
 
 **Exports**
 
-#### `StaffSheetScreen` — component · [line 41](../../src/features/attendance/StaffSheetScreen.tsx#L41)
+#### `StaffSheetScreen` — component · [line 42](../../src/features/attendance/StaffSheetScreen.tsx#L42)
 
 Office staff: one lecture's attendance (canvas A-ClassAttendance while it can be marked, A-LectureAttendance when read only): the counts, then each student with P / A / Late (or "On leave", locked), All present and Save. Read only (no Academics switch, cancelled, a holiday or not started): tinted counts and each student's mark.
 
@@ -535,7 +537,7 @@ The StatusLabel style of an attendance mark.
 - **Used in** 3 files, 4 places:
   - [src/features/attendance/AttendanceSheetScreen.tsx](../../src/features/attendance/AttendanceSheetScreen.tsx) lines [221](../../src/features/attendance/AttendanceSheetScreen.tsx#L221)
   - [src/features/attendance/MyAttendanceScreen.tsx](../../src/features/attendance/MyAttendanceScreen.tsx) lines [180](../../src/features/attendance/MyAttendanceScreen.tsx#L180)
-  - [src/features/attendance/StaffSheetScreen.tsx](../../src/features/attendance/StaffSheetScreen.tsx) lines [219](../../src/features/attendance/StaffSheetScreen.tsx#L219), [224](../../src/features/attendance/StaffSheetScreen.tsx#L224)
+  - [src/features/attendance/StaffSheetScreen.tsx](../../src/features/attendance/StaffSheetScreen.tsx) lines [215](../../src/features/attendance/StaffSheetScreen.tsx#L215), [220](../../src/features/attendance/StaffSheetScreen.tsx#L220)
 
 ### src/features/attendance/TeacherTodayScreen.tsx
 

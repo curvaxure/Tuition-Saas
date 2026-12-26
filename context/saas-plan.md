@@ -190,6 +190,9 @@ a local reset). Hosted history so far (2026-12-24):
   the console. Checked on the hosted project in a rolled-back
   transaction: an active owner passes and `platform_me` answers; a login
   with no profile is still stopped. The hosted project has no logins yet.
+- `purge_and_library` (2026-12-26): closed-centre purge and teacher
+  library (spec S05); the purge-files Edge Function is deployed with the
+  other functions.
 - Supabase security advisor after that: no errors. Left, by design:
   - 294 `authenticated_security_definer_function_executable`: these are the
     app's API (the screens and Edge Functions call them by name). Test

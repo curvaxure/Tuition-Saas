@@ -195,7 +195,7 @@ Enquiries switch (or SuperAdmin), with the client's enquiries feature on.
 - **Parameters:** none
 - **Returns:** `boolean`
 - **Used in** 3 files, 3 places:
-  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [144](../../src/features/accounts/AdmitStudentScreen.tsx#L144)
+  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [136](../../src/features/accounts/AdmitStudentScreen.tsx#L136)
   - [src/features/dashboard/NeedsAction.tsx](../../src/features/dashboard/NeedsAction.tsx) lines [22](../../src/features/dashboard/NeedsAction.tsx#L22)
   - [src/features/enquiries/EnquiriesScreen.tsx](../../src/features/enquiries/EnquiriesScreen.tsx) lines [61](../../src/features/enquiries/EnquiriesScreen.tsx#L61)
 
@@ -218,7 +218,7 @@ Enquiries switch (or SuperAdmin), with the client's enquiries feature on.
 
 - **Returns:** `UseQueryResult<api.Enquiry \| null, Error>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [145](../../src/features/accounts/AdmitStudentScreen.tsx#L145)
+  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [137](../../src/features/accounts/AdmitStudentScreen.tsx#L137)
 
 #### `useFollowUpsDue` — hook · [line 39](../../src/features/enquiries/queries.ts#L39)
 
@@ -251,7 +251,7 @@ Enquiries switch (or SuperAdmin), with the client's enquiries feature on.
 - **Parameters:** none
 - **Returns:** `UseMutationResult<void, Error, { id: string; studentId: string; }, unknown>`
 - **Used in** 1 file, 1 place:
-  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [146](../../src/features/accounts/AdmitStudentScreen.tsx#L146)
+  - [src/features/accounts/AdmitStudentScreen.tsx](../../src/features/accounts/AdmitStudentScreen.tsx) lines [138](../../src/features/accounts/AdmitStudentScreen.tsx#L138)
 
 ### src/features/enquiries/schema.ts
 
