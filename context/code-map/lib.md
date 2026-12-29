@@ -489,7 +489,7 @@ The IST calendar date of a moment: "2026-12-14".
   - [src/features/timetable/TeacherWeekGrid.tsx](../../src/features/timetable/TeacherWeekGrid.tsx) lines [30](../../src/features/timetable/TeacherWeekGrid.tsx#L30), [115](../../src/features/timetable/TeacherWeekGrid.tsx#L115)
   - [src/features/timetable/TimetableWeek.tsx](../../src/features/timetable/TimetableWeek.tsx) lines [31](../../src/features/timetable/TimetableWeek.tsx#L31)
   - [src/features/timetable/WeekGrid.tsx](../../src/features/timetable/WeekGrid.tsx) lines [70](../../src/features/timetable/WeekGrid.tsx#L70)
-  - [src/services/timetableApi.ts](../../src/services/timetableApi.ts) lines [156](../../src/services/timetableApi.ts#L156)
+  - [src/services/timetableApi.ts](../../src/services/timetableApi.ts) lines [165](../../src/services/timetableApi.ts#L165)
 
 #### `istClock` — function · [line 120](../../src/lib/dates.ts#L120)
 
@@ -850,7 +850,7 @@ First days of the last `count` months up to this one (IST), newest first.
 #### `AppError` — class · [line 285](../../src/lib/errors.ts#L285)
 
 - **Type:** `typeof AppError`
-- **Used in** 16 files, 54 places:
+- **Used in** 17 files, 56 places:
   - [src/components/files/FileUploader.tsx](../../src/components/files/FileUploader.tsx) lines [28](../../src/components/files/FileUploader.tsx#L28)
   - [src/features/attendance/TeacherTodayScreen.tsx](../../src/features/attendance/TeacherTodayScreen.tsx) lines [136](../../src/features/attendance/TeacherTodayScreen.tsx#L136)
   - [src/features/auth/SessionProvider.tsx](../../src/features/auth/SessionProvider.tsx) lines [18](../../src/features/auth/SessionProvider.tsx#L18), [119](../../src/features/auth/SessionProvider.tsx#L119), [135](../../src/features/auth/SessionProvider.tsx#L135), [150](../../src/features/auth/SessionProvider.tsx#L150)
@@ -865,8 +865,9 @@ First days of the last `count` months up to this one (IST), newest first.
   - [src/services/functions.ts](../../src/services/functions.ts) lines [21](../../src/services/functions.ts#L21), [30](../../src/services/functions.ts#L30), [32](../../src/services/functions.ts#L32), [39](../../src/services/functions.ts#L39)
   - [src/services/onboardingApi.ts](../../src/services/onboardingApi.ts) lines [69](../../src/services/onboardingApi.ts#L69)
   - [src/services/policiesApi.ts](../../src/services/policiesApi.ts) lines [234](../../src/services/policiesApi.ts#L234), [362](../../src/services/policiesApi.ts#L362)
+  - [src/services/setupApi.ts](../../src/services/setupApi.ts) lines [509](../../src/services/setupApi.ts#L509)
   - [src/services/studentImportApi.ts](../../src/services/studentImportApi.ts) lines [68](../../src/services/studentImportApi.ts#L68), [70](../../src/services/studentImportApi.ts#L70)
-  - [src/services/timetableApi.ts](../../src/services/timetableApi.ts) lines [158](../../src/services/timetableApi.ts#L158)
+  - [src/services/timetableApi.ts](../../src/services/timetableApi.ts) lines [89](../../src/services/timetableApi.ts#L89), [167](../../src/services/timetableApi.ts#L167)
 
 #### `codeForHint` — function · [line 508](../../src/lib/errors.ts#L508)
 

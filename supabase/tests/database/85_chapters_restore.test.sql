@@ -147,7 +147,7 @@ select is((select array_agg(title) from public.deleted_items('20000000-0000-4000
 select lives_ok($$select public.restore_item('enquiry', '48000000-0000-4000-8000-00000000000a')$$,
   'the Centre head restores an enquiry');
 select throws_ok($$select public.restore_item('enquiry', '48000000-0000-4000-8000-0000000000aa')$$,
-  'P0002', null, 'an enquiry deleted over 30 days ago cannot be restored');
+  '42501', null, 'an enquiry deleted over 30 days ago cannot be restored');
 
 select * from finish();
 rollback;

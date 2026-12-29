@@ -541,7 +541,7 @@ can_view_file: from 20261211001000_org_logo.sql; false, never null.
 - **Arguments:** `p_id uuid, p_reason text`
 - **Returns:** `void`
 - **Defined:** [supabase/migrations/20261211000400_lecture_changes.sql:277](../../supabase/migrations/20261211000400_lecture_changes.sql#L277)
-- **Called from:** [src/services/timetableApi.ts:348](../../src/services/timetableApi.ts#L348)
+- **Called from:** [src/services/timetableApi.ts:357](../../src/services/timetableApi.ts#L357)
 
 ## `cancel_payout`
 
@@ -1510,7 +1510,7 @@ Stops a weekly lecture after p_last_day (empty: now). Lectures still to come aft
 - **Arguments:** `p_id uuid, p_last_day date default null`
 - **Returns:** `void`
 - **Defined:** [supabase/migrations/20261211000300_timetable.sql:841](../../supabase/migrations/20261211000300_timetable.sql#L841)
-- **Called from:** [src/services/timetableApi.ts:292](../../src/services/timetableApi.ts#L292)
+- **Called from:** [src/services/timetableApi.ts:301](../../src/services/timetableApi.ts#L301)
 
 ## `enquiry_followups_due`
 
@@ -1983,7 +1983,7 @@ Requests of a branch (all the caller's branches when null): p_open true lists pe
 - **Arguments:** `p_batch uuid, p_teacher uuid, p_room uuid, p_ranges tstzrange[], p_ignore_series uuid default null, p_ignore_lecture uuid default null`
 - **Returns:** `table ( kind text, lecture_id uuid, starts_at timestamptz, ends_at timestamptz, batch_name text, subject_name text )`
 - **Defined:** [supabase/migrations/20261214000500_clash_checks.sql:9](../../supabase/migrations/20261214000500_clash_checks.sql#L9)
-- **Called from:** [src/services/timetableApi.ts:315](../../src/services/timetableApi.ts#L315)
+- **Called from:** [src/services/timetableApi.ts:324](../../src/services/timetableApi.ts#L324)
 
 ## `lecture_for_change`
 
@@ -3147,7 +3147,7 @@ Moves a lecture that has not started to a later time and/or another room (empty:
 - **Arguments:** `p_id uuid, p_starts_at timestamptz, p_ends_at timestamptz, p_room uuid, p_reason text default null`
 - **Returns:** `void`
 - **Defined:** [supabase/migrations/20261211000400_lecture_changes.sql:328](../../supabase/migrations/20261211000400_lecture_changes.sql#L328)
-- **Called from:** [src/services/timetableApi.ts:367](../../src/services/timetableApi.ts#L367)
+- **Called from:** [src/services/timetableApi.ts:376](../../src/services/timetableApi.ts#L376)
 
 ## `reserve_reset`
 
@@ -3186,7 +3186,7 @@ The SuperAdmin marks a report resolved (or open again).
 - **Arguments:** `p_id uuid`
 - **Returns:** `void`
 - **Defined:** [supabase/migrations/20261211000400_lecture_changes.sql:306](../../supabase/migrations/20261211000400_lecture_changes.sql#L306)
-- **Called from:** [src/services/timetableApi.ts:354](../../src/services/timetableApi.ts#L354)
+- **Called from:** [src/services/timetableApi.ts:363](../../src/services/timetableApi.ts#L363)
 
 ## `restore_person`
 
@@ -3320,7 +3320,7 @@ Adds a one-off lecture (p_id null) or changes one lecture that has not ended (it
 - **Arguments:** `p_id uuid, p_batch uuid, p_subject uuid, p_teacher uuid, p_room uuid, p_starts_at timestamptz, p_ends_at timestamptz, p_meet_link text`
 - **Returns:** `uuid`
 - **Defined:** [supabase/migrations/20261211000300_timetable.sql:879](../../supabase/migrations/20261211000300_timetable.sql#L879)
-- **Called from:** [src/services/timetableApi.ts:328](../../src/services/timetableApi.ts#L328)
+- **Called from:** [src/services/timetableApi.ts:337](../../src/services/timetableApi.ts#L337)
 
 ## `save_note`
 
@@ -3383,7 +3383,7 @@ Adds (p_id null) or changes a weekly lecture and writes its lectures from its st
 - **Arguments:** `p_id uuid, p_batch uuid, p_subject uuid, p_teacher uuid, p_room uuid, p_weekday smallint, p_starts_at time, p_ends_at time, p_meet_link text, p_starts_on date, p_ends_on date default null`
 - **Returns:** `uuid`
 - **Defined:** [supabase/migrations/20261211000300_timetable.sql:760](../../supabase/migrations/20261211000300_timetable.sql#L760)
-- **Called from:** [src/services/timetableApi.ts:273](../../src/services/timetableApi.ts#L273)
+- **Called from:** [src/services/timetableApi.ts:282](../../src/services/timetableApi.ts#L282)
 
 ## `send_fee_reminders`
 
@@ -3397,7 +3397,7 @@ Adds (p_id null) or changes a weekly lecture and writes its lectures from its st
 - **Arguments:** `p_id uuid, p_batch uuid, p_teacher uuid, p_room uuid, p_weekday smallint, p_starts_at time, p_ends_at time, p_starts_on date, p_ends_on date`
 - **Returns:** `table ( kind text, lecture_id uuid, starts_at timestamptz, ends_at timestamptz, batch_name text, subject_name text )`
 - **Defined:** [supabase/migrations/20261214000500_clash_checks.sql:76](../../supabase/migrations/20261214000500_clash_checks.sql#L76)
-- **Called from:** [src/services/timetableApi.ts:257](../../src/services/timetableApi.ts#L257)
+- **Called from:** [src/services/timetableApi.ts:266](../../src/services/timetableApi.ts#L266)
 
 ## `series_slots`
 
@@ -3835,7 +3835,7 @@ Lectures from p_from to p_to (IST dates, at most 62 days) that the caller may se
 - **Arguments:** `p_from date, p_to date, p_batch uuid default null, p_teacher uuid default null, p_room uuid default null`
 - **Returns:** `table ( id uuid, series_id uuid, batch_id uuid, batch_name text, subject_id uuid, subject_name text, teacher_id uuid, teacher_name text, room_id uuid, room_nam…`
 - **Defined:** [supabase/migrations/20261211000300_timetable.sql:943](../../supabase/migrations/20261211000300_timetable.sql#L943)
-- **Called from:** [src/services/timetableApi.ts:122](../../src/services/timetableApi.ts#L122)
+- **Called from:** [src/services/timetableApi.ts:131](../../src/services/timetableApi.ts#L131)
 
 ## `timetable_branch`
 

@@ -157,6 +157,10 @@ URL and a shared secret kept in Supabase Vault as `dispatch_url` and
   gated policy refuses data, so an app bug can't skip a gate.
 - **Phone and wide layouts.** Under 768 px the app uses bottom tabs and a
   More page; from 768 px a side navigation. Same components.
+- **Deletes answer 204 No Content** with no body; only `delete-my-account`
+  and `close-centre` answer 200 with a JSON confirmation. A missing or
+  out-of-reach item answers 403, so existence never leaks (rule in
+  [`code-standards.md`](context/code-standards.md)).
 - **Privileged work goes through Edge Functions:** creating accounts,
   recording and reversing payments, receipts and invoices, signed file
   links, exports, sign up, imports, closing a centre, billing.
@@ -652,7 +656,8 @@ and 69 pgTAP files with 1,575 tests all passed. After the advisor
 hardening and the Recently deleted change: 107 Jest suites with 578 tests
 and 70 pgTAP files with 1,585 tests. With the closed-centre purge and the
 teacher library (2026-12-26): 108 Jest suites with 581 tests and 72 pgTAP
-files with 1,608 tests. pgTAP
+files with 1,608 tests. With the delete status rule (2026-12-29): 109 Jest
+suites with 584 tests and 73 pgTAP files with 1,612 tests. pgTAP
 covers every role's row-level security, tenancy, billing, policies, staff
 levels, closing and purging a centre, onboarding, import, chat, parents,
 chapters and restore
@@ -675,7 +680,8 @@ need a device check.
   onboarding and import; `2026122415…` chat; `2026122416…` parent role;
   `2026122517…` tenancy guard, chapters and restore, advisor fixes and
   hardening (`pg_net` in `extensions`); `20261225190100` platform staff
-  requests; `20261226000100` closed-centre purge and teacher library.
+  requests; `20261226000100` closed-centre purge and teacher library;
+  `20261229000100` deletes answer 403 for a missing item.
 - A new tenant table: create it, then
   `select internal.tenant_table('public.x');`. New definer functions: end
   the migration with `select public.adopt_definer_functions();`.

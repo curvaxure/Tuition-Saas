@@ -75,9 +75,18 @@ export async function saveAssignment(id: string | null, input: AssignmentInput):
   if (error) fail(error);
 }
 
+/**
+ * A delete that matches no row (missing, or out of the caller's reach)
+ * still answers 204, so the count says whether it happened; nothing
+ * deleted is "not allowed", as the delete functions answer.
+ */
 export async function removeAssignment(id: string): Promise<void> {
-  const { error } = await supabase.from('teacher_assignments').delete().eq('id', id);
+  const { error, count } = await supabase
+    .from('teacher_assignments')
+    .delete({ count: 'exact' })
+    .eq('id', id);
   if (error) fail(error);
+  if (count === 0) throw new AppError('not_allowed');
 }
 
 // ---------------------------------------------------------------------
