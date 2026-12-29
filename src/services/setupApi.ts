@@ -3,7 +3,7 @@
 // Every Supabase error leaves this file as an AppError. Changes that touch
 // several rows go through database functions, so they apply everywhere or
 // nowhere.
-import { toAppError } from '@/lib/errors';
+import { AppError, toAppError } from '@/lib/errors';
 
 import { supabase } from './supabaseClient';
 
@@ -499,7 +499,12 @@ export async function saveHoliday(input: HolidayInput): Promise<number> {
   return data;
 }
 
+/** Nothing deleted (all missing or out of reach) is "not allowed", as in removeAssignment. */
 export async function deleteHolidays(ids: string[]): Promise<void> {
-  const { error } = await supabase.from('batch_holidays').delete().in('id', ids);
+  const { error, count } = await supabase
+    .from('batch_holidays')
+    .delete({ count: 'exact' })
+    .in('id', ids);
   if (error) fail(error);
+  if (ids.length > 0 && count === 0) throw new AppError('not_allowed');
 }

@@ -8151,13 +8151,13 @@ Saved sibling accounts (Unit 06b): the browser's localStorage, like the session 
 
 ### src/services/setupApi.ts
 
-[src/services/setupApi.ts](../../src/services/setupApi.ts) · 506 lines
+[src/services/setupApi.ts](../../src/services/setupApi.ts) · 511 lines
 
 **Imports**
 
 | From | Names |
 |---|---|
-| [src/lib/errors.ts](../../src/lib/errors.ts) | `toAppError` |
+| [src/lib/errors.ts](../../src/lib/errors.ts) | `AppError`, `toAppError` |
 | [src/services/supabaseClient.ts](../../src/services/supabaseClient.ts) | `supabase` |
 
 **Backend calls**
@@ -8190,7 +8190,7 @@ Saved sibling accounts (Unit 06b): the browser's localStorage, like the session 
 | table | `class_year_starts` | [444](../../src/services/setupApi.ts#L444) |
 | table | `batch_holidays` | [465](../../src/services/setupApi.ts#L465) |
 | SQL function | `save_holiday` ([supabase/migrations/20261210000300_setup_functions.sql:150](../../supabase/migrations/20261210000300_setup_functions.sql#L150)) | [491](../../src/services/setupApi.ts#L491) |
-| table | `batch_holidays` | [503](../../src/services/setupApi.ts#L503) |
+| table | `batch_holidays` | [504](../../src/services/setupApi.ts#L504) |
 
 **Exports**
 
@@ -8658,7 +8658,9 @@ Sets a class's start date in a year; null goes back to the year's start.
 - **Used in** 1 file, 1 place:
   - [src/features/setup/queries.ts](../../src/features/setup/queries.ts) lines [198](../../src/features/setup/queries.ts#L198)
 
-#### `deleteHolidays` — function · [line 502](../../src/services/setupApi.ts#L502)
+#### `deleteHolidays` — function · [line 503](../../src/services/setupApi.ts#L503)
+
+Nothing deleted (all missing or out of reach) is "not allowed", as in removeAssignment.
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -9012,12 +9014,12 @@ Makes up to IMPORT_BATCH checked rows (rows with problems are left out by the ca
   - [src/services/realtimeService.ts](../../src/services/realtimeService.ts) lines [18](../../src/services/realtimeService.ts#L18), [23](../../src/services/realtimeService.ts#L23), [37](../../src/services/realtimeService.ts#L37), [46](../../src/services/realtimeService.ts#L46)
   - [src/services/reportsApi.ts](../../src/services/reportsApi.ts) lines [67](../../src/services/reportsApi.ts#L67)
   - [src/services/rolloverApi.ts](../../src/services/rolloverApi.ts) lines [26](../../src/services/rolloverApi.ts#L26), [53](../../src/services/rolloverApi.ts#L53), [78](../../src/services/rolloverApi.ts#L78), [116](../../src/services/rolloverApi.ts#L116)
-  - [src/services/setupApi.ts](../../src/services/setupApi.ts) lines [41](../../src/services/setupApi.ts#L41), [42](../../src/services/setupApi.ts#L42), [69](../../src/services/setupApi.ts#L69), [70](../../src/services/setupApi.ts#L70), [73](../../src/services/setupApi.ts#L73), [82](../../src/services/setupApi.ts#L82), [92](../../src/services/setupApi.ts#L92), [100](../../src/services/setupApi.ts#L100), [115](../../src/services/setupApi.ts#L115), [122](../../src/services/setupApi.ts#L122), [130](../../src/services/setupApi.ts#L130), [147](../../src/services/setupApi.ts#L147), [159](../../src/services/setupApi.ts#L159), [160](../../src/services/setupApi.ts#L160), [183](../../src/services/setupApi.ts#L183), [201](../../src/services/setupApi.ts#L201), [202](../../src/services/setupApi.ts#L202), [227](../../src/services/setupApi.ts#L227), [241](../../src/services/setupApi.ts#L241), [263](../../src/services/setupApi.ts#L263), [286](../../src/services/setupApi.ts#L286), [340](../../src/services/setupApi.ts#L340), [405](../../src/services/setupApi.ts#L405), [406](../../src/services/setupApi.ts#L406), [421](../../src/services/setupApi.ts#L421), [437](../../src/services/setupApi.ts#L437), [444](../../src/services/setupApi.ts#L444), [465](../../src/services/setupApi.ts#L465), [491](../../src/services/setupApi.ts#L491), [503](../../src/services/setupApi.ts#L503)
+  - [src/services/setupApi.ts](../../src/services/setupApi.ts) lines [41](../../src/services/setupApi.ts#L41), [42](../../src/services/setupApi.ts#L42), [69](../../src/services/setupApi.ts#L69), [70](../../src/services/setupApi.ts#L70), [73](../../src/services/setupApi.ts#L73), [82](../../src/services/setupApi.ts#L82), [92](../../src/services/setupApi.ts#L92), [100](../../src/services/setupApi.ts#L100), [115](../../src/services/setupApi.ts#L115), [122](../../src/services/setupApi.ts#L122), [130](../../src/services/setupApi.ts#L130), [147](../../src/services/setupApi.ts#L147), [159](../../src/services/setupApi.ts#L159), [160](../../src/services/setupApi.ts#L160), [183](../../src/services/setupApi.ts#L183), [201](../../src/services/setupApi.ts#L201), [202](../../src/services/setupApi.ts#L202), [227](../../src/services/setupApi.ts#L227), [241](../../src/services/setupApi.ts#L241), [263](../../src/services/setupApi.ts#L263), [286](../../src/services/setupApi.ts#L286), [340](../../src/services/setupApi.ts#L340), [405](../../src/services/setupApi.ts#L405), [406](../../src/services/setupApi.ts#L406), [421](../../src/services/setupApi.ts#L421), [437](../../src/services/setupApi.ts#L437), [444](../../src/services/setupApi.ts#L444), [465](../../src/services/setupApi.ts#L465), [491](../../src/services/setupApi.ts#L491), [504](../../src/services/setupApi.ts#L504)
   - [src/services/signupApi.ts](../../src/services/signupApi.ts) lines [18](../../src/services/signupApi.ts#L18), [27](../../src/services/signupApi.ts#L27), [33](../../src/services/signupApi.ts#L33), [40](../../src/services/signupApi.ts#L40)
   - [src/services/siteApi.ts](../../src/services/siteApi.ts) lines [36](../../src/services/siteApi.ts#L36), [76](../../src/services/siteApi.ts#L76)
   - [src/services/teacherLeaveApi.ts](../../src/services/teacherLeaveApi.ts) lines [27](../../src/services/teacherLeaveApi.ts#L27), [59](../../src/services/teacherLeaveApi.ts#L59), [77](../../src/services/teacherLeaveApi.ts#L77), [87](../../src/services/teacherLeaveApi.ts#L87), [107](../../src/services/teacherLeaveApi.ts#L107), [137](../../src/services/teacherLeaveApi.ts#L137), [165](../../src/services/teacherLeaveApi.ts#L165), [195](../../src/services/teacherLeaveApi.ts#L195), [207](../../src/services/teacherLeaveApi.ts#L207), [215](../../src/services/teacherLeaveApi.ts#L215)
   - [src/services/teacherPayApi.ts](../../src/services/teacherPayApi.ts) lines [28](../../src/services/teacherPayApi.ts#L28), [41](../../src/services/teacherPayApi.ts#L41), [66](../../src/services/teacherPayApi.ts#L66), [91](../../src/services/teacherPayApi.ts#L91), [93](../../src/services/teacherPayApi.ts#L93), [95](../../src/services/teacherPayApi.ts#L95), [106](../../src/services/teacherPayApi.ts#L106), [119](../../src/services/teacherPayApi.ts#L119), [132](../../src/services/teacherPayApi.ts#L132), [145](../../src/services/teacherPayApi.ts#L145), [171](../../src/services/teacherPayApi.ts#L171), [202](../../src/services/teacherPayApi.ts#L202)
-  - [src/services/timetableApi.ts](../../src/services/timetableApi.ts) lines [29](../../src/services/timetableApi.ts#L29), [56](../../src/services/timetableApi.ts#L56), [72](../../src/services/timetableApi.ts#L72), [79](../../src/services/timetableApi.ts#L79), [122](../../src/services/timetableApi.ts#L122), [154](../../src/services/timetableApi.ts#L154), [183](../../src/services/timetableApi.ts#L183), [257](../../src/services/timetableApi.ts#L257), [273](../../src/services/timetableApi.ts#L273), [292](../../src/services/timetableApi.ts#L292), [315](../../src/services/timetableApi.ts#L315), [328](../../src/services/timetableApi.ts#L328), [348](../../src/services/timetableApi.ts#L348), [354](../../src/services/timetableApi.ts#L354), [367](../../src/services/timetableApi.ts#L367), [379](../../src/services/timetableApi.ts#L379)
+  - [src/services/timetableApi.ts](../../src/services/timetableApi.ts) lines [29](../../src/services/timetableApi.ts#L29), [56](../../src/services/timetableApi.ts#L56), [72](../../src/services/timetableApi.ts#L72), [84](../../src/services/timetableApi.ts#L84), [131](../../src/services/timetableApi.ts#L131), [163](../../src/services/timetableApi.ts#L163), [192](../../src/services/timetableApi.ts#L192), [266](../../src/services/timetableApi.ts#L266), [282](../../src/services/timetableApi.ts#L282), [301](../../src/services/timetableApi.ts#L301), [324](../../src/services/timetableApi.ts#L324), [337](../../src/services/timetableApi.ts#L337), [357](../../src/services/timetableApi.ts#L357), [363](../../src/services/timetableApi.ts#L363), [376](../../src/services/timetableApi.ts#L376), [388](../../src/services/timetableApi.ts#L388)
   - [src/services/transfersApi.ts](../../src/services/transfersApi.ts) lines [38](../../src/services/transfersApi.ts#L38), [82](../../src/services/transfersApi.ts#L82), [103](../../src/services/transfersApi.ts#L103)
 
 ### src/services/teacherLeaveApi.ts
@@ -9578,7 +9580,7 @@ Teachers of the lecture's branch who could take it; free subject teachers first.
 
 ### src/services/timetableApi.ts
 
-[src/services/timetableApi.ts](../../src/services/timetableApi.ts) · 387 lines
+[src/services/timetableApi.ts](../../src/services/timetableApi.ts) · 396 lines
 
 **Imports**
 
@@ -9595,19 +9597,19 @@ Teachers of the lecture's branch who could take it; free subject teachers first.
 | table | `teacher_assignments` | [29](../../src/services/timetableApi.ts#L29) |
 | table | `teacher_assignments` | [56](../../src/services/timetableApi.ts#L56) |
 | table | `teacher_assignments` | [72](../../src/services/timetableApi.ts#L72) |
-| table | `teacher_assignments` | [79](../../src/services/timetableApi.ts#L79) |
-| SQL function | `timetable` ([supabase/migrations/20261211000300_timetable.sql:943](../../supabase/migrations/20261211000300_timetable.sql#L943)) | [122](../../src/services/timetableApi.ts#L122) |
-| table | `lectures` | [154](../../src/services/timetableApi.ts#L154) |
-| table | `lecture_series` | [183](../../src/services/timetableApi.ts#L183) |
-| SQL function | `series_clashes` ([supabase/migrations/20261214000500_clash_checks.sql:76](../../supabase/migrations/20261214000500_clash_checks.sql#L76)) | [257](../../src/services/timetableApi.ts#L257) |
-| SQL function | `save_series` ([supabase/migrations/20261211000300_timetable.sql:760](../../supabase/migrations/20261211000300_timetable.sql#L760)) | [273](../../src/services/timetableApi.ts#L273) |
-| SQL function | `end_series` ([supabase/migrations/20261211000300_timetable.sql:841](../../supabase/migrations/20261211000300_timetable.sql#L841)) | [292](../../src/services/timetableApi.ts#L292) |
-| SQL function | `lecture_clashes` ([supabase/migrations/20261214000500_clash_checks.sql:9](../../supabase/migrations/20261214000500_clash_checks.sql#L9)) | [315](../../src/services/timetableApi.ts#L315) |
-| SQL function | `save_lecture` ([supabase/migrations/20261211000300_timetable.sql:879](../../supabase/migrations/20261211000300_timetable.sql#L879)) | [328](../../src/services/timetableApi.ts#L328) |
-| SQL function | `cancel_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:277](../../supabase/migrations/20261211000400_lecture_changes.sql#L277)) | [348](../../src/services/timetableApi.ts#L348) |
-| SQL function | `restore_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:306](../../supabase/migrations/20261211000400_lecture_changes.sql#L306)) | [354](../../src/services/timetableApi.ts#L354) |
-| SQL function | `reschedule_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:328](../../supabase/migrations/20261211000400_lecture_changes.sql#L328)) | [367](../../src/services/timetableApi.ts#L367) |
-| table | `batches` | [379](../../src/services/timetableApi.ts#L379) |
+| table | `teacher_assignments` | [84](../../src/services/timetableApi.ts#L84) |
+| SQL function | `timetable` ([supabase/migrations/20261211000300_timetable.sql:943](../../supabase/migrations/20261211000300_timetable.sql#L943)) | [131](../../src/services/timetableApi.ts#L131) |
+| table | `lectures` | [163](../../src/services/timetableApi.ts#L163) |
+| table | `lecture_series` | [192](../../src/services/timetableApi.ts#L192) |
+| SQL function | `series_clashes` ([supabase/migrations/20261214000500_clash_checks.sql:76](../../supabase/migrations/20261214000500_clash_checks.sql#L76)) | [266](../../src/services/timetableApi.ts#L266) |
+| SQL function | `save_series` ([supabase/migrations/20261211000300_timetable.sql:760](../../supabase/migrations/20261211000300_timetable.sql#L760)) | [282](../../src/services/timetableApi.ts#L282) |
+| SQL function | `end_series` ([supabase/migrations/20261211000300_timetable.sql:841](../../supabase/migrations/20261211000300_timetable.sql#L841)) | [301](../../src/services/timetableApi.ts#L301) |
+| SQL function | `lecture_clashes` ([supabase/migrations/20261214000500_clash_checks.sql:9](../../supabase/migrations/20261214000500_clash_checks.sql#L9)) | [324](../../src/services/timetableApi.ts#L324) |
+| SQL function | `save_lecture` ([supabase/migrations/20261211000300_timetable.sql:879](../../supabase/migrations/20261211000300_timetable.sql#L879)) | [337](../../src/services/timetableApi.ts#L337) |
+| SQL function | `cancel_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:277](../../supabase/migrations/20261211000400_lecture_changes.sql#L277)) | [357](../../src/services/timetableApi.ts#L357) |
+| SQL function | `restore_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:306](../../supabase/migrations/20261211000400_lecture_changes.sql#L306)) | [363](../../src/services/timetableApi.ts#L363) |
+| SQL function | `reschedule_lecture` ([supabase/migrations/20261211000400_lecture_changes.sql:328](../../supabase/migrations/20261211000400_lecture_changes.sql#L328)) | [376](../../src/services/timetableApi.ts#L376) |
+| table | `batches` | [388](../../src/services/timetableApi.ts#L388) |
 
 **Exports**
 
@@ -9661,7 +9663,9 @@ Adds an assignment (no id) or changes its dates.
 - **Used in** 1 file, 1 place:
   - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [31](../../src/features/timetable/queries.ts#L31)
 
-#### `removeAssignment` — function · [line 78](../../src/services/timetableApi.ts#L78)
+#### `removeAssignment` — function · [line 83](../../src/services/timetableApi.ts#L83)
+
+A delete that matches no row (missing, or out of the caller's reach) still answers 204, so the count says whether it happened; nothing deleted is "not allowed", as the delete functions answer.
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -9671,12 +9675,12 @@ Adds an assignment (no id) or changes its dates.
 - **Used in** 1 file, 1 place:
   - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [38](../../src/features/timetable/queries.ts#L38)
 
-#### `LectureStatus` — type · [line 87](../../src/services/timetableApi.ts#L87)
+#### `LectureStatus` — type · [line 96](../../src/services/timetableApi.ts#L96)
 
 - **Type:** `LectureStatus`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `Lecture` — interface · [line 89](../../src/services/timetableApi.ts#L89)
+#### `Lecture` — interface · [line 98](../../src/services/timetableApi.ts#L98)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -9718,7 +9722,7 @@ Adds an assignment (no id) or changes its dates.
   - [src/features/timetable/TimetableWeek.tsx](../../src/features/timetable/TimetableWeek.tsx) lines [28](../../src/features/timetable/TimetableWeek.tsx#L28), [29](../../src/features/timetable/TimetableWeek.tsx#L29), [61](../../src/features/timetable/TimetableWeek.tsx#L61), [81](../../src/features/timetable/TimetableWeek.tsx#L81)
   - [src/features/timetable/WeekGrid.tsx](../../src/features/timetable/WeekGrid.tsx) lines [34](../../src/features/timetable/WeekGrid.tsx#L34), [35](../../src/features/timetable/WeekGrid.tsx#L35), [88](../../src/features/timetable/WeekGrid.tsx#L88), [89](../../src/features/timetable/WeekGrid.tsx#L89)
 
-#### `TimetableFilter` — interface · [line 110](../../src/services/timetableApi.ts#L110)
+#### `TimetableFilter` — interface · [line 119](../../src/services/timetableApi.ts#L119)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -9730,7 +9734,7 @@ Adds an assignment (no id) or changes its dates.
   - [src/features/timetable/TimetableWeek.tsx](../../src/features/timetable/TimetableWeek.tsx) lines [77](../../src/features/timetable/TimetableWeek.tsx#L77)
   - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [8](../../src/features/timetable/queries.ts#L8), [44](../../src/features/timetable/queries.ts#L44)
 
-#### `listLectures` — function · [line 117](../../src/services/timetableApi.ts#L117)
+#### `listLectures` — function · [line 126](../../src/services/timetableApi.ts#L126)
 
 Lectures from `from` to `to` (IST dates, at most 62 days) the caller may see.
 
@@ -9744,7 +9748,7 @@ Lectures from `from` to `to` (IST dates, at most 62 days) the caller may see.
 - **Used in** 1 file, 1 place:
   - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [49](../../src/features/timetable/queries.ts#L49)
 
-#### `getLecture` — function · [line 153](../../src/services/timetableApi.ts#L153)
+#### `getLecture` — function · [line 162](../../src/services/timetableApi.ts#L162)
 
 One lecture the caller may see, with names (read through timetable()).
 
@@ -9756,7 +9760,7 @@ One lecture the caller may see, with names (read through timetable()).
 - **Used in** 1 file, 1 place:
   - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [57](../../src/features/timetable/queries.ts#L57)
 
-#### `Series` — interface · [line 166](../../src/services/timetableApi.ts#L166)
+#### `Series` — interface · [line 175](../../src/services/timetableApi.ts#L175)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -9775,7 +9779,7 @@ One lecture the caller may see, with names (read through timetable()).
 - **Used in** 1 file, 2 places:
   - [src/features/timetable/LectureEditor.tsx](../../src/features/timetable/LectureEditor.tsx) lines [213](../../src/features/timetable/LectureEditor.tsx#L213), [279](../../src/features/timetable/LectureEditor.tsx#L279)
 
-#### `getSeries` — function · [line 182](../../src/services/timetableApi.ts#L182)
+#### `getSeries` — function · [line 191](../../src/services/timetableApi.ts#L191)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -9785,7 +9789,7 @@ One lecture the caller may see, with names (read through timetable()).
 - **Used in** 1 file, 1 place:
   - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [64](../../src/features/timetable/queries.ts#L64)
 
-#### `SeriesInput` — interface · [line 206](../../src/services/timetableApi.ts#L206)
+#### `SeriesInput` — interface · [line 215](../../src/services/timetableApi.ts#L215)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -9804,12 +9808,12 @@ One lecture the caller may see, with names (read through timetable()).
   - [src/features/timetable/LectureEditor.tsx](../../src/features/timetable/LectureEditor.tsx) lines [360](../../src/features/timetable/LectureEditor.tsx#L360)
   - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [72](../../src/features/timetable/queries.ts#L72)
 
-#### `ClashKind` — type · [line 220](../../src/services/timetableApi.ts#L220)
+#### `ClashKind` — type · [line 229](../../src/services/timetableApi.ts#L229)
 
 - **Type:** `ClashKind`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `Clash` — interface · [line 222](../../src/services/timetableApi.ts#L222)
+#### `Clash` — interface · [line 231](../../src/services/timetableApi.ts#L231)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -9823,7 +9827,7 @@ One lecture the caller may see, with names (read through timetable()).
 - **Used in** 1 file, 2 places:
   - [src/features/timetable/LectureEditor.tsx](../../src/features/timetable/LectureEditor.tsx) lines [298](../../src/features/timetable/LectureEditor.tsx#L298), [340](../../src/features/timetable/LectureEditor.tsx#L340)
 
-#### `seriesClashes` — function · [line 256](../../src/services/timetableApi.ts#L256)
+#### `seriesClashes` — function · [line 265](../../src/services/timetableApi.ts#L265)
 
 Clashes saving this weekly lecture would cause (empty: none).
 
@@ -9836,7 +9840,7 @@ Clashes saving this weekly lecture would cause (empty: none).
 - **Used in** 1 file, 1 place:
   - [src/features/timetable/LectureEditor.tsx](../../src/features/timetable/LectureEditor.tsx) lines [372](../../src/features/timetable/LectureEditor.tsx#L372)
 
-#### `saveSeries` — function · [line 272](../../src/services/timetableApi.ts#L272)
+#### `saveSeries` — function · [line 281](../../src/services/timetableApi.ts#L281)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -9847,7 +9851,7 @@ Clashes saving this weekly lecture would cause (empty: none).
 - **Used in** 1 file, 1 place:
   - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [73](../../src/features/timetable/queries.ts#L73)
 
-#### `endSeries` — function · [line 291](../../src/services/timetableApi.ts#L291)
+#### `endSeries` — function · [line 300](../../src/services/timetableApi.ts#L300)
 
 Stops a weekly lecture after `lastDay` (null: from now on).
 
@@ -9860,7 +9864,7 @@ Stops a weekly lecture after `lastDay` (null: from now on).
 - **Used in** 1 file, 1 place:
   - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [82](../../src/features/timetable/queries.ts#L82)
 
-#### `LectureInput` — interface · [line 299](../../src/services/timetableApi.ts#L299)
+#### `LectureInput` — interface · [line 308](../../src/services/timetableApi.ts#L308)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -9876,7 +9880,7 @@ Stops a weekly lecture after `lastDay` (null: from now on).
   - [src/features/timetable/LectureEditor.tsx](../../src/features/timetable/LectureEditor.tsx) lines [377](../../src/features/timetable/LectureEditor.tsx#L377)
   - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [90](../../src/features/timetable/queries.ts#L90)
 
-#### `lectureClashes` — function · [line 311](../../src/services/timetableApi.ts#L311)
+#### `lectureClashes` — function · [line 320](../../src/services/timetableApi.ts#L320)
 
 Clashes for one lecture (empty: none). `ignoreLecture` is the lecture being changed.
 
@@ -9889,7 +9893,7 @@ Clashes for one lecture (empty: none). `ignoreLecture` is the lecture being chan
 - **Used in** 1 file, 1 place:
   - [src/features/timetable/LectureEditor.tsx](../../src/features/timetable/LectureEditor.tsx) lines [386](../../src/features/timetable/LectureEditor.tsx#L386)
 
-#### `saveLecture` — function · [line 327](../../src/services/timetableApi.ts#L327)
+#### `saveLecture` — function · [line 336](../../src/services/timetableApi.ts#L336)
 
 Adds a one-off lecture (no id) or changes one lecture.
 
@@ -9902,7 +9906,7 @@ Adds a one-off lecture (no id) or changes one lecture.
 - **Used in** 1 file, 1 place:
   - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [91](../../src/features/timetable/queries.ts#L91)
 
-#### `cancelLecture` — function · [line 347](../../src/services/timetableApi.ts#L347)
+#### `cancelLecture` — function · [line 356](../../src/services/timetableApi.ts#L356)
 
 Cancels a lecture that has not started; the reason is shown to students.
 
@@ -9915,7 +9919,7 @@ Cancels a lecture that has not started; the reason is shown to students.
 - **Used in** 1 file, 1 place:
   - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [100](../../src/features/timetable/queries.ts#L100)
 
-#### `restoreLecture` — function · [line 353](../../src/services/timetableApi.ts#L353)
+#### `restoreLecture` — function · [line 362](../../src/services/timetableApi.ts#L362)
 
 Puts a cancelled lecture back, if its time and room are still free.
 
@@ -9927,7 +9931,7 @@ Puts a cancelled lecture back, if its time and room are still free.
 - **Used in** 1 file, 1 place:
   - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [108](../../src/features/timetable/queries.ts#L108)
 
-#### `MoveInput` — interface · [line 358](../../src/services/timetableApi.ts#L358)
+#### `MoveInput` — interface · [line 367](../../src/services/timetableApi.ts#L367)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -9939,7 +9943,7 @@ Puts a cancelled lecture back, if its time and room are still free.
 - **Used in** 1 file, 1 place:
   - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [116](../../src/features/timetable/queries.ts#L116)
 
-#### `rescheduleLecture` — function · [line 366](../../src/services/timetableApi.ts#L366)
+#### `rescheduleLecture` — function · [line 375](../../src/services/timetableApi.ts#L375)
 
 Moves one lecture to another time and/or room (null: online).
 
@@ -9952,7 +9956,7 @@ Moves one lecture to another time and/or room (null: online).
 - **Used in** 1 file, 1 place:
   - [src/features/timetable/queries.ts](../../src/features/timetable/queries.ts) lines [117](../../src/features/timetable/queries.ts#L117)
 
-#### `branchOfBatch` — function · [line 378](../../src/services/timetableApi.ts#L378)
+#### `branchOfBatch` — function · [line 387](../../src/services/timetableApi.ts#L387)
 
 The branch of a batch the user can see (rooms for moving a lecture).
 

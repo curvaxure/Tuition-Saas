@@ -130,6 +130,19 @@
   `{ ok: true, data }` or `{ ok: false, error: { code, message } }`
   with codes `validation`, `not_allowed`, `not_found`, `conflict`,
   `internal`. HTTP status matches (400, 403, 404, 409, 500).
+- **Deletes** (owner, 2026-12-29): a delete that sends nothing back
+  answers 204 No Content with no body; 200 is only for a delete that
+  returns a JSON confirmation or data (`delete-my-account`,
+  `close-centre`). Delete functions called through the API return `void`,
+  so PostgREST answers 204. A missing or out-of-reach item raises 42501
+  (403, "Not allowed"), never `no_data_found` (PostgREST answers that with
+  500), so the answer never says whether it exists. A direct table delete
+  asks for the count and treats 0 rows as `not_allowed`. pgTAP 92 checks
+  the database side. The lecture helpers (`lecture_for_change`,
+  `lecture_for_substitute`) follow the same rule, so cancel, reschedule,
+  restore and set substitute also answer 403 for a missing lecture. Two
+  "nothing to do" answers (remove a substitute that isn't there, undo a
+  delete that isn't scheduled) also read "Not allowed" now.
 - Functions are idempotent where retried (payments take a client-
   generated `request_id`, unique in the table).
 - Shared helpers live in `supabase/functions/_shared/`. No secrets in

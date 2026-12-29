@@ -251,7 +251,7 @@ select is(
 select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000003"}', true);
 select throws_ok(
   $$ select public.set_substitute('47000000-0000-4000-8000-000000000002', '10000000-0000-4000-8000-000000000025') $$,
-  'P0002', 'Lecture not found', 'An Admin of another branch cannot set a substitute');
+  '42501', 'Not allowed', 'An Admin of another branch cannot set a substitute');
 select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000005"}', true);
 select is((select count(*)::int from public.substitutions), 0, 'A student reads no substitutions');
 select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000025"}', true);

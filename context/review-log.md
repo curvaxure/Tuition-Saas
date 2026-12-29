@@ -498,3 +498,16 @@ Sent to the lead:
 - Flaky test (not from this change): attendance "no network" builds
   lectures from `Date.now()`; fails about one run in two even alone.
   Lead to make it deterministic.
+
+### 2026-12-29 14:10 UTC: 54dd695 signed off (delete status rule)
+
+- **SIGNED OFF**. `npm run check` 109 suites / 584 tests, web export;
+  local reset + pgTAP 73 files / 1,612 PASS. The 16 functions had 17
+  `no_data_found` raises on main; none are left after the migration.
+  Table deletes use `count=exact` and answer `not_allowed` on 0 rows.
+  README and code-standards updated.
+- Notes (not blocking): `lecture_for_change` / `lecture_for_substitute`
+  also serve cancel, reschedule and restore lecture and set_substitute,
+  which now answer 403 for a missing lecture; `remove_substitute` and
+  `platform_cancel_delete` described a state, not a missing row, and now
+  read "Not allowed" (409 is an option).
