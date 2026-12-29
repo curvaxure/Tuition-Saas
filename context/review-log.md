@@ -511,3 +511,14 @@ Sent to the lead:
   which now answer 403 for a missing lecture; `remove_substitute` and
   `platform_cancel_delete` described a state, not a missing row, and now
   read "Not allowed" (409 is an option).
+
+### 2026-12-29 14:20 UTC: d4e5940 signed off (state answers)
+
+- **SIGNED OFF**. pgTAP 73 files / 1,614 PASS; `npm run check` 109 /
+  584, web export. `remove_substitute` resolves the lecture (403 when
+  missing) before its "no substitute" check, and
+  `platform_cancel_delete` runs `platform_check` first, so only the
+  "nothing to do" case answers 400 with its hint. README and
+  code-standards notes in.
+- Hosted project is paused: apply `20261229000100` then
+  `20261229000200` (in that order) once it is back.
