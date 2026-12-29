@@ -141,8 +141,9 @@
   the database side. The lecture helpers (`lecture_for_change`,
   `lecture_for_substitute`) follow the same rule, so cancel, reschedule,
   restore and set substitute also answer 403 for a missing lecture. Two
-  "nothing to do" answers (remove a substitute that isn't there, undo a
-  delete that isn't scheduled) also read "Not allowed" now.
+  "nothing to do" answers keep their own wording as a check violation
+  with a hint (400): `no_substitute` (remove a substitute that isn't
+  there) and `nothing_to_undo` (undo a deletion that isn't scheduled).
 - Functions are idempotent where retried (payments take a client-
   generated `request_id`, unique in the table).
 - Shared helpers live in `supabase/functions/_shared/`. No secrets in

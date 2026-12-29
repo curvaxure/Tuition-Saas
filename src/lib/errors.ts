@@ -85,6 +85,8 @@ export type AppErrorCode =
   | 'start_outside_year'
   | 'announcement_audience'
   | 'substitute_busy'
+  | 'no_substitute'
+  | 'nothing_to_undo'
   | 'substitute_on_leave'
   | 'substitute_branch'
   | 'announcement_time'
@@ -250,6 +252,8 @@ const MESSAGE_KEYS = {
   pay_month_future: 'errors.payMonthFuture',
   feature_off: 'errors.featureOff',
   substitute_busy: 'errors.substituteBusy',
+  no_substitute: 'errors.noSubstitute',
+  nothing_to_undo: 'errors.nothingToUndo',
   substitute_on_leave: 'errors.substituteOnLeave',
   substitute_branch: 'errors.substituteBranch',
   email_in_use: 'errors.emailInUse',
@@ -454,6 +458,8 @@ const HINTS: Record<string, AppErrorCode> = {
   decision_note_required: 'validation',
   substitute_same: 'validation',
   substitute_busy: 'substitute_busy',
+  no_substitute: 'no_substitute',
+  nothing_to_undo: 'nothing_to_undo',
   substitute_on_leave: 'substitute_on_leave',
   substitute_branch: 'substitute_branch',
   // Website, sign up and onboarding (M1).

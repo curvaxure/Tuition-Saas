@@ -657,7 +657,7 @@ hardening and the Recently deleted change: 107 Jest suites with 578 tests
 and 70 pgTAP files with 1,585 tests. With the closed-centre purge and the
 teacher library (2026-12-26): 108 Jest suites with 581 tests and 72 pgTAP
 files with 1,608 tests. With the delete status rule (2026-12-29): 109 Jest
-suites with 584 tests and 73 pgTAP files with 1,612 tests. pgTAP
+suites with 584 tests and 73 pgTAP files with 1,614 tests. pgTAP
 covers every role's row-level security, tenancy, billing, policies, staff
 levels, closing and purging a centre, onboarding, import, chat, parents,
 chapters and restore
@@ -681,7 +681,8 @@ need a device check.
   `2026122517…` tenancy guard, chapters and restore, advisor fixes and
   hardening (`pg_net` in `extensions`); `20261225190100` platform staff
   requests; `20261226000100` closed-centre purge and teacher library;
-  `20261229000100` deletes answer 403 for a missing item.
+  `20261229000100` deletes answer 403 for a missing item;
+  `20261229000200` two nothing-to-do answers keep their own wording.
 - A new tenant table: create it, then
   `select internal.tenant_table('public.x');`. New definer functions: end
   the migration with `select public.adopt_definer_functions();`.

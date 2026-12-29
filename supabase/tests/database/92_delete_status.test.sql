@@ -2,7 +2,7 @@
 -- (which PostgREST answers with 500), so existence does not leak.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(4);
+select plan(6);
 
 select is(
   (select coalesce(array_agg(p.proname::text order by p.proname), '{}')
@@ -29,6 +29,15 @@ select throws_ok($$ select public.remove_substitute('e0000000-0000-4000-8000-000
   '42501', 'Not allowed', 'removing a substitute from a missing lecture is refused, not "not found"');
 select throws_ok($$ select public.restore_item('note', 'e0000000-0000-4000-8000-0000000000ff') $$,
   '42501', 'Not allowed', 'restoring a missing item is refused, not "not found"');
+
+select throws_ok($$ select public.platform_cancel_delete('e0000000-0000-4000-8000-0000000000ff') $$,
+  '42501', null, 'company tools still refuse a signed-in centre user first');
+reset role;
+select ok(
+  (select bool_and(pg_get_functiondef(p.oid) ~ v.hint)
+   from (values ('remove_substitute', 'no_substitute'), ('platform_cancel_delete', 'nothing_to_undo')) v(fn, hint)
+   join pg_proc p on p.proname = v.fn and p.pronamespace = 'public'::regnamespace),
+  'nothing-to-do answers keep their own hint');
 
 select * from finish();
 rollback;
