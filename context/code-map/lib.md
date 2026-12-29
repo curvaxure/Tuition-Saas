@@ -824,7 +824,7 @@ First days of the last `count` months up to this one (IST), newest first.
 
 ### src/lib/errors.ts
 
-[src/lib/errors.ts](../../src/lib/errors.ts) · 547 lines
+[src/lib/errors.ts](../../src/lib/errors.ts) · 553 lines
 
 **Exports**
 
@@ -835,7 +835,7 @@ First days of the last `count` months up to this one (IST), newest first.
   - [src/features/attendance/offlineQueue.ts](../../src/features/attendance/offlineQueue.ts) lines [23](../../src/features/attendance/offlineQueue.ts#L23), [107](../../src/features/attendance/offlineQueue.ts#L107)
   - [src/services/functions.ts](../../src/services/functions.ts) lines [10](../../src/services/functions.ts#L10)
 
-#### `AppErrorMessageKey` — type · [line 283](../../src/lib/errors.ts#L283)
+#### `AppErrorMessageKey` — type · [line 287](../../src/lib/errors.ts#L287)
 
 - **Type:** `AppErrorMessageKey`
 - **Used in** 7 files, 7 places:
@@ -847,7 +847,7 @@ First days of the last `count` months up to this one (IST), newest first.
   - [src/features/auth/ResetPasswordScreen.tsx](../../src/features/auth/ResetPasswordScreen.tsx) lines [17](../../src/features/auth/ResetPasswordScreen.tsx#L17)
   - [src/features/auth/SignInScreen.tsx](../../src/features/auth/SignInScreen.tsx) lines [160](../../src/features/auth/SignInScreen.tsx#L160)
 
-#### `AppError` — class · [line 285](../../src/lib/errors.ts#L285)
+#### `AppError` — class · [line 289](../../src/lib/errors.ts#L289)
 
 - **Type:** `typeof AppError`
 - **Used in** 17 files, 56 places:
@@ -869,7 +869,7 @@ First days of the last `count` months up to this one (IST), newest first.
   - [src/services/studentImportApi.ts](../../src/services/studentImportApi.ts) lines [68](../../src/services/studentImportApi.ts#L68), [70](../../src/services/studentImportApi.ts#L70)
   - [src/services/timetableApi.ts](../../src/services/timetableApi.ts) lines [89](../../src/services/timetableApi.ts#L89), [167](../../src/services/timetableApi.ts#L167)
 
-#### `codeForHint` — function · [line 508](../../src/lib/errors.ts#L508)
+#### `codeForHint` — function · [line 514](../../src/lib/errors.ts#L514)
 
 The AppError code for a database hint, if it names one (used for function answers too).
 
@@ -881,7 +881,7 @@ The AppError code for a database hint, if it names one (used for function answer
 - **Used in** 1 file, 1 place:
   - [src/services/functions.ts](../../src/services/functions.ts) lines [28](../../src/services/functions.ts#L28)
 
-#### `toAppError` — function · [line 512](../../src/lib/errors.ts#L512)
+#### `toAppError` — function · [line 518](../../src/lib/errors.ts#L518)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|

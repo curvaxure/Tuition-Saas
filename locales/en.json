@@ -450,6 +450,8 @@
     "announcementDecided": "This post was already approved or rejected. Look at it again.",
     "tooManyReports": "You have sent 10 reports today. Try again tomorrow.",
     "substituteBusy": "That teacher has another lecture at this time.",
+    "noSubstitute": "This lecture has no substitute to remove.",
+    "nothingToUndo": "This centre has no deletion to undo.",
     "substituteOnLeave": "That teacher is on leave that day.",
     "substituteBranch": "That teacher doesn't work at this branch.",
     "payPeriodExists": "This month is already worked out. Open it from the list.",
