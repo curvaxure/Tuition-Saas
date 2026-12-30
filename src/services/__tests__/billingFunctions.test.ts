@@ -15,9 +15,12 @@ import {
   type InvoiceData,
 } from '../../../supabase/functions/_shared/invoice';
 import {
+  changeSubscription,
   checkoutInput,
+  createSubscription,
   dayBefore,
   istDate,
+  setSubscriptionQuantity,
   keysFromEnv,
   paidVia,
   readNotes,
@@ -177,5 +180,44 @@ describe('invoice PDF', () => {
       igst_paise: 18000,
     });
     expect((await PDFDocument.load(igst)).getPageCount()).toBe(1);
+  });
+});
+
+describe('price per student', () => {
+  const keys = { keyId: 'rzp_test_1', keySecret: 's' };
+  const sent: { method: string; body: Record<string, unknown> }[] = [];
+  const realFetch = global.fetch;
+  beforeEach(() => {
+    sent.length = 0;
+    global.fetch = jest.fn((_url: unknown, init?: { method?: string; body?: string }) => {
+      sent.push({ method: init?.method ?? 'GET', body: JSON.parse(init?.body ?? '{}') });
+      return Promise.resolve(
+        new Response(JSON.stringify({ id: 'sub_1', status: 'created', plan_id: 'plan_A' })),
+      );
+    }) as unknown as typeof fetch;
+  });
+  afterAll(() => {
+    global.fetch = realFetch;
+  });
+
+  it('subscribes and changes plans for the billed students', async () => {
+    await createSubscription(keys, { planId: 'plan_A', quantity: 60, totalCount: 120, notes: {} });
+    await changeSubscription(keys, 'sub_1', 'plan_B', 'now', 75);
+    expect(sent[0]?.body).toMatchObject({ plan_id: 'plan_A', quantity: 60 });
+    expect(sent[1]?.body).toMatchObject({
+      plan_id: 'plan_B',
+      quantity: 75,
+      schedule_change_at: 'now',
+    });
+  });
+
+  it("bills the next cycle for today's students, at least one", async () => {
+    await setSubscriptionQuantity(keys, 'sub_1', 82);
+    await setSubscriptionQuantity(keys, 'sub_1', 0);
+    expect(sent[0]).toEqual({
+      method: 'PATCH',
+      body: { quantity: 82, schedule_change_at: 'cycle_end', customer_notify: 0 },
+    });
+    expect(sent[1]?.body.quantity).toBe(1);
   });
 });

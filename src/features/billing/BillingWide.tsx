@@ -84,6 +84,11 @@ export function BillingWide({
                   <Text variant="small" tone="muted">
                     {summary.perWide}
                   </Text>
+                  {summary.totalLine ? (
+                    <Text variant="small" tone="muted">
+                      {summary.totalLine}
+                    </Text>
+                  ) : null}
                 </View>
               ) : null}
             </View>

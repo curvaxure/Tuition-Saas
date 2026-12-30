@@ -55,8 +55,8 @@ SQL functions, tables, Realtime tables and Edge Functions it calls.
 | [Feature: timetable](timetable.md) | 18 | 50 |
 | [Feature: transfers](transfers.md) | 2 | 5 |
 | [Shared components](components.md) | 45 | 183 |
-| [Edge Functions (supabase/functions)](edge-functions.md) | 42 | 153 |
+| [Edge Functions (supabase/functions)](edge-functions.md) | 42 | 154 |
 | [Library, stores, theme and types](lib.md) | 28 | 114 |
 | [Routes (app/ folder, Expo Router)](routes.md) | 160 | 184 |
 | [Services (data access: Supabase, Edge Functions, R2)](services.md) | 53 | 706 |
-| [Database functions](database.md) | 84 migrations | 474 |
+| [Database functions](database.md) | 85 migrations | 475 |

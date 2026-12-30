@@ -12,9 +12,11 @@ export interface BillingSummary {
   stateLabel: string;
   onTrial: boolean;
   price: string;
-  /** " a month" / " a year" after the price; empty on the trial. */
+  /** " per student a month" / " per student a year" after the price; empty on the trial. */
   per: string;
   perWide: string;
+  /** "₹2,400 a month for your 60 students" (price per student); empty on the trial. */
+  totalLine: string;
   /** "Next payment 19 Jan 2027 · UPI autopay" (phone). */
   nextLine: string;
   /** "Billed monthly · next payment on 19 Jan 2027 by UPI autopay" (wide). */
@@ -94,6 +96,13 @@ export function billingSummary(billing: Billing, t: TFunction): BillingSummary {
         : yearly
           ? t('billing.aYearGst')
           : t('billing.aMonthGst'),
+    totalLine:
+      onTrial || billing.plan.is_custom || billing.billed_students === undefined
+        ? ''
+        : t(yearly ? 'billing.totalYear' : 'billing.totalMonth', {
+            amount: priceText(billing.next_amount_paise ?? null, placeholder),
+            count: billing.billed_students,
+          }),
     nextLine,
     billedLine,
     canSwitchYearly:

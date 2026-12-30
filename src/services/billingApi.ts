@@ -124,6 +124,10 @@ const billingSchema = z.object({
   }),
   yearly_saving_pct: z.number().nullable(),
   paused_data_days: z.number().nullable(),
+  /** Price per student: active students, at least 1. */
+  billed_students: z.number().int().optional(),
+  /** The next bill for them, before GST; null until the owner sets a price. */
+  next_amount_paise: nullableInt.optional(),
 });
 
 export type Billing = z.infer<typeof billingSchema>;
@@ -171,7 +175,10 @@ const quoteSchema = z.object({
     branch_limit: nullableInt,
     staff_limit: nullableInt,
   }),
+  /** The total for the billed students (price per student times students). */
   price_paise: nullableInt,
+  price_per_student_paise: nullableInt.optional(),
+  billed_students: z.number().int().optional(),
   renews_on: z.string().nullable(),
   can_buy: z.boolean(),
 });

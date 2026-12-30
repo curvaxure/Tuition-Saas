@@ -2095,7 +2095,7 @@ Calls back with the user id on sign-in and null on sign-out. Returns an unsubscr
 
 ### src/services/billingApi.ts
 
-[src/services/billingApi.ts](../../src/services/billingApi.ts) · 300 lines
+[src/services/billingApi.ts](../../src/services/billingApi.ts) · 307 lines
 
 **Imports**
 
@@ -2112,18 +2112,18 @@ Calls back with the user id on sign-in and null on sign-out. Returns an unsubscr
 |---|---|---|
 | SQL function | `my_plan` ([supabase/migrations/20261224120100_billing.sql:273](../../supabase/migrations/20261224120100_billing.sql#L273)) | [61](../../src/services/billingApi.ts#L61) |
 | SQL function | `my_centre_state` ([supabase/migrations/20261224120100_billing.sql:158](../../supabase/migrations/20261224120100_billing.sql#L158)) | [82](../../src/services/billingApi.ts#L82) |
-| SQL function | `my_billing` ([supabase/migrations/20261224120100_billing.sql:616](../../supabase/migrations/20261224120100_billing.sql#L616)) | [132](../../src/services/billingApi.ts#L132) |
-| SQL function | `public_plans` ([supabase/migrations/20261224120100_billing.sql:665](../../supabase/migrations/20261224120100_billing.sql#L665)) | [156](../../src/services/billingApi.ts#L156) |
-| SQL function | `billing_quote` ([supabase/migrations/20261224120100_billing.sql:705](../../supabase/migrations/20261224120100_billing.sql#L705)) | [182](../../src/services/billingApi.ts#L182) |
-| SQL function | `save_billing_details` ([supabase/migrations/20261224120100_billing.sql:682](../../supabase/migrations/20261224120100_billing.sql#L682)) | [195](../../src/services/billingApi.ts#L195) |
-| table | `invoices` | [230](../../src/services/billingApi.ts#L230) |
-| table | `invoices` | [240](../../src/services/billingApi.ts#L240) |
-| Edge Function | `invoice-pdf` | [252](../../src/services/billingApi.ts#L252) |
-| Edge Function | `billing-checkout` | [267](../../src/services/billingApi.ts#L267) |
-| Edge Function | `billing-checkout` | [276](../../src/services/billingApi.ts#L276) |
-| Edge Function | `billing-checkout` | [280](../../src/services/billingApi.ts#L280) |
-| SQL function | `raise_ticket` ([supabase/migrations/20261224120100_billing.sql:937](../../supabase/migrations/20261224120100_billing.sql#L937)) | [285](../../src/services/billingApi.ts#L285) |
-| Edge Function | `billing-checkout` | [298](../../src/services/billingApi.ts#L298) |
+| SQL function | `my_billing` ([supabase/migrations/20261224120100_billing.sql:616](../../supabase/migrations/20261224120100_billing.sql#L616)) | [136](../../src/services/billingApi.ts#L136) |
+| SQL function | `public_plans` ([supabase/migrations/20261224120100_billing.sql:665](../../supabase/migrations/20261224120100_billing.sql#L665)) | [160](../../src/services/billingApi.ts#L160) |
+| SQL function | `billing_quote` ([supabase/migrations/20261224120100_billing.sql:705](../../supabase/migrations/20261224120100_billing.sql#L705)) | [189](../../src/services/billingApi.ts#L189) |
+| SQL function | `save_billing_details` ([supabase/migrations/20261224120100_billing.sql:682](../../supabase/migrations/20261224120100_billing.sql#L682)) | [202](../../src/services/billingApi.ts#L202) |
+| table | `invoices` | [237](../../src/services/billingApi.ts#L237) |
+| table | `invoices` | [247](../../src/services/billingApi.ts#L247) |
+| Edge Function | `invoice-pdf` | [259](../../src/services/billingApi.ts#L259) |
+| Edge Function | `billing-checkout` | [274](../../src/services/billingApi.ts#L274) |
+| Edge Function | `billing-checkout` | [283](../../src/services/billingApi.ts#L283) |
+| Edge Function | `billing-checkout` | [287](../../src/services/billingApi.ts#L287) |
+| SQL function | `raise_ticket` ([supabase/migrations/20261224120100_billing.sql:937](../../supabase/migrations/20261224120100_billing.sql#L937)) | [292](../../src/services/billingApi.ts#L292) |
+| Edge Function | `billing-checkout` | [305](../../src/services/billingApi.ts#L305) |
 
 **Exports**
 
@@ -2214,7 +2214,7 @@ The centre's name and state; works while paused (the paused page).
 - **Used in** 1 file, 1 place:
   - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [55](../../src/features/billing/queries.ts#L55)
 
-#### `Billing` — type · [line 129](../../src/services/billingApi.ts#L129)
+#### `Billing` — type · [line 133](../../src/services/billingApi.ts#L133)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -2234,21 +2234,23 @@ The centre's name and state; works while paused (the paused page).
 | `usage` | `{ students: number; branches: number; staff: number; storage_bytes: number; }` | yes |  |
 | `yearly_saving_pct` | `number \| null` | yes |  |
 | `paused_data_days` | `number \| null` | yes |  |
+| `billed_students` | `number \| undefined` | no | Price per student: active students, at least 1. |
+| `next_amount_paise` | `number \| null \| undefined` | no | The next bill for them, before GST; null until the owner sets a price. |
 
 - **Used in** 4 files, 4 places:
   - [src/features/billing/BillingDetailsForm.tsx](../../src/features/billing/BillingDetailsForm.tsx) lines [18](../../src/features/billing/BillingDetailsForm.tsx#L18)
   - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [17](../../src/features/billing/BillingPhone.tsx#L17)
   - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [29](../../src/features/billing/ChangePlanCard.tsx#L29)
-  - [src/features/billing/summary.ts](../../src/features/billing/summary.ts) lines [33](../../src/features/billing/summary.ts#L33)
+  - [src/features/billing/summary.ts](../../src/features/billing/summary.ts) lines [35](../../src/features/billing/summary.ts#L35)
 
-#### `getBilling` — function · [line 131](../../src/services/billingApi.ts#L131)
+#### `getBilling` — function · [line 135](../../src/services/billingApi.ts#L135)
 
 - **Parameters:** none
 - **Returns:** `Promise<{ centre: { name: string; code: string; kind: string; }; plan: { code: string; name: string; is_internal: boolean; is_custom: boolean; monthly_price_pa…`
 - **Used in** 1 file, 1 place:
   - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [19](../../src/features/billing/queries.ts#L19)
 
-#### `Plan` — type · [line 152](../../src/services/billingApi.ts#L152)
+#### `Plan` — type · [line 156](../../src/services/billingApi.ts#L156)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -2268,7 +2270,7 @@ The centre's name and state; works while paused (the paused page).
 - **Used in** 1 file, 3 places:
   - [src/features/billing/ChangePlanParts.tsx](../../src/features/billing/ChangePlanParts.tsx) lines [63](../../src/features/billing/ChangePlanParts.tsx#L63), [80](../../src/features/billing/ChangePlanParts.tsx#L80), [95](../../src/features/billing/ChangePlanParts.tsx#L95)
 
-#### `listPlans` — function · [line 155](../../src/services/billingApi.ts#L155)
+#### `listPlans` — function · [line 159](../../src/services/billingApi.ts#L159)
 
 Plans a centre can pick (also the website's pricing page).
 
@@ -2277,7 +2279,7 @@ Plans a centre can pick (also the website's pricing page).
 - **Used in** 1 file, 1 place:
   - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [23](../../src/features/billing/queries.ts#L23)
 
-#### `Quote` — type · [line 179](../../src/services/billingApi.ts#L179)
+#### `Quote` — type · [line 186](../../src/services/billingApi.ts#L186)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -2287,14 +2289,16 @@ Plans a centre can pick (also the website's pricing page).
 | `branches` | `number` | yes |  |
 | `staff` | `number` | yes |  |
 | `plan` | `{ code: string; name: string; student_limit: number \| null; branch_limit: number \| null; staff_limit: number \| null; }` | yes |  |
-| `price_paise` | `number \| null` | yes |  |
+| `price_paise` | `number \| null` | yes | The total for the billed students (price per student times students). |
 | `renews_on` | `string \| null` | yes |  |
 | `can_buy` | `boolean` | yes |  |
+| `price_per_student_paise` | `number \| null \| undefined` | no |  |
+| `billed_students` | `number \| undefined` | no |  |
 
 - **Used in** 1 file, 1 place:
   - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [28](../../src/features/billing/ChangePlanCard.tsx#L28)
 
-#### `getQuote` — function · [line 181](../../src/services/billingApi.ts#L181)
+#### `getQuote` — function · [line 188](../../src/services/billingApi.ts#L188)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -2305,7 +2309,7 @@ Plans a centre can pick (also the website's pricing page).
 - **Used in** 1 file, 1 place:
   - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [37](../../src/features/billing/queries.ts#L37)
 
-#### `BillingDetails` — interface · [line 187](../../src/services/billingApi.ts#L187)
+#### `BillingDetails` — interface · [line 194](../../src/services/billingApi.ts#L194)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -2316,7 +2320,7 @@ Plans a centre can pick (also the website's pricing page).
 
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `saveBillingDetails` — function · [line 194](../../src/services/billingApi.ts#L194)
+#### `saveBillingDetails` — function · [line 201](../../src/services/billingApi.ts#L201)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -2326,7 +2330,7 @@ Plans a centre can pick (also the website's pricing page).
 - **Used in** 1 file, 1 place:
   - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [65](../../src/features/billing/queries.ts#L65)
 
-#### `Invoice` — type · [line 224](../../src/services/billingApi.ts#L224)
+#### `Invoice` — type · [line 231](../../src/services/billingApi.ts#L231)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -2353,14 +2357,14 @@ Plans a centre can pick (also the website's pricing page).
   - [src/features/billing/InvoiceList.tsx](../../src/features/billing/InvoiceList.tsx) lines [16](../../src/features/billing/InvoiceList.tsx#L16), [24](../../src/features/billing/InvoiceList.tsx#L24), [26](../../src/features/billing/InvoiceList.tsx#L26), [69](../../src/features/billing/InvoiceList.tsx#L69)
   - [src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) lines [50](../../src/features/billing/InvoiceScreen.tsx#L50)
 
-#### `listInvoices` — function · [line 229](../../src/services/billingApi.ts#L229)
+#### `listInvoices` — function · [line 236](../../src/services/billingApi.ts#L236)
 
 - **Parameters:** none
 - **Returns:** `Promise<{ id: string; number: string; issued_on: string; period_start: string \| null; period_end: string \| null; plan_code: string \| null; cycle: "monthly" \| "…`
 - **Used in** 1 file, 1 place:
   - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [27](../../src/features/billing/queries.ts#L27)
 
-#### `getInvoice` — function · [line 239](../../src/services/billingApi.ts#L239)
+#### `getInvoice` — function · [line 246](../../src/services/billingApi.ts#L246)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -2370,7 +2374,7 @@ Plans a centre can pick (also the website's pricing page).
 - **Used in** 1 file, 1 place:
   - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [31](../../src/features/billing/queries.ts#L31)
 
-#### `getInvoicePdfLink` — function · [line 251](../../src/services/billingApi.ts#L251)
+#### `getInvoicePdfLink` — function · [line 258](../../src/services/billingApi.ts#L258)
 
 A short-lived link to the invoice PDF.
 
@@ -2382,7 +2386,7 @@ A short-lived link to the invoice PDF.
 - **Used in** 1 file, 1 place:
   - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [88](../../src/features/billing/queries.ts#L88)
 
-#### `CheckoutResult` — interface · [line 256](../../src/services/billingApi.ts#L256)
+#### `CheckoutResult` — interface · [line 263](../../src/services/billingApi.ts#L263)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -2391,7 +2395,7 @@ A short-lived link to the invoice PDF.
 
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `checkout` — function · [line 262](../../src/services/billingApi.ts#L262)
+#### `checkout` — function · [line 269](../../src/services/billingApi.ts#L269)
 
 Picks or changes the plan. A new subscription answers Razorpay's page.
 
@@ -2405,21 +2409,21 @@ Picks or changes the plan. A new subscription answers Razorpay's page.
 - **Used in** 1 file, 1 place:
   - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [72](../../src/features/billing/queries.ts#L72)
 
-#### `cancelPlan` — function · [line 275](../../src/services/billingApi.ts#L275)
+#### `cancelPlan` — function · [line 282](../../src/services/billingApi.ts#L282)
 
 - **Parameters:** none
 - **Returns:** `Promise<{ cancel_at: string; }>`
 - **Used in** 1 file, 1 place:
   - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [79](../../src/features/billing/queries.ts#L79)
 
-#### `keepPlan` — function · [line 279](../../src/services/billingApi.ts#L279)
+#### `keepPlan` — function · [line 286](../../src/services/billingApi.ts#L286)
 
 - **Parameters:** none
 - **Returns:** `Promise<{ payment_url: string \| null; }>`
 - **Used in** 1 file, 1 place:
   - [src/features/billing/queries.ts](../../src/features/billing/queries.ts) lines [84](../../src/features/billing/queries.ts#L84)
 
-#### `raiseTicket` — function · [line 284](../../src/services/billingApi.ts#L284)
+#### `raiseTicket` — function · [line 291](../../src/services/billingApi.ts#L291)
 
 Ask the company for help (tickets; the centre's Help screen).
 
@@ -2431,7 +2435,7 @@ Ask the company for help (tickets; the centre's Help screen).
 - **Returns:** `Promise<string>`
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `CheckoutStatus` — interface · [line 290](../../src/services/billingApi.ts#L290)
+#### `CheckoutStatus` — interface · [line 297](../../src/services/billingApi.ts#L297)
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -2440,7 +2444,7 @@ Ask the company for help (tickets; the centre's Help screen).
 
 - **Used in:** nowhere else (local, tests only, or used by the framework).
 
-#### `checkoutStatus` — function · [line 297](../../src/services/billingApi.ts#L297)
+#### `checkoutStatus` — function · [line 304](../../src/services/billingApi.ts#L304)
 
 The subscription as Razorpay sees it (payment result screen).
 
@@ -5173,7 +5177,7 @@ The function's { error: code } as an AppError.
 - **Used in** 14 files, 29 places:
   - [src/services/accountsApi.ts](../../src/services/accountsApi.ts) lines [68](../../src/services/accountsApi.ts#L68), [73](../../src/services/accountsApi.ts#L73), [80](../../src/services/accountsApi.ts#L80)
   - [src/services/authService.ts](../../src/services/authService.ts) lines [80](../../src/services/authService.ts#L80)
-  - [src/services/billingApi.ts](../../src/services/billingApi.ts) lines [252](../../src/services/billingApi.ts#L252), [267](../../src/services/billingApi.ts#L267), [276](../../src/services/billingApi.ts#L276), [280](../../src/services/billingApi.ts#L280), [298](../../src/services/billingApi.ts#L298)
+  - [src/services/billingApi.ts](../../src/services/billingApi.ts) lines [259](../../src/services/billingApi.ts#L259), [274](../../src/services/billingApi.ts#L274), [283](../../src/services/billingApi.ts#L283), [287](../../src/services/billingApi.ts#L287), [305](../../src/services/billingApi.ts#L305)
   - [src/services/centreApi.ts](../../src/services/centreApi.ts) lines [44](../../src/services/centreApi.ts#L44)
   - [src/services/dataRequestsApi.ts](../../src/services/dataRequestsApi.ts) lines [154](../../src/services/dataRequestsApi.ts#L154)
   - [src/services/examsApi.ts](../../src/services/examsApi.ts) lines [308](../../src/services/examsApi.ts#L308)
@@ -8989,7 +8993,7 @@ Makes up to IMPORT_BATCH checked rows (rows with problems are left out by the ca
   - [src/services/attendanceApi.ts](../../src/services/attendanceApi.ts) lines [29](../../src/services/attendanceApi.ts#L29), [48](../../src/services/attendanceApi.ts#L48), [85](../../src/services/attendanceApi.ts#L85), [127](../../src/services/attendanceApi.ts#L127)
   - [src/services/auditApi.ts](../../src/services/auditApi.ts) lines [40](../../src/services/auditApi.ts#L40), [65](../../src/services/auditApi.ts#L65)
   - [src/services/authService.ts](../../src/services/authService.ts) lines [42](../../src/services/authService.ts#L42), [49](../../src/services/authService.ts#L49), [60](../../src/services/authService.ts#L60), [72](../../src/services/authService.ts#L72), [97](../../src/services/authService.ts#L97), [140](../../src/services/authService.ts#L140), [146](../../src/services/authService.ts#L146), [176](../../src/services/authService.ts#L176), [200](../../src/services/authService.ts#L200), [293](../../src/services/authService.ts#L293), [314](../../src/services/authService.ts#L314), [343](../../src/services/authService.ts#L343), [360](../../src/services/authService.ts#L360), [378](../../src/services/authService.ts#L378), [380](../../src/services/authService.ts#L380), [398](../../src/services/authService.ts#L398), [408](../../src/services/authService.ts#L408)
-  - [src/services/billingApi.ts](../../src/services/billingApi.ts) lines [61](../../src/services/billingApi.ts#L61), [82](../../src/services/billingApi.ts#L82), [132](../../src/services/billingApi.ts#L132), [156](../../src/services/billingApi.ts#L156), [182](../../src/services/billingApi.ts#L182), [195](../../src/services/billingApi.ts#L195), [230](../../src/services/billingApi.ts#L230), [240](../../src/services/billingApi.ts#L240), [285](../../src/services/billingApi.ts#L285)
+  - [src/services/billingApi.ts](../../src/services/billingApi.ts) lines [61](../../src/services/billingApi.ts#L61), [82](../../src/services/billingApi.ts#L82), [136](../../src/services/billingApi.ts#L136), [160](../../src/services/billingApi.ts#L160), [189](../../src/services/billingApi.ts#L189), [202](../../src/services/billingApi.ts#L202), [237](../../src/services/billingApi.ts#L237), [247](../../src/services/billingApi.ts#L247), [292](../../src/services/billingApi.ts#L292)
   - [src/services/centreApi.ts](../../src/services/centreApi.ts) lines [10](../../src/services/centreApi.ts#L10), [25](../../src/services/centreApi.ts#L25)
   - [src/services/chatApi.ts](../../src/services/chatApi.ts) lines [139](../../src/services/chatApi.ts#L139), [169](../../src/services/chatApi.ts#L169), [175](../../src/services/chatApi.ts#L175), [209](../../src/services/chatApi.ts#L209), [237](../../src/services/chatApi.ts#L237), [251](../../src/services/chatApi.ts#L251), [257](../../src/services/chatApi.ts#L257), [270](../../src/services/chatApi.ts#L270), [289](../../src/services/chatApi.ts#L289), [299](../../src/services/chatApi.ts#L299), [311](../../src/services/chatApi.ts#L311), [312](../../src/services/chatApi.ts#L312), [346](../../src/services/chatApi.ts#L346), [363](../../src/services/chatApi.ts#L363), [409](../../src/services/chatApi.ts#L409), [438](../../src/services/chatApi.ts#L438)
   - [src/services/contentApi.ts](../../src/services/contentApi.ts) lines [65](../../src/services/contentApi.ts#L65), [91](../../src/services/contentApi.ts#L91), [111](../../src/services/contentApi.ts#L111), [146](../../src/services/contentApi.ts#L146), [169](../../src/services/contentApi.ts#L169), [189](../../src/services/contentApi.ts#L189), [206](../../src/services/contentApi.ts#L206), [221](../../src/services/contentApi.ts#L221)

@@ -512,15 +512,19 @@ the group's branch with Announcements); students can't; parents never.
 
 ## Plans, limits and centre states
 
-Prices are empty until you set them in Console > Plans (the app shows
-"[YOUR PRICE]"). Limits are suggestions you can edit there.
+Every plan is priced **per student** (2026-12-30). Console > Plans holds a
+price per student a month and a price per student a year; they are empty
+until you set them (the app shows "[YOUR PRICE]"). A centre pays that price
+times its active students, at least 1. Plans differ by features, branches,
+staff logins and storage; paid plans have no student cap. Limits are
+suggestions you can edit there.
 
 | Plan (code)                   | For                 | Students | Branches  | Staff logins | Storage | Features                                                  |
 | ----------------------------- | ------------------- | -------- | --------- | ------------ | ------- | --------------------------------------------------------- |
 | Free trial (`trial`, 14 days) | Every new centre    | 300      | 3         | 15           | 50 GB   | All                                                       |
-| Solo (`starter`)              | Solo tutors         | 50       | 1         | 2            | 5 GB    | attendance, fees, content, chat                           |
-| Institute (`growth`)          | Coaching institutes | 300      | 3         | 15           | 50 GB   | Solo + exams, teacher pay and leave, enquiries            |
-| Pro (`pro`)                   | Large institutes    | 1,000    | Unlimited | Unlimited    | 200 GB  | Institute + custom domain, audit export, priority support |
+| Solo (`starter`)              | Solo tutors         | Any      | 1         | 2            | 5 GB    | attendance, fees, content, chat                           |
+| Institute (`growth`)          | Coaching institutes | Any      | 3         | 15           | 50 GB   | Solo + exams, teacher pay and leave, enquiries            |
+| Pro (`pro`)                   | Large institutes    | Any      | Unlimited | Unlimited    | 200 GB  | Institute + custom domain, audit export, priority support |
 | Enterprise (`enterprise`)     | Coaching chains     | Custom   | Custom    | Custom       | Custom  | All; "Talk to us"                                         |
 
 - Students counted are active students who haven't left; staff logins are
@@ -530,6 +534,16 @@ Prices are empty until you set them in Console > Plans (the app shows
 - A missing feature shows the locked feature page (`usePlanFeature(key)`
   in the app, `plan_feature_enabled(key)` on the server).
 - Billing is monthly or yearly; prices are before GST.
+- The bill: `internal.billed_students()` counts active students (at least
+  1). `my_billing` returns `billed_students` and `next_amount_paise`;
+  `billing_quote` returns `price_per_student_paise`, `billed_students` and
+  the total in `price_paise`. Revenue in the console uses the same count.
+- Razorpay: each Razorpay plan's amount is the price **per student**, and
+  the subscription's `quantity` is the student count. Checkout starts the
+  subscription at today's count. After each paid renewal the webhook sets
+  the quantity for the next cycle to the current count
+  (`billing_quantity_of`), so a monthly bill follows students month by
+  month and a yearly bill counts students at renewal.
 
 Centre states (`centres.status`, worked out by `centre_state()`):
 `trial`, `active`, `past_due` (a renewal failed; Razorpay retries),
@@ -657,7 +671,8 @@ hardening and the Recently deleted change: 107 Jest suites with 578 tests
 and 70 pgTAP files with 1,585 tests. With the closed-centre purge and the
 teacher library (2026-12-26): 108 Jest suites with 581 tests and 72 pgTAP
 files with 1,608 tests. With the delete status rule (2026-12-29): 109 Jest
-suites with 584 tests and 73 pgTAP files with 1,614 tests. pgTAP
+suites with 584 tests and 73 pgTAP files with 1,614 tests. With price per
+student (2026-12-30): 109 Jest suites with 588 tests and 74 pgTAP files with 1,623 tests. pgTAP
 covers every role's row-level security, tenancy, billing, policies, staff
 levels, closing and purging a centre, onboarding, import, chat, parents,
 chapters and restore
@@ -682,7 +697,8 @@ need a device check.
   hardening (`pg_net` in `extensions`); `20261225190100` platform staff
   requests; `20261226000100` closed-centre purge and teacher library;
   `20261229000100` deletes answer 403 for a missing item;
-  `20261229000200` two nothing-to-do answers keep their own wording.
+  `20261229000200` two nothing-to-do answers keep their own wording;
+  `20261230000100` price per student.
 - A new tenant table: create it, then
   `select internal.tenant_table('public.x');`. New definer functions: end
   the migration with `select public.adopt_definer_functions();`.
@@ -716,10 +732,11 @@ pgTAP tests before every merge.
    on a real phone. No build session could open a browser, so nothing has
    been checked by eye yet.
 2. Razorpay: test keys and webhook secret, each plan's monthly and yearly
-   plan id in Console > Plans, the webhook deployed; then live keys and
+   plan id in Console > Plans (make each Razorpay plan's amount the price
+   per student, since the subscription quantity is the student count), the webhook deployed; then live keys and
    `RAZORPAY_ALLOW_LIVE=true`.
-3. Real plan prices (and the yearly saving, plus an add-on price if you
-   want "Add 50 more students") in Console > Plans.
+3. Real prices per student, monthly and yearly, in Console > Plans, and
+   the yearly saving shown on the website.
 4. Company details for invoices in `platform_settings` (name, address,
    GSTIN, SAC code, state).
 5. Brand name, website copy and contact details (`site.*` in

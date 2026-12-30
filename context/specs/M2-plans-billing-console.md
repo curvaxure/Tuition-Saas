@@ -42,6 +42,9 @@ Split:
   Enterprise because buyers are tuition centres only (owner, Dec 2026).
   Prices are `null` until the owner sets them in the console; the app
   shows "[YOUR PRICE]" for a missing price, as the canvas does.
+- **Price per student (2026-12-30, spec S06):** the prices below are now
+  per student, and paid plans have no student cap. Where this spec says
+  "Solo 50 students" or "Add 50 more students", S06 replaces it.
 - **Limits** (suggested, owner can edit): Solo 50 students, 1 branch,
   2 staff logins, 5 GB; Institute 300, 3, 15, 50 GB; Pro 1,000,
   unlimited, unlimited, 200 GB; Enterprise unlimited (null). Students

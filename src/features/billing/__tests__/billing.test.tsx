@@ -211,6 +211,41 @@ describe('Plan and billing', () => {
   });
 });
 
+describe('price per student', () => {
+  it('shows the price per student and the bill for the active students', async () => {
+    mockBilling.mockResolvedValue(
+      billing({
+        plan: {
+          code: 'growth',
+          name: 'Institute',
+          is_internal: false,
+          is_custom: false,
+          monthly_price_paise: 4000,
+          yearly_price_paise: 40000,
+        },
+        billed_students: 142,
+        next_amount_paise: 568000,
+      }),
+    );
+    await wrap(<BillingScreen />);
+    expect(await screen.findByText('₹40 per student a month')).toBeTruthy();
+    expect(screen.getByText('₹5,680 a month for your 142 students')).toBeTruthy();
+  });
+
+  it('breaks the change total down per student', async () => {
+    mockQuote.mockResolvedValue(
+      quote({ price_paise: 568000, price_per_student_paise: 4000, billed_students: 142 }),
+    );
+    await wrap(<ChangePlanScreen />);
+    expect(
+      await screen.findByText(
+        '₹40 per student, for your 142 active students. The bill follows your student count.',
+      ),
+    ).toBeTruthy();
+    expect(screen.getByText('₹5,680 a month from 19 Jan 2027')).toBeTruthy();
+  });
+});
+
 describe('Change plan', () => {
   it('opens on the next plan up and marks plans that are too small', async () => {
     await wrap(<ChangePlanScreen />);

@@ -39,6 +39,8 @@ interface Context {
   target_custom: boolean | null;
   target_internal: boolean | null;
   razorpay_plan: string | null;
+  /** Billed students: the subscription quantity (price per student). */
+  quantity: number;
 }
 
 async function context(admin: SupabaseClient, centreId: string, plan: string, cycle: string) {
@@ -118,6 +120,7 @@ async function subscribe(
     const made = await guard(() =>
       createSubscription(keys, {
         planId: ctx.razorpay_plan as string,
+        quantity: ctx.quantity,
         totalCount: totalCount(body.cycle),
         startAt,
         offerId,
@@ -146,6 +149,7 @@ async function subscribe(
       ctx.subscription_id as string,
       ctx.razorpay_plan as string,
       upgrade ? 'now' : 'cycle_end',
+      ctx.quantity,
     ),
   );
   const saved = await admin.rpc('billing_set_subscription', {
@@ -209,6 +213,7 @@ Deno.serve(
         const made = await guard(() =>
           createSubscription(keys, {
             planId: ctx.razorpay_plan as string,
+            quantity: ctx.quantity,
             totalCount: totalCount(cycle),
             startAt: seconds(ctx.cancel_at as string),
             notes: { centre_id: centreId, plan, cycle, centre: ctx.code },

@@ -37,8 +37,16 @@ export function ChangePlanCard({
   const [done, setDone] = useState<'now' | 'later' | null>(null);
   const plan = quote.plan.name;
   const placeholder = t('billing.yourPrice');
-  const per = cycle === 'yearly' ? t('billing.plans.aYear') : t('billing.plans.aMonth');
+  // price_paise is the total for the billed students (price per student).
+  const per = cycle === 'yearly' ? t('billing.plans.forYear') : t('billing.plans.forMonth');
   const price = priceText(quote.price_paise, placeholder);
+  const breakdown =
+    quote.billed_students === undefined || quote.price_per_student_paise === undefined
+      ? null
+      : t('billing.plans.breakdown', {
+          price: priceText(quote.price_per_student_paise, placeholder),
+          count: quote.billed_students,
+        });
   const renews = quote.renews_on ? formatMomentDate(quote.renews_on) : null;
   const web = CAN_BUY_HERE;
   const error = checkout.error ? toAppError(checkout.error) : null;
@@ -173,6 +181,11 @@ export function ChangePlanCard({
               {then}
             </Text>
           </View>
+          {breakdown ? (
+            <Text variant="small" tone="muted">
+              {breakdown}
+            </Text>
+          ) : null}
           <Text variant="small" tone="muted">
             {t('billing.plans.gstNote')}
           </Text>

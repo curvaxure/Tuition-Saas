@@ -98,10 +98,12 @@ describe('Landing page', () => {
 describe('Pricing', () => {
   it('switches between monthly and yearly prices', async () => {
     await wrap(<PricingScreen />);
-    expect(screen.getAllByText('a month')).toHaveLength(3);
+    expect(screen.getAllByText('per student a month')).toHaveLength(3);
     await fireEvent.press(screen.getByRole('button', { name: 'Yearly, save [X]%' }));
-    expect(screen.getAllByText('a year')).toHaveLength(3);
-    expect(screen.getAllByText('Billed once a year, plus GST')).toHaveLength(3);
+    expect(screen.getAllByText('per student a year')).toHaveLength(3);
+    expect(
+      screen.getAllByText('Billed once a year for your active students, plus GST'),
+    ).toHaveLength(3);
   });
 
   it('shows four plans, Enterprise without a price', async () => {
@@ -148,7 +150,7 @@ describe('Pricing', () => {
     expect(screen.getAllByText('Coaching').length).toBeGreaterThan(0);
     expect(screen.getByText('Up to 3 branches · 15 staff logins')).toBeTruthy();
     // Plans the list doesn't have keep the placeholder copy.
-    expect(screen.getByText('Up to 1,000 students')).toBeTruthy();
+    expect(screen.getByText('Any number of students')).toBeTruthy();
     expect(screen.getAllByText('[YOUR PRICE]')).toHaveLength(2);
     await fireEvent.press(screen.getByRole('button', { name: 'Yearly, save [X]%' }));
     expect(screen.getByText('₹4,990')).toBeTruthy();

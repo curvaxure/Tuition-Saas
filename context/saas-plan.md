@@ -31,6 +31,9 @@ agents per module are allowed (foundation first).
     4-digit PIN for parent switch; only platform owner role at launch.
 11. Missing pages built straight in code in the canvas style.
 12. Brand name, prices, domain stay placeholders.
+13. Price per student (owner, 2026-12-30): each plan's monthly and yearly
+    price is per active student; paid plans have no student cap; Razorpay
+    subscription quantity follows the student count (spec S06).
 
 Supabase: the owner chose a fresh project (2026-12-24). Hosted project
 "Tuition SaaS", ref `wyjnxxubeamuoybmcgmf`, Mumbai (ap-south-1), free plan,

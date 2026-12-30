@@ -3,7 +3,8 @@
 // X-Razorpay-Signature (HMAC of the raw body with RAZORPAY_WEBHOOK_SECRET)
 // proves it came from Razorpay. Each event is handled once (event id).
 //   subscription.activated / resumed → active
-//   subscription.charged             → paid GST invoice, active, period end
+//   subscription.charged             → paid GST invoice, active, period end,
+//                                      next cycle's quantity = billed students
 //   subscription.pending / halted    → past due (Razorpay retries)
 //   subscription.cancelled / completed → plan ends at the period end
 //   payment.failed                   → noted on the centre (console)
@@ -13,7 +14,9 @@ import {
   dayBefore,
   istDate,
   paidVia,
+  keysFromEnv,
   readNotes,
+  setSubscriptionQuantity,
   verifyWebhook,
   webhookEvent,
 } from '../_shared/razorpay.ts';
@@ -105,6 +108,18 @@ Deno.serve(async (req) => {
         p_paid_via: paidVia(payment),
         p_razorpay_invoice: payment.invoice_id ?? null,
       });
+      // Price per student: the next cycle bills today's students.
+      const wanted = (await call('billing_quantity_of', { p_centre: centreId })) as number | null;
+      const keys = keysFromEnv((name) => Deno.env.get(name));
+      if (keys && typeof wanted === 'number' && wanted !== sub.quantity) {
+        try {
+          await setSubscriptionQuantity(keys, sub.id, wanted);
+        } catch (error) {
+          // The charge is recorded; the console shows the subscription, and
+          // the next charge tries again.
+          console.error('quantity', error instanceof Error ? error.message : 'unknown');
+        }
+      }
       break;
     }
     case 'subscription.pending':

@@ -6,6 +6,14 @@ See `context/saas-plan.md` for the plan, decisions, tenancy design and
 unit list. Status 2026-12-25:
 
 
+## Price per student (2026-12-30)
+
+Spec S06. Migration `20261230000100_per_student_pricing`, pgTAP 93 (9
+tests), Razorpay subscription quantity in checkout and the webhook, and
+the billing, change plan, Console > Plans and website wording. Not yet on
+the hosted project (it is paused), together with `20261229000100` and
+`20261229000200`.
+
 ## Closed-centre purge and teacher library (2026-12-26)
 
 Spec S05. Migration `20261226000100_purge_and_library`, Edge Function

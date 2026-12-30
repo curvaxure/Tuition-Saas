@@ -59,12 +59,15 @@ export interface Subscription {
   status: string;
   short_url?: string;
   plan_id: string;
+  quantity?: number;
   current_start?: number | null;
   current_end?: number | null;
 }
 
 export interface NewSubscription {
   planId: string;
+  /** Billed students: the plan amount is the price per student. */
+  quantity: number;
   /** Renewals before it ends: 120 months or 10 years. */
   totalCount: number;
   /** Unix seconds; later start for "Keep my plan" and free months. */
@@ -76,6 +79,7 @@ export interface NewSubscription {
 export function createSubscription(keys: RazorpayKeys, input: NewSubscription) {
   return call<Subscription>(keys, 'POST', '/subscriptions', {
     plan_id: input.planId,
+    quantity: Math.max(1, Math.floor(input.quantity)),
     total_count: input.totalCount,
     customer_notify: 1,
     ...(input.startAt ? { start_at: input.startAt } : {}),
@@ -90,11 +94,22 @@ export function changeSubscription(
   id: string,
   planId: string,
   when: 'now' | 'cycle_end',
+  quantity: number,
 ) {
   return call<Subscription>(keys, 'PATCH', `/subscriptions/${encodeURIComponent(id)}`, {
     plan_id: planId,
+    quantity: Math.max(1, Math.floor(quantity)),
     schedule_change_at: when,
     customer_notify: 1,
+  });
+}
+
+/** Bills the next cycle for this many students (price per student). */
+export function setSubscriptionQuantity(keys: RazorpayKeys, id: string, quantity: number) {
+  return call<Subscription>(keys, 'PATCH', `/subscriptions/${encodeURIComponent(id)}`, {
+    quantity: Math.max(1, Math.floor(quantity)),
+    schedule_change_at: 'cycle_end',
+    customer_notify: 0,
   });
 }
 
@@ -148,6 +163,7 @@ const subscriptionEntity = z.object({
   id: z.string(),
   status: z.string(),
   plan_id: z.string(),
+  quantity: z.number().int().optional(),
   current_start: z.number().nullable().optional(),
   current_end: z.number().nullable().optional(),
   notes: z.union([z.record(z.string(), z.unknown()), z.array(z.unknown())]).optional(),

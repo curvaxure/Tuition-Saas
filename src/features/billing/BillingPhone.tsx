@@ -82,6 +82,11 @@ export function BillingPhone({
             </Text>
           ) : null}
         </View>
+        {summary.totalLine ? (
+          <Text variant="small" tone="secondary">
+            {summary.totalLine}
+          </Text>
+        ) : null}
         {summary.nextLine ? (
           <Text variant="small" tone="secondary">
             {summary.nextLine}

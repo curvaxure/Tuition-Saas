@@ -89,12 +89,12 @@
 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
-  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [140](../../src/features/billing/BillingPhone.tsx#L140)
-  - [src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) lines [167](../../src/features/billing/BillingWide.tsx#L167)
+  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [145](../../src/features/billing/BillingPhone.tsx#L145)
+  - [src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) lines [172](../../src/features/billing/BillingWide.tsx#L172)
 
 ### src/features/billing/BillingPhone.tsx
 
-[src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) · 154 lines
+[src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) · 159 lines
 
 **Imports**
 
@@ -177,7 +177,7 @@
 
 ### src/features/billing/BillingWide.tsx
 
-[src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) · 186 lines
+[src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) · 191 lines
 
 **Imports**
 
@@ -214,7 +214,7 @@
 
 ### src/features/billing/ChangePlanCard.tsx
 
-[src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) · 222 lines
+[src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) · 235 lines
 
 **Imports**
 
@@ -418,7 +418,7 @@ True when the centre has more students or branches than the plan allows.
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [146](../../src/features/billing/BillingPhone.tsx#L146)
+  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [151](../../src/features/billing/BillingPhone.tsx#L151)
 
 #### `InvoiceTable` — component · [line 69](../../src/features/billing/InvoiceList.tsx#L69)
 
@@ -428,7 +428,7 @@ True when the centre has more students or branches than the plan allows.
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 1 place:
-  - [src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) lines [173](../../src/features/billing/BillingWide.tsx#L173)
+  - [src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) lines [178](../../src/features/billing/BillingWide.tsx#L178)
 
 ### src/features/billing/InvoiceScreen.tsx
 
@@ -496,10 +496,10 @@ True when the centre has more students or branches than the plan allows.
 | `placeholder` | `string` | yes |  |
 
 - **Returns:** `string`
-- **Used in** 4 files, 4 places:
-  - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [41](../../src/features/billing/ChangePlanCard.tsx#L41)
+- **Used in** 4 files, 6 places:
+  - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [42](../../src/features/billing/ChangePlanCard.tsx#L42), [47](../../src/features/billing/ChangePlanCard.tsx#L47)
   - [src/features/billing/ChangePlanParts.tsx](../../src/features/billing/ChangePlanParts.tsx) lines [105](../../src/features/billing/ChangePlanParts.tsx#L105)
-  - [src/features/billing/summary.ts](../../src/features/billing/summary.ts) lines [45](../../src/features/billing/summary.ts#L45)
+  - [src/features/billing/summary.ts](../../src/features/billing/summary.ts) lines [47](../../src/features/billing/summary.ts#L47), [103](../../src/features/billing/summary.ts#L103)
   - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [317](../../src/features/platform/InstituteScreen.tsx#L317)
 
 #### `formatMomentDate` — function · [line 21](../../src/features/billing/parts.tsx#L21)
@@ -512,9 +512,9 @@ True when the centre has more students or branches than the plan allows.
 
 - **Returns:** `string`
 - **Used in** 11 files, 23 places:
-  - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [42](../../src/features/billing/ChangePlanCard.tsx#L42)
+  - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [50](../../src/features/billing/ChangePlanCard.tsx#L50)
   - [src/features/billing/PlanStates.tsx](../../src/features/billing/PlanStates.tsx) lines [40](../../src/features/billing/PlanStates.tsx#L40), [233](../../src/features/billing/PlanStates.tsx#L233), [235](../../src/features/billing/PlanStates.tsx#L235)
-  - [src/features/billing/summary.ts](../../src/features/billing/summary.ts) lines [37](../../src/features/billing/summary.ts#L37), [49](../../src/features/billing/summary.ts#L49), [61](../../src/features/billing/summary.ts#L61), [108](../../src/features/billing/summary.ts#L108)
+  - [src/features/billing/summary.ts](../../src/features/billing/summary.ts) lines [39](../../src/features/billing/summary.ts#L39), [51](../../src/features/billing/summary.ts#L51), [63](../../src/features/billing/summary.ts#L63), [117](../../src/features/billing/summary.ts#L117)
   - [src/features/billing/useBillingActions.ts](../../src/features/billing/useBillingActions.ts) lines [26](../../src/features/billing/useBillingActions.ts#L26)
   - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [166](../../src/features/platform/CouponsScreen.tsx#L166)
   - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [99](../../src/features/platform/InstituteScreen.tsx#L99), [189](../../src/features/platform/InstituteScreen.tsx#L189), [245](../../src/features/platform/InstituteScreen.tsx#L245), [248](../../src/features/platform/InstituteScreen.tsx#L248), [315](../../src/features/platform/InstituteScreen.tsx#L315), [375](../../src/features/platform/InstituteScreen.tsx#L375), [450](../../src/features/platform/InstituteScreen.tsx#L450)
@@ -595,8 +595,8 @@ Students, branches, staff logins and storage against the plan.
 
 - **Returns:** `JSX.Element`
 - **Used in** 3 files, 3 places:
-  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [95](../../src/features/billing/BillingPhone.tsx#L95)
-  - [src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) lines [114](../../src/features/billing/BillingWide.tsx#L114)
+  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [100](../../src/features/billing/BillingPhone.tsx#L100)
+  - [src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) lines [119](../../src/features/billing/BillingWide.tsx#L119)
   - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [285](../../src/features/platform/InstituteScreen.tsx#L285)
 
 #### `PlanStateLabel` — component · [line 160](../../src/features/billing/parts.tsx#L160)
@@ -631,10 +631,10 @@ Canvas .ico: a 40 px rounded tile with an icon.
 
 - **Returns:** `JSX.Element`
 - **Used in** 8 files, 11 places:
-  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [104](../../src/features/billing/BillingPhone.tsx#L104)
+  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [109](../../src/features/billing/BillingPhone.tsx#L109)
   - [src/features/billing/BillingScreen.tsx](../../src/features/billing/BillingScreen.tsx) lines [68](../../src/features/billing/BillingScreen.tsx#L68)
-  - [src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) lines [97](../../src/features/billing/BillingWide.tsx#L97), [125](../../src/features/billing/BillingWide.tsx#L125)
-  - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [100](../../src/features/billing/ChangePlanCard.tsx#L100)
+  - [src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) lines [102](../../src/features/billing/BillingWide.tsx#L102), [130](../../src/features/billing/BillingWide.tsx#L130)
+  - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [108](../../src/features/billing/ChangePlanCard.tsx#L108)
   - [src/features/billing/CheckoutReturnScreen.tsx](../../src/features/billing/CheckoutReturnScreen.tsx) lines [83](../../src/features/billing/CheckoutReturnScreen.tsx#L83)
   - [src/features/billing/PlanStates.tsx](../../src/features/billing/PlanStates.tsx) lines [102](../../src/features/billing/PlanStates.tsx#L102), [181](../../src/features/billing/PlanStates.tsx#L181), [250](../../src/features/billing/PlanStates.tsx#L250)
   - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [116](../../src/features/platform/CouponsScreen.tsx#L116)
@@ -658,7 +658,7 @@ Canvas .row inside a flat card: tile, title and subtitle, right side.
 
 - **Returns:** `JSX.Element`
 - **Used in** 8 files, 12 places:
-  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [114](../../src/features/billing/BillingPhone.tsx#L114), [125](../../src/features/billing/BillingPhone.tsx#L125)
+  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [119](../../src/features/billing/BillingPhone.tsx#L119), [130](../../src/features/billing/BillingPhone.tsx#L130)
   - [src/features/billing/InvoiceList.tsx](../../src/features/billing/InvoiceList.tsx) lines [40](../../src/features/billing/InvoiceList.tsx#L40)
   - [src/features/platform/CouponsScreen.tsx](../../src/features/platform/CouponsScreen.tsx) lines [201](../../src/features/platform/CouponsScreen.tsx#L201)
   - [src/features/platform/InstituteScreen.tsx](../../src/features/platform/InstituteScreen.tsx) lines [377](../../src/features/platform/InstituteScreen.tsx#L377)
@@ -677,7 +677,7 @@ Canvas .eyebrow: small caps section label.
 
 - **Returns:** `JSX.Element`
 - **Used in** 1 file, 2 places:
-  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [112](../../src/features/billing/BillingPhone.tsx#L112), [145](../../src/features/billing/BillingPhone.tsx#L145)
+  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [117](../../src/features/billing/BillingPhone.tsx#L117), [150](../../src/features/billing/BillingPhone.tsx#L150)
 
 #### `Tile` — component · [line 304](../../src/features/billing/parts.tsx#L304)
 
@@ -692,9 +692,9 @@ Canvas .card in its tints (.card.y, .card.ys): 18 radius, 16 padding.
 
 - **Returns:** `JSX.Element`
 - **Used in** 16 files, 120 places:
-  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [44](../../src/features/billing/BillingPhone.tsx#L44), [56](../../src/features/billing/BillingPhone.tsx#L56), [60](../../src/features/billing/BillingPhone.tsx#L60), [65](../../src/features/billing/BillingPhone.tsx#L65), [68](../../src/features/billing/BillingPhone.tsx#L68), [91](../../src/features/billing/BillingPhone.tsx#L91), [93](../../src/features/billing/BillingPhone.tsx#L93), [96](../../src/features/billing/BillingPhone.tsx#L96)
-  - [src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) lines [41](../../src/features/billing/BillingWide.tsx#L41), [56](../../src/features/billing/BillingWide.tsx#L56), [60](../../src/features/billing/BillingWide.tsx#L60), [65](../../src/features/billing/BillingWide.tsx#L65), [70](../../src/features/billing/BillingWide.tsx#L70), [96](../../src/features/billing/BillingWide.tsx#L96), [112](../../src/features/billing/BillingWide.tsx#L112), [118](../../src/features/billing/BillingWide.tsx#L118), [122](../../src/features/billing/BillingWide.tsx#L122), [145](../../src/features/billing/BillingWide.tsx#L145), [147](../../src/features/billing/BillingWide.tsx#L147), [169](../../src/features/billing/BillingWide.tsx#L169)
-  - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [98](../../src/features/billing/ChangePlanCard.tsx#L98), [116](../../src/features/billing/ChangePlanCard.tsx#L116), [121](../../src/features/billing/ChangePlanCard.tsx#L121), [125](../../src/features/billing/ChangePlanCard.tsx#L125), [136](../../src/features/billing/ChangePlanCard.tsx#L136), [200](../../src/features/billing/ChangePlanCard.tsx#L200), [215](../../src/features/billing/ChangePlanCard.tsx#L215), [219](../../src/features/billing/ChangePlanCard.tsx#L219)
+  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [44](../../src/features/billing/BillingPhone.tsx#L44), [56](../../src/features/billing/BillingPhone.tsx#L56), [60](../../src/features/billing/BillingPhone.tsx#L60), [65](../../src/features/billing/BillingPhone.tsx#L65), [68](../../src/features/billing/BillingPhone.tsx#L68), [96](../../src/features/billing/BillingPhone.tsx#L96), [98](../../src/features/billing/BillingPhone.tsx#L98), [101](../../src/features/billing/BillingPhone.tsx#L101)
+  - [src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) lines [41](../../src/features/billing/BillingWide.tsx#L41), [56](../../src/features/billing/BillingWide.tsx#L56), [60](../../src/features/billing/BillingWide.tsx#L60), [65](../../src/features/billing/BillingWide.tsx#L65), [70](../../src/features/billing/BillingWide.tsx#L70), [101](../../src/features/billing/BillingWide.tsx#L101), [117](../../src/features/billing/BillingWide.tsx#L117), [123](../../src/features/billing/BillingWide.tsx#L123), [127](../../src/features/billing/BillingWide.tsx#L127), [150](../../src/features/billing/BillingWide.tsx#L150), [152](../../src/features/billing/BillingWide.tsx#L152), [174](../../src/features/billing/BillingWide.tsx#L174)
+  - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [106](../../src/features/billing/ChangePlanCard.tsx#L106), [124](../../src/features/billing/ChangePlanCard.tsx#L124), [129](../../src/features/billing/ChangePlanCard.tsx#L129), [133](../../src/features/billing/ChangePlanCard.tsx#L133), [144](../../src/features/billing/ChangePlanCard.tsx#L144), [213](../../src/features/billing/ChangePlanCard.tsx#L213), [228](../../src/features/billing/ChangePlanCard.tsx#L228), [232](../../src/features/billing/ChangePlanCard.tsx#L232)
   - [src/features/billing/CheckoutReturnScreen.tsx](../../src/features/billing/CheckoutReturnScreen.tsx) lines [81](../../src/features/billing/CheckoutReturnScreen.tsx#L81), [102](../../src/features/billing/CheckoutReturnScreen.tsx#L102)
   - [src/features/billing/InvoiceScreen.tsx](../../src/features/billing/InvoiceScreen.tsx) lines [60](../../src/features/billing/InvoiceScreen.tsx#L60), [181](../../src/features/billing/InvoiceScreen.tsx#L181)
   - [src/features/billing/PlanStates.tsx](../../src/features/billing/PlanStates.tsx) lines [50](../../src/features/billing/PlanStates.tsx#L50), [61](../../src/features/billing/PlanStates.tsx#L61), [65](../../src/features/billing/PlanStates.tsx#L65), [82](../../src/features/billing/PlanStates.tsx#L82), [114](../../src/features/billing/PlanStates.tsx#L114), [121](../../src/features/billing/PlanStates.tsx#L121), [179](../../src/features/billing/PlanStates.tsx#L179), [192](../../src/features/billing/PlanStates.tsx#L192), [194](../../src/features/billing/PlanStates.tsx#L194), [205](../../src/features/billing/PlanStates.tsx#L205), [213](../../src/features/billing/PlanStates.tsx#L213), [220](../../src/features/billing/PlanStates.tsx#L220)
@@ -721,8 +721,8 @@ Canvas .btn.g with the bad colour (Cancel plan): text only, red.
 
 - **Returns:** `JSX.Element`
 - **Used in** 2 files, 2 places:
-  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [149](../../src/features/billing/BillingPhone.tsx#L149)
-  - [src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) lines [180](../../src/features/billing/BillingWide.tsx#L180)
+  - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [154](../../src/features/billing/BillingPhone.tsx#L154)
+  - [src/features/billing/BillingWide.tsx](../../src/features/billing/BillingWide.tsx) lines [185](../../src/features/billing/BillingWide.tsx#L185)
 
 ### src/features/billing/paymentPage.ts
 
@@ -740,7 +740,7 @@ Canvas .btn.g with the bad colour (Cancel plan): text only, red.
 
 - **Type:** `false`
 - **Used in** 1 file, 1 place:
-  - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [43](../../src/features/billing/ChangePlanCard.tsx#L43)
+  - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [51](../../src/features/billing/ChangePlanCard.tsx#L51)
 
 #### `openPaymentPage` — function · [line 8](../../src/features/billing/paymentPage.ts#L8)
 
@@ -752,7 +752,7 @@ Razorpay's page in the in-app browser ("Keep my plan" mandates).
 
 - **Returns:** `Promise<void>`
 - **Used in** 2 files, 2 places:
-  - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [52](../../src/features/billing/ChangePlanCard.tsx#L52)
+  - [src/features/billing/ChangePlanCard.tsx](../../src/features/billing/ChangePlanCard.tsx) lines [60](../../src/features/billing/ChangePlanCard.tsx#L60)
   - [src/features/billing/useBillingActions.ts](../../src/features/billing/useBillingActions.ts) lines [33](../../src/features/billing/useBillingActions.ts#L33)
 
 ### src/features/billing/paymentPage.web.ts
@@ -1077,7 +1077,7 @@ Billing pages outside /staff (the paused centre's plan picker).
 
 ### src/features/billing/summary.ts
 
-[src/features/billing/summary.ts](../../src/features/billing/summary.ts) · 114 lines
+[src/features/billing/summary.ts](../../src/features/billing/summary.ts) · 123 lines
 
 **Imports**
 
@@ -1098,8 +1098,9 @@ Billing pages outside /staff (the paused centre's plan picker).
 | `stateLabel` | `string` | yes |  |
 | `onTrial` | `boolean` | yes |  |
 | `price` | `string` | yes |  |
-| `per` | `string` | yes | " a month" / " a year" after the price; empty on the trial. |
+| `per` | `string` | yes | " per student a month" / " per student a year" after the price; empty on the trial. |
 | `perWide` | `string` | yes |  |
+| `totalLine` | `string` | yes | "₹2,400 a month for your 60 students" (price per student); empty on the trial. |
 | `nextLine` | `string` | yes | "Next payment 19 Jan 2027 · UPI autopay" (phone). |
 | `billedLine` | `string` | yes | "Billed monthly · next payment on 19 Jan 2027 by UPI autopay" (wide). |
 | `canSwitchYearly` | `boolean` | yes | Yearly offer: on a paid monthly plan only. |
@@ -1112,7 +1113,7 @@ Billing pages outside /staff (the paused centre's plan picker).
 - **Used in** 1 file, 1 place:
   - [src/features/billing/BillingPhone.tsx](../../src/features/billing/BillingPhone.tsx) lines [18](../../src/features/billing/BillingPhone.tsx#L18)
 
-#### `billingSummary` — function · [line 33](../../src/features/billing/summary.ts#L33)
+#### `billingSummary` — function · [line 35](../../src/features/billing/summary.ts#L35)
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
