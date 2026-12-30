@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { cleanString } from '@/lib/text';
 import { optionalRupees, toPaise } from '@/features/fees/schema';
 import { RUPEES_PATTERN } from '@/lib/money';
 import { ADMIN_PERMISSIONS } from '@/services/api';
@@ -10,27 +11,21 @@ import { ADMIN_PERMISSIONS } from '@/services/api';
 export const USERNAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{2,29}$/;
 const PHONE_PATTERN = /^\+?[0-9 ]{6,20}$/;
 
-export const usernameSchema = z
-  .string()
-  .trim()
+export const usernameSchema = cleanString()
   .min(1, 'accounts.errors.required')
   .regex(USERNAME_PATTERN, 'accounts.errors.usernameFormat');
 
-const optionalEmail = z
-  .string()
-  .trim()
-  .refine((v) => v === '' || z.email().safeParse(v).success, 'accounts.errors.email');
-const optionalPhone = z
-  .string()
-  .trim()
-  .refine((v) => v === '' || PHONE_PATTERN.test(v), 'accounts.errors.phone');
+const optionalEmail = cleanString().refine(
+  (v) => v === '' || z.email().safeParse(v).success,
+  'accounts.errors.email',
+);
+const optionalPhone = cleanString().refine(
+  (v) => v === '' || PHONE_PATTERN.test(v),
+  'accounts.errors.phone',
+);
 
 export const personDetailsSchema = z.object({
-  fullName: z
-    .string()
-    .trim()
-    .min(1, 'accounts.errors.required')
-    .max(120, 'accounts.errors.tooLong'),
+  fullName: cleanString().min(1, 'accounts.errors.required').max(120, 'accounts.errors.tooLong'),
   contactEmail: optionalEmail,
   contactPhone: optionalPhone,
 });
@@ -42,7 +37,7 @@ const optionalDate = z.string().refine((v) => v === '' || ISO_DATE.test(v), 'acc
 /** Staff only: students keep these in their admission details. */
 const staffInfo = {
   dateOfBirth: optionalDate,
-  address: z.string().trim().max(300, 'accounts.errors.tooLong'),
+  address: cleanString().max(300, 'accounts.errors.tooLong'),
 };
 
 /** Edit form of an Admin, and the SuperAdmin's own details. */
@@ -64,7 +59,7 @@ export const PAY_MODELS = ['fixed_monthly', 'per_lecture', 'per_hour'] as const;
 /** Edit form of a teacher; the rate is typed in rupees. */
 export const teacherSchema = personDetailsSchema.extend({
   payModel: z.enum(PAY_MODELS),
-  rate: z.string().trim().regex(RUPEES_PATTERN, 'accounts.errors.amount'),
+  rate: cleanString().regex(RUPEES_PATTERN, 'accounts.errors.amount'),
   branchIds: z.array(z.string()).min(1, 'accounts.errors.pickBranch'),
   subjectIds: z.array(z.string()),
 });
@@ -76,27 +71,17 @@ export type EditTeacherForm = z.input<typeof editTeacherSchema>;
 export const newTeacherSchema = editTeacherSchema.extend({ username: usernameSchema });
 export type NewTeacherForm = z.input<typeof newTeacherSchema>;
 
-const optionalText = (max: number) => z.string().trim().max(max, 'accounts.errors.tooLong');
+const optionalText = (max: number) => cleanString().max(max, 'accounts.errors.tooLong');
 
 /** Student and parent details: the profile's edit form and admission step 1. */
 export const studentSchema = z.object({
-  fullName: z
-    .string()
-    .trim()
-    .min(1, 'accounts.errors.required')
-    .max(120, 'accounts.errors.tooLong'),
+  fullName: cleanString().min(1, 'accounts.errors.required').max(120, 'accounts.errors.tooLong'),
   dateOfBirth: optionalDate,
   schoolName: optionalText(120),
   studentPhone: optionalPhone,
   address: optionalText(300),
-  parentName: z
-    .string()
-    .trim()
-    .min(2, 'accounts.errors.required')
-    .max(100, 'accounts.errors.tooLong'),
-  parentPhone: z
-    .string()
-    .trim()
+  parentName: cleanString().min(2, 'accounts.errors.required').max(100, 'accounts.errors.tooLong'),
+  parentPhone: cleanString()
     .min(1, 'accounts.errors.required')
     .refine((v) => PHONE_PATTERN.test(v), 'accounts.errors.phone'),
   parentEmail: optionalEmail,
@@ -112,12 +97,12 @@ export const admissionSchema = studentSchema
     relation: z.enum(RELATIONS),
     batchId: z.string().min(1, 'accounts.errors.chooseBatch'),
     paperConsent: z.boolean(),
-    consentFormNo: z.string().trim().max(40, 'accounts.errors.tooLong'),
-    consentGivenBy: z.string().trim().max(100, 'accounts.errors.tooLong'),
+    consentFormNo: cleanString().max(40, 'accounts.errors.tooLong'),
+    consentGivenBy: cleanString().max(100, 'accounts.errors.tooLong'),
     // Fee step (Unit 19): optional; the plan copies the batch fee.
     feeDiscount: optionalRupees,
     feeScholarship: optionalRupees,
-    feeNote: z.string().trim().max(200, 'fees.errors.reason'),
+    feeNote: cleanString().max(200, 'fees.errors.reason'),
   })
   .superRefine((value, ctx) => {
     const reduced = toPaise(value.feeDiscount) > 0 || toPaise(value.feeScholarship) > 0;

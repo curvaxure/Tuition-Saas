@@ -4,6 +4,7 @@
 import { z } from 'npm:zod@4';
 
 import type { Sheet } from './xlsx.ts';
+import { cleanString, cleanText } from './text.ts';
 
 export const MAX_ROWS = 5000;
 export const IMPORT_BATCH = 25;
@@ -123,7 +124,7 @@ export function usernameCandidates(sheet: Sheet, map: Partial<Record<Column, num
   const out = new Set<string>();
   for (const cells of sheet.slice(1)) {
     const roll = map.roll !== undefined ? (cells[map.roll] ?? '').trim() : '';
-    const name = map.name !== undefined ? (cells[map.name] ?? '').trim() : '';
+    const name = map.name !== undefined ? cleanText(cells[map.name] ?? '') : '';
     if (roll) out.add(roll.toLowerCase());
     else if (name) {
       const base = usernameFromName(name);
@@ -239,11 +240,11 @@ export const importStudentsInput = z.discriminatedUnion('action', [
             .int()
             .min(2)
             .max(MAX_ROWS + 1),
-          name: z.string().trim().min(1).max(120),
+          name: cleanString().min(1).max(120),
           username: z.string().trim().regex(USERNAME),
           batch_id: id,
           branch_id: id,
-          parent_name: z.string().trim().max(100),
+          parent_name: cleanString().max(100),
           parent_phone: z.string().trim().regex(PHONE),
           fees_due_paise: z.int().min(0).max(100_000_000).nullable(),
         }),

@@ -27,10 +27,18 @@ test('removing a teacher assignment asks for the count and passes when a row wen
   expect(mockDelete).toHaveBeenCalledWith({ count: 'exact' });
 });
 
-test('a delete that removed nothing is not allowed, like the delete functions', async () => {
+test('a delete that removed nothing says someone else removed it first', async () => {
   mockResult.mockResolvedValue({ error: null, count: 0 });
-  await expect(removeAssignment('a1')).rejects.toMatchObject({ code: 'not_allowed' });
-  await expect(deleteHolidays(['h1', 'h2'])).rejects.toMatchObject({ code: 'not_allowed' });
+  await expect(removeAssignment('a1')).rejects.toMatchObject({ code: 'gone' });
+  await expect(deleteHolidays(['h1', 'h2'])).rejects.toMatchObject({ code: 'gone' });
+});
+
+test('a refused delete (42501) names a deletion as a possible cause', async () => {
+  mockResult.mockResolvedValue({
+    error: { code: '42501', message: 'not allowed' },
+    count: null,
+  } as unknown as { error: null; count: null });
+  await expect(removeAssignment('a1')).rejects.toMatchObject({ code: 'change_refused' });
 });
 
 test('deleting holidays passes when at least one went', async () => {

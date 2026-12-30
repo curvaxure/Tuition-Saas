@@ -1,6 +1,5 @@
 // Canvas W-Site-Demo and W-Site-Contact: the form card on the right.
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation } from '@tanstack/react-query';
 import { Link } from 'expo-router';
 import { Check } from 'lucide-react-native';
 import { useState } from 'react';
@@ -14,6 +13,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { Platform, TextInput, View } from 'react-native';
 
+import { useMutation } from '@/lib/useMutation';
 import { Button, ChipGroup, Text, TextField } from '@/components/ui';
 import { toAppError } from '@/lib/errors';
 import {

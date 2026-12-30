@@ -2,7 +2,7 @@
 // through database functions or the make-report-card Edge Function that
 // check who may (context/specs/31-exams-marks.md, 32-report-cards.md).
 // Every error leaves this file as an AppError.
-import { toAppError } from '@/lib/errors';
+import { toAppError, toChangeError } from '@/lib/errors';
 import type { Json as DbJson } from '@/types/database.types';
 
 import { invokeFunction } from './functions';
@@ -10,6 +10,12 @@ import { supabase } from './supabaseClient';
 
 function fail(error: unknown): never {
   throw toAppError(error);
+}
+
+/** An edit or delete of an item the person had open (isChange): a missing
+ *  or refused row says it may have been deleted (lib/errors.ts). */
+function failChange(error: unknown, isChange: unknown = true): never {
+  throw isChange ? toChangeError(error) : toAppError(error);
 }
 
 /** SQL null for an argument without a default (see contentApi). */
@@ -229,13 +235,13 @@ export async function saveExam(input: ExamInput): Promise<string> {
       exam_date: s.examDate,
     })) as unknown as DbJson,
   });
-  if (error) fail(error);
+  if (error) failChange(error, input.id);
   return data;
 }
 
 export async function deleteExam(id: string): Promise<void> {
   const { error } = await supabase.rpc('delete_exam', { p_id: id });
-  if (error) fail(error);
+  if (error) failChange(error);
 }
 
 export async function publishResults(id: string): Promise<void> {

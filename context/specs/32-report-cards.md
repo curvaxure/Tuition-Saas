@@ -28,6 +28,10 @@ own from Me → Exams and results.
   the results screen); attendance in the batch this year up to the last
   day of the exam (present and late count as attended); signature lines
   for the teacher and the branch head. Marks only, no grades.
+  Indian-script names (Devanagari and the others) print in Latin letters
+  only until a shaped Unicode font is added (pdf-lib cannot shape them;
+  `_shared/pdfText.ts`, 2026-12-30). Long names, batch, exam and subject
+  names wrap inside their column and shrink if needed.
 - **Telling the student:** inbox and push the first time their report card
   is made ("Report card: <exam>"), no email; not again when it is remade.
 - **Storage:** a file of area `report_card` on R2
@@ -37,7 +41,8 @@ own from Me → Exams and results.
   caller checks rights and returns the students; then per student (four
   at a time) `report_card_for_pdf()` → PDF → R2 → `attach_report_card()`
   (service role). A student whose PDF fails is returned in `failed`; the
-  others stand. Up to 200 named students per call, or the whole exam.
+  others stand. When none could be stored because R2 refused them, the
+  answer is `storage_failed` (502). Up to 200 named students per call, or the whole exam.
 - Error hint: `exam_not_published`.
 
 ## Verify when done

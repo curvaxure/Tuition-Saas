@@ -66,7 +66,9 @@ export function TextField({
           editable={!disabled}
           placeholderTextColor={colors['--text-muted']}
           style={multiline ? { textAlignVertical: 'top' } : undefined}
-          className="flex-1 py-3 font-sans text-body text-primary web:outline-none"
+          // min-w-0: on web an <input> will not shrink below its default
+          // width, which pushed the show-password eye out of the box at 360 px.
+          className="min-w-0 flex-1 py-3 font-sans text-body text-primary web:outline-none"
           onFocus={(e) => {
             setFocused(true);
             onFocus?.(e);

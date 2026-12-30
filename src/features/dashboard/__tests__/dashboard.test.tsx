@@ -163,3 +163,20 @@ test('the SuperAdmin with all branches gets totals and a branch table', async ()
   expect(mockSetBranch).toHaveBeenCalledWith('br2');
   expect(mockOverview).toHaveBeenCalledWith(null);
 });
+
+test('a month with only a refund shows ₹0 collected and the refund on its own line', async () => {
+  Object.assign(mockWorking, { branchId: null, isSuperAdmin: true });
+  mockOverview.mockResolvedValue([
+    today({ collectedMonthPaise: 0 }),
+    today({ branchId: 'br2', branchName: 'Kothrud', collectedMonthPaise: -2_500_00 }),
+  ]);
+  await wrap(<DashboardScreen />);
+  expect(await screen.findByText('Collected this month')).toBeTruthy();
+  expect(screen.queryByText(/₹-/)).toBeNull();
+  // Down from ₹2,00,000 in Nov to ₹0: 100%, never more.
+  expect(
+    screen.getByText('▼ 100% vs Nov 2026 · ₹2,500 more refunded than received'),
+  ).toBeTruthy();
+  // The branch table shows ₹0 with the refund under it.
+  expect(screen.getByText('₹2,500 more refunded than received')).toBeTruthy();
+});

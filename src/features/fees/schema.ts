@@ -1,11 +1,10 @@
 import { z } from 'zod';
 
+import { cleanString } from '@/lib/text';
 import { addDays, isIsoDate, todayIst } from '@/lib/dates';
 import { RUPEES_PATTERN, rupeesToPaise } from '@/lib/money';
 
-const rupees = z
-  .string()
-  .trim()
+const rupees = cleanString()
   .regex(RUPEES_PATTERN, 'fees.errors.amount')
   .refine((text) => rupeesToPaise(text) > 0, 'fees.errors.amount');
 
@@ -13,7 +12,7 @@ export const paymentSchema = z
   .object({
     amount: rupees,
     mode: z.enum(['cash', 'upi', 'bank', 'cheque']),
-    reference: z.string().trim().max(60, 'fees.errors.referenceLong'),
+    reference: cleanString().max(60, 'fees.errors.referenceLong'),
     paidOn: z.string().refine(isIsoDate, 'fees.errors.date'),
   })
   .superRefine((value, ctx) => {
@@ -26,12 +25,12 @@ export const paymentSchema = z
 export type PaymentForm = z.input<typeof paymentSchema>;
 
 export const reverseSchema = z.object({
-  reason: z.string().trim().min(3, 'fees.errors.reason').max(300, 'fees.errors.reason'),
+  reason: cleanString().min(3, 'fees.errors.reason').max(300, 'fees.errors.reason'),
 });
 
 export type ReverseForm = z.input<typeof reverseSchema>;
 
-const feeRupees = z.string().trim().regex(RUPEES_PATTERN, 'fees.errors.amount');
+const feeRupees = cleanString().regex(RUPEES_PATTERN, 'fees.errors.amount');
 
 export const batchFeeSchema = z
   .object({
@@ -56,17 +55,17 @@ export const batchFeeSchema = z
 export type BatchFeeForm = z.input<typeof batchFeeSchema>;
 
 /** Rupees or empty (an empty amount is zero). */
-export const optionalRupees = z
-  .string()
-  .trim()
-  .refine((text) => text === '' || RUPEES_PATTERN.test(text), 'fees.errors.amount');
+export const optionalRupees = cleanString().refine(
+  (text) => text === '' || RUPEES_PATTERN.test(text),
+  'fees.errors.amount',
+);
 
 export const planSchema = z
   .object({
     discount: optionalRupees,
     scholarship: optionalRupees,
     opening: optionalRupees,
-    note: z.string().trim().max(200, 'fees.errors.reason'),
+    note: cleanString().max(200, 'fees.errors.reason'),
   })
   .superRefine((value, ctx) => {
     const reduced =
@@ -84,14 +83,14 @@ export const toPaise = (text: string) => (text.trim() ? rupeesToPaise(text) : 0)
 export const adjustmentSchema = z.object({
   kind: z.enum(['discount', 'scholarship', 'fine', 'waiver']),
   amount: rupees,
-  reason: z.string().trim().min(3, 'fees.errors.reason').max(300, 'fees.errors.reason'),
+  reason: cleanString().min(3, 'fees.errors.reason').max(300, 'fees.errors.reason'),
 });
 
 export type AdjustmentForm = z.input<typeof adjustmentSchema>;
 
 export const refundSchema = paymentSchema.and(
   z.object({
-    reason: z.string().trim().min(3, 'fees.errors.reason').max(300, 'fees.errors.reason'),
+    reason: cleanString().min(3, 'fees.errors.reason').max(300, 'fees.errors.reason'),
   }),
 );
 
@@ -99,9 +98,7 @@ export type RefundForm = z.input<typeof refundSchema>;
 
 export const fineSettingsSchema = z.object({
   enabled: z.boolean(),
-  graceDays: z
-    .string()
-    .trim()
+  graceDays: cleanString()
     .regex(/^\d{1,2}$/, 'fees.errors.graceDays')
     .refine((text) => Number(text) <= 90, 'fees.errors.graceDays'),
   amount: rupees.refine((text) => {

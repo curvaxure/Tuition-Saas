@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { cleanString } from '@/lib/text';
 import { isIsoDate } from '@/lib/dates';
 
 // Form schemas for the setup screens. They repeat the database checks
@@ -23,25 +24,17 @@ export type SetupMessageKey =
 const message = (key: SetupMessageKey) => ({ message: key });
 
 const name = (max: number) =>
-  z
-    .string()
-    .trim()
-    .min(1, message('setup.errors.required'))
-    .max(max, message('setup.errors.tooLong'));
+  cleanString().min(1, message('setup.errors.required')).max(max, message('setup.errors.tooLong'));
 
 const optionalText = (max: number) =>
-  z
-    .string()
-    .trim()
+  cleanString()
     .max(max, message('setup.errors.tooLong'))
     .transform((value) => (value === '' ? null : value));
 
 const isoDate = z.string().refine(isIsoDate, message('setup.errors.date'));
 
 const wholeNumber = (min: number, max: number, key: SetupMessageKey) =>
-  z
-    .string()
-    .trim()
+  cleanString()
     .refine((value) => /^\d+$/.test(value) && Number(value) >= min && Number(value) <= max, {
       ...message(key),
     })
@@ -50,16 +43,12 @@ const wholeNumber = (min: number, max: number, key: SetupMessageKey) =>
 const picked = z.string().min(1, message('setup.errors.pick'));
 
 export const branchSchema = z.object({
-  code: z
-    .string()
-    .trim()
+  code: cleanString()
     .transform((value) => value.toUpperCase())
     .refine((value) => /^[A-Z]{4}$/.test(value), message('setup.errors.branchCode')),
   name: name(120),
   address: optionalText(500),
-  phone: z
-    .string()
-    .trim()
+  phone: cleanString()
     .refine(
       (value) => value === '' || /^\+?[0-9 ]{6,20}$/.test(value),
       message('setup.errors.phone'),
@@ -71,10 +60,10 @@ export const branchSchema = z.object({
 
 export const yearSchema = z
   .object({
-    label: z
-      .string()
-      .trim()
-      .refine((value) => /^\d{4}-\d{2}$/.test(value), message('setup.errors.yearLabel')),
+    label: cleanString().refine(
+      (value) => /^\d{4}-\d{2}$/.test(value),
+      message('setup.errors.yearLabel'),
+    ),
     startsOn: isoDate,
     endsOn: isoDate,
   })

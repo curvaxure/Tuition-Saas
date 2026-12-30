@@ -37,7 +37,16 @@ jest.mock('@/features/auth/SessionProvider', () => ({
   useSession: () => ({
     state: {
       status: 'signedIn',
-      user: { userId: 'a1', profile: { role: 'admin', permissions: ['enquiries', 'accounts'] } },
+      user: {
+        userId: 'a1',
+        profile: {
+          role: 'admin',
+          permissions: ['enquiries', 'accounts'],
+          levels: jest
+            .requireActual('@/lib/staffLevels')
+            .levelsFromSwitches(['enquiries', 'accounts']),
+        },
+      },
     },
   }),
 }));
@@ -103,6 +112,22 @@ describe('enquiry rules', () => {
       'source',
       'studentName',
     ]);
+  });
+
+  it('refuses a name made only of zero-width spaces', () => {
+    const draft = {
+      studentName: '\u200B\u200B\u2060',
+      parentName: '',
+      phone: '98765 43210',
+      email: '',
+      classId: '',
+      schoolName: '',
+      source: 'walk_in',
+      status: 'new' as const,
+      followUpOn: '',
+      notes: '',
+    };
+    expect(Object.keys(checkDraft(draft))).toEqual(['studentName']);
   });
 });
 

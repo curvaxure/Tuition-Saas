@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { cleanString } from '@/lib/text';
 import { isIsoDate } from '@/lib/dates';
 
 // Form schemas for the timetable screens. They repeat the database checks
@@ -28,9 +29,7 @@ export function minutesOf(value: string): number {
   return (h ?? 0) * 60 + (m ?? 0);
 }
 
-const meetLink = z
-  .string()
-  .trim()
+const meetLink = cleanString()
   .max(300, message('setup.errors.tooLong'))
   .refine(
     (value) => value === '' || /^https:\/\/\S{4,}$/.test(value),
@@ -109,9 +108,7 @@ export type LectureValues = z.output<typeof lectureSchema>;
 
 /** Cancelling a lecture needs a reason (students see it). */
 export const cancelSchema = z.object({
-  reason: z
-    .string()
-    .trim()
+  reason: cleanString()
     .min(1, message('timetable.errors.reason'))
     .max(300, message('setup.errors.tooLong')),
 });
@@ -125,7 +122,7 @@ export const moveSchema = z
     startsAt: time,
     endsAt: time,
     roomId: z.string(),
-    reason: z.string().trim().max(300, message('setup.errors.tooLong')),
+    reason: cleanString().max(300, message('setup.errors.tooLong')),
   })
   .refine(lengthOk, { ...message('timetable.errors.length'), path: ['endsAt'] });
 

@@ -18,6 +18,7 @@ import {
   FormTextField,
   useSaveError,
 } from '@/components/formFields';
+import { useSetupRights } from './rights';
 import { ManageChildren, ManageForm, ManagePage } from './manage';
 import {
   useBatches,
@@ -285,6 +286,8 @@ function BatchEditor({
   onDone: () => void;
 }) {
   const { t } = useTranslation();
+  // Making inactive needs the Full level (office staff levels, M5).
+  const { full: canDeactivate } = useSetupRights();
   const toast = useToast();
   const save = useSaveBatch(branchId, year.id);
   const saveError = useSaveError(save.error);
@@ -388,7 +391,9 @@ function BatchEditor({
         min={year.startsOn}
         max={year.endsOn}
       />
-      {batch ? <FormCheckbox control={control} name="isActive" label={t('setup.active')} /> : null}
+      {batch && canDeactivate ? (
+        <FormCheckbox control={control} name="isActive" label={t('setup.active')} />
+      ) : null}
     </ManageForm>
   );
 }

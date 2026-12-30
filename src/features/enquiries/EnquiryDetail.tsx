@@ -15,6 +15,7 @@ import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, ScrollView, View } from 'react-native';
 
+import { useStaffRights } from '@/features/auth/useStaffRights';
 import { Dialog } from '@/components/Dialog';
 import { ChoiceChips } from '@/components/editor';
 import {
@@ -118,7 +119,9 @@ export function EnquiryDetail({
   const { t } = useTranslation();
   const wide = useBreakpoint() !== 'phone';
   const toast = useToast();
-  const rights = useAccountRights();
+  const rights = useAccountRights('students');
+  // Deleting needs Enquiries at Full (M5 levels: Full adds delete).
+  const canDelete = useStaffRights('enquiries').full;
   const { state } = useSession();
   const me = state.status === 'signedIn' ? (state.user.profile.fullName ?? '') : '';
   const save = useSaveEnquiry();
@@ -347,16 +350,18 @@ export function EnquiryDetail({
             <Card className="gap-3.5">
               <View className="flex-row items-center justify-between gap-2">
                 <Heading variant="heading">{t('enquiries.fields.notes')}</Heading>
-                <Pressable
-                  accessibilityRole="button"
-                  hitSlop={10}
-                  onPress={() => setAsking(true)}
-                  className="hover:opacity-80 active:opacity-70"
-                >
-                  <Text variant="label" tone="error">
-                    {t('enquiries.delete')}
-                  </Text>
-                </Pressable>
+                {canDelete ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    hitSlop={10}
+                    onPress={() => setAsking(true)}
+                    className="hover:opacity-80 active:opacity-70"
+                  >
+                    <Text variant="label" tone="error">
+                      {t('enquiries.delete')}
+                    </Text>
+                  </Pressable>
+                ) : null}
               </View>
               {noteList ? <View>{noteList}</View> : null}
               {noteInput}
@@ -419,14 +424,16 @@ export function EnquiryDetail({
             right={<Icon icon={ChevronRight} tone="muted" />}
             onPress={onEdit}
           />
-          <ListItem
-            left={<IconTile icon={Trash2} tone="r" />}
-            title={t('enquiries.delete')}
-            subtitle={t('enquiries.deleteSub')}
-            right={<Icon icon={ChevronRight} tone="muted" />}
-            onPress={() => setAsking(true)}
-            divider
-          />
+          {canDelete ? (
+            <ListItem
+              left={<IconTile icon={Trash2} tone="r" />}
+              title={t('enquiries.delete')}
+              subtitle={t('enquiries.deleteSub')}
+              right={<Icon icon={ChevronRight} tone="muted" />}
+              onPress={() => setAsking(true)}
+              divider
+            />
+          ) : null}
         </Card>
       </ScrollView>
       {confirm}

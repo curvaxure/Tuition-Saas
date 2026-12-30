@@ -15,8 +15,7 @@ export function useAuditLog(filter: api.AuditFilter, enabled = true) {
     queryKey: auditKeys.list(filter),
     queryFn: ({ pageParam }) => api.listAudit(filter, pageParam),
     initialPageParam: null as number | null,
-    getNextPageParam: (last) =>
-      last.length === api.AUDIT_PAGE ? (last[last.length - 1]?.id ?? null) : null,
+    getNextPageParam: (last) => last.next,
     enabled,
   });
 }

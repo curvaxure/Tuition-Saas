@@ -7,10 +7,12 @@ import { View } from 'react-native';
 import type { z } from 'zod';
 
 import { Text, useToast } from '@/components/ui';
+import { todayIst } from '@/lib/dates';
 import type { AcademicYear, Branch } from '@/services/api';
 import type { Batch, SubjectRow } from '@/services/setupApi';
 
 import { FormCheckbox, FormPickList, FormTextField, useSaveError } from '@/components/formFields';
+import { useSetupRights } from './rights';
 import { groupByName, type NameGroup } from './grouping';
 import { ManageChildren, ManageForm, ManagePage } from './manage';
 import { useApplySubject, useBatches, useSubjects } from './queries';
@@ -55,6 +57,21 @@ export function SubjectsSection({
     (batches.data ?? []).filter((batch) =>
       group.rows.some((row) => batch.subjectIds.includes(row.id)),
     );
+  // A subject that active batches of a year still running study cannot be
+  // made inactive (the database refuses too, hint subject_in_use).
+  const yearRunning = year !== undefined && year.endsOn >= todayIst();
+  const usedBy = (group: NameGroup<SubjectRow>) =>
+    group.isActive && yearRunning
+      ? batchesOf(group)
+          .filter((batch) => batch.isActive)
+          .map((batch) => batch.name)
+      : [];
+  const inUseText = (group: NameGroup<SubjectRow>) => {
+    const names = usedBy(group);
+    return names.length
+      ? t('setup.subjects.inUse', { count: names.length, batches: names.join(', ') })
+      : undefined;
+  };
   const inBranches = (group: NameGroup<SubjectRow>) =>
     group.branchIds.map((id) => branchName.get(id) ?? '').join(', ');
   const status = (group: NameGroup<SubjectRow>) =>
@@ -122,23 +139,28 @@ export function SubjectsSection({
                 emptyText={t('setup.subjects.noBatches')}
               />
             ) : undefined,
+          lock: inUseText(group),
         };
       }}
-      form={(key, done) => (
-        <SubjectEditor
-          key={key ?? 'new'}
-          group={key ? (byKey.get(key) ?? null) : null}
-          branches={branches}
-          workingBranchId={branchId}
-          multiBranch={multiBranch}
-          year={year}
-          batches={canEditBatches ? (batches.data ?? []) : []}
-          onDone={done}
-        />
-      )}
+      form={(key, done) => {
+        const group = key ? (byKey.get(key) ?? null) : null;
+        return (
+          <SubjectEditor
+            key={key ?? 'new'}
+            group={group}
+            branches={branches}
+            workingBranchId={branchId}
+            multiBranch={multiBranch}
+            year={year}
+            batches={canEditBatches ? (batches.data ?? []) : []}
+            inUseText={group ? inUseText(group) : undefined}
+            onDone={done}
+          />
+        );
+      }}
       danger={(key) => {
         const group = byKey.get(key);
-        if (!group?.isActive) return null;
+        if (!group?.isActive || usedBy(group).length > 0) return null;
         return {
           label: t('setup.manage.makeInactive'),
           confirmTitle: t('setup.manage.makeInactiveTitle', { name: group.name }),
@@ -165,6 +187,7 @@ function SubjectEditor({
   multiBranch,
   year,
   batches,
+  inUseText,
   onDone,
 }: {
   group: NameGroup<SubjectRow> | null;
@@ -173,9 +196,13 @@ function SubjectEditor({
   multiBranch: boolean;
   year: AcademicYear | undefined;
   batches: readonly Batch[];
+  /** Set when active batches study it: then it cannot be made inactive. */
+  inUseText?: string;
   onDone: () => void;
 }) {
   const { t } = useTranslation();
+  // Making inactive needs the Full level (office staff levels, M5).
+  const { full: canDeactivate } = useSetupRights();
   const toast = useToast();
   const apply = useApplySubject();
   const saveError = useSaveError(apply.error);
@@ -229,7 +256,14 @@ function SubjectEditor({
       errorMessage={saveError}
     >
       <FormTextField control={control} name="name" label={t('setup.subjects.name')} />
-      {group ? <FormCheckbox control={control} name="isActive" label={t('setup.active')} /> : null}
+      {group && canDeactivate && !inUseText ? (
+        <FormCheckbox control={control} name="isActive" label={t('setup.active')} />
+      ) : null}
+      {group && canDeactivate && inUseText ? (
+        <Text variant="small" tone="muted">
+          {inUseText}
+        </Text>
+      ) : null}
       {multiBranch ? (
         <View className="gap-1">
           <FormPickList

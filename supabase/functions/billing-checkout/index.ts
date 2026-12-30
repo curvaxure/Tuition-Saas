@@ -23,6 +23,7 @@ import {
   type RazorpayKeys,
 } from '../_shared/razorpay.ts';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
+import { secret } from '../_shared/env.ts';
 
 interface Context {
   centre_id: string;
@@ -193,7 +194,7 @@ Deno.serve(
     const centreId = (mine.data as { centre_id: string }[] | null)?.[0]?.centre_id;
     if (!centreId) throw new FunctionError('not_allowed');
 
-    const keys = keysFromEnv((name) => Deno.env.get(name));
+    const keys = keysFromEnv(secret);
     if (!keys) throw new FunctionError('not_set_up');
 
     switch (body.action) {

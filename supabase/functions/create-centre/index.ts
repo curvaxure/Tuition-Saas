@@ -6,6 +6,7 @@
 import { z } from 'npm:zod@4';
 
 import { clientsFor } from '../_shared/clients.ts';
+import { cleanString } from '../_shared/text.ts';
 import { FunctionError, fromDbError, handle, json, readJson } from '../_shared/http.ts';
 
 const input = z.object({
@@ -14,10 +15,10 @@ const input = z.object({
     .trim()
     .toLowerCase()
     .regex(/^[a-z0-9][a-z0-9-]{2,29}$/),
-  name: z.string().trim().min(1).max(120),
+  name: cleanString().min(1).max(120),
   kind: z.enum(['solo', 'institute']),
-  owner_name: z.string().trim().min(1).max(120),
-  city: z.string().trim().max(80).optional(),
+  owner_name: cleanString().min(1).max(120),
+  city: cleanString().max(80).optional(),
   phone: z
     .string()
     .trim()

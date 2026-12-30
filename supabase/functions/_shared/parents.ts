@@ -4,6 +4,7 @@
 import { z } from 'npm:zod@4';
 
 import { USERNAME } from './accounts.ts';
+import { cleanString } from './text.ts';
 
 const PHONE = /^\+?[0-9 ]{6,20}$/;
 /** Empty strings from forms count as "not given". */
@@ -18,7 +19,7 @@ export const RELATIONS = ['mother', 'father', 'guardian'] as const;
 export const createParentLoginInput = z.object({
   student_id: z.uuid(),
   username: z.string().trim().regex(USERNAME),
-  full_name: z.string().trim().min(2).max(100),
+  full_name: cleanString().min(2).max(100),
   relation: z.enum(RELATIONS),
   contact_phone: optional(z.string().trim().regex(PHONE)),
   contact_email: optional(z.email().max(254)),

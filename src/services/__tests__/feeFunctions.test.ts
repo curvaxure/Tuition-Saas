@@ -72,7 +72,7 @@ describe('money text', () => {
   });
 
   it('keeps PDF text to characters the standard font has', () => {
-    expect(pdfSafe('centre’s — ₹10 आरव')).toBe("centre's - Rs.10 ???");
+    expect(pdfSafe('centre’s — ₹10 आरव')).toBe("centre's - Rs.10 Aarav");
   });
 });
 

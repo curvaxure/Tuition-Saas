@@ -122,6 +122,7 @@ export type AppErrorCode =
   | 'gstin_format'
   | 'branch_limit'
   | 'branch_in_use'
+  | 'subject_in_use'
   | 'onboarding_order'
   | 'import_file'
   | 'import_headings'
@@ -140,6 +141,9 @@ export type AppErrorCode =
   | 'not_on_trial'
   | 'confirm_text'
   | 'reason_required'
+  | 'storage_failed'
+  | 'gone'
+  | 'change_refused'
   | 'unknown';
 
 const MESSAGE_KEYS = {
@@ -263,6 +267,7 @@ const MESSAGE_KEYS = {
   gstin_format: 'errors.gstinFormat',
   branch_limit: 'errors.branchLimit',
   branch_in_use: 'errors.branchInUse',
+  subject_in_use: 'errors.subjectInUse',
   onboarding_order: 'errors.onboardingOrder',
   import_file: 'errors.importFile',
   import_headings: 'errors.importHeadings',
@@ -281,6 +286,9 @@ const MESSAGE_KEYS = {
   not_on_trial: 'errors.notOnTrial',
   confirm_text: 'errors.confirmText',
   reason_required: 'errors.reasonRequired',
+  storage_failed: 'errors.storageFailed',
+  gone: 'errors.gone',
+  change_refused: 'errors.changeRefused',
   unknown: 'errors.somethingWentWrong',
 } as const;
 
@@ -473,6 +481,7 @@ const HINTS: Record<string, AppErrorCode> = {
   gstin_format: 'gstin_format',
   branch_limit: 'branch_limit',
   branch_in_use: 'branch_in_use',
+  subject_in_use: 'subject_in_use',
   onboarding_class_missing: 'onboarding_order',
   import_file: 'import_file',
   import_headings: 'import_headings',
@@ -549,4 +558,19 @@ export function toAppError(error: unknown): AppError {
     return new AppError('network', { cause: error });
   }
   return new AppError('unknown', { cause: error });
+}
+
+/**
+ * For an edit or delete of an item the person already had open. A missing
+ * row (PGRST116 from .single(), P0002, a function's not_found, or an update
+ * that matched 0 rows) means someone else deleted or changed it: 'gone'.
+ * Our SQL answers 42501 for a missing item too, so it never says whether
+ * the item exists (code-standards.md, "Deletes"); on a change that becomes
+ * 'change_refused', which names both causes instead of only "no access".
+ */
+export function toChangeError(error: unknown): AppError {
+  const appError = toAppError(error);
+  if (appError.code === 'not_found') return new AppError('gone', { cause: error });
+  if (appError.code === 'not_allowed') return new AppError('change_refused', { cause: error });
+  return appError;
 }

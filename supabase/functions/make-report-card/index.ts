@@ -4,9 +4,11 @@
 //   student the data is read, the PDF made and stored on R2, then linked
 //   by attach_report_card() (which tells the student the first time).
 //   A student whose PDF fails is listed in `failed`; the others stand.
+//   When none could be stored because R2 refused them, the answer is
+//   storage_failed (502) so the app can say the files couldn't be saved.
 import { clientsFor } from '../_shared/clients.ts';
 import { FunctionError, fromDbError, handle, json, readJson } from '../_shared/http.ts';
-import { bucketFromEnv } from '../_shared/r2.ts';
+import { bucketFromEnv, putObject } from '../_shared/r2.ts';
 import type { Logo } from '../_shared/receipt.ts';
 import {
   buildReportCardPdf,
@@ -14,6 +16,7 @@ import {
   type ReportCardData,
 } from '../_shared/reportCard.ts';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
+import { secret } from '../_shared/env.ts';
 
 type Bucket = ReturnType<typeof bucketFromEnv>;
 
@@ -38,7 +41,7 @@ async function makeOne(
   studentId: string,
   callerId: string,
   logos: Map<string, Promise<Logo | undefined>>,
-): Promise<boolean> {
+): Promise<'made' | 'storage_failed' | 'failed'> {
   try {
     const loaded = await admin.rpc('report_card_for_pdf', {
       p_exam: examId,
@@ -50,11 +53,7 @@ async function makeOne(
     if (!logos.has(logoKey)) logos.set(logoKey, loadLogo(bucket, data));
     const bytes = await buildReportCardPdf(data, await logos.get(logoKey));
     const key = `${data.branch_id}/${data.academic_year_id}/report_card/${crypto.randomUUID()}.pdf`;
-    const put = await fetch(
-      await bucket.sign('PUT', key, 60, { headers: { 'content-type': 'application/pdf' } }),
-      { method: 'PUT', headers: { 'Content-Type': 'application/pdf' }, body: bytes as BodyInit },
-    );
-    if (!put.ok) throw new Error(`R2 PUT ${put.status}`);
+    await putObject(bucket, key, 'application/pdf', bytes as BodyInit);
     const attached = await admin.rpc('attach_report_card', {
       p_exam: examId,
       p_student: studentId,
@@ -63,10 +62,12 @@ async function makeOne(
       p_by: callerId,
     });
     if (attached.error) throw new Error(attached.error.message);
-    return true;
+    return 'made';
   } catch (error) {
     console.error('report card', studentId, error);
-    return false;
+    return error instanceof FunctionError && error.code === 'storage_failed'
+      ? 'storage_failed'
+      : 'failed';
   }
 }
 
@@ -90,17 +91,23 @@ Deno.serve(
     }
     const students = (targets.data as string[] | null) ?? [];
 
-    const bucket = bucketFromEnv((name) => Deno.env.get(name));
+    const bucket = bucketFromEnv(secret);
     const logos = new Map<string, Promise<Logo | undefined>>();
     const failed: string[] = [];
+    let storageFailed = false;
     for (let i = 0; i < students.length; i += AT_ONCE) {
       const group = students.slice(i, i + AT_ONCE);
       const done = await Promise.all(
         group.map((id) => makeOne(admin, bucket, input.exam_id, id, callerId, logos)),
       );
-      done.forEach((ok, index) => {
-        if (!ok) failed.push(group[index]!);
+      done.forEach((outcome, index) => {
+        if (outcome !== 'made') failed.push(group[index]!);
+        if (outcome === 'storage_failed') storageFailed = true;
       });
+    }
+    // Nothing could be stored: say the files couldn't be saved, not "some failed".
+    if (storageFailed && failed.length === students.length) {
+      throw new FunctionError('storage_failed');
     }
     return json({ made: students.length - failed.length, failed });
   }),

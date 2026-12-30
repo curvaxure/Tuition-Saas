@@ -2,12 +2,13 @@
 // students"): download the template, upload the filled sheet, see the rows
 // that need a look, import the rest in turns of 25. Used in the setup wizard
 // and on Admin → Students → Import from Excel.
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { Check, Download, FileSpreadsheet, TriangleAlert, Upload } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
+import { useMutation } from '@/lib/useMutation';
 import { Button, Icon, ProgressBar, Text, useToast } from '@/components/ui';
 import { accountKeys } from '@/features/accounts/queries';
 import { toAppError } from '@/lib/errors';

@@ -11,6 +11,7 @@ import type { Branch } from '@/services/api';
 import type { ClassRow } from '@/services/setupApi';
 
 import { FormCheckbox, FormPickList, FormTextField, useSaveError } from '@/components/formFields';
+import { useSetupRights } from './rights';
 import { groupByName, type NameGroup } from './grouping';
 import { ManageForm, ManagePage } from './manage';
 import { useApplyClass, useClasses } from './queries';
@@ -153,6 +154,8 @@ function ClassEditor({
   onDone: () => void;
 }) {
   const { t } = useTranslation();
+  // Making inactive needs the Full level (office staff levels, M5).
+  const { full: canDeactivate } = useSetupRights();
   const toast = useToast();
   const apply = useApplyClass();
   const saveError = useSaveError(apply.error);
@@ -199,7 +202,9 @@ function ClassEditor({
         keyboardType="number-pad"
         maxLength={4}
       />
-      {group ? <FormCheckbox control={control} name="isActive" label={t('setup.active')} /> : null}
+      {group && canDeactivate ? (
+        <FormCheckbox control={control} name="isActive" label={t('setup.active')} />
+      ) : null}
       {multiBranch ? (
         <View className="gap-1">
           <FormPickList

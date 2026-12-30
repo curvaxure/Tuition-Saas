@@ -3,13 +3,14 @@ import { Layers } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { useStaffRights } from '@/features/auth/useStaffRights';
 import { QueryView } from '@/components/editor';
 import { Card, EmptyState, ListItem, Text } from '@/components/ui';
 import { useActiveYear } from '@/features/shell/useActiveYear';
 import { formatDate } from '@/lib/dates';
 import { formatRupees } from '@/lib/money';
 
-import { useBatchFees, useCanHandleFees } from './queries';
+import { useBatchFees } from './queries';
 
 /**
  * The year's fee of each batch: two installments with due dates. A new
@@ -21,7 +22,8 @@ export function BatchFeesTab({ branchId }: { branchId: string }) {
   const { t } = useTranslation();
   const { year, isPastYear } = useActiveYear();
   const fees = useBatchFees(branchId, year?.id);
-  const canEdit = useCanHandleFees() && !isPastYear;
+  // Batch fee plans need Fee changes at Edit (M5 fee split; batch_fees checks it).
+  const canEdit = useStaffRights('fees_adjust').edit && !isPastYear;
   const rows = fees.data ?? [];
   const openPlans = () => router.push({ pathname: '/staff/setup', params: { section: 'fees' } });
 

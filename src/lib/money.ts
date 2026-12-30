@@ -1,9 +1,16 @@
 // Money is stored as whole paise (bigint in the database); screens show
 // and take rupees.
 
-/** "₹1,25,000" or "₹600.50" (Indian digit grouping). */
+/**
+ * "₹1,25,000" or "₹600.50" (Indian digit grouping). With paise there are
+ * always two decimals: "₹1,500.50", never "₹1,500.5".
+ */
 export function formatRupees(paise: number): string {
-  return `₹${(paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+  const decimals = paise % 100 === 0 ? 0 : 2;
+  return `₹${(paise / 100).toLocaleString('en-IN', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  })}`;
 }
 
 /** Rupees as typed: digits, optionally a dot and up to two more digits. */

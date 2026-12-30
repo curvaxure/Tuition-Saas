@@ -12,9 +12,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button, ErrorState, Icon, Skeleton, Text, useToast } from '@/components/ui';
+import { Button, ErrorState, Icon, Skeleton, Text } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import { newClientId } from '@/lib/clientId';
 import { toAppError } from '@/lib/errors';
 import type { ChatConversation, ChatMessage, NewMessage } from '@/services/chatApi';
 
@@ -24,15 +23,9 @@ import { Composer } from './Composer';
 import { ConfirmSheet } from './ConfirmSheet';
 import { conversationRows, type ConversationRow } from './format';
 import { MessageBubble, type SendState } from './MessageBubble';
-import { useConversation, useMarkRead, useMessages, useSendMessage } from './queries';
+import { useConversation, useMarkRead, useMessages } from './queries';
 import { useChatActions } from './useChatActions';
-
-interface Pending {
-  clientId: string;
-  message: NewMessage;
-  state: Exclude<SendState, 'sent'>;
-  at: string;
-}
+import { usePendingMessages } from './usePendingMessages';
 
 /**
  * One chat (canvas "CONVERSATION"): header with the other person or the
@@ -55,17 +48,17 @@ export function ConversationView({
 }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const toast = useToast();
   const conversation = useConversation(id);
   const messages = useMessages(id);
-  const send = useSendMessage();
   const markRead = useMarkRead();
-  const [pending, setPending] = useState<Pending[]>([]);
   const [menuOpen, setMenuOpen] = useState(false);
   const actions = useChatActions(conversation.data, meId, onBack);
   const c = conversation.data;
 
   const loaded = useMemo(() => (messages.data?.pages ?? []).flat(), [messages.data]);
+  const loadedIds = useMemo(() => new Set(loaded.map((m) => m.id)), [loaded]);
+  const { refetch } = messages;
+  const { pending, send: onSend, retry } = usePendingMessages(id, loadedIds, refetch);
   const newestId = loaded[0]?.id;
   const lastRead = useRef<string | undefined>(undefined);
   useEffect(() => {
@@ -78,27 +71,24 @@ export function ConversationView({
 
   const rows = useMemo(() => {
     const oldestFirst = [...loaded].reverse();
-    const known = new Set(loaded.map((m) => m.id));
-    const local: ChatMessage[] = pending
-      .filter((p) => !known.has(p.clientId))
-      .map((p) => ({
-        id: p.clientId,
-        kind: p.message.kind,
-        senderId: meId,
-        senderName: meName,
-        senderRole: null,
-        body: p.message.kind === 'file' ? null : (p.message.body ?? null),
-        fileId: p.message.kind === 'image' || p.message.kind === 'file' ? p.message.fileId : null,
-        fileName: null,
-        fileMime: null,
-        fileSize: null,
-        linkUrl: p.message.kind === 'link' ? p.message.url : null,
-        event: null,
-        targetName: null,
-        createdAt: p.at,
-        mine: true,
-        readByAll: false,
-      }));
+    const local: ChatMessage[] = pending.map((p) => ({
+      id: p.clientId,
+      kind: p.message.kind,
+      senderId: meId,
+      senderName: meName,
+      senderRole: null,
+      body: p.message.kind === 'file' ? null : (p.message.body ?? null),
+      fileId: p.message.kind === 'image' || p.message.kind === 'file' ? p.message.fileId : null,
+      fileName: null,
+      fileMime: null,
+      fileSize: null,
+      linkUrl: p.message.kind === 'link' ? p.message.url : null,
+      event: null,
+      targetName: null,
+      createdAt: p.at,
+      mine: true,
+      readByAll: false,
+    }));
     return conversationRows([...oldestFirst, ...local], {
       isGroup: c?.kind === 'group',
       meId,
@@ -106,31 +96,6 @@ export function ConversationView({
       t,
     }).reverse();
   }, [loaded, pending, c?.kind, meId, meName, t]);
-
-  const deliver = (item: Pending) => {
-    setPending((list) => [
-      ...list.filter((p) => p.clientId !== item.clientId),
-      { ...item, state: 'sending' },
-    ]);
-    send.mutate(
-      { id, message: item.message, clientId: item.clientId },
-      {
-        onSuccess: async () => {
-          await messages.refetch();
-          setPending((list) => list.filter((p) => p.clientId !== item.clientId));
-        },
-        onError: (error) => {
-          setPending((list) =>
-            list.map((p) => (p.clientId === item.clientId ? { ...p, state: 'failed' } : p)),
-          );
-          toast.show(t(toAppError(error).messageKey), 'error');
-        },
-      },
-    );
-  };
-
-  const onSend = (message: NewMessage) =>
-    deliver({ clientId: newClientId(), message, state: 'sending', at: new Date().toISOString() });
 
   if (conversation.isError) {
     return (
@@ -168,13 +133,13 @@ export function ConversationView({
       );
     }
     const state = stateOf(item.key);
-    const retry = pending.find((p) => p.clientId === item.key);
+    const local = pending.find((p) => p.clientId === item.key);
     return (
       <MessageBubble
         message={item.message}
         showName={item.showName}
         state={state}
-        onRetry={retry ? () => deliver(retry) : undefined}
+        onRetry={local ? () => retry(local) : undefined}
       />
     );
   };

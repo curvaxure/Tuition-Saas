@@ -3,12 +3,18 @@
 // Every Supabase error leaves this file as an AppError. Changes that touch
 // several rows go through database functions, so they apply everywhere or
 // nowhere.
-import { AppError, toAppError } from '@/lib/errors';
+import { AppError, toAppError, toChangeError } from '@/lib/errors';
 
 import { supabase } from './supabaseClient';
 
 function fail(error: unknown): never {
   throw toAppError(error);
+}
+
+/** An edit or delete of an item the person had open (isChange): a missing
+ *  or refused row says it may have been deleted (lib/errors.ts). */
+function failChange(error: unknown, isChange: unknown = true): never {
+  throw isChange ? toChangeError(error) : toAppError(error);
 }
 
 // ---------------------------------------------------------------------
@@ -68,7 +74,8 @@ export async function saveBranch(id: string | null, input: BranchInput): Promise
   const saved = id
     ? await supabase.from('branches').update(row).eq('id', id).select('id').single()
     : await supabase.from('branches').insert(row).select('id').single();
-  if (saved.error) fail(saved.error);
+  // Editing a branch someone else removed: .single() finds no row (gone).
+  if (saved.error) failChange(saved.error, id);
 
   const branding = await supabase
     .from('branding')
@@ -119,11 +126,15 @@ export async function addAcademicYear(input: YearInput): Promise<void> {
 }
 
 export async function updateAcademicYear(id: string, input: YearInput): Promise<void> {
-  const { error } = await supabase
+  const { error, count } = await supabase
     .from('academic_years')
-    .update({ label: input.label, starts_on: input.startsOn, ends_on: input.endsOn })
+    .update(
+      { label: input.label, starts_on: input.startsOn, ends_on: input.endsOn },
+      { count: 'exact' },
+    )
     .eq('id', id);
-  if (error) fail(error);
+  if (error) failChange(error);
+  if (count === 0) throw new AppError('gone');
 }
 
 export async function setCurrentYear(id: string): Promise<void> {
@@ -155,10 +166,11 @@ export async function saveCatalogEntry(
   input: { name: string; isActive: boolean },
 ): Promise<void> {
   const row = { name: input.name, is_active: input.isActive };
-  const { error } = id
-    ? await supabase.from(table).update(row).eq('id', id)
+  const { error, count } = id
+    ? await supabase.from(table).update(row, { count: 'exact' }).eq('id', id)
     : await supabase.from(table).insert(row);
-  if (error) fail(error);
+  if (error) failChange(error, id);
+  if (id && count === 0) throw new AppError('gone');
 }
 
 // ---------------------------------------------------------------------
@@ -197,10 +209,11 @@ export async function listRooms(branchId: string): Promise<Room[]> {
 
 export async function saveRoom(branchId: string, id: string | null, input: RoomInput) {
   const row = { name: input.name, capacity: input.capacity, is_active: input.isActive };
-  const { error } = id
-    ? await supabase.from('rooms').update(row).eq('id', id)
+  const { error, count } = id
+    ? await supabase.from('rooms').update(row, { count: 'exact' }).eq('id', id)
     : await supabase.from('rooms').insert({ ...row, branch_id: branchId });
-  if (error) fail(error);
+  if (error) failChange(error, id);
+  if (id && count === 0) throw new AppError('gone');
 }
 
 // ---------------------------------------------------------------------
@@ -401,12 +414,13 @@ export async function saveBatch(
     is_active: input.isActive,
     starts_on: input.startsOn,
   };
-  const { error } = id
-    ? await supabase.from('batches').update(row).eq('id', id)
+  const { error, count } = id
+    ? await supabase.from('batches').update(row, { count: 'exact' }).eq('id', id)
     : await supabase
         .from('batches')
         .insert({ ...row, branch_id: scope.branchId, academic_year_id: scope.yearId });
-  if (error) fail(error);
+  if (error) failChange(error, id);
+  if (id && count === 0) throw new AppError('gone');
 }
 
 // ---------------------------------------------------------------------
@@ -495,16 +509,16 @@ export async function saveHoliday(input: HolidayInput): Promise<number> {
     p_ends_on: input.endsOn,
     p_reason: input.reason,
   });
-  if (error) fail(error);
+  if (error) failChange(error, input.replaceIds.length > 0);
   return data;
 }
 
-/** Nothing deleted (all missing or out of reach) is "not allowed", as in removeAssignment. */
+/** Nothing deleted (all missing or out of reach): someone else removed them ("gone"). */
 export async function deleteHolidays(ids: string[]): Promise<void> {
   const { error, count } = await supabase
     .from('batch_holidays')
     .delete({ count: 'exact' })
     .in('id', ids);
-  if (error) fail(error);
-  if (ids.length > 0 && count === 0) throw new AppError('not_allowed');
+  if (error) failChange(error);
+  if (ids.length > 0 && count === 0) throw new AppError('gone');
 }

@@ -13,6 +13,7 @@ import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 
+import { cleanText } from '@/lib/text';
 import { ChoiceChips, PageBody, QueryView } from '@/components/editor';
 import { FilterButton } from '@/components/filterButton';
 import { useSaveError } from '@/components/formFields';
@@ -380,16 +381,16 @@ export function EnquiryEditor({
       {
         id: enquiry?.id ?? null,
         branchId,
-        studentName: draft.studentName.trim(),
-        parentName: draft.parentName.trim(),
+        studentName: cleanText(draft.studentName),
+        parentName: cleanText(draft.parentName),
         phone: draft.phone.trim(),
         email: draft.email.trim(),
         classId: draft.classId || null,
-        schoolName: draft.schoolName.trim(),
+        schoolName: cleanText(draft.schoolName),
         source: draft.source as Enquiry['source'],
         status: draft.status,
         followUpOn: open && draft.followUpOn ? draft.followUpOn : null,
-        notes: draft.notes.trim(),
+        notes: cleanText(draft.notes),
       },
       {
         onSuccess: () => {

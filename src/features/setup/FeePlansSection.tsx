@@ -142,7 +142,10 @@ function FeePlanEditor({
   const toast = useToast();
   const save = useSaveBatchFee();
   const saveError = useSaveError(save.error);
-  const [batchId, setBatchId] = useState(fee?.batchId ?? choices[0]?.batchId ?? '');
+  // No batch is picked for a new plan: a preselected first batch let a
+  // quick save land on the wrong batch (E2E test, 2026-12-30).
+  const [batchId, setBatchId] = useState(fee?.batchId ?? '');
+  const [batchMissing, setBatchMissing] = useState(false);
   const { control, handleSubmit } = useForm<BatchFeeForm, unknown, z.output<typeof batchFeeSchema>>(
     {
       resolver: zodResolver(batchFeeSchema),
@@ -180,7 +183,11 @@ function FeePlanEditor({
     <ManageForm
       title={fee ? t('setup.feePlans.edit', { batch: fee.batchName }) : t('setup.feePlans.add')}
       saveLabel={t(fee ? 'setup.manage.saveChanges' : 'setup.feePlans.add')}
-      onSave={() => void onSave()}
+      onSave={() => {
+        // Checked with the amounts, so every problem shows at once.
+        setBatchMissing(!batchId);
+        void onSave();
+      }}
       onCancel={onDone}
       saving={save.isPending}
       errorMessage={saveError}
@@ -194,8 +201,16 @@ function FeePlanEditor({
             label={t('setup.feePlans.batch')}
             options={choices.map((choice) => ({ value: choice.batchId, label: choice.batchName }))}
             value={batchId}
-            onChange={setBatchId}
+            onChange={(value) => {
+              setBatchId(value);
+              setBatchMissing(false);
+            }}
           />
+          {batchMissing ? (
+            <Text variant="small" tone="error" accessibilityRole="alert">
+              {t('setup.feePlans.pickBatch')}
+            </Text>
+          ) : null}
         </View>
       )}
       {[1, 2].map((n) => (

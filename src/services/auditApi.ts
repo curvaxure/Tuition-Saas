@@ -35,8 +35,38 @@ export interface AuditFilter {
 
 export const AUDIT_PAGE = 50;
 
-/** One page, newest first; pass the last id seen as before for the next. */
-export async function listAudit(filter: AuditFilter, before: number | null): Promise<AuditEntry[]> {
+export interface AuditPage {
+  entries: AuditEntry[];
+  /** The id to pass as before for the next page; null on the last page. */
+  next: number | null;
+}
+
+const statusOf = (snapshot: Record<string, unknown> | null) => snapshot?.['status'];
+
+/**
+ * Uploads as people see them (e2e INT-6). A file row is made 'pending' when
+ * an upload starts and becomes 'ready' only once the upload is confirmed, so
+ * an upload that never finished is not a change to the records: its rows
+ * (made, edited or cleared away while pending) are left out, and the
+ * confirmation shows as the file being added.
+ */
+export function tidyUploads(rows: AuditEntry[]): AuditEntry[] {
+  return rows.flatMap((row): AuditEntry[] => {
+    if (row.tableName !== 'files') return [row];
+    const before = statusOf(row.before);
+    const after = statusOf(row.after);
+    if (row.action === 'insert' && after === 'pending') return [];
+    if (row.action === 'delete' && before === 'pending') return [];
+    if (row.action === 'update' && after === 'pending') return [];
+    if (row.action === 'update' && before === 'pending' && after === 'ready') {
+      return [{ ...row, action: 'insert', changed: null, before: null }];
+    }
+    return [row];
+  });
+}
+
+/** One page, newest first; pass the page's next as before for the one after. */
+export async function listAudit(filter: AuditFilter, before: number | null): Promise<AuditPage> {
   const { data, error } = await supabase.rpc('audit_list', {
     p_branch: filter.branchId ?? undefined,
     p_table: filter.table ?? undefined,
@@ -46,7 +76,7 @@ export async function listAudit(filter: AuditFilter, before: number | null): Pro
     p_limit: AUDIT_PAGE,
   });
   if (error) fail(error);
-  return (data ?? []).map((row) => ({
+  const rows: AuditEntry[] = (data ?? []).map((row) => ({
     id: row.id,
     occurredAt: row.occurred_at,
     actorName: row.actor_name,
@@ -58,6 +88,9 @@ export async function listAudit(filter: AuditFilter, before: number | null): Pro
     before: row.before as Record<string, unknown> | null,
     after: row.after as Record<string, unknown> | null,
   }));
+  // The cursor comes from the rows as read, before any are left out.
+  const next = rows.length === AUDIT_PAGE ? (rows[rows.length - 1]?.id ?? null) : null;
+  return { entries: tidyUploads(rows), next };
 }
 
 /** Tables with rows the caller may read (for the filter). */

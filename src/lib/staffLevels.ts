@@ -163,3 +163,24 @@ export function levelsFromSwitches(switches: readonly AdminPermission[]): StaffL
   for (const s of switches) for (const p of covers[s]) out[p] = 3;
   return out;
 }
+
+/** What a level allows: View reads, Edit adds and changes, Full also deletes and deactivates. */
+export interface LevelRights {
+  view: boolean;
+  edit: boolean;
+  full: boolean;
+}
+
+/**
+ * The signed-in person's rights for one permission (same rule as SQL
+ * staff_level and has_perm with ':view' / ':full'): the Centre head has
+ * Full, office staff their own level, everyone else none.
+ */
+export function levelRights(
+  role: string,
+  levels: StaffLevels,
+  permission: StaffPermission,
+): LevelRights {
+  const level = role === 'super_admin' ? 3 : role === 'admin' ? levels[permission] : 0;
+  return { view: level >= 1, edit: level >= 2, full: level >= 3 };
+}

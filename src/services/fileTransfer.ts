@@ -41,7 +41,10 @@ export async function putFile(
     throw new AppError('network', { cause: error });
   }
   if (!result || result.status < 200 || result.status >= 300) {
-    throw new AppError('unknown', { cause: new Error(`R2 PUT ${result?.status ?? 'none'}`) });
+    // Storage refused the file (not a permission problem of the person).
+    throw new AppError('storage_failed', {
+      cause: new Error(`R2 PUT ${result?.status ?? 'none'}`),
+    });
   }
 }
 

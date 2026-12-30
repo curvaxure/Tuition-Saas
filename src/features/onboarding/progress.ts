@@ -15,3 +15,21 @@ export function firstOpenStep(setup: CentreSetup): number {
   const index = ONBOARDING_STEPS.findIndex((key) => !setup.savedSteps.includes(key));
   return index === -1 ? LAST : index;
 }
+
+/** The trial line shows only while the centre is on the free trial. */
+export function showsTrial(setup: Pick<CentreSetup, 'status'>): boolean {
+  return setup.status === 'trial';
+}
+
+/**
+ * Whether `/` opens the wizard for the Centre head (M1c). Only a centre on
+ * the trial whose wizard is still pending and not yet fully saved starts
+ * there; a paying centre (active, past due, ...) or one that saved every
+ * step goes to the dashboard even if its status was never marked done.
+ */
+export function startsInWizard(
+  setup: Pick<CentreSetup, 'status' | 'onboardingStatus' | 'savedSteps'> | null | undefined,
+): boolean {
+  if (!setup || setup.onboardingStatus !== 'pending' || setup.status !== 'trial') return false;
+  return ONBOARDING_STEPS.some((key) => !setup.savedSteps.includes(key));
+}

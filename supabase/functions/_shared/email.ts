@@ -2,6 +2,7 @@
 // secret ("App name <noreply@mail.example.com>"); its display name is the
 // app name used in the text. Building the messages is pure code, tested
 // with Jest (src/services/__tests__/emailFunctions.test.ts).
+import { type EnvGetter, trimmedGetter } from './env.ts';
 
 export interface Email {
   to: string;
@@ -145,7 +146,8 @@ export function receiptEmail(
 }
 
 /** Resend, from the RESEND_API_KEY and EMAIL_FROM secrets. */
-export function mailerFromEnv(get: (name: string) => string | undefined): Mailer {
+export function mailerFromEnv(rawGet: EnvGetter): Mailer {
+  const get = trimmedGetter(rawGet);
   const key = get('RESEND_API_KEY');
   const from = get('EMAIL_FROM');
   if (!key || !from) throw new Error('RESEND_API_KEY or EMAIL_FROM is not set');

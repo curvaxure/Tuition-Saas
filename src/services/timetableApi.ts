@@ -3,12 +3,18 @@
 // leaves this file as an AppError. Writes to lectures go through
 // database functions that check the Academics switch and clashes.
 import { istDate } from '@/lib/dates';
-import { AppError, toAppError } from '@/lib/errors';
+import { AppError, toAppError, toChangeError } from '@/lib/errors';
 
 import { supabase } from './supabaseClient';
 
 function fail(error: unknown): never {
   throw toAppError(error);
+}
+
+/** An edit or delete of an item the person had open (isChange): a missing
+ *  or refused row says it may have been deleted (lib/errors.ts). */
+function failChange(error: unknown, isChange: unknown = true): never {
+  throw isChange ? toChangeError(error) : toAppError(error);
 }
 
 // ---------------------------------------------------------------------
@@ -53,11 +59,12 @@ export interface AssignmentInput {
 /** Adds an assignment (no id) or changes its dates. */
 export async function saveAssignment(id: string | null, input: AssignmentInput): Promise<void> {
   if (id) {
-    const { error } = await supabase
+    const { error, count } = await supabase
       .from('teacher_assignments')
-      .update({ starts_on: input.startsOn, ends_on: input.endsOn })
+      .update({ starts_on: input.startsOn, ends_on: input.endsOn }, { count: 'exact' })
       .eq('id', id);
-    if (error) fail(error);
+    if (error) failChange(error);
+    if (count === 0) throw new AppError('gone');
     return;
   }
   const row = {
@@ -78,15 +85,15 @@ export async function saveAssignment(id: string | null, input: AssignmentInput):
 /**
  * A delete that matches no row (missing, or out of the caller's reach)
  * still answers 204, so the count says whether it happened; nothing
- * deleted is "not allowed", as the delete functions answer.
+ * deleted means someone else removed it first ("gone").
  */
 export async function removeAssignment(id: string): Promise<void> {
   const { error, count } = await supabase
     .from('teacher_assignments')
     .delete({ count: 'exact' })
     .eq('id', id);
-  if (error) fail(error);
-  if (count === 0) throw new AppError('not_allowed');
+  if (error) failChange(error);
+  if (count === 0) throw new AppError('gone');
 }
 
 // ---------------------------------------------------------------------
@@ -292,7 +299,7 @@ export async function saveSeries(id: string | null, input: SeriesInput): Promise
     p_starts_on: input.startsOn,
     p_ends_on: input.endsOn as string,
   });
-  if (error) fail(error);
+  if (error) failChange(error, id);
   return data;
 }
 
@@ -302,7 +309,7 @@ export async function endSeries(id: string, lastDay: string | null): Promise<voi
     p_id: id,
     p_last_day: lastDay as string,
   });
-  if (error) fail(error);
+  if (error) failChange(error);
 }
 
 export interface LectureInput {
@@ -344,7 +351,7 @@ export async function saveLecture(id: string | null, input: LectureInput): Promi
     p_ends_at: input.endsAt,
     p_meet_link: input.meetLink as string,
   });
-  if (error) fail(error);
+  if (error) failChange(error, id);
   return data;
 }
 

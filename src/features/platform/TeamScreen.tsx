@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { cleanText } from '@/lib/text';
 import { QueryView } from '@/components/editor';
 import { useSaveError } from '@/components/formFields';
 import { Button, Select, Text, TextField, useToast } from '@/components/ui';
@@ -148,10 +149,10 @@ function InviteForm() {
   const [role, setRole] = useState<PlatformRole>('support');
   const [tried, setTried] = useState(false);
   const invite = usePlatformMutation(() =>
-    api.addStaff({ email: email.trim().toLowerCase(), full_name: name.trim(), role }),
+    api.addStaff({ email: email.trim().toLowerCase(), full_name: cleanText(name), role }),
   );
   const error = useSaveError(invite.error);
-  const ok = name.trim().length > 0 && EMAIL.test(email.trim());
+  const ok = cleanText(name).length > 0 && EMAIL.test(email.trim());
   return (
     <Tile gap={3.5}>
       <Text accessibilityRole="header" className="font-bold text-card-title">
@@ -161,7 +162,7 @@ function InviteForm() {
         label={t('platform.team.name')}
         value={name}
         onChangeText={setName}
-        error={tried && !name.trim() ? t('platform.team.nameRequired') : undefined}
+        error={tried && !cleanText(name) ? t('platform.team.nameRequired') : undefined}
       />
       <TextField
         label={t('platform.team.email')}

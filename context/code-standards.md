@@ -41,6 +41,19 @@
   year when the data is scoped by them.
 - After a mutation, invalidate the exact keys affected; do not
   invalidate everything.
+- Import `useMutation` from `@/lib/useMutation`, never from TanStack
+  (ESLint refuses it): it ignores a repeat call with the same variables
+  while the first is running, so a double press never saves twice.
+  `Button` also holds while an async `onPress` runs (2026-12-30).
+- Text fields in zod schemas use `cleanString()` from `@/lib/text`
+  instead of `z.string().trim()`: it also drops zero-width and other
+  invisible characters, so a blank-looking name fails `.min(1)`. Edge
+  Functions use the copy in `supabase/functions/_shared/text.ts`.
+- Office staff actions follow the level of their own permission
+  (`useStaffRights('setup')`, `levelRights()`): View reads, Edit adds and
+  changes, Full also deletes and deactivates. Do not gate a new action on
+  an old switch (`permissions.includes('academics')`), which any of five
+  permissions turns on.
 - Forms use react-hook-form with a zod resolver; the schema lives in the
   feature's `schema.ts` and is shared with the Edge Function when there
   is one (copied into `supabase/functions/_shared/schemas/` by a script,
@@ -137,6 +150,11 @@
   `{ ok: true, data }` or `{ ok: false, error: { code, message } }`
   with codes `validation`, `not_allowed`, `not_found`, `conflict`,
   `internal`. HTTP status matches (400, 403, 404, 409, 500).
+  `storage_failed` (502, 2026-12-30) is for R2 answering an error or
+  not answering when a function stores or checks a file: use
+  `putObject()` / `storageFailed()` from `_shared/r2.ts`, which log the
+  operation, R2's status and its error code, never the key or link. The
+  app shows "The file couldn't be saved" for it, never "no access".
 - **Deletes** (owner, 2026-12-29): a delete that sends nothing back
   answers 204 No Content with no body; 200 is only for a delete that
   returns a JSON confirmation or data (`delete-my-account`,
@@ -155,6 +173,11 @@
   generated `request_id`, unique in the table).
 - Shared helpers live in `supabase/functions/_shared/`. No secrets in
   logs; log ids, not names or phone numbers.
+- Read every secret and environment value through `secret()` in
+  `_shared/env.ts` (or pass `secret` to `bucketFromEnv`, `mailerFromEnv`,
+  `keysFromEnv`), never `Deno.env.get` directly: it trims the spaces and
+  line breaks a pasted secret can carry (R2 refused a 33-character access
+  key, 2026-12-30) and treats a blank value as not set.
 
 ## Database and Storage
 

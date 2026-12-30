@@ -41,6 +41,8 @@ import { cn } from '@/lib/cn';
 import { matchesText } from '@/lib/search';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 
+import { useSetupRights } from './rights';
+
 export interface ManageRow {
   key: string;
   title: string;
@@ -125,6 +127,7 @@ export interface ManagePageProps {
   onEdit?: (key: string) => void;
   /** Starts on this item's details (coming back from a page of its own). */
   initialKey?: string;
+  /** Make inactive / delete; shown only with the Full level (useSetupRights). */
   danger?: (key: string) => ManageDanger | null;
   /** More content under the list (for example class start dates). */
   footer?: ReactNode;
@@ -142,16 +145,20 @@ export function ManagePage({
   nav,
   notice,
   canAdd = true,
-  canEdit = true,
+  canEdit: canEditProp = true,
   detail,
   form,
   onAdd,
   onEdit,
   initialKey,
-  danger,
+  danger: dangerProp,
   footer,
 }: ManagePageProps) {
   const { t } = useTranslation();
+  // Office staff levels: Edit adds and changes, Full also makes inactive.
+  const rights = useSetupRights();
+  const canEdit = canEditProp && rights.edit;
+  const danger = canEdit && rights.full ? dangerProp : undefined;
   const wide = useBreakpoint() !== 'phone';
   const [rawView, setView] = useState<View_>(
     initialKey ? { kind: 'detail', key: initialKey } : { kind: 'list' },

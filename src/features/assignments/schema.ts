@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { cleanString } from '@/lib/text';
 import { isIsoDate } from '@/lib/dates';
 
 /** Due times offered, every half hour from 6 am to 11:30 pm (IST). */
@@ -14,17 +15,11 @@ export type LateRule = (typeof LATE_RULES)[number];
 
 export const assignmentSchema = z
   .object({
-    title: z
-      .string()
-      .trim()
-      .min(1, 'assignments.errors.title')
-      .max(120, 'assignments.errors.title'),
-    instructions: z.string().trim().max(4000, 'assignments.errors.instructions'),
+    title: cleanString().min(1, 'assignments.errors.title').max(120, 'assignments.errors.title'),
+    instructions: cleanString().max(4000, 'assignments.errors.instructions'),
     dueOn: z.string().refine(isIsoDate, 'assignments.errors.due'),
     dueTime: z.string().regex(/^\d{2}:\d{2}$/, 'assignments.errors.due'),
-    maxMarks: z
-      .string()
-      .trim()
+    maxMarks: cleanString()
       .regex(/^\d{1,4}$/, 'assignments.errors.maxMarks')
       .refine((text) => Number(text) >= 1 && Number(text) <= 1000, 'assignments.errors.maxMarks'),
     late: z.enum(LATE_RULES),
@@ -43,18 +38,16 @@ export const MARKS_PATTERN = /^\d{1,4}(\.[05])?$/;
 
 export const gradeSchema = (maxMarks: number) =>
   z.object({
-    marks: z
-      .string()
-      .trim()
+    marks: cleanString()
       .regex(MARKS_PATTERN, 'assignments.errors.marks')
       .refine((text) => Number(text) <= maxMarks, 'assignments.errors.marks'),
-    reply: z.string().trim().max(1000, 'assignments.errors.reply'),
+    reply: cleanString().max(1000, 'assignments.errors.reply'),
   });
 
 export type GradeForm = z.input<ReturnType<typeof gradeSchema>>;
 
 export const answerSchema = z.object({
-  note: z.string().trim().max(500, 'assignments.errors.note'),
+  note: cleanString().max(500, 'assignments.errors.note'),
 });
 
 export type AnswerForm = z.input<typeof answerSchema>;

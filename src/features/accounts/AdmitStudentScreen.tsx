@@ -76,7 +76,7 @@ export function AdmitStudentScreen() {
   const { t } = useTranslation();
   const { branchId } = useWorkingBranch();
   const { year, isPastYear } = useActiveYear();
-  const rights = useAccountRights();
+  const rights = useAccountRights('students');
 
   // Canvas A-Admit .top: back and "Admit student".
   useShellHeader({ title: t('accounts.admit.title'), back: true, hideTabs: true });
