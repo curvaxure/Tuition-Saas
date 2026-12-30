@@ -552,3 +552,12 @@ Sent to the lead:
 - 8761b39 (README only): the function count of 25 matches
   `supabase/functions` and `functions:deploy`; the hosted note (no Edge
   Functions deployed, no Vault dispatch secrets) is accurate. Fine.
+
+### 2026-12-30 09:15 UTC: 7867f7a signed off (Graphite dark theme)
+
+- **SIGNED OFF**. Matches the owner's pick (option E) after asking for
+  black and dark grey with no yellow tint. Only the dark neutrals and
+  the dark accent blocks of `clients/demo` and `clients/_template`
+  changed; light theme untouched; no old warm dark values left. Tests:
+  no yellow cast, four contrast pairs >= 4.5:1. `npm run check` 109 /
+  591, web export. ui-context, README, tracker updated.
