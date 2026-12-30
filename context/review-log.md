@@ -522,3 +522,15 @@ Sent to the lead:
   code-standards notes in.
 - Hosted project is paused: apply `20261229000100` then
   `20261229000200` (in that order) once it is back.
+
+### 2026-12-30 08:55 UTC: bbab686 (price per student): fix requested
+
+- Checks pass: `npm run check` 109 / 588, web export; pgTAP 74 files /
+  1,623 PASS. Trial keeps its cap; paid plans uncapped; quantity
+  helpers backend-only and allow-listed; invoices use the charged
+  amount; README, M2 and S06 updated.
+- **Not signed off yet.** The site and billing copy say each bill counts
+  the active students on that day, but the quantity is only set at each
+  charge for the next cycle, so a bill uses the count from the previous
+  bill (a year old on yearly plans). Asked for a daily quantity sync
+  (recommended) or copy that says so.
