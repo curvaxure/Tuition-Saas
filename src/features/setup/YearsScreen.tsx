@@ -26,6 +26,7 @@ import {
   Text,
   useToast,
 } from '@/components/ui';
+import { Dialog } from '@/components/Dialog';
 import { useCopyYearSetup } from '@/features/promotion/queries';
 import { useAcademicYears } from '@/features/shell/queries';
 import { formatDate, todayIst } from '@/lib/dates';
@@ -63,78 +64,151 @@ export function YearsScreen() {
     );
 
   const [adding, setAdding] = useState(false);
+  // Changing the current year moves every screen in the centre, so it is
+  // confirmed first, saying what changes (E2E test, 2026-12-30).
+  const [asking, setAsking] = useState<AcademicYear | null>(null);
   if (adding) return <NewYearWizard years={all} onDone={() => setAdding(false)} />;
 
   const onMakeCurrent = async (year: AcademicYear) => {
     try {
       await makeCurrent.mutateAsync(year.id);
     } catch {
+      setAsking(null);
       return;
     }
+    setAsking(null);
     toast.show(t('setup.years.madeCurrent', { label: year.label }));
   };
 
   return (
-    <ManagePage
-      icon={CalendarDays}
-      iconTone="y"
-      labels={{
-        add: t('setup.years.add'),
-        search: t('setup.years.search'),
-        count: t('setup.years.count', { count: all.length }),
-        name: t('setup.years.label'),
-        pickTitle: t('setup.years.pickTitle'),
-        pickBody: t('setup.years.pickBody'),
-        empty: t('setup.years.empty'),
-        noMatch: t('setup.years.noMatch'),
-      }}
-      columns={[t('setup.years.startsOn'), t('setup.years.endsOn'), t('setup.manage.status')]}
-      rows={all.map((year) => ({
-        key: year.id,
-        title: year.label,
-        subtitle: `${formatDate(year.startsOn)} · ${status(year)}`,
-        cells: [formatDate(year.startsOn), formatDate(year.endsOn), status(year)],
-      }))}
-      pending={years.isPending}
-      error={years.isError}
-      onRetry={() => void years.refetch()}
-      detail={(key) => {
-        const year = byId.get(key);
-        if (!year) return null;
-        return {
+    <>
+      <ManagePage
+        icon={CalendarDays}
+        iconTone="y"
+        labels={{
+          add: t('setup.years.add'),
+          search: t('setup.years.search'),
+          count: t('setup.years.count', { count: all.length }),
+          name: t('setup.years.label'),
+          pickTitle: t('setup.years.pickTitle'),
+          pickBody: t('setup.years.pickBody'),
+          empty: t('setup.years.empty'),
+          noMatch: t('setup.years.noMatch'),
+        }}
+        columns={[t('setup.years.startsOn'), t('setup.years.endsOn'), t('setup.manage.status')]}
+        rows={all.map((year) => ({
+          key: year.id,
           title: year.label,
-          subtitle: `${formatDate(year.startsOn)} – ${formatDate(year.endsOn)}`,
-          fields: [
-            { label: t('setup.years.label'), value: year.label },
-            { label: t('setup.years.startsOn'), value: formatDate(year.startsOn) },
-            { label: t('setup.years.endsOn'), value: formatDate(year.endsOn) },
-            { label: t('setup.manage.status'), value: status(year) },
-          ],
-          lock: year.isCurrent ? t('setup.years.currentLock', { label: year.label }) : undefined,
-          extra: year.isCurrent ? undefined : (
-            <View className="gap-2">
-              {makeCurrentError ? (
-                <Text tone="error" accessibilityRole="alert">
-                  {makeCurrentError}
-                </Text>
-              ) : null}
-              <Button
-                label={t('setup.years.makeCurrent')}
-                icon={CalendarCheck}
-                variant="secondary"
-                loading={makeCurrent.isPending && makeCurrent.variables === year.id}
-                onPress={() => void onMakeCurrent(year)}
-              />
-            </View>
-          ),
-        };
-      }}
-      onAdd={() => setAdding(true)}
-      form={(key, done) => (
-        <YearEditor key={key ?? 'new'} year={key ? (byId.get(key) ?? null) : null} onDone={done} />
-      )}
-      footer={all.length > 1 ? <CopySetupCard years={all} /> : null}
-    />
+          subtitle: `${formatDate(year.startsOn)} · ${status(year)}`,
+          cells: [formatDate(year.startsOn), formatDate(year.endsOn), status(year)],
+        }))}
+        pending={years.isPending}
+        error={years.isError}
+        onRetry={() => void years.refetch()}
+        detail={(key) => {
+          const year = byId.get(key);
+          if (!year) return null;
+          return {
+            title: year.label,
+            subtitle: `${formatDate(year.startsOn)} – ${formatDate(year.endsOn)}`,
+            fields: [
+              { label: t('setup.years.label'), value: year.label },
+              { label: t('setup.years.startsOn'), value: formatDate(year.startsOn) },
+              { label: t('setup.years.endsOn'), value: formatDate(year.endsOn) },
+              { label: t('setup.manage.status'), value: status(year) },
+            ],
+            lock: year.isCurrent ? t('setup.years.currentLock', { label: year.label }) : undefined,
+            extra: year.isCurrent ? undefined : (
+              <View className="gap-2">
+                {makeCurrentError ? (
+                  <Text tone="error" accessibilityRole="alert">
+                    {makeCurrentError}
+                  </Text>
+                ) : null}
+                <Button
+                  label={t('setup.years.makeCurrent')}
+                  icon={CalendarCheck}
+                  variant="secondary"
+                  loading={makeCurrent.isPending && makeCurrent.variables === year.id}
+                  onPress={() => setAsking(year)}
+                />
+              </View>
+            ),
+          };
+        }}
+        onAdd={() => setAdding(true)}
+        form={(key, done) => (
+          <YearEditor
+            key={key ?? 'new'}
+            year={key ? (byId.get(key) ?? null) : null}
+            onDone={done}
+          />
+        )}
+        footer={all.length > 1 ? <CopySetupCard years={all} /> : null}
+      />
+      {asking ? (
+        <MakeCurrentDialog
+          year={asking}
+          current={all.find((entry) => entry.isCurrent) ?? null}
+          busy={makeCurrent.isPending}
+          onConfirm={() => onMakeCurrent(asking)}
+          onClose={() => setAsking(null)}
+        />
+      ) : null}
+    </>
+  );
+}
+
+/** "Make 2027-28 the current year?" with what changes for everyone. */
+function MakeCurrentDialog({
+  year,
+  current,
+  busy,
+  onConfirm,
+  onClose,
+}: {
+  year: AcademicYear;
+  current: AcademicYear | null;
+  busy: boolean;
+  onConfirm: () => Promise<void>;
+  onClose: () => void;
+}) {
+  const { t } = useTranslation();
+  const wide = useBreakpoint() !== 'phone';
+  return (
+    <Dialog
+      visible
+      alert
+      title={t('setup.years.confirmTitle', { label: year.label })}
+      onClose={busy ? () => undefined : onClose}
+      actions={
+        <>
+          <Button
+            label={t('setup.years.confirmKeep')}
+            variant="outline"
+            className={wide ? undefined : 'flex-1'}
+            disabled={busy}
+            onPress={onClose}
+          />
+          <Button
+            label={t('setup.years.makeCurrent')}
+            icon={CalendarCheck}
+            className={wide ? undefined : 'flex-1'}
+            loading={busy}
+            onPress={onConfirm}
+          />
+        </>
+      }
+    >
+      <Text variant="small" tone="secondary">
+        {current
+          ? t('setup.years.confirmBody', { label: year.label, from: current.label })
+          : t('setup.years.confirmBodyFirst', { label: year.label })}
+      </Text>
+      <Text variant="small" tone="muted">
+        {t('setup.years.confirmNote')}
+      </Text>
+    </Dialog>
   );
 }
 
