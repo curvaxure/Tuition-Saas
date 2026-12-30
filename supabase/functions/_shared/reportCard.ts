@@ -1,10 +1,11 @@
 // Report cards (Unit 32): input of make-report-card and the A4 report card
 // PDF. Pure code: tested with Jest (src/services/__tests__/reportCard.test.ts).
 // Who may make them and which students lives in SQL (report_card_targets).
-import { PDFDocument, StandardFonts, rgb, type PDFPage } from 'npm:pdf-lib@1.17.1';
+import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'npm:pdf-lib@1.17.1';
 import { z } from 'npm:zod@4';
 
-import { formatDay, pdfSafe, wrap, type Logo } from './receipt.ts';
+import { fitText, pdfSafe, wrap } from './pdfText.ts';
+import { formatDay, type Logo } from './receipt.ts';
 
 export const makeReportCardInput = z.object({
   exam_id: z.uuid(),
@@ -101,6 +102,34 @@ export async function buildReportCardPdf(data: ReportCardData, logo?: Logo): Pro
       thickness: 0.75,
       color: line,
     });
+  /** Text kept inside a column: wrapped, shrunk if needed; returns the lines drawn. */
+  const column = (
+    value: string,
+    x: number,
+    at: number,
+    width: number,
+    options: {
+      size?: number;
+      font?: PDFFont;
+      color?: typeof ink;
+      maxLines?: number;
+      alignRight?: boolean;
+    } = {},
+  ) => {
+    const font = options.font ?? regular;
+    const fitted = fitText(value, font, {
+      size: options.size ?? 10,
+      width,
+      maxLines: options.maxLines ?? 3,
+    });
+    const step = fitted.size + 2;
+    fitted.lines.forEach((part, index) =>
+      options.alignRight
+        ? textRight(part, x, at - index * step, fitted.size, font)
+        : text(part, x, at - index * step, fitted.size, font, options.color ?? ink),
+    );
+    return { count: fitted.lines.length, step, extra: Math.max(fitted.lines.length - 1, 0) * step };
+  };
 
   // Header: logo, branch name, address and phone; the exam on the right.
   let nameX = left;
@@ -120,9 +149,20 @@ export async function buildReportCardPdf(data: ReportCardData, logo?: Logo): Pro
       // A logo that cannot be read is left out; the report card still prints.
     }
   }
-  text(data.branch_name, nameX, y, 16, bold);
-  let headerY = y - 16;
-  for (const part of wrap(data.branch_address ?? '', regular, 9, 260).slice(0, 3)) {
+  // The exam column on the right is 180 points wide.
+  const headerWidth = right - 196 - nameX;
+  let headerY =
+    y -
+    16 -
+    column(data.branch_name, nameX, y, headerWidth, {
+      size: 16,
+      font: bold,
+      maxLines: 2,
+    }).extra;
+  for (const part of wrap(data.branch_address ?? '', regular, 9, Math.min(260, headerWidth)).slice(
+    0,
+    3,
+  )) {
     text(part, nameX, headerY, 9, regular, grey);
     headerY -= 12;
   }
@@ -131,14 +171,18 @@ export async function buildReportCardPdf(data: ReportCardData, logo?: Logo): Pro
     headerY -= 12;
   }
   textRight('REPORT CARD', right, y, 14, bold);
-  const examLines = wrap(data.exam_name, bold, 10, 180).slice(0, 2);
-  examLines.forEach((part, index) => textRight(part, right, y - 18 - index * 13, 10, bold));
+  const exam = column(data.exam_name, right, y - 18, 180, {
+    font: bold,
+    maxLines: 2,
+    alignRight: true,
+  });
+  const examHeight = exam.count * exam.step + 1;
   textRight(
     `${formatDay(data.starts_on)} - ${formatDay(data.ends_on)}`,
     right,
-    y - 18 - examLines.length * 13,
+    y - 18 - examHeight,
   );
-  y = Math.min(headerY, y - 32 - examLines.length * 13) - 10;
+  y = Math.min(headerY, y - 32 - examHeight) - 10;
   rule(y);
   y -= 24;
 
@@ -152,8 +196,7 @@ export async function buildReportCardPdf(data: ReportCardData, logo?: Logo): Pro
   ];
   for (const [label, value] of facts) {
     text(label, left, y, 10, regular, grey);
-    text(value, left + 120, y, 10, bold);
-    y -= 16;
+    y -= 16 + column(value, left + 120, y, right - left - 120, { font: bold }).extra;
   }
   y -= 14;
 
@@ -172,8 +215,7 @@ export async function buildReportCardPdf(data: ReportCardData, logo?: Logo): Pro
   rule(y);
   y -= 14;
   for (const subject of data.subjects) {
-    const names = wrap(subject.subject_name, regular, 10, subjectWidth).slice(0, 2);
-    names.forEach((part, index) => text(part, left, y - index * 12, 10));
+    const names = column(subject.subject_name, left, y, subjectWidth, { maxLines: 2 });
     textRight(String(subject.max_marks), cols.max, y);
     textRight(String(subject.pass_marks), cols.pass, y);
     textRight(
@@ -187,7 +229,7 @@ export async function buildReportCardPdf(data: ReportCardData, logo?: Logo): Pro
     );
     text(resultOf(subject), cols.result, y);
     textRight(subject.class_average === null ? '-' : formatMarks(subject.class_average), right, y);
-    y -= 4 + names.length * 12;
+    y -= 4 + names.count * Math.max(names.step, 12);
   }
   rule(y + 6);
   y -= 10;
@@ -216,7 +258,11 @@ export async function buildReportCardPdf(data: ReportCardData, logo?: Logo): Pro
     10,
   );
   y -= 13;
-  text(`In ${data.batch_name}, up to ${formatDay(data.ends_on)}.`, left, y, 8, regular, grey);
+  column(`In ${data.batch_name}, up to ${formatDay(data.ends_on)}.`, left, y, right - left, {
+    size: 8,
+    color: grey,
+    maxLines: 2,
+  });
 
   // Signatures and footer.
   const signY = 120;

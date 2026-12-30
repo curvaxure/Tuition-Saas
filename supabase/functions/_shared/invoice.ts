@@ -2,10 +2,11 @@
 // canvas board W-Billing-Invoice. Pure code: tested with Jest
 // (src/services/__tests__/billingFunctions.test.ts). The numbers come from
 // the invoices row (record_billing_payment works the GST out).
-import { PDFDocument, StandardFonts, rgb, type PDFPage } from 'npm:pdf-lib@1.17.1';
+import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'npm:pdf-lib@1.17.1';
 import { z } from 'npm:zod@4';
 
-import { formatDay, formatInr, pdfSafe, wrap } from './receipt.ts';
+import { fitText, pdfSafe, wrap } from './pdfText.ts';
+import { formatDay, formatInr } from './receipt.ts';
 
 export const invoicePdfInput = z.object({ invoice_id: z.uuid() });
 
@@ -90,10 +91,31 @@ export async function buildInvoicePdf(data: InvoiceData): Promise<Uint8Array> {
       thickness: 0.75,
       color: line,
     });
+  /** Text kept inside a column: wrapped, shrunk if needed; returns the extra height used. */
+  const column = (
+    value: string,
+    x: number,
+    at: number,
+    width: number,
+    options: { size?: number; font?: PDFFont; color?: typeof ink; maxLines?: number } = {},
+  ) => {
+    const font = options.font ?? regular;
+    const fitted = fitText(value, font, {
+      size: options.size ?? 10,
+      width,
+      maxLines: options.maxLines ?? 2,
+    });
+    fitted.lines.forEach((part, index) =>
+      text(part, x, at - index * (fitted.size + 2), fitted.size, font, options.color ?? ink),
+    );
+    return Math.max(fitted.lines.length - 1, 0) * (fitted.size + 2);
+  };
 
   // Header: the company on the left, "Tax invoice" on the right.
-  text(data.supplier.name ?? '', left, y, 14, bold);
-  let leftY = y - 16;
+  let leftY =
+    y -
+    16 -
+    column(data.supplier.name ?? '', left, y, right - 180 - left, { size: 14, font: bold });
   for (const part of wrap(data.supplier.address ?? '', regular, 9, 280).slice(0, 3)) {
     text(part, left, leftY, 9, regular, grey);
     leftY -= 12;
@@ -114,14 +136,17 @@ export async function buildInvoicePdf(data: InvoiceData): Promise<Uint8Array> {
   text('Billed to', left, y, 9, regular, grey);
   text('Period', 320, y, 9, regular, grey);
   y -= 14;
-  text(data.billed_to.name ?? '', left, y, 11, bold);
+  const billedExtra = column(data.billed_to.name ?? '', left, y, 320 - 12 - left, {
+    size: 11,
+    font: bold,
+  });
   const period =
     data.period_start && data.period_end
       ? `${formatDay(data.period_start)} to ${formatDay(data.period_end)}`
       : '';
   text(period, 320, y, 11, bold);
   y -= 14;
-  let billedY = y;
+  let billedY = y - billedExtra;
   for (const part of wrap(data.billed_to.address ?? '', regular, 9, 250).slice(0, 3)) {
     text(part, left, billedY, 9, regular, grey);
     billedY -= 12;
@@ -153,9 +178,9 @@ export async function buildInvoicePdf(data: InvoiceData): Promise<Uint8Array> {
   y -= 8;
   rule(y);
   y -= 18;
-  text(data.description, left, y, 10, bold);
   text(data.supplier.sac ?? '', 360, y);
   textRight(formatInr(data.taxable_paise), right, y);
+  y -= column(data.description, left, y, 360 - 12 - left, { font: bold });
   const limits = limitsLine(data.limits);
   if (limits) {
     y -= 13;

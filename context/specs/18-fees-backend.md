@@ -76,10 +76,17 @@ Split:
   installed as a dev dependency only for Jest and TypeScript (mapped in
   `tsconfig.json`, `tsconfig.functions.json` and Jest's
   `moduleNameMapper`). The standard PDF fonts cover Latin-1 only, so the
-  PDF prints "Rs." instead of "₹" and turns other scripts (for example a
-  name in Devanagari) into "?". Embedding a Unicode font (about 300 KB)
-  would fix that; left for later. PNG and JPEG logos are embedded; a
+  PDF prints "Rs." instead of "₹". PNG and JPEG logos are embedded; a
   WebP logo is left off the receipt.
+- Indian-script names (2026-12-30): pdf-lib cannot shape Devanagari or
+  the other Indian scripts, so names in them print in Latin letters only
+  ("आरव शर्मा" → "Aarav Sharma", simplified, `_shared/pdfText.ts`) until a
+  shaped Unicode font is added; Latin-1 text is kept as it is, other
+  scripts still print "?". Long names and values wrap inside their column
+  (shrinking to 7 pt, then "...") instead of running off the page.
+- If R2 refuses the PDF, `record-payment` answers `pdf: false` with
+  `pdf_error: 'storage_failed'`; the `pdf` retry then answers
+  `storage_failed` (502) and the app says the file couldn't be saved.
 - The receipt email is sent by the function itself with the PDF
   attached (Resend `attachments`), not through the notification outbox
   (whose emails are text only). The inbox item for the student is still
