@@ -907,6 +907,7 @@
       "count_one": "{{count}} fee plan",
       "count_other": "{{count}} fee plans",
       "batch": "Batch",
+      "pickBatch": "Pick the batch this fee is for.",
       "class": "Class",
       "amount": "Amount for the year",
       "installments": "Installments",
