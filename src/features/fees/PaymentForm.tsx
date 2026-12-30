@@ -308,7 +308,11 @@ function Recorded({
             variant="outline"
             className="flex-1"
             loading={remake.isPending}
-            onPress={() => remake.mutate(result.receiptId)}
+            onPress={() =>
+              remake.mutate(result.receiptId, {
+                onError: (error) => toast.show(t(toAppError(error).messageKey), 'error'),
+              })
+            }
           />
         )}
         <Button label={t('fees.form.done')} className="flex-1" onPress={onDone} />

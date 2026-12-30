@@ -2,12 +2,18 @@
 // or at a set time; teachers write for their batches and an Admin
 // approves first. Writes go through database functions, which check who
 // may do what. Every Supabase error leaves this file as an AppError.
-import { toAppError } from '@/lib/errors';
+import { toAppError, toChangeError } from '@/lib/errors';
 
 import { supabase } from './supabaseClient';
 
 function fail(error: unknown): never {
   throw toAppError(error);
+}
+
+/** An edit or delete of an item the person had open (isChange): a missing
+ *  or refused row says it may have been deleted (lib/errors.ts). */
+function failChange(error: unknown, isChange: unknown = true): never {
+  throw isChange ? toChangeError(error) : toAppError(error);
 }
 
 /** Generated RPC types are non-null; SQL arguments without a default still take null. */
@@ -128,7 +134,7 @@ export async function saveAnnouncement(input: AnnouncementInput): Promise<string
     p_action: input.action,
     p_publish_at: input.publishAt ?? SQL_NULL,
   });
-  if (error) fail(error);
+  if (error) failChange(error, input.id);
   return data;
 }
 
@@ -145,10 +151,10 @@ export async function decideAnnouncement(decision: AnnouncementDecision): Promis
     p_approve: decision.approve,
     p_reason: decision.approve ? SQL_NULL : decision.reason,
   });
-  if (error) fail(error);
+  if (error) failChange(error);
 }
 
 export async function deleteAnnouncement(id: string): Promise<void> {
   const { error } = await supabase.rpc('delete_announcement', { p_id: id });
-  if (error) fail(error);
+  if (error) failChange(error);
 }

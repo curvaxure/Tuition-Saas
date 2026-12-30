@@ -12,7 +12,7 @@ import * as XLSX from 'npm:xlsx@0.18.5';
 import { clientsFor } from '../_shared/clients.ts';
 import { attachmentHeader } from '../_shared/files.ts';
 import { FunctionError, fromDbError, handle, json, readJson } from '../_shared/http.ts';
-import { bucketFromEnv } from '../_shared/r2.ts';
+import { bucketFromEnv, putObject } from '../_shared/r2.ts';
 import {
   REPORT_COLUMNS,
   REPORT_TITLES,
@@ -23,6 +23,7 @@ import {
   reportFileName,
   totalsRow,
 } from '../_shared/reportExport.ts';
+import { secret } from '../_shared/env.ts';
 
 const LINK_SECONDS = 600;
 // Enough for a year of payments in a large branch; more is refused.
@@ -78,14 +79,10 @@ Deno.serve(
       });
     }
 
-    const bucket = bucketFromEnv((name) => Deno.env.get(name));
+    const bucket = bucketFromEnv(secret);
     const key = `exports/${callerId}/${crypto.randomUUID()}.${input.format}`;
     const mime = MIME[input.format];
-    const put = await fetch(
-      await bucket.sign('PUT', key, 60, { headers: { 'content-type': mime } }),
-      { method: 'PUT', headers: { 'Content-Type': mime }, body: bytes as BodyInit },
-    );
-    if (!put.ok) throw new FunctionError('unknown');
+    await putObject(bucket, key, mime, bytes as BodyInit);
 
     const name = reportFileName(input.report, today, input.format);
     const url = await bucket.sign('GET', key, LINK_SECONDS, {

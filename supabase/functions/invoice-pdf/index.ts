@@ -6,7 +6,8 @@ import { clientsFor } from '../_shared/clients.ts';
 import { attachmentHeader, LINK_SECONDS } from '../_shared/files.ts';
 import { FunctionError, fromDbError, handle, json, readJson } from '../_shared/http.ts';
 import { buildInvoicePdf, invoiceData, invoiceKey, invoicePdfInput } from '../_shared/invoice.ts';
-import { bucketFromEnv } from '../_shared/r2.ts';
+import { bucketFromEnv, putObject } from '../_shared/r2.ts';
+import { secret } from '../_shared/env.ts';
 
 Deno.serve(
   handle(async (req) => {
@@ -21,13 +22,9 @@ Deno.serve(
     if (!data.success) throw new Error('invoice_for_pdf answered an unexpected shape');
 
     const bytes = await buildInvoicePdf(data.data);
-    const bucket = bucketFromEnv((name) => Deno.env.get(name));
+    const bucket = bucketFromEnv(secret);
     const key = invoiceKey(data.data);
-    const put = await fetch(
-      await bucket.sign('PUT', key, 60, { headers: { 'content-type': 'application/pdf' } }),
-      { method: 'PUT', headers: { 'Content-Type': 'application/pdf' }, body: bytes as BodyInit },
-    );
-    if (!put.ok) throw new Error(`R2 PUT ${put.status}`);
+    await putObject(bucket, key, 'application/pdf', bytes as BodyInit);
     const url = await bucket.sign('GET', key, LINK_SECONDS, {
       query: { 'response-content-disposition': attachmentHeader(`${data.data.number}.pdf`) },
     });

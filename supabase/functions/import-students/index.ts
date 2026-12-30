@@ -16,7 +16,7 @@ import { centreLoginDomain, loginEmail, temporaryPassword } from '../_shared/acc
 import { clientsFor } from '../_shared/clients.ts';
 import { attachmentHeader } from '../_shared/files.ts';
 import { FunctionError, fromDbError, handle, json, readJson } from '../_shared/http.ts';
-import { bucketFromEnv } from '../_shared/r2.ts';
+import { bucketFromEnv, putObject } from '../_shared/r2.ts';
 import {
   MAX_ROWS,
   TEMPLATE_HEADINGS,
@@ -29,6 +29,7 @@ import {
   type ImportResult,
 } from '../_shared/studentImport.ts';
 import { SheetError, readSheet, type Inflate } from '../_shared/xlsx.ts';
+import { secret } from '../_shared/env.ts';
 
 const LINK_SECONDS = 600;
 const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
@@ -68,13 +69,9 @@ Deno.serve(
       const bytes = new Uint8Array(
         XLSX.write(book, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer,
       );
-      const bucket = bucketFromEnv((name) => Deno.env.get(name));
+      const bucket = bucketFromEnv(secret);
       const key = `exports/${callerId}/${crypto.randomUUID()}.xlsx`;
-      const put = await fetch(
-        await bucket.sign('PUT', key, 60, { headers: { 'content-type': XLSX_MIME } }),
-        { method: 'PUT', headers: { 'Content-Type': XLSX_MIME }, body: bytes as BodyInit },
-      );
-      if (!put.ok) throw new FunctionError('unknown');
+      await putObject(bucket, key, XLSX_MIME, bytes as BodyInit);
       const url = await bucket.sign('GET', key, LINK_SECONDS, {
         query: { 'response-content-disposition': attachmentHeader('students-template.xlsx') },
       });
@@ -136,7 +133,7 @@ Deno.serve(
     // import
     const centre = await asCaller.rpc('my_centre_code');
     if (centre.error || typeof centre.data !== 'string') throw new FunctionError('not_allowed');
-    const appDomain = Deno.env.get('APP_DOMAIN');
+    const appDomain = secret('APP_DOMAIN');
     if (!appDomain) throw new Error('APP_DOMAIN is not set');
     const domain = centreLoginDomain(centre.data, appDomain);
 

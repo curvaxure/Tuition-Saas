@@ -2,13 +2,19 @@
 // subject. Reads and writes go through database functions that check who
 // may post or read (context/specs/20-content.md). Every error leaves this
 // file as an AppError.
-import { toAppError } from '@/lib/errors';
+import { toAppError, toChangeError } from '@/lib/errors';
 import type { FileMimeType } from '@/lib/files';
 
 import { supabase } from './supabaseClient';
 
 function fail(error: unknown): never {
   throw toAppError(error);
+}
+
+/** An edit or delete of an item the person had open (isChange): a missing
+ *  or refused row says it may have been deleted (lib/errors.ts). */
+function failChange(error: unknown, isChange: unknown = true): never {
+  throw isChange ? toChangeError(error) : toAppError(error);
 }
 
 /**
@@ -151,7 +157,7 @@ export async function saveNote(input: NoteInput): Promise<string> {
     p_description: input.description,
     p_file: input.fileId,
   });
-  if (error) fail(error);
+  if (error) failChange(error, input.id);
   return data;
 }
 
@@ -174,7 +180,7 @@ export async function saveRecording(input: RecordingInput): Promise<string> {
     p_title: input.title,
     p_link: input.link,
   });
-  if (error) fail(error);
+  if (error) failChange(error, input.id);
   return data;
 }
 
@@ -219,5 +225,5 @@ export async function getClassNote(lectureId: string): Promise<LectureClassNote>
 
 export async function deleteContent(kind: ContentKind, id: string): Promise<void> {
   const { error } = await supabase.rpc('delete_content', { p_kind: kind, p_id: id });
-  if (error) fail(error);
+  if (error) failChange(error);
 }

@@ -6,6 +6,8 @@
 // sets RAZORPAY_ALLOW_LIVE=true, so no real charge happens by mistake.
 import { z } from 'npm:zod@4';
 
+import { type EnvGetter, trimmedGetter } from './env.ts';
+
 const API = 'https://api.razorpay.com/v1';
 
 export interface RazorpayKeys {
@@ -15,7 +17,8 @@ export interface RazorpayKeys {
 
 /** The keys, or null when payments are not set up yet (no secrets, or
  * live keys without RAZORPAY_ALLOW_LIVE=true). */
-export function keysFromEnv(get: (name: string) => string | undefined): RazorpayKeys | null {
+export function keysFromEnv(rawGet: EnvGetter): RazorpayKeys | null {
+  const get = trimmedGetter(rawGet);
   const keyId = get('RAZORPAY_KEY_ID');
   const keySecret = get('RAZORPAY_KEY_SECRET');
   if (!keyId || !keySecret) return null;

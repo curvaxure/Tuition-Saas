@@ -10,7 +10,8 @@ import { z } from 'npm:zod@4';
 import { clientsFor } from '../_shared/clients.ts';
 import { attachmentHeader } from '../_shared/files.ts';
 import { FunctionError, fromDbError, handle, json, readJson } from '../_shared/http.ts';
-import { bucketFromEnv } from '../_shared/r2.ts';
+import { bucketFromEnv, putObject } from '../_shared/r2.ts';
+import { secret } from '../_shared/env.ts';
 
 const LINK_SECONDS = 600;
 const input = z.object({ student_id: z.uuid() });
@@ -31,14 +32,10 @@ Deno.serve(
     if (error) throw new FunctionError(fromDbError(error));
     const body = new TextEncoder().encode(JSON.stringify(data, null, 2));
 
-    const bucket = bucketFromEnv((name) => Deno.env.get(name));
+    const bucket = bucketFromEnv(secret);
     const key = `exports/${callerId}/${crypto.randomUUID()}.json`;
     const mime = 'application/json';
-    const put = await fetch(
-      await bucket.sign('PUT', key, 60, { headers: { 'content-type': mime } }),
-      { method: 'PUT', headers: { 'Content-Type': mime }, body: body as BodyInit },
-    );
-    if (!put.ok) throw new FunctionError('unknown');
+    await putObject(bucket, key, mime, body as BodyInit);
 
     const record = data as { student?: { admission_no?: string } } | null;
     const name = `student-data-${record?.student?.admission_no ?? 'export'}-${todayIst()}.json`;

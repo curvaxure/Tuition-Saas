@@ -31,7 +31,8 @@ export async function putFile(
     xhr.onload = () =>
       xhr.status >= 200 && xhr.status < 300
         ? resolve()
-        : reject(new AppError('unknown', { cause: new Error(`R2 PUT ${xhr.status}`) }));
+        : // Storage refused the file (not a permission problem of the person).
+          reject(new AppError('storage_failed', { cause: new Error(`R2 PUT ${xhr.status}`) }));
     xhr.onerror = () => reject(new AppError('network'));
     xhr.ontimeout = () => reject(new AppError('network'));
     xhr.send(body);

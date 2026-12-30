@@ -6,6 +6,17 @@ See `context/saas-plan.md` for the plan, decisions, tenancy design and
 unit list. Status 2026-12-25:
 
 
+## End-to-end fixes: secrets, storage errors, PDF text (2026-12-30)
+
+Branch `fix/e2e-backend`. Every Edge Function secret is read through
+`_shared/env.ts` (trimmed: the live R2 access key carried a line break).
+R2 failures answer `storage_failed` (502) and the app says "The file
+couldn't be saved"; edits and deletes of an item someone else removed say
+so (`toChangeError`, codes `gone` and `change_refused`). Receipt, report
+card and invoice PDFs keep long text inside its column and print
+Indian-script names in Latin letters (`_shared/pdfText.ts`). The changed
+Edge Functions need redeploying.
+
 ## Dark theme: Graphite (2026-12-30)
 
 Owner found the warm dark greys dirty and picked option E, Graphite, from

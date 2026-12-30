@@ -1,13 +1,19 @@
 // Assignments (Unit 21): set, submit, grade. Everything goes through
 // database functions that check who may (context/specs/21-assignments.md).
 // Every error leaves this file as an AppError.
-import { toAppError } from '@/lib/errors';
+import { toAppError, toChangeError } from '@/lib/errors';
 import type { FileMimeType } from '@/lib/files';
 
 import { supabase } from './supabaseClient';
 
 function fail(error: unknown): never {
   throw toAppError(error);
+}
+
+/** An edit or delete of an item the person had open (isChange): a missing
+ *  or refused row says it may have been deleted (lib/errors.ts). */
+function failChange(error: unknown, isChange: unknown = true): never {
+  throw isChange ? toChangeError(error) : toAppError(error);
 }
 
 /** SQL null for an argument without a default (see contentApi). */
@@ -185,13 +191,13 @@ export async function saveAssignment(input: AssignmentInput): Promise<string> {
     p_file: input.fileId ?? SQL_NULL,
     p_closes_at: input.closesAt ?? SQL_NULL,
   });
-  if (error) fail(error);
+  if (error) failChange(error, input.id);
   return data;
 }
 
 export async function deleteAssignment(id: string): Promise<void> {
   const { error } = await supabase.rpc('delete_assignment', { p_id: id });
-  if (error) fail(error);
+  if (error) failChange(error);
 }
 
 export async function listQueue(assignmentId: string): Promise<QueueRow[]> {

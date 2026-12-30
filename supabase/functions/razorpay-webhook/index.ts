@@ -20,6 +20,7 @@ import {
   verifyWebhook,
   webhookEvent,
 } from '../_shared/razorpay.ts';
+import { secret } from '../_shared/env.ts';
 
 function ok(): Response {
   return json({ ok: true });
@@ -28,11 +29,11 @@ function ok(): Response {
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') return json({ error: 'validation' }, 405);
-  const secret = Deno.env.get('RAZORPAY_WEBHOOK_SECRET');
-  if (!secret) return json({ error: 'not_set_up' }, 503);
+  const webhookSecret = secret('RAZORPAY_WEBHOOK_SECRET');
+  if (!webhookSecret) return json({ error: 'not_set_up' }, 503);
 
   const raw = await req.text();
-  if (!(await verifyWebhook(raw, req.headers.get('x-razorpay-signature'), secret))) {
+  if (!(await verifyWebhook(raw, req.headers.get('x-razorpay-signature'), webhookSecret))) {
     return json({ error: 'not_allowed' }, 401);
   }
   let body: unknown;
@@ -111,7 +112,7 @@ Deno.serve(async (req) => {
       // Price per student: the next cycle bills today's students (the
       // nightly billing-quantity-sync keeps it up to date after this).
       const wanted = (await call('billing_quantity_of', { p_centre: centreId })) as number | null;
-      const keys = keysFromEnv((name) => Deno.env.get(name));
+      const keys = keysFromEnv(secret);
       let holds = typeof sub.quantity === 'number' ? sub.quantity : null;
       if (keys && typeof wanted === 'number' && wanted !== sub.quantity) {
         try {

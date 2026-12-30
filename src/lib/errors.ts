@@ -140,6 +140,9 @@ export type AppErrorCode =
   | 'not_on_trial'
   | 'confirm_text'
   | 'reason_required'
+  | 'storage_failed'
+  | 'gone'
+  | 'change_refused'
   | 'unknown';
 
 const MESSAGE_KEYS = {
@@ -281,6 +284,9 @@ const MESSAGE_KEYS = {
   not_on_trial: 'errors.notOnTrial',
   confirm_text: 'errors.confirmText',
   reason_required: 'errors.reasonRequired',
+  storage_failed: 'errors.storageFailed',
+  gone: 'errors.gone',
+  change_refused: 'errors.changeRefused',
   unknown: 'errors.somethingWentWrong',
 } as const;
 
@@ -549,4 +555,19 @@ export function toAppError(error: unknown): AppError {
     return new AppError('network', { cause: error });
   }
   return new AppError('unknown', { cause: error });
+}
+
+/**
+ * For an edit or delete of an item the person already had open. A missing
+ * row (PGRST116 from .single(), P0002, a function's not_found, or an update
+ * that matched 0 rows) means someone else deleted or changed it: 'gone'.
+ * Our SQL answers 42501 for a missing item too, so it never says whether
+ * the item exists (code-standards.md, "Deletes"); on a change that becomes
+ * 'change_refused', which names both causes instead of only "no access".
+ */
+export function toChangeError(error: unknown): AppError {
+  const appError = toAppError(error);
+  if (appError.code === 'not_found') return new AppError('gone', { cause: error });
+  if (appError.code === 'not_allowed') return new AppError('change_refused', { cause: error });
+  return appError;
 }

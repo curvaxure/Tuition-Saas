@@ -8,19 +8,23 @@ import { adminClient } from '../_shared/clients.ts';
 import { corsHeaders, json } from '../_shared/http.ts';
 import { bucketFromEnv } from '../_shared/r2.ts';
 import { r2DeleteDone, sameSecret } from '../_shared/purge.ts';
+import { secret } from '../_shared/env.ts';
 
 const BATCH = 100;
 const TIME_BUDGET_MS = 20_000;
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
-  const secret = Deno.env.get('DISPATCH_SECRET') ?? '';
-  if (req.method !== 'POST' || !sameSecret(req.headers.get('x-dispatch-secret') ?? '', secret)) {
+  const dispatchSecret = secret('DISPATCH_SECRET') ?? '';
+  if (
+    req.method !== 'POST' ||
+    !sameSecret(req.headers.get('x-dispatch-secret') ?? '', dispatchSecret)
+  ) {
     return json({ error: 'not_allowed' }, 403);
   }
 
   const admin = adminClient();
-  const bucket = bucketFromEnv((name) => Deno.env.get(name));
+  const bucket = bucketFromEnv(secret);
   const started = Date.now();
   let deleted = 0;
   let left = 0;

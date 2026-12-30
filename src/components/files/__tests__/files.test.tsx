@@ -84,6 +84,22 @@ describe('FileUploader', () => {
     expect(pick).toHaveBeenCalledTimes(1);
   });
 
+  it('says the file could not be saved when storage refuses it, and offers a retry', async () => {
+    pick.mockResolvedValue(logo);
+    upload.mockRejectedValueOnce(new AppError('storage_failed'));
+    await wrap(
+      <FileUploader
+        target={{ area: 'logo', branchId: BRANCH }}
+        label="Upload logo"
+        onUploaded={jest.fn()}
+      />,
+    );
+    fireEvent.press(screen.getByRole('button', { name: 'Upload logo' }));
+    expect(await screen.findByText(/The file couldn't be saved/)).toBeTruthy();
+    expect(screen.queryByText(/You don't have access/)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy();
+  });
+
   it('explains a file that is not allowed, without a retry', async () => {
     pick.mockRejectedValue(new AppError('file_type'));
     await wrap(

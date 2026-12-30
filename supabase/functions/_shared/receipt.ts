@@ -5,6 +5,8 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'npm:pdf-lib@1.17.1';
 import { z } from 'npm:zod@4';
 
+import { fitText, pdfSafe, wrap } from './pdfText.ts';
+
 const id = z.uuid();
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
@@ -179,33 +181,8 @@ export function formatDay(iso: string): string {
   return `${d} ${months[(m ?? 1) - 1]} ${y}`;
 }
 
-/** The standard PDF fonts only cover Latin-1: anything else becomes "?". */
-export function pdfSafe(text: string): string {
-  return text
-    .replace(/[‘’]/g, "'")
-    .replace(/[“”]/g, '"')
-    .replace(/[–—]/g, '-')
-    .replace(/₹/g, 'Rs.')
-    .replace(/[^\x20-\x7E\xA0-\xFF]/g, '?');
-}
-
-/** Splits text into lines that fit `width` points. */
-export function wrap(text: string, font: PDFFont, size: number, width: number): string[] {
-  const lines: string[] = [];
-  for (const paragraph of pdfSafe(text).split(/\r?\n/)) {
-    let line = '';
-    for (const word of paragraph.split(/\s+/).filter(Boolean)) {
-      const next = line ? `${line} ${word}` : word;
-      if (font.widthOfTextAtSize(next, size) <= width || !line) line = next;
-      else {
-        lines.push(line);
-        line = word;
-      }
-    }
-    if (line) lines.push(line);
-  }
-  return lines;
-}
+// Text helpers live in pdfText.ts; re-exported for the other PDF builders.
+export { fitText, pdfSafe, wrap } from './pdfText.ts';
 
 export interface Logo {
   bytes: Uint8Array;
@@ -238,6 +215,25 @@ export async function buildReceiptPdf(data: ReceiptData, logo?: Logo): Promise<U
       thickness: 0.75,
       color: line,
     });
+  /** Text kept inside a column: wrapped, shrunk if needed; returns the extra height used. */
+  const column = (
+    value: string,
+    x: number,
+    at: number,
+    width: number,
+    options: { size?: number; font?: PDFFont; color?: typeof ink; maxLines?: number } = {},
+  ) => {
+    const font = options.font ?? regular;
+    const fitted = fitText(value, font, {
+      size: options.size ?? 10,
+      width,
+      maxLines: options.maxLines ?? 3,
+    });
+    fitted.lines.forEach((part, index) =>
+      text(part, x, at - index * (fitted.size + 2), fitted.size, font, options.color ?? ink),
+    );
+    return Math.max(fitted.lines.length - 1, 0) * (fitted.size + 2);
+  };
 
   // Header: logo, branch name, address and phone; receipt number on the right.
   let nameX = left;
@@ -257,9 +253,24 @@ export async function buildReceiptPdf(data: ReceiptData, logo?: Logo): Promise<U
       // A logo that cannot be read is left out; the receipt still prints.
     }
   }
-  text(data.branch_name, nameX, y, 16, bold);
-  let headerY = y - 16;
-  for (const part of wrap(data.branch_address ?? '', regular, 9, 300).slice(0, 3)) {
+  // The right-hand column (title, number, date) keeps its room.
+  const rightColumn =
+    Math.max(
+      bold.widthOfTextAtSize('FEE RECEIPT', 14),
+      bold.widthOfTextAtSize(pdfSafe(`No. ${data.number}`), 10),
+      regular.widthOfTextAtSize(pdfSafe(`Date: ${formatDay(data.paid_on)}`), 10),
+    ) + 16;
+  const headerWidth = right - rightColumn - nameX;
+  const nameExtra = column(data.branch_name, nameX, y, headerWidth, {
+    size: 16,
+    font: bold,
+    maxLines: 2,
+  });
+  let headerY = y - 16 - nameExtra;
+  for (const part of wrap(data.branch_address ?? '', regular, 9, Math.min(300, headerWidth)).slice(
+    0,
+    3,
+  )) {
     text(part, nameX, headerY, 9, regular, grey);
     headerY -= 12;
   }
@@ -284,8 +295,7 @@ export async function buildReceiptPdf(data: ReceiptData, logo?: Logo): Promise<U
   ];
   for (const [label, value] of facts) {
     text(label, left, y, 10, regular, grey);
-    text(value, left + 120, y, 10, bold);
-    y -= 16;
+    y -= 16 + column(value, left + 120, y, right - left - 120, { font: bold });
   }
   y -= 8;
   page.drawRectangle({
@@ -310,8 +320,7 @@ export async function buildReceiptPdf(data: ReceiptData, logo?: Logo): Promise<U
   ];
   for (const [label, value] of paidBy) {
     text(label, left, y, 10, regular, grey);
-    text(value, left + 120, y, 10);
-    y -= 16;
+    y -= 16 + column(value, left + 120, y, right - left - 120, { maxLines: 2 });
   }
   y -= 12;
 

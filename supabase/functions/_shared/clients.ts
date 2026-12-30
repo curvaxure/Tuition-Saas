@@ -3,6 +3,7 @@
 // service role, used only for Supabase Auth admin calls.
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 
+import { secret } from './env.ts';
 import { FunctionError } from './http.ts';
 
 // New projects expose JSON maps of keys; older ones the single legacy keys.
@@ -10,14 +11,14 @@ function firstKey(map: string | undefined): string | undefined {
   if (!map) return undefined;
   try {
     const values = Object.values(JSON.parse(map) as Record<string, string>);
-    return values[0];
+    return typeof values[0] === 'string' ? values[0].trim() || undefined : undefined;
   } catch {
     return undefined;
   }
 }
 
 function env(name: string, fallbackMap?: string): string {
-  const value = Deno.env.get(name) ?? firstKey(fallbackMap && Deno.env.get(fallbackMap));
+  const value = secret(name) ?? firstKey(fallbackMap && secret(fallbackMap));
   if (!value) throw new Error(`${name} is not set`);
   return value;
 }
