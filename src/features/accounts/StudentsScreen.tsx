@@ -47,7 +47,7 @@ export function StudentsScreen() {
   const { t } = useTranslation();
   const wide = useBreakpoint() !== 'phone';
   const { branchId } = useWorkingBranch();
-  const rights = useAccountRights();
+  const rights = useAccountRights('students');
   const students = useStudents(branchId);
   const fees = useFeeStates(branchId);
   const [query, setQuery] = useState('');

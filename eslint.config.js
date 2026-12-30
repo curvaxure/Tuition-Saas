@@ -26,6 +26,26 @@ module.exports = defineConfig([
     },
   },
   {
+    // Two quick presses of Save saved twice (2026-12-30): every mutation goes
+    // through src/lib/useMutation.ts, which ignores a repeat call while the
+    // first is running.
+    ignores: ['src/lib/useMutation.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@tanstack/react-query',
+              importNames: ['useMutation'],
+              message: "Import useMutation from '@/lib/useMutation' (it ignores double presses).",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     // Edge Functions run on Deno (npm: imports); checked by typecheck:functions.
     ignores: ['dist/*', '.expo/*', 'node_modules/*', 'supabase/functions/**', 'design/**'],
   },

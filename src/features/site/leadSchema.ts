@@ -1,25 +1,25 @@
 import { z } from 'zod';
 
+import { cleanString } from '@/lib/text';
+
 // Book a demo and Contact (canvas W-Site-Demo, W-Site-Contact). Messages are
 // i18n keys; the database checks the same rules (submit_site_lead).
 const PHONE = /^\+?[0-9 ]{10,20}$/;
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 export const demoSchema = z.object({
-  name: z.string().trim().min(1, 'site.form.nameRequired').max(120),
-  phone: z.string().trim().min(1, 'site.form.phoneRequired').regex(PHONE, 'site.form.phoneInvalid'),
-  centreName: z.string().trim().max(120),
+  name: cleanString().min(1, 'site.form.nameRequired').max(120),
+  phone: cleanString().min(1, 'site.form.phoneRequired').regex(PHONE, 'site.form.phoneInvalid'),
+  centreName: cleanString().max(120),
   website: z.string(),
 });
 
 export const contactSchema = z.object({
-  name: z.string().trim().min(1, 'site.form.nameRequired').max(120),
-  reach: z
-    .string()
-    .trim()
+  name: cleanString().min(1, 'site.form.nameRequired').max(120),
+  reach: cleanString()
     .min(1, 'site.form.reachRequired')
     .refine((v) => PHONE.test(v) || EMAIL.test(v), 'site.form.reachInvalid'),
-  message: z.string().trim().min(1, 'site.form.messageRequired').max(2000),
+  message: cleanString().min(1, 'site.form.messageRequired').max(2000),
   website: z.string(),
 });
 

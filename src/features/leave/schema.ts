@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { cleanString } from '@/lib/text';
 import { addDays, daysInRange, isIsoDate, todayIst } from '@/lib/dates';
 
 // Form schemas for leave requests. They repeat the database checks
@@ -24,9 +25,7 @@ export const leaveSchema = z
   .object({
     fromDate: isoDate,
     toDate: isoDate,
-    reason: z
-      .string()
-      .trim()
+    reason: cleanString()
       .min(3, message('leave.errors.reason'))
       .max(300, message('setup.errors.tooLong')),
   })
@@ -51,9 +50,7 @@ export type LeaveForm = z.input<typeof leaveSchema>;
 
 /** The Admin's note about the call with the parent. */
 export const decisionSchema = z.object({
-  callNote: z
-    .string()
-    .trim()
+  callNote: cleanString()
     .min(1, message('leave.errors.callNote'))
     .max(300, message('setup.errors.tooLong')),
 });

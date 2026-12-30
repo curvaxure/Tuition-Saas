@@ -1,5 +1,11 @@
 import type { LucideIcon } from 'lucide-react-native';
-import { ActivityIndicator, Pressable, type PressableProps } from 'react-native';
+import { useRef } from 'react';
+import {
+  ActivityIndicator,
+  Pressable,
+  type GestureResponderEvent,
+  type PressableProps,
+} from 'react-native';
 
 import { cn } from '@/lib/cn';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -92,10 +98,29 @@ export function Button({
   align = 'start',
   disabled,
   className,
+  onPress,
   ...rest
 }: ButtonProps) {
   const { colors } = useTheme();
   const inactive = Boolean(disabled) || loading;
+  // An onPress that returns a promise (a react-hook-form submit, an async
+  // handler) holds the button until it settles: the busy state shows only
+  // after the next render, and a quick second press used to get in first.
+  // Mutations are guarded too (src/lib/useMutation.ts).
+  const running = useRef(false);
+  const press = onPress
+    ? (event: GestureResponderEvent) => {
+        if (running.current) return;
+        const result: unknown = (onPress as (e: GestureResponderEvent) => unknown)(event);
+        if (isThenable(result)) {
+          running.current = true;
+          const release = () => {
+            running.current = false;
+          };
+          result.then(release, release);
+        }
+      }
+    : undefined;
 
   return (
     <Pressable
@@ -114,6 +139,7 @@ export function Button({
         inactive && !loading && 'opacity-50',
         className,
       )}
+      onPress={press}
       {...rest}
     >
       {loading ? (
@@ -128,5 +154,13 @@ export function Button({
         <Icon icon={iconRight} size={size === 'sm' ? 16 : 20} tone={labelTone[variant]} />
       ) : null}
     </Pressable>
+  );
+}
+
+function isThenable(value: unknown): value is PromiseLike<unknown> {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    typeof (value as { then?: unknown }).then === 'function'
   );
 }

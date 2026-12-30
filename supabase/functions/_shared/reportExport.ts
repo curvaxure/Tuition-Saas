@@ -7,6 +7,7 @@ import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'npm
 import { z } from 'npm:zod@4';
 
 import { formatDay, formatRupees, pdfSafe } from './receipt.ts';
+import { cleanString } from './text.ts';
 
 export const REPORTS = [
   'fee_collection',
@@ -35,7 +36,7 @@ export const exportReportInput = z.object({
   year_id: z.uuid().optional(),
   format: z.enum(['xlsx', 'pdf']),
   // The institute's name from the app's client config, for the PDF title.
-  org_name: z.string().trim().min(1).max(120),
+  org_name: cleanString().min(1).max(120),
   // Shown under the title, for example "Pune Central · 1 Dec – 13 Dec 2026".
   subtitle: z.string().max(200).optional(),
 });

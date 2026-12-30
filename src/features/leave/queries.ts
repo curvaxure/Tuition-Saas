@@ -1,6 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
+import { useMutation } from '@/lib/useMutation';
 import { attendanceKeys } from '@/features/attendance/queries';
 import * as leaveApi from '@/services/leaveApi';
 import { watchTable } from '@/services/realtimeService';

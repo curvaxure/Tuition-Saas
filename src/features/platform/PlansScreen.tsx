@@ -6,6 +6,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
+import { cleanText } from '@/lib/text';
 import { Dialog } from '@/components/Dialog';
 import { QueryView } from '@/components/editor';
 import { useSaveError } from '@/components/formFields';
@@ -76,11 +77,11 @@ export function inputOf(code: string | null, draft: Draft): PlanInput | null {
     draft.staff,
     draft.storage,
   ].map(wholeOrNull);
-  if (numbers.some((n) => n === undefined) || !draft.name.trim()) return null;
+  if (numbers.some((n) => n === undefined) || !cleanText(draft.name)) return null;
   const [monthly, yearly, students, branches, staff, storage] = numbers as (number | null)[];
   return {
     code,
-    name: draft.name.trim(),
+    name: cleanText(draft.name),
     audience: draft.audience.trim(),
     monthly_price_paise: monthly === null ? null : monthly * 100,
     yearly_price_paise: yearly === null ? null : yearly * 100,

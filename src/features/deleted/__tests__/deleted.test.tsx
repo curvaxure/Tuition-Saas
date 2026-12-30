@@ -28,7 +28,19 @@ jest.mock('@/features/setup/parts', () => ({
 jest.mock('@/lib/useBreakpoint', () => ({ useBreakpoint: () => 'phone' }));
 jest.mock('@/features/auth/SessionProvider', () => ({
   useSession: () => ({
-    state: { status: 'signedIn', user: { userId: 'u1', profile: { id: 'u1', ...mockProfile } } },
+    state: {
+      status: 'signedIn',
+      user: {
+        userId: 'u1',
+        profile: {
+          id: 'u1',
+          ...mockProfile,
+          levels: jest
+            .requireActual('@/lib/staffLevels')
+            .levelsFromSwitches(mockProfile.permissions),
+        },
+      },
+    },
   }),
 }));
 

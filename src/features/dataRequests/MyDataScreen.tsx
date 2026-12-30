@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
+import { cleanText } from '@/lib/text';
 import { QueryView } from '@/components/editor';
 import { useSaveError } from '@/components/formFields';
 import { Button, Card, IconTile, StatusLabel, Text, TextField, useToast } from '@/components/ui';
@@ -98,7 +99,7 @@ export function MyDataScreen() {
         icon={Send}
         variant={kind === 'export' ? 'primary' : 'danger'}
         fullWidth
-        disabled={name.trim().length < 2}
+        disabled={cleanText(name).length < 2}
         loading={ask.isPending}
         onPress={() =>
           ask.mutate(

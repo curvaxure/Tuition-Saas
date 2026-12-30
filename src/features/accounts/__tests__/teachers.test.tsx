@@ -59,7 +59,11 @@ jest.mock('@/features/auth/SessionProvider', () => ({
     state: {
       status: 'signedIn',
       user: {
-        profile: { role: mockSuper ? 'super_admin' : 'admin', permissions: mockPermissions },
+        profile: {
+          role: mockSuper ? 'super_admin' : 'admin',
+          permissions: mockPermissions,
+          levels: jest.requireActual('@/lib/staffLevels').levelsFromSwitches(mockPermissions),
+        },
       },
     },
   }),

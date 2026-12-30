@@ -15,7 +15,7 @@ import { StudentImport } from './StudentImport';
 export function ImportStudentsScreen() {
   const { t } = useTranslation();
   const { branchId } = useWorkingBranch();
-  const rights = useAccountRights();
+  const rights = useAccountRights('students');
   useShellHeader({ title: t('studentImport.pageTitle'), back: true, hideTabs: true });
   return (
     <PageBody>
