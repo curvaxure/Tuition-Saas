@@ -561,3 +561,26 @@ Sent to the lead:
   changed; light theme untouched; no old warm dark values left. Tests:
   no yellow cast, four contrast pairs >= 4.5:1. `npm run check` 109 /
   591, web export. ui-context, README, tracker updated.
+
+### 2026-12-30 10:40 UTC: demo centre (b090cec, 43fcc8f): fix requested
+
+- Good: no passwords in the script, no platform staff, every row on the
+  demo centre, test domains only; removal scoped to the demo centre;
+  logins script checks its count and removes the helper; README
+  section. Hosted after the load: 1 centre (demo), only the owner has a
+  password, no profiles outside demo.
+- **Not signed off yet.** Copied seed lines delete notifications and
+  outbox rows `where created_at >= now()` as postgres with no centre
+  filter, which on a shared project can remove another centre's notices
+  committed during the run. Asked to scope all four to the demo centre
+  (in the build, with a check) and scope the notice counts.
+- Process: it was loaded on hosted before sign-off (harmless here).
+
+### 2026-12-30 10:50 UTC: demo centre signed off (7b32d82)
+
+- **SIGNED OFF**. Every delete in `supabase/demo-centre.sql` is scoped
+  to the demo centre (chat push outbox by the demo messages); counts and
+  exists checks filter on the centre or the fixed demo ids; the build
+  fails on any unscoped one. `apply_late_fines()` / `snapshot_month()`
+  stay project-wide (same as the nightly jobs); a README line asked.
+  The hosted copy needs no reload.
