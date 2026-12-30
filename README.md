@@ -37,6 +37,7 @@ code wins and the difference is listed in
 - [Tests and checks](#tests-and-checks)
 - [Database migrations](#database-migrations)
 - [Deployment](#deployment)
+- [Demo centre](#demo-centre)
 - [Before going live](#before-going-live)
 - [Known gaps](#known-gaps)
 - [Where code and docs differ](#where-code-and-docs-differ)
@@ -736,6 +737,44 @@ need a device check.
 
 There is no CI workflow in this repo yet, so run `npm run check` and the
 pgTAP tests before every merge.
+
+## Demo centre
+
+A demo coaching institute on the hosted project for trying every role:
+**Demo Tuition (demo data)**, centre code `demo`, on the Enterprise plan.
+It has 3 branches (Pune Central, Kothrud, Aundh), 6 batches for classes 8
+to 10, 1 Centre head, 3 office staff, 5 teachers, 37 students and a parent,
+a weekly timetable from 15 June 2026 with no clashes, attendance for every
+past lecture, fee plans with payments and receipts (some overdue, a few
+discounts and late fees), 3 exams with marks, quizzes, assignments, notes,
+doubts, enquiries, leave, teacher pay, announcements and chat.
+
+| Role        | Sign in as (centre `demo`) | Who                                   |
+| ----------- | -------------------------- | ------------------------------------- |
+| Centre head | `demo.owner26`             | Vikram Joshi                          |
+| Office      | `priya.kulkarni26`         | Priya Kulkarni, Pune Central          |
+| Teacher     | `rahul.deshmukh26`         | Rahul Deshmukh, Maths                 |
+| Student     | `PUNE26001`                | Aarav Shah, 9 State Evening           |
+| Parent      | `meera.shah26`             | Meera Shah, mother of Diya and Ishaan |
+
+Pick the centre `demo` on the sign-in page, then the username. The five
+logins share one password that you choose; nobody else knows it, and no
+other demo person can sign in:
+
+1. Supabase dashboard > Authentication > Users > Add user > Create new
+   user: email `demo.password@demo.login.tuition.test`, your password,
+   Auto Confirm on.
+2. Run `supabase/demo-centre-logins.sql` (SQL editor, or ask Claude). It
+   copies that password to the five logins and deletes the helper user.
+
+- **Load:** `node scripts/demo-centre/build.mjs` builds
+  `supabase/demo-centre.sql` from the local seeds (`seed.sql`,
+  `seed-demo.sql`, the parent in `scripts/visual-check/seed-visual.sql`)
+  plus `scripts/demo-centre/chat.sql` and `tidy.sql`; run it once on a
+  project with no `demo` centre.
+- **Remove:** run `supabase/demo-centre-remove.sql`. It closes and purges
+  the centre (every row, its sign-ins and the centre itself) and touches no
+  other centre, the platform staff or your owner login.
 
 ## Before going live
 
