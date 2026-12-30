@@ -41,6 +41,19 @@
   year when the data is scoped by them.
 - After a mutation, invalidate the exact keys affected; do not
   invalidate everything.
+- Import `useMutation` from `@/lib/useMutation`, never from TanStack
+  (ESLint refuses it): it ignores a repeat call with the same variables
+  while the first is running, so a double press never saves twice.
+  `Button` also holds while an async `onPress` runs (2026-12-30).
+- Text fields in zod schemas use `cleanString()` from `@/lib/text`
+  instead of `z.string().trim()`: it also drops zero-width and other
+  invisible characters, so a blank-looking name fails `.min(1)`. Edge
+  Functions use the copy in `supabase/functions/_shared/text.ts`.
+- Office staff actions follow the level of their own permission
+  (`useStaffRights('setup')`, `levelRights()`): View reads, Edit adds and
+  changes, Full also deletes and deactivates. Do not gate a new action on
+  an old switch (`permissions.includes('academics')`), which any of five
+  permissions turns on.
 - Forms use react-hook-form with a zod resolver; the schema lives in the
   feature's `schema.ts` and is shared with the Edge Function when there
   is one (copied into `supabase/functions/_shared/schemas/` by a script,
