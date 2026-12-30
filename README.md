@@ -771,7 +771,9 @@ other demo person can sign in:
   `supabase/demo-centre.sql` from the local seeds (`seed.sql`,
   `seed-demo.sql`, the parent in `scripts/visual-check/seed-visual.sql`)
   plus `scripts/demo-centre/chat.sql` and `tidy.sql`; run it once on a
-  project with no `demo` centre.
+  project with no `demo` centre. Loading also runs the late-fee and
+  monthly-dashboard jobs (`apply_late_fines`, `snapshot_month`) once for
+  every centre, as their nightly runs would.
 - **Remove:** run `supabase/demo-centre-remove.sql`. It closes and purges
   the centre (every row, its sign-ins and the centre itself) and touches no
   other centre, the platform staff or your owner login.
