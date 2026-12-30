@@ -327,6 +327,13 @@ canvas: UI kit, shell, sign-in pages and each role's boards. Specs:
 [`S04-design-tokens.md`](context/specs/S04-design-tokens.md) and
 [`context/ui-context.md`](context/ui-context.md).
 
+**Dark theme: Graphite (2026-12-30).** Dark mode uses cool neutral greys
+(page `#0E0F11`, cards `#17181B`, fills `#212226`, borders `#27282D` and
+`#3C3E44`, text `#F3F4F6`, `#CDD0D5`, `#9A9DA4`) in place of the earlier
+warm, yellowish greys. The yellow accent and state colours stay the same;
+the yellow tint is a golden `#3A3214`. Values live in `src/theme/tokens.ts`
+and each client's dark accent in `clients/*/config.ts`.
+
 ## Roles
 
 Nine roles in two sets. In code the Centre head is `super_admin` and

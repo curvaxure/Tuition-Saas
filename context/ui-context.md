@@ -94,27 +94,27 @@ filled buttons use dark text unless white text passes 4.5:1).
 
 | Role | CSS Variable | Light | Dark |
 | --- | --- | --- | --- |
-| Page background | `--bg-base` | `#FFFFFF` | `#141311` |
-| Surface (cards, sheets) | `--bg-surface` | `#FFFFFF` | `#1C1B18` |
-| Subtle fill (inputs, placeholders, toggles) | `--bg-subtle` | `#F5F3EF` | `#26241F` |
-| Primary text | `--text-primary` | `#1C1A17` | `#F2EFE8` |
-| Secondary text | `--text-secondary` | `#45413A` | `#CFC9BD` |
-| Muted text | `--text-muted` | `#6B665C` | `#9C968A` |
+| Page background | `--bg-base` | `#FFFFFF` | `#0E0F11` |
+| Surface (cards, sheets) | `--bg-surface` | `#FFFFFF` | `#17181B` |
+| Subtle fill (inputs, placeholders, toggles) | `--bg-subtle` | `#F5F3EF` | `#212226` |
+| Primary text | `--text-primary` | `#1C1A17` | `#F3F4F6` |
+| Secondary text | `--text-secondary` | `#45413A` | `#CDD0D5` |
+| Muted text | `--text-muted` | `#6B665C` | `#9A9DA4` |
 | Primary (yellow #FFDA08): buttons, active tab, highlights | `--accent-primary` | `#FFDA08` | `#FFDA08` |
-| Text and icons on primary | `--text-on-accent` | `#1C1A17` | `#1C1A17` |
+| Text and icons on primary | `--text-on-accent` | `#1C1A17` | `#111111` |
 | Primary as text (links, "Open", selected icons) | `--accent-primary-text` | `#806A00` | `#FFE45C` |
 | Primary pressed | `--accent-primary-strong` | `#F0CB00` | `#FFE680` |
-| Primary tint (selected row, active tab pill, alerts) | `--accent-primary-soft` | `#FFF8D6` | `#3A3410` |
-| Border | `--border-default` | `#EFECE6` | `#2E2C27` |
+| Primary tint (selected row, active tab pill, alerts) | `--accent-primary-soft` | `#FFF8D6` | `#3A3214` |
+| Border | `--border-default` | `#EFECE6` | `#27282D` |
 | Secondary (deep blue): secondary buttons, info, upcoming, homework | `--accent-secondary` | `#2F4FD8` | `#8FA6FF` |
 | Secondary as text and icons | `--accent-secondary-text` | `#2F4FD8` | `#A9BBFF` |
 | Secondary tint (secondary button background) | `--accent-secondary-soft` | `#ECF0FF` | `#1E2442` |
-| Text on secondary | `--text-on-secondary` | `#FFFFFF` | `#141311` |
+| Text on secondary | `--text-on-secondary` | `#FFFFFF` | `#0E0F11` |
 | Tertiary (purple) as text and icons: dashboard tiles, variety | `--accent-tertiary-text` | `#6B3FD1` | `#B39CFF` |
 | Tertiary tint | `--accent-tertiary-soft` | `#F1EBFF` | `#2A2140` |
 | Info / upcoming | `--state-info` | `#2F4FD8` | `#A9BBFF` |
 | Info tint | `--state-info-soft` | `#ECF0FF` | `#1E2442` |
-| Border strong (inputs, outline buttons) | `--border-strong` | `#DDD8CE` | `#45423B` |
+| Border strong (inputs, outline buttons) | `--border-strong` | `#DDD8CE` | `#3C3E44` |
 | Focus ring | `--focus-ring` | `#806A00` | `#FFE45C` |
 | Error / absent / overdue | `--state-error` | `#C62828` | `#F07171` |
 | Error tint | `--state-error-soft` | `#FDECEC` | `#3A1E1E` |
@@ -122,6 +122,9 @@ filled buttons use dark text unless white text passes 4.5:1).
 | Success tint | `--state-success-soft` | `#E7F6EE` | `#18322A` |
 | Due soon / late / pending (amber) | `--state-warning` | `#A15C00` | `#FFB45C` |
 | Warning tint | `--state-warning-soft` | `#FFF1DE` | `#3A2A12` |
+
+Dark theme is Graphite (owner's pick, 2026-12-30): cool neutral greys with no
+yellow cast; the yellow accent and state colours are unchanged.
 
 Contrast was checked (WCAG AA 4.5:1): `#1C1A17` on the yellow `#FFDA08`
 is 12.6:1; `#806A00` on white 5.3:1; amber, blue, green and red each pass 4.5:1 on

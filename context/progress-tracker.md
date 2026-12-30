@@ -6,6 +6,13 @@ See `context/saas-plan.md` for the plan, decisions, tenancy design and
 unit list. Status 2026-12-25:
 
 
+## Dark theme: Graphite (2026-12-30)
+
+Owner found the warm dark greys dirty and picked option E, Graphite, from
+the dark theme options page. `BASE_TOKENS.dark` neutrals, the client dark
+accents (tint `#3A3214`, text on yellow `#111111`), `ui-context.md`,
+README, and token tests (no yellow cast; yellow readable on graphite).
+
 ## Price per student (2026-12-30)
 
 Spec S06. Migration `20261230000100_per_student_pricing`, pgTAP 93 (16

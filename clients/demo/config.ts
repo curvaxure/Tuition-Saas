@@ -20,9 +20,9 @@ export const config: ClientConfig = {
     dark: {
       primary: '#FFDA08',
       primaryStrong: '#FFE680',
-      primarySoft: '#3A3410',
+      primarySoft: '#3A3214',
       primaryText: '#FFE45C',
-      onAccent: '#1C1A17',
+      onAccent: '#111111',
     },
   },
   support: { email: 'support@example.com', phone: '+91 00000 00000' },
