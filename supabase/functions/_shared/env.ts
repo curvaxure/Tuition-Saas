@@ -17,7 +17,13 @@ export function trimmedGetter(get: EnvGetter): EnvGetter {
   return (name) => cleanSecret(get(name));
 }
 
+// Deno's env through globalThis, so the app's TypeScript and Jest (no Deno)
+// can load this file too.
+const runtime = globalThis as unknown as {
+  Deno?: { env: { get(name: string): string | undefined } };
+};
+
 /** One Edge Function secret (or platform variable), trimmed. */
 export function secret(name: string): string | undefined {
-  return cleanSecret(Deno.env.get(name));
+  return cleanSecret(runtime.Deno?.env.get(name));
 }
