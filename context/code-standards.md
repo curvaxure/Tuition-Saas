@@ -105,6 +105,13 @@
 
 ## Styling
 
+- Never pass a style array (`style={[...]}`, `contentContainerStyle={[...]}`)
+  to a component that also takes a className: NativeWind on web pushes the
+  class names into the array, the React Compiler keeps the array between
+  renders, and old classes pile up (a selected menu item kept its old text
+  colour, 2026-12-30). Pass one object, or `StyleSheet.flatten([...])`. ESLint
+  (`no-restricted-syntax`) refuses an array literal there.
+
 - NativeWind classes using the tokens in `ui-context.md` only
   (`bg-surface`, `text-muted`, `border-default`). No hex values, no
   arbitrary values like `p-[13px]`.

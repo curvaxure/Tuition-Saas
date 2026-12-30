@@ -12,6 +12,17 @@ module.exports = defineConfig([
       'import/no-default-export': 'off',
       // `@client/*` is resolved by metro.config.js to the current client's assets.
       'import/no-unresolved': ['error', { ignore: ['^@client/'] }],
+      // NativeWind on web pushes class names into a style array, and the React
+      // Compiler keeps the array between renders, so classes pile up (a
+      // selected menu item kept its old text colour). Flatten styles instead.
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'JSXAttribute[name.name=/[sS]tyle$/] > JSXExpressionContainer > ArrayExpression',
+          message: 'Do not pass a style array; use StyleSheet.flatten([...]) or one object.',
+        },
+      ],
     },
   },
   {
