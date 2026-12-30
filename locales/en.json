@@ -500,6 +500,7 @@
     "gstinFormat": "A GSTIN has 15 characters, like 27ABCDE1234F1Z5.",
     "branchLimit": "Your plan allows no more branches. Remove one or change your plan.",
     "branchInUse": "This branch already has batches or people, so it cannot be removed.",
+    "subjectInUse": "Batches this year still study this subject. Take it off those batches before making it inactive.",
     "onboardingOrder": "Save your branches, board and classes first.",
     "importFile": "We could not read that file. Save it as Excel (.xlsx) or CSV and try again.",
     "importHeadings": "The first row needs the headings from the template: Name, Batch and Parent phone at least.",
@@ -648,7 +649,9 @@
       "pickBody": "Or add a new one. Every subject can be viewed, edited and made inactive.",
       "noMatch": "Try another word, or add a new subject.",
       "batchesHead": "Batches",
-      "noBatches": "No batch studies it this year yet. Use Edit to pick the batches."
+      "noBatches": "No batch studies it this year yet. Use Edit to pick the batches.",
+      "inUse_one": "Taught in 1 batch this year ({{batches}}). Take it off that batch (Edit) before making it inactive.",
+      "inUse_other": "Taught in {{count}} batches this year ({{batches}}). Take it off those batches (Edit) before making it inactive."
     },
     "batches": {
       "title": "Batches",

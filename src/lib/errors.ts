@@ -122,6 +122,7 @@ export type AppErrorCode =
   | 'gstin_format'
   | 'branch_limit'
   | 'branch_in_use'
+  | 'subject_in_use'
   | 'onboarding_order'
   | 'import_file'
   | 'import_headings'
@@ -263,6 +264,7 @@ const MESSAGE_KEYS = {
   gstin_format: 'errors.gstinFormat',
   branch_limit: 'errors.branchLimit',
   branch_in_use: 'errors.branchInUse',
+  subject_in_use: 'errors.subjectInUse',
   onboarding_order: 'errors.onboardingOrder',
   import_file: 'errors.importFile',
   import_headings: 'errors.importHeadings',
@@ -473,6 +475,7 @@ const HINTS: Record<string, AppErrorCode> = {
   gstin_format: 'gstin_format',
   branch_limit: 'branch_limit',
   branch_in_use: 'branch_in_use',
+  subject_in_use: 'subject_in_use',
   onboarding_class_missing: 'onboarding_order',
   import_file: 'import_file',
   import_headings: 'import_headings',
