@@ -584,3 +584,11 @@ Sent to the lead:
   fails on any unscoped one. `apply_late_fines()` / `snapshot_month()`
   stay project-wide (same as the nightly jobs); a README line asked.
   The hosted copy needs no reload.
+
+### 2026-12-30 11:00 UTC: 61d1a64 signed off (selected menu label colour)
+
+- **SIGNED OFF**. Text passes a flattened style object, never an
+  array; SideNav's edge style is a module constant; no `style={[` left
+  in `src/` or `app/`. `npm run check` 109 / 591, web export.
+- Follow-up asked (not blocking): a code-standards line and a lint or
+  test guard against style arrays on NativeWind components.
