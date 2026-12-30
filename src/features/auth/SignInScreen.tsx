@@ -18,6 +18,7 @@ import { Button, PasswordField, Text, TextField, useToast } from '@/components/u
 import { toAppError, type AppErrorMessageKey } from '@/lib/errors';
 import { firstName } from '@/lib/names';
 import { useCentre } from '@/stores/centre';
+import { inkOn } from '@/theme/contrast';
 import { useTheme } from '@/theme/ThemeProvider';
 
 import { BrandHero } from './BrandHero';
@@ -50,6 +51,10 @@ export function SignInScreen({ mode = 'signIn' }: { mode?: 'signIn' | 'addChild'
   const [emailMode, setEmailMode] = useState(false);
   const needCentre = (!centre && !emailMode) || findOpen;
   const name = centre?.name ?? t('saas.brandName');
+  // The brand panel keeps its colour in both themes, so its text follows the
+  // panel, not the theme (white on the yellow in dark mode, e2e RW-1).
+  const panel = centre?.brandPrimary ?? colors['--accent-primary'];
+  const panelInk = inkOn(panel);
 
   const content = needCentre ? (
     <FindCentreForm
@@ -76,7 +81,7 @@ export function SignInScreen({ mode = 'signIn' }: { mode?: 'signIn' | 'addChild'
       <View className="flex-1 flex-row bg-base">
         <View
           className="relative flex-1 justify-end overflow-hidden p-14"
-          style={{ backgroundColor: centre?.brandPrimary ?? colors['--accent-primary'] }}
+          style={{ backgroundColor: panel }}
         >
           <View
             style={{
@@ -93,10 +98,13 @@ export function SignInScreen({ mode = 'signIn' }: { mode?: 'signIn' | 'addChild'
           <View className="mb-5.5 h-18 w-18 items-center justify-center rounded-brand bg-on-accent">
             <Building2 size={36} color={colors['--accent-primary']} strokeWidth={1.8} />
           </View>
-          <Text className="font-extrabold text-site-panel tracking-brand text-on-accent">
+          <Text
+            className="font-extrabold text-site-panel tracking-brand"
+            style={{ color: panelInk }}
+          >
             {name}
           </Text>
-          <Text className="mt-2 text-site-panel-lead text-on-accent opacity-80">
+          <Text className="mt-2 text-site-panel-lead opacity-80" style={{ color: panelInk }}>
             {t('saas.signIn.tagline')}
           </Text>
         </View>
