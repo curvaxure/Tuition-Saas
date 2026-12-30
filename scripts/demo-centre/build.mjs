@@ -57,5 +57,40 @@ const out = [
   "select set_config('app.centre_id', '', false);",
   '',
 ].join('\n');
-writeFileSync(new URL('../../supabase/demo-centre.sql', import.meta.url), out);
-console.log(`supabase/demo-centre.sql: ${out.length} bytes`);
+// Shared project: the copied seeds run as postgres, which skips row-level
+// security, so every delete, "already loaded" check and count is kept to
+// the demo centre.
+const CENTRE = "'00000000-0000-4000-8000-0000000ce001'";
+let sql = out
+  .replace(
+    /delete from public\.(notification_outbox|notifications) where created_at >= now\(\);/g,
+    `delete from public.$1 where centre_id = ${CENTRE} and created_at >= now();`,
+  )
+  .replace(
+    /exists \(select 1 from public\.(\w+)\) then/g,
+    `exists (select 1 from public.$1 where centre_id = ${CENTRE}) then`,
+  )
+  .replace(
+    /count\(\*\) from public\.(\w+)\)/g,
+    `count(*) from public.$1 where centre_id = ${CENTRE})`,
+  )
+  .replace(
+    /from public\.fee_adjustments where installment_id is not null\)/g,
+    `from public.fee_adjustments where centre_id = ${CENTRE} and installment_id is not null)`,
+  )
+  .replace(
+    /from public\.enquiries\s+where status in/g,
+    `from public.enquiries where centre_id = ${CENTRE} and status in`,
+  );
+for (const statement of sql.match(/delete from [^;]*;/gi) ?? []) {
+  if (!statement.includes('centre_id') && !statement.includes('message_id in')) {
+    throw new Error(
+      `demo-centre: a delete is not kept to the demo centre: ${statement.slice(0, 80)}`,
+    );
+  }
+}
+if (/exists \(select 1 from public\.\w+\)|count\(\*\) from public\.\w+\)/.test(sql)) {
+  throw new Error('demo-centre: an "already loaded" check or a count covers every centre');
+}
+writeFileSync(new URL('../../supabase/demo-centre.sql', import.meta.url), sql);
+console.log(`supabase/demo-centre.sql: ${sql.length} bytes`);

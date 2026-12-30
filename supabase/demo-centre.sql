@@ -1117,14 +1117,14 @@ begin
     v_month := (v_month + interval '1 month')::date;
   end loop;
 
-  delete from public.notification_outbox where created_at >= now();
-  delete from public.notifications where created_at >= now();
+  delete from public.notification_outbox where centre_id = '00000000-0000-4000-8000-0000000ce001' and created_at >= now();
+  delete from public.notifications where centre_id = '00000000-0000-4000-8000-0000000ce001' and created_at >= now();
 
   raise notice 'Demo data loaded: % students, % lectures, % attendance marks, % payments.',
-    (select count(*) from public.students),
-    (select count(*) from public.lectures),
-    (select count(*) from public.attendance),
-    (select count(*) from public.payments);
+    (select count(*) from public.students where centre_id = '00000000-0000-4000-8000-0000000ce001'),
+    (select count(*) from public.lectures where centre_id = '00000000-0000-4000-8000-0000000ce001'),
+    (select count(*) from public.attendance where centre_id = '00000000-0000-4000-8000-0000000ce001'),
+    (select count(*) from public.payments where centre_id = '00000000-0000-4000-8000-0000000ce001');
 end
 $seed$;
 
@@ -1139,7 +1139,7 @@ declare
   v_line record;
   v_n integer := 0;
 begin
-  if exists (select 1 from public.pay_periods) then
+  if exists (select 1 from public.pay_periods where centre_id = '00000000-0000-4000-8000-0000000ce001') then
     raise notice 'Teacher pay demo data is already loaded; nothing to do.';
     return;
   end if;
@@ -1187,10 +1187,10 @@ begin
   end loop;
   perform pg_temp.act_as(null);
 
-  delete from public.notification_outbox where created_at >= now();
-  delete from public.notifications where created_at >= now();
+  delete from public.notification_outbox where centre_id = '00000000-0000-4000-8000-0000000ce001' and created_at >= now();
+  delete from public.notifications where centre_id = '00000000-0000-4000-8000-0000000ce001' and created_at >= now();
   raise notice 'Teacher pay demo data loaded: % months, % payouts.',
-    (select count(*) from public.pay_periods), (select count(*) from public.payouts);
+    (select count(*) from public.pay_periods where centre_id = '00000000-0000-4000-8000-0000000ce001'), (select count(*) from public.payouts where centre_id = '00000000-0000-4000-8000-0000000ce001');
 end
 $pay$;
 
@@ -1206,7 +1206,7 @@ declare
   v_plan uuid;
   v_paid bigint;
 begin
-  if exists (select 1 from public.fee_fine_settings) then
+  if exists (select 1 from public.fee_fine_settings where centre_id = '00000000-0000-4000-8000-0000000ce001') then
     raise notice 'Late fee demo data is already loaded; nothing to do.';
     return;
   end if;
@@ -1240,11 +1240,11 @@ begin
   end if;
   perform pg_temp.act_as(null);
 
-  delete from public.notification_outbox where created_at >= now();
-  delete from public.notifications where created_at >= now();
+  delete from public.notification_outbox where centre_id = '00000000-0000-4000-8000-0000000ce001' and created_at >= now();
+  delete from public.notifications where centre_id = '00000000-0000-4000-8000-0000000ce001' and created_at >= now();
   raise notice 'Late fee demo data loaded: % late fees, % refunds.',
-    (select count(*) from public.fee_adjustments where installment_id is not null),
-    (select count(*) from public.refunds);
+    (select count(*) from public.fee_adjustments where centre_id = '00000000-0000-4000-8000-0000000ce001' and installment_id is not null),
+    (select count(*) from public.refunds where centre_id = '00000000-0000-4000-8000-0000000ce001');
 end
 $fines$;
 
@@ -1267,7 +1267,7 @@ declare
   v_n integer := 0;
   v_att uuid;
 begin
-  if exists (select 1 from public.quizzes) then
+  if exists (select 1 from public.quizzes where centre_id = '00000000-0000-4000-8000-0000000ce001') then
     raise notice 'Quiz demo data is already loaded; nothing to do.';
     return;
   end if;
@@ -1366,10 +1366,10 @@ begin
   update public.quiz_attempts set submitted_at = now() - (random() * interval '20 hours')
   where quiz_id in (v_q2, v_q3);
 
-  delete from public.notification_outbox where created_at >= now();
-  delete from public.notifications where created_at >= now();
+  delete from public.notification_outbox where centre_id = '00000000-0000-4000-8000-0000000ce001' and created_at >= now();
+  delete from public.notifications where centre_id = '00000000-0000-4000-8000-0000000ce001' and created_at >= now();
   raise notice 'Quiz demo data loaded: % quizzes, % attempts.',
-    (select count(*) from public.quizzes), (select count(*) from public.quiz_attempts);
+    (select count(*) from public.quizzes where centre_id = '00000000-0000-4000-8000-0000000ce001'), (select count(*) from public.quiz_attempts where centre_id = '00000000-0000-4000-8000-0000000ce001');
 end
 $quiz$;
 
@@ -1388,7 +1388,7 @@ declare
   v_rows jsonb;
   v_e record;
 begin
-  if exists (select 1 from public.exams) then
+  if exists (select 1 from public.exams where centre_id = '00000000-0000-4000-8000-0000000ce001') then
     raise notice 'Exam demo data is already loaded; nothing to do.';
     return;
   end if;
@@ -1435,10 +1435,10 @@ begin
   where results_published_at is not null;
   update public.exams set created_at = now() - interval '2 days' where results_published_at is null;
 
-  delete from public.notification_outbox where created_at >= now();
-  delete from public.notifications where created_at >= now();
+  delete from public.notification_outbox where centre_id = '00000000-0000-4000-8000-0000000ce001' and created_at >= now();
+  delete from public.notifications where centre_id = '00000000-0000-4000-8000-0000000ce001' and created_at >= now();
   raise notice 'Exam demo data loaded: % exams, % marks.',
-    (select count(*) from public.exams), (select count(*) from public.exam_marks);
+    (select count(*) from public.exams where centre_id = '00000000-0000-4000-8000-0000000ce001'), (select count(*) from public.exam_marks where centre_id = '00000000-0000-4000-8000-0000000ce001');
 end
 $exams$;
 
@@ -1457,7 +1457,7 @@ declare
   v_d uuid;
   v_q record;
 begin
-  if exists (select 1 from public.doubts) then
+  if exists (select 1 from public.doubts where centre_id = '00000000-0000-4000-8000-0000000ce001') then
     raise notice 'Doubt demo data is already loaded; nothing to do.';
     return;
   end if;
@@ -1515,10 +1515,10 @@ begin
     where r.doubt_id = v_d and pr.id = r.author_id;
   end loop;
 
-  delete from public.notification_outbox where created_at >= now();
-  delete from public.notifications where created_at >= now();
+  delete from public.notification_outbox where centre_id = '00000000-0000-4000-8000-0000000ce001' and created_at >= now();
+  delete from public.notifications where centre_id = '00000000-0000-4000-8000-0000000ce001' and created_at >= now();
   raise notice 'Doubt demo data loaded: % doubts, % replies.',
-    (select count(*) from public.doubts), (select count(*) from public.doubt_replies);
+    (select count(*) from public.doubts where centre_id = '00000000-0000-4000-8000-0000000ce001'), (select count(*) from public.doubt_replies where centre_id = '00000000-0000-4000-8000-0000000ce001');
 end
 $doubts$;
 
@@ -1537,7 +1537,7 @@ declare
   v_class uuid;
   v_today date := public.today_ist();
 begin
-  if exists (select 1 from public.enquiries) then
+  if exists (select 1 from public.enquiries where centre_id = '00000000-0000-4000-8000-0000000ce001') then
     raise notice 'Enquiry demo data is already loaded; nothing to do.';
     return;
   end if;
@@ -1582,9 +1582,8 @@ begin
     where id = v_id;
   end loop;
   raise notice 'Enquiry demo data loaded: % enquiries, % follow-ups due.',
-    (select count(*) from public.enquiries),
-    (select count(*) from public.enquiries
-     where status in ('new', 'contacted', 'trial') and follow_up_on <= v_today);
+    (select count(*) from public.enquiries where centre_id = '00000000-0000-4000-8000-0000000ce001'),
+    (select count(*) from public.enquiries where centre_id = '00000000-0000-4000-8000-0000000ce001' and status in ('new', 'contacted', 'trial') and follow_up_on <= v_today);
 end
 $enquiries$;
 
@@ -1752,8 +1751,8 @@ where status = 'pending' and title = 'Extra Maths revision on Sunday 20 December
 update public.announcements set status = 'published', publish_at = null,
   published_at = '2026-12-21 09:00+05:30'
 where status = 'scheduled' and title = 'Christmas holiday' and publish_at < now();
-delete from public.notification_outbox where created_at >= now();
-delete from public.notifications where created_at >= now();
+delete from public.notification_outbox where centre_id = '00000000-0000-4000-8000-0000000ce001' and created_at >= now();
+delete from public.notifications where centre_id = '00000000-0000-4000-8000-0000000ce001' and created_at >= now();
 
 -- The five test logins sign in without changing the password first.
 update public.profiles set must_change_password = false where id in (
