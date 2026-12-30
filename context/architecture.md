@@ -740,6 +740,13 @@ Spec: `context/specs/M4-chat.md`. Migration `20261224150100_chat.sql`.
   `conflict`, `invalid_credentials`, `rate_limited`, `account_inactive`,
   `unknown`) and a translated message key (`src/lib/errors.ts`).
   Screens never show raw database errors.
+- Edits and deletes of an item the person already had open go through
+  `toChangeError()` (2026-12-30): a missing row (PGRST116, P0002, a
+  function's `not_found`, an update or delete that matched 0 rows) is
+  `gone` ("This was deleted or changed by someone else. Refresh to see the
+  latest."), and 42501, which our SQL also answers for a missing item, is
+  `change_refused` (names both a deletion and lost access). Storage (R2)
+  failures are `storage_failed`, never `not_allowed`.
 - Each route group exports an Expo Router `ErrorBoundary` with a retry
   button; queries show inline error states, mutations show a toast.
 - Sentry captures unexpected errors with user id and role only (no names,

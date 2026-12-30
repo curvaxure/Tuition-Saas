@@ -15,6 +15,7 @@ const FUNCTION_ERRORS: Record<string, AppErrorCode> = {
   conflict: 'conflict',
   rate_limited: 'rate_limited',
   not_set_up: 'payments_not_set_up',
+  storage_failed: 'storage_failed',
 };
 
 /** The function's { error: code } as an AppError. */

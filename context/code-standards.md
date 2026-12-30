@@ -137,6 +137,11 @@
   `{ ok: true, data }` or `{ ok: false, error: { code, message } }`
   with codes `validation`, `not_allowed`, `not_found`, `conflict`,
   `internal`. HTTP status matches (400, 403, 404, 409, 500).
+  `storage_failed` (502, 2026-12-30) is for R2 answering an error or
+  not answering when a function stores or checks a file: use
+  `putObject()` / `storageFailed()` from `_shared/r2.ts`, which log the
+  operation, R2's status and its error code, never the key or link. The
+  app shows "The file couldn't be saved" for it, never "no access".
 - **Deletes** (owner, 2026-12-29): a delete that sends nothing back
   answers 204 No Content with no body; 200 is only for a delete that
   returns a JSON confirmation or data (`delete-my-account`,

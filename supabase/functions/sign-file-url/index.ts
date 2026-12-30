@@ -18,7 +18,7 @@ import {
   uploadMatches,
 } from '../_shared/files.ts';
 import { FunctionError, fromDbError, handle, json, readJson } from '../_shared/http.ts';
-import { bucketFromEnv } from '../_shared/r2.ts';
+import { bucketFromEnv, storageFailed } from '../_shared/r2.ts';
 import { secret } from '../_shared/env.ts';
 
 interface FileRow {
@@ -83,17 +83,29 @@ Deno.serve(
     if (input.action === 'confirm') {
       if (file.status === 'ready') return json({ file_id: file.id, size: file.size_bytes });
       if (file.created_by !== callerId) throw new FunctionError('not_found');
-      const head = await fetch(await bucket.sign('HEAD', file.object_key, 60), { method: 'HEAD' });
+      let head: Response;
+      try {
+        head = await fetch(await bucket.sign('HEAD', file.object_key, 60), { method: 'HEAD' });
+      } catch (error) {
+        throw await storageFailed('HEAD', null, error);
+      }
       if (head.status === 404) throw new FunctionError('validation');
-      if (!head.ok) throw new FunctionError('unknown');
+      if (!head.ok) throw await storageFailed('HEAD', head);
       const size = Number(head.headers.get('content-length') ?? '0');
       let matches = uploadMatches(file.mime_type, { size, type: head.headers.get('content-type') });
       if (matches) {
         // The first bytes must look like the declared type too.
-        const start = await fetch(await bucket.sign('GET', file.object_key, 60), {
-          headers: { Range: `bytes=0-${SNIFF_BYTES - 1}` },
-        });
-        matches = start.ok && startsLike(file.mime_type, new Uint8Array(await start.arrayBuffer()));
+        let start: Response;
+        try {
+          start = await fetch(await bucket.sign('GET', file.object_key, 60), {
+            headers: { Range: `bytes=0-${SNIFF_BYTES - 1}` },
+          });
+        } catch (error) {
+          throw await storageFailed('GET', null, error);
+        }
+        // R2 failing to answer is not a bad file: keep the upload, say so.
+        if (!start.ok) throw await storageFailed('GET', start);
+        matches = startsLike(file.mime_type, new Uint8Array(await start.arrayBuffer()));
       }
       if (!matches) {
         await fetch(await bucket.sign('DELETE', file.object_key, 60), { method: 'DELETE' });

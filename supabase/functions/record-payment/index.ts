@@ -8,8 +8,15 @@
 //   pdf:    makes the PDF of a receipt the caller may see (again).
 import { clientsFor } from '../_shared/clients.ts';
 import { mailerFromEnv, receiptEmail } from '../_shared/email.ts';
-import { FunctionError, fromDbError, handle, json, readJson } from '../_shared/http.ts';
-import { bucketFromEnv } from '../_shared/r2.ts';
+import {
+  FunctionError,
+  fromDbError,
+  handle,
+  json,
+  readJson,
+  type ErrorCode,
+} from '../_shared/http.ts';
+import { bucketFromEnv, putObject } from '../_shared/r2.ts';
 import {
   buildReceiptPdf,
   formatInr,
@@ -34,26 +41,23 @@ async function loadLogo(bucket: Bucket, data: ReceiptData): Promise<Logo | undef
   }
 }
 
-/** Makes, stores and links the PDF. Returns its bytes, or null when it failed. */
+/** Makes, stores and links the PDF. Returns its bytes, or why it failed
+ *  (storage_failed when R2 refused it, so a retry can say so). */
 async function makePdf(
   admin: SupabaseClient,
   receiptId: string,
-): Promise<{ data: ReceiptData; bytes: Uint8Array } | null> {
+): Promise<{ data: ReceiptData; bytes: Uint8Array } | { failed: ErrorCode }> {
   const loaded = await admin.rpc('receipt_for_pdf', { p_receipt: receiptId });
   if (loaded.error || !loaded.data) {
     console.error('receipt_for_pdf', loaded.error);
-    return null;
+    return { failed: 'unknown' };
   }
   const data = loaded.data as ReceiptData;
   try {
     const bucket = bucketFromEnv(secret);
     const bytes = await buildReceiptPdf(data, await loadLogo(bucket, data));
     const key = `${data.branch_id}/${data.academic_year_id}/receipt/${crypto.randomUUID()}.pdf`;
-    const put = await fetch(
-      await bucket.sign('PUT', key, 60, { headers: { 'content-type': 'application/pdf' } }),
-      { method: 'PUT', headers: { 'Content-Type': 'application/pdf' }, body: bytes as BodyInit },
-    );
-    if (!put.ok) throw new Error(`R2 PUT ${put.status}`);
+    await putObject(bucket, key, 'application/pdf', bytes as BodyInit);
     const attached = await admin.rpc('attach_receipt_file', {
       p_receipt: receiptId,
       p_key: key,
@@ -63,7 +67,7 @@ async function makePdf(
     return { data, bytes };
   } catch (error) {
     console.error('receipt pdf', error);
-    return null;
+    return { failed: error instanceof FunctionError ? error.code : 'unknown' };
   }
 }
 
@@ -86,7 +90,11 @@ Deno.serve(
       // Made once: a receipt that has its PDF keeps it (audit L2).
       if (seen.data.file_id) return json({ receipt_id: input.receipt_id, pdf: true });
       const made = await makePdf(admin, input.receipt_id);
-      return json({ receipt_id: input.receipt_id, pdf: made !== null });
+      // Asked for again on purpose: say when storage is the problem.
+      if ('failed' in made && made.failed === 'storage_failed') {
+        throw new FunctionError('storage_failed');
+      }
+      return json({ receipt_id: input.receipt_id, pdf: !('failed' in made) });
     }
 
     const recorded = await asCaller.rpc('record_payment', {
@@ -128,7 +136,8 @@ Deno.serve(
       });
     }
 
-    const made = await makePdf(admin, row.receipt_id);
+    const result = await makePdf(admin, row.receipt_id);
+    const made = 'failed' in result ? null : result;
     let emailed = false;
     let student: string | null = made?.data.student_id ?? null;
     let branch: string | null = made?.data.branch_id ?? null;
@@ -186,6 +195,8 @@ Deno.serve(
       receipt_id: row.receipt_id,
       receipt_number: row.receipt_number,
       pdf: made !== null,
+      // Why the PDF is missing, when it is (the payment stands either way).
+      ...('failed' in result ? { pdf_error: result.failed } : {}),
       emailed,
     });
   }),

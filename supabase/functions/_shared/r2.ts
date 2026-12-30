@@ -3,6 +3,7 @@
 // (src/services/__tests__/fileFunctions.test.ts checks it against the
 // AWS documentation example). The keys come from Edge Function secrets.
 import { type EnvGetter, trimmedGetter } from './env.ts';
+import { FunctionError } from './http.ts';
 
 const encoder = new TextEncoder();
 
@@ -138,4 +139,49 @@ export function bucketFromEnv(rawGet: EnvGetter): Bucket {
         ...extra,
       }),
   };
+}
+
+/** R2's error code from its XML answer (e.g. InvalidArgument), never the message. */
+export function r2ErrorCode(body: string): string {
+  return /<Code>([A-Za-z0-9_.-]{1,64})<\/Code>/.exec(body)?.[1] ?? '';
+}
+
+/**
+ * Logs a failed R2 call (operation, status and R2's error code; never the
+ * key, link or secret) and returns the storage_failed error to throw.
+ */
+export async function storageFailed(
+  operation: SignInput['method'],
+  response: Response | null,
+  cause?: unknown,
+): Promise<FunctionError> {
+  if (response) {
+    const body = await response.text().catch(() => '');
+    const code = r2ErrorCode(body);
+    console.error(`R2 ${operation} failed: ${response.status}${code ? ` ${code}` : ''}`);
+  } else {
+    // A fetch error can quote the signed link (it holds the access key id).
+    const reason = String(cause)
+      .replace(/https?:\/\/\S+/g, '<link>')
+      .slice(0, 200);
+    console.error(`R2 ${operation} unreachable: ${reason}`);
+  }
+  return new FunctionError('storage_failed');
+}
+
+/** PUTs bytes to the bucket; throws storage_failed when R2 refuses or can't be reached. */
+export async function putObject(
+  bucket: Bucket,
+  key: string,
+  mime: string,
+  body: BodyInit,
+): Promise<void> {
+  const url = await bucket.sign('PUT', key, 60, { headers: { 'content-type': mime } });
+  let response: Response;
+  try {
+    response = await fetch(url, { method: 'PUT', headers: { 'Content-Type': mime }, body });
+  } catch (error) {
+    throw await storageFailed('PUT', null, error);
+  }
+  if (!response.ok) throw await storageFailed('PUT', response);
 }

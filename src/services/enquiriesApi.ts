@@ -1,12 +1,18 @@
 // Enquiries (Unit 34). Everything goes through database functions that
 // check who may (context/specs/34-enquiries.md). Every error leaves this
 // file as an AppError.
-import { toAppError } from '@/lib/errors';
+import { toAppError, toChangeError } from '@/lib/errors';
 
 import { supabase } from './supabaseClient';
 
 function fail(error: unknown): never {
   throw toAppError(error);
+}
+
+/** An edit or delete of an item the person had open (isChange): a missing
+ *  or refused row says it may have been deleted (lib/errors.ts). */
+function failChange(error: unknown, isChange: unknown = true): never {
+  throw isChange ? toChangeError(error) : toAppError(error);
 }
 
 /** SQL null for an argument without a default. */
@@ -112,13 +118,13 @@ export async function saveEnquiry(input: EnquiryInput): Promise<string> {
     p_follow_up_on: input.followUpOn ?? SQL_NULL,
     p_notes: input.notes,
   });
-  if (error) fail(error);
+  if (error) failChange(error, input.id);
   return data;
 }
 
 export async function deleteEnquiry(id: string): Promise<void> {
   const { error } = await supabase.rpc('delete_enquiry', { p_id: id });
-  if (error) fail(error);
+  if (error) failChange(error);
 }
 
 /** After admitting the student from an enquiry. */

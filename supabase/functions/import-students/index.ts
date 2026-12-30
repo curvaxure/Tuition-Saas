@@ -16,7 +16,7 @@ import { centreLoginDomain, loginEmail, temporaryPassword } from '../_shared/acc
 import { clientsFor } from '../_shared/clients.ts';
 import { attachmentHeader } from '../_shared/files.ts';
 import { FunctionError, fromDbError, handle, json, readJson } from '../_shared/http.ts';
-import { bucketFromEnv } from '../_shared/r2.ts';
+import { bucketFromEnv, putObject } from '../_shared/r2.ts';
 import {
   MAX_ROWS,
   TEMPLATE_HEADINGS,
@@ -71,11 +71,7 @@ Deno.serve(
       );
       const bucket = bucketFromEnv(secret);
       const key = `exports/${callerId}/${crypto.randomUUID()}.xlsx`;
-      const put = await fetch(
-        await bucket.sign('PUT', key, 60, { headers: { 'content-type': XLSX_MIME } }),
-        { method: 'PUT', headers: { 'Content-Type': XLSX_MIME }, body: bytes as BodyInit },
-      );
-      if (!put.ok) throw new FunctionError('unknown');
+      await putObject(bucket, key, XLSX_MIME, bytes as BodyInit);
       const url = await bucket.sign('GET', key, LINK_SECONDS, {
         query: { 'response-content-disposition': attachmentHeader('students-template.xlsx') },
       });

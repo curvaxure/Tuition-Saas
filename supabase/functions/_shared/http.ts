@@ -16,6 +16,9 @@ export type ErrorCode =
   | 'rate_limited'
   // Payments (Razorpay) have no keys yet (unit M2b).
   | 'not_set_up'
+  // R2 answered with an error (or could not be reached) when saving or
+  // checking a file: the app says the file couldn't be saved.
+  | 'storage_failed'
   | 'unknown';
 
 const STATUS: Record<ErrorCode, number> = {
@@ -26,6 +29,7 @@ const STATUS: Record<ErrorCode, number> = {
   conflict: 409,
   rate_limited: 429,
   not_set_up: 503,
+  storage_failed: 502,
   unknown: 500,
 };
 

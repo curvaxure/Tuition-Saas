@@ -1,7 +1,7 @@
 // Accounts (Unit 10): the create-account, reset-password and change-username
 // Edge Functions, and the database calls for usernames, deactivate, delete
 // and restore. Screens come in Unit 11.
-import { toAppError } from '@/lib/errors';
+import { toAppError, toChangeError } from '@/lib/errors';
 
 import type { AdminPermission } from './api';
 import { invokeFunction as invoke } from './functions';
@@ -95,7 +95,7 @@ export async function setPersonActive(userId: string, active: boolean): Promise<
 /** Hidden at once; can be restored for 30 days, then anonymised. */
 export async function deletePerson(userId: string): Promise<void> {
   const { error } = await supabase.rpc('delete_person', { p_user: userId });
-  if (error) throw toAppError(error);
+  if (error) throw toChangeError(error);
 }
 
 export async function restorePerson(userId: string): Promise<void> {
@@ -113,7 +113,7 @@ export async function updatePersonDetails(
     p_contact_email: details.contactEmail ?? '',
     p_contact_phone: details.contactPhone ?? '',
   });
-  if (error) throw toAppError(error);
+  if (error) throw toChangeError(error);
 }
 
 export interface PersonInfo {

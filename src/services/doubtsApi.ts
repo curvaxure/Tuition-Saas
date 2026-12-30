@@ -1,12 +1,18 @@
 // Doubt forum (Unit 33). Everything goes through database functions that
 // check who may (context/specs/33-doubt-forum.md). Every error leaves this
 // file as an AppError.
-import { toAppError } from '@/lib/errors';
+import { toAppError, toChangeError } from '@/lib/errors';
 
 import { supabase } from './supabaseClient';
 
 function fail(error: unknown): never {
   throw toAppError(error);
+}
+
+/** An edit or delete of an item the person had open (isChange): a missing
+ *  or refused row says it may have been deleted (lib/errors.ts). */
+function failChange(error: unknown, isChange: unknown = true): never {
+  throw isChange ? toChangeError(error) : toAppError(error);
 }
 
 type Json = Record<string, unknown>;
@@ -150,7 +156,7 @@ export async function replyDoubt(input: {
 
 export async function deleteDoubt(id: string): Promise<void> {
   const { error } = await supabase.rpc('delete_doubt', { p_doubt: id });
-  if (error) fail(error);
+  if (error) failChange(error);
 }
 
 /** Hides with a reason, or shows again (reason null). */
