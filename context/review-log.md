@@ -592,3 +592,9 @@ Sent to the lead:
   in `src/` or `app/`. `npm run check` 109 / 591, web export.
 - Follow-up asked (not blocking): a code-standards line and a lint or
   test guard against style arrays on NativeWind components.
+
+### 2026-12-30 11:10 UTC: 265e2a8 checked (style array guard)
+
+- In main. The ESLint `no-restricted-syntax` rule flags an array in any
+  `*style` JSX attribute (checked with a probe file); `npm run lint`
+  clean; code-standards line under Styling. Follow-up done.
