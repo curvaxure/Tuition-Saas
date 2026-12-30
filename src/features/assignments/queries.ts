@@ -1,6 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
+import { useMutation } from '@/lib/useMutation';
 import { contentKeys } from '@/features/content/queries';
 import * as api from '@/services/assignmentsApi';
 

@@ -1,5 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
+import { useMutation } from '@/lib/useMutation';
 import type { StaffLevels } from '@/lib/staffLevels';
 import { openLink } from '@/services/openFile';
 import * as api from '@/services/policiesApi';

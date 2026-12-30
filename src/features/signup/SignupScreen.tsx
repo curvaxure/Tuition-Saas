@@ -2,7 +2,7 @@
 // Email where the canvas shows a mobile number (S03: no SMS provider yet).
 import { router } from 'expo-router';
 import { ArrowLeft, Check, GraduationCap } from 'lucide-react-native';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -96,7 +96,12 @@ export function SignupScreen() {
       }
     : {};
 
+  // One step at a time: a quick second press (before `busy` re-renders the
+  // button) must not send a second code or create a second centre.
+  const running = useRef(false);
   async function run(work: () => Promise<void>) {
+    if (running.current) return;
+    running.current = true;
     setError(null);
     setBusy(true);
     try {
@@ -104,6 +109,7 @@ export function SignupScreen() {
     } catch (e) {
       setError(t(toAppError(e).messageKey));
     } finally {
+      running.current = false;
       setBusy(false);
     }
   }
