@@ -64,7 +64,7 @@ export function AuditLogScreen() {
   const filter = { branchId, table: table === ALL ? null : table, day: day || null };
   const log = useAuditLog(filter, !loading);
   const tables = useAuditTables();
-  const loaded = log.data?.pages.flat() ?? [];
+  const loaded = log.data?.pages.flatMap((page) => page.entries) ?? [];
   // The search runs on the entries loaded so far; "Show older" loads more.
   const rows = loaded.filter((row) => matchesText(query, auditText(row)));
 
