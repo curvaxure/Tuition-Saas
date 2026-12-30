@@ -25,7 +25,14 @@ import type { Period } from '@/services/dashboardApi';
 import { BranchTable } from './BranchTable';
 import { NeedsAction } from './NeedsAction';
 import { useOverview, useTrend } from './queries';
-import { changeOf, periodSeries, totalToday, type PeriodPoint } from './stats';
+import {
+  changeOf,
+  percentChange,
+  periodSeries,
+  shownCollected,
+  totalToday,
+  type PeriodPoint,
+} from './stats';
 import { TodayLectures } from './TodayLectures';
 
 /** Compact rupees for cards and chart ("₹3.4L", "₹1.2Cr"); full amounts below ₹1 lakh. */
@@ -181,8 +188,16 @@ function Tiles({
 
   // Students and dues are known now; attendance and money of a year come
   // from the snapshots (last night).
-  const collectedNow = month ? today.collectedMonthPaise : (current?.collectedPaise ?? null);
-  const collectedBefore = previous?.collectedPaise ?? null;
+  // Net of refunds, but never shown below zero (an excess refund gets its own line).
+  const collectedShown = shownCollected(
+    month ? today.collectedMonthPaise : (current?.collectedPaise ?? null),
+  );
+  const collectedNow = collectedShown.collected;
+  const collectedBefore = shownCollected(previous?.collectedPaise ?? null).collected;
+  const refundNote =
+    collectedShown.refundedOver > 0
+      ? t('dashboard.refundedOver', { amount: formatRupees(collectedShown.refundedOver) })
+      : null;
   const attendanceNow = current?.attendancePct ?? null;
 
   const students: StatTileProps & { key: string } = {
@@ -227,12 +242,13 @@ function Tiles({
           tint: 'tertiary',
           label: month ? t('dashboard.collectedMonth') : t('dashboard.collectedYear'),
           value: collectedNow === null ? '–' : formatRupees(collectedNow),
-          change: changeText(collectedNow, collectedBefore, true, (amount) =>
-            collectedBefore
-              ? `${Math.round((amount / collectedBefore) * 100)}%`
-              : changeRupees(amount),
-          ),
-          sub: versus(collectedBefore === null ? null : formatRupees(collectedBefore)),
+          change: changeText(collectedNow, collectedBefore, true, (amount) => {
+            const share = percentChange(amount, collectedBefore);
+            return share === null ? changeRupees(amount) : `${share}%`;
+          }),
+          sub:
+            refundNote ??
+            versus(collectedBefore === null ? null : formatRupees(collectedBefore)),
           onPress: () => router.push('/staff/fees?tab=payments' as never),
         },
         {
@@ -269,7 +285,11 @@ function Tiles({
         plain(attendance, (change) => t('dashboard.changeVs', { change, period: vs })),
         ...money.map((tile) =>
           tile.key === 'collected'
-            ? plain(tile, (change) => t('dashboard.changeVs', { change, period: vs }))
+            ? plain(tile, (change) =>
+                [t('dashboard.changeVs', { change, period: vs }), refundNote]
+                  .filter(Boolean)
+                  .join(' · '),
+              )
             : { ...tile, change: null },
         ),
       ]
