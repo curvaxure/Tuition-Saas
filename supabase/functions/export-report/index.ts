@@ -23,6 +23,7 @@ import {
   reportFileName,
   totalsRow,
 } from '../_shared/reportExport.ts';
+import { secret } from '../_shared/env.ts';
 
 const LINK_SECONDS = 600;
 // Enough for a year of payments in a large branch; more is refused.
@@ -78,7 +79,7 @@ Deno.serve(
       });
     }
 
-    const bucket = bucketFromEnv((name) => Deno.env.get(name));
+    const bucket = bucketFromEnv(secret);
     const key = `exports/${callerId}/${crypto.randomUUID()}.${input.format}`;
     const mime = MIME[input.format];
     const put = await fetch(

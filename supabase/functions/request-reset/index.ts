@@ -10,6 +10,7 @@ import { USERNAME } from '../_shared/accounts.ts';
 import { mailerFromEnv, resetEmail } from '../_shared/email.ts';
 import { FunctionError, handle, json, readJson } from '../_shared/http.ts';
 import { requestResetInput, resetLink, RESETS_PER_HOUR } from '../_shared/reset.ts';
+import { secret } from '../_shared/env.ts';
 
 function firstKey(map: string | undefined): string | undefined {
   if (!map) return undefined;
@@ -31,10 +32,8 @@ Deno.serve(
     const username = parsed.data.username.toLowerCase();
     const centreCode = parsed.data.centre;
     const admin = createClient(
-      Deno.env.get('SUPABASE_URL') ?? '',
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ??
-        firstKey(Deno.env.get('SUPABASE_SECRET_KEYS')) ??
-        '',
+      secret('SUPABASE_URL') ?? '',
+      secret('SUPABASE_SERVICE_ROLE_KEY') ?? firstKey(secret('SUPABASE_SECRET_KEYS')) ?? '',
       { auth: { persistSession: false, autoRefreshToken: false } },
     );
 
@@ -69,12 +68,12 @@ Deno.serve(
     const tokenHash = link.data?.properties?.hashed_token;
     if (link.error || !tokenHash) throw new FunctionError('unknown');
 
-    const mailer = mailerFromEnv((name) => Deno.env.get(name));
+    const mailer = mailerFromEnv(secret);
     const sent = await mailer.send(
       resetEmail(mailer.appName, to, {
         fullName: p.full_name,
         username: p.username,
-        link: resetLink(Deno.env.get('APP_URL') ?? '', tokenHash),
+        link: resetLink(secret('APP_URL') ?? '', tokenHash),
       }),
     );
     if (!sent.ok) {

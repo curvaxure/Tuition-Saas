@@ -29,6 +29,7 @@ import {
   type ImportResult,
 } from '../_shared/studentImport.ts';
 import { SheetError, readSheet, type Inflate } from '../_shared/xlsx.ts';
+import { secret } from '../_shared/env.ts';
 
 const LINK_SECONDS = 600;
 const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
@@ -68,7 +69,7 @@ Deno.serve(
       const bytes = new Uint8Array(
         XLSX.write(book, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer,
       );
-      const bucket = bucketFromEnv((name) => Deno.env.get(name));
+      const bucket = bucketFromEnv(secret);
       const key = `exports/${callerId}/${crypto.randomUUID()}.xlsx`;
       const put = await fetch(
         await bucket.sign('PUT', key, 60, { headers: { 'content-type': XLSX_MIME } }),
@@ -136,7 +137,7 @@ Deno.serve(
     // import
     const centre = await asCaller.rpc('my_centre_code');
     if (centre.error || typeof centre.data !== 'string') throw new FunctionError('not_allowed');
-    const appDomain = Deno.env.get('APP_DOMAIN');
+    const appDomain = secret('APP_DOMAIN');
     if (!appDomain) throw new Error('APP_DOMAIN is not set');
     const domain = centreLoginDomain(centre.data, appDomain);
 

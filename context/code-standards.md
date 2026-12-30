@@ -155,6 +155,11 @@
   generated `request_id`, unique in the table).
 - Shared helpers live in `supabase/functions/_shared/`. No secrets in
   logs; log ids, not names or phone numbers.
+- Read every secret and environment value through `secret()` in
+  `_shared/env.ts` (or pass `secret` to `bucketFromEnv`, `mailerFromEnv`,
+  `keysFromEnv`), never `Deno.env.get` directly: it trims the spaces and
+  line breaks a pasted secret can carry (R2 refused a 33-character access
+  key, 2026-12-30) and treats a blank value as not set.
 
 ## Database and Storage
 

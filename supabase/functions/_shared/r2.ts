@@ -2,6 +2,7 @@
 // query string). Uses only Web Crypto, so it runs in Deno and in Jest
 // (src/services/__tests__/fileFunctions.test.ts checks it against the
 // AWS documentation example). The keys come from Edge Function secrets.
+import { type EnvGetter, trimmedGetter } from './env.ts';
 
 const encoder = new TextEncoder();
 
@@ -112,7 +113,8 @@ export interface Bucket {
 }
 
 /** The client's bucket, from the R2_* secrets. */
-export function bucketFromEnv(get: (name: string) => string | undefined): Bucket {
+export function bucketFromEnv(rawGet: EnvGetter): Bucket {
+  const get = trimmedGetter(rawGet);
   const need = (name: string) => {
     const value = get(name);
     if (!value) throw new Error(`${name} is not set`);

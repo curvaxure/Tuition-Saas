@@ -14,6 +14,7 @@ import {
   type ReportCardData,
 } from '../_shared/reportCard.ts';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
+import { secret } from '../_shared/env.ts';
 
 type Bucket = ReturnType<typeof bucketFromEnv>;
 
@@ -90,7 +91,7 @@ Deno.serve(
     }
     const students = (targets.data as string[] | null) ?? [];
 
-    const bucket = bucketFromEnv((name) => Deno.env.get(name));
+    const bucket = bucketFromEnv(secret);
     const logos = new Map<string, Promise<Logo | undefined>>();
     const failed: string[] = [];
     for (let i = 0; i < students.length; i += AT_ONCE) {

@@ -14,6 +14,7 @@ import {
 import { clientsFor } from '../_shared/clients.ts';
 import { loginDetailsEmail, mailerFromEnv } from '../_shared/email.ts';
 import { FunctionError, fromDbError, handle, json, readJson } from '../_shared/http.ts';
+import { secret } from '../_shared/env.ts';
 
 /**
  * Emails the login details to the parent (students) or the person (staff)
@@ -25,7 +26,7 @@ async function emailLoginDetails(input: CreateAccountInput, password: string) {
   const to = input.role === 'student' ? input.parent_email : input.contact_email;
   if (!to) return null;
   try {
-    const mailer = mailerFromEnv((name) => Deno.env.get(name));
+    const mailer = mailerFromEnv(secret);
     const sent = await mailer.send(
       loginDetailsEmail(mailer.appName, to, {
         fullName: input.full_name,
@@ -58,7 +59,7 @@ Deno.serve(
     // The login lives at the caller's centre: {username}@{code}.login.{app domain}.
     const centre = await asCaller.rpc('my_centre_code');
     if (centre.error || typeof centre.data !== 'string') throw new FunctionError('not_allowed');
-    const appDomain = Deno.env.get('APP_DOMAIN');
+    const appDomain = secret('APP_DOMAIN');
     if (!appDomain) throw new Error('APP_DOMAIN is not set');
 
     const password = temporaryPassword();

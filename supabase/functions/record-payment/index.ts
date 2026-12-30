@@ -19,6 +19,7 @@ import {
   type ReceiptData,
 } from '../_shared/receipt.ts';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
+import { secret } from '../_shared/env.ts';
 
 type Bucket = ReturnType<typeof bucketFromEnv>;
 
@@ -45,7 +46,7 @@ async function makePdf(
   }
   const data = loaded.data as ReceiptData;
   try {
-    const bucket = bucketFromEnv((name) => Deno.env.get(name));
+    const bucket = bucketFromEnv(secret);
     const bytes = await buildReceiptPdf(data, await loadLogo(bucket, data));
     const key = `${data.branch_id}/${data.academic_year_id}/receipt/${crypto.randomUUID()}.pdf`;
     const put = await fetch(
@@ -146,7 +147,7 @@ Deno.serve(
       const to = await admin.rpc('email_of', { p_user: made.data.student_id });
       if (typeof to.data === 'string' && to.data) {
         try {
-          const mailer = mailerFromEnv((name) => Deno.env.get(name));
+          const mailer = mailerFromEnv(secret);
           const sent = await mailer.send(
             receiptEmail(mailer.appName, to.data, {
               studentName: made.data.student_name,

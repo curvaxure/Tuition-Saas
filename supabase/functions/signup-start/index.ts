@@ -8,6 +8,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 
 import { FunctionError, handle, json, readJson } from '../_shared/http.ts';
 import { isSignupEmailState, signupStartInput } from '../_shared/signup.ts';
+import { secret } from '../_shared/env.ts';
 
 function firstKey(map: string | undefined): string | undefined {
   if (!map) return undefined;
@@ -24,10 +25,8 @@ Deno.serve(
     if (!parsed.success) throw new FunctionError('validation');
     const { email } = parsed.data;
     const admin = createClient(
-      Deno.env.get('SUPABASE_URL') ?? '',
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ??
-        firstKey(Deno.env.get('SUPABASE_SECRET_KEYS')) ??
-        '',
+      secret('SUPABASE_URL') ?? '',
+      secret('SUPABASE_SERVICE_ROLE_KEY') ?? firstKey(secret('SUPABASE_SECRET_KEYS')) ?? '',
       { auth: { persistSession: false, autoRefreshToken: false } },
     );
 

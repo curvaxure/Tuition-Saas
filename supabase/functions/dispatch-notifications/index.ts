@@ -9,6 +9,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { mailerFromEnv, notificationEmail } from '../_shared/email.ts';
 import { corsHeaders, json } from '../_shared/http.ts';
 import { isExpoToken, pushTitle, sendExpoPush } from '../_shared/push.ts';
+import { secret } from '../_shared/env.ts';
 
 interface OutboxRow {
   id: string;
@@ -56,17 +57,20 @@ const TIME_BUDGET_MS = 20_000;
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
-  const secret = Deno.env.get('DISPATCH_SECRET') ?? '';
-  if (req.method !== 'POST' || !sameSecret(req.headers.get('x-dispatch-secret') ?? '', secret)) {
+  const dispatchSecret = secret('DISPATCH_SECRET') ?? '';
+  if (
+    req.method !== 'POST' ||
+    !sameSecret(req.headers.get('x-dispatch-secret') ?? '', dispatchSecret)
+  ) {
     return json({ error: 'not_allowed' }, 403);
   }
 
   const serviceKey =
-    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? firstKey(Deno.env.get('SUPABASE_SECRET_KEYS'));
-  const admin = createClient(Deno.env.get('SUPABASE_URL') ?? '', serviceKey ?? '', {
+    secret('SUPABASE_SERVICE_ROLE_KEY') ?? firstKey(secret('SUPABASE_SECRET_KEYS'));
+  const admin = createClient(secret('SUPABASE_URL') ?? '', serviceKey ?? '', {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  const mailer = mailerFromEnv((name) => Deno.env.get(name));
+  const mailer = mailerFromEnv(secret);
   const started = Date.now();
   let sent = 0;
   let failed = 0;

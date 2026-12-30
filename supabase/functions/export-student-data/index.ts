@@ -11,6 +11,7 @@ import { clientsFor } from '../_shared/clients.ts';
 import { attachmentHeader } from '../_shared/files.ts';
 import { FunctionError, fromDbError, handle, json, readJson } from '../_shared/http.ts';
 import { bucketFromEnv } from '../_shared/r2.ts';
+import { secret } from '../_shared/env.ts';
 
 const LINK_SECONDS = 600;
 const input = z.object({ student_id: z.uuid() });
@@ -31,7 +32,7 @@ Deno.serve(
     if (error) throw new FunctionError(fromDbError(error));
     const body = new TextEncoder().encode(JSON.stringify(data, null, 2));
 
-    const bucket = bucketFromEnv((name) => Deno.env.get(name));
+    const bucket = bucketFromEnv(secret);
     const key = `exports/${callerId}/${crypto.randomUUID()}.json`;
     const mime = 'application/json';
     const put = await fetch(

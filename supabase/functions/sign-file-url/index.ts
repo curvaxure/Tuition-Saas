@@ -19,6 +19,7 @@ import {
 } from '../_shared/files.ts';
 import { FunctionError, fromDbError, handle, json, readJson } from '../_shared/http.ts';
 import { bucketFromEnv } from '../_shared/r2.ts';
+import { secret } from '../_shared/env.ts';
 
 interface FileRow {
   id: string;
@@ -36,7 +37,7 @@ Deno.serve(
     if (!parsed.success) throw new FunctionError('validation');
     const input = parsed.data;
     const { asCaller, admin, callerId } = await clientsFor(req);
-    const bucket = bucketFromEnv((name) => Deno.env.get(name));
+    const bucket = bucketFromEnv(secret);
 
     if (input.action === 'upload') {
       const begun = await asCaller.rpc('begin_upload', {
@@ -53,7 +54,7 @@ Deno.serve(
       // creates the object, so it cannot be used again to swap a checked
       // upload. Turn it on only after the bucket's CORS allows the
       // If-None-Match header (web uploads send it).
-      const noOverwrite = Deno.env.get('R2_UPLOAD_NO_OVERWRITE') === 'on';
+      const noOverwrite = secret('R2_UPLOAD_NO_OVERWRITE') === 'on';
       const url = await bucket.sign('PUT', row.object_key, LINK_SECONDS, {
         headers: noOverwrite
           ? { 'content-type': input.mime_type, 'if-none-match': '*' }
