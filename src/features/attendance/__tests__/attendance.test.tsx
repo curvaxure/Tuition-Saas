@@ -341,4 +341,28 @@ describe('TeacherTodayScreen', () => {
     });
     expect(mockBoard).toHaveBeenCalledWith(today, { teacherId: 't1' });
   });
+
+  it('lists a lecture that has started and not ended under On now, not Done', async () => {
+    const today = todayIst();
+    mockBoard.mockImplementation((day) =>
+      Promise.resolve(
+        day === today
+          ? [
+              board({
+                lectureId: 'n',
+                marked: true,
+                present: 30,
+                late: 0,
+                absent: 2,
+                startsAt: iso(-HOUR / 2),
+                endsAt: iso(HOUR / 2),
+              }),
+            ]
+          : [],
+      ),
+    );
+    await wrap(<TeacherTodayScreen />);
+    expect(await screen.findByText('On now')).toBeTruthy();
+    expect(screen.queryByText('Done')).toBeNull();
+  });
 });
