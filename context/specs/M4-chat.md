@@ -77,6 +77,16 @@ design canvas (`design/canvas/ChatApp.dc.html` and the `Chat-*`,
   double ticks once sent and blue ticks when every other current member
   has read it. Unread count = messages from others after
   `max(last_read_at, cleared_at)`. Opening a chat marks it read.
+- **Sending** (fix 2026-12-30, e2e RW-5): a message shows "Sending" until
+  the server answers, then the server's copy replaces it. It is sent even
+  when the device says it is offline, so it fails at once instead of
+  waiting in a paused mutation; a network failure shows "Not sent. Tap to
+  try again." and is sent again by itself when the connection returns (web
+  online event), when the app comes back to the front and every 30 s. Any
+  other refusal waits for the tap. Each try sends the same client id, and
+  `chat_send` keeps one message per client id, so a retry never doubles it
+  (`usePendingMessages`). Unsent messages live in the open conversation
+  only.
 - **Report** (guardrail "any message can be reported"): the last 5
   messages are copied into `chat_reports`; the Centre head and the office
   staff of the reporter's branches get an inbox notification
