@@ -534,3 +534,14 @@ Sent to the lead:
   charge for the next cycle, so a bill uses the count from the previous
   bill (a year old on yearly plans). Asked for a daily quantity sync
   (recommended) or copy that says so.
+
+### 2026-12-30 09:15 UTC: 21424e2 signed off (price per student)
+
+- **SIGNED OFF**. Nightly `billing-quantity-sync` (20:15 UTC) sets each
+  paid subscription's next charge to today's students; the count is
+  noted only after Razorpay accepts it; a waiting downgrade keeps its
+  plan id; helpers backend-only and allow-listed. Copy now says "the
+  night before it", which matches. `npm run check` 109 / 589, web
+  export; pgTAP 74 files / 1,630 PASS. README cron table updated.
+- Hosted (paused): apply `20261229000100`, `000200`, `20261230000100`
+  in order; deploy `billing-quantity-sync` and `purge-files`.
