@@ -575,3 +575,12 @@ Sent to the lead:
   committed during the run. Asked to scope all four to the demo centre
   (in the build, with a check) and scope the notice counts.
 - Process: it was loaded on hosted before sign-off (harmless here).
+
+### 2026-12-30 10:50 UTC: demo centre signed off (7b32d82)
+
+- **SIGNED OFF**. Every delete in `supabase/demo-centre.sql` is scoped
+  to the demo centre (chat push outbox by the demo messages); counts and
+  exists checks filter on the centre or the fixed demo ids; the build
+  fails on any unscoped one. `apply_late_fines()` / `snapshot_month()`
+  stay project-wide (same as the nightly jobs); a README line asked.
+  The hosted copy needs no reload.
