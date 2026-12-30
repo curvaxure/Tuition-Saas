@@ -108,17 +108,22 @@ Deno.serve(async (req) => {
         p_paid_via: paidVia(payment),
         p_razorpay_invoice: payment.invoice_id ?? null,
       });
-      // Price per student: the next cycle bills today's students.
+      // Price per student: the next cycle bills today's students (the
+      // nightly billing-quantity-sync keeps it up to date after this).
       const wanted = (await call('billing_quantity_of', { p_centre: centreId })) as number | null;
       const keys = keysFromEnv((name) => Deno.env.get(name));
+      let holds = typeof sub.quantity === 'number' ? sub.quantity : null;
       if (keys && typeof wanted === 'number' && wanted !== sub.quantity) {
         try {
           await setSubscriptionQuantity(keys, sub.id, wanted);
+          holds = wanted;
         } catch (error) {
-          // The charge is recorded; the console shows the subscription, and
-          // the next charge tries again.
+          // The charge is recorded; the nightly sync tries again.
           console.error('quantity', error instanceof Error ? error.message : 'unknown');
         }
+      }
+      if (holds !== null) {
+        await call('billing_note_quantity', { p_centre: centreId, p_quantity: holds });
       }
       break;
     }

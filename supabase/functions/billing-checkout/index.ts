@@ -57,6 +57,16 @@ function seconds(iso: string): number {
   return Math.floor(new Date(iso).getTime() / 1000);
 }
 
+/** The count Razorpay now holds for the next charge (price per student). */
+async function noteQuantity(admin: SupabaseClient, centreId: string, quantity: number) {
+  const noted = await admin.rpc('billing_note_quantity', {
+    p_centre: centreId,
+    p_quantity: quantity,
+  });
+  // The subscription is saved; the nightly sync sends the count again.
+  if (noted.error) console.error('billing_note_quantity', noted.error.code);
+}
+
 async function guard<T>(work: () => Promise<T>): Promise<T> {
   try {
     return await work();
@@ -132,6 +142,7 @@ async function subscribe(
       p_subscription: made.id,
     });
     if (saved.error) throw new FunctionError(fromDbError(saved.error));
+    await noteQuantity(admin, centreId, ctx.quantity);
     if (couponId) {
       await admin.rpc('billing_redeem_coupon', {
         p_centre: centreId,
@@ -159,6 +170,7 @@ async function subscribe(
     p_pending_cycle: upgrade ? null : body.cycle,
   });
   if (saved.error) throw new FunctionError(fromDbError(saved.error));
+  await noteQuantity(admin, centreId, ctx.quantity);
   return {
     kind: upgrade ? 'upgrade' : 'downgrade',
     payment_url: null,
@@ -224,6 +236,7 @@ Deno.serve(
           p_subscription: made.id,
         });
         if (saved.error) throw new FunctionError(fromDbError(saved.error));
+        await noteQuantity(admin, centreId, ctx.quantity);
         const undone = await admin.rpc('billing_set_cancel', {
           p_centre: centreId,
           p_cancel_at: null,

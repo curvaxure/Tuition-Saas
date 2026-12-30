@@ -21,6 +21,7 @@ import {
   dayBefore,
   istDate,
   setSubscriptionQuantity,
+  syncQuantity,
   keysFromEnv,
   paidVia,
   readNotes,
@@ -219,5 +220,30 @@ describe('price per student', () => {
       body: { quantity: 82, schedule_change_at: 'cycle_end', customer_notify: 0 },
     });
     expect(sent[1]?.body.quantity).toBe(1);
+  });
+
+  it('nightly sync sends the count and keeps a waiting downgrade', async () => {
+    await syncQuantity(keys, {
+      centre_id: 'c1',
+      subscription_id: 'sub_1',
+      quantity: 140,
+      pending_plan_id: null,
+    });
+    await syncQuantity(keys, {
+      centre_id: 'c2',
+      subscription_id: 'sub_2',
+      quantity: 35,
+      pending_plan_id: 'plan_Small',
+    });
+    expect(sent[0]?.body).toEqual({
+      quantity: 140,
+      schedule_change_at: 'cycle_end',
+      customer_notify: 0,
+    });
+    expect(sent[1]?.body).toMatchObject({
+      plan_id: 'plan_Small',
+      quantity: 35,
+      schedule_change_at: 'cycle_end',
+    });
   });
 });

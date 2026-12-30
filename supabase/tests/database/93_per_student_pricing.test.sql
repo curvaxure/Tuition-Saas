@@ -2,7 +2,7 @@
 -- the centre's active students (at least 1); paid plans don't cap students.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(9);
+select plan(16);
 
 update public.plans set monthly_price_paise = 4000, yearly_price_paise = 40000,
   razorpay_plan_monthly = 'plan_TestMonthly', razorpay_plan_yearly = 'plan_TestYearly'
@@ -39,6 +39,35 @@ from public.centres c where c.id = 'c9300000-0000-4000-8000-00000000000a';
 select is((public.billing_checkout_context('c9300000-0000-4000-8000-00000000000a', 'starter', 'monthly') ->> 'quantity')::int,
   60, 'checkout asks Razorpay for 60 students');
 
+-- Nightly quantity sync: the next charge counts today's students.
+update public.centres set razorpay_subscription_id = 'sub_PerStudent'
+where id = 'c9300000-0000-4000-8000-00000000000a';
+select results_eq($$
+  select subscription_id, quantity, pending_plan_id from public.billing_quantity_drift()
+  where centre_id = 'c9300000-0000-4000-8000-00000000000a' $$,
+  $$ values ('sub_PerStudent'::text, 60, null::text) $$,
+  'the nightly sync lists a subscription Razorpay would bill for another count');
+select public.billing_note_quantity('c9300000-0000-4000-8000-00000000000a', 60);
+select is((select count(*)::int from public.billing_quantity_drift()
+  where centre_id = 'c9300000-0000-4000-8000-00000000000a'), 0,
+  'once Razorpay holds 60 it is left alone');
+update public.centres set billed_quantity = 50, pending_plan = 'starter', pending_cycle = 'yearly'
+where id = 'c9300000-0000-4000-8000-00000000000a';
+select is((select pending_plan_id from public.billing_quantity_drift()
+  where centre_id = 'c9300000-0000-4000-8000-00000000000a'), 'plan_TestYearly',
+  'a downgrade waiting for renewal keeps its Razorpay plan');
+update public.centres set cancel_at = now() + interval '20 days'
+where id = 'c9300000-0000-4000-8000-00000000000a';
+select is((select count(*)::int from public.billing_quantity_drift()
+  where centre_id = 'c9300000-0000-4000-8000-00000000000a'), 0,
+  'a cancelled plan has no next charge to change');
+update public.centres set cancel_at = null, pending_plan = null, pending_cycle = null
+where id = 'c9300000-0000-4000-8000-00000000000a';
+select is((select count(*)::int from public.billing_quantity_drift('ffffffff-ffff-4fff-bfff-ffffffffffff')), 0,
+  'the sync pages through centres in order');
+select ok(exists (select 1 from cron.job where jobname = 'billing-quantity-sync'
+  and schedule = '15 20 * * *'), 'the sync runs every night before the charges');
+
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"93000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
 select is((select public.billing_quote('starter', 'yearly') ->> 'price_paise')::int, 2400000,
@@ -46,6 +75,8 @@ select is((select public.billing_quote('starter', 'yearly') ->> 'price_paise')::
 select is((public.my_billing() ->> 'next_amount_paise')::int, 240000, 'the billing page shows the next bill for them');
 select throws_ok($$ select public.billing_quantity_of('c9300000-0000-4000-8000-00000000000a') $$, '42501', null,
   'only the webhook reads the quantity');
+select throws_ok($$ select * from public.billing_quantity_drift() $$, '42501', null,
+  'only the nightly sync lists other centres');
 
 select * from finish();
 rollback;

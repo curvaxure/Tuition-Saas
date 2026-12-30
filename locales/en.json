@@ -3501,7 +3501,7 @@
       },
       "addon": {
         "title": "Your bill follows your students",
-        "text": "Add or remove students any time. Each bill counts the active students on that day.",
+        "text": "Add or remove students any time. Each bill counts your active students the night before it.",
         "cta": "Ask a question"
       },
       "faq": {

@@ -28,7 +28,7 @@ website and Razorpay handling; nothing was rebuilt.
   bill for the current cycle, or null without a price).
 - `billing_checkout_context` returns `quantity`.
 - `billing_quantity_of(centre)`, backend only, for the webhook.
-- pgTAP `93_per_student_pricing` (9 tests).
+- pgTAP `93_per_student_pricing` (16 tests).
 
 ## Razorpay
 
@@ -41,8 +41,19 @@ website and Razorpay handling; nothing was rebuilt.
   sets the quantity for the next cycle (`schedule_change_at: cycle_end`,
   no customer notice). A failure is logged and tried again at the next
   charge.
-- So a monthly bill follows the student count month by month; a yearly
-  bill counts students at the start of each year.
+- Nightly sync (reviewer fix): cron `billing-quantity-sync` at 20:15 UTC
+  (01:45 India time) calls `kick_billing_quantity_sync()`, which wakes the
+  `billing-quantity-sync` Edge Function with the dispatch secret. It pages
+  through `billing_quantity_drift(after, limit)`: active or past due
+  centres on a paid plan, with a subscription, not cancelled, whose
+  billed students differ from `centres.billed_quantity`. For each it sends
+  the count for the next charge (`schedule_change_at: cycle_end`; a
+  waiting downgrade is sent again with its Razorpay plan so it stays) and
+  records it with `billing_note_quantity`. A refused centre keeps its old
+  count and is tried the next night. Checkout and the webhook record the
+  count they send too.
+- So every bill, monthly or yearly, counts the active students of the
+  night before it.
 
 ## App
 

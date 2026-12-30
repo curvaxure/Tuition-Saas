@@ -113,6 +113,22 @@ export function setSubscriptionQuantity(keys: RazorpayKeys, id: string, quantity
   });
 }
 
+/** A paid centre whose next charge would bill another count than today's. */
+export interface QuantityDrift {
+  centre_id: string;
+  subscription_id: string;
+  quantity: number;
+  /** The Razorpay plan of a downgrade waiting for renewal, kept with the change. */
+  pending_plan_id: string | null;
+}
+
+/** Sets the next charge to today's students, keeping a waiting downgrade. */
+export function syncQuantity(keys: RazorpayKeys, row: QuantityDrift) {
+  return row.pending_plan_id
+    ? changeSubscription(keys, row.subscription_id, row.pending_plan_id, 'cycle_end', row.quantity)
+    : setSubscriptionQuantity(keys, row.subscription_id, row.quantity);
+}
+
 export function cancelSubscription(keys: RazorpayKeys, id: string) {
   return call<Subscription>(keys, 'POST', `/subscriptions/${encodeURIComponent(id)}/cancel`, {
     cancel_at_cycle_end: 1,

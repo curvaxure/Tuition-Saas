@@ -8,8 +8,9 @@ unit list. Status 2026-12-25:
 
 ## Price per student (2026-12-30)
 
-Spec S06. Migration `20261230000100_per_student_pricing`, pgTAP 93 (9
-tests), Razorpay subscription quantity in checkout and the webhook, and
+Spec S06. Migration `20261230000100_per_student_pricing`, pgTAP 93 (16
+tests), Razorpay subscription quantity in checkout and the webhook, a
+nightly `billing-quantity-sync` Edge Function and cron, and
 the billing, change plan, Console > Plans and website wording. Not yet on
 the hosted project (it is paused), together with `20261229000100` and
 `20261229000200`.

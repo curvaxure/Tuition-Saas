@@ -104,25 +104,26 @@ in Edge Function secrets, Supabase Vault and EAS, never in this repo.
 Scheduled jobs run inside Supabase with pg_cron, so no outside scheduler
 is needed:
 
-| Job                        | When (UTC)      | What it does                                                                              |
-| -------------------------- | --------------- | ----------------------------------------------------------------------------------------- |
-| `dispatch-notifications`   | every minute    | Wakes the Edge Function that sends queued push and email notices                          |
-| `dispatch-chat-push`       | every minute    | Retries chat pushes (a new message also wakes it at once)                                 |
-| `publish-announcements`    | every minute    | Publishes announcements whose time has come                                               |
-| `turn-in-due-drafts`       | every 5 minutes | Turns in answer drafts at their due time                                                  |
-| `billing-tick`             | hourly at :07   | Writes each centre's plan state and logs `delete_due` for closed centres past 30 days     |
-| `apply-scheduled-moves`    | daily 18:35     | Applies student moves set for a later date                                                |
-| `snapshot-monthly-stats`   | daily 18:40     | Dashboard figures                                                                         |
-| `apply-late-fines`         | daily 19:30     | Adds late fines to overdue installments                                                   |
-| `anonymise-deleted-people` | daily 21:00     | Removes contact details of people deleted more than 30 days ago (fee and marks rows stay) |
-| `purge-closed-centres`     | daily 21:30     | Deletes the rows and sign-ins of every centre closed more than 30 days ago                |
-| `purge-files`              | hourly at :45   | Wakes the Edge Function that deletes those centres' files in R2, while any wait           |
+| Job                        | When (UTC)      | What it does                                                                               |
+| -------------------------- | --------------- | ------------------------------------------------------------------------------------------ |
+| `dispatch-notifications`   | every minute    | Wakes the Edge Function that sends queued push and email notices                           |
+| `dispatch-chat-push`       | every minute    | Retries chat pushes (a new message also wakes it at once)                                  |
+| `publish-announcements`    | every minute    | Publishes announcements whose time has come                                                |
+| `turn-in-due-drafts`       | every 5 minutes | Turns in answer drafts at their due time                                                   |
+| `billing-tick`             | hourly at :07   | Writes each centre's plan state and logs `delete_due` for closed centres past 30 days      |
+| `apply-scheduled-moves`    | daily 18:35     | Applies student moves set for a later date                                                 |
+| `snapshot-monthly-stats`   | daily 18:40     | Dashboard figures                                                                          |
+| `apply-late-fines`         | daily 19:30     | Adds late fines to overdue installments                                                    |
+| `anonymise-deleted-people` | daily 21:00     | Removes contact details of people deleted more than 30 days ago (fee and marks rows stay)  |
+| `purge-closed-centres`     | daily 21:30     | Deletes the rows and sign-ins of every centre closed more than 30 days ago                 |
+| `purge-files`              | hourly at :45   | Wakes the Edge Function that deletes those centres' files in R2, while any wait            |
+| `billing-quantity-sync`    | daily 20:15     | Wakes the Edge Function that sets each paid subscription's next charge to today's students |
 
 The notification jobs call the Edge Function through `pg_net`, with the
 URL and a shared secret kept in Supabase Vault as `dispatch_url` and
 `dispatch_secret`; the function checks it against `DISPATCH_SECRET`.
-`purge-files` uses the same secret, at `dispatch_url` with
-`dispatch-notifications` swapped for `purge-files`.
+`purge-files` and `billing-quantity-sync` use the same secret, at
+`dispatch_url` with `dispatch-notifications` swapped for their own name.
 
 ## Architecture
 
@@ -540,10 +541,13 @@ suggestions you can edit there.
   the total in `price_paise`. Revenue in the console uses the same count.
 - Razorpay: each Razorpay plan's amount is the price **per student**, and
   the subscription's `quantity` is the student count. Checkout starts the
-  subscription at today's count. After each paid renewal the webhook sets
-  the quantity for the next cycle to the current count
-  (`billing_quantity_of`), so a monthly bill follows students month by
-  month and a yearly bill counts students at renewal.
+  subscription at today's count. Every night (01:45 India time) the
+  `billing-quantity-sync` Edge Function sets the next charge of each paid
+  subscription whose count changed to today's students
+  (`billing_quantity_drift`, recorded in `centres.billed_quantity`), so a
+  bill counts the active students of the night before it, monthly or
+  yearly. The webhook does the same after each paid renewal as a fallback.
+  A waiting downgrade keeps its plan when the count changes.
 
 Centre states (`centres.status`, worked out by `centre_state()`):
 `trial`, `active`, `past_due` (a renewal failed; Razorpay retries),
@@ -672,7 +676,7 @@ and 70 pgTAP files with 1,585 tests. With the closed-centre purge and the
 teacher library (2026-12-26): 108 Jest suites with 581 tests and 72 pgTAP
 files with 1,608 tests. With the delete status rule (2026-12-29): 109 Jest
 suites with 584 tests and 73 pgTAP files with 1,614 tests. With price per
-student (2026-12-30): 109 Jest suites with 588 tests and 74 pgTAP files with 1,623 tests. pgTAP
+student (2026-12-30): 109 Jest suites with 589 tests and 74 pgTAP files with 1,630 tests. pgTAP
 covers every role's row-level security, tenancy, billing, policies, staff
 levels, closing and purging a centre, onboarding, import, chat, parents,
 chapters and restore
