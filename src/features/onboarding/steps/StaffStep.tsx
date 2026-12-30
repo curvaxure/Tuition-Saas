@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { cleanText } from '@/lib/text';
 import { Button, ChipGroup, Icon, Text, TextField, useToast } from '@/components/ui';
 import type { CreatedAccount } from '@/services/accountsApi';
 import { useCreateStaff, useUsernameAvailable } from '@/features/accounts/queries';
@@ -58,7 +59,7 @@ export function StaffStep({ setup }: { setup: CentreSetup }) {
   const branchId = setup.firstBranchId;
 
   const problems = {
-    name: !name.trim() ? t('onboarding.staff.nameRequired') : undefined,
+    name: !cleanText(name) ? t('onboarding.staff.nameRequired') : undefined,
     username: !isValidUsername(shownUsername)
       ? t('onboarding.staff.usernameInvalid')
       : available.data === false
@@ -103,7 +104,7 @@ export function StaffStep({ setup }: { setup: CentreSetup }) {
             ? {
                 role,
                 username: normaliseUsername(shownUsername),
-                full_name: name.trim(),
+                full_name: cleanText(name),
                 branch_ids: [branchId],
                 pay_model: 'fixed_monthly',
                 rate_paise: 0,
@@ -113,13 +114,13 @@ export function StaffStep({ setup }: { setup: CentreSetup }) {
             : {
                 role,
                 username: normaliseUsername(shownUsername),
-                full_name: name.trim(),
+                full_name: cleanText(name),
                 branch_id: branchId,
                 permissions: legacySwitches(managerLevels),
                 ...contact,
               },
       });
-      setAdded((list) => [...list, { name: name.trim(), role, account }]);
+      setAdded((list) => [...list, { name: cleanText(name), role, account }]);
       reset();
       setOpen(false);
     } catch (e) {

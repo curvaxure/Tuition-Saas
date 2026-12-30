@@ -9,6 +9,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 
+import { cleanText } from '@/lib/text';
 import { SubjectBadge } from '@/components/SubjectArt';
 import { useSaveError } from '@/components/formFields';
 import {
@@ -86,7 +87,8 @@ export function ExamEditor({
 
   const errors = {
     batch: batchId ? null : t('exams.errors.batch'),
-    name: name.trim().length >= 1 && name.trim().length <= 80 ? null : t('exams.errors.name'),
+    name:
+      cleanText(name).length >= 1 && cleanText(name).length <= 80 ? null : t('exams.errors.name'),
     dates: startsOn && endsOn && endsOn >= startsOn ? null : t('exams.errors.dates'),
     subjects: chosen.length > 0 ? null : t('exams.errors.subjects'),
   };
@@ -109,7 +111,7 @@ export function ExamEditor({
       {
         id: exam?.id ?? null,
         batchId,
-        name: name.trim(),
+        name: cleanText(name),
         startsOn,
         endsOn,
         subjects: chosen.map((s) => {

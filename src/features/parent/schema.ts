@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { cleanString } from '@/lib/text';
 import { usernameSchema } from '@/features/accounts/schema';
 import { RELATIONS } from '@/services/parentApi';
 
@@ -9,21 +10,17 @@ import { RELATIONS } from '@/services/parentApi';
 const PHONE_PATTERN = /^\+?[0-9 ]{6,20}$/;
 
 export const parentLoginSchema = z.object({
-  fullName: z
-    .string()
-    .trim()
-    .min(2, 'accounts.errors.required')
-    .max(100, 'accounts.errors.tooLong'),
+  fullName: cleanString().min(2, 'accounts.errors.required').max(100, 'accounts.errors.tooLong'),
   relation: z.enum(RELATIONS as ['mother', 'father', 'guardian'], 'accounts.errors.choose'),
   username: usernameSchema,
-  contactPhone: z
-    .string()
-    .trim()
-    .refine((v) => v === '' || PHONE_PATTERN.test(v), 'accounts.errors.phone'),
-  contactEmail: z
-    .string()
-    .trim()
-    .refine((v) => v === '' || z.email().safeParse(v).success, 'accounts.errors.email'),
+  contactPhone: cleanString().refine(
+    (v) => v === '' || PHONE_PATTERN.test(v),
+    'accounts.errors.phone',
+  ),
+  contactEmail: cleanString().refine(
+    (v) => v === '' || z.email().safeParse(v).success,
+    'accounts.errors.email',
+  ),
 });
 
 export type ParentLoginForm = z.infer<typeof parentLoginSchema>;

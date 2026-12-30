@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { cleanText } from '@/lib/text';
 import { Button, Icon, Skeleton, Text, useToast } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { toAppError } from '@/lib/errors';
@@ -104,7 +105,7 @@ export function NewGroupScreen({
       return;
     }
     create.mutate(
-      { name: name.trim(), members: ids },
+      { name: cleanText(name), members: ids },
       {
         onSuccess: (group) => {
           if (group.status === 'active') {
@@ -346,7 +347,7 @@ export function NewGroupScreen({
             <Button
               fullWidth
               size="lg"
-              disabled={!name.trim()}
+              disabled={!cleanText(name)}
               loading={create.isPending}
               label={needsApproval ? t('chat.newGroup.sendForApproval') : t('chat.newGroup.create')}
               onPress={finish}

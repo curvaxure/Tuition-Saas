@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { cleanText } from '@/lib/text';
 import { IconButton, Icon, ProgressBar, Text, useToast } from '@/components/ui';
 import { addDays, formatDayShort, todayIst } from '@/lib/dates';
 import { toAppError } from '@/lib/errors';
@@ -91,8 +92,8 @@ export function SignupScreen() {
   const codeOk = /^\d{6}$/.test(code);
   const problems = tried
     ? {
-        ownerName: centre.ownerName.trim() ? undefined : t('signup.nameRequired'),
-        centreName: centre.centreName.trim() ? undefined : t('signup.centreRequired'),
+        ownerName: cleanText(centre.ownerName) ? undefined : t('signup.nameRequired'),
+        centreName: cleanText(centre.centreName) ? undefined : t('signup.centreRequired'),
       }
     : {};
 
@@ -135,15 +136,15 @@ export function SignupScreen() {
     });
   };
   const onCreate = () => {
-    if (!centre.ownerName.trim() || !centre.centreName.trim()) return setTried(true);
+    if (!cleanText(centre.ownerName) || !cleanText(centre.centreName)) return setTried(true);
     void run(async () => {
       const suggested = await suggestCentreCode(centre.centreName);
       const made = await createCentre({
         code: suggested,
-        name: centre.centreName.trim(),
+        name: cleanText(centre.centreName),
         kind: centre.kind,
-        owner_name: centre.ownerName.trim(),
-        city: centre.city.trim() || undefined,
+        owner_name: cleanText(centre.ownerName),
+        city: cleanText(centre.city) || undefined,
         students: centre.size,
       });
       setCentreCode(made.code ?? suggested);

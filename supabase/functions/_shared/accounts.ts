@@ -1,13 +1,14 @@
 // Inputs of the account functions and the helpers they share. Pure code:
 // tested with Jest (src/services/__tests__/accountFunctions.test.ts).
 import { z } from 'npm:zod@4';
+import { cleanString } from './text.ts';
 
 export const USERNAME = /^[A-Za-z0-9][A-Za-z0-9._-]{2,29}$/;
 const PHONE = /^\+?[0-9 ]{6,20}$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const username = z.string().trim().regex(USERNAME);
-const fullName = z.string().trim().min(1).max(120);
+const fullName = cleanString().min(1).max(120);
 const id = z.uuid();
 const phone = z.string().trim().regex(PHONE);
 const email = z.email().max(254);
@@ -58,16 +59,16 @@ export const createAccountInput = z.discriminatedUnion('role', [
     full_name: fullName,
     branch_id: id,
     batch_id: id,
-    parent_name: z.string().trim().min(2).max(100),
+    parent_name: cleanString().min(2).max(100),
     parent_phone: phone,
     parent_email: optional(email),
     student_phone: optional(phone),
     date_of_birth: optional(z.string().regex(ISO_DATE)),
-    address: optional(z.string().trim().min(1).max(300)),
-    school_name: optional(z.string().trim().min(1).max(120)),
+    address: optional(cleanString().min(1).max(300)),
+    school_name: optional(cleanString().min(1).max(120)),
     paper_consent: z
       .object({
-        given_by_name: z.string().trim().min(2).max(100),
+        given_by_name: cleanString().min(2).max(100),
         relation: z.enum(['mother', 'father', 'guardian']),
         form_no: z.string().trim().min(1).max(40),
       })

@@ -1,3 +1,4 @@
+import { cleanText } from '@/lib/text';
 import { todayIst } from '@/lib/dates';
 import type { Enquiry, EnquiryStatus } from '@/services/enquiriesApi';
 
@@ -44,14 +45,14 @@ export interface EnquiryDraft {
 /** Field → message key of the first problems, or {} when it can be saved. */
 export function checkDraft(draft: EnquiryDraft): Partial<Record<keyof EnquiryDraft, string>> {
   const errors: Partial<Record<keyof EnquiryDraft, string>> = {};
-  const name = draft.studentName.trim();
+  const name = cleanText(draft.studentName);
   if (name.length < 1 || name.length > 120) errors.studentName = 'enquiries.errors.name';
-  if (draft.parentName.trim().length > 120) errors.parentName = 'enquiries.errors.name';
+  if (cleanText(draft.parentName).length > 120) errors.parentName = 'enquiries.errors.name';
   if (!PHONE_PATTERN.test(draft.phone.trim())) errors.phone = 'accounts.errors.phone';
   if (draft.email.trim() && !EMAIL_PATTERN.test(draft.email.trim()))
     errors.email = 'enquiries.errors.email';
-  if (draft.schoolName.trim().length > 120) errors.schoolName = 'enquiries.errors.name';
+  if (cleanText(draft.schoolName).length > 120) errors.schoolName = 'enquiries.errors.name';
   if (!draft.source) errors.source = 'enquiries.errors.source';
-  if (draft.notes.trim().length > 2000) errors.notes = 'enquiries.errors.notes';
+  if (cleanText(draft.notes).length > 2000) errors.notes = 'enquiries.errors.notes';
   return errors;
 }

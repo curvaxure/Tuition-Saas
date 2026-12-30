@@ -104,6 +104,22 @@ describe('enquiry rules', () => {
       'studentName',
     ]);
   });
+
+  it('refuses a name made only of zero-width spaces', () => {
+    const draft = {
+      studentName: '\u200B\u200B\u2060',
+      parentName: '',
+      phone: '98765 43210',
+      email: '',
+      classId: '',
+      schoolName: '',
+      source: 'walk_in',
+      status: 'new' as const,
+      followUpOn: '',
+      notes: '',
+    };
+    expect(Object.keys(checkDraft(draft))).toEqual(['studentName']);
+  });
 });
 
 describe('EnquiriesScreen', () => {
