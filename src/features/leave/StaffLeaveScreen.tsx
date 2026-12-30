@@ -13,6 +13,7 @@ import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, View } from 'react-native';
 
+import { levelRights } from '@/lib/staffLevels';
 import { QueryView } from '@/components/editor';
 import { FormTextField, useSaveError } from '@/components/formFields';
 import {
@@ -43,12 +44,15 @@ import { LeaveStatusLabel } from './status';
 type Tab = 'open' | 'decided';
 type Who = 'students' | 'teachers';
 
-/** Whether the signed-in person may approve or reject (Academics switch, or Centre head). */
+/**
+ * Whether the signed-in person may approve or reject: the Centre head, or
+ * office staff with Leave at Edit (M5 levels; decide_leave checks the same).
+ */
 export function useCanDecideLeave(): boolean {
   const { state } = useSession();
   if (state.status !== 'signedIn') return false;
-  const { role, permissions } = state.user.profile;
-  return role === 'super_admin' || (role === 'admin' && permissions.includes('academics'));
+  const { role, levels } = state.user.profile;
+  return levelRights(role, levels, 'leave').edit;
 }
 
 /**

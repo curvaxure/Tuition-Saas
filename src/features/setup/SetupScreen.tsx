@@ -4,6 +4,7 @@ import { ScrollView, View } from 'react-native';
 
 import { Banner, SkeletonList } from '@/components/ui';
 import { ChoiceChips } from '@/components/editor';
+import { useStaffRights } from '@/features/auth/useStaffRights';
 import { useCanHandleFees } from '@/features/fees/queries';
 import { useActiveYear } from '@/features/shell/useActiveYear';
 
@@ -13,6 +14,7 @@ import { ClassesSection } from './ClassesSection';
 import { FeePlansSection } from './FeePlansSection';
 import { HolidaysSection } from './HolidaysSection';
 import { useWorkingBranch } from './parts';
+import { SetupRightsProvider, useSetupRights, type SetupRights } from './rights';
 import { RoomsSection } from './RoomsSection';
 import { SubjectsSection } from './SubjectsSection';
 
@@ -41,20 +43,54 @@ function isSection(value: unknown): value is Section {
  * shown is kept in the address (?section=), so it survives a reload.
  */
 export function SetupScreen() {
-  const { t } = useTranslation();
+  const setupLevel = useStaffRights('setup');
+  // Fee plans are batch fees: the Fee changes permission (M5 fee split).
+  const feesLevel = useStaffRights('fees_adjust');
+  // Classes and subjects are also syllabus: the database checks Content.
+  const contentLevel = useStaffRights('content');
+  const section = useSetupSection();
+  const rights: SetupRights =
+    section === 'fees'
+      ? feesLevel
+      : section === 'classes' || section === 'subjects'
+        ? {
+            edit: setupLevel.edit && contentLevel.edit,
+            full: setupLevel.full && contentLevel.full,
+          }
+        : setupLevel;
+  return (
+    <SetupRightsProvider value={{ edit: rights.edit, full: rights.full }}>
+      <SetupContent section={section} />
+    </SetupRightsProvider>
+  );
+}
+
+/** The part asked for in the address, or Classes when it is not allowed. */
+function useSetupSection(): Section {
   const params = useLocalSearchParams<{ section?: string }>();
-  const { branchId, branches, isSuperAdmin, loading } = useWorkingBranch();
+  const { isSuperAdmin } = useWorkingBranch();
   const canFees = useCanHandleFees();
-  const { year, isPastYear } = useActiveYear();
   const requested: Section = isSection(params.section) ? params.section : 'classes';
   // Branding is the Centre head's (the centre's logo, colour and address);
   // fee plans need the Fees switch.
-  const section: Section =
-    (requested === 'branding' && !isSuperAdmin) || (requested === 'fees' && !canFees)
-      ? 'classes'
-      : requested;
+  return (requested === 'branding' && !isSuperAdmin) || (requested === 'fees' && !canFees)
+    ? 'classes'
+    : requested;
+}
+
+/**
+ * The chosen part. Office staff levels (M5): View reads, Edit adds and
+ * changes, Full also makes inactive (SetupRightsProvider, read by
+ * ManagePage and the editors).
+ */
+function SetupContent({ section }: { section: Section }) {
+  const { t } = useTranslation();
+  const { branchId, branches, isSuperAdmin, loading } = useWorkingBranch();
+  const canFees = useCanHandleFees();
+  const { year, isPastYear } = useActiveYear();
+  const { edit } = useSetupRights();
   // Past years are read-only for Office staff (the database refuses too).
-  const canEditYear = !isPastYear || isSuperAdmin;
+  const canEditYear = (!isPastYear || isSuperAdmin) && edit;
   const needsBranch =
     section === 'rooms' || section === 'batches' || section === 'holidays' || section === 'fees';
 

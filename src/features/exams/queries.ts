@@ -1,5 +1,6 @@
 import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import { levelRights } from '@/lib/staffLevels';
 import { useMutation } from '@/lib/useMutation';
 import { useSession } from '@/features/auth/SessionProvider';
 import * as api from '@/services/examsApi';
@@ -15,12 +16,15 @@ export const examKeys = {
   reportCards: (examId: string) => [...examKeys.all, 'reportCards', examId] as const,
 };
 
-/** Whether the signed-in person sets up exams (Academics switch, or SuperAdmin). */
+/**
+ * Whether the signed-in person sets up exams: the Centre head, or office
+ * staff with Content at Edit (M5 levels; save_exam checks the same).
+ */
 export function useCanManageExams(): boolean {
   const { state } = useSession();
   if (state.status !== 'signedIn') return false;
-  const { role, permissions } = state.user.profile;
-  return role === 'super_admin' || (role === 'admin' && permissions.includes('academics'));
+  const { role, levels } = state.user.profile;
+  return levelRights(role, levels, 'content').edit;
 }
 
 export function useExams(branchId: string | null, yearId: string | undefined, enabled = true) {

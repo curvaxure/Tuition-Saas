@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
+import { levelRights } from '@/lib/staffLevels';
 import { useMutation } from '@/lib/useMutation';
 import { useSession } from '@/features/auth/SessionProvider';
 import * as deletedApi from '@/services/deletedApi';
@@ -17,9 +18,13 @@ export const deletedKeys = {
 export function useDeletedRights() {
   const { state } = useSession();
   if (state.status !== 'signedIn') return { people: false, rooms: false };
-  const { role, permissions } = state.user.profile;
+  const { role, permissions, levels } = state.user.profile;
   if (role === 'super_admin') return { people: true, rooms: true };
-  return { people: permissions.includes('accounts'), rooms: permissions.includes('academics') };
+  // Rooms are Setup (M5 levels; the rooms policies check Setup at Edit).
+  return {
+    people: permissions.includes('accounts'),
+    rooms: levelRights(role, levels, 'setup').edit,
+  };
 }
 
 export function useDeleted(branchId: string | null, branchName: string) {

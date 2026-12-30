@@ -88,7 +88,7 @@ type Editing = TeacherAccount | 'new' | 'existing' | null;
 export function TeachersScreen() {
   const { t } = useTranslation();
   const { branchId, branches, isSuperAdmin } = useWorkingBranch();
-  const rights = useAccountRights();
+  const rights = useAccountRights('teachers');
   const teachers = useTeachers(branchId);
   // A Centre head who teaches is chosen in lessons but managed on their own profile.
   const staffTeachers = (teachers.data ?? []).filter((teacher) => !teacher.isCentreHead);

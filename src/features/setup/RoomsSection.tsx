@@ -9,6 +9,7 @@ import { useToast } from '@/components/ui';
 import type { Room } from '@/services/setupApi';
 
 import { FormCheckbox, FormTextField, useSaveError } from '@/components/formFields';
+import { useSetupRights } from './rights';
 import { ManageForm, ManagePage } from './manage';
 import { useRooms, useSaveRoom } from './queries';
 import { roomSchema, type RoomForm } from './schema';
@@ -110,6 +111,8 @@ function RoomEditor({
   onDone: () => void;
 }) {
   const { t } = useTranslation();
+  // Making inactive needs the Full level (office staff levels, M5).
+  const { full: canDeactivate } = useSetupRights();
   const toast = useToast();
   const save = useSaveRoom(branchId);
   const saveError = useSaveError(save.error);
@@ -149,7 +152,9 @@ function RoomEditor({
         keyboardType="number-pad"
         maxLength={4}
       />
-      {room ? <FormCheckbox control={control} name="isActive" label={t('setup.active')} /> : null}
+      {room && canDeactivate ? (
+        <FormCheckbox control={control} name="isActive" label={t('setup.active')} />
+      ) : null}
     </ManageForm>
   );
 }

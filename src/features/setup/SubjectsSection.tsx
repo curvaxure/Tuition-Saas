@@ -11,6 +11,7 @@ import type { AcademicYear, Branch } from '@/services/api';
 import type { Batch, SubjectRow } from '@/services/setupApi';
 
 import { FormCheckbox, FormPickList, FormTextField, useSaveError } from '@/components/formFields';
+import { useSetupRights } from './rights';
 import { groupByName, type NameGroup } from './grouping';
 import { ManageChildren, ManageForm, ManagePage } from './manage';
 import { useApplySubject, useBatches, useSubjects } from './queries';
@@ -176,6 +177,8 @@ function SubjectEditor({
   onDone: () => void;
 }) {
   const { t } = useTranslation();
+  // Making inactive needs the Full level (office staff levels, M5).
+  const { full: canDeactivate } = useSetupRights();
   const toast = useToast();
   const apply = useApplySubject();
   const saveError = useSaveError(apply.error);
@@ -229,7 +232,9 @@ function SubjectEditor({
       errorMessage={saveError}
     >
       <FormTextField control={control} name="name" label={t('setup.subjects.name')} />
-      {group ? <FormCheckbox control={control} name="isActive" label={t('setup.active')} /> : null}
+      {group && canDeactivate ? (
+        <FormCheckbox control={control} name="isActive" label={t('setup.active')} />
+      ) : null}
       {multiBranch ? (
         <View className="gap-1">
           <FormPickList
