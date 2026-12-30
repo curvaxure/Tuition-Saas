@@ -827,6 +827,11 @@ Agreed earlier in the requirements chat (2026-12-09):
 
 ## Session Notes
 
+### 2026-12-30/31: end-to-end test on the live project (first round)
+- Tested against the live project with QA logins (qa.*); checklist doc https://claude.ai/artifact/Vh66DR9xejfs7VAPvgUQxq, screenshots in the project files under test-run/.
+- All 25 Edge Functions deployed on the live project (verify_jwt off). Live still needs APP_DOMAIN (logins), DISPATCH_SECRET + Vault dispatch_url/dispatch_secret, APP_URL, and a re-saved R2_ACCESS_KEY_ID (33 characters: a pasted space or line break).
+- Fixed and merged (fix/e2e-backend, fix/e2e-screens, fix/e2e-forms): secrets trimmed; storage_failed / gone / change_refused errors; PDF text wraps and Indian scripts print in Latin letters; active centres skip the wizard; dashboard never shows negative collected; "On now" lectures; chat resend after reconnect; sign-in layout and dark contrast; audit log hides pending uploads; one-press saves (src/lib/useMutation.ts); invisible-only names refused; staff levels gate Setup and other screens; subject in use can't go inactive (migration 20261230120100); confirm before changing the current year; fee plan batch has no default; money with paise shows two decimals.
+
 - Every screen unit is checked at phone, tablet and desktop widths in
   light and dark (owner, 2026-12-09; rule in `ai-workflow-rules.md`).
 - No iPhone or Mac (owner, 2026-12-09): iOS is untested until a real

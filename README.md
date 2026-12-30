@@ -812,6 +812,8 @@ other demo person can sign in:
 
 ## Known gaps
 
+- **PDFs** print names in Indian scripts in Latin letters (pdf-lib's standard fonts can't draw or shape them).
+- **Unsent chat messages** are kept only while that chat stays open.
 - **Paused centres:** the 60-day rule is not acted on by itself; the
   company closes a long-paused centre from the console, and the 30-day
   deletion then runs.
