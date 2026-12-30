@@ -1,4 +1,4 @@
-import { Text as RNText, type TextProps as RNTextProps } from 'react-native';
+import { Text as RNText, StyleSheet, type TextProps as RNTextProps } from 'react-native';
 
 import { cn } from '@/lib/cn';
 
@@ -87,6 +87,8 @@ export function variantClasses(variant: TextVariant, className?: string): string
   return classes.trim();
 }
 
+const TABULAR = { fontVariant: ['tabular-nums' as const] };
+
 export interface TextProps extends RNTextProps {
   variant?: TextVariant;
   tone?: TextTone;
@@ -114,7 +116,10 @@ export function Text({
         mono && 'font-mono',
         className,
       )}
-      style={[numeric ? { fontVariant: ['tabular-nums'] } : null, style]}
+      // Never an array: on web, NativeWind pushes the class names into a style
+      // array, and the React Compiler keeps that array between renders, so a
+      // tone that changed (a selected menu item) kept its old colour class too.
+      style={numeric || style ? StyleSheet.flatten([numeric ? TABULAR : null, style]) : undefined}
       // Phones set to large text still grow it, but not past what the layouts hold.
       maxFontSizeMultiplier={1.2}
       {...rest}

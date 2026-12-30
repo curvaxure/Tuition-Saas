@@ -10,7 +10,7 @@ import {
 } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PanResponder, Platform, Pressable, ScrollView, View } from 'react-native';
+import { PanResponder, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, IconButton, Text, useToast } from '@/components/ui';
@@ -26,6 +26,10 @@ import { NavButton } from './NavButton';
 /** Dragging the edge further left than this folds the menu to icons. */
 const COLLAPSE_BELOW = 150;
 const STEP = 20;
+const EDGE_STYLE = StyleSheet.flatten([
+  { position: 'absolute', top: 0, bottom: 0, right: -4, width: 8, zIndex: 10 },
+  Platform.OS === 'web' ? ({ cursor: 'col-resize', userSelect: 'none' } as object) : null,
+]);
 
 /**
  * Tablet and desktop: left menu (canvas .side: 248 wide, 20/14 padding, a
@@ -247,10 +251,8 @@ function ResizeHandle({
             },
           }
         : null)}
-      style={[
-        { position: 'absolute', top: 0, bottom: 0, right: -4, width: 8, zIndex: 10 },
-        Platform.OS === 'web' ? ({ cursor: 'col-resize', userSelect: 'none' } as object) : null,
-      ]}
+      // An object, not an array: NativeWind pushes class names into a style array.
+      style={EDGE_STYLE}
       className="items-center"
     >
       {/* A thin accent line while dragging. */}
