@@ -15,7 +15,7 @@ import { useBreakpoint } from '@/lib/useBreakpoint';
 import type { CentreSetup } from '@/services/onboardingApi';
 import { useTheme } from '@/theme/ThemeProvider';
 
-import { firstOpenStep, LAST, STEP_KEYS, trialDaysLeft, type StepKey } from './progress';
+import { firstOpenStep, LAST, showsTrial, STEP_KEYS, trialDaysLeft, type StepKey } from './progress';
 import { useCentreSetup } from './queries';
 import { StepSaveProvider } from './stepContext';
 import { AcademicsStep } from './steps/AcademicsStep';
@@ -65,7 +65,8 @@ function Wizard({ setup }: { setup: CentreSetup }) {
   const [busy, setBusy] = useState(false);
   const saveRef = useRef<(() => Promise<boolean>) | null>(null);
   const step = STEP_KEYS[index] ?? 'done';
-  const daysLeft = trialDaysLeft(setup.trialEndsAt);
+  // null when the centre is not on the trial: no trial line then.
+  const daysLeft = showsTrial(setup) ? trialDaysLeft(setup.trialEndsAt) : null;
 
   const goTo = (next: number) => setIndex(Math.max(0, Math.min(LAST, next)));
   const saveAndContinue = async () => {
@@ -170,7 +171,7 @@ function PhoneFrame({
 }: {
   title: string;
   stepNo: string;
-  daysLeft: number;
+  daysLeft: number | null;
   index: number;
   nav: NavProps;
   children: React.ReactNode;
@@ -191,9 +192,11 @@ function PhoneFrame({
             {title}
           </Text>
         </View>
-        <Text variant="caption" tone="muted" className="text-right">
-          {t('onboarding.trialLeft', { count: daysLeft })}
-        </Text>
+        {daysLeft === null ? null : (
+          <Text variant="caption" tone="muted" className="text-right">
+            {t('onboarding.trialLeft', { count: daysLeft })}
+          </Text>
+        )}
       </View>
       <View className="px-4 pb-2">
         <ProgressBar value={(index + 1) / STEP_KEYS.length} label={stepNo} />
@@ -244,7 +247,7 @@ function Sidebar({
   setup: CentreSetup;
   index: number;
   onPick: (i: number) => void;
-  daysLeft: number;
+  daysLeft: number | null;
 }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -296,18 +299,20 @@ function Sidebar({
           </Pressable>
         );
       })}
-      <View className="mt-auto gap-1 rounded-card bg-accent-soft p-3">
-        <Text className="font-bold text-label">
-          {t('onboarding.trialCard', { count: daysLeft })}
-        </Text>
-        {setup.trialEndsAt ? (
-          <Text variant="caption" tone="secondary">
-            {t('onboarding.trialEnds', {
-              date: `${formatDayShort(istDate(setup.trialEndsAt))} ${istDate(setup.trialEndsAt).slice(0, 4)}`,
-            })}
+      {daysLeft === null ? null : (
+        <View className="mt-auto gap-1 rounded-card bg-accent-soft p-3">
+          <Text className="font-bold text-label">
+            {t('onboarding.trialCard', { count: daysLeft })}
           </Text>
-        ) : null}
-      </View>
+          {setup.trialEndsAt ? (
+            <Text variant="caption" tone="secondary">
+              {t('onboarding.trialEnds', {
+                date: `${formatDayShort(istDate(setup.trialEndsAt))} ${istDate(setup.trialEndsAt).slice(0, 4)}`,
+              })}
+            </Text>
+          ) : null}
+        </View>
+      )}
     </View>
   );
 }

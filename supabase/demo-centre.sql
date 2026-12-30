@@ -21,8 +21,10 @@ select set_config('app.centre_id', '00000000-0000-4000-8000-0000000ce001', false
 
 -- The demo centre (SaaS tenancy, unit S02). Every row below inherits it.
 -- Enterprise (no plan limits, M2) so all the seed data fits.
-insert into public.centres (id, code, name, status, plan, kind, owner_name)
-values ('00000000-0000-4000-8000-0000000ce001', 'demo', 'Demo Tuition (demo data)', 'active', 'enterprise', 'institute', 'Demo Owner')
+-- A long-running paying centre: its setup wizard counts as done (the column
+-- defaults to 'pending' for new sign-ups, which would send the head to it).
+insert into public.centres (id, code, name, status, plan, kind, owner_name, onboarding_status)
+values ('00000000-0000-4000-8000-0000000ce001', 'demo', 'Demo Tuition (demo data)', 'active', 'enterprise', 'institute', 'Demo Owner', 'done')
 on conflict (id) do nothing;
 
 insert into public.org_branding (centre_id) values ('00000000-0000-4000-8000-0000000ce001')

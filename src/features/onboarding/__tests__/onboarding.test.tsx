@@ -4,7 +4,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import type { CentreSetup } from '@/services/onboardingApi';
 
 import { OnboardingScreen } from '../OnboardingScreen';
-import { firstOpenStep, trialDaysLeft } from '../progress';
+import { firstOpenStep, showsTrial, startsInWizard, trialDaysLeft } from '../progress';
 import { timesOk } from '../steps/BatchStep';
 import { textOn } from '../steps/BrandStep';
 import { suggestUsername } from '../steps/StaffStep';
@@ -111,6 +111,24 @@ describe('wizard helpers', () => {
     ).toBe(7);
   });
 
+  it('starts in the wizard only for a trial centre with setup still open', () => {
+    expect(startsInWizard(SETUP)).toBe(true);
+    // An active paying centre whose status was never marked done goes home.
+    expect(startsInWizard({ ...SETUP, status: 'active' })).toBe(false);
+    expect(startsInWizard({ ...SETUP, status: 'past_due' })).toBe(false);
+    expect(startsInWizard({ ...SETUP, onboardingStatus: 'skipped' })).toBe(false);
+    expect(startsInWizard({ ...SETUP, onboardingStatus: 'done' })).toBe(false);
+    expect(
+      startsInWizard({
+        ...SETUP,
+        savedSteps: ['institute', 'brand', 'branches', 'academics', 'batch', 'staff', 'students'],
+      }),
+    ).toBe(false);
+    expect(startsInWizard(null)).toBe(false);
+    expect(showsTrial(SETUP)).toBe(true);
+    expect(showsTrial({ status: 'active' })).toBe(false);
+  });
+
   it('checks times, picks text colours and suggests usernames', () => {
     expect(timesOk('07:00', '09:00')).toBe(true);
     expect(timesOk('09:00', '07:00')).toBe(false);
@@ -152,6 +170,13 @@ describe('OnboardingScreen', () => {
       }),
     );
     expect(await screen.findByText('Step 2 of 8')).toBeTruthy();
+  });
+
+  it('shows no trial line for a centre that is not on the trial', async () => {
+    await open({ status: 'active', plan: 'enterprise', trialEndsAt: null });
+    expect(await screen.findByText('Step 1 of 8')).toBeTruthy();
+    expect(screen.queryByText(/Trial:/)).toBeNull();
+    expect(screen.queryByText(/Free trial:/)).toBeNull();
   });
 
   it('checks the web address and saves the brand', async () => {
