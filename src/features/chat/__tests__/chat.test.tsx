@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { onlineManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import type { ReactElement } from 'react';
 
@@ -314,6 +314,54 @@ describe('conversation', () => {
         expect.any(String),
       ),
     );
+  });
+
+  it('sends a message again, once, when the connection comes back', async () => {
+    mockApi.fetchConversation.mockResolvedValue(conv());
+    mockApi.fetchMessages.mockResolvedValue([message()]);
+    mockApi.sendMessage
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+      .mockResolvedValueOnce('m9');
+    await wrap(<ConversationView id="c1" meId="me" meName="Mahesh Rao" onBack={jest.fn()} />);
+    expect(await screen.findByText('Can you take Saturday?')).toBeTruthy();
+
+    await fireEvent.changeText(screen.getByLabelText('Message'), 'Sent offline');
+    await fireEvent.press(screen.getByLabelText('Send'));
+    expect(await screen.findByText('Not sent. Tap to try again.')).toBeTruthy();
+
+    // Back online: the same client id goes again, and the server's copy replaces it.
+    mockApi.fetchMessages.mockResolvedValue([
+      message({ id: 'm9', body: 'Sent offline', mine: true }),
+      message(),
+    ]);
+    try {
+      onlineManager.setOnline(false);
+      onlineManager.setOnline(true);
+      await waitFor(() => expect(mockApi.sendMessage).toHaveBeenCalledTimes(2));
+      const [first, second] = mockApi.sendMessage.mock.calls;
+      expect(second?.[2]).toBe(first?.[2]);
+      await waitFor(() => expect(screen.queryByText('Not sent. Tap to try again.')).toBeNull());
+      expect(screen.queryByText('Sending')).toBeNull();
+      expect(screen.getAllByText('Sent offline')).toHaveLength(1);
+    } finally {
+      onlineManager.setOnline(true);
+    }
+  });
+
+  it('leaves a message refused by the server for a tap, not the network', async () => {
+    mockApi.fetchConversation.mockResolvedValue(conv());
+    mockApi.fetchMessages.mockResolvedValue([message()]);
+    mockApi.sendMessage.mockRejectedValueOnce({ code: '42501', message: 'not allowed' });
+    await wrap(<ConversationView id="c1" meId="me" meName="Mahesh Rao" onBack={jest.fn()} />);
+    expect(await screen.findByText('Can you take Saturday?')).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText('Message'), 'Hello');
+    await fireEvent.press(screen.getByLabelText('Send'));
+    expect(await screen.findByText('Not sent. Tap to try again.')).toBeTruthy();
+    onlineManager.setOnline(false);
+    onlineManager.setOnline(true);
+    expect(mockApi.sendMessage).toHaveBeenCalledTimes(1);
+    await fireEvent.press(screen.getByText('Not sent. Tap to try again.'));
+    await waitFor(() => expect(mockApi.sendMessage).toHaveBeenCalledTimes(2));
   });
 
   it('shows why a blocked chat cannot send, with Unblock', async () => {

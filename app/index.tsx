@@ -2,6 +2,7 @@ import { Redirect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { ErrorState } from '@/components/ui';
+import { startsInWizard } from '@/features/onboarding/progress';
 import { useCentreSetup } from '@/features/onboarding/queries';
 import { startFor } from '@/features/auth/roleHome';
 import { useSession } from '@/features/auth/SessionProvider';
@@ -35,9 +36,10 @@ export default function Index() {
   }
 }
 
-// A Centre head whose setup wizard is still pending starts there (SaaS M1c).
+// A Centre head on the trial whose setup wizard is still pending starts
+// there (SaaS M1c); a paying centre goes home.
 function CentreHeadStart({ home }: { home: ReturnType<typeof startFor> }) {
   const setup = useCentreSetup();
   if (setup.isPending) return null;
-  return <Redirect href={setup.data?.onboardingStatus === 'pending' ? '/onboarding' : home} />;
+  return <Redirect href={startsInWizard(setup.data) ? '/onboarding' : home} />;
 }

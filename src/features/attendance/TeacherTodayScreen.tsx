@@ -48,6 +48,7 @@ import {
   useCanMark,
   useSinceLine,
 } from './TodayLectures';
+import { todaySections } from './todaySections';
 
 /**
  * A teacher's day (canvas T-Today, W-T-Today): counts, the lecture that
@@ -105,10 +106,8 @@ export function TeacherTodayScreen() {
     ? undefined
     : [...ended].reverse().find((row) => notes.missing.has(row.lectureId));
   const focus = markNow ?? notesNow ?? null;
-  const later = rows.filter((row) => Date.parse(row.startsAt) > now);
-  const done = rows.filter(
-    (row) => Date.parse(row.startsAt) <= now && row.lectureId !== focus?.lectureId,
-  );
+  // A lecture that has started but not ended is on now, never done.
+  const { onNow, later, done } = todaySections(rows, now, focus?.lectureId);
   const next = later.find((row) => row.status === 'scheduled' && !row.onHoliday);
 
   const greeting = t(`today.greeting.${greetingPart()}`, { name });
@@ -208,6 +207,19 @@ export function TeacherTodayScreen() {
                 {rows.length === 0 ? (
                   <EmptyState icon={CalendarCheck} message={t('today.none')} />
                 ) : null}
+                {onNow.length > 0 ? (
+                  <PanelCard title={t('today.onNow')}>
+                    {onNow.map((row, index) => (
+                      <LecturePanelRow
+                        key={row.lectureId}
+                        row={row}
+                        now={now}
+                        divider={index > 0}
+                        waiting={waiting.has(row.lectureId)}
+                      />
+                    ))}
+                  </PanelCard>
+                ) : null}
                 {later.length > 0 ? (
                   <PanelCard
                     title={t('today.next')}
@@ -303,6 +315,15 @@ export function TeacherTodayScreen() {
                 <NowCard row={focus} now={now} action={markNow ? 'mark' : 'notes'} />
               </>
             ) : null}
+            {onNow.length > 0 ? <Eyebrow title={t('today.onNow')} /> : null}
+            {onNow.map((row) => (
+              <LectureRowCard
+                key={row.lectureId}
+                row={row}
+                now={now}
+                waiting={waiting.has(row.lectureId)}
+              />
+            ))}
             {later.length > 0 ? <Eyebrow title={t('today.later')} /> : null}
             {later.map((row) => (
               <LectureRowCard key={row.lectureId} row={row} now={now} />

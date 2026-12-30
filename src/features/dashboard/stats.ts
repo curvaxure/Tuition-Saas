@@ -89,3 +89,29 @@ export function withLive(
   if (live === undefined || values.length === 0) return values;
   return [...values.slice(0, -1), live];
 }
+
+export interface CollectedShown {
+  /** Money received, never below zero; null when unknown (no Fees switch). */
+  collected: number | null;
+  /** How much more was refunded than received (0 when money came in). */
+  refundedOver: number;
+}
+
+/**
+ * The SQL figure is net (payments, minus reversals and refunds), so a month
+ * with only a refund comes back negative. A tile labelled "Collected" shows
+ * 0 then, and the excess refund is shown on its own line.
+ */
+export function shownCollected(net: number | null): CollectedShown {
+  if (net === null) return { collected: null, refundedOver: 0 };
+  return net < 0 ? { collected: 0, refundedOver: -net } : { collected: net, refundedOver: 0 };
+}
+
+/**
+ * A change as a whole percent of the earlier amount; null when the earlier
+ * amount is not positive (a percent of zero or of a negative is meaningless).
+ */
+export function percentChange(amount: number, before: number | null): number | null {
+  if (before === null || before <= 0) return null;
+  return Math.round((Math.abs(amount) / before) * 100);
+}

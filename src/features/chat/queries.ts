@@ -124,12 +124,22 @@ function useChatMutation<Input>(
   });
 }
 
-export const useSendMessage = () =>
-  useChatMutation(
-    (input: { id: string; message: api.NewMessage; clientId: string }) =>
+/**
+ * Sends one message; resolves with its id. Runs even when the device says it
+ * is offline, so a message that cannot go fails at once (and is retried when
+ * the connection returns, see usePendingMessages) instead of waiting unseen
+ * in a paused mutation. The client id makes a resend safe: the server keeps
+ * one message per client id.
+ */
+export function useSendMessage() {
+  const invalidate = useInvalidateChat();
+  return useMutation({
+    networkMode: 'always',
+    mutationFn: (input: { id: string; message: api.NewMessage; clientId: string }) =>
       api.sendMessage(input.id, input.message, input.clientId),
-    (input) => input.id,
-  );
+    onSuccess: (_data, input) => invalidate(input.id),
+  });
+}
 
 export function useMarkRead() {
   const client = useQueryClient();

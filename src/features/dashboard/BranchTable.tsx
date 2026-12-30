@@ -10,6 +10,8 @@ import { useBreakpoint } from '@/lib/useBreakpoint';
 import type { BranchToday } from '@/services/dashboardApi';
 import { useScope } from '@/stores/scope';
 
+import { shownCollected } from './stats';
+
 /** Below this share present today, a branch is flagged (canvas "Low attendance"). */
 const LOW_ATTENDANCE = 80;
 /** From this share present today the bar is green, below it amber. */
@@ -18,6 +20,19 @@ const GOOD_ATTENDANCE = 85;
 const SHORT_MONTH = new Intl.DateTimeFormat('en-IN', { month: 'short', timeZone: 'Asia/Kolkata' });
 
 const money = (paise: number | null) => (paise === null ? '–' : formatRupees(paise));
+
+/** An excess refund, under the branch's ₹0 collected. */
+function RefundedOverCell({ amount }: { amount: number }) {
+  const { t } = useTranslation();
+  return (
+    <View className="items-end">
+      <Text numeric>{formatRupees(0)}</Text>
+      <Text variant="caption" tone="muted" numeric>
+        {t('dashboard.refundedOver', { amount: formatRupees(amount) })}
+      </Text>
+    </View>
+  );
+}
 
 /** What the branch needs: leave to decide, low attendance, or all clear. */
 function BranchNeeds({ row }: { row: BranchToday }) {
@@ -129,8 +144,15 @@ export function BranchTable({ rows }: { rows: BranchToday[] }) {
               return String(row.students);
             case 'attendance':
               return <AttendanceBar value={row.attendanceToday} />;
-            case 'collected':
-              return money(row.collectedMonthPaise);
+            case 'collected': {
+              // Net of refunds, never shown below zero.
+              const { collected, refundedOver } = shownCollected(row.collectedMonthPaise);
+              return refundedOver > 0 ? (
+                <RefundedOverCell amount={refundedOver} />
+              ) : (
+                money(collected)
+              );
+            }
             case 'dues':
               return money(row.duesPaise);
             default:

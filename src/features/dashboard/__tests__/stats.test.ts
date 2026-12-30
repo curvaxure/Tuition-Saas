@@ -1,7 +1,14 @@
 import type { BranchToday, TrendPoint } from '@/services/dashboardApi';
 
 import { compactRupees } from '../DashboardScreen';
-import { changeOf, periodSeries, totalToday, withLive } from '../stats';
+import {
+  changeOf,
+  percentChange,
+  periodSeries,
+  shownCollected,
+  totalToday,
+  withLive,
+} from '../stats';
 
 jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
 
@@ -86,4 +93,21 @@ test('changes, live points and compact rupees', () => {
   expect(compactRupees(340_000_00)).toBe('₹3.4L');
   expect(compactRupees(2_50_00_000_00)).toBe('₹2.5Cr');
   expect(compactRupees(12_500_00)).toBe('₹12,500');
+});
+
+describe('collected money', () => {
+  it('never shows a negative collected and keeps the excess refund apart', () => {
+    expect(shownCollected(-2_500_00)).toEqual({ collected: 0, refundedOver: 2_500_00 });
+    expect(shownCollected(10_000_00)).toEqual({ collected: 10_000_00, refundedOver: 0 });
+    expect(shownCollected(0)).toEqual({ collected: 0, refundedOver: 0 });
+    expect(shownCollected(null)).toEqual({ collected: null, refundedOver: 0 });
+  });
+
+  it('gives a percent only against a positive earlier amount', () => {
+    expect(percentChange(1_40_000_00, 2_00_000_00)).toBe(70);
+    expect(percentChange(2_00_000_00, 2_00_000_00)).toBe(100);
+    expect(percentChange(5_00, 0)).toBeNull();
+    expect(percentChange(5_00, -2_500_00)).toBeNull();
+    expect(percentChange(5_00, null)).toBeNull();
+  });
 });

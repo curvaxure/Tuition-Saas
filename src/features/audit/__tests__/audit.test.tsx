@@ -2,11 +2,11 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import type { ReactElement } from 'react';
 
-import type { AuditEntry } from '@/services/auditApi';
+import type { AuditEntry, AuditPage } from '@/services/auditApi';
 
 import { AuditLogScreen, tableLabel, valueText } from '../AuditLogScreen';
 
-const mockList = jest.fn<Promise<AuditEntry[]>, [unknown, number | null]>();
+const mockList = jest.fn<Promise<AuditPage>, [unknown, number | null]>();
 
 jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
 jest.mock('@/services/auditApi', () => ({
@@ -43,27 +43,33 @@ test('rows show who changed what; opening one lists the fields; older pages load
   mockList.mockImplementation((_filter, before) =>
     Promise.resolve(
       before === null
-        ? [
-            entry({}),
-            entry({
-              id: 9,
-              action: 'insert',
-              actorName: null,
-              changed: null,
-              before: null,
-              after: { name: 'Room 2' },
-            }),
-          ]
-        : [
-            entry({
-              id: 8,
-              tableName: 'fee_plans',
-              action: 'delete',
-              changed: null,
-              before: { id: 'f1' },
-              after: null,
-            }),
-          ],
+        ? {
+            entries: [
+              entry({}),
+              entry({
+                id: 9,
+                action: 'insert',
+                actorName: null,
+                changed: null,
+                before: null,
+                after: { name: 'Room 2' },
+              }),
+            ],
+            next: 9,
+          }
+        : {
+            entries: [
+              entry({
+                id: 8,
+                tableName: 'fee_plans',
+                action: 'delete',
+                changed: null,
+                before: { id: 'f1' },
+                after: null,
+              }),
+            ],
+            next: null,
+          },
     ),
   );
   await wrap(<AuditLogScreen />);
