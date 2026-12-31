@@ -1,9 +1,18 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import type { ReactElement } from 'react';
+import { Linking } from 'react-native';
 
 import { ToastProvider } from '@/components/ui';
-import type { Billing, Invoice, MyPlan, Plan, Quote } from '@/services/billingApi';
+import type {
+  Billing,
+  CentreStateInfo,
+  Invoice,
+  MyPlan,
+  Plan,
+  Quote,
+} from '@/services/billingApi';
 
 import { BillingScreen } from '../BillingScreen';
 import { ChangePlanScreen } from '../ChangePlanScreen';
@@ -14,12 +23,15 @@ let mockRole = 'super_admin';
 const mockCancel = jest.fn().mockResolvedValue({ cancel_at: '2027-01-18T18:30:00Z' });
 const mockQuote = jest.fn<Promise<Quote>, [string, string]>();
 const mockBilling = jest.fn<Promise<Billing>, []>();
+const mockCentreState = jest.fn<Promise<CentreStateInfo | null>, []>();
+let mockShowsWebsite = false;
 
 jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true },
 }));
 jest.mock('@/lib/useBreakpoint', () => ({ useBreakpoint: () => mockBreakpoint }));
+jest.mock('@/features/site/showLanding', () => ({ showsWebsite: () => mockShowsWebsite }));
 jest.mock('@/lib/clientConfig', () => ({ getClientConfig: () => ({ appDomain: 'tuition.test' }) }));
 jest.mock('@/features/auth/SessionProvider', () => ({
   useSession: () => ({
@@ -129,18 +141,20 @@ jest.mock('@/services/billingApi', () => ({
   cancelPlan: () => mockCancel(),
   keepPlan: () => Promise.resolve({ payment_url: null }),
   getMyPlan: () => Promise.resolve(myPlan),
-  getMyCentreState: () =>
-    Promise.resolve({
-      centre_id: 'c1',
-      code: 'demo',
-      name: 'Demo Tuition Classes',
-      state: 'paused',
-      trial_ends_at: '2027-01-02T00:00:00Z',
-      cancel_at: null,
-      paused_reason: 'trial_ended',
-      data_kept_until: '2027-02-03T00:00:00Z',
-    }),
+  getMyCentreState: () => mockCentreState(),
 }));
+
+const centreState = (over: Partial<CentreStateInfo> = {}): CentreStateInfo => ({
+  centre_id: 'c1',
+  code: 'demo',
+  name: 'Demo Tuition Classes',
+  state: 'paused',
+  trial_ends_at: '2027-01-02T00:00:00Z',
+  cancel_at: null,
+  paused_reason: 'trial_ended',
+  data_kept_until: '2027-02-03T00:00:00Z',
+  ...over,
+});
 
 const quote = (over: Partial<Quote> = {}): Quote => ({
   kind: 'upgrade',
@@ -175,6 +189,8 @@ beforeEach(() => {
   mockRole = 'super_admin';
   mockBilling.mockResolvedValue(billing());
   mockQuote.mockResolvedValue(quote());
+  mockCentreState.mockResolvedValue(centreState());
+  mockShowsWebsite = false;
 });
 
 describe('Plan and billing', () => {
@@ -303,8 +319,50 @@ describe('plan states', () => {
   it('lets the Centre head of a paused centre pick a plan', async () => {
     await wrap(<PausedScreen />);
     expect(await screen.findByText('Your account is paused')).toBeTruthy();
-    expect(await screen.findByText(/Your data is safe until 3.Feb.2027/)).toBeTruthy();
+    expect(
+      await screen.findByText(
+        /^The free trial ended on 2.Jan.2027\..*Your data is safe until 3.Feb.2027\.$/,
+      ),
+    ).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Pick a plan and continue' })).toBeTruthy();
+  });
+
+  it('says the team paused it, with no plan picker, and Talk to us opens the contact page', async () => {
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    mockCentreState.mockResolvedValue(centreState({ paused_reason: 'platform' }));
+    await wrap(<PausedScreen />);
+    expect(
+      await screen.findByText(/^Your account was paused by our team\. Talk to us to turn it back on\./),
+    ).toBeTruthy();
+    expect(screen.queryByText(/free trial/)).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Pick a plan and continue' })).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Talk to us' }));
+    expect(open).toHaveBeenCalledWith('https://tuition.test/contact');
+    mockShowsWebsite = true;
+    await fireEvent.press(screen.getByRole('button', { name: 'Talk to us' }));
+    expect(router.push).toHaveBeenCalledWith('/contact');
+  });
+
+  it('gives the date for a cancelled plan and the reason for a failed payment', async () => {
+    mockCentreState.mockResolvedValue(
+      centreState({ paused_reason: 'cancelled', cancel_at: '2027-01-18T18:30:00Z' }),
+    );
+    await wrap(<PausedScreen />);
+    expect(await screen.findByText(/^Your plan ended on 19.Jan.2027\./)).toBeTruthy();
+    mockCentreState.mockResolvedValue(centreState({ paused_reason: 'unpaid' }));
+    await wrap(<PausedScreen />);
+    expect(await screen.findByText(/^Your plan payment did not go through\./)).toBeTruthy();
+  });
+
+  it('never shows blank dates or a reason it could not read', async () => {
+    mockCentreState.mockRejectedValue(new Error('gate'));
+    await wrap(<PausedScreen />);
+    expect(
+      await screen.findByText(/^Staff, students and parents can’t sign in right now\./),
+    ).toBeTruthy();
+    expect(screen.queryByText(/ on \.|until \./)).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Pick a plan and continue' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Talk to us' })).toBeTruthy();
   });
 
   it('tells everyone else the centre is not available', async () => {
