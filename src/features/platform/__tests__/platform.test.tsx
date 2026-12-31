@@ -10,12 +10,14 @@ import { compactRupees } from '../format';
 import { activityText, InstituteScreen } from '../InstituteScreen';
 import { inputOf, PlansScreen, wholeOrNull, draftOf } from '../PlansScreen';
 import { SupportScreen } from '../SupportScreen';
+import { TeamScreen } from '../TeamScreen';
 
 let mockRole = 'owner';
 const mockScheduleDelete = jest.fn().mockResolvedValue('2027-01-23T00:00:00Z');
 const mockSaveCoupon = jest.fn().mockResolvedValue('k2');
 const mockStartSupport = jest.fn().mockResolvedValue({ id: 's1', ends_at: '2026-12-24T12:00:00Z' });
 let mockCentre: CentreDetail;
+const mockAddStaff = jest.fn();
 
 jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
 jest.mock('expo-router', () => ({
@@ -110,6 +112,8 @@ jest.mock('@/services/platformApi', () => ({
   saveCoupon: (input: unknown) => mockSaveCoupon(input),
   startSupport: (...args: unknown[]) => mockStartSupport(...args),
   getSupportView: () => new Promise(() => undefined),
+  listTeam: () => Promise.resolve([]),
+  addStaff: (input: unknown) => mockAddStaff(input),
 }));
 
 function renderWith(ui: ReactElement) {
@@ -248,5 +252,24 @@ describe('Support sign-in', () => {
     await waitFor(() =>
       expect(mockStartSupport).toHaveBeenCalledWith('c1', 'Ticket: fee import', 60),
     );
+  });
+});
+
+describe('Your team', () => {
+  it('shows an address the mail service refuses on the email field', async () => {
+    const { AppError } = jest.requireActual<typeof import('@/lib/errors')>('@/lib/errors');
+    mockAddStaff.mockRejectedValueOnce(new AppError('email_undeliverable'));
+    await renderWith(<TeamScreen />);
+    await fireEvent.changeText(await screen.findByLabelText('Full name'), 'QA Support');
+    await fireEvent.changeText(screen.getByLabelText('Email'), 'qa.support@example.com');
+    await fireEvent.press(screen.getByRole('button', { name: 'Send invite' }));
+    expect(
+      await screen.findByText(
+        "That email address can't receive mail. Check it or use another address.",
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByText('Something went wrong. Try again.')).toBeNull();
+    await fireEvent.changeText(screen.getByLabelText('Email'), 'qa.support@centre.in');
+    expect(screen.queryByText(/can't receive mail/)).toBeNull();
   });
 });

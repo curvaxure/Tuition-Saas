@@ -522,6 +522,7 @@
     "couponInvalid": "That coupon can't be used. Check the code, or it may have ended.",
     "paymentsNotSetUp": "Online payments are not set up yet. Please talk to us to change your plan.",
     "supportNoGrant": "The institute has not allowed support access right now.",
+    "emailUndeliverable": "That email address can't receive mail. Check it or use another address.",
     "planInUse": "Institutes are on this plan. Move them to another plan first.",
     "lastOwner": "Keep at least one platform owner.",
     "notOnTrial": "Only an institute on the free trial can have it extended.",

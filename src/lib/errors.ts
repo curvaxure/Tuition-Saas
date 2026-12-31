@@ -136,6 +136,7 @@ export type AppErrorCode =
   | 'coupon_invalid'
   | 'payments_not_set_up'
   | 'support_no_grant'
+  | 'email_undeliverable'
   | 'plan_in_use'
   | 'last_owner'
   | 'not_on_trial'
@@ -281,6 +282,7 @@ const MESSAGE_KEYS = {
   coupon_invalid: 'errors.couponInvalid',
   payments_not_set_up: 'errors.paymentsNotSetUp',
   support_no_grant: 'errors.supportNoGrant',
+  email_undeliverable: 'errors.emailUndeliverable',
   plan_in_use: 'errors.planInUse',
   last_owner: 'errors.lastOwner',
   not_on_trial: 'errors.notOnTrial',
@@ -344,6 +346,8 @@ const HINTS: Record<string, AppErrorCode> = {
   plan_feature: 'plan_feature',
   coupon_invalid: 'coupon_invalid',
   support_no_grant: 'support_no_grant',
+  // platform-team: Auth will not send an invite to this address.
+  email_undeliverable: 'email_undeliverable',
   plan_in_use: 'plan_in_use',
   last_owner: 'last_owner',
   not_on_trial: 'not_on_trial',
