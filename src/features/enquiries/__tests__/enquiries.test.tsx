@@ -13,6 +13,13 @@ import { checkDraft, isDue } from '../schema';
 const mockList = jest.fn<Promise<Enquiry[]>, [string | null]>();
 const mockSave = jest.fn().mockResolvedValue('e9');
 const mockPush = jest.fn();
+let mockEnquiriesLevel = 3;
+const mockLevels = () => ({
+  ...jest
+    .requireActual<typeof import('@/lib/staffLevels')>('@/lib/staffLevels')
+    .levelsFromSwitches(['accounts']),
+  enquiries: mockEnquiriesLevel,
+});
 
 jest.mock('expo-router', () => ({
   router: { push: (to: unknown) => mockPush(to), back: jest.fn(), replace: jest.fn() },
@@ -42,9 +49,7 @@ jest.mock('@/features/auth/SessionProvider', () => ({
         profile: {
           role: 'admin',
           permissions: ['enquiries', 'accounts'],
-          levels: jest
-            .requireActual('@/lib/staffLevels')
-            .levelsFromSwitches(['enquiries', 'accounts']),
+          levels: mockLevels(),
         },
       },
     },
@@ -53,7 +58,10 @@ jest.mock('@/features/auth/SessionProvider', () => ({
 
 async function wrap(ui: ReactElement) {
   const client = new QueryClient({
-    defaultOptions: { queries: { retry: false, gcTime: Infinity } },
+    defaultOptions: {
+      queries: { retry: false, gcTime: Infinity },
+      mutations: { gcTime: Infinity },
+    },
   });
   return render(
     <QueryClientProvider client={client}>
@@ -133,6 +141,7 @@ describe('enquiry rules', () => {
 
 describe('EnquiriesScreen', () => {
   beforeEach(() => {
+    mockEnquiriesLevel = 3;
     mockSave.mockClear();
     mockList.mockResolvedValue([
       enquiry(),
@@ -152,6 +161,28 @@ describe('EnquiriesScreen', () => {
     await fireEvent.press(screen.getByLabelText('Filter: Follow up now (1)'));
     await fireEvent.press(screen.getByRole('radio', { name: 'Lost (1)' }));
     expect(screen.getByText('Ria Kulkarni')).toBeTruthy();
+  });
+
+  it('shows enquiries read only at View and hides them at None', async () => {
+    mockEnquiriesLevel = 1;
+    await wrap(<EnquiriesScreen />);
+    expect(await screen.findByText('Kabir Shah')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'New enquiry' })).toBeNull();
+    expect(
+      screen.getByText(/Adding and changing them needs Enquiries and admissions at Edit/),
+    ).toBeTruthy();
+    await fireEvent.press(screen.getByText('Kabir Shah'));
+    expect(screen.queryByRole('tab', { name: 'Lost' })).toBeNull();
+    expect(screen.queryByLabelText('Add a note')).toBeNull();
+    expect(screen.queryByText('Edit details')).toBeNull();
+    expect(screen.getByText('Contacted')).toBeTruthy();
+    mockEnquiriesLevel = 0;
+    await wrap(<EnquiriesScreen />);
+    expect(
+      await screen.findByText(
+        'Enquiries need Enquiries and admissions at View or more. Ask the Centre head.',
+      ),
+    ).toBeTruthy();
   });
 
   it('adds an enquiry after checking it', async () => {

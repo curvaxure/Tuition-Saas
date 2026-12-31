@@ -12,6 +12,7 @@ import { QueryView } from '@/components/editor';
 import { useSaveError } from '@/components/formFields';
 import { Button, Icon, Select, Text, TextField, useToast } from '@/components/ui';
 import { IconTile, Tile } from '@/features/billing/parts';
+import { formatMoment } from '@/lib/dates';
 import { formatRupees } from '@/lib/money';
 import * as api from '@/services/platformApi';
 import type { CentreDetail, SupportView } from '@/services/platformApi';
@@ -104,7 +105,7 @@ function AskForm({
     return (
       <Tile tone="subtle">
         <Text variant="small" tone="secondary">
-          {t('platform.support.noGrants')}
+          {t('platform.support.noGrantFor', { name: centre.name })}
         </Text>
       </Tile>
     );
@@ -130,7 +131,7 @@ function AskForm({
             {t('platform.support.heading', { name: centre.name })}
           </Text>
           <Text variant="small" tone="muted">
-            {t('platform.support.headingHelp')}
+            {t('platform.support.headingHelp', { time: formatMoment(centre.grant.ends_at) })}
           </Text>
         </View>
       </View>

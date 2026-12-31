@@ -34,13 +34,15 @@ function RefundedOverCell({ amount }: { amount: number }) {
   );
 }
 
-/** What the branch needs: leave to decide, low attendance, or all clear. */
+/**
+ * What the branch needs: leave requests and teacher posts to decide, low
+ * attendance, or all clear.
+ */
 function BranchNeeds({ row }: { row: BranchToday }) {
   const { t } = useTranslation();
-  if (row.openLeave > 0) {
-    return (
-      <StatusLabel status="pending" label={t('dashboard.toDecide', { count: row.openLeave })} />
-    );
+  const toDecide = row.openLeave + (row.postsWaiting ?? 0);
+  if (toDecide > 0) {
+    return <StatusLabel status="pending" label={t('dashboard.toDecide', { count: toDecide })} />;
   }
   if (row.attendanceToday !== null && row.attendanceToday < LOW_ATTENDANCE) {
     return <StatusLabel status="absent" label={t('dashboard.lowAttendance')} />;

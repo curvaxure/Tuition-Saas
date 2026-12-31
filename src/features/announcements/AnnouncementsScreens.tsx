@@ -11,6 +11,7 @@ import { FormTextField, useSaveError } from '@/components/formFields';
 import { FileViewer } from '@/components/files/FileViewer';
 import { Button, Card, Heading, ListItem, Segmented, Text, useToast } from '@/components/ui';
 import { ManagePage, type ManageDanger } from '@/features/setup/manage';
+import { useStaffRights } from '@/features/auth/useStaffRights';
 import { useWorkingBranch } from '@/features/setup/parts';
 import { Eyebrow, PanelCard, TeacherPage, TwoColumns, useWide } from '@/features/teacher/parts';
 import { formatDate, formatMoment, istDate } from '@/lib/dates';
@@ -49,6 +50,8 @@ export function StaffAnnouncementsScreen() {
   const remove = useDeleteAnnouncement();
   const toast = useToast();
   const audience = useAudienceText();
+  // View reads; writing a post needs Announcements at Edit (M5 levels).
+  const canWrite = useStaffRights('announcements').edit;
   useAnnouncementsRealtime(!loading);
   const all = list.data ?? [];
   const waitingCount = waiting.data?.length ?? 0;
@@ -120,6 +123,7 @@ export function StaffAnnouncementsScreen() {
         />
       }
       initialKey={page.key}
+      canAdd={canWrite}
       onAdd={() => setPage({ kind: 'compose', item: null })}
       onEdit={(key) => setPage({ kind: 'compose', item: byId(key) ?? null })}
       detail={(key) => {

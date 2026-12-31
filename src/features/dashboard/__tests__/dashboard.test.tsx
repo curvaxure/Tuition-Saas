@@ -148,10 +148,14 @@ test('the SuperAdmin with all branches gets totals and a branch table', async ()
   Object.assign(mockWorking, { branchId: null, isSuperAdmin: true });
   mockOverview.mockResolvedValue([
     today(),
-    today({ branchId: 'br2', branchName: 'Kothrud', students: 100 }),
+    // No leave waiting, but one teacher post: still something to decide.
+    today({ branchId: 'br2', branchName: 'Kothrud', students: 100, openLeave: 0, postsWaiting: 1 }),
   ]);
   await wrap(<DashboardScreen />);
   expect(await screen.findByText('312')).toBeTruthy();
+  expect(screen.getAllByText('3 to decide').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('1 to decide').length).toBeGreaterThan(0);
+  expect(screen.queryByText('All clear')).toBeNull();
   expect(screen.getByText('All branches')).toBeTruthy();
   expect(screen.getByText(/^Good (morning|afternoon|evening), Sanjay$/)).toBeTruthy();
   // Changes are plain captions here, and there is no Month / Year choice.
@@ -174,9 +178,7 @@ test('a month with only a refund shows ₹0 collected and the refund on its own 
   expect(await screen.findByText('Collected this month')).toBeTruthy();
   expect(screen.queryByText(/₹-/)).toBeNull();
   // Down from ₹2,00,000 in Nov to ₹0: 100%, never more.
-  expect(
-    screen.getByText('▼ 100% vs Nov 2026 · ₹2,500 more refunded than received'),
-  ).toBeTruthy();
+  expect(screen.getByText('▼ 100% vs Nov 2026 · ₹2,500 more refunded than received')).toBeTruthy();
   // The branch table shows ₹0 with the refund under it.
   expect(screen.getByText('₹2,500 more refunded than received')).toBeTruthy();
 });

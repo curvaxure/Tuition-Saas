@@ -99,7 +99,10 @@ describe('Pricing', () => {
   it('switches between monthly and yearly prices', async () => {
     await wrap(<PricingScreen />);
     expect(screen.getAllByText('per student a month')).toHaveLength(3);
-    await fireEvent.press(screen.getByRole('button', { name: 'Yearly, save [X]%' }));
+    // No prices yet: no saving is named.
+    expect(screen.queryByText(/save/i)).toBeNull();
+    expect(screen.getByText('Prices exclude 18% GST.')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Yearly' }));
     expect(screen.getAllByText('per student a year')).toHaveLength(3);
     expect(
       screen.getAllByText('Billed once a year for your active students, plus GST'),
@@ -152,7 +155,11 @@ describe('Pricing', () => {
     // Plans the list doesn't have keep the placeholder copy.
     expect(screen.getByText('Any number of students')).toBeTruthy();
     expect(screen.getAllByText('[YOUR PRICE]')).toHaveLength(2);
-    await fireEvent.press(screen.getByRole('button', { name: 'Yearly, save [X]%' }));
+    // ₹499 a month against ₹4,990 a year saves 17%.
+    expect(
+      screen.getByText('Yearly saves 17% compared with paying monthly. Prices exclude 18% GST.'),
+    ).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Yearly, save 17%' }));
     expect(screen.getByText('₹4,990')).toBeTruthy();
   });
 });

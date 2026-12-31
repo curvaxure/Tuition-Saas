@@ -96,6 +96,7 @@ export interface LectureChangeRequest {
   decisionNote: string | null;
   createdAt: string;
   lectureStartsAt: string | null;
+  lectureEndsAt: string | null;
   subjectName: string;
   batchName: string;
 }
@@ -114,6 +115,7 @@ interface RequestRow {
   teacher: { full_name: string } | null;
   lectures: {
     starts_at: string;
+    ends_at: string;
     subjects: { name: string } | null;
     batches: { name: string } | null;
   } | null;
@@ -122,7 +124,7 @@ interface RequestRow {
 const REQUEST_COLUMNS =
   'id, lecture_id, branch_id, kind, new_starts_at, new_ends_at, reason, status, decision_note, created_at, ' +
   'teacher:profiles!lecture_change_requests_teacher_id_fkey (full_name), ' +
-  'lectures (starts_at, subjects (name), batches (name))';
+  'lectures (starts_at, ends_at, subjects (name), batches (name))';
 
 function toRequest(row: RequestRow): LectureChangeRequest {
   return {
@@ -138,6 +140,7 @@ function toRequest(row: RequestRow): LectureChangeRequest {
     decisionNote: row.decision_note,
     createdAt: row.created_at,
     lectureStartsAt: row.lectures?.starts_at ?? null,
+    lectureEndsAt: row.lectures?.ends_at ?? null,
     subjectName: row.lectures?.subjects?.name ?? '',
     batchName: row.lectures?.batches?.name ?? '',
   };

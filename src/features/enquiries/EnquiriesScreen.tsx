@@ -47,7 +47,7 @@ import {
 } from '@/services/enquiriesApi';
 
 import { EnquiryDetail } from './EnquiryDetail';
-import { useCanHandleEnquiries, useEnquiries, useSaveEnquiry } from './queries';
+import { useEnquiries, useEnquiryRights, useSaveEnquiry } from './queries';
 import { checkDraft, isDue, matchesFilter, type EnquiryDraft, type EnquiryFilter } from './schema';
 
 /**
@@ -59,7 +59,8 @@ import { checkDraft, isDue, matchesFilter, type EnquiryDraft, type EnquiryFilter
 export function EnquiriesScreen() {
   const { t } = useTranslation();
   const wide = useBreakpoint() !== 'phone';
-  const allowed = useCanHandleEnquiries();
+  // View reads; adding and changing needs Enquiries at Edit (M5 levels).
+  const { view: allowed, edit: canEdit } = useEnquiryRights();
   const { branchId, isSuperAdmin } = useWorkingBranch();
   const list = useEnquiries(branchId, allowed);
   const [editing, setEditing] = useState<Enquiry | 'new' | null>(null);
@@ -97,7 +98,7 @@ export function EnquiriesScreen() {
     setForm(false);
     setEditing(null);
   };
-  if (editing === 'new' || (opened && form)) {
+  if (canEdit && (editing === 'new' || (opened && form))) {
     return (
       <EnquiryEditor
         enquiry={opened}
@@ -111,8 +112,8 @@ export function EnquiriesScreen() {
       <EnquiryDetail
         enquiry={opened}
         onBack={close}
-        onEdit={() => setForm(true)}
-        onNew={branchId ? () => setEditing('new') : undefined}
+        onEdit={canEdit ? () => setForm(true) : undefined}
+        onNew={canEdit && branchId ? () => setEditing('new') : undefined}
         list={
           wide ? (
             <Card padded={false}>
@@ -204,15 +205,18 @@ export function EnquiriesScreen() {
         {wide ? (
           <View className="flex-row items-center gap-2.5">
             <View className="flex-1">{search}</View>
-            <Button
-              label={t('enquiries.add')}
-              icon={Plus}
-              disabled={!branchId}
-              onPress={() => setEditing('new')}
-            />
+            {canEdit ? (
+              <Button
+                label={t('enquiries.add')}
+                icon={Plus}
+                disabled={!branchId}
+                onPress={() => setEditing('new')}
+              />
+            ) : null}
           </View>
         ) : null}
-        {isSuperAdmin && !branchId ? (
+        {!canEdit ? <Text tone="secondary">{t('enquiries.viewOnly')}</Text> : null}
+        {canEdit && isSuperAdmin && !branchId ? (
           <Text tone="secondary">{t('enquiries.pickBranchToAdd')}</Text>
         ) : null}
         <StatRow stats={stats} wide={wide} />
@@ -245,7 +249,7 @@ export function EnquiriesScreen() {
           )}
         </QueryView>
       </ScrollView>
-      {wide || !branchId ? null : (
+      {wide || !branchId || !canEdit ? null : (
         <Fab label={t('enquiries.add')} onPress={() => setEditing('new')} />
       )}
     </View>

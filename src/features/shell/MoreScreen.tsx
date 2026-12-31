@@ -37,11 +37,11 @@ export function MoreScreen() {
   const keep = useNavKeep(centreRole === 'platform' ? null : centreRole);
   const photo = useMyDetails(state.status === 'signedIn').data?.avatarFileId ?? null;
   if (state.status !== 'signedIn') return null;
-  const { role, permissions, fullName } = state.user.profile;
+  const { role, levels, fullName } = state.user.profile;
   if (role === 'platform') return null;
   return (
     <ScrollView contentContainerClassName="w-full max-w-content self-center gap-3 px-4 pb-7 pt-2">
-      <OverflowTiles items={overflowItems(role, navItemsFor(role, permissions, keep))} />
+      <OverflowTiles items={overflowItems(role, navItemsFor(role, levels, keep))} />
       <Card padded={false}>
         <ListItem
           title={t('profile.title')}
@@ -72,10 +72,10 @@ export function MeScreen() {
   const selfAbsence = useFeature('selfAbsence');
   const phone = useBreakpoint() === 'phone';
   if (state.status !== 'signedIn') return null;
-  const { role, permissions } = state.user.profile;
+  const { role, levels } = state.user.profile;
   if (role === 'platform') return null;
   // Students reach Updates from their own card below, not the overflow list.
-  const items: NavItem[] = overflowItems(role, navItemsFor(role, permissions)).filter(
+  const items: NavItem[] = overflowItems(role, navItemsFor(role, levels)).filter(
     (entry) => !(role === 'student' && entry.label === 'updates'),
   );
   return (

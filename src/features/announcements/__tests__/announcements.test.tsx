@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import type { ReactElement } from 'react';
 
 import { ToastProvider } from '@/components/ui';
+import { fullLevels, noLevels } from '@/lib/staffLevels';
 import type { Announcement } from '@/services/announcementsApi';
 
 import {
@@ -16,7 +17,12 @@ const mockCount = jest.fn().mockResolvedValue(42);
 const mockSave = jest.fn().mockResolvedValue('n1');
 const mockDecide = jest.fn().mockResolvedValue(undefined);
 const mockParams: { tab?: string } = {};
-const mockProfile = { id: 'u1', role: 'admin', permissions: ['announcements'] };
+const mockProfile = {
+  id: 'u1',
+  role: 'admin',
+  permissions: ['announcements'],
+  levels: fullLevels(),
+};
 
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), back: jest.fn(), replace: jest.fn(), canGoBack: () => true },
@@ -99,11 +105,16 @@ const post = (over: Partial<Announcement> = {}): Announcement => ({
 beforeEach(() => {
   jest.clearAllMocks();
   delete mockParams.tab;
-  Object.assign(mockProfile, { id: 'u1', role: 'admin', permissions: ['announcements'] });
+  Object.assign(mockProfile, {
+    id: 'u1',
+    role: 'admin',
+    permissions: ['announcements'],
+    levels: fullLevels(),
+  });
 });
 
 test('students see published posts without the audience line', async () => {
-  Object.assign(mockProfile, { id: 's1', role: 'student', permissions: [] });
+  Object.assign(mockProfile, { id: 's1', role: 'student', permissions: [], levels: noLevels() });
   mockList.mockResolvedValue([post()]);
   await wrap(<StudentAnnouncementsScreen />);
   expect(await screen.findByText('Diwali holidays')).toBeTruthy();
@@ -180,7 +191,7 @@ test('an Admin sends a post to the whole branch now', async () => {
 });
 
 test('a teacher with one batch sends a post for approval', async () => {
-  Object.assign(mockProfile, { id: 't1', role: 'teacher', permissions: [] });
+  Object.assign(mockProfile, { id: 't1', role: 'teacher', permissions: [], levels: noLevels() });
   mockList.mockResolvedValue([
     post({
       id: 'p3',

@@ -3,21 +3,22 @@
 // a limit reached, and the paused account.
 import { router } from 'expo-router';
 import { Check, CircleAlert, Lock, Pause, Users } from 'lucide-react-native';
+import type { TFunction } from 'i18next';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
-import { Button, Icon, Text } from '@/components/ui';
+import { Button, Icon, Skeleton, Text } from '@/components/ui';
 import { useSession } from '@/features/auth/SessionProvider';
-import { getClientConfig } from '@/lib/clientConfig';
+import { openContactPage } from '@/features/site/openContact';
 import { cn } from '@/lib/cn';
 import { useBreakpoint } from '@/lib/useBreakpoint';
-import type { PlanFeature } from '@/services/billingApi';
+import type { CentreStateInfo, PlanFeature } from '@/services/billingApi';
 
 import { daysUntil, formatMomentDate, IconTile, Tile } from './parts';
 import { useCentreState, useMyPlan, usePlanFeature } from './queries';
 
-const talkToUs = () => void Linking.openURL(`https://${getClientConfig().appDomain}`);
+const talkToUs = openContactPage;
 
 function useIsCentreHead(): boolean {
   const { state } = useSession();
@@ -223,6 +224,44 @@ export function LimitReached({
   );
 }
 
+/**
+ * Why a centre is paused, in words, with its real dates. A reason or date the
+ * paused page could not read is left out rather than shown blank, and only a
+ * known reason the head can fix themselves offers the plan picker.
+ */
+export function pausedMessage(
+  info: CentreStateInfo | null | undefined,
+  t: TFunction,
+): { body: string; canPickPlan: boolean } {
+  const day = (value: string | null | undefined) => (value ? formatMomentDate(value) : null);
+  const reason = (() => {
+    switch (info?.paused_reason) {
+      case 'trial_ended': {
+        const date = day(info.trial_ends_at);
+        return date
+          ? t('billing.states.pausedTrial', { date })
+          : t('billing.states.pausedTrialNoDate');
+      }
+      case 'cancelled': {
+        const date = day(info.cancel_at);
+        return date
+          ? t('billing.states.pausedCancelled', { date })
+          : t('billing.states.pausedCancelledNoDate');
+      }
+      case 'unpaid':
+        return t('billing.states.pausedUnpaid');
+      case 'platform':
+        return t('billing.states.pausedPlatform');
+      default:
+        return null;
+    }
+  })();
+  const until = day(info?.data_kept_until);
+  const safe = until ? t('billing.states.dataSafeUntil', { until }) : null;
+  const body = [reason ?? t('billing.states.pausedUnknown'), safe].filter(Boolean).join(' ');
+  return { body, canPickPlan: reason !== null && info?.paused_reason !== 'platform' };
+}
+
 /** The paused gate: the Centre head can pick a plan; everyone else waits. */
 export function PausedScreen() {
   const { t } = useTranslation();
@@ -230,21 +269,7 @@ export function PausedScreen() {
   const { signOut } = useSession();
   const centre = useCentreState();
   const info = centre.data;
-  const until = info?.data_kept_until ? formatMomentDate(info.data_kept_until) : '';
-  const since = info?.paused_reason === 'cancelled' ? info.cancel_at : info?.trial_ends_at;
-  const date = since ? formatMomentDate(since) : '';
-  const body = (() => {
-    switch (info?.paused_reason) {
-      case 'cancelled':
-        return t('billing.states.pausedCancelled', { date, until });
-      case 'unpaid':
-        return t('billing.states.pausedUnpaid', { until });
-      case 'platform':
-        return t('billing.states.pausedPlatform', { until });
-      default:
-        return t('billing.states.pausedTrial', { date, until });
-    }
-  })();
+  const { body, canPickPlan } = pausedMessage(info, t);
   return (
     <ScrollView contentContainerClassName="w-full max-w-notice flex-grow items-center justify-center gap-3.5 self-center p-6">
       <IconTile icon={Pause} size={72} />
@@ -253,27 +278,38 @@ export function PausedScreen() {
           <Text accessibilityRole="header" className="text-center font-bold text-display">
             {t('billing.states.pausedTitle')}
           </Text>
-          <Text tone="muted" className="text-center">
-            {body}
-          </Text>
-          {info?.paused_reason !== 'platform' ? (
-            <Button
-              label={t('billing.states.pickAndContinue')}
-              fullWidth
-              onPress={() => router.push('/paused/plans')}
-            />
-          ) : null}
-          <Button
-            label={t('billing.states.talkToUs')}
-            variant="outline"
-            fullWidth
-            onPress={talkToUs}
-          />
+          {centre.isPending ? (
+            <View className="w-full gap-2">
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-2/3 self-center" />
+            </View>
+          ) : (
+            <>
+              <Text tone="muted" className="text-center">
+                {body}
+              </Text>
+              {canPickPlan ? (
+                <Button
+                  label={t('billing.states.pickAndContinue')}
+                  fullWidth
+                  onPress={() => router.push('/paused/plans')}
+                />
+              ) : null}
+              <Button
+                label={t('billing.states.talkToUs')}
+                variant={canPickPlan ? 'outline' : 'primary'}
+                fullWidth
+                onPress={talkToUs}
+              />
+            </>
+          )}
         </>
       ) : (
         <>
           <Text accessibilityRole="header" className="text-center font-bold text-display">
-            {t('billing.states.unavailableTitle', { name: info?.name ?? '' })}
+            {info?.name
+              ? t('billing.states.unavailableTitle', { name: info.name })
+              : t('billing.states.unavailableTitleNoName')}
           </Text>
           <Text tone="muted" className="text-center">
             {t('billing.states.unavailableBody')}

@@ -14,6 +14,8 @@ import { FileViewer } from '../FileViewer';
 jest.mock('@/services/fileService', () => ({ uploadFile: jest.fn(), getFileLink: jest.fn() }));
 jest.mock('@/services/filePicker', () => ({ pickFile: jest.fn() }));
 jest.mock('@/services/openFile', () => ({ openFile: jest.fn() }));
+let mockOnline = false;
+jest.mock('@/services/fileTransfer', () => ({ browserOnline: () => mockOnline }));
 
 const pick = pickFile as jest.Mock;
 const upload = uploadFile as jest.Mock;
@@ -32,7 +34,10 @@ function wrap(ui: ReactElement) {
   return render(<QueryClientProvider client={client}>{ui}</QueryClientProvider>);
 }
 
-beforeEach(() => jest.clearAllMocks());
+beforeEach(() => {
+  jest.clearAllMocks();
+  mockOnline = false;
+});
 
 describe('FileUploader', () => {
   it('uploads the picked file with progress, then hands over the id', async () => {
@@ -98,6 +103,22 @@ describe('FileUploader', () => {
     expect(await screen.findByText(/The file couldn't be saved/)).toBeTruthy();
     expect(screen.queryByText(/You don't have access/)).toBeNull();
     expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy();
+  });
+
+  it('gives the storage message, not "no internet", when a web upload fails while online', async () => {
+    mockOnline = true;
+    pick.mockResolvedValue(logo);
+    upload.mockRejectedValueOnce(new AppError('network'));
+    await wrap(
+      <FileUploader
+        target={{ area: 'logo', branchId: BRANCH }}
+        label="Upload logo"
+        onUploaded={jest.fn()}
+      />,
+    );
+    fireEvent.press(screen.getByRole('button', { name: 'Upload logo' }));
+    expect(await screen.findByText(/The file couldn't be saved/)).toBeTruthy();
+    expect(screen.queryByText(/No internet connection/)).toBeNull();
   });
 
   it('explains a file that is not allowed, without a retry', async () => {

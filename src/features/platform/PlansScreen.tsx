@@ -68,15 +68,40 @@ export function wholeOrNull(text: string): number | null | undefined {
   return /^\d+$/.test(value) ? Number(value) : undefined;
 }
 
+type NumberKey = 'monthly' | 'yearly' | 'students' | 'branches' | 'staff' | 'storage';
+const NUMBER_KEYS: readonly NumberKey[] = [
+  'monthly',
+  'yearly',
+  'students',
+  'branches',
+  'staff',
+  'storage',
+];
+
+/**
+ * The largest value each field takes. Prices are saved as paise in a
+ * 32-bit integer (up to ₹2,14,74,836), so ₹2 crore is the cap; limits stop
+ * at 1 crore.
+ */
+export const NUMBER_MAX: Record<NumberKey, number> = {
+  monthly: 2_00_00_000,
+  yearly: 2_00_00_000,
+  students: 1_00_00_000,
+  branches: 1_00_00_000,
+  staff: 1_00_00_000,
+  storage: 1_00_00_000,
+};
+
+/** What is wrong with a number field, if anything. */
+export function numberProblem(key: NumberKey, text: string): 'invalid' | 'tooLarge' | null {
+  const value = wholeOrNull(text);
+  if (value === undefined) return 'invalid';
+  return value !== null && value > NUMBER_MAX[key] ? 'tooLarge' : null;
+}
+
 export function inputOf(code: string | null, draft: Draft): PlanInput | null {
-  const numbers = [
-    draft.monthly,
-    draft.yearly,
-    draft.students,
-    draft.branches,
-    draft.staff,
-    draft.storage,
-  ].map(wholeOrNull);
+  if (NUMBER_KEYS.some((key) => numberProblem(key, draft[key]) !== null)) return null;
+  const numbers = NUMBER_KEYS.map((key) => wholeOrNull(draft[key]));
   if (numbers.some((n) => n === undefined) || !cleanText(draft.name)) return null;
   const [monthly, yearly, students, branches, staff, storage] = numbers as (number | null)[];
   return {
@@ -207,8 +232,14 @@ function PlanEditor({
     <K extends keyof Draft>(key: K) =>
     (value: Draft[K]) =>
       setDraft((d) => ({ ...d, [key]: value }));
-  const numberError = (text: string) =>
-    wholeOrNull(text) === undefined ? t('platform.plans.invalidNumber') : undefined;
+  const numberError = (key: NumberKey) => {
+    const problem = numberProblem(key, draft[key]);
+    if (problem === 'invalid') return t('platform.plans.invalidNumber');
+    if (problem === 'tooLarge') {
+      return t('platform.plans.tooLarge', { max: NUMBER_MAX[key].toLocaleString('en-IN') });
+    }
+    return undefined;
+  };
   const flip = (feature: PlanFeature) =>
     setDraft((d) => ({
       ...d,
@@ -226,11 +257,7 @@ function PlanEditor({
     });
   const inUse = (plan?.centres ?? 0) > 0;
 
-  const field = (
-    key: 'monthly' | 'yearly' | 'students' | 'branches' | 'staff' | 'storage',
-    label: string,
-    hint?: string,
-  ) => (
+  const field = (key: NumberKey, label: string, hint?: string) => (
     <View className="min-w-36 flex-1">
       <TextField
         label={label}
@@ -241,7 +268,7 @@ function PlanEditor({
           key === 'monthly' || key === 'yearly' ? t('platform.plans.pricePlaceholder') : undefined
         }
         hint={hint}
-        error={numberError(draft[key])}
+        error={numberError(key)}
         editable={owner}
       />
     </View>

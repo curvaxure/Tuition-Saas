@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { useMutation } from '@/lib/useMutation';
-import { useSession } from '@/features/auth/SessionProvider';
+import { useStaffRights } from '@/features/auth/useStaffRights';
 import * as api from '@/services/rolloverApi';
 
 export const promotionKeys = {
@@ -12,12 +12,9 @@ export const promotionKeys = {
     [...promotionKeys.all, 'candidates', batchId, toYearId] as const,
 };
 
-/** Academics switch, or SuperAdmin. */
+/** Branch setup at Edit (M5 levels), or the Centre head. */
 export function useCanPromote(): boolean {
-  const { state } = useSession();
-  if (state.status !== 'signedIn') return false;
-  const { role, permissions } = state.user.profile;
-  return role === 'super_admin' || (role === 'admin' && permissions.includes('academics'));
+  return useStaffRights('setup').edit;
 }
 
 export function usePromotionBatches(branchId: string | null, yearId: string | undefined) {

@@ -151,7 +151,10 @@ function InviteForm() {
   const invite = usePlatformMutation(() =>
     api.addStaff({ email: email.trim().toLowerCase(), full_name: cleanText(name), role }),
   );
-  const error = useSaveError(invite.error);
+  // An address the mail service refuses is shown on the email field.
+  const refused = invite.error ? toAppError(invite.error).code === 'email_undeliverable' : false;
+  const saveError = useSaveError(invite.error);
+  const error = refused ? null : saveError;
   const ok = cleanText(name).length > 0 && EMAIL.test(email.trim());
   return (
     <Tile gap={3.5}>
@@ -167,11 +170,20 @@ function InviteForm() {
       <TextField
         label={t('platform.team.email')}
         value={email}
-        onChangeText={setEmail}
+        onChangeText={(value) => {
+          setEmail(value);
+          if (refused) invite.reset();
+        }}
         keyboardType="email-address"
         autoCapitalize="none"
         autoCorrect={false}
-        error={tried && !EMAIL.test(email.trim()) ? t('platform.team.emailInvalid') : undefined}
+        error={
+          tried && !EMAIL.test(email.trim())
+            ? t('platform.team.emailInvalid')
+            : refused
+              ? (saveError ?? undefined)
+              : undefined
+        }
       />
       <Select
         variant="field"

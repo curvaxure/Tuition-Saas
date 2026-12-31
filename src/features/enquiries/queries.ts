@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { useMutation } from '@/lib/useMutation';
 import { useSession } from '@/features/auth/SessionProvider';
+import { useStaffRights } from '@/features/auth/useStaffRights';
 import { useFeature } from '@/lib/useFeature';
 import * as api from '@/services/enquiriesApi';
 
@@ -19,6 +20,17 @@ export function useCanHandleEnquiries(): boolean {
   if (!on || state.status !== 'signedIn') return false;
   const { role, permissions } = state.user.profile;
   return role === 'super_admin' || (role === 'admin' && permissions.includes('enquiries'));
+}
+
+/**
+ * Enquiries level with the client's enquiries feature on (M5 levels): View
+ * reads the list and details, Edit adds and changes them. The database
+ * applies the same rule (enquiries:view for reads).
+ */
+export function useEnquiryRights(): { view: boolean; edit: boolean } {
+  const on = useFeature('enquiries');
+  const rights = useStaffRights('enquiries');
+  return { view: on && rights.view, edit: on && rights.edit };
 }
 
 export function useEnquiries(branchId: string | null, enabled = true) {

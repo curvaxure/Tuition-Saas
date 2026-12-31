@@ -344,7 +344,9 @@ export function TeacherTodayScreen() {
         <>
           <Eyebrow title={t('today.toMark')} />
           <Text variant="small" tone="muted" className="mx-0.5">
-            {t('today.toMarkHint')}
+            {window.hours !== null
+              ? t('today.toMarkHint', { count: window.hours })
+              : t('today.toMarkHintAnyTime')}
           </Text>
           {toMark.map((row) => (
             <LectureRowCard key={row.lectureId} row={row} now={now} showDay />
