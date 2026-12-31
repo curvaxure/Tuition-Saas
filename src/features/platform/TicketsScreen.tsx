@@ -1,6 +1,7 @@
 // Support tickets (canvas board W-P-Tickets): the list on the left, the
 // picked ticket on the right with status chips, the thread, a reply or a
 // private note.
+import type { TFunction } from 'i18next';
 import { router } from 'expo-router';
 import { KeyRound } from 'lucide-react-native';
 import { useState } from 'react';
@@ -25,6 +26,14 @@ const STATUS_TONE = { open: 'info', waiting: 'warning', solved: 'success' } as c
 function timeText(value: string): string {
   const d = new Date(value);
   return `${formatMomentDate(value)}, ${d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}`;
+}
+
+const AUTHOR_ROLES = ['super_admin', 'admin', 'teacher', 'student', 'parent'] as const;
+
+/** A centre author's role in words ("Centre head"), never the database code. */
+export function authorRole(role: string | null, t: TFunction): string | null {
+  const known = AUTHOR_ROLES.find((value) => value === role);
+  return known ? t(`platform.tickets.authorRoles.${known}`) : null;
 }
 
 export function TicketsScreen() {
@@ -204,7 +213,9 @@ function TicketThread({ ticket }: { ticket: Ticket }) {
             <Text variant="caption" tone="muted">
               {`${
                 message.from_centre
-                  ? [message.author_name, message.author_role].filter(Boolean).join(', ')
+                  ? [message.author_name, authorRole(message.author_role, t)]
+                      .filter(Boolean)
+                      .join(', ')
                   : message.is_private
                     ? `${t('platform.tickets.privateNote')} · ${t('platform.tickets.fromTeam', { name: message.author_name })}`
                     : t('platform.tickets.fromTeam', { name: message.author_name })

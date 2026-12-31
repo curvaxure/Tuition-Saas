@@ -11,6 +11,7 @@ import { activityText, InstituteScreen } from '../InstituteScreen';
 import { inputOf, numberProblem, PlansScreen, wholeOrNull, draftOf } from '../PlansScreen';
 import { SupportScreen } from '../SupportScreen';
 import { TeamScreen } from '../TeamScreen';
+import { authorRole } from '../TicketsScreen';
 
 let mockRole = 'owner';
 const mockScheduleDelete = jest.fn().mockResolvedValue('2027-01-23T00:00:00Z');
@@ -179,6 +180,12 @@ describe('console helpers', () => {
     expect(couponInput(null, { ...base, code: 'x' })).toBe('code');
     expect(couponInput(null, { ...base, value: '120' })).toBe('value');
     expect(couponInput(null, { ...base, kind: 'free_months', value: '30' })).toBe('value');
+  });
+
+  it('names the role of a ticket author in words, not the database code', () => {
+    expect(authorRole('super_admin', t)).toContain('platform.tickets.authorRoles.super_admin');
+    expect(authorRole('owner', t)).toBeNull();
+    expect(authorRole(null, t)).toBeNull();
   });
 
   it('words discounts, money and activity', () => {

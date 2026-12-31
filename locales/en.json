@@ -5042,6 +5042,13 @@
       "status": "Status",
       "you": "You",
       "fromTeam": "{{name}} from your team",
+      "authorRoles": {
+        "super_admin": "Centre head",
+        "admin": "Office staff",
+        "teacher": "Teacher",
+        "student": "Student",
+        "parent": "Parent"
+      },
       "privateNote": "Private note",
       "reply": "Reply",
       "replyPlaceholder": "Write a reply. The institute gets it by email and in the app.",
