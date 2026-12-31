@@ -12,6 +12,7 @@
 --    which sees every centre, so it failed once a second centre existed.
 --    It now reads the receipt's centre. set_org_logo() and feature_on()
 --    name the caller's centre too instead of leaning on RLS.
+-- 3. R2SEC-2: restore_item('note') brings the note's file back as well.
 
 -- 1 -------------------------------------------------------------------
 drop policy if exists exam_marks_select on public.exam_marks;
@@ -117,6 +118,57 @@ as $$
     select (s.value ->> p_name)::boolean from public.app_settings s
     where s.key = 'features' and s.centre_id = public.my_centre()
   ), false);
+$$;
+
+-- 3 -------------------------------------------------------------------
+-- Objects of deleted content queued for purge-files (section 7). A file
+-- listed here is gone, or about to go, from R2 and is never restored.
+create table internal.content_file_purges (
+  file_id uuid primary key references public.files (id) on delete cascade,
+  queued_at timestamptz not null default now()
+);
+revoke all on table internal.content_file_purges from public, anon, authenticated;
+grant select on table internal.content_file_purges to app_definer;
+
+create or replace function public.restore_item(p_kind text, p_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_branch uuid;
+  v_file uuid;
+begin
+  if p_kind = 'enquiry' then
+    select e.branch_id into v_branch from public.enquiries e
+    where e.id = p_id and e.deleted_at > now() - interval '30 days';
+    if v_branch is null then
+      raise exception 'Not allowed' using errcode = 'insufficient_privilege';
+    end if;
+    if not (public.feature_on('enquiries') and public.can_act('enquiries', v_branch)) then
+      raise exception 'Not allowed' using errcode = 'insufficient_privilege';
+    end if;
+    update public.enquiries set deleted_at = null where id = p_id;
+  elsif p_kind = 'note' then
+    select n.branch_id, n.file_id into v_branch, v_file from public.notes n
+    where n.id = p_id and n.deleted_at > now() - interval '30 days';
+    if v_branch is null then
+      raise exception 'Not allowed' using errcode = 'insufficient_privilege';
+    end if;
+    if not public.can_act('content', v_branch) then
+      raise exception 'Not allowed' using errcode = 'insufficient_privilege';
+    end if;
+    update public.notes set deleted_at = null where id = p_id;
+    -- delete_content() deleted the note's file with it; bring it back
+    -- unless its object was already queued for purging.
+    update public.files f set deleted_at = null
+    where f.id = v_file and f.deleted_at is not null
+      and not exists (select 1 from internal.content_file_purges q where q.file_id = f.id);
+  else
+    raise exception 'Unknown kind' using errcode = 'invalid_parameter_value';
+  end if;
+end;
 $$;
 
 select public.adopt_definer_functions();
