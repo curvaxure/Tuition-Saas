@@ -8,7 +8,7 @@ import { View } from 'react-native';
 import { FormDateField, FormTextField, useSaveError } from '@/components/formFields';
 import { Button, Card, StatusLabel, Text, useToast } from '@/components/ui';
 import { moveSchema, type MoveForm, type MoveValues } from '@/features/timetable/schema';
-import { formatMoment, istClock, istDate, istInstant, todayIst } from '@/lib/dates';
+import { formatIstSlot, istClock, istDate, istInstant, todayIst } from '@/lib/dates';
 import type { Lecture } from '@/services/timetableApi';
 
 import { useLectureRequests, useRequestLectureChange, useWithdrawLectureChange } from './queries';
@@ -41,7 +41,7 @@ export function LectureRequestCard({ lecture }: { lecture: Lecture }) {
         <Text variant="small" tone="secondary">
           {open.kind === 'cancel'
             ? t('policies.requests.askCancel')
-            : `${t('policies.requests.askMove')}: ${formatMoment(open.newStartsAt ?? '')}`}
+            : `${t('policies.requests.askMove')}: ${open.newStartsAt ? formatIstSlot(open.newStartsAt, open.newEndsAt) : ''}`}
         </Text>
         <Text variant="small">{t('policies.requests.reason', { reason: open.reason })}</Text>
         {withdrawError ? (
