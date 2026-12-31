@@ -312,7 +312,7 @@ from the enrolment), `app_settings` (one database per client).
 - **Cloudflare R2**: all files (notes, images, submissions, receipt and
   report card PDFs, branch logos). Postgres stores only the object key,
   size, mime type and owner. Bucket is private; access only through
-  short-lived signed URLs (about 10 minutes) issued by an Edge Function
+  short-lived signed URLs (uploads 10 minutes, views 2 minutes) issued by an Edge Function
   after the same permission check RLS would apply. Key layout:
   `{branch_id}/{year_id}/{area}/{uuid}.{ext}`; files not tied to a year
   (logos) `{branch_id}/{area}/{uuid}.{ext}`. The extension comes from

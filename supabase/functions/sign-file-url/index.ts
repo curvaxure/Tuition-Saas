@@ -7,7 +7,9 @@
 //            the service role marks the row ready. A bad object is deleted
 //            with its row.
 //   view:    the caller must be able to read the row (files_select); the
-//            answer is a GET link, as a download when asked.
+//            answer is a 2-minute GET link, as a download when asked
+//            (short, because a link cannot be revoked once a file is
+//            deleted).
 import { clientsFor } from '../_shared/clients.ts';
 import {
   attachmentHeader,
@@ -16,6 +18,7 @@ import {
   SNIFF_BYTES,
   startsLike,
   uploadMatches,
+  VIEW_LINK_SECONDS,
 } from '../_shared/files.ts';
 import { FunctionError, fromDbError, handle, json, readJson } from '../_shared/http.ts';
 import { bucketFromEnv, storageFailed } from '../_shared/r2.ts';
@@ -122,7 +125,7 @@ Deno.serve(
     }
 
     if (file.status !== 'ready') throw new FunctionError('not_found');
-    const url = await bucket.sign('GET', file.object_key, LINK_SECONDS, {
+    const url = await bucket.sign('GET', file.object_key, VIEW_LINK_SECONDS, {
       query: input.download
         ? { 'response-content-disposition': attachmentHeader(file.original_name) }
         : undefined,
@@ -132,7 +135,7 @@ Deno.serve(
       mime_type: file.mime_type,
       name: file.original_name,
       size: file.size_bytes,
-      expires_in: LINK_SECONDS,
+      expires_in: VIEW_LINK_SECONDS,
     });
   }),
 );
