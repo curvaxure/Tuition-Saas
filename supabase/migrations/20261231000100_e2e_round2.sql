@@ -30,9 +30,8 @@
 --    R2 object goes too. View links are also shorter now (sign-file-url).
 
 -- 1 -------------------------------------------------------------------
-drop policy if exists exam_marks_select on public.exam_marks;
-create policy exam_marks_select on public.exam_marks
-  for select to authenticated
+alter policy exam_marks_select on public.exam_marks
+  to authenticated
   using (
     exists (select 1 from public.exam_subjects s
             where s.id = exam_marks.exam_subject_id and public.can_see_exam(s.exam_id))
@@ -208,9 +207,8 @@ $$;
 -- 5 -------------------------------------------------------------------
 -- my_branches() already lists every branch of the head's centre; this
 -- clause also covers the row a head's insert returns.
-drop policy if exists branches_select on public.branches;
-create policy branches_select on public.branches
-  for select to authenticated
+alter policy branches_select on public.branches
+  to authenticated
   using (
     id = any (public.my_branches())
     or (public.my_role() = 'super_admin' and centre_id = public.my_centre())
