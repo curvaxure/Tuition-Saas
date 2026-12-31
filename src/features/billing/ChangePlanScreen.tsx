@@ -66,9 +66,7 @@ export function ChangePlanScreen({ base = '/staff/billing' }: { base?: string })
 
   const { usage } = billing.data;
   const savePct =
-    billing.data.yearly_saving_pct === null
-      ? t('billing.savePctUnknown')
-      : String(billing.data.yearly_saving_pct);
+    billing.data.yearly_saving_pct === null ? null : String(billing.data.yearly_saving_pct);
   const back = () => (router.canGoBack() ? router.back() : router.replace(base as never));
   const phone = breakpoint === 'phone';
   const desktop = breakpoint === 'desktop';

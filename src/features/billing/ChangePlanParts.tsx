@@ -19,12 +19,19 @@ export function PeriodSwitch({
 }: {
   value: Cycle;
   onChange: (value: Cycle) => void;
-  savePct: string;
+  /** Null when the plans have no yearly saving to name. */
+  savePct: string | null;
 }) {
   const { t } = useTranslation();
   const options: { value: Cycle; label: string }[] = [
     { value: 'monthly', label: t('billing.plans.monthly') },
-    { value: 'yearly', label: t('billing.plans.yearly', { pct: savePct }) },
+    {
+      value: 'yearly',
+      label:
+        savePct === null
+          ? t('billing.plans.yearlyPlain')
+          : t('billing.plans.yearly', { pct: savePct }),
+    },
   ];
   return (
     <View
