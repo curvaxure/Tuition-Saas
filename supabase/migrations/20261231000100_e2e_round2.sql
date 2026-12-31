@@ -13,6 +13,8 @@
 --    It now reads the receipt's centre. set_org_logo() and feature_on()
 --    name the caller's centre too instead of leaning on RLS.
 -- 3. R2SEC-2: restore_item('note') brings the note's file back as well.
+-- 4. R2SEC-4: can_act() was true for a Centre head on any branch id; it
+--    now checks that the branch belongs to the caller's centre.
 
 -- 1 -------------------------------------------------------------------
 drop policy if exists exam_marks_select on public.exam_marks;
@@ -169,6 +171,25 @@ begin
     raise exception 'Unknown kind' using errcode = 'invalid_parameter_value';
   end if;
 end;
+$$;
+
+-- 4 -------------------------------------------------------------------
+create or replace function public.can_act(permission text, branch uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce((
+  select case public.my_role()
+    when 'super_admin' then exists (
+      select 1 from public.branches b
+      where b.id = can_act.branch and b.centre_id = public.my_centre())
+    when 'admin' then branch = any (public.my_branches()) and public.has_perm(can_act.permission)
+    else false
+  end
+  ), false);
 $$;
 
 select public.adopt_definer_functions();

@@ -6,7 +6,7 @@
 -- queued for purge.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(20);
+select plan(24);
 
 -- fixtures (same block in every test file)
 insert into auth.users (id, aud, role, email) values
@@ -229,6 +229,15 @@ select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-0000000
 set local role authenticated;
 select is((select count(*)::int from public.files where id = '4f000000-0000-4000-8000-000000000001'), 1, 'the student can open the file again');
 reset role;
+
+-- 4. R2SEC-4: can_act stays inside the Centre head's centre
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+set local role authenticated;
+select ok(public.can_act('reports', '20000000-0000-4000-8000-00000000000a'), 'a Centre head acts on their own branch');
+select ok(not public.can_act('reports', '2c000000-0000-4000-8000-00000000000c'), 'not on another centre''s branch');
+select ok(not public.can_act('reports', '2c000000-0000-4000-8000-0000000000ff'), 'nor on a branch that does not exist');
+select throws_ok($$ select public.check_report_access('2c000000-0000-4000-8000-00000000000c', false) $$, '42501', null,
+  'so a report for another centre''s branch is refused');
 
 select * from finish();
 rollback;
