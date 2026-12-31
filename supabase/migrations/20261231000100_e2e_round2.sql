@@ -7,6 +7,11 @@
 --    students; a parent now reads only their own children's marks (as
 --    student_exam_results already did), and the staff-only reads
 --    (exam_marks_sheet, exam_detail, exam_list counts) leave parents out.
+-- 2. R2SEC-5: receipt_for_pdf() read "the" org_branding row, one per
+--    centre since tenancy; record-payment calls it with the service role,
+--    which sees every centre, so it failed once a second centre existed.
+--    It now reads the receipt's centre. set_org_logo() and feature_on()
+--    name the caller's centre too instead of leaning on RLS.
 
 -- 1 -------------------------------------------------------------------
 drop policy if exists exam_marks_select on public.exam_marks;
@@ -81,6 +86,37 @@ begin
       p_year, (select y.id from public.academic_years y where y.is_current))
   order by e.starts_on desc, b.name;
 end;
+$$;
+
+-- 2 -------------------------------------------------------------------
+select internal.patch_function(
+  'public.receipt_for_pdf(uuid)'::regprocedure,
+  $o$(select o.logo_file_id from public.org_branding o where o.id))$o$,
+  $n$(select o.logo_file_id from public.org_branding o where o.centre_id = r.centre_id))$n$);
+
+select internal.patch_function(
+  'public.set_org_logo(uuid)'::regprocedure,
+  $o$select o.logo_file_id into old_file from public.org_branding o where o.id;$o$,
+  $n$select o.logo_file_id into old_file from public.org_branding o
+  where o.centre_id = public.my_centre();$n$);
+select internal.patch_function(
+  'public.set_org_logo(uuid)'::regprocedure,
+  $o$update public.org_branding set logo_file_id = p_file where id;$o$,
+  $n$update public.org_branding set logo_file_id = p_file where centre_id = public.my_centre();$n$);
+
+-- Feature switches of the caller's centre (false with no centre, as for
+-- the service role, instead of failing on more than one row).
+create or replace function public.feature_on(p_name text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce((
+    select (s.value ->> p_name)::boolean from public.app_settings s
+    where s.key = 'features' and s.centre_id = public.my_centre()
+  ), false);
 $$;
 
 select public.adopt_definer_functions();

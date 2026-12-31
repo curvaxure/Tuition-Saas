@@ -6,7 +6,7 @@
 -- queued for purge.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(9);
+select plan(14);
 
 -- fixtures (same block in every test file)
 insert into auth.users (id, aud, role, email) values
@@ -199,6 +199,20 @@ set local role authenticated;
 select is((select count(*)::int from public.exam_marks_sheet('49000000-0000-4000-8000-0000000000f1')), 2, 'the office still reads the whole sheet');
 select is((select count(*)::int from public.exam_marks), 2, 'and every mark row of the branch');
 reset role;
+
+-- 2. R2SEC-5: the receipt PDF data with two centres' branding, as the backend
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000002","role":"authenticated"}', true);
+set local role authenticated;
+select lives_ok($$ select public.record_payment(public.create_fee_plan('10000000-0000-4000-8000-000000000005'), 100000, 'cash') $$,
+  'the office records a payment with a receipt');
+reset role;
+select set_config('request.jwt.claims', '', true);
+select cmp_ok((select count(*)::int from public.org_branding), '>=', 2, 'two centres have branding rows');
+select lives_ok($$ select public.receipt_for_pdf((select id from public.receipts where student_id = '10000000-0000-4000-8000-000000000005')) $$,
+  'receipt_for_pdf works for the backend with several centres');
+select is(public.receipt_for_pdf((select id from public.receipts where student_id = '10000000-0000-4000-8000-000000000005')) ->> 'student_name',
+  'Test Student', 'and reads the receipt');
+select is(public.feature_on('quizzes'), false, 'feature_on answers (false) for the backend instead of failing');
 
 select * from finish();
 rollback;
