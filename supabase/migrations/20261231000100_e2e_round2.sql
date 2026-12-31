@@ -25,6 +25,9 @@
 --    paused gate now allows my_centre_state for everyone, and the billing
 --    reads the paused, plans and return screens need for the Centre head
 --    of a paused (not closed) centre.
+-- 7. R2L-4: files of content deleted more than the restore window ago
+--    (notes and class notes, 30 days) are queued for purge-files, so the
+--    R2 object goes too. View links are also shorter now (sign-file-url).
 
 -- 1 -------------------------------------------------------------------
 drop policy if exists exam_marks_select on public.exam_marks;
@@ -262,5 +265,61 @@ $$;
 
 revoke execute on function public.check_request() from public;
 grant execute on function public.check_request() to anon, authenticated, service_role;
+
+-- 7 -------------------------------------------------------------------
+-- Daily: the files of notes and class notes deleted more than the restore
+-- window (30 days, plus a day) ago go to internal.purge_files, and
+-- purge-files deletes the objects from R2. The rows stay (the content
+-- rows point at them) but are never served again. Backend only.
+create or replace function public.queue_deleted_content_files()
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  n integer;
+begin
+  if not public.is_backend() then
+    raise exception 'Not allowed' using errcode = '42501';
+  end if;
+  with due as (
+    select f.id, f.object_key, f.centre_id
+    from public.files f
+    where f.deleted_at is not null
+      and f.deleted_at <= now() - interval '31 days'
+      and not exists (select 1 from internal.content_file_purges q where q.file_id = f.id)
+      and (exists (select 1 from public.notes x
+                   where x.file_id = f.id and x.deleted_at is not null)
+           or exists (select 1 from public.class_notes x
+                      where x.file_id = f.id and x.deleted_at is not null))
+  ),
+  queued as (
+    insert into internal.purge_files (object_key, centre_id)
+    select d.object_key, d.centre_id from due d
+    on conflict (object_key) do nothing
+  )
+  insert into internal.content_file_purges (file_id)
+  select d.id from due d;
+  get diagnostics n = row_count;
+  if n > 0 then
+    perform public.kick_purge_files();
+  end if;
+  return n;
+end;
+$$;
+revoke execute on function public.queue_deleted_content_files() from public, anon, authenticated;
+
+insert into internal.cross_centre_functions (fn, reason) values
+  ('public.queue_deleted_content_files()',
+   'daily job: queues the R2 objects of every centre''s long-deleted notes for purge-files')
+on conflict (fn) do update set reason = excluded.reason;
+
+do $$
+begin
+  perform cron.schedule('queue-deleted-files', '15 21 * * *',
+                        'select public.queue_deleted_content_files()');
+end
+$$;
 
 select public.adopt_definer_functions();

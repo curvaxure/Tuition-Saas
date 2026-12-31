@@ -5,8 +5,14 @@ import { z } from 'npm:zod@4';
 
 /** 10 MB (decided 2026-12-09); the database checks the same limit. */
 export const MAX_FILE_BYTES = 10 * 1024 * 1024;
-/** Signed links live 10 minutes. */
+/** Upload (PUT) links live 10 minutes. */
 export const LINK_SECONDS = 600;
+/**
+ * View (GET) links live 2 minutes: a link cannot be taken back, so a file
+ * deleted after a link was handed out stays reachable until it expires.
+ * The app asks for a new link each time it opens a file (R2L-4).
+ */
+export const VIEW_LINK_SECONDS = 120;
 
 const id = z.uuid();
 

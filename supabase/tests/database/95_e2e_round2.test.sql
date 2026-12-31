@@ -6,7 +6,7 @@
 -- queued for purge.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(37);
+select plan(44);
 
 -- fixtures (same block in every test file)
 insert into auth.users (id, aud, role, email) values
@@ -283,6 +283,28 @@ select throws_ok($$ select public.check_request() $$, '42501', null, 'a closed c
 reset role;
 select set_config('request.path', '', true);
 select set_config('request.method', '', true);
+
+-- 7. R2L-4: long-deleted note files are queued for purge-files
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+set local role authenticated;
+select lives_ok($$ select public.delete_content('note', '4e000000-0000-4000-8000-000000000001') $$, 'the note is deleted again');
+select lives_ok($$ select public.delete_content('note', '4e000000-0000-4000-8000-000000000002') $$, 'and another one');
+reset role;
+alter table public.notes disable trigger user;
+alter table public.files disable trigger user;
+update public.notes set deleted_at = now() - interval '40 days' where id = '4e000000-0000-4000-8000-000000000001';
+update public.files set deleted_at = now() - interval '40 days' where id = '4f000000-0000-4000-8000-000000000001';
+alter table public.notes enable trigger user;
+alter table public.files enable trigger user;
+select set_config('request.jwt.claims', '', true);
+select is(public.queue_deleted_content_files(), 1, 'the daily job queues the file deleted 40 days ago');
+select is((select count(*)::int from internal.purge_files where object_key = 't/r2/1.pdf'), 1, 'its object waits for purge-files');
+select is((select count(*)::int from internal.purge_files where object_key = 't/r2/2.pdf'), 0, 'a file deleted today stays restorable');
+select is(public.queue_deleted_content_files(), 0, 'a file is queued once');
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+set local role authenticated;
+select throws_ok($$ select public.queue_deleted_content_files() $$, '42501', null, 'the job is the backend''s only');
+reset role;
 
 select * from finish();
 rollback;
