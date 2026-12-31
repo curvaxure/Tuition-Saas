@@ -17,6 +17,21 @@ describe('toAppError', () => {
     [{ code: '23P01' }, 'overlap', 'errors.overlap'],
     [{ code: 'same_password', status: 422 }, 'same_password', 'errors.samePassword'],
     [{ code: 'weak_password', status: 422 }, 'weak_password', 'errors.weakPassword'],
+    [
+      { code: 'weak_password', status: 422, reasons: ['characters'] },
+      'weak_password_characters',
+      'errors.weakPasswordCharacters',
+    ],
+    [
+      { code: 'weak_password', status: 422, reasons: ['length'] },
+      'weak_password_length',
+      'errors.weakPasswordLength',
+    ],
+    [
+      { code: 'weak_password', status: 422, reasons: ['pwned'] },
+      'weak_password_pwned',
+      'errors.weakPasswordPwned',
+    ],
     [{ code: 'reauthentication_needed', status: 400 }, 'session_expired', 'errors.sessionExpired'],
     [{ code: 'constructor' }, 'unknown', 'errors.somethingWentWrong'],
     [{ name: 'AuthRetryableFetchError', status: 0 }, 'network', 'errors.network'],

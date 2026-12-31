@@ -809,6 +809,15 @@ other demo person can sign in:
     `public.platform_staff` (`user_id`, `role = 'owner'`, your name,
     `is_active = true`). After that you add the rest of the team in
     Console > Team.
+12. Supabase Auth password setting (Authentication > Providers > Email:
+    minimum length and password requirements) must match the rules the
+    change and reset password screens show (`PASSWORD_RULES` in
+    `src/features/auth/changePasswordSchema.ts`) and
+    `supabase/config.jsonc`: today 8 characters with a small letter, a
+    capital letter, a digit and a symbol. If you loosen or tighten one,
+    change the others, or people will be refused a password the screen
+    accepts. Temporary passwords from `create-account`, `reset-password`
+    and student import already meet the strictest setting.
 
 ## Known gaps
 

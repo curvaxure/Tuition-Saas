@@ -133,20 +133,27 @@ export function domainOf(address: string): string {
   return domain;
 }
 
-const LETTERS = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ';
+const LOWER = 'abcdefghjkmnpqrstuvwxyz';
+const UPPER = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 const DIGITS = '23456789';
-const ALPHABET = LETTERS + DIGITS;
+// Easy to read out and type on a phone keyboard; all in Auth's symbol set.
+const SYMBOLS = '@#$%&*';
+const ALPHABET = LOWER + UPPER + DIGITS;
 
 /**
  * A temporary password: 12 characters without look-alikes (0/O, 1/l/I),
- * at least one letter and one digit (the app's password rule).
+ * with a small letter, a capital letter and a digit, and a symbol as the
+ * last character, so it meets the strictest Auth password setting
+ * (lower_upper_letters_digits_symbols, R3L-2) as well as the app's rules.
  */
 export function temporaryPassword(
   random: (count: number) => Uint32Array = (count) =>
     crypto.getRandomValues(new Uint32Array(count)),
 ): string {
   for (;;) {
-    const chars = Array.from(random(12), (n) => ALPHABET[n % ALPHABET.length]).join('');
-    if (/[a-zA-Z]/.test(chars) && /[0-9]/.test(chars)) return chars;
+    const draw = random(12);
+    const head = Array.from(draw.subarray(0, 11), (n) => ALPHABET[n % ALPHABET.length]).join('');
+    const chars = head + SYMBOLS[(draw[11] ?? 0) % SYMBOLS.length];
+    if (/[a-z]/.test(chars) && /[A-Z]/.test(chars) && /[0-9]/.test(chars)) return chars;
   }
 }
