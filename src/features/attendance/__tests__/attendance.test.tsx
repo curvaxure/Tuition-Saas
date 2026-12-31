@@ -14,6 +14,7 @@ import { AttendanceSheetScreen } from '../AttendanceSheetScreen';
 import { StaffSheetScreen } from '../StaffSheetScreen';
 import { TeacherTodayScreen } from '../TeacherTodayScreen';
 
+let mockPolicy: Record<string, unknown> = {};
 const mockGetLecture = jest.fn<Promise<Lecture>, [string]>();
 const mockGetSheet = jest.fn<Promise<SheetRow[]>, [string]>();
 const mockSave = jest.fn();
@@ -40,6 +41,7 @@ jest.mock('@/services/policiesApi', () => ({
       attendance_marking: 'teacher_window',
       attendance_window_hours: 48,
       teacher_lecture_changes: 'allowed',
+      ...mockPolicy,
     }),
 }));
 jest.mock('@/services/timetableApi', () => ({ getLecture: (id: string) => mockGetLecture(id) }));
@@ -232,6 +234,32 @@ describe('AttendanceSheetScreen', () => {
     await wrap(<AttendanceSheetScreen section="teacher" />);
     expect(await screen.findByText(/until 48 hours after the lecture/)).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Save attendance' })).toBeNull();
+  });
+
+  it("uses the policy's own window hours", async () => {
+    mockPolicy = { attendance_window_hours: 24 };
+    mockGetLecture.mockResolvedValue({
+      ...lecture,
+      startsAt: iso(-30 * HOUR),
+      endsAt: iso(-29 * HOUR),
+    });
+    await wrap(<AttendanceSheetScreen section="teacher" />);
+    expect(await screen.findByText(/until 24 hours after the lecture/)).toBeTruthy();
+    mockPolicy = {};
+  });
+
+  it('says the office marks attendance under the office policy, not that time ran out', async () => {
+    mockPolicy = { attendance_marking: 'office' };
+    mockGetLecture.mockResolvedValue({
+      ...lecture,
+      startsAt: iso(-3 * HOUR),
+      endsAt: iso(-2 * HOUR),
+    });
+    await wrap(<AttendanceSheetScreen section="teacher" />);
+    expect(await screen.findByText('The office marks attendance at this centre.')).toBeTruthy();
+    expect(screen.queryByText(/hours after the lecture/)).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Save attendance' })).toBeNull();
+    mockPolicy = {};
   });
 
   it('stays open to an Admin after 48 hours', async () => {

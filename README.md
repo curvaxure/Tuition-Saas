@@ -822,6 +822,13 @@ other demo person can sign in:
 - **Sign ups that stop after the email code** leave a login with no
   centre (the same email can carry on later); no clean-up yet.
 - **Office staff are limited to one branch** by an existing trigger.
+- **Web uploads need a CORS rule on the R2 bucket** (PUT and GET from the
+  app's web addresses); without it the web app says the file couldn't be
+  saved. The apps are not affected.
+- **Support sign-in** lists every open centre in its picker (the list has
+  no grant); a centre without a live grant says so when picked.
+- **Talk to us** in the apps opens `https://{app domain}/contact`, so it
+  needs the real domain in the client config.
 - **Design details not built** (the canvas shows them, the app has no
   data or feature yet), from the M6 specs:
   - Office: Excel export, "Send by" channel and last reminder on fees;

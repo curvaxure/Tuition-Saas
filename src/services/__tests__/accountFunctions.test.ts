@@ -126,6 +126,15 @@ describe('functionError', () => {
     });
   });
 
+  it('reads a hint the function passes on (platform-team: address refused)', async () => {
+    await expect(
+      functionError(httpError({ error: 'validation', hint: 'email_undeliverable' })),
+    ).resolves.toMatchObject({
+      code: 'email_undeliverable',
+      messageKey: 'errors.emailUndeliverable',
+    });
+  });
+
   it('treats unknown bodies as unknown and fetch failures as offline', async () => {
     await expect(functionError(httpError({ nope: 1 }))).resolves.toMatchObject({
       code: 'unknown',

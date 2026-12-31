@@ -25,17 +25,31 @@ import {
   Tick,
   Wrap,
 } from './parts';
-import { compareCell, planFacts } from './planFacts';
+import { compareCell, planFacts, yearlySavingPct } from './planFacts';
 import { COMPARE, PLANS, type CompareCell, type Plan } from './plans';
 import { SITE_ROUTES } from './routes';
 import { SitePage } from './SitePage';
 
 /** Canvas .seg: two-part switch. */
-function PeriodSwitch({ yearly, onChange }: { yearly: boolean; onChange: (v: boolean) => void }) {
+function PeriodSwitch({
+  yearly,
+  savePct,
+  onChange,
+}: {
+  yearly: boolean;
+  savePct: number | null;
+  onChange: (v: boolean) => void;
+}) {
   const { t } = useTranslation();
   const options = [
     { value: false, label: t('site.pricing.monthly') },
-    { value: true, label: t('site.pricing.yearly') },
+    {
+      value: true,
+      label:
+        savePct === null
+          ? t('site.pricing.yearly')
+          : t('site.pricing.yearlySave', { pct: savePct }),
+    },
   ];
   return (
     <View
@@ -221,6 +235,7 @@ export function PricingScreen() {
   const [yearly, setYearly] = useState(false);
   const { data: publicPlans = [] } = usePublicPlans();
   const rows = PLANS.map((plan) => publicPlans.find((p) => p.code === plan.key));
+  const savePct = yearlySavingPct(rows);
   return (
     <SitePage page="pricing">
       <Wrap className="items-center gap-5 pb-6 pt-12">
@@ -229,9 +244,11 @@ export function PricingScreen() {
         <View className="max-w-site-copy">
           <Lead center>{t('site.pricing.lead')}</Lead>
         </View>
-        <PeriodSwitch yearly={yearly} onChange={setYearly} />
+        <PeriodSwitch yearly={yearly} savePct={savePct} onChange={setYearly} />
         <Text variant="small" tone="muted" className="text-center">
-          {t('site.pricing.yearlyNote')}
+          {savePct === null
+            ? t('site.pricing.gstNote')
+            : t('site.pricing.yearlyNote', { pct: savePct })}
         </Text>
       </Wrap>
       <Wrap className="pb-14 pt-4">

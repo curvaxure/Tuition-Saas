@@ -73,7 +73,7 @@ export async function uploadFile(
   return ticket.file_id;
 }
 
-/** A 10-minute link to view (or, with download, save) a file. */
+/** A short-lived (2-minute) link to view (or, with download, save) a file. */
 export async function getFileLink(fileId: string, download = false): Promise<FileLink> {
   const startedAt = Date.now();
   const link = await invokeFunction<{

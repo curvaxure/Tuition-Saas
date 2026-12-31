@@ -141,10 +141,12 @@ describe('StaffTeacherLeave', () => {
     await waitFor(() => expect(mockSet).toHaveBeenCalledWith('x1', 't2'));
   });
 
-  it('is read-only without the Academics switch', async () => {
+  it('is read-only with Leave approval below Edit', async () => {
     await wrap(<StaffTeacherLeave branchId="br1" canDecide={false} initialId="l1" />);
     expect(
-      await screen.findByText('Only office staff with the Academics switch can approve or reject.'),
+      await screen.findByText(
+        'Approving or rejecting needs Leave approval at Edit. Ask the Centre head.',
+      ),
     ).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Approve' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Pick substitute' })).toBeNull();

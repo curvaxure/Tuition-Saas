@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Linking, View } from 'react-native';
 
 import { Button, Heading, Icon, Text, TextField } from '@/components/ui';
+import { openContactPage } from '@/features/site/openContact';
 import { getClientConfig } from '@/lib/clientConfig';
 import { toAppError } from '@/lib/errors';
 import type { Billing, Cycle, Quote } from '@/services/billingApi';
@@ -14,10 +15,6 @@ import type { Billing, Cycle, Quote } from '@/services/billingApi';
 import { formatMomentDate, IconTile, priceText, Tile } from './parts';
 import { useCheckout } from './queries';
 import { CAN_BUY_HERE, openPaymentPage } from './paymentPage';
-
-function website(path = ''): string {
-  return `https://${getClientConfig().appDomain}${path}`;
-}
 
 export function ChangePlanCard({
   quote,
@@ -153,7 +150,7 @@ export function ChangePlanCard({
             label={t('billing.plans.talkToUs')}
             variant="ink"
             fullWidth
-            onPress={() => void Linking.openURL(website())}
+            onPress={openContactPage}
           />
         </>
       ) : null}

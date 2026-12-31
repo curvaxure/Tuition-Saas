@@ -3,10 +3,12 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import type { ReactElement } from 'react';
 
 import { ToastProvider } from '@/components/ui';
+import { fullLevels } from '@/lib/staffLevels';
 import type { Candidate, PromotionBatch } from '@/services/rolloverApi';
 
 import { movesOf, PromotionScreen } from '../PromotionScreen';
 
+const mockLevels = () => fullLevels();
 const mockBatches = jest.fn<Promise<PromotionBatch[]>, [string, string]>();
 const mockCandidates = jest.fn<Promise<Candidate[]>, [string, string]>();
 const mockPromote = jest.fn().mockResolvedValue({
@@ -63,7 +65,10 @@ jest.mock('@/features/auth/SessionProvider', () => ({
   useSession: () => ({
     state: {
       status: 'signedIn',
-      user: { userId: 'a1', profile: { role: 'admin', permissions: ['academics'] } },
+      user: {
+        userId: 'a1',
+        profile: { role: 'admin', permissions: ['academics'], levels: mockLevels() },
+      },
     },
   }),
 }));

@@ -48,6 +48,10 @@ jest.mock('@/features/setup/parts', () => ({
   useWorkingBranch: () => ({ branchId: 'br1', loading: false }),
 }));
 jest.mock('@/lib/useFeature', () => ({ useFeature: () => true }));
+let mockPayEdit = true;
+jest.mock('@/features/auth/useStaffRights', () => ({
+  useStaffRights: () => ({ view: true, edit: mockPayEdit, full: mockPayEdit }),
+}));
 jest.mock('@/lib/useBreakpoint', () => ({ useBreakpoint: () => 'phone' }));
 
 function wrap(ui: ReactElement) {
@@ -88,6 +92,7 @@ const line: PayLine = {
 
 describe('TeacherPayScreen', () => {
   beforeEach(() => {
+    mockPayEdit = true;
     mockPeriods.mockResolvedValue([period]);
     mockLines.mockResolvedValue([line]);
     mockPayouts.mockResolvedValue([]);
@@ -105,6 +110,19 @@ describe('TeacherPayScreen', () => {
     await waitFor(() =>
       expect(mockOpen).toHaveBeenCalledWith('br1', expect.stringMatching(/-01$/)),
     );
+  });
+
+  it('shows the months and lines read only at View', async () => {
+    mockPayEdit = false;
+    await wrap(<TeacherPayScreen />);
+    await fireEvent.press(await screen.findByText('November 2026'));
+    expect(await screen.findByText(/^12 lectures × ₹600 · ₹/)).toBeTruthy();
+    expect(screen.getByText(/Working it out and paying needs Teacher pay at Edit/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Close/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Recalculate/ })).toBeNull();
+    await fireEvent.press(screen.getByText('Rahul Deshmukh'));
+    expect(await screen.findByText(/as substitute · not marked/)).toBeTruthy();
+    expect(screen.queryByRole('tab', { name: 'Bonus' })).toBeNull();
   });
 
   it('opens a month, adds a bonus with a reason and closes it', async () => {

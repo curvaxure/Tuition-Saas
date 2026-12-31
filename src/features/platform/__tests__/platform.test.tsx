@@ -8,14 +8,17 @@ import type { CentreDetail, Coupon, PlatformPlan } from '@/services/platformApi'
 import { couponInput, CouponsScreen, discountText } from '../CouponsScreen';
 import { compactRupees } from '../format';
 import { activityText, InstituteScreen } from '../InstituteScreen';
-import { inputOf, PlansScreen, wholeOrNull, draftOf } from '../PlansScreen';
+import { inputOf, numberProblem, PlansScreen, wholeOrNull, draftOf } from '../PlansScreen';
 import { SupportScreen } from '../SupportScreen';
+import { TeamScreen } from '../TeamScreen';
+import { authorRole } from '../TicketsScreen';
 
 let mockRole = 'owner';
 const mockScheduleDelete = jest.fn().mockResolvedValue('2027-01-23T00:00:00Z');
 const mockSaveCoupon = jest.fn().mockResolvedValue('k2');
 const mockStartSupport = jest.fn().mockResolvedValue({ id: 's1', ends_at: '2026-12-24T12:00:00Z' });
 let mockCentre: CentreDetail;
+const mockAddStaff = jest.fn();
 
 jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
 jest.mock('expo-router', () => ({
@@ -110,6 +113,8 @@ jest.mock('@/services/platformApi', () => ({
   saveCoupon: (input: unknown) => mockSaveCoupon(input),
   startSupport: (...args: unknown[]) => mockStartSupport(...args),
   getSupportView: () => new Promise(() => undefined),
+  listTeam: () => Promise.resolve([]),
+  addStaff: (input: unknown) => mockAddStaff(input),
 }));
 
 function renderWith(ui: ReactElement) {
@@ -150,6 +155,17 @@ describe('console helpers', () => {
     expect(inputOf('growth', { ...draft, staff: 'ten' })).toBeNull();
   });
 
+  it('refuses a price too large to save instead of failing on save', () => {
+    const draft = draftOf(plan('growth', 'Institute'), 'New');
+    expect(numberProblem('monthly', '99999999999')).toBe('tooLarge');
+    expect(numberProblem('monthly', '2,00,00,000')).toBeNull();
+    expect(numberProblem('students', '12.5')).toBe('invalid');
+    expect(inputOf('growth', { ...draft, monthly: '99999999999' })).toBeNull();
+    expect(inputOf('growth', { ...draft, monthly: '20000000' })).toMatchObject({
+      monthly_price_paise: 2_000_000_000,
+    });
+  });
+
   it('checks coupon codes and ranges', () => {
     const base = {
       code: 'launch20',
@@ -164,6 +180,12 @@ describe('console helpers', () => {
     expect(couponInput(null, { ...base, code: 'x' })).toBe('code');
     expect(couponInput(null, { ...base, value: '120' })).toBe('value');
     expect(couponInput(null, { ...base, kind: 'free_months', value: '30' })).toBe('value');
+  });
+
+  it('names the role of a ticket author in words, not the database code', () => {
+    expect(authorRole('super_admin', t)).toContain('platform.tickets.authorRoles.super_admin');
+    expect(authorRole('owner', t)).toBeNull();
+    expect(authorRole(null, t)).toBeNull();
   });
 
   it('words discounts, money and activity', () => {
@@ -231,7 +253,9 @@ describe('Support sign-in', () => {
   it('needs the owner’s grant', async () => {
     mockCentre = centre();
     await renderWith(<SupportScreen centreId="c1" />);
-    expect(await screen.findByText(/No institute has allowed support access/)).toBeTruthy();
+    expect(
+      await screen.findByText(/^Demo Tuition Classes has not allowed support access right now/),
+    ).toBeTruthy();
   });
 
   it('needs a reason, then starts a logged session', async () => {
@@ -239,6 +263,9 @@ describe('Support sign-in', () => {
     await renderWith(<SupportScreen centreId="c1" />);
     await fireEvent.press(await screen.findByRole('button', { name: 'Start support session' }));
     expect(await screen.findByText(/A reason is needed/)).toBeTruthy();
+    // The grant's end time, not a raw placeholder.
+    expect(screen.queryByText(/\{\{time\}\}/)).toBeNull();
+    expect(screen.getByText(/The owner allowed access until \S/)).toBeTruthy();
     await fireEvent.changeText(
       screen.getByLabelText('Why do you need access? *'),
       'Ticket: fee import',
@@ -248,5 +275,24 @@ describe('Support sign-in', () => {
     await waitFor(() =>
       expect(mockStartSupport).toHaveBeenCalledWith('c1', 'Ticket: fee import', 60),
     );
+  });
+});
+
+describe('Your team', () => {
+  it('shows an address the mail service refuses on the email field', async () => {
+    const { AppError } = jest.requireActual<typeof import('@/lib/errors')>('@/lib/errors');
+    mockAddStaff.mockRejectedValueOnce(new AppError('email_undeliverable'));
+    await renderWith(<TeamScreen />);
+    await fireEvent.changeText(await screen.findByLabelText('Full name'), 'QA Support');
+    await fireEvent.changeText(screen.getByLabelText('Email'), 'qa.support@example.com');
+    await fireEvent.press(screen.getByRole('button', { name: 'Send invite' }));
+    expect(
+      await screen.findByText(
+        "That email address can't receive mail. Check it or use another address.",
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByText('Something went wrong. Try again.')).toBeNull();
+    await fireEvent.changeText(screen.getByLabelText('Email'), 'qa.support@centre.in');
+    expect(screen.queryByText(/can't receive mail/)).toBeNull();
   });
 });

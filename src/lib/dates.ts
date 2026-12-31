@@ -178,6 +178,16 @@ const WEEKDAY_DAY_LONG = new Intl.DateTimeFormat('en-IN', {
   timeZone: 'UTC',
 });
 
+/**
+ * A lecture's day and IST times: "Mon, 14 Dec, 9:15 pm – 10:15 pm", or
+ * without the end time when it is not known. IST whatever the device zone.
+ */
+export function formatIstSlot(startsAt: string, endsAt?: string | null): string {
+  const day = formatDayShort(istDate(startsAt));
+  const end = endsAt ? ` – ${formatIstTime(endsAt)}` : '';
+  return `${day}, ${formatIstTime(startsAt)}${end}`;
+}
+
 /** "Monday, 14 December" */
 export function formatDayLong(value: string): string {
   return WEEKDAY_DAY_LONG.format(fromIsoDate(value));

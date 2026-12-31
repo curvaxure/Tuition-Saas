@@ -16,6 +16,7 @@ import {
   type OnboardingBranch,
 } from '@/services/onboardingApi';
 
+import { showsTrial } from '../progress';
 import { useSaveStep } from '../queries';
 import { useStepSave } from '../stepContext';
 
@@ -171,7 +172,9 @@ function BranchList({ setup, initial }: { setup: CentreSetup; initial: Row[] }) 
       <Text variant="small" tone="muted">
         {limit === null
           ? t('onboarding.branches.unlimited')
-          : t('onboarding.branches.limit', { count: limit })}
+          : showsTrial(setup)
+            ? t('onboarding.branches.limit', { count: limit })
+            : t('onboarding.branches.planLimit', { count: limit })}
       </Text>
     </View>
   );

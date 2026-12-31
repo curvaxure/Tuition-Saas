@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { useSaveError } from '@/components/formFields';
 import { Button, Card, Text, TextField, useToast } from '@/components/ui';
-import { formatMoment } from '@/lib/dates';
+import { formatIstSlot, formatMoment } from '@/lib/dates';
 import type { LectureChangeRequest } from '@/services/policiesApi';
 
 import { useDecideLectureChange, useLectureRequests } from './queries';
@@ -44,8 +44,11 @@ function RequestRow({ request, first }: { request: LectureChangeRequest; first: 
     teacher: request.teacherName,
     subject: request.subjectName,
     batch: request.batchName,
-    when: formatMoment(request.lectureStartsAt ?? request.createdAt),
-    to: request.newStartsAt ? formatMoment(request.newStartsAt) : '',
+    // Lecture times in IST whatever the device's zone, with the day and end time.
+    when: request.lectureStartsAt
+      ? formatIstSlot(request.lectureStartsAt, request.lectureEndsAt)
+      : formatMoment(request.createdAt),
+    to: request.newStartsAt ? formatIstSlot(request.newStartsAt, request.newEndsAt) : '',
   };
 
   return (

@@ -10,17 +10,28 @@ import { useCentrePolicies } from './queries';
  * A Centre head teaching their own batches may always mark. The server
  * applies the same rule; this only hides buttons that would fail.
  */
-export function useAttendanceWindow(): { allowed: boolean; closesAfterMs: number } {
+export interface AttendanceWindow {
+  allowed: boolean;
+  closesAfterMs: number;
+  /** The policy's window in hours; null when there is none (office, any time, loading). */
+  hours: number | null;
+  /** The centre's policy is "the office marks attendance". */
+  byOffice: boolean;
+}
+
+export function useAttendanceWindow(): AttendanceWindow {
   const { state } = useSession();
   const policies = useCentrePolicies();
   const head = state.status === 'signedIn' && state.user.profile.role === 'super_admin';
-  if (head) return { allowed: true, closesAfterMs: Number.POSITIVE_INFINITY };
+  const always = { allowed: true, closesAfterMs: Number.POSITIVE_INFINITY, hours: null };
+  if (head) return { ...always, byOffice: false };
   const value = policies.data;
-  if (!value || value.attendance_marking === 'office') return { allowed: false, closesAfterMs: 0 };
-  if (value.attendance_marking === 'teacher_any') {
-    return { allowed: true, closesAfterMs: Number.POSITIVE_INFINITY };
+  if (!value || value.attendance_marking === 'office') {
+    return { allowed: false, closesAfterMs: 0, hours: null, byOffice: value !== undefined };
   }
-  return { allowed: true, closesAfterMs: value.attendance_window_hours * 60 * 60 * 1000 };
+  if (value.attendance_marking === 'teacher_any') return { ...always, byOffice: false };
+  const hours = value.attendance_window_hours;
+  return { allowed: true, closesAfterMs: hours * 60 * 60 * 1000, hours, byOffice: false };
 }
 
 /** The policy "Teachers cancel or move their own lecture". */

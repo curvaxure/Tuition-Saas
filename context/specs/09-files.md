@@ -54,8 +54,12 @@ Split in two (a migration before the UI that uses it):
      `set_branch_logo()`).
 - **Flow (view):** `{ action: 'view', file_id, download? }`. The function
   reads the row as the caller, so the `files` select policy is the
-  permission check, and signs a GET URL (10 minutes). `download` adds a
-  `Content-Disposition: attachment` with the original name.
+  permission check, and signs a GET URL (2 minutes since 2026-12-31,
+  was 10; R2L-4). `download` adds a `Content-Disposition: attachment`
+  with the original name. A signed link cannot be taken back, so a file
+  deleted after a link was handed out stays reachable until the link
+  expires; the app asks for a new link each time it opens a file and
+  treats a link as fresh until 20 s before it expires.
 - **Key layout:** `{branch_id}/{year_id}/{area}/{uuid}.{ext}` for areas
   tied to a year; `{branch_id}/{area}/{uuid}.{ext}` for logos (no year).
   The extension comes from the type, never from the user's file name.
@@ -85,11 +89,21 @@ Split in two (a migration before the UI that uses it):
   started them.
 - **Audit:** `files` rows are audited like every business table.
 
+- **Deleted content** (2026-12-31, R2SEC-2 / R2L-4): `delete_content()`
+  soft-deletes a note or class note and its file row; `restore_item('note')`
+  (30 days) brings both back. The daily job `queue-deleted-files`
+  (`queue_deleted_content_files()`, 21:15 UTC) queues the objects of
+  notes and class notes deleted more than 31 days ago in
+  `internal.purge_files` (listed once in `internal.content_file_purges`,
+  which also stops a restore of that file), and `purge-files` deletes
+  them from R2. The rows stay, never served again. Tests:
+  `95_e2e_round2.test.sql`.
+
 ## Out of scope (follow-ups)
 
-- Removing objects from R2 for soft-deleted rows and for uploads never
-  confirmed: a scheduled sweep once pg_cron jobs call Edge Functions
-  (Unit 12 builds that path). Until then they stay in the bucket.
+- Removing objects from R2 for other soft-deleted rows (a replaced note
+  file or logo, a profile photo, chat files) and for uploads never
+  confirmed. Until a sweep covers them they stay in the bucket.
 - Offline download of notes (Phase 3).
 
 ## Tests

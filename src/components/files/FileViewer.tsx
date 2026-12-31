@@ -11,8 +11,8 @@ import { formatBytes, isImageType } from '@/lib/files';
 import { getFileLink } from '@/services/fileService';
 import { openFile } from '@/services/openFile';
 
-/** Links live 10 minutes; ask again a little before that. */
-const LINK_STALE_MS = 8 * 60 * 1000;
+/** Ask for a new link this long before the current one expires. */
+const LINK_MARGIN_MS = 20 * 1000;
 
 export const fileKeys = {
   link: (fileId: string) => ['files', 'link', fileId] as const,
@@ -25,7 +25,10 @@ export function useFileLink(fileId: string | null) {
     enabled: Boolean(fileId),
     // No gcTime here: the client's default applies (tests set Infinity, so
     // no cache timer keeps Jest running).
-    staleTime: LINK_STALE_MS,
+    // View links are short (2 minutes, so a deleted file soon stops
+    // loading); a link is fresh until shortly before it expires.
+    staleTime: (query) =>
+      query.state.data ? Math.max(0, query.state.data.expiresAt - Date.now() - LINK_MARGIN_MS) : 0,
   });
 }
 
@@ -39,7 +42,7 @@ export interface FileViewerProps {
 
 /**
  * Shows an image inline; other files as a row that opens them with the
- * system (PDF, Word, PowerPoint, Excel). Links are signed for 10 minutes.
+ * system (PDF, Word, PowerPoint, Excel). Links are signed for 2 minutes.
  */
 export function FileViewer({
   fileId,

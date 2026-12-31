@@ -82,3 +82,22 @@ export function compareCell(
   }
   return { kind: 'text', value: rowKey === 'storage' ? `${count(value)} GB` : count(value) };
 }
+
+/**
+ * Percent saved by paying yearly, worked out from the first listed plan with
+ * both prices (12 months against one year); null while a price is missing
+ * or yearly saves nothing, and the page then names no saving.
+ */
+export function yearlySavingPct(rows: readonly (PublicPlan | undefined)[]): number | null {
+  const priced = rows.find(
+    (row) =>
+      row !== undefined &&
+      !row.is_custom &&
+      row.monthly_price_paise !== null &&
+      row.monthly_price_paise > 0 &&
+      row.yearly_price_paise !== null,
+  );
+  if (!priced?.monthly_price_paise || priced.yearly_price_paise === null) return null;
+  const pct = Math.round((1 - priced.yearly_price_paise / (12 * priced.monthly_price_paise)) * 100);
+  return pct > 0 ? pct : null;
+}

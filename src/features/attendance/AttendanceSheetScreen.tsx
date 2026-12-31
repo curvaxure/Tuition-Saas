@@ -126,10 +126,15 @@ function SheetForm({
         ? t('errors.attendanceHoliday')
         : Date.parse(lecture.startsAt) > openedAt
           ? t('attendance.opensAt', { time: formatIstTime(lecture.startsAt) })
-          : teacher &&
-              (!window.allowed || Date.parse(lecture.endsAt) + window.closesAfterMs < openedAt)
-            ? t('errors.attendanceClosed')
-            : null;
+          : teacher && !window.allowed
+            ? window.byOffice
+              ? t('attendance.byOffice')
+              : t('errors.attendanceClosed')
+            : teacher && Date.parse(lecture.endsAt) + window.closesAfterMs < openedAt
+              ? window.hours !== null
+                ? t('attendance.windowClosed', { count: window.hours })
+                : t('errors.attendanceClosed')
+              : null;
 
   const count = (status: MarkStatus) =>
     Object.values(marks).filter((mark) => mark === status).length;

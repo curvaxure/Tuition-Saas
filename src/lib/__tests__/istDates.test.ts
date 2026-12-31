@@ -2,6 +2,7 @@ import {
   addDays,
   formatDayShort,
   formatMonth,
+  formatIstSlot,
   formatIstTime,
   istClock,
   istDate,
@@ -18,6 +19,14 @@ describe('IST dates', () => {
     expect(istDate('2026-12-13T20:00:00Z')).toBe('2026-12-14');
     expect(istClock('2026-12-13T20:00:00Z')).toBe('01:30');
     expect(formatIstTime('2026-12-14T03:30:00Z')).toMatch(/^9:00\s?am$/i);
+  });
+
+  it('shows a lecture slot in IST with its day and end time', () => {
+    // 15:45 UTC on 31 Dec is 9:15 pm IST the same day; 18:45 UTC is 12:15 am IST on 1 Jan.
+    expect(formatIstSlot('2026-12-31T15:45:00Z', '2026-12-31T16:45:00Z')).toMatch(
+      /^Thu, 31 Dec, 9:15\s?pm – 10:15\s?pm$/i,
+    );
+    expect(formatIstSlot('2026-12-31T18:45:00Z')).toMatch(/^Fri, 1 Jan, 12:15\s?am$/i);
   });
 
   it('turns an IST date and time into a moment', () => {

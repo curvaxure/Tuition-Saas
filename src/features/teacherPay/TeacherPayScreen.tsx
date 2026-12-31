@@ -33,6 +33,7 @@ import {
   useToast,
 } from '@/components/ui';
 import { paymentSchema, type PaymentForm as PaymentValues } from '@/features/fees/schema';
+import { useStaffRights } from '@/features/auth/useStaffRights';
 import { useWorkingBranch } from '@/features/setup/parts';
 import { addDays, formatMonth, recentMonths, todayIst } from '@/lib/dates';
 import { formatRupees, paiseToRupeesText, RUPEES_PATTERN, rupeesToPaise } from '@/lib/money';
@@ -104,6 +105,8 @@ function PeriodList({
 }) {
   const { t } = useTranslation();
   const [adding, setAdding] = useState(false);
+  // View reads; working out, closing and paying need Teacher pay at Edit.
+  const canEdit = useStaffRights('teacher_pay').edit;
   const free = recentMonths(12).filter((month) => !periods.some((row) => row.month === month));
 
   return (
@@ -147,7 +150,7 @@ function PeriodList({
         )}
       </QueryView>
       {/* Canvas: "Work out December" as an outline button under the list. */}
-      {!adding && free.length > 0 ? (
+      {canEdit && !adding && free.length > 0 ? (
         <Button
           label={t('teacherPay.workOut')}
           icon={Calculator}
@@ -217,6 +220,7 @@ function PeriodView({ period, onBack }: { period: PayPeriod; onBack: () => void 
   const close = useClosePayPeriod();
   const reopen = useReopenPayPeriod();
   const [lineId, setLineId] = useState<string | null>(null);
+  const canEdit = useStaffRights('teacher_pay').edit;
   const rows = lines.data ?? [];
   const line = rows.find((row) => row.id === lineId) ?? null;
   const isOpen = period.status === 'open';
@@ -242,7 +246,7 @@ function PeriodView({ period, onBack }: { period: PayPeriod; onBack: () => void 
                 subtitle={`${payBasis(t, row, row.basePaise)} · ${formatRupees(row.totalPaise)}`}
                 subtitleLines={2}
                 right={
-                  left > 0 ? (
+                  left > 0 && canEdit ? (
                     <Button
                       label={t('teacherPay.pay')}
                       accessibilityLabel={t('teacherPay.leftAmount', {
@@ -252,7 +256,7 @@ function PeriodView({ period, onBack }: { period: PayPeriod; onBack: () => void 
                       size="sm"
                       onPress={() => setLineId(row.id)}
                     />
-                  ) : (
+                  ) : left > 0 ? undefined : (
                     <StatusLabel status="approved" label={t('teacherPay.paid')} />
                   )
                 }
@@ -315,50 +319,56 @@ function PeriodView({ period, onBack }: { period: PayPeriod; onBack: () => void 
               {actionError}
             </Text>
           ) : null}
-          <View className="flex-row flex-wrap gap-2">
-            {isOpen ? (
-              <>
+          {canEdit ? (
+            <View className="flex-row flex-wrap gap-2">
+              {isOpen ? (
+                <>
+                  <Button
+                    label={t('teacherPay.recalculate')}
+                    icon={Calculator}
+                    variant="secondary"
+                    loading={refresh.isPending}
+                    disabled={busy}
+                    onPress={() =>
+                      refresh.mutate(period.id, {
+                        onSuccess: () => toast.show(t('teacherPay.recalculated'), 'success'),
+                      })
+                    }
+                  />
+                  <Button
+                    label={t('teacherPay.close')}
+                    icon={Lock}
+                    loading={close.isPending}
+                    disabled={busy}
+                    onPress={() =>
+                      close.mutate(period.id, {
+                        onSuccess: () => toast.show(t('teacherPay.closed'), 'success'),
+                      })
+                    }
+                  />
+                </>
+              ) : (
                 <Button
-                  label={t('teacherPay.recalculate')}
-                  icon={Calculator}
+                  label={t('teacherPay.reopen')}
+                  icon={LockOpen}
                   variant="secondary"
-                  loading={refresh.isPending}
+                  loading={reopen.isPending}
                   disabled={busy}
                   onPress={() =>
-                    refresh.mutate(period.id, {
-                      onSuccess: () => toast.show(t('teacherPay.recalculated'), 'success'),
+                    reopen.mutate(period.id, {
+                      onSuccess: () => toast.show(t('teacherPay.reopened'), 'success'),
                     })
                   }
                 />
-                <Button
-                  label={t('teacherPay.close')}
-                  icon={Lock}
-                  loading={close.isPending}
-                  disabled={busy}
-                  onPress={() =>
-                    close.mutate(period.id, {
-                      onSuccess: () => toast.show(t('teacherPay.closed'), 'success'),
-                    })
-                  }
-                />
-              </>
-            ) : (
-              <Button
-                label={t('teacherPay.reopen')}
-                icon={LockOpen}
-                variant="secondary"
-                loading={reopen.isPending}
-                disabled={busy}
-                onPress={() =>
-                  reopen.mutate(period.id, {
-                    onSuccess: () => toast.show(t('teacherPay.reopened'), 'success'),
-                  })
-                }
-              />
-            )}
-          </View>
+              )}
+            </View>
+          ) : null}
           <Text variant="small" tone="secondary">
-            {isOpen ? t('teacherPay.openHint') : t('teacherPay.closedHint')}
+            {!canEdit
+              ? t('teacherPay.viewOnly')
+              : isOpen
+                ? t('teacherPay.openHint')
+                : t('teacherPay.closedHint')}
           </Text>
         </>
       )}
@@ -379,6 +389,7 @@ function PeriodView({ period, onBack }: { period: PayPeriod; onBack: () => void 
 function LineDetail({ line, isOpen }: { line: PayLine; isOpen: boolean }) {
   const { t } = useTranslation();
   const [paying, setPaying] = useState(false);
+  const canEdit = useStaffRights('teacher_pay').edit;
   const balance = line.totalPaise - line.paidPaise;
 
   return (
@@ -431,8 +442,8 @@ function LineDetail({ line, isOpen }: { line: PayLine; isOpen: boolean }) {
           </Text>
         ) : null}
       </Card>
-      {isOpen ? <AdjustForm line={line} /> : null}
-      {!isOpen && balance > 0 ? (
+      {canEdit && isOpen ? <AdjustForm line={line} /> : null}
+      {canEdit && !isOpen && balance > 0 ? (
         paying ? (
           <PayoutForm line={line} onDone={() => setPaying(false)} />
         ) : (
@@ -445,7 +456,7 @@ function LineDetail({ line, isOpen }: { line: PayLine; isOpen: boolean }) {
           </View>
         )
       ) : null}
-      <PayoutList lineId={line.id} canCancel />
+      <PayoutList lineId={line.id} canCancel={canEdit} />
       <PayLectures lineId={line.id} />
     </View>
   );

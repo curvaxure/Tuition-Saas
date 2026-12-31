@@ -214,6 +214,7 @@ describe('OnboardingScreen', () => {
     mockSaveBranches.mockResolvedValue(undefined);
     await open({ savedSteps: ['institute', 'brand'], branchLimit: 2 });
     expect(await screen.findByText('Andheri')).toBeTruthy();
+    expect(screen.getByText(/^Your trial allows 2 branches\./)).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Add branch' }));
     expect(screen.getByRole('button', { name: 'Add branch' })).toBeDisabled();
     await save();
@@ -226,6 +227,19 @@ describe('OnboardingScreen', () => {
         { id: undefined, name: 'Bandra', address: '' },
       ]),
     );
+  });
+
+  it('says "Your plan allows" on the Branches step of a paid centre', async () => {
+    mockBranches.mockReturnValue({ isPending: false, isError: false, data: [] });
+    await open({
+      status: 'active',
+      plan: 'enterprise',
+      trialEndsAt: null,
+      savedSteps: ['institute', 'brand'],
+      branchLimit: 3,
+    });
+    expect(await screen.findByText('Your plan allows 3 branches.')).toBeTruthy();
+    expect(screen.queryByText(/Your trial allows/)).toBeNull();
   });
 
   it('saves board, mediums and classes in list order', async () => {

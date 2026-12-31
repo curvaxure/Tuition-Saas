@@ -50,10 +50,10 @@ export function AppShell({ section }: { section: RoleSection }) {
 
   // A Centre head who teaches opens the teacher section with teacher menus.
   const navRole = section === 'teacher' ? 'teacher' : profile.role;
-  const items = navItemsFor(navRole, profile.permissions, keep);
+  const items = navItemsFor(navRole, profile.levels, keep);
   const allowed = [...items, PROFILE_ITEMS[section], ...(staff ? [MORE_ITEM] : [])];
   const active = activeItem(pathname, allowed);
-  // A route this person may not open (switch off, SuperAdmin only): go home.
+  // A route this person may not open (level None, SuperAdmin only): go home.
   const blocked = SECTION_ROUTES[section].some(
     (route) =>
       !allowed.includes(route) && activeItem(pathname, [route]) === route && route.name !== 'index',
