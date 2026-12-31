@@ -11,7 +11,7 @@ import { FormDateField, useSaveError } from '@/components/formFields';
 import { Button, Card, Chip, Icon, ListItem, Text, TextField } from '@/components/ui';
 import { Eyebrow, PageHeader, StickyBar, StudentBody, SubjectTile } from '@/features/student/parts';
 import { addDays, formatDayShort, formatIstTime, istDate, todayIst } from '@/lib/dates';
-import { useFeature } from '@/lib/useFeature';
+import { useSelfAbsence } from '@/features/policies/useSelfAbsence';
 
 import { useLeavePreview, useRequestLeave } from './queries';
 import { isRequestableRange, leaveSchema, type LeaveForm } from './schema';
@@ -29,7 +29,8 @@ type ReasonKind = (typeof REASONS)[number];
  */
 export function NewLeaveScreen() {
   const { t } = useTranslation();
-  const enabled = useFeature('selfAbsence');
+  const allowed = useSelfAbsence();
+  const enabled = allowed === true;
   const request = useRequestLeave();
   const error = useSaveError(request.error);
   const today = todayIst();
@@ -45,7 +46,8 @@ export function NewLeaveScreen() {
   const valid = isRequestableRange(fromDate, toDate);
   const preview = useLeavePreview(fromDate, toDate, enabled && valid);
 
-  if (!enabled) return <Redirect href="/student/me" />;
+  if (allowed === false) return <Redirect href="/student/me" />;
+  if (allowed === undefined) return null;
 
   const dayLabel = (day: string, index: number) =>
     index === 0 ? t('newLeave.today') : index === 1 ? t('newLeave.tomorrow') : formatDayShort(day);

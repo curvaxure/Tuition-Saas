@@ -42,7 +42,7 @@ import { cn } from '@/lib/cn';
 import { formatDate, todayIst } from '@/lib/dates';
 import { formatRupees } from '@/lib/money';
 import { useBreakpoint } from '@/lib/useBreakpoint';
-import { useFeature } from '@/lib/useFeature';
+import { useSelfAbsence } from '@/features/policies/useSelfAbsence';
 import type { MyDetails } from '@/services/profileApi';
 
 import {
@@ -133,7 +133,7 @@ function Identity({ me, wide }: { me: MyDetails | undefined; wide: boolean }) {
 
 function PhoneMe() {
   const { t } = useTranslation();
-  const selfAbsence = useFeature('selfAbsence');
+  const selfAbsence = useSelfAbsence() === true;
   const details = useMyDetails();
   const { total } = useYearAttendance();
   const { last } = useLastExam();
@@ -221,7 +221,7 @@ function PhoneMe() {
 
 function WideMe() {
   const { t } = useTranslation();
-  const selfAbsence = useFeature('selfAbsence');
+  const selfAbsence = useSelfAbsence() === true;
   const details = useMyDetails();
   const [tab, setTab] = useState<Tab>('attendance');
   const tabs: { key: Tab; label: string }[] = [

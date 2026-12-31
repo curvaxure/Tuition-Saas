@@ -18,7 +18,7 @@ import { sectionFor } from '@/features/auth/roleHome';
 import { useSession } from '@/features/auth/SessionProvider';
 import { useMyDetails } from '@/features/profile/queries';
 import { useBreakpoint } from '@/lib/useBreakpoint';
-import { useFeature } from '@/lib/useFeature';
+import { useSelfAbsence } from '@/features/policies/useSelfAbsence';
 
 import { navItemsFor, overflowItems, type NavItem } from './navConfig';
 import { OverflowList, OverflowTiles } from './OverflowList';
@@ -69,7 +69,7 @@ export function MoreScreen() {
 export function MeScreen() {
   const { t } = useTranslation();
   const { state } = useSession();
-  const selfAbsence = useFeature('selfAbsence');
+  const selfAbsence = useSelfAbsence() === true;
   const phone = useBreakpoint() === 'phone';
   if (state.status !== 'signedIn') return null;
   const { role, levels } = state.user.profile;
