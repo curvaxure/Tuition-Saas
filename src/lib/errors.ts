@@ -585,6 +585,17 @@ function weakPasswordError(error: unknown): AppError {
 }
 
 /**
+ * A detail read that failed because the item is gone or out of reach: our
+ * detail functions answer an empty result (not_found) or 42501 for both,
+ * so the screen shows "deleted or you no longer have access" (R3L-3).
+ */
+export function isGone(error: unknown): boolean {
+  if (error === null || error === undefined) return false;
+  const { code } = toAppError(error);
+  return code === 'not_found' || code === 'not_allowed' || code === 'gone';
+}
+
+/**
  * For an edit or delete of an item the person already had open. A missing
  * row (PGRST116 from .single(), P0002, a function's not_found, or an update
  * that matched 0 rows) means someone else deleted or changed it: 'gone'.

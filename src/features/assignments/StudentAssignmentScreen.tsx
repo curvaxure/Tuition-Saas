@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { CalendarDays, ClipboardList } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -8,6 +8,7 @@ import { FileViewer } from '@/components/files/FileViewer';
 import { Card, EmptyState, Icon, Text } from '@/components/ui';
 import { useSubjectTeachers } from '@/features/content/StudentClassroomScreen';
 import { PageHeader, StudentBody, SubjectTile } from '@/features/student/parts';
+import { isGone } from '@/lib/errors';
 import type { AssignmentDetail } from '@/services/assignmentsApi';
 
 import { closeNote } from './AssignmentsTab';
@@ -31,6 +32,10 @@ export function StudentAssignmentScreen() {
       pending={assignment.isPending}
       error={assignment.isError}
       onRetry={() => void assignment.refetch()}
+      gone={isGone(assignment.error)}
+      onBack={() =>
+        router.canGoBack() ? router.back() : router.replace('/student/classroom' as never)
+      }
     >
       {data ? (
         <StudentAnswer assignment={data} header={<Header data={data} />} />

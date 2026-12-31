@@ -395,6 +395,8 @@
     "notAllowed": "You don't have access to this. Ask your branch admin.",
     "storageFailed": "The file couldn't be saved. Try again, and tell the centre if it keeps failing.",
     "gone": "This was deleted or changed by someone else. Refresh to see the latest.",
+    "goneTitle": "Not available",
+    "goneOrNoAccess": "This was deleted or you no longer have access.",
     "changeRefused": "This can't be changed now. It may have been deleted or changed by someone else, or you may no longer have access. Refresh to see the latest.",
     "network": "No internet connection. Check your connection and try again.",
     "notFound": "This could not be found. It may have been removed.",

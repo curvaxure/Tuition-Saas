@@ -1,12 +1,21 @@
 // List-and-editor building blocks (built for the setup screens, Unit 08;
 // shared by accounts, Unit 11): section headers, in-place editor cards,
 // chips, tick lists, loading/error wrapper and the page body.
-import { Plus, type LucideIcon } from 'lucide-react-native';
+import { Plus, SearchX, type LucideIcon } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { Button, Card, Checkbox, ErrorState, Heading, SkeletonList, Text } from '@/components/ui';
+import {
+  Button,
+  Card,
+  Checkbox,
+  EmptyState,
+  ErrorState,
+  Heading,
+  SkeletonList,
+  Text,
+} from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 
@@ -245,18 +254,42 @@ export function QueryView({
   pending,
   error,
   onRetry,
+  gone = false,
+  onBack,
   children,
 }: {
   pending: boolean;
   error: boolean;
   onRetry: () => void;
+  /**
+   * The item was deleted, or the viewer can no longer see it (a moved
+   * student, an old link): shown as that, with a way back, instead of
+   * "Something went wrong" (R3L-3). Pass `isGone(query.error)`.
+   */
+  gone?: boolean;
+  onBack?: () => void;
   children: ReactNode;
 }) {
   if (pending) {
     return <SkeletonList />;
   }
+  if (error && gone) return <GoneState onBack={onBack} />;
   if (error) return <ErrorState onRetry={onRetry} />;
   return <>{children}</>;
+}
+
+/** "This was deleted or you no longer have access", with a Back button. */
+export function GoneState({ onBack }: { onBack?: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <EmptyState
+      icon={SearchX}
+      title={t('errors.goneTitle')}
+      message={t('errors.goneOrNoAccess')}
+      actionLabel={onBack ? t('shell.back') : undefined}
+      onAction={onBack}
+    />
+  );
 }
 
 /** Page body for list-and-editor screens: scrolls, with the standard padding. */
