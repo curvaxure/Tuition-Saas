@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import type { ReactElement } from 'react';
 
 import { ToastProvider } from '@/components/ui';
+import { levelsFromSwitches } from '@/lib/staffLevels';
 import type { ReportRows } from '@/services/reportsApi';
 
 import { periodProblem, ReportsScreen } from '../ReportsScreen';
@@ -13,7 +14,8 @@ const mockExport = jest.fn();
 const mockOpen = jest.fn(async (load: () => Promise<string>) => {
   await load();
 });
-let mockPermissions = ['reports', 'fees'];
+let mockPermissions: ('reports' | 'fees')[] = ['reports', 'fees'];
+const mockLevels = () => levelsFromSwitches(mockPermissions);
 
 jest.mock('expo-constants', () => ({ expoConfig: { name: 'Demo Tuition' } }));
 jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
@@ -40,7 +42,10 @@ jest.mock('@/features/auth/SessionProvider', () => ({
   useSession: () => ({
     state: {
       status: 'signedIn',
-      user: { userId: 'a1', profile: { role: 'admin', permissions: mockPermissions } },
+      user: {
+        userId: 'a1',
+        profile: { role: 'admin', permissions: mockPermissions, levels: mockLevels() },
+      },
     },
   }),
 }));
@@ -236,10 +241,10 @@ describe('ReportsScreen', () => {
     expect(mockFetch.mock.calls[0]?.[0]).toBe('attendance');
   });
 
-  it('explains when the Reports switch is off', async () => {
+  it('explains when Reports is at None', async () => {
     mockPermissions = ['fees'];
     await wrap(<ReportsScreen />);
-    expect(screen.getByText(/need the Reports switch/)).toBeTruthy();
+    expect(screen.getByText(/need Reports and exports at View or more/)).toBeTruthy();
     expect(mockFetch).not.toHaveBeenCalled();
   });
 });

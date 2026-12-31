@@ -24,7 +24,7 @@ import { useBreakpoint } from '@/lib/useBreakpoint';
 export function ParentShell() {
   const pathname = usePathname();
   const wide = useBreakpoint() !== 'phone';
-  const items = navItemsFor('parent', []);
+  const items = navItemsFor('parent');
   const active = activeItem(pathname, [...items, PROFILE_ITEMS.parent]);
   const onTabPage = active !== undefined && pathname === active.href;
 

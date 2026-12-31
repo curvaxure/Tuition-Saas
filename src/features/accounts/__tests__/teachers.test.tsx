@@ -299,14 +299,14 @@ describe('TeachersScreen', () => {
     expect(mockCalls).toEqual([]);
   });
 
-  it('is read-only without the Accounts switch', async () => {
+  it('is read-only with Teachers below Edit', async () => {
     mockPermissions = ['teacher_pay'];
     await renderScreen();
     expect(await screen.findByText('Ravi Joshi')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Add teacher' })).toBeNull();
     expect(
       screen.getByText(
-        'You can see teachers here. Adding and changing them needs the Accounts switch.',
+        'You can see teachers here. Adding and changing them needs Teachers at Edit.',
       ),
     ).toBeTruthy();
   });

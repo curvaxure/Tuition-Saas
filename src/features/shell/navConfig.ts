@@ -50,7 +50,8 @@ import type { FeatureName } from '../../../clients/types';
 import type { IconTileTone } from '@/components/ui';
 import type { RoleSection } from '@/features/auth/roleHome';
 import { isFeatureEnabled } from '@/lib/clientConfig';
-import type { AdminPermission, PlatformRole, Role } from '@/services/api';
+import { levelRights, noLevels, type StaffLevels, type StaffPermission } from '@/lib/staffLevels';
+import type { PlatformRole, Role } from '@/services/api';
 
 // ui-context.md "Navigation per role", matched to the SaaS canvas boards:
 // phone bottom bars from S-Home, T-Today, A-Dashboard and SA-People (the
@@ -125,8 +126,12 @@ export interface NavItem {
   icon: LucideIcon;
   /** Tile colour on the More page (canvas A-More .ico); neutral when unset. */
   tone?: IconTileTone;
-  /** Admin needs this switch on; hidden otherwise (not greyed). */
-  permission?: AdminPermission;
+  /**
+   * Office staff see it with any of these permissions at View or more and
+   * not at None (M5 levels); hidden otherwise, not greyed. The Centre head
+   * has every level.
+   */
+  level?: readonly StaffPermission[];
   superAdminOnly?: boolean;
   /** Not on the SuperAdmin's menu (covered by another item). */
   adminOnly?: boolean;
@@ -205,57 +210,80 @@ const STAFF: NavItem[] = [
   item('staff', 'index', { label: 'dashboard', icon: LayoutDashboard }),
   item('staff', 'super/branches', { label: 'branches', icon: Building2, superAdminOnly: true }),
   item('staff', 'super/people', { label: 'people', icon: Users, superAdminOnly: true }),
-  item('staff', 'students', { label: 'students', icon: GraduationCap, tone: 'b' }),
-  item('staff', 'teachers', { label: 'teachers', icon: Users, tone: 'p' }),
-  item('staff', 'timetable', { label: 'timetable', icon: CalendarDays, tone: 'b' }),
-  item('staff', 'attendance', { label: 'attendance', icon: ClipboardCheck, tone: 'g' }),
+  item('staff', 'students', {
+    label: 'students',
+    icon: GraduationCap,
+    tone: 'b',
+    level: ['students'],
+  }),
+  item('staff', 'teachers', { label: 'teachers', icon: Users, tone: 'p', level: ['teachers'] }),
+  item('staff', 'timetable', {
+    label: 'timetable',
+    icon: CalendarDays,
+    tone: 'b',
+    level: ['timetable'],
+  }),
+  item('staff', 'attendance', {
+    label: 'attendance',
+    icon: ClipboardCheck,
+    tone: 'g',
+    level: ['attendance'],
+  }),
   item('staff', 'chat', { label: 'chat', icon: MessagesSquare }),
   // With student leave switched off, kept only while requests still wait.
   item('staff', 'leave-requests', {
     label: 'leaveRequests',
     icon: CalendarOff,
     tone: 'r',
+    level: ['leave'],
     feature: 'selfAbsence',
   }),
-  item('staff', 'fees', { label: 'fees', icon: IndianRupee, tone: 'p', permission: 'fees' }),
-  item('staff', 'content', { label: 'content', icon: FolderOpen, tone: 'b' }),
+  item('staff', 'fees', {
+    label: 'fees',
+    icon: IndianRupee,
+    tone: 'p',
+    level: ['fees_record', 'fees_adjust'],
+  }),
+  item('staff', 'content', { label: 'content', icon: FolderOpen, tone: 'b', level: ['content'] }),
   item('staff', 'announcements', {
     label: 'announcements',
     icon: Megaphone,
     tone: 'y',
-    permission: 'announcements',
+    level: ['announcements'],
   }),
-  item('staff', 'exams', { label: 'exams', icon: FileCheck2, tone: 'p' }),
+  // Exams and results sit with content (roles doc: "Syllabus, content library,
+  // exams, results").
+  item('staff', 'exams', { label: 'exams', icon: FileCheck2, tone: 'p', level: ['content'] }),
   item('staff', 'enquiries', {
     label: 'enquiries',
     icon: PhoneCall,
     tone: 'b',
-    permission: 'enquiries',
+    level: ['enquiries'],
     feature: 'enquiries',
   }),
   item('staff', 'teacher-pay', {
     label: 'teacherPay',
     icon: Wallet,
     tone: 'g',
-    permission: 'teacher_pay',
+    level: ['teacher_pay'],
     feature: 'teacherPay',
   }),
   item('staff', 'promotion', {
     label: 'promotion',
     icon: ArrowUpRight,
     tone: 'y',
-    permission: 'academics',
+    level: ['setup'],
   }),
-  // Centre head: a phone tab; Office staff with the Reports switch: under More.
-  item('staff', 'reports', { label: 'reports', icon: BarChart3, tone: 'b', permission: 'reports' }),
-  item('staff', 'setup', { label: 'setup', icon: Settings2, permission: 'academics' }),
+  // Centre head: a phone tab; Office staff with Reports at View: under More.
+  item('staff', 'reports', { label: 'reports', icon: BarChart3, tone: 'b', level: ['reports'] }),
+  item('staff', 'setup', { label: 'setup', icon: Settings2, level: ['setup'] }),
   item('staff', 'audit-log', { label: 'auditLog', icon: History }),
-  // Office staff with the Accounts switch handle their branch's requests.
+  // Office staff with Students at View or more see their branch's requests.
   item('staff', 'super/consent-requests', {
     label: 'consentRequests',
     icon: FileCheck2,
     tone: 'y',
-    permission: 'accounts',
+    level: ['students'],
   }),
   // Canvas A-Deleted: enquiries and notes deleted in the last 30 days.
   item('staff', 'deleted', { label: 'deleted', icon: ArchiveRestore, tone: 'a' }),
@@ -474,21 +502,23 @@ export const SECTION_ROUTES: Record<RoleSection, NavItem[]> = {
 };
 
 /**
- * The menu items this person may see, in menu order. `keep` names items
+ * The menu items this person may see, in menu order. Office staff see an
+ * item at View or more of its permission (their own `levels`); the same
+ * list decides which routes the shell lets them open. `keep` names items
  * shown even though their feature is off (Leave requests while some wait).
  */
 export function navItemsFor(
   role: Role,
-  permissions: readonly AdminPermission[],
+  levels: StaffLevels = noLevels(),
   keep: readonly string[] = [],
 ): NavItem[] {
-  return itemsForRole(role, permissions).filter(
+  return itemsForRole(role, levels).filter(
     (entry) =>
       entry.feature === undefined || isFeatureEnabled(entry.feature) || keep.includes(entry.name),
   );
 }
 
-function itemsForRole(role: Role, permissions: readonly AdminPermission[]): NavItem[] {
+function itemsForRole(role: Role, levels: StaffLevels): NavItem[] {
   switch (role) {
     case 'student':
       return STUDENT;
@@ -502,7 +532,8 @@ function itemsForRole(role: Role, permissions: readonly AdminPermission[]): NavI
       return STAFF.filter(
         (entry) =>
           !entry.superAdminOnly &&
-          (entry.permission === undefined || permissions.includes(entry.permission)),
+          (entry.level === undefined ||
+            entry.level.some((permission) => levelRights(role, levels, permission).view)),
       );
   }
 }

@@ -136,12 +136,12 @@ describe('StaffLeaveScreen', () => {
     expect(screen.getByText(/Decided by Admin A/)).toBeTruthy();
   });
 
-  it('is read-only without the Academics switch', async () => {
+  it('is read-only with Leave approval below Edit', async () => {
     mockPermissions = [];
     await wrap(<StaffLeaveScreen />);
     await fireEvent.press(await screen.findByText('Aarav Shah'));
     expect(
-      screen.getByText('Only office staff with the Academics switch can approve or reject.'),
+      screen.getByText('Approving or rejecting needs Leave approval at Edit. Ask the Centre head.'),
     ).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Approve' })).toBeNull();
   });

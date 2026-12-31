@@ -112,7 +112,8 @@ export function EnquiryDetail({
   /** Wide: the enquiries list shown to the left. */
   list?: ReactNode;
   onBack: () => void;
-  onEdit: () => void;
+  /** Edit details; left out for office staff with Enquiries at View (read only). */
+  onEdit?: () => void;
   /** Wide: New enquiry (canvas top right). */
   onNew?: () => void;
 }) {
@@ -122,6 +123,7 @@ export function EnquiryDetail({
   const rights = useAccountRights('students');
   // Deleting needs Enquiries at Full (M5 levels: Full adds delete).
   const canDelete = useStaffRights('enquiries').full;
+  const readOnly = onEdit === undefined;
   const { state } = useSession();
   const me = state.status === 'signedIn' ? (state.user.profile.fullName ?? '') : '';
   const save = useSaveEnquiry();
@@ -177,7 +179,9 @@ export function EnquiryDetail({
       />
     ) : null;
 
-  const status = (
+  const status = readOnly ? (
+    <Text>{t(`enquiries.status.${enquiry.status}`)}</Text>
+  ) : (
     <ChoiceChips
       label={t('enquiries.fields.status')}
       value={enquiry.status}
@@ -197,7 +201,24 @@ export function EnquiryDetail({
       }))}
     />
   );
-  const followAndSource = (
+  const followAndSource = readOnly ? (
+    <View className="flex-row gap-3">
+      <View className="min-w-0 flex-1 gap-1">
+        <Text variant="label" tone="secondary">
+          {t('enquiries.fields.followUp')}
+        </Text>
+        <Text>
+          {open && enquiry.followUpOn ? formatDate(enquiry.followUpOn) : t('enquiries.noFollowUp')}
+        </Text>
+      </View>
+      <View className="min-w-0 flex-1 gap-1">
+        <Text variant="label" tone="secondary">
+          {t('enquiries.fields.source')}
+        </Text>
+        <Text>{t(`enquiries.source.${enquiry.source}`)}</Text>
+      </View>
+    </View>
+  ) : (
     <View className="flex-row gap-3">
       <View className="min-w-0 flex-1">
         <DateField
@@ -238,7 +259,7 @@ export function EnquiryDetail({
           />
         ))
       : null;
-  const noteInput = (
+  const noteInput = readOnly ? null : (
     <TextField
       label={t('enquiries.addNote')}
       placeholder={t('enquiries.notePlaceholder')}
@@ -306,12 +327,14 @@ export function EnquiryDetail({
             onPress={onBack}
           />
           <View className="flex-row gap-2.5">
-            <Button
-              label={t('enquiries.editDetails')}
-              icon={Pencil}
-              variant="outline"
-              onPress={onEdit}
-            />
+            {onEdit ? (
+              <Button
+                label={t('enquiries.editDetails')}
+                icon={Pencil}
+                variant="outline"
+                onPress={onEdit}
+              />
+            ) : null}
             {onNew ? <Button label={t('enquiries.add')} icon={Plus} onPress={onNew} /> : null}
           </View>
         </View>
@@ -416,25 +439,27 @@ export function EnquiryDetail({
         <Eyebrow>{t('enquiries.fields.notes')}</Eyebrow>
         {noteList ? <Card padded={false}>{noteList}</Card> : null}
         {noteInput}
-        <Card padded={false}>
-          <ListItem
-            left={<IconTile icon={Pencil} tone="n" />}
-            title={t('enquiries.editDetails')}
-            subtitle={t('enquiries.editDetailsSub')}
-            right={<Icon icon={ChevronRight} tone="muted" />}
-            onPress={onEdit}
-          />
-          {canDelete ? (
+        {onEdit ? (
+          <Card padded={false}>
             <ListItem
-              left={<IconTile icon={Trash2} tone="r" />}
-              title={t('enquiries.delete')}
-              subtitle={t('enquiries.deleteSub')}
+              left={<IconTile icon={Pencil} tone="n" />}
+              title={t('enquiries.editDetails')}
+              subtitle={t('enquiries.editDetailsSub')}
               right={<Icon icon={ChevronRight} tone="muted" />}
-              onPress={() => setAsking(true)}
-              divider
+              onPress={onEdit}
             />
-          ) : null}
-        </Card>
+            {canDelete ? (
+              <ListItem
+                left={<IconTile icon={Trash2} tone="r" />}
+                title={t('enquiries.delete')}
+                subtitle={t('enquiries.deleteSub')}
+                right={<Icon icon={ChevronRight} tone="muted" />}
+                onPress={() => setAsking(true)}
+                divider
+              />
+            ) : null}
+          </Card>
+        ) : null}
       </ScrollView>
       {confirm}
     </View>
