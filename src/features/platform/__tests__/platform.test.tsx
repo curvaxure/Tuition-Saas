@@ -246,7 +246,9 @@ describe('Support sign-in', () => {
   it('needs the owner’s grant', async () => {
     mockCentre = centre();
     await renderWith(<SupportScreen centreId="c1" />);
-    expect(await screen.findByText(/No institute has allowed support access/)).toBeTruthy();
+    expect(
+      await screen.findByText(/^Demo Tuition Classes has not allowed support access right now/),
+    ).toBeTruthy();
   });
 
   it('needs a reason, then starts a logged session', async () => {
@@ -254,6 +256,9 @@ describe('Support sign-in', () => {
     await renderWith(<SupportScreen centreId="c1" />);
     await fireEvent.press(await screen.findByRole('button', { name: 'Start support session' }));
     expect(await screen.findByText(/A reason is needed/)).toBeTruthy();
+    // The grant's end time, not a raw placeholder.
+    expect(screen.queryByText(/\{\{time\}\}/)).toBeNull();
+    expect(screen.getByText(/The owner allowed access until \S/)).toBeTruthy();
     await fireEvent.changeText(
       screen.getByLabelText('Why do you need access? *'),
       'Ticket: fee import',
