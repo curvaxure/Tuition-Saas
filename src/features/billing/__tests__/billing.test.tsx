@@ -5,14 +5,7 @@ import type { ReactElement } from 'react';
 import { Linking } from 'react-native';
 
 import { ToastProvider } from '@/components/ui';
-import type {
-  Billing,
-  CentreStateInfo,
-  Invoice,
-  MyPlan,
-  Plan,
-  Quote,
-} from '@/services/billingApi';
+import type { Billing, CentreStateInfo, Invoice, MyPlan, Plan, Quote } from '@/services/billingApi';
 
 import { BillingScreen } from '../BillingScreen';
 import { ChangePlanScreen } from '../ChangePlanScreen';
@@ -332,7 +325,9 @@ describe('plan states', () => {
     mockCentreState.mockResolvedValue(centreState({ paused_reason: 'platform' }));
     await wrap(<PausedScreen />);
     expect(
-      await screen.findByText(/^Your account was paused by our team\. Talk to us to turn it back on\./),
+      await screen.findByText(
+        /^Your account was paused by our team\. Talk to us to turn it back on\./,
+      ),
     ).toBeTruthy();
     expect(screen.queryByText(/free trial/)).toBeNull();
     expect(screen.queryByRole('button', { name: 'Pick a plan and continue' })).toBeNull();
