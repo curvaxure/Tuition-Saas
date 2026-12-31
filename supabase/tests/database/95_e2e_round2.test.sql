@@ -6,7 +6,7 @@
 -- queued for purge.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(28);
+select plan(37);
 
 -- fixtures (same block in every test file)
 insert into auth.users (id, aud, role, email) values
@@ -251,6 +251,38 @@ set local role authenticated;
 select throws_ok($$ insert into public.branches (code, name) values ('TSTX', 'Office branch') $$, '42501', null,
   'office staff still cannot add a branch');
 reset role;
+
+-- 6. PLAT-3 / PLAT-2: a paused centre's billing reads get past check_request
+update public.centres set status = 'paused', paused_at = now(), paused_reason = 'unpaid'
+where id = 'c0000000-0000-4000-8000-00000000000c';
+select set_config('request.method', 'POST', true);
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000033","role":"authenticated"}', true);
+set local role authenticated;
+select is(public.my_gate(), 'paused', 'the paused centre''s head stops at the paused gate');
+select set_config('request.path', '/rest/v1/rpc/my_billing', true);
+select lives_ok($$ select public.check_request() $$, 'the head may read billing while paused');
+select set_config('request.path', '/rpc/public_plans', true);
+select lives_ok($$ select public.check_request() $$, 'and the plans');
+select set_config('request.path', '/rpc/billing_quote', true);
+select lives_ok($$ select public.check_request() $$, 'and a price for a plan');
+select set_config('request.path', '/rpc/my_centre_state', true);
+select lives_ok($$ select public.check_request() $$, 'and why the centre is paused');
+select set_config('request.path', '/rpc/save_announcement', true);
+select throws_ok($$ select public.check_request() $$, '42501', null, 'but nothing else');
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000034","role":"authenticated"}', true);
+select set_config('request.path', '/rpc/my_centre_state', true);
+select lives_ok($$ select public.check_request() $$, 'office staff of a paused centre may read why it is paused');
+select set_config('request.path', '/rpc/my_billing', true);
+select throws_ok($$ select public.check_request() $$, '42501', null, 'but not the billing reads');
+reset role;
+update public.centres set status = 'closed', closed_at = now(), delete_after = now() + interval '30 days'
+where id = 'c0000000-0000-4000-8000-00000000000c';
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000033","role":"authenticated"}', true);
+set local role authenticated;
+select throws_ok($$ select public.check_request() $$, '42501', null, 'a closed centre''s head cannot open billing');
+reset role;
+select set_config('request.path', '', true);
+select set_config('request.method', '', true);
 
 select * from finish();
 rollback;

@@ -19,6 +19,12 @@
 --    insert returns must pass branches_select, and my_branches() (stable)
 --    cannot see the row being inserted. The Centre head now reads every
 --    branch of their own centre directly.
+-- 6. PLAT-3 (and PLAT-2): a paused centre's people could not read why it
+--    is paused, and its Centre head could not open the plan picker:
+--    check_request() refused every call but my_gate and give_consent. A
+--    paused gate now allows my_centre_state for everyone, and the billing
+--    reads the paused, plans and return screens need for the Centre head
+--    of a paused (not closed) centre.
 
 -- 1 -------------------------------------------------------------------
 drop policy if exists exam_marks_select on public.exam_marks;
@@ -206,5 +212,55 @@ create policy branches_select on public.branches
     id = any (public.my_branches())
     or (public.my_role() = 'super_admin' and centre_id = public.my_centre())
   );
+
+-- 6 -------------------------------------------------------------------
+create or replace function public.check_request()
+returns void
+language plpgsql
+stable
+set search_path = ''
+as $$
+declare
+  v_path text;
+  v_method text;
+begin
+  if current_user::text <> 'authenticated' then
+    return;
+  end if;
+  if public.current_user_id() is null or public.my_gate_ok() then
+    return;
+  end if;
+  if public.is_platform_staff() then
+    return;
+  end if;
+  v_path := regexp_replace(coalesce(current_setting('request.path', true), ''), '^/rest/v1', '');
+  v_method := coalesce(current_setting('request.method', true), '');
+  if v_path in ('/rpc/my_gate', '/rpc/give_consent')
+     or (v_method in ('GET', 'HEAD') and v_path in (
+       '/profiles', '/admin_permissions', '/branches', '/academic_years', '/policy_versions'))
+  then
+    return;
+  end if;
+  -- A paused (or closed) centre: everyone may read why; the Centre head
+  -- of a paused centre may also pick a plan and pay (the paused, plans
+  -- and return screens, and billing-checkout as the caller).
+  if public.my_gate() = 'paused' then
+    if v_path = '/rpc/my_centre_state' then
+      return;
+    end if;
+    if public.my_account_role() = 'super_admin'
+       and (select s.state from public.my_centre_state() s) = 'paused'
+       and v_path in ('/rpc/my_billing', '/rpc/my_plan', '/rpc/public_plans',
+                      '/rpc/billing_quote', '/rpc/coupon_quote', '/rpc/save_billing_details')
+    then
+      return;
+    end if;
+  end if;
+  raise exception 'Finish the account steps first' using errcode = '42501', hint = 'gate';
+end;
+$$;
+
+revoke execute on function public.check_request() from public;
+grant execute on function public.check_request() to anon, authenticated, service_role;
 
 select public.adopt_definer_functions();
