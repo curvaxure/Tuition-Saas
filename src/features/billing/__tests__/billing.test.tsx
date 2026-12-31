@@ -193,7 +193,7 @@ describe('Plan and billing', () => {
     expect(screen.getByText('Next payment 19 Jan 2027 · UPI autopay · demo@okbank')).toBeTruthy();
     expect(screen.getByText('142 of 300')).toBeTruthy();
     expect(screen.getByText('12.4 of 50 GB')).toBeTruthy();
-    expect(screen.getByText('Switch to yearly, save [X]%')).toBeTruthy();
+    expect(screen.getByText('Switch to yearly')).toBeTruthy();
     expect(screen.getByText('INV-2026-0012')).toBeTruthy();
     expect(screen.getByText('27AAAAA0000A1Z5')).toBeTruthy();
   });

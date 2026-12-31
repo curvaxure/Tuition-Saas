@@ -23,7 +23,8 @@ export interface BillingSummary {
   billedLine: string;
   /** Yearly offer: on a paid monthly plan only. */
   canSwitchYearly: boolean;
-  savePct: string;
+  /** Null when no yearly saving can be named. */
+  savePct: string | null;
   /** Usable until (cancelled), or null. */
   endsOn: string | null;
   /** Cancel is offered: a running paid plan with a subscription. */
@@ -110,10 +111,7 @@ export function billingSummary(billing: Billing, t: TFunction): BillingSummary {
       !billing.plan.is_custom &&
       !yearly &&
       ['active', 'past_due'].includes(billing.state),
-    savePct:
-      billing.yearly_saving_pct === null
-        ? t('billing.savePctUnknown')
-        : String(billing.yearly_saving_pct),
+    savePct: billing.yearly_saving_pct === null ? null : String(billing.yearly_saving_pct),
     endsOn: billing.cancel_at ? formatMomentDate(billing.cancel_at) : null,
     canCancel: billing.has_subscription && ['active', 'past_due'].includes(billing.state),
     periodEnd,

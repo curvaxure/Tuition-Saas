@@ -108,7 +108,9 @@ export function BillingPhone({
         >
           <IconTile icon={Tag} tone="white" />
           <Text className="flex-1 font-bold text-label">
-            {t('billing.switchYearly', { pct: summary.savePct })}
+            {summary.savePct === null
+              ? t('billing.switchYearlyPlain')
+              : t('billing.switchYearly', { pct: summary.savePct })}
           </Text>
           <Icon icon={ChevronRight} size={20} tone="primary" />
         </Pressable>

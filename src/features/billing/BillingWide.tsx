@@ -102,7 +102,9 @@ export function BillingWide({
                 <IconTile icon={Tag} tone="white" />
                 <View className="flex-1">
                   <Text className="font-bold text-label">
-                    {t('billing.switchYearlyLong', { pct: summary.savePct })}
+                    {summary.savePct === null
+                      ? t('billing.switchYearlyLongPlain')
+                      : t('billing.switchYearlyLong', { pct: summary.savePct })}
                   </Text>
                   <Text variant="small" tone="secondary">
                     {t('billing.switchYearlyHelp')}
