@@ -56,3 +56,8 @@ export async function readBase64(uri: string): Promise<string> {
     throw new AppError('not_found', { cause: error });
   }
 }
+
+/** Web only: the browser's online signal. The apps have none, so false. */
+export function browserOnline(): boolean {
+  return false;
+}

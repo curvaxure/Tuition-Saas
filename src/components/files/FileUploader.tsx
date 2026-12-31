@@ -7,6 +7,7 @@ import { Button, ProgressBar, Text } from '@/components/ui';
 import { AppError, toAppError } from '@/lib/errors';
 import { ALL_TYPES, IMAGE_TYPES, type FileMimeType } from '@/lib/files';
 import { uploadFile, type LocalFile, type UploadTarget } from '@/services/fileService';
+import { browserOnline } from '@/services/fileTransfer';
 import { pickFile, type PickSource } from '@/services/filePicker';
 
 export interface FileUploaderProps {
@@ -26,6 +27,18 @@ type State =
   | { step: 'idle' }
   | { step: 'uploading'; name: string; fraction: number }
   | { step: 'failed'; error: AppError; file: LocalFile | null };
+
+/**
+ * A failed upload. "No internet connection" only when the browser is
+ * offline: online, a request that got no answer is storage or the server
+ * refusing it (a bucket without a CORS rule), so it gets the storage message.
+ */
+function uploadError(error: unknown): AppError {
+  const appError = toAppError(error);
+  return appError.code === 'network' && browserOnline()
+    ? new AppError('storage_failed', { cause: appError })
+    : appError;
+}
 
 /** Pick, shrink images, upload with progress, then hand over the file id. */
 export function FileUploader({
@@ -49,7 +62,7 @@ export function FileUploader({
       await onUploaded(fileId, file);
       setState({ step: 'idle' });
     } catch (error) {
-      setState({ step: 'failed', error: toAppError(error), file });
+      setState({ step: 'failed', error: uploadError(error), file });
     }
   };
 

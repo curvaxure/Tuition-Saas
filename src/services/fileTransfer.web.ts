@@ -2,6 +2,22 @@
 // which fetch reads; XMLHttpRequest reports upload progress.
 import { AppError } from '@/lib/errors';
 
+/** The browser says it is online (false where there is no such signal). */
+export function browserOnline(): boolean {
+  return typeof navigator !== 'undefined' && navigator.onLine === true;
+}
+
+/**
+ * The PUT failed before any answer. With the browser online that is storage
+ * refusing the request (a bucket without a CORS rule fails this way), not
+ * a lost connection, so it gets the storage message.
+ */
+function noAnswer(what: string): AppError {
+  return browserOnline()
+    ? new AppError('storage_failed', { cause: new Error(`R2 PUT ${what} while online`) })
+    : new AppError('network');
+}
+
 async function readBlob(uri: string): Promise<Blob> {
   try {
     return await (await fetch(uri)).blob();
@@ -33,8 +49,8 @@ export async function putFile(
         ? resolve()
         : // Storage refused the file (not a permission problem of the person).
           reject(new AppError('storage_failed', { cause: new Error(`R2 PUT ${xhr.status}`) }));
-    xhr.onerror = () => reject(new AppError('network'));
-    xhr.ontimeout = () => reject(new AppError('network'));
+    xhr.onerror = () => reject(noAnswer('failed'));
+    xhr.ontimeout = () => reject(noAnswer('timed out'));
     xhr.send(body);
   });
 }
