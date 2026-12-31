@@ -15,7 +15,14 @@ import { useBreakpoint } from '@/lib/useBreakpoint';
 import type { CentreSetup } from '@/services/onboardingApi';
 import { useTheme } from '@/theme/ThemeProvider';
 
-import { firstOpenStep, LAST, showsTrial, STEP_KEYS, trialDaysLeft, type StepKey } from './progress';
+import {
+  firstOpenStep,
+  LAST,
+  showsTrial,
+  STEP_KEYS,
+  trialDaysLeft,
+  type StepKey,
+} from './progress';
 import { useCentreSetup } from './queries';
 import { StepSaveProvider } from './stepContext';
 import { AcademicsStep } from './steps/AcademicsStep';

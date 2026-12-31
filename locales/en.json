@@ -3781,6 +3781,8 @@
       "nameRequired": "Enter the branch name.",
       "limit_one": "Your trial allows {{count}} branch. Solo: 1 branch. Institute: up to 3. Pro and Enterprise: as many as you need.",
       "limit_other": "Your trial allows {{count}} branches. Solo: 1 branch. Institute: up to 3. Pro and Enterprise: as many as you need.",
+      "planLimit_one": "Your plan allows {{count}} branch.",
+      "planLimit_other": "Your plan allows {{count}} branches.",
       "unlimited": "Add as many branches as you need."
     },
     "academics": {
