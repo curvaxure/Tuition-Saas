@@ -15,6 +15,10 @@
 -- 3. R2SEC-2: restore_item('note') brings the note's file back as well.
 -- 4. R2SEC-4: can_act() was true for a Centre head on any branch id; it
 --    now checks that the branch belongs to the caller's centre.
+-- 5. R2STAFF-1: adding a branch failed for a Centre head: the row the
+--    insert returns must pass branches_select, and my_branches() (stable)
+--    cannot see the row being inserted. The Centre head now reads every
+--    branch of their own centre directly.
 
 -- 1 -------------------------------------------------------------------
 drop policy if exists exam_marks_select on public.exam_marks;
@@ -191,5 +195,16 @@ as $$
   end
   ), false);
 $$;
+
+-- 5 -------------------------------------------------------------------
+-- my_branches() already lists every branch of the head's centre; this
+-- clause also covers the row a head's insert returns.
+drop policy if exists branches_select on public.branches;
+create policy branches_select on public.branches
+  for select to authenticated
+  using (
+    id = any (public.my_branches())
+    or (public.my_role() = 'super_admin' and centre_id = public.my_centre())
+  );
 
 select public.adopt_definer_functions();

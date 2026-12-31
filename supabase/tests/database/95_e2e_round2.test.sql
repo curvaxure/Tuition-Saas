@@ -6,7 +6,7 @@
 -- queued for purge.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(24);
+select plan(28);
 
 -- fixtures (same block in every test file)
 insert into auth.users (id, aud, role, email) values
@@ -238,6 +238,19 @@ select ok(not public.can_act('reports', '2c000000-0000-4000-8000-00000000000c'),
 select ok(not public.can_act('reports', '2c000000-0000-4000-8000-0000000000ff'), 'nor on a branch that does not exist');
 select throws_ok($$ select public.check_report_access('2c000000-0000-4000-8000-00000000000c', false) $$, '42501', null,
   'so a report for another centre''s branch is refused');
+
+-- 5. R2STAFF-1: the Centre head's new branch comes back from the insert
+select lives_ok($$ insert into public.branches (code, name) values ('TSTN', 'Test New') returning id $$,
+  'a Centre head adds a branch and reads it back (insert ... returning)');
+select is((select count(*)::int from public.branches where code = 'TSTN'), 1, 'the new branch is listed');
+select is((select count(*)::int from public.branches where id = '2c000000-0000-4000-8000-00000000000c'), 0,
+  'another centre''s branch stays hidden');
+reset role;
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000002","role":"authenticated"}', true);
+set local role authenticated;
+select throws_ok($$ insert into public.branches (code, name) values ('TSTX', 'Office branch') $$, '42501', null,
+  'office staff still cannot add a branch');
+reset role;
 
 select * from finish();
 rollback;
