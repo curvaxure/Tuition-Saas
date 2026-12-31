@@ -4961,7 +4961,8 @@
       "deleteBody": "Nobody is on this plan. It is removed from the website and the console.",
       "deleted": "Plan deleted",
       "ownerOnly": "Only the platform owner changes plans and prices.",
-      "invalidNumber": "Use whole numbers"
+      "invalidNumber": "Use whole numbers",
+      "tooLarge": "Too large. Use at most {{max}}."
     },
     "coupons": {
       "title": "Coupons",

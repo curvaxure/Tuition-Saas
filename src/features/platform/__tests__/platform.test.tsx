@@ -8,7 +8,7 @@ import type { CentreDetail, Coupon, PlatformPlan } from '@/services/platformApi'
 import { couponInput, CouponsScreen, discountText } from '../CouponsScreen';
 import { compactRupees } from '../format';
 import { activityText, InstituteScreen } from '../InstituteScreen';
-import { inputOf, PlansScreen, wholeOrNull, draftOf } from '../PlansScreen';
+import { inputOf, numberProblem, PlansScreen, wholeOrNull, draftOf } from '../PlansScreen';
 import { SupportScreen } from '../SupportScreen';
 import { TeamScreen } from '../TeamScreen';
 
@@ -152,6 +152,17 @@ describe('console helpers', () => {
       student_limit: null,
     });
     expect(inputOf('growth', { ...draft, staff: 'ten' })).toBeNull();
+  });
+
+  it('refuses a price too large to save instead of failing on save', () => {
+    const draft = draftOf(plan('growth', 'Institute'), 'New');
+    expect(numberProblem('monthly', '99999999999')).toBe('tooLarge');
+    expect(numberProblem('monthly', '2,00,00,000')).toBeNull();
+    expect(numberProblem('students', '12.5')).toBe('invalid');
+    expect(inputOf('growth', { ...draft, monthly: '99999999999' })).toBeNull();
+    expect(inputOf('growth', { ...draft, monthly: '20000000' })).toMatchObject({
+      monthly_price_paise: 2_000_000_000,
+    });
   });
 
   it('checks coupon codes and ranges', () => {
