@@ -1,4 +1,5 @@
 import { Card } from '@/components/ui/Card';
+import { FitText } from '@/components/ui/FitText';
 import { Text } from '@/components/ui/Text';
 
 import { Sparkline } from './Sparkline';
@@ -33,9 +34,9 @@ export function StatCard({
       <Text variant="small" tone="secondary">
         {label}
       </Text>
-      <Text variant="display" numberOfLines={1} adjustsFontSizeToFit>
+      <FitText variant="display" maxSize={28}>
         {value}
-      </Text>
+      </FitText>
       {change ? (
         <Text
           variant="caption"
