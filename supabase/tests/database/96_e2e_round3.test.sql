@@ -2,7 +2,7 @@
 -- back to a branch they were in earlier in the year.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(36);
+select plan(51);
 
 
 -- fixtures (same block in every test file)
@@ -197,6 +197,9 @@ insert into auth.users (id, aud, role, email) values
 insert into public.profiles (id, centre_id, role, username, full_name, is_active, must_change_password) values
   ('10000000-0000-4000-8000-000000000009', (select centre_id from public.profiles where id = '10000000-0000-4000-8000-000000000005'),
    'student', 'TSTA88909', 'Test Student Nine', true, false);
+insert into public.consents (student_id, policy_version_id, method, given_by_name, relation)
+  (select '10000000-0000-4000-8000-000000000009', v.id, 'app', 'Test Parent Nine', 'mother'
+   from public.policy_versions v where v.is_current);
 insert into public.students (id, branch_id, admission_no, parent_name) values
   ('10000000-0000-4000-8000-000000000009', '20000000-0000-4000-8000-00000000000a', 'TSTA88909', 'Test Parent Nine');
 insert into public.enrolments (student_id, batch_id) values
@@ -220,6 +223,58 @@ select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-0000000
 select lives_ok($$ select public.add_fee_adjustment(current_setting('test.plan9')::uuid, 'fine', 100, 'Cheque bounced') $$, 'an unwaived fine');
 reset role;
 select is((select st.covered_paise from public.fee_installment_status(current_setting('test.plan9')::uuid) st where st.seq = 1), 300::bigint, 'does not change what the payments covered');
+
+-- 4. R3STAFF-1: with student fee alerts Off only the family is told.
+-- Student 9's family email is meera@family.test; parent 61 (Meera) uses
+-- the same address, parent 62 (Ravi) another. Student 9 has a phone.
+select set_config('request.jwt.claims', '', true);
+update public.students set parent_email = 'meera@family.test' where id = '10000000-0000-4000-8000-000000000009';
+insert into auth.users (id, aud, role, email) values
+  ('10000000-0000-4000-8000-000000000061', 'authenticated', 'authenticated', 'meera@login.tuition.test'),
+  ('10000000-0000-4000-8000-000000000062', 'authenticated', 'authenticated', 'ravi@login.tuition.test');
+insert into public.profiles (id, centre_id, role, username, full_name, is_active, must_change_password, contact_email) values
+  ('10000000-0000-4000-8000-000000000061', (select centre_id from public.profiles where id = '10000000-0000-4000-8000-000000000009'),
+   'parent', 'r3-meera', 'Meera Nine', true, false, 'Meera@Family.test'),
+  ('10000000-0000-4000-8000-000000000062', (select centre_id from public.profiles where id = '10000000-0000-4000-8000-000000000009'),
+   'parent', 'r3-ravi', 'Ravi Nine', true, false, 'ravi@work.test');
+insert into public.parent_links (parent_id, student_id, relation) values
+  ('10000000-0000-4000-8000-000000000061', '10000000-0000-4000-8000-000000000009', 'mother'),
+  ('10000000-0000-4000-8000-000000000062', '10000000-0000-4000-8000-000000000009', 'father');
+insert into public.push_tokens (user_id, token, platform) values
+  ('10000000-0000-4000-8000-000000000009', 'ExponentPushToken[r3-nine]', 'android');
+insert into public.centre_policies (centre_id, student_fee_alerts)
+  values ((select centre_id from public.profiles where id = '10000000-0000-4000-8000-000000000009'), 'off')
+  on conflict (centre_id) do update set student_fee_alerts = 'off';
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+select is((select count(*)::int from public.send_fee_reminders(array[current_setting('test.plan9')::uuid]) r where r.sent), 1, 'the office sends a fee reminder');
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000009","role":"authenticated"}', true);
+select is((select count(*)::int from public.notifications where kind = 'fee_reminder'), 0, 'with fee alerts Off the student does not see it');
+select is(jsonb_array_length(public.student_fees('10000000-0000-4000-8000-000000000009') -> 'reminders'), 0, 'nor the office''s reminder on My fees');
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000061","role":"authenticated"}', true);
+select is((select count(*)::int from public.notifications where kind = 'fee_reminder' and data ->> 'screen' = '/parent/fees'), 1, 'a parent login is told, pointing at the parent''s fees page');
+select is(jsonb_array_length(public.student_fees('10000000-0000-4000-8000-000000000009') -> 'reminders'), 1, 'and sees the reminder on the child''s fees');
+reset role;
+select set_config('request.jwt.claims', '', true);
+select is((select string_agg(o.channel, ',' order by o.channel) from public.notification_outbox o join public.notifications n on n.id = o.notification_id where n.user_id = '10000000-0000-4000-8000-000000000009' and n.kind = 'fee_reminder'), 'email', 'the family email still goes, with no push to the student''s phone');
+select is((select count(*)::int from public.notification_outbox o join public.notifications n on n.id = o.notification_id where n.user_id = '10000000-0000-4000-8000-000000000061' and o.channel = 'email'), 0, 'no second email to the same family address');
+select is((select count(*)::int from public.notification_outbox o join public.notifications n on n.id = o.notification_id where n.user_id = '10000000-0000-4000-8000-000000000062' and o.channel = 'email'), 1, 'a parent with another address gets an email');
+select isnt(public.notify('10000000-0000-4000-8000-000000000009', 'late_fee', 'Late fee added', 'Pay soon', '{}', null, false), null, 'the nightly late fee notice');
+select isnt(public.notify('10000000-0000-4000-8000-000000000009', 'announcement', 'Holiday', 'Closed Monday', '{}', null, false), null, 'and an announcement');
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000009","role":"authenticated"}', true);
+select is((select string_agg(kind, ',') from public.notifications), 'announcement', 'the student sees only the announcement');
+reset role;
+select set_config('request.jwt.claims', '', true);
+update public.centre_policies set student_fee_alerts = 'on' where centre_id = (select centre_id from public.profiles where id = '10000000-0000-4000-8000-000000000009');
+select isnt(public.notify('10000000-0000-4000-8000-000000000009', 'refund_recorded', 'Refund recorded', 'Rs 2 refunded', '{}', null, true), null, 'with fee alerts On a refund notice');
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000009","role":"authenticated"}', true);
+select is((select count(*)::int from public.notifications where kind = 'refund_recorded'), 1, 'reaches the student');
+select is(jsonb_array_length(public.student_fees('10000000-0000-4000-8000-000000000009') -> 'reminders'), 1, 'who now sees the reminder on My fees too');
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000062","role":"authenticated"}', true);
+select is((select count(*)::int from public.notifications where kind = 'refund_recorded'), 1, 'and the parents as well');
+reset role;
 
 select * from finish();
 rollback;

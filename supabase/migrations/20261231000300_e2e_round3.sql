@@ -33,6 +33,19 @@
 --    add_fee_adjustment cap waivers at the fines), and fines are not
 --    installments. Waivers now only offset fines (in the same function
 --    as fix 1, above).
+-- 4. R3STAFF-1: the centre policy student_fee_alerts ("Fee alerts shown to
+--    students", default Off) was stored but read nowhere. Fee notices all
+--    go through notify() (reminder, receipt, cancelled payment, refund,
+--    late fee), so notify() now applies it: the student's linked parent
+--    logins always get the notice (in the app and by push; by email only
+--    when their address is not the family address below), and the student
+--    gets it only when the policy is On. With Off the student's row is
+--    still written, marked audience 'family_email', so the email to the
+--    family address (students.parent_email) still goes and the reminder
+--    log stays as before, but the row is hidden from the student
+--    (notifications_select) and no push goes to the student's device.
+--    student_fees() also leaves out the office's reminder messages for
+--    the student (parents and staff still see them).
 
 -- 1 -------------------------------------------------------------------
 alter table public.fee_plans
@@ -413,6 +426,108 @@ begin
   return (select internal.centre_state(c) from public.centres c where c.id = p_id);
 end;
 $$;
+
+-- 4 -------------------------------------------------------------------
+create or replace function internal.student_fee_alerts_on(p_student uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce((
+    select cp.student_fee_alerts = 'on'
+    from public.profiles p
+    join public.centre_policies cp on cp.centre_id = p.centre_id
+    where p.id = p_student), false);
+$$;
+revoke execute on function internal.student_fee_alerts_on(uuid) from public, anon, authenticated;
+grant execute on function internal.student_fee_alerts_on(uuid) to app_definer;
+
+-- notify: from 20261211000400_lecture_changes.sql, plus fee notices for a
+-- student as described above.
+create or replace function public.notify(
+  p_user uuid,
+  p_kind text,
+  p_title text,
+  p_body text,
+  p_data jsonb default '{}'::jsonb,
+  p_branch uuid default null,
+  p_email boolean default true
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  new_id uuid;
+  muted boolean;
+  v_who public.profiles;
+  v_family_only boolean := false;
+  v_family_email text;
+  v_parent uuid;
+  v_data jsonb := coalesce(p_data, '{}'::jsonb);
+begin
+  select * into v_who from public.profiles p
+  where p.id = p_user and p.is_active and p.deleted_at is null and p.anonymised_at is null;
+  if v_who.id is null then
+    return null;
+  end if;
+
+  if v_who.role = 'student'
+     and p_kind in ('fee_reminder', 'fee_receipt', 'fee_reversed', 'refund_recorded', 'late_fee') then
+    v_family_email := lower(nullif(btrim(coalesce(public.email_of(p_user), '')), ''));
+    for v_parent in
+      select l.parent_id from public.parent_links l where l.student_id = p_user
+    loop
+      perform public.notify(v_parent, p_kind,
+        left(btrim(p_title) || ' · ' || v_who.full_name, 120), p_body,
+        v_data || jsonb_build_object('screen', '/parent/fees', 'student_id', p_user),
+        p_branch,
+        p_email and (v_family_email is null
+                     or lower(btrim(coalesce(public.email_of(v_parent), ''))) <> v_family_email));
+    end loop;
+    if not internal.student_fee_alerts_on(p_user) then
+      v_family_only := true;
+      v_data := v_data || jsonb_build_object('audience', 'family_email');
+    end if;
+  end if;
+
+  insert into public.notifications (user_id, branch_id, kind, title, body, data)
+  values (p_user, p_branch, p_kind, btrim(p_title), p_body, v_data)
+  returning id into new_id;
+
+  muted := p_kind = 'announcement' and coalesce(
+    (select s.mute_announcements from public.notification_settings s where s.user_id = p_user),
+    false);
+  if muted then
+    return new_id;
+  end if;
+
+  if p_email and public.email_of(p_user) is not null then
+    insert into public.notification_outbox (notification_id, user_id, channel)
+    values (new_id, p_user, 'email');
+  end if;
+  if not v_family_only and exists (select 1 from public.push_tokens t where t.user_id = p_user) then
+    insert into public.notification_outbox (notification_id, user_id, channel)
+    values (new_id, p_user, 'push');
+  end if;
+  return new_id;
+end;
+$$;
+
+-- A student does not see a fee notice meant only for the family email.
+alter policy notifications_select on public.notifications
+  using (user_id = public.current_user_id()
+         and coalesce(data ->> 'audience', '') <> 'family_email');
+
+-- student_fees: the office's reminder messages are fee alerts too.
+select internal.patch_function('public.student_fees(uuid, uuid)'::regprocedure,
+  'where fr.plan_id = v_plan.id',
+  'where fr.plan_id = v_plan.id
+          and (public.current_user_id() is distinct from p_student
+               or internal.student_fee_alerts_on(p_student))');
 
 -- Definer functions made above run as app_definer (tenancy rule).
 select public.adopt_definer_functions();
