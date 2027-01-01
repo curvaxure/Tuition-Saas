@@ -136,10 +136,10 @@ function LeaveDetail({
   const [note, setNote] = useState('');
   const [noteError, setNoteError] = useState<string | null>(null);
   const showLectures = leave.status === 'pending' || leave.status === 'approved';
-  const rows = lectures.data ?? [];
-  const covered = rows.filter(
-    (row) => row.status === 'cancelled' || row.teacherId !== leave.teacherId,
-  ).length;
+  // Only lectures still to come need a substitute: over or cancelled ones
+  // are left out of the count (R3L-6).
+  const rows = needingCover(lectures.data ?? []);
+  const covered = rows.filter((row) => row.teacherId !== leave.teacherId).length;
 
   const send = (approve: boolean) => {
     if (!approve && !note.trim()) {
@@ -263,11 +263,14 @@ function LeaveLectures({
 }) {
   const { t } = useTranslation();
   const lectures = useLeaveLectures(leave.id, branchId);
-  const rows = lectures.data ?? [];
+  // Lectures still to come first; over and cancelled ones after them.
+  const all = lectures.data ?? [];
+  const open = needingCover(all);
+  const rows = [...open, ...all.filter((row) => !open.includes(row))];
   return (
     <View className="gap-2">
       <Eyebrow flush>
-        {leave.status === 'pending' && canEdit
+        {leave.status === 'pending' && canEdit && open.length > 0
           ? t('teacherLeave.staff.pickEach')
           : t('teacherLeave.staff.lectures')}
       </Eyebrow>
@@ -329,7 +332,9 @@ function LectureRow({
             status="approved"
             label={t('teacherLeave.staff.substitute', { name: row.teacherName })}
           />
-        ) : row.started ? null : (
+        ) : row.started ? (
+          <StatusLabel status="cancelled" label={t('teacherLeave.staff.over')} />
+        ) : (
           <StatusLabel status="needsSubstitute" label={t('teacherLeave.staff.needs')} />
         )}
       </View>
@@ -431,4 +436,9 @@ function SubstitutePicker({ lectureId, onDone }: { lectureId: string; onDone: ()
       </View>
     </View>
   );
+}
+
+/** The leave's lectures that still need a substitute: scheduled, not started. */
+export function needingCover(rows: LeaveLectureRow[]): LeaveLectureRow[] {
+  return rows.filter((row) => row.status === 'scheduled' && !row.started);
 }

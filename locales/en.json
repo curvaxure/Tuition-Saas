@@ -2325,6 +2325,7 @@
       "noLectures": "No lectures in this branch on these days.",
       "substitute": "Substitute: {{name}}",
       "needs": "Needs a substitute",
+      "over": "Over",
       "pick": "Pick substitute",
       "change": "Change substitute",
       "remove": "Remove substitute",
