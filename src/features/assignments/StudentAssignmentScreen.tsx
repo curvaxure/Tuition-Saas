@@ -6,7 +6,6 @@ import { View } from 'react-native';
 import { QueryView } from '@/components/editor';
 import { FileViewer } from '@/components/files/FileViewer';
 import { Card, EmptyState, Icon, Text } from '@/components/ui';
-import { useSubjectTeachers } from '@/features/content/StudentClassroomScreen';
 import { PageHeader, StudentBody, SubjectTile } from '@/features/student/parts';
 import { isGone } from '@/lib/errors';
 import type { AssignmentDetail } from '@/services/assignmentsApi';
@@ -50,8 +49,6 @@ export function StudentAssignmentScreen() {
 
 function Header({ data }: { data: AssignmentDetail }) {
   const { t } = useTranslation();
-  const teachers = useSubjectTeachers();
-  const teacher = teachers.get(data.subjectId) ?? data.authorName;
   const close = closeNote(data, t);
   return (
     <>
@@ -60,7 +57,7 @@ function Header({ data }: { data: AssignmentDetail }) {
         <View className="flex-row items-center gap-2">
           <SubjectTile name={data.subjectName} size={36} />
           <Text variant="caption" tone="muted">
-            {`${data.subjectName} · ${teacher}`}
+            {`${data.subjectName} · ${t('assignments.student.setByName', { name: data.authorName })}`}
           </Text>
         </View>
         <Text accessibilityRole="header" variant="display" className="mt-2.5">

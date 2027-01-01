@@ -54,11 +54,14 @@ export function ReplyCard({
   max,
   reply,
   teacher,
+  duePassed = false,
 }: {
   marks: number | null;
   max: number;
   reply: string | null;
   teacher: string;
+  /** After the due date it no longer promises "after the due date". */
+  duePassed?: boolean;
 }) {
   const { t } = useTranslation();
   return (
@@ -75,7 +78,12 @@ export function ReplyCard({
         )}
       </View>
       <Text variant="small" tone={reply ? 'secondary' : 'muted'}>
-        {reply ?? (marks === null ? t('assignments.student.gradeLater', { name: teacher }) : '')}
+        {reply ??
+          (marks === null
+            ? t(duePassed ? 'assignments.student.gradeSoon' : 'assignments.student.gradeLater', {
+                name: teacher,
+              })
+            : '')}
       </Text>
     </Card>
   );

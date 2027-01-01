@@ -1969,6 +1969,8 @@
       "files_other": "{{count}} files",
       "notGraded": "Not graded yet",
       "gradeLater": "{{name}} will grade this after the due date.",
+      "gradeSoon": "{{name}} will grade this soon.",
+      "setByName": "Set by {{name}}",
       "title": "Assignment"
     },
     "all": "All",
