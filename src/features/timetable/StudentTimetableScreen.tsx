@@ -141,17 +141,21 @@ export function StudentTimetableScreen() {
                 on ? 'bg-accent' : 'bg-subtle hover:bg-accent-soft active:bg-accent-soft',
               )}
             >
-              <Text variant="caption" className="font-semibold text-primary">
+              <Text variant="caption" tone={on ? 'onAccent' : 'primary'} className="font-semibold">
                 {WEEKDAY.format(fromIsoDate(day))}
               </Text>
-              <Text className="font-extrabold text-title" numeric>
+              <Text
+                tone={on ? 'onAccent' : 'primary'}
+                className="font-extrabold text-title"
+                numeric
+              >
                 {String(Number(day.slice(8)))}
               </Text>
               <View
                 aria-hidden
                 className={cn(
                   'h-1.5 w-1.5 rounded-full',
-                  has ? (on ? 'bg-ink' : 'bg-strong') : 'bg-transparent',
+                  has ? (on ? 'bg-on-accent' : 'bg-strong') : 'bg-transparent',
                 )}
               />
             </Pressable>

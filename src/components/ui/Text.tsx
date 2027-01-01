@@ -68,7 +68,7 @@ const toneClass: Record<TextTone, string> = {
 const WEIGHT = /(^|\s)font-(sans|medium|semibold|bold|extrabold)(?=\s|$)/;
 const SIZE = /(^|\s)text-(stat|hero|display|title|heading|body|small|caption)(?=\s|$)/;
 const COLOUR =
-  /(^|\s)text-(primary|secondary|muted|on-accent|accent|on-accent2|accent2|accent3|info|error|success|warning|on-ink)(?=\s|$)/;
+  /(^|\s)text-(primary|secondary|muted|on-accent|accent|on-accent2|accent2|accent3|info|error|success|warning|on-ink|on-ink-muted)(?=\s|$)/;
 
 /** The tone's colour class, unless `className` sets a text colour itself. */
 export function toneClasses(tone: TextTone, className?: string): string {
@@ -112,7 +112,11 @@ export function Text({
     <RNText
       className={cn(
         variantClasses(variant, className),
-        toneClass[tone],
+        // A colour in className wins over the tone. Both classes on one
+        // element do not: NativeWind orders them alphabetically, so the
+        // default text-primary beat text-on-accent and dark mode put light
+        // text on the yellow (R3L-14).
+        toneClasses(tone, className),
         mono && 'font-mono',
         className,
       )}

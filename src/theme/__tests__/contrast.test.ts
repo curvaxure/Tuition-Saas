@@ -1,3 +1,5 @@
+import { clients } from '../../../clients';
+
 import { BASE_TOKENS } from '../tokens';
 import { contrastRatio, inkOn } from '../contrast';
 
@@ -15,4 +17,18 @@ describe('inkOn', () => {
       expect(contrastRatio(inkOn(fill), fill)).toBeGreaterThanOrEqual(4.5);
     }
   });
+});
+
+describe('ink on the accent in every client theme (R3L-14)', () => {
+  it.each(Object.entries(clients))(
+    '%s: --text-on-accent is the side inkOn picks, both themes',
+    (_, config) => {
+      for (const scheme of ['light', 'dark'] as const) {
+        const { primary, onAccent } = config.accent[scheme];
+        expect(contrastRatio(onAccent, primary)).toBeGreaterThanOrEqual(4.5);
+        // Same side (dark or light ink) as inkOn, so a theme never flips it.
+        expect(contrastRatio(onAccent, inkOn(primary))).toBeLessThan(1.5);
+      }
+    },
+  );
 });

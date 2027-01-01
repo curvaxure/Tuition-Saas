@@ -7,6 +7,7 @@ import { QueryView } from '@/components/editor';
 import { EmptyState, FitText, Icon, Text } from '@/components/ui';
 import { useStudentFees } from '@/features/fees/queries';
 import { InstallmentStatusLabel } from '@/features/fees/status';
+import { cn } from '@/lib/cn';
 import { formatDate, formatDayShort, todayIst } from '@/lib/dates';
 import { formatRupees } from '@/lib/money';
 import { useBreakpoint } from '@/lib/useBreakpoint';
@@ -222,7 +223,11 @@ function WideTile({
       <Text variant="caption" className={yellow ? 'text-on-accent' : 'text-muted'}>
         {label}
       </Text>
-      <FitText className="font-extrabold text-stat text-on-accent" numeric maxSize={34}>
+      <FitText
+        className={cn('font-extrabold text-stat', yellow ? 'text-on-accent' : 'text-primary')}
+        numeric
+        maxSize={34}
+      >
         {value}
       </FitText>
       {sub ? (

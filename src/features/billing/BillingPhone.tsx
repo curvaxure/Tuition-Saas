@@ -66,7 +66,7 @@ export function BillingPhone({
       ) : null}
 
       <Tile tone="yellow" gap={1.5}>
-        <Text variant="caption" tone="secondary">
+        <Text variant="caption" tone="onAccent" className="opacity-80">
           {t('billing.currentPlan')}
         </Text>
         <View className="flex-row items-center justify-between gap-2">
@@ -76,19 +76,19 @@ export function BillingPhone({
           {summary.price ? (
             <Text tone="onAccent" className="font-bold">
               {summary.price}
-              <Text variant="small" tone="secondary">
+              <Text variant="small" tone="onAccent" className="opacity-80">
                 {summary.per}
               </Text>
             </Text>
           ) : null}
         </View>
         {summary.totalLine ? (
-          <Text variant="small" tone="secondary">
+          <Text variant="small" tone="onAccent" className="opacity-80">
             {summary.totalLine}
           </Text>
         ) : null}
         {summary.nextLine ? (
-          <Text variant="small" tone="secondary">
+          <Text variant="small" tone="onAccent" className="opacity-80">
             {summary.nextLine}
           </Text>
         ) : null}
