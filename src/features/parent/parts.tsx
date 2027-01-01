@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Icon, Text, type IconTone } from '@/components/ui';
+import { FitText, Icon, type IconTone, Text } from '@/components/ui';
 import { initials } from '@/components/ui/Avatar';
 import { useUnreadCount } from '@/features/notifications/queries';
 import { cn } from '@/lib/cn';
@@ -216,7 +216,8 @@ export function InitialsAvatar({
     >
       <Text
         className={cn(
-          'font-bold text-on-accent',
+          'font-bold',
+          soft ? 'text-primary' : 'text-on-accent',
           size === 'lg' ? 'text-hero' : size === 'sm' ? 'text-small' : 'text-body',
         )}
       >
@@ -356,21 +357,22 @@ export function StatTile({
       className="min-w-0 flex-1 gap-1.5"
     >
       <View className="flex-row items-center justify-between">
-        <Text className="font-bold text-small text-on-accent">{label}</Text>
+        <Text className={cn('font-bold text-small', yellow ? 'text-on-accent' : 'text-primary')}>
+          {label}
+        </Text>
         {arrow && onPress ? <ChevronGlyph /> : null}
       </View>
-      <Text
-        className="font-extrabold text-stat text-on-accent"
-        numberOfLines={1}
-        adjustsFontSizeToFit
+      <FitText
+        className={cn('font-extrabold text-stat', yellow ? 'text-on-accent' : 'text-primary')}
+        maxSize={34}
         numeric
         style={{ letterSpacing: -1 }}
       >
         {value}
-      </Text>
+      </FitText>
       <Text
         className={cn('font-medium text-small', yellow ? 'text-on-accent' : 'text-muted')}
-        numberOfLines={1}
+        numberOfLines={2}
       >
         {sub}
       </Text>

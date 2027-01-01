@@ -151,4 +151,24 @@ describe('StaffTeacherLeave', () => {
     expect(screen.queryByRole('button', { name: 'Approve' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Pick substitute' })).toBeNull();
   });
+
+  it('asks substitutes only for lectures still to come (R3L-6)', async () => {
+    mockLectures.mockResolvedValue([
+      { ...lecture, lectureId: 'past', started: true },
+      { ...lecture, lectureId: 'off', status: 'cancelled' },
+      { ...lecture, lectureId: 'next' },
+    ]);
+    await wrap(<StaffTeacherLeave branchId="br1" canDecide initialId="l1" />);
+    expect(await screen.findByText('Over')).toBeTruthy();
+    expect(screen.getByText('Approve, 0 of 1 covered')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Pick substitute' })).toHaveLength(1);
+  });
+
+  it('plain Approve when every lecture is over', async () => {
+    mockLectures.mockResolvedValue([{ ...lecture, started: true }]);
+    await wrap(<StaffTeacherLeave branchId="br1" canDecide initialId="l1" />);
+    expect(await screen.findByText('Over')).toBeTruthy();
+    expect(screen.queryByText(/covered/)).toBeNull();
+    expect(screen.queryByText('Pick a substitute for each lecture')).toBeNull();
+  });
 });

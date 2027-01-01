@@ -46,6 +46,7 @@ import { openFile } from '@/services/openFile';
 import { SUBJECT_INK, subjectColour, subjectKind } from '@/theme/subjects';
 
 import { ClassNoteEditor, RecordingEditor } from './editors';
+import { contentCounts } from './parts';
 import { useContentList } from './queries';
 import { RecordingPlayer } from './RecordingPlayer';
 import { TeacherNoteEditor } from './TeacherNoteEditor';
@@ -293,10 +294,10 @@ export function ClassBanner({ subject }: { subject: ContentSubject }) {
         {className(subject)}
       </RNText>
       <RNText className="font-sans text-small opacity-90" style={{ color: SUBJECT_INK }}>
-        {t('content.teacher.bannerSub', {
+        {contentCounts(t, {
           notes: subject.notes,
           recordings: subject.recordings,
-          tasks: subject.assignments,
+          assignments: subject.assignments,
         })}
       </RNText>
     </View>

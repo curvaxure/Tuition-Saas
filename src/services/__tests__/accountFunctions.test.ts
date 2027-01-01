@@ -92,23 +92,24 @@ describe('login addresses', () => {
 });
 
 describe('temporaryPassword', () => {
-  it('has 12 characters with a letter and a digit and no look-alikes', () => {
+  it('has 12 characters with a small letter, a capital, a digit and a symbol, no look-alikes', () => {
     for (let i = 0; i < 200; i += 1) {
       const password = temporaryPassword();
-      expect(password).toMatch(/^[a-km-zA-HJ-NP-Z2-9]{12}$/);
-      expect(password).toMatch(/[a-zA-Z]/);
+      expect(password).toMatch(/^[a-km-zA-HJ-NP-Z2-9]{11}[@#$%&*]$/);
+      expect(password).toMatch(/[a-z]/);
+      expect(password).toMatch(/[A-Z]/);
       expect(password).toMatch(/[0-9]/);
     }
   });
 
-  it('tries again when a draw has no digit', () => {
+  it('tries again when a draw misses a kind', () => {
     let call = 0;
-    // First draw: only "a" (no digit); second: "a" and "2" in turn (47 = first digit).
+    // First draw: only "a" (no capital, no digit); second: "a", "A" (23) and "2" (47) in turn.
     const random = (count: number) => {
       call += 1;
-      return Uint32Array.from({ length: count }, (_, i) => (call === 1 || i % 2 === 0 ? 0 : 47));
+      return Uint32Array.from({ length: count }, (_, i) => (call === 1 ? 0 : [0, 23, 47][i % 3]!));
     };
-    expect(temporaryPassword(random)).toBe('a2a2a2a2a2a2');
+    expect(temporaryPassword(random)).toBe('aA2aA2aA2aA*');
     expect(call).toBe(2);
   });
 });

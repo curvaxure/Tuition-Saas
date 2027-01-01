@@ -17,4 +17,11 @@ describe('Text tone classes', () => {
     expect(toneClasses('primary', 'font-semibold text-on-ink')).toBe('');
     expect(toneClasses('muted', 'font-semibold')).toBe('text-muted');
   });
+
+  it('drops text-primary for the ink on yellow, so dark mode keeps dark ink (R3L-14)', () => {
+    expect(toneClasses('primary', 'font-bold text-small text-on-accent')).toBe('');
+    expect(toneClasses('primary', 'text-on-ink-muted')).toBe('');
+    // A size class is not a colour.
+    expect(toneClasses('primary', 'text-stat')).toBe('text-primary');
+  });
 });

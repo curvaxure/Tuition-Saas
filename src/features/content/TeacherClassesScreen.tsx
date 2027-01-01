@@ -14,6 +14,7 @@ import { cn } from '@/lib/cn';
 import type { ContentSubject } from '@/services/contentApi';
 import { SUBJECT_INK, subjectColour, subjectKind } from '@/theme/subjects';
 
+import { contentCounts } from './parts';
 import { useContentSubjects, useLibrarySubjects } from './queries';
 import { className, TeacherSubjectBody } from './TeacherSubjectBody';
 
@@ -192,9 +193,10 @@ const ClassCard = memo(function ClassCard({
 }) {
   const { t } = useTranslation();
   const Glyph = SUBJECT_GLYPH[subjectKind(row.subjectName)];
-  const detail = t(row.library ? 'content.teacher.libraryCardSub' : 'content.teacher.cardSub', {
+  const detail = contentCounts(t, {
     notes: row.notes + row.classNotes,
     recordings: row.recordings,
+    readOnly: row.library,
   });
   return (
     <Pressable
@@ -276,9 +278,10 @@ const ClassRow = memo(function ClassRow({
         <Text variant="small" tone="muted" numberOfLines={1}>
           {waiting > 0
             ? t('content.teacher.toGrade', { count: waiting })
-            : t(row.library ? 'content.teacher.libraryCardSub' : 'content.teacher.cardSub', {
+            : contentCounts(t, {
                 notes: row.notes + row.classNotes,
                 recordings: row.recordings,
+                readOnly: row.library,
               })}
         </Text>
       </View>

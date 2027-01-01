@@ -36,6 +36,7 @@ jest.mock('@/services/leaveApi', () => ({
   withdrawLeave: (...args: unknown[]) => mockWithdraw(...args),
 }));
 jest.mock('@/lib/useFeature', () => ({ useFeature: () => true }));
+jest.mock('@/features/policies/useSelfAbsence', () => ({ useSelfAbsence: () => true }));
 
 function wrap(ui: ReactElement) {
   const client = new QueryClient({

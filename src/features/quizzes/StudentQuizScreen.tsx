@@ -1,10 +1,11 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Check, Clock, Send, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { QueryView } from '@/components/editor';
+import { isGone } from '@/lib/errors';
 import { useSaveError } from '@/components/formFields';
 import {
   Banner,
@@ -41,6 +42,8 @@ export function StudentQuizScreen() {
   const { id = '' } = useLocalSearchParams<{ id: string }>();
   const quiz = useQuiz(enabled ? id : '');
   const data = quiz.data;
+  const goBack = () =>
+    router.canGoBack() ? router.back() : router.replace('/student/classroom' as never);
   if (!enabled) {
     return (
       <StudentBody reading>
@@ -49,10 +52,21 @@ export function StudentQuizScreen() {
     );
   }
   return (
-    <QueryView pending={quiz.isPending} error={quiz.isError} onRetry={() => void quiz.refetch()}>
+    <QueryView
+      pending={quiz.isPending}
+      error={quiz.isError}
+      onRetry={() => void quiz.refetch()}
+      gone={isGone(quiz.error)}
+      onBack={goBack}
+    >
       {!data ? (
         <StudentBody reading>
-          <EmptyState icon={X} message={t('quizzes.notFound')} />
+          <EmptyState
+            icon={X}
+            message={t('quizzes.notFound')}
+            actionLabel={t('shell.back')}
+            onAction={goBack}
+          />
         </StudentBody>
       ) : data.attempted > 0 ? (
         <Submitted quiz={data} />
@@ -248,7 +262,9 @@ function Options({
                 on ? 'bg-accent' : 'bg-subtle',
               )}
             >
-              <Text className="font-extrabold">{letter(index)}</Text>
+              <Text tone={on ? 'onAccent' : 'primary'} className="font-extrabold">
+                {letter(index)}
+              </Text>
             </View>
             <Text className="min-w-0 flex-1 font-semibold text-lead">{text}</Text>
           </Pressable>

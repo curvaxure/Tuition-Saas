@@ -79,7 +79,24 @@ function useAssignmentMutation<Input, Output>(run: (input: Input) => Promise<Out
 }
 
 export const useSaveAssignment = () => useAssignmentMutation(api.saveAssignment);
-export const useDeleteAssignment = () => useAssignmentMutation(api.deleteAssignment);
+/**
+ * Delete: the item's own queries (detail, queue, answers) are left alone,
+ * since refetching them would only fail while the page leaves (R3L-3).
+ */
+export function useDeleteAssignment() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: api.deleteAssignment,
+    onSuccess: (_data, id: string) =>
+      Promise.all([
+        client.invalidateQueries({
+          queryKey: assignmentKeys.all,
+          predicate: (query) => query.queryKey[2] !== id,
+        }),
+        client.invalidateQueries({ queryKey: contentKeys.all }),
+      ]),
+  });
+}
 export const useGrade = () => useAssignmentMutation(api.gradeSubmission);
 export const useSubmitAnswer = () => useAssignmentMutation(api.submitAssignment);
 export const useUndoTurnIn = () => useAssignmentMutation(api.undoTurnIn);

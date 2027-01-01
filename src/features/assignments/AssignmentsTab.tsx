@@ -37,6 +37,11 @@ export function isClosed(row: Pick<AssignmentRow, 'closesAt'>, now = Date.now())
   return row.closesAt !== null && now > Date.parse(row.closesAt);
 }
 
+/** The due time has come (answers after it are late). */
+export function isPastDue(row: Pick<AssignmentRow, 'dueAt'>, now = Date.now()): boolean {
+  return now >= Date.parse(row.dueAt);
+}
+
 /** "Closes 19 Dec 2026, 8:00 pm", "No late turn-ins" or null (late any time). */
 export function closeNote(
   row: Pick<AssignmentRow, 'dueAt' | 'closesAt'>,

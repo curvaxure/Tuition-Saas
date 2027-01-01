@@ -150,4 +150,32 @@ describe('PromotionScreen', () => {
     );
     expect(await screen.findByText('1 promoted, 1 repeating, 1 left.')).toBeTruthy();
   });
+
+  it('says no batch is chosen yet, and counts one student in the singular (R3STAFF-5)', async () => {
+    mockBatches.mockResolvedValue([
+      { batchId: 'b9', name: '9 CBSE Morning', className: 'Class 9', active: 1, moved: 0 },
+    ]);
+    mockCandidates.mockResolvedValue([candidate({ nextBatchId: null })]);
+    await wrap(<PromotionScreen />);
+    await fireEvent.press(await screen.findByText('9 CBSE Morning'));
+    expect(
+      await screen.findByText('1 to promote once you choose a batch, 0 repeating, 0 leaving.'),
+    ).toBeTruthy();
+    expect(screen.queryByText(/promoted to ,/)).toBeNull();
+  });
+
+  it('asks to move one student in the singular', async () => {
+    mockBatches.mockResolvedValue([
+      { batchId: 'b9', name: '9 CBSE Morning', className: 'Class 9', active: 1, moved: 0 },
+    ]);
+    mockCandidates.mockResolvedValue([candidate({})]);
+    await wrap(<PromotionScreen />);
+    await fireEvent.press(await screen.findByText('9 CBSE Morning'));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Move 1 student' }));
+    expect(
+      screen.getByText(
+        'Move 1 student of 9 CBSE Morning? Their batch for this year is closed. This cannot be undone here.',
+      ),
+    ).toBeTruthy();
+  });
 });

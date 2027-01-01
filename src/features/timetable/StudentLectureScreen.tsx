@@ -33,7 +33,7 @@ import {
 import { formatDayShort, istDate } from '@/lib/dates';
 import { formatBytes } from '@/lib/files';
 import { toAppError } from '@/lib/errors';
-import { useFeature } from '@/lib/useFeature';
+import { useSelfAbsence } from '@/features/policies/useSelfAbsence';
 import type { Lecture } from '@/services/timetableApi';
 import { openFile } from '@/services/openFile';
 
@@ -53,7 +53,7 @@ export function StudentLectureScreen() {
   const { id = '' } = useLocalSearchParams<{ id: string }>();
   const lecture = useLecture(id);
   const now = useNow();
-  const selfAbsence = useFeature('selfAbsence');
+  const selfAbsence = useSelfAbsence() === true;
   const data = lecture.data;
   const state = data ? lectureState(data, now) : null;
   const canMiss =

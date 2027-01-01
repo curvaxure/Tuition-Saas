@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Camera, ChevronRight, FileText, Pencil, Send, Undo2, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -12,8 +12,9 @@ import { FileUploader } from '@/components/files/FileUploader';
 import { FileViewer } from '@/components/files/FileViewer';
 import { FormTextField, useSaveError } from '@/components/formFields';
 import { Button, Card, Heading, ListItem, StatusLabel, Text, useToast } from '@/components/ui';
-import { type ContentSection } from '@/features/content/ContentHomeScreen';
+import { CONTENT_FOLDER, type ContentSection } from '@/features/content/ContentHomeScreen';
 import { formatDate, formatIstTime, istDate } from '@/lib/dates';
+import { isGone } from '@/lib/errors';
 import { formatBytes, isImageType } from '@/lib/files';
 import type { AnswerFile, AssignmentDetail, QueueRow } from '@/services/assignmentsApi';
 import { useShellHeader } from '@/features/shell/shellHeader';
@@ -46,6 +47,10 @@ export function AssignmentScreen({ section }: { section: ContentSection }) {
   const assignment = useAssignment(id);
   const [editing, setEditing] = useState(false);
   const data = assignment.data;
+  const goBack = () =>
+    router.canGoBack()
+      ? router.back()
+      : router.replace(`/${section}/${CONTENT_FOLDER[section]}` as never);
 
   useShellHeader({
     title: t('assignments.student.title'),
@@ -60,6 +65,8 @@ export function AssignmentScreen({ section }: { section: ContentSection }) {
         pending={assignment.isPending}
         error={assignment.isError}
         onRetry={() => void assignment.refetch()}
+        gone={isGone(assignment.error)}
+        onBack={goBack}
       >
         {data ? (
           <>
@@ -76,6 +83,7 @@ export function AssignmentScreen({ section }: { section: ContentSection }) {
                     setEditing(false);
                     void assignment.refetch();
                   }}
+                  onDeleted={goBack}
                 />
               </View>
             ) : (

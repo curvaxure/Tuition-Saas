@@ -208,12 +208,12 @@ function InsideView({ data, onEnded }: { data: SupportView; onEnded: () => void 
     <>
       <Tile tone="yellow">
         <View role="status" className="flex-row flex-wrap items-center gap-3">
-          <Icon icon={ShieldCheck} size={24} tone="primary" />
+          <Icon icon={ShieldCheck} size={24} tone="onAccent" />
           <View className="min-w-0 flex-1">
-            <Text className="font-bold">
+            <Text tone="onAccent" className="font-bold">
               {t('platform.support.inside', { name: data.centre.name })}
             </Text>
-            <Text variant="small" tone="secondary">
+            <Text variant="small" tone="onAccent" className="opacity-80">
               {t('platform.support.insideLine', {
                 reason: data.session.reason,
                 time: clock(data.session.ends_at),

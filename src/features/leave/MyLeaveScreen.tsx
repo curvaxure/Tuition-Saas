@@ -8,8 +8,8 @@ import { QueryView } from '@/components/editor';
 import { useSaveError } from '@/components/formFields';
 import { Button, Card, EmptyState, Text, useToast } from '@/components/ui';
 import { Fab, PageHeader, StudentBody } from '@/features/student/parts';
-import { formatDayShort } from '@/lib/dates';
-import { useFeature } from '@/lib/useFeature';
+import { formatDayShortYear } from '@/lib/dates';
+import { useSelfAbsence } from '@/features/policies/useSelfAbsence';
 import type { MyLeave } from '@/services/leaveApi';
 
 import { useMyLeave, useWithdrawLeave } from './queries';
@@ -22,10 +22,11 @@ import { LeaveStatusLabel } from './status';
  */
 export function MyLeaveScreen() {
   const { t } = useTranslation();
-  const enabled = useFeature('selfAbsence');
+  const enabled = useSelfAbsence();
   const leave = useMyLeave();
 
-  if (!enabled) return <Redirect href="/student/me" />;
+  if (enabled === false) return <Redirect href="/student/me" />;
+  if (enabled === undefined) return null;
 
   return (
     <View className="flex-1">
@@ -56,7 +57,9 @@ export function MyLeaveScreen() {
 
 /** "Fri, 20 Dec", or "Mon, 25 Nov to Tue, 26 Nov" (canvas S-Leave). */
 export function leaveDays(from: string, to: string, join: (a: string, b: string) => string) {
-  return from === to ? formatDayShort(from) : join(formatDayShort(from), formatDayShort(to));
+  return from === to
+    ? formatDayShortYear(from)
+    : join(formatDayShortYear(from), formatDayShortYear(to));
 }
 
 function LeaveCard({ request }: { request: MyLeave }) {
