@@ -89,15 +89,20 @@ describe('screenFrom', () => {
 });
 
 describe('formatMoment', () => {
-  const now = new Date(2026, 11, 11, 18, 0);
+  const now = new Date('2026-12-11T18:00:00+05:30');
   it('shows only the time today, the day this year, the year before that', () => {
-    expect(formatMoment(new Date(2026, 11, 11, 10, 42).toISOString(), now)).toMatch(
-      /^10:42\s?am$/i,
+    expect(formatMoment('2026-12-11T10:42:00+05:30', now)).toMatch(/^10:42\s?am$/i);
+    expect(formatMoment('2026-12-09T10:42:00+05:30', now)).toMatch(/^9 Dec, 10:42\s?am$/i);
+    expect(formatMoment('2025-12-09T10:42:00+05:30', now)).toBe('9 Dec 2025');
+  });
+
+  it('uses IST whatever the device zone (R3L-5)', () => {
+    // 21:13 UTC on 30 Dec is 2:43 am on 31 Dec in IST.
+    const late = new Date('2026-12-31T06:00:00+05:30');
+    expect(formatMoment('2026-12-30T21:13:00Z', late)).toMatch(/^2:43\s?am$/i);
+    expect(formatMoment('2026-12-30T21:13:00Z', new Date('2027-01-02T10:00:00+05:30'))).toBe(
+      '31 Dec 2026',
     );
-    expect(formatMoment(new Date(2026, 11, 9, 10, 42).toISOString(), now)).toMatch(
-      /^9 Dec, 10:42\s?am$/i,
-    );
-    expect(formatMoment(new Date(2025, 11, 9, 10, 42).toISOString(), now)).toBe('9 Dec 2025');
   });
 });
 

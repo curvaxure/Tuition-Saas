@@ -61,21 +61,34 @@ export function daysInRange(from: string, to: string): number {
   return Math.round((fromIsoDate(to).getTime() - fromIsoDate(from).getTime()) / 86_400_000) + 1;
 }
 
-// Moments (timestamps) are shown in the viewer's own time zone.
-const TIME = new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit' });
-const MOMENT_DAY = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' });
+// Moments (timestamps) are shown in IST, like lecture times: the business
+// works in IST whatever the device's zone (R3L-5: doubt pages said
+// "30 Dec, 9:13 pm" on a UTC device for a doubt asked 31 Dec, 2:43 am IST).
+const MOMENT_TIME = new Intl.DateTimeFormat('en-IN', {
+  timeZone: 'Asia/Kolkata',
+  hour: 'numeric',
+  minute: '2-digit',
+});
+const MOMENT_DAY = new Intl.DateTimeFormat('en-IN', {
+  timeZone: 'Asia/Kolkata',
+  day: 'numeric',
+  month: 'short',
+});
 const MOMENT_DAY_YEAR = new Intl.DateTimeFormat('en-IN', {
+  timeZone: 'Asia/Kolkata',
   day: 'numeric',
   month: 'short',
   year: 'numeric',
 });
 
-/** "10:42 am" today, "9 Dec, 10:42 am" this year, "9 Dec 2025" before that. */
+/** "10:42 am" today, "9 Dec, 10:42 am" this year, "9 Dec 2025" before that (IST). */
 export function formatMoment(value: string, now: Date = new Date()): string {
   const at = new Date(value);
-  if (toIsoDate(at) === toIsoDate(now)) return TIME.format(at);
-  if (at.getFullYear() === now.getFullYear()) {
-    return `${MOMENT_DAY.format(at)}, ${TIME.format(at)}`;
+  const day = istDate(at);
+  const today = istDate(now);
+  if (day === today) return MOMENT_TIME.format(at);
+  if (day.slice(0, 4) === today.slice(0, 4)) {
+    return `${MOMENT_DAY.format(at)}, ${MOMENT_TIME.format(at)}`;
   }
   return MOMENT_DAY_YEAR.format(at);
 }
