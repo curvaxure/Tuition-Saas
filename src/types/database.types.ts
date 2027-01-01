@@ -1659,14 +1659,14 @@ isOneToOne: false
                   ]
                 },"fee_installments": {
                   Row: {
-                    "academic_year_id": string,"amount_paise": number,"branch_id": string,"centre_id": string,"created_at": string,"due_on": string,"id": string,"plan_id": string,"seq": number,"student_id": string
+                    "academic_year_id": string,"amount_paise": number,"branch_id": string,"centre_id": string,"created_at": string,"due_on": string,"id": string,"is_carried_back": boolean,"plan_id": string,"seq": number,"student_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "academic_year_id": string,"amount_paise": number,"branch_id": string,"centre_id"?: string,"created_at"?: string,"due_on": string,"id"?: string,"plan_id": string,"seq": number,"student_id": string
+                    "academic_year_id": string,"amount_paise": number,"branch_id": string,"centre_id"?: string,"created_at"?: string,"due_on": string,"id"?: string,"is_carried_back"?: boolean,"plan_id": string,"seq": number,"student_id": string
                   }
                   Update: {
-                    "academic_year_id"?: string,"amount_paise"?: number,"branch_id"?: string,"centre_id"?: string,"created_at"?: string,"due_on"?: string,"id"?: string,"plan_id"?: string,"seq"?: number,"student_id"?: string
+                    "academic_year_id"?: string,"amount_paise"?: number,"branch_id"?: string,"centre_id"?: string,"created_at"?: string,"due_on"?: string,"id"?: string,"is_carried_back"?: boolean,"plan_id"?: string,"seq"?: number,"student_id"?: string
                   }
                   Relationships: [
                     {
@@ -1703,14 +1703,14 @@ isOneToOne: false
                   ]
                 },"fee_plans": {
                   Row: {
-                    "academic_year_id": string,"batch_id": string,"branch_id": string,"carried_from_plan_id": string | null,"centre_id": string,"created_at": string,"created_by": string | null,"id": string,"opening_due_paise": number,"plan_type": string,"student_id": string,"updated_at": string
+                    "academic_year_id": string,"batch_id": string,"branch_id": string,"carried_from_plan_id": string | null,"centre_id": string,"created_at": string,"created_by": string | null,"id": string,"opening_due_paise": number,"plan_type": string,"returned_due_paise": number,"student_id": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "academic_year_id": string,"batch_id": string,"branch_id": string,"carried_from_plan_id"?: string | null,"centre_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"opening_due_paise"?: number,"plan_type"?: string,"student_id": string,"updated_at"?: string
+                    "academic_year_id": string,"batch_id": string,"branch_id": string,"carried_from_plan_id"?: string | null,"centre_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"opening_due_paise"?: number,"plan_type"?: string,"returned_due_paise"?: number,"student_id": string,"updated_at"?: string
                   }
                   Update: {
-                    "academic_year_id"?: string,"batch_id"?: string,"branch_id"?: string,"carried_from_plan_id"?: string | null,"centre_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"opening_due_paise"?: number,"plan_type"?: string,"student_id"?: string,"updated_at"?: string
+                    "academic_year_id"?: string,"batch_id"?: string,"branch_id"?: string,"carried_from_plan_id"?: string | null,"centre_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"opening_due_paise"?: number,"plan_type"?: string,"returned_due_paise"?: number,"student_id"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -4519,6 +4519,7 @@ isOneToOne: false
 "id": string,
 "opening_due_paise": number,
 "plan_type": string,
+"returned_due_paise": number,
 "student_id": string,
 "updated_at": string
             }
