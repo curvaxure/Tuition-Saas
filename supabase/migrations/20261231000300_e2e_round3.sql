@@ -28,6 +28,11 @@
 --    undone before this fix (status no longer closed, reopened_at still
 --    empty) gets its logins back when the platform resumes it
 --    (platform_set_paused false).
+-- 3. R3STAFF-2: fee_installment_status counted waivers as money towards
+--    the installments, but a waiver only cancels a fine (waive_fine and
+--    add_fee_adjustment cap waivers at the fines), and fines are not
+--    installments. Waivers now only offset fines (in the same function
+--    as fix 1, above).
 
 -- 1 -------------------------------------------------------------------
 alter table public.fee_plans
@@ -45,7 +50,7 @@ comment on column public.fee_installments.is_carried_back is
 -- fee_installment_status: from 20261214002300_carried_fee_debt.sql. Sums
 -- its own figures (fee_plan_totals now reads this function), and settles
 -- in this order: the plan's own opening due, its own installments, its
--- fines, the opening due that came back, the installments
+-- fines less waivers, the opening due that came back, the installments
 -- that came back.
 create or replace function public.fee_installment_status(p_plan uuid)
 returns table (
@@ -74,8 +79,9 @@ begin
   if v_plan.id is null then
     return;
   end if;
-  select coalesce(sum(a.amount_paise) filter (where a.kind in ('discount', 'scholarship', 'waiver', 'carried_forward')), 0),
+  select coalesce(sum(a.amount_paise) filter (where a.kind in ('discount', 'scholarship', 'carried_forward')), 0),
          coalesce(sum(a.amount_paise) filter (where a.kind = 'fine'), 0)
+           - coalesce(sum(a.amount_paise) filter (where a.kind = 'waiver'), 0)
     into v_credits, v_fines
   from public.fee_adjustments a where a.plan_id = p_plan;
   v_credits := v_credits

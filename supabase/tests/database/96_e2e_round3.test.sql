@@ -2,7 +2,7 @@
 -- back to a branch they were in earlier in the year.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(29);
+select plan(36);
 
 
 -- fixtures (same block in every test file)
@@ -188,6 +188,38 @@ set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000041","role":"authenticated"}', true);
 select is(public.my_role(), 'super_admin', 'the Delta head is signed in again');
 reset role;
+
+-- 3. R3STAFF-2: a waived fine is not money paid towards the installments.
+-- Student 9 in Now A2 (branch A) with the same fee as Now A.
+select set_config('request.jwt.claims', '', true);
+insert into auth.users (id, aud, role, email) values
+  ('10000000-0000-4000-8000-000000000009', 'authenticated', 'authenticated', 't-stu9@login.tuition.test');
+insert into public.profiles (id, centre_id, role, username, full_name, is_active, must_change_password) values
+  ('10000000-0000-4000-8000-000000000009', (select centre_id from public.profiles where id = '10000000-0000-4000-8000-000000000005'),
+   'student', 'TSTA88909', 'Test Student Nine', true, false);
+insert into public.students (id, branch_id, admission_no, parent_name) values
+  ('10000000-0000-4000-8000-000000000009', '20000000-0000-4000-8000-00000000000a', 'TSTA88909', 'Test Parent Nine');
+insert into public.enrolments (student_id, batch_id) values
+  ('10000000-0000-4000-8000-000000000009', '46000000-0000-4000-8000-0000000000c3');
+insert into public.batch_fees (batch_id, installment_1_paise, installment_1_due_on,
+                               installment_2_paise, installment_2_due_on)
+  values ('46000000-0000-4000-8000-0000000000c3', 10000, public.today_ist() - 10,
+          20000, public.today_ist() + 30);
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+select set_config('test.plan9', public.create_fee_plan('10000000-0000-4000-8000-000000000009')::text, true);
+select set_config('test.fine9', public.add_fee_adjustment(current_setting('test.plan9')::uuid, 'fine', 150, 'Late')::text, true);
+select lives_ok($$ select public.waive_fine(current_setting('test.fine9')::uuid, 'First time') $$, 'the fine is waived');
+select lives_ok($$ select public.record_payment(current_setting('test.plan9')::uuid, 500, 'cash') $$, 'a payment');
+select lives_ok($$ select public.record_refund(current_setting('test.plan9')::uuid, 200, 'cash', 'Paid twice') $$, 'a refund');
+reset role;
+select is((select string_agg(st.seq || ':' || st.status || ':' || st.covered_paise, ' ' order by st.seq) from public.fee_installment_status(current_setting('test.plan9')::uuid) st), '1:overdue:300 2:upcoming:0', 'only the money paid (less the refund) covers the installment');
+select is((select t.outstanding_paise || ' ' || t.due_now_paise from public.fee_plan_totals(current_setting('test.plan9')::uuid) t), '29700 9700', 'and the totals agree');
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+select lives_ok($$ select public.add_fee_adjustment(current_setting('test.plan9')::uuid, 'fine', 100, 'Cheque bounced') $$, 'an unwaived fine');
+reset role;
+select is((select st.covered_paise from public.fee_installment_status(current_setting('test.plan9')::uuid) st where st.seq = 1), 300::bigint, 'does not change what the payments covered');
 
 select * from finish();
 rollback;
