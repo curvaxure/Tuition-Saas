@@ -2,7 +2,7 @@
 -- back to a branch they were in earlier in the year.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(18);
+select plan(29);
 
 
 -- fixtures (same block in every test file)
@@ -125,6 +125,69 @@ set local role authenticated;
 select lives_ok($$ select public.transfer_student('10000000-0000-4000-8000-000000000005', '46000000-0000-4000-8000-0000000000c2') $$, 'and the student can move to branch B once more');
 reset role;
 select is((select t.outstanding_paise || ' ' || t.due_now_paise from public.fee_plans fp, public.fee_plan_totals(fp.id) t where fp.student_id = '10000000-0000-4000-8000-000000000005' and fp.branch_id = '20000000-0000-4000-8000-00000000000b'), '24900 4900', 'with the fee following again');
+
+-- 2. R3STAFF-7: reopening a closed centre switches its logins on again.
+-- Centre Delta: head 41, teacher 42, student 43 on; 44 was already off
+-- before the close and 45 is deleted. Centre Echo is closed the same way
+-- and had its deletion undone before the fix (status set back by hand).
+select set_config('request.jwt.claims', '', true);
+insert into public.centres (id, code, name, status, plan) values
+  ('c9000000-0000-4000-8000-00000000000d', 'r3-delta', 'R3 Delta', 'active', 'growth'),
+  ('c9000000-0000-4000-8000-00000000000e', 'r3-echo', 'R3 Echo', 'active', 'growth');
+insert into auth.users (id, aud, role, email) values
+  ('10000000-0000-4000-8000-000000000041', 'authenticated', 'authenticated', 'head@r3-delta.test'),
+  ('10000000-0000-4000-8000-000000000042', 'authenticated', 'authenticated', 'teacher@r3-delta.test'),
+  ('10000000-0000-4000-8000-000000000043', 'authenticated', 'authenticated', 'student@r3-delta.test'),
+  ('10000000-0000-4000-8000-000000000044', 'authenticated', 'authenticated', 'off@r3-delta.test'),
+  ('10000000-0000-4000-8000-000000000045', 'authenticated', 'authenticated', 'gone@r3-delta.test'),
+  ('10000000-0000-4000-8000-000000000051', 'authenticated', 'authenticated', 'head@r3-echo.test'),
+  ('10000000-0000-4000-8000-000000000052', 'authenticated', 'authenticated', 'teacher@r3-echo.test'),
+  ('7f000000-0000-4000-8000-000000000091', 'authenticated', 'authenticated', 'owner@r3-platform.test');
+insert into public.profiles (id, centre_id, role, username, full_name, is_active, must_change_password) values
+  ('10000000-0000-4000-8000-000000000041', 'c9000000-0000-4000-8000-00000000000d', 'super_admin', 'r3d-head', 'Delta Head', true, false),
+  ('10000000-0000-4000-8000-000000000042', 'c9000000-0000-4000-8000-00000000000d', 'teacher', 'r3d-teacher', 'Delta Teacher', true, false),
+  ('10000000-0000-4000-8000-000000000043', 'c9000000-0000-4000-8000-00000000000d', 'student', 'R3D001', 'Delta Student', true, false),
+  ('10000000-0000-4000-8000-000000000044', 'c9000000-0000-4000-8000-00000000000d', 'teacher', 'r3d-off', 'Delta Off', false, false),
+  ('10000000-0000-4000-8000-000000000045', 'c9000000-0000-4000-8000-00000000000d', 'teacher', 'r3d-gone', 'Delta Gone', true, false),
+  ('10000000-0000-4000-8000-000000000051', 'c9000000-0000-4000-8000-00000000000e', 'super_admin', 'r3e-head', 'Echo Head', true, false),
+  ('10000000-0000-4000-8000-000000000052', 'c9000000-0000-4000-8000-00000000000e', 'teacher', 'r3e-teacher', 'Echo Teacher', true, false);
+insert into public.platform_staff (user_id, role, full_name) values
+  ('7f000000-0000-4000-8000-000000000091', 'owner', 'R3 Owner');
+
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000041","role":"authenticated"}', true);
+select isnt(public.close_centre('r3-delta', 'Testing'), null, 'the Delta head closes the centre');
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000051","role":"authenticated"}', true);
+select isnt(public.close_centre('r3-echo'), null, 'the Echo head closes theirs');
+reset role;
+set local role service_role;
+select set_config('request.jwt.claims', '{"role":"service_role"}', true);
+select public.finish_centre_close('c9000000-0000-4000-8000-00000000000d');
+select public.finish_centre_close('c9000000-0000-4000-8000-00000000000e');
+reset role;
+-- Delta's teacher 45 is deleted while the centre is closed; Echo's
+-- deletion is undone the way it was before this fix (status only).
+update public.profiles set deleted_at = now() where id = '10000000-0000-4000-8000-000000000045';
+update public.centres set status = 'paused', paused_at = now(), paused_reason = 'platform',
+  closed_at = null, delete_after = null where id = 'c9000000-0000-4000-8000-00000000000e';
+select is((select count(*)::int from public.profiles where centre_id in ('c9000000-0000-4000-8000-00000000000d', 'c9000000-0000-4000-8000-00000000000e') and is_active), 0, 'no login of either closed centre works');
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"7f000000-0000-4000-8000-000000000091","role":"authenticated"}', true);
+select lives_ok($$ select public.platform_cancel_delete('c9000000-0000-4000-8000-00000000000d') $$, 'the platform owner undoes Delta''s deletion');
+reset role;
+select is((select string_agg(username, ' ' order by username collate "C") from public.profiles where centre_id = 'c9000000-0000-4000-8000-00000000000d' and is_active), 'R3D001 r3d-head r3d-teacher', 'exactly the logins the close switched off are on again (not the one off before, not the deleted one)');
+select isnt((select reopened_at from public.centre_closures where centre_id = 'c9000000-0000-4000-8000-00000000000d'), null, 'the closure is marked reopened');
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"7f000000-0000-4000-8000-000000000091","role":"authenticated"}', true);
+select is(public.platform_set_paused('c9000000-0000-4000-8000-00000000000d', false), 'active', 'Delta is resumed');
+select is(public.platform_set_paused('c9000000-0000-4000-8000-00000000000e', false), 'active', 'Echo, reopened before the fix, is resumed');
+reset role;
+select is((select count(*)::int from public.profiles where centre_id = 'c9000000-0000-4000-8000-00000000000e' and is_active), 2, 'and its logins are on again');
+select is((select count(*)::int from public.profiles where centre_id = 'c9000000-0000-4000-8000-00000000000d' and is_active), 3, 'Delta keeps its logins after resuming');
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000041","role":"authenticated"}', true);
+select is(public.my_role(), 'super_admin', 'the Delta head is signed in again');
+reset role;
 
 select * from finish();
 rollback;

@@ -17,6 +17,17 @@
 --    carried its balance away, everything owed except the installments
 --    not due yet (the carry settled those too, so "due now" went below
 --    zero and hid what came back).
+-- 2. R3STAFF-7: reopening a closed centre left every login switched off:
+--    close_centre keeps the ids of the logins it switches off in
+--    centre_closures.deactivated_ids, but nothing read them back. Undoing
+--    the deletion (platform_cancel_delete) now switches exactly those
+--    logins on again (not deleted ones, and only in that centre) and sets
+--    reopened_at. No new table is needed: deactivated_ids has been written
+--    by every close since close_centre existed, so it is also the record
+--    for centres closed before this fix. A centre whose deletion was
+--    undone before this fix (status no longer closed, reopened_at still
+--    empty) gets its logins back when the platform resumes it
+--    (platform_set_paused false).
 
 -- 1 -------------------------------------------------------------------
 alter table public.fee_plans
@@ -302,3 +313,100 @@ end;
 $$;
 revoke execute on function public.transfer_student(uuid, uuid, date, text) from public, anon;
 grant execute on function public.transfer_student(uuid, uuid, date, text) to authenticated;
+
+-- 2 -------------------------------------------------------------------
+-- Switches on again the logins close_centre switched off, once.
+create or replace function internal.reopen_centre_logins(p_centre uuid)
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_ids uuid[];
+  v_count integer;
+  v_claims text;
+begin
+  select cc.deactivated_ids into v_ids from public.centre_closures cc
+  where cc.centre_id = p_centre and cc.reopened_at is null
+  for update;
+  if v_ids is null then
+    return 0;
+  end if;
+  -- The platform team has no centre: the profiles' audit rows and the plan
+  -- limit check run as backend work for this one statement (the people
+  -- were on under this plan when the centre closed).
+  v_claims := current_setting('request.jwt.claims', true);
+  perform set_config('request.jwt.claims', '', true);
+  update public.profiles p set is_active = true
+  where p.id = any (v_ids) and p.centre_id = p_centre and not p.is_active and p.deleted_at is null;
+  get diagnostics v_count = row_count;
+  perform set_config('request.jwt.claims', coalesce(v_claims, ''), true);
+  update public.centre_closures set reopened_at = now() where centre_id = p_centre;
+  return v_count;
+end;
+$$;
+revoke execute on function internal.reopen_centre_logins(uuid) from public, anon, authenticated;
+
+-- platform_cancel_delete: from 20261224120200_platform_console.sql; the
+-- logins come back with the centre.
+create or replace function public.platform_cancel_delete(p_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  perform internal.platform_check(array['owner']);
+  update public.centres set status = 'paused', paused_at = now(), paused_reason = 'platform',
+    closed_at = null, delete_after = null
+  where id = p_id and status = 'closed' and delete_after > now();
+  if not found then
+    raise exception 'Nothing to undo' using errcode = 'no_data_found';
+  end if;
+  perform internal.reopen_centre_logins(p_id);
+  perform internal.centre_event(p_id, 'delete_cancelled');
+end;
+$$;
+
+-- platform_set_paused: from 20261224120200_platform_console.sql; resuming
+-- a centre whose deletion was undone before the fix above brings its
+-- logins back too.
+create or replace function public.platform_set_paused(p_id uuid, p_paused boolean)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_c public.centres;
+begin
+  perform internal.platform_check(array['billing']);
+  select * into v_c from public.centres c where c.id = p_id for update;
+  if v_c.id is null or v_c.status = 'closed' then
+    raise exception 'Centre not found' using errcode = 'no_data_found';
+  end if;
+  if p_paused then
+    update public.centres set status = 'paused', paused_at = now(), paused_reason = 'platform'
+    where id = p_id;
+    perform internal.centre_event(p_id, 'paused', jsonb_build_object('reason', 'platform'));
+  else
+    update public.centres c set
+      status = case when c.plan = 'trial' then 'trial' else 'active' end,
+      trial_ends_at = case when c.plan = 'trial' and (c.trial_ends_at is null or c.trial_ends_at <= now())
+                           then now() + interval '7 days' else c.trial_ends_at end,
+      current_period_end = case when c.plan <> 'trial'
+                                 and (c.current_period_end is null or c.current_period_end <= now())
+                                then now() + interval '1 month' else c.current_period_end end,
+      cancel_at = case when c.cancel_at <= now() then null else c.cancel_at end,
+      past_due_since = null, paused_at = null, paused_reason = null
+    where c.id = p_id;
+    perform internal.reopen_centre_logins(p_id);
+    perform internal.centre_event(p_id, 'resumed');
+  end if;
+  return (select internal.centre_state(c) from public.centres c where c.id = p_id);
+end;
+$$;
+
+-- Definer functions made above run as app_definer (tenancy rule).
+select public.adopt_definer_functions();
