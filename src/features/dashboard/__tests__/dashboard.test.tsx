@@ -33,12 +33,11 @@ jest.mock('@/stores/scope', () => ({
     pick({ setBranch: mockSetBranch }),
 }));
 jest.mock('@/lib/useBreakpoint', () => ({ useBreakpoint: () => 'desktop' }));
+const mockProfile: { id: string; role: string; fullName: string; levels?: Record<string, number> } =
+  { id: 'u1', role: 'super_admin', fullName: 'Sanjay Rao' };
 jest.mock('@/features/auth/SessionProvider', () => ({
   useSession: () => ({
-    state: {
-      status: 'signedIn',
-      user: { userId: 'u1', profile: { id: 'u1', role: 'super_admin', fullName: 'Sanjay Rao' } },
-    },
+    state: { status: 'signedIn', user: { userId: 'u1', profile: mockProfile } },
   }),
 }));
 let mockDue = 4;
@@ -94,6 +93,8 @@ const trend: TrendPoint[] = [
 beforeEach(() => {
   jest.clearAllMocks();
   Object.assign(mockWorking, { branchId: 'br1', isSuperAdmin: false });
+  Object.assign(mockProfile, { role: 'super_admin', levels: undefined });
+  mockDue = 4;
   mockBoard.mockResolvedValue([]);
   mockTrend.mockResolvedValue(trend);
 });
@@ -181,4 +182,36 @@ test('a month with only a refund shows ₹0 collected and the refund on its own 
   expect(screen.getByText('▼ 100% vs Nov 2026 · ₹2,500 more refunded than received')).toBeTruthy();
   // The branch table shows ₹0 with the refund under it.
   expect(screen.getByText('₹2,500 more refunded than received')).toBeTruthy();
+});
+
+test('office staff see only the cards and rows their level can open (R4-4)', async () => {
+  Object.assign(mockProfile, {
+    role: 'admin',
+    levels: {
+      enquiries: 3,
+      students: 0,
+      teachers: 0,
+      attendance: 0,
+      timetable: 0,
+      content: 0,
+      leave: 0,
+      announcements: 3,
+      fees_record: 0,
+      fees_adjust: 0,
+      teacher_pay: 0,
+      reports: 0,
+      setup: 0,
+    },
+  });
+  mockOverview.mockResolvedValue([today()]);
+  await wrap(<DashboardScreen />);
+  expect(await screen.findByText('4 enquiry follow-ups due')).toBeTruthy();
+  expect(screen.queryByText('212')).toBeNull();
+  expect(screen.queryByText('Lectures marked today')).toBeNull();
+  expect(screen.queryByText('Leave requests to decide')).toBeNull();
+  expect(screen.queryByText('Dues now')).toBeNull();
+  expect(screen.queryByText('3 leave requests to decide')).toBeNull();
+  expect(screen.queryByText('5 students with overdue fees')).toBeNull();
+  expect(screen.queryByText('2 lectures ended without attendance')).toBeNull();
+  expect(mockBoard).not.toHaveBeenCalled();
 });

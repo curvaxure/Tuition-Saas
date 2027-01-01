@@ -13,3 +13,15 @@ export function useStaffRights(permission: StaffPermission): LevelRights {
   const { role, levels } = state.user.profile;
   return levelRights(role, levels, permission);
 }
+
+/**
+ * Whether the signed-in person may see each office staff permission at all
+ * (View or more). The dashboard hides the tiles and rows whose pages the
+ * person's level leaves out of the menu (R4-4).
+ */
+export function useCanViewStaff(): (permission: StaffPermission) => boolean {
+  const { state } = useSession();
+  if (state.status !== 'signedIn') return () => false;
+  const { role, levels } = state.user.profile;
+  return (permission) => levelRights(role, levels, permission).view;
+}

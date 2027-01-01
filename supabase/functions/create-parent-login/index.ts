@@ -27,7 +27,9 @@ async function emailLoginDetails(input: CreateParentLoginInput, password: string
         isStudent: false,
       }),
     );
-    if (!sent.ok) console.error('create-parent-login: login email not sent');
+    // Only "Resend 403" or "Resend unreachable": the body may hold the address.
+    if (!sent.ok)
+      console.error('create-parent-login: login email not sent', sent.error.split(':')[0]);
     return sent.ok ? input.contact_email : null;
   } catch {
     console.error('create-parent-login: email not set up');

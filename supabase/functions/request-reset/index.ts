@@ -77,7 +77,7 @@ Deno.serve(
       }),
     );
     if (!sent.ok) {
-      console.error('request-reset: email not sent');
+      console.error('request-reset: email not sent', sent.error.split(':')[0]);
       throw new FunctionError('unknown');
     }
     return json(SAME_ANSWER);

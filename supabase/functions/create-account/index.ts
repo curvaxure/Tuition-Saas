@@ -35,7 +35,8 @@ async function emailLoginDetails(input: CreateAccountInput, password: string) {
         isStudent: input.role === 'student',
       }),
     );
-    if (!sent.ok) console.error('create-account: login email not sent');
+    // Only "Resend 403" or "Resend unreachable": the body may hold the address.
+    if (!sent.ok) console.error('create-account: login email not sent', sent.error.split(':')[0]);
     return sent.ok ? to : null;
   } catch {
     console.error('create-account: email not set up');
