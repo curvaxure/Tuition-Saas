@@ -8,7 +8,7 @@ import { EmptyState, FitText, Icon, Text } from '@/components/ui';
 import { useStudentFees } from '@/features/fees/queries';
 import { InstallmentStatusLabel } from '@/features/fees/status';
 import { cn } from '@/lib/cn';
-import { formatDate, formatDayShort, todayIst } from '@/lib/dates';
+import { formatDate, formatDayShortYear, todayIst } from '@/lib/dates';
 import { formatRupees } from '@/lib/money';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 import type { StudentFees } from '@/services/feesApi';
@@ -86,7 +86,7 @@ function Summary({ fees }: { fees: StudentFees }) {
         {due
           ? t(due.dueOn < todayIst() ? 'parent.fees.nextOverdue' : 'parent.fees.next', {
               amount: formatRupees(due.amountPaise),
-              date: formatDayShort(due.dueOn),
+              date: formatDayShortYear(due.dueOn),
             })
           : t('parent.fees.allPaid')}
       </Text>
@@ -182,7 +182,7 @@ function WideFees({ fees }: { fees: StudentFees }) {
           sub={
             due
               ? t(due.dueOn < todayIst() ? 'parent.fees.overdueSince' : 'parent.fees.dueOn', {
-                  date: formatDayShort(due.dueOn),
+                  date: formatDayShortYear(due.dueOn),
                 })
               : undefined
           }

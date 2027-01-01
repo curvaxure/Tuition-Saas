@@ -1685,6 +1685,7 @@
     "paid": "Paid so far",
     "balance": "Balance",
     "next": "Next: {{amount}} by {{date}}",
+    "nextOverdue": "{{amount}} due since {{date}}",
     "allPaid": "All paid for this year. Thank you.",
     "installments": "Installments",
     "receipts": "Receipts",

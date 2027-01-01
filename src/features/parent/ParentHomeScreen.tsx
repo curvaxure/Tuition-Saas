@@ -11,7 +11,13 @@ import { useSession } from '@/features/auth/SessionProvider';
 import { useExamResults } from '@/features/exams/queries';
 import { useStudentFees } from '@/features/fees/queries';
 import { useAcademicYears } from '@/features/shell/queries';
-import { formatDayLong, formatDayShort, formatIstTime, todayIst } from '@/lib/dates';
+import {
+  formatDayLong,
+  formatDayShort,
+  formatDayShortYear,
+  formatIstTime,
+  todayIst,
+} from '@/lib/dates';
 import { formatRupees } from '@/lib/money';
 import { firstName } from '@/lib/names';
 import { useBreakpoint } from '@/lib/useBreakpoint';
@@ -93,7 +99,7 @@ function HomeBody({
       sub={
         due
           ? t(due.dueOn < todayIst() ? 'parent.home.overdueSince' : 'parent.home.dueBy', {
-              date: formatDayShort(due.dueOn),
+              date: formatDayShortYear(due.dueOn),
             })
           : t('parent.home.allPaid')
       }

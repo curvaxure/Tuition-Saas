@@ -1,6 +1,7 @@
 import {
   addDays,
   formatDayShort,
+  formatDayShortYear,
   formatMonth,
   formatIstSlot,
   formatIstTime,
@@ -47,5 +48,13 @@ describe('IST dates', () => {
   it('names months and lists recent ones', () => {
     expect(formatMonth('2026-11-01')).toBe('November 2026');
     expect(recentMonths(3, '2026-01-20')).toEqual(['2026-01-01', '2025-12-01', '2025-11-01']);
+  });
+});
+
+describe('formatDayShortYear (R3L-8)', () => {
+  it('leaves the year out this year and shows it for any other', () => {
+    expect(formatDayShortYear('2026-12-14', '2026-12-31')).toBe('Mon, 14 Dec');
+    expect(formatDayShortYear('2026-06-15', '2027-01-01')).toBe('Mon, 15 Jun 2026');
+    expect(formatDayShortYear('2028-01-03', '2027-01-01')).toBe('Mon, 3 Jan 2028');
   });
 });

@@ -123,7 +123,8 @@ describe('MyFeesScreen', () => {
     await wrap(<MyFeesScreen />);
     expect(await screen.findByText('₹45,000')).toBeTruthy();
     expect(screen.getByText('₹35,000')).toBeTruthy();
-    expect(screen.getByText(/^Next: ₹15,000 by .*15 Jun$/)).toBeTruthy();
+    // Due months ago: past wording with the year, still never "Overdue" (R3L-8).
+    expect(screen.getByText('₹15,000 due since Mon, 15 Jun 2026')).toBeTruthy();
     expect(screen.getByLabelText('Due')).toBeTruthy();
     expect(screen.queryByText(/Overdue/)).toBeNull();
     expect(

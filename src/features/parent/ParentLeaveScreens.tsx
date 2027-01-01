@@ -24,6 +24,7 @@ import {
   addDays,
   daysInRange,
   formatDayShort,
+  formatDayShortYear,
   formatIstTime,
   istDate,
   todayIst,
@@ -56,10 +57,10 @@ export function leaveDays(
   to: string,
 ): string {
   return from === to
-    ? formatDayShort(from)
+    ? formatDayShortYear(from)
     : (t('parent.leave.range' as never, {
-        from: formatDayShort(from),
-        to: formatDayShort(to),
+        from: formatDayShortYear(from),
+        to: formatDayShortYear(to),
       }) as string);
 }
 

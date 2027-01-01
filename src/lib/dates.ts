@@ -184,6 +184,15 @@ export function formatDayShort(value: string): string {
   return WEEKDAY_DAY.format(fromIsoDate(value));
 }
 
+/**
+ * "Mon, 14 Dec" in this year (IST), "Mon, 15 Jun 2026" in any other, so a
+ * date months ago never reads as one still to come (R3L-8).
+ */
+export function formatDayShortYear(value: string, today: string = todayIst()): string {
+  const day = formatDayShort(value);
+  return value.slice(0, 4) === today.slice(0, 4) ? day : `${day} ${value.slice(0, 4)}`;
+}
+
 const WEEKDAY_DAY_LONG = new Intl.DateTimeFormat('en-IN', {
   weekday: 'long',
   day: 'numeric',
