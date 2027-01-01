@@ -11,7 +11,7 @@ import { CONTENT_FOLDER, type ContentSection } from '@/features/content/ContentH
 import { DeleteButton } from '@/features/content/parts';
 import { useActiveYear } from '@/features/shell/useActiveYear';
 import { formatMoment } from '@/lib/dates';
-import { toAppError } from '@/lib/errors';
+import { toAppError, isGone } from '@/lib/errors';
 import { useFeature } from '@/lib/useFeature';
 import type { DoubtDetail, DoubtReply } from '@/services/doubtsApi';
 import { openFile } from '@/services/openFile';
@@ -60,13 +60,20 @@ export function DoubtScreen({ section }: { section: ContentSection }) {
           pending={doubt.isPending}
           error={doubt.isError}
           onRetry={() => void doubt.refetch()}
+          gone={isGone(doubt.error)}
+          onBack={goBack}
         >
           {data ? (
             <View className="w-full max-w-reading gap-3">
               <DoubtThread doubt={data} readOnly={readOnly} onDeleted={goBack} />
             </View>
           ) : (
-            <EmptyState icon={X} message={t('doubts.notFound')} />
+            <EmptyState
+              icon={X}
+              message={t('doubts.notFound')}
+              actionLabel={t('shell.back')}
+              onAction={goBack}
+            />
           )}
         </QueryView>
       )}

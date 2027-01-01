@@ -17,8 +17,8 @@ export const policyKeys = {
   teaching: () => [...policyKeys.all, 'teaching'] as const,
 };
 
-export function useCentrePolicies() {
-  return useQuery({ queryKey: policyKeys.centre(), queryFn: api.getCentrePolicies });
+export function useCentrePolicies(enabled = true) {
+  return useQuery({ queryKey: policyKeys.centre(), queryFn: api.getCentrePolicies, enabled });
 }
 
 export function useSetCentrePolicies() {

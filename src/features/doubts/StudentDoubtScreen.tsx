@@ -24,7 +24,7 @@ import { DeleteButton } from '@/features/content/parts';
 import { PageHeader, StickyBar, StudentBody, SubjectTile } from '@/features/student/parts';
 import { cn } from '@/lib/cn';
 import { formatDate, istDate } from '@/lib/dates';
-import { toAppError } from '@/lib/errors';
+import { toAppError, isGone } from '@/lib/errors';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 import { useFeature } from '@/lib/useFeature';
 import type { DoubtDetail, DoubtReply } from '@/services/doubtsApi';
@@ -49,11 +49,22 @@ export function StudentDoubtScreen() {
     router.canGoBack() ? router.back() : router.replace('/student/classroom' as never);
 
   const thread = (
-    <QueryView pending={doubt.isPending} error={doubt.isError} onRetry={() => void doubt.refetch()}>
+    <QueryView
+      pending={doubt.isPending}
+      error={doubt.isError}
+      onRetry={() => void doubt.refetch()}
+      gone={isGone(doubt.error)}
+      onBack={goBack}
+    >
       {data ? (
         <Thread doubt={data} onDeleted={goBack} />
       ) : (
-        <EmptyState icon={X} message={t('doubts.notFound')} />
+        <EmptyState
+          icon={X}
+          message={t('doubts.notFound')}
+          actionLabel={t('shell.back')}
+          onAction={goBack}
+        />
       )}
     </QueryView>
   );
@@ -100,7 +111,12 @@ export function DoubtPane({ id, onDeleted }: { id: string; onDeleted: () => void
   const doubt = useDoubt(id);
   const data = doubt.data;
   return (
-    <QueryView pending={doubt.isPending} error={doubt.isError} onRetry={() => void doubt.refetch()}>
+    <QueryView
+      pending={doubt.isPending}
+      error={doubt.isError}
+      onRetry={() => void doubt.refetch()}
+      gone={isGone(doubt.error)}
+    >
       {data ? (
         <View className="gap-3.5">
           <Thread doubt={data} onDeleted={onDeleted} />

@@ -43,48 +43,73 @@ describe('ChangePasswordScreen', () => {
     expect(mockChangePassword).not.toHaveBeenCalled();
   });
 
-  it('needs letters and numbers', async () => {
+  it('needs a small letter, a capital letter, a digit and a symbol', async () => {
     await renderScreen();
-    await fillAndSave('lettersonly', 'lettersonly');
-    expect(await screen.findByText('Use both letters and numbers.')).toBeTruthy();
-    await fillAndSave('12345678', '12345678');
-    expect(await screen.findByText('Use both letters and numbers.')).toBeTruthy();
+    const needs = 'Use a small letter, a capital letter, a digit and a symbol.';
+    // Ticks length, a letter and a digit, as the old rules did, but Auth also wants a capital and a symbol.
+    await fillAndSave('qatemp2026x9', 'qatemp2026x9');
+    expect(await screen.findByText(needs)).toBeTruthy();
+    await fillAndSave('QaTemp2026x9', 'QaTemp2026x9');
+    expect(await screen.findByText(needs)).toBeTruthy();
+    await fillAndSave('QaTemp!!x!', 'QaTemp!!x!');
+    expect(await screen.findByText(needs)).toBeTruthy();
     expect(mockChangePassword).not.toHaveBeenCalled();
   });
 
   it('ticks each rule as the password meets it', async () => {
     await renderScreen();
-    expect(screen.getByLabelText('At least 8 characters: not yet')).toBeTruthy();
-    expect(screen.getByLabelText('Contains a letter: not yet')).toBeTruthy();
-    expect(screen.getByLabelText('Contains a digit: not yet')).toBeTruthy();
+    for (const rule of [
+      'At least 8 characters',
+      'A small letter (a–z)',
+      'A capital letter (A–Z)',
+      'A digit (0–9)',
+      'A symbol, like ! @ # or $',
+    ]) {
+      expect(screen.getByLabelText(`${rule}: not yet`)).toBeTruthy();
+    }
 
     await fireEvent.changeText(screen.getByLabelText('New password'), 'abc1');
     expect(screen.getByLabelText('At least 8 characters: not yet')).toBeTruthy();
-    expect(screen.getByLabelText('Contains a letter: done')).toBeTruthy();
-    expect(screen.getByLabelText('Contains a digit: done')).toBeTruthy();
+    expect(screen.getByLabelText('A small letter (a–z): done')).toBeTruthy();
+    expect(screen.getByLabelText('A capital letter (A–Z): not yet')).toBeTruthy();
+    expect(screen.getByLabelText('A digit (0–9): done')).toBeTruthy();
+    expect(screen.getByLabelText('A symbol, like ! @ # or $: not yet')).toBeTruthy();
 
-    await fireEvent.changeText(screen.getByLabelText('New password'), 'abcd1234');
+    await fireEvent.changeText(screen.getByLabelText('New password'), 'Abcd123#');
     expect(screen.getByLabelText('At least 8 characters: done')).toBeTruthy();
+    expect(screen.getByLabelText('A capital letter (A–Z): done')).toBeTruthy();
+    expect(screen.getByLabelText('A symbol, like ! @ # or $: done')).toBeTruthy();
+  });
+
+  it('names what Auth found missing', async () => {
+    mockChangePassword.mockRejectedValue(new AppError('weak_password_characters'));
+    await renderScreen();
+    await fillAndSave('A new secret 7!', 'A new secret 7!');
+    expect(
+      await screen.findByText(
+        'Use a small letter, a capital letter, a digit and a symbol (like ! or #).',
+      ),
+    ).toBeTruthy();
   });
 
   it('needs both passwords to match', async () => {
     await renderScreen();
-    await fillAndSave('long enough 1', 'long enough 2');
+    await fillAndSave('Long enough 1!', 'Long enough 2!');
     expect(await screen.findByText("The two passwords don't match.")).toBeTruthy();
     expect(mockChangePassword).not.toHaveBeenCalled();
   });
 
   it('saves the password, then reloads the session to move past the gate', async () => {
     await renderScreen();
-    await fillAndSave('a new secret 7', 'a new secret 7');
+    await fillAndSave('A new secret 7!', 'A new secret 7!');
     await waitFor(() => expect(mockRefresh).toHaveBeenCalled());
-    expect(mockChangePassword).toHaveBeenCalledWith('a new secret 7');
+    expect(mockChangePassword).toHaveBeenCalledWith('A new secret 7!');
   });
 
   it('explains a reused password', async () => {
     mockChangePassword.mockRejectedValue(new AppError('same_password'));
     await renderScreen();
-    await fillAndSave('the old one 1', 'the old one 1');
+    await fillAndSave('The old one 1!', 'The old one 1!');
     expect(
       await screen.findByText('Choose a password different from your current one.'),
     ).toBeTruthy();
@@ -94,7 +119,7 @@ describe('ChangePasswordScreen', () => {
   it('signs out when the session has ended', async () => {
     mockChangePassword.mockRejectedValue(new AppError('session_expired'));
     await renderScreen();
-    await fillAndSave('a new secret 7', 'a new secret 7');
+    await fillAndSave('A new secret 7!', 'A new secret 7!');
     await waitFor(() => expect(mockSignOut).toHaveBeenCalled());
   });
 });

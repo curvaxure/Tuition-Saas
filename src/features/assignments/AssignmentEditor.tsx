@@ -52,6 +52,7 @@ export function AssignmentEditor({
   target,
   row,
   onDone,
+  onDeleted,
   batchName,
   subjectName,
 }: {
@@ -70,6 +71,8 @@ export function AssignmentEditor({
     | 'fileSize'
   > | null;
   onDone: () => void;
+  /** After a delete, when the editor sits on the deleted item's own page (leave it). */
+  onDeleted?: () => void;
   /** The class, for the head ("9A · Maths") and the "Give to" chip. */
   batchName?: string;
   subjectName?: string;
@@ -265,7 +268,7 @@ export function AssignmentEditor({
                     remove.mutate(row.id, {
                       onSuccess: () => {
                         toast.show(t('content.deleted'));
-                        onDone();
+                        (onDeleted ?? onDone)();
                       },
                       onError: (error) => toast.show(t(toAppError(error).messageKey), 'error'),
                     })

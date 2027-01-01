@@ -29,7 +29,7 @@ import {
   useWide,
 } from '@/features/teacher/parts';
 import { cn } from '@/lib/cn';
-import { toAppError } from '@/lib/errors';
+import { toAppError, isGone } from '@/lib/errors';
 import { useFeature } from '@/lib/useFeature';
 import type { AttemptRow, QuizDetail } from '@/services/quizzesApi';
 
@@ -78,6 +78,8 @@ export function TeacherQuizScreen() {
           pending={quiz.isPending}
           error={quiz.isError}
           onRetry={() => void quiz.refetch()}
+          gone={isGone(quiz.error)}
+          onBack={goBack}
         >
           {data ? (
             editing ? (
@@ -108,7 +110,12 @@ export function TeacherQuizScreen() {
               />
             )
           ) : (
-            <EmptyState icon={X} message={t('quizzes.notFound')} />
+            <EmptyState
+              icon={X}
+              message={t('quizzes.notFound')}
+              actionLabel={t('shell.back')}
+              onAction={goBack}
+            />
           )}
         </QueryView>
       )}

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { QueryView } from '@/components/editor';
-import { Card, EmptyState, Icon, ListItem, ProgressBar, Text } from '@/components/ui';
+import { Card, EmptyState, FitText, Icon, ListItem, ProgressBar, Text } from '@/components/ui';
 import { useSession } from '@/features/auth/SessionProvider';
 import { Eyebrow, PageHeader, StudentBody } from '@/features/student/parts';
 import { formatDate, formatDayShort, formatMoment } from '@/lib/dates';
@@ -59,9 +59,9 @@ function Figure({ label, value }: { label: string; value: string }) {
       <Text variant="caption" tone="muted" numberOfLines={1}>
         {label}
       </Text>
-      <Text numeric className="font-extrabold text-heading" numberOfLines={1} adjustsFontSizeToFit>
+      <FitText numeric className="font-extrabold text-heading" maxSize={17}>
         {value}
-      </Text>
+      </FitText>
     </View>
   );
 }

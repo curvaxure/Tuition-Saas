@@ -16,6 +16,7 @@ jest.mock('expo-router', () => ({
 }));
 jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
 jest.mock('@/lib/useFeature', () => ({ useFeature: () => true }));
+jest.mock('@/features/policies/useSelfAbsence', () => ({ useSelfAbsence: () => true }));
 jest.mock('@/services/timetableApi', () => ({ getLecture: (id: string) => mockGet(id) }));
 jest.mock('@/features/content/queries', () => ({
   useContentList: () => ({ data: [], isPending: false, isError: false }),

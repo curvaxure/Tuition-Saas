@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Icon, Text, type IconTone } from '@/components/ui';
+import { FitText, Icon, type IconTone, Text } from '@/components/ui';
 import { initials } from '@/components/ui/Avatar';
 import { useUnreadCount } from '@/features/notifications/queries';
 import { cn } from '@/lib/cn';
@@ -359,18 +359,17 @@ export function StatTile({
         <Text className="font-bold text-small text-on-accent">{label}</Text>
         {arrow && onPress ? <ChevronGlyph /> : null}
       </View>
-      <Text
+      <FitText
         className="font-extrabold text-stat text-on-accent"
-        numberOfLines={1}
-        adjustsFontSizeToFit
+        maxSize={34}
         numeric
         style={{ letterSpacing: -1 }}
       >
         {value}
-      </Text>
+      </FitText>
       <Text
         className={cn('font-medium text-small', yellow ? 'text-on-accent' : 'text-muted')}
-        numberOfLines={1}
+        numberOfLines={2}
       >
         {sub}
       </Text>

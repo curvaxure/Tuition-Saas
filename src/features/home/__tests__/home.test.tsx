@@ -6,6 +6,10 @@ import { StudentHomeScreen } from '../StudentHomeScreen';
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 jest.mock('@/services/supabaseClient', () => ({ supabase: {} }));
 jest.mock('@/lib/useFeature', () => ({ useFeature: () => true }));
+const mockSelfAbsence = { value: 'approval' };
+jest.mock('@/services/policiesApi', () => ({
+  getCentrePolicies: () => Promise.resolve({ student_self_absence: mockSelfAbsence.value }),
+}));
 jest.mock('@/features/auth/SessionProvider', () => ({
   useSession: () => ({
     state: {
@@ -60,7 +64,16 @@ describe('student home', () => {
     expect(screen.getByText('50%')).toBeTruthy();
     expect(screen.getByText('Worksheet 1')).toBeTruthy();
     expect(screen.getByText('Holiday on 25 Dec')).toBeTruthy();
-    expect(screen.getByText('I will be absent')).toBeTruthy();
+    expect(await screen.findByText('I will be absent')).toBeTruthy();
     expect(screen.queryByText(/fee|₹/i)).toBeNull();
+  });
+
+  it('hides the absence button while the centre policy turns student absence off (R3L-9)', async () => {
+    mockSelfAbsence.value = 'off';
+    await open();
+    expect(await screen.findByText('Hi, Aarav')).toBeTruthy();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(screen.queryByText('I will be absent')).toBeNull();
+    mockSelfAbsence.value = 'approval';
   });
 });

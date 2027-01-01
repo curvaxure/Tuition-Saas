@@ -66,11 +66,11 @@ describe('ResetPasswordScreen', () => {
     await wrap(<ResetPasswordScreen tokenHash="abc" />);
     expect(await screen.findByText(/Choose a new password for your account/)).toBeTruthy();
     expect(mockOpen).toHaveBeenCalledWith('abc');
-    await fireEvent.changeText(screen.getByLabelText('New password'), 'newpass123');
-    await fireEvent.changeText(screen.getByLabelText('Type the new password again'), 'newpass123');
+    await fireEvent.changeText(screen.getByLabelText('New password'), 'NewPass123!');
+    await fireEvent.changeText(screen.getByLabelText('Type the new password again'), 'NewPass123!');
     await fireEvent.press(screen.getByRole('button', { name: 'Save password' }));
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith('/'));
-    expect(mockChange).toHaveBeenCalledWith('newpass123');
+    expect(mockChange).toHaveBeenCalledWith('NewPass123!');
   });
 
   it('explains an expired or used link', async () => {

@@ -9,7 +9,7 @@ import { useSaveError } from '@/components/formFields';
 import { Button, Card, EmptyState, Text, useToast } from '@/components/ui';
 import { Fab, PageHeader, StudentBody } from '@/features/student/parts';
 import { formatDayShort } from '@/lib/dates';
-import { useFeature } from '@/lib/useFeature';
+import { useSelfAbsence } from '@/features/policies/useSelfAbsence';
 import type { MyLeave } from '@/services/leaveApi';
 
 import { useMyLeave, useWithdrawLeave } from './queries';
@@ -22,10 +22,11 @@ import { LeaveStatusLabel } from './status';
  */
 export function MyLeaveScreen() {
   const { t } = useTranslation();
-  const enabled = useFeature('selfAbsence');
+  const enabled = useSelfAbsence();
   const leave = useMyLeave();
 
-  if (!enabled) return <Redirect href="/student/me" />;
+  if (enabled === false) return <Redirect href="/student/me" />;
+  if (enabled === undefined) return null;
 
   return (
     <View className="flex-1">

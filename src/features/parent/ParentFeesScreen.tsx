@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { QueryView } from '@/components/editor';
-import { EmptyState, Icon, Text } from '@/components/ui';
+import { EmptyState, FitText, Icon, Text } from '@/components/ui';
 import { useStudentFees } from '@/features/fees/queries';
 import { InstallmentStatusLabel } from '@/features/fees/status';
 import { formatDate, formatDayShort, todayIst } from '@/lib/dates';
@@ -99,9 +99,9 @@ function Money({ label, paise }: { label: string; paise: number }) {
       <Text variant="caption" tone="muted" numberOfLines={1}>
         {label}
       </Text>
-      <Text className="font-extrabold text-heading" numeric numberOfLines={1} adjustsFontSizeToFit>
+      <FitText className="font-extrabold text-heading" numeric maxSize={17}>
         {formatRupees(paise)}
-      </Text>
+      </FitText>
     </View>
   );
 }
@@ -222,14 +222,9 @@ function WideTile({
       <Text variant="caption" className={yellow ? 'text-on-accent' : 'text-muted'}>
         {label}
       </Text>
-      <Text
-        className="font-extrabold text-stat text-on-accent"
-        numeric
-        numberOfLines={1}
-        adjustsFontSizeToFit
-      >
+      <FitText className="font-extrabold text-stat text-on-accent" numeric maxSize={34}>
         {value}
-      </Text>
+      </FitText>
       {sub ? (
         <Text variant="caption" className={yellow ? 'text-on-accent' : 'text-muted'}>
           {sub}

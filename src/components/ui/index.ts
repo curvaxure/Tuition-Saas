@@ -27,5 +27,6 @@ export { Stepper, type StepperProps } from './Stepper';
 export { Switch, type SwitchProps } from './Switch';
 export { STATUS_STYLES, type Status } from './statusStyles';
 export { Heading, Text, type TextTone, type TextVariant } from './Text';
+export { FitText, fitSize, estimateWidth, type FitTextProps } from './FitText';
 export { TextField } from './TextField';
 export { ToastProvider, useToast, type ToastTone } from './Toast';

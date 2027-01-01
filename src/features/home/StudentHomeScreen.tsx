@@ -31,7 +31,7 @@ import { cn } from '@/lib/cn';
 import { formatDayLong, formatDayShort, todayIst } from '@/lib/dates';
 import { firstName } from '@/lib/names';
 import { useBreakpoint } from '@/lib/useBreakpoint';
-import { useFeature } from '@/lib/useFeature';
+import { useSelfAbsence } from '@/features/policies/useSelfAbsence';
 import type { Announcement } from '@/services/announcementsApi';
 import type { DueWork } from '@/services/assignmentsApi';
 import type { Lecture } from '@/services/timetableApi';
@@ -59,7 +59,7 @@ export function StudentHomeScreen() {
   const { state } = useSession();
   const studentId = state.status === 'signedIn' ? state.user.userId : '';
   const name = state.status === 'signedIn' ? firstName(state.user.profile.fullName) : '';
-  const selfAbsence = useFeature('selfAbsence');
+  const selfAbsence = useSelfAbsence() === true;
   const [absent, setAbsent] = useState(false);
   const today = todayIst();
   const years = useAcademicYears();

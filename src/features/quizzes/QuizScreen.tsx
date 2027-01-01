@@ -25,7 +25,7 @@ import { formatMarks } from '@/features/assignments/schema';
 import { DeleteButton } from '@/features/content/parts';
 import { CONTENT_FOLDER, type ContentSection } from '@/features/content/ContentHomeScreen';
 import { formatDate, istDate } from '@/lib/dates';
-import { toAppError } from '@/lib/errors';
+import { toAppError, isGone } from '@/lib/errors';
 import { useFeature } from '@/lib/useFeature';
 import { useShellHeader } from '@/features/shell/shellHeader';
 import type {
@@ -90,6 +90,8 @@ export function QuizScreen({ section }: { section: ContentSection }) {
           pending={quiz.isPending}
           error={quiz.isError}
           onRetry={() => void quiz.refetch()}
+          gone={isGone(quiz.error)}
+          onBack={goBack}
         >
           {data ? (
             <>
@@ -125,7 +127,12 @@ export function QuizScreen({ section }: { section: ContentSection }) {
               )}
             </>
           ) : (
-            <EmptyState icon={X} message={t('quizzes.notFound')} />
+            <EmptyState
+              icon={X}
+              message={t('quizzes.notFound')}
+              actionLabel={t('shell.back')}
+              onAction={goBack}
+            />
           )}
         </QueryView>
       )}

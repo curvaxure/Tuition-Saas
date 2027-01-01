@@ -27,7 +27,7 @@ import {
   useWide,
 } from '@/features/teacher/parts';
 import { cn } from '@/lib/cn';
-import { toAppError } from '@/lib/errors';
+import { isGone, toAppError } from '@/lib/errors';
 import type { AssignmentDetail, QueueRow } from '@/services/assignmentsApi';
 
 import { AssignmentEditor, closeNote, dueWhen } from './AssignmentsTab';
@@ -74,6 +74,8 @@ export function TeacherAssignmentScreen() {
         pending={assignment.isPending}
         error={assignment.isError}
         onRetry={() => void assignment.refetch()}
+        gone={isGone(assignment.error)}
+        onBack={goBack}
       >
         {data ? (
           editing ? (
@@ -91,6 +93,7 @@ export function TeacherAssignmentScreen() {
                   setEditing(false);
                   void assignment.refetch();
                 }}
+                onDeleted={goBack}
               />
             </View>
           ) : (

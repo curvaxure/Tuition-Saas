@@ -10,7 +10,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
 import { subjectIcon } from '@/components/SubjectArt';
-import { Icon, IconButton, Text } from '@/components/ui';
+import { FitText, Icon, IconButton, Text } from '@/components/ui';
 import { useHasShellHeader, useShellHeader } from '@/features/shell/shellHeader';
 import { cn } from '@/lib/cn';
 import { formatIstTime } from '@/lib/dates';
@@ -265,11 +265,11 @@ export function StatTile({
         </Text>
         {icon}
       </View>
-      <Text
+      <FitText
         tone={yellow ? 'onAccent' : 'primary'}
         className="font-extrabold text-stat tracking-hero"
-        numberOfLines={1}
-        adjustsFontSizeToFit
+        maxSize={34}
+        measure={`${value}${unit ?? ''}`}
         numeric
       >
         {value}
@@ -278,7 +278,7 @@ export function StatTile({
             {unit}
           </Text>
         ) : null}
-      </Text>
+      </FitText>
       <Text
         variant="small"
         tone={yellow ? 'onAccent' : 'muted'}

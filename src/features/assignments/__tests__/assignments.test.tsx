@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import type { ReactElement } from 'react';
 
 import { ToastProvider } from '@/components/ui';
+import { AppError } from '@/lib/errors';
 import type {
   AssignmentDetail,
   MySubmission,
@@ -25,11 +26,13 @@ const mockUndo = jest.fn().mockResolvedValue(null);
 const mockRemoveFile = jest.fn().mockResolvedValue(undefined);
 const mockSettle = jest.fn().mockResolvedValue(0);
 const mockPush = jest.fn();
+const mockBack = jest.fn();
+const mockDelete = jest.fn().mockResolvedValue(undefined);
 
 jest.mock('expo-router', () => ({
   router: {
     push: (...a: unknown[]) => mockPush(...a),
-    back: jest.fn(),
+    back: () => mockBack(),
     replace: jest.fn(),
     canGoBack: () => true,
   },
@@ -47,6 +50,7 @@ jest.mock('@/services/assignmentsApi', () => ({
   undoTurnIn: (id: string) => mockUndo(id),
   removeAnswerFile: (input: unknown) => mockRemoveFile(input),
   settleAssignment: (id: string) => mockSettle(id),
+  deleteAssignment: (id: string) => mockDelete(id),
 }));
 // Uploads and file previews are covered elsewhere; here they are stand-ins.
 jest.mock('@/components/files/FileUploader', () => {
@@ -336,6 +340,26 @@ describe('assignments', () => {
     await waitFor(() =>
       expect(mockGrade).toHaveBeenCalledWith({ submissionId: 'sub1', marks: 18, reply: '' }),
     );
+  });
+
+  it('says a deleted or out-of-reach assignment is gone, with a way back (R3L-3)', async () => {
+    mockDetail.mockRejectedValue(new AppError('not_found'));
+    await wrap(<AssignmentScreen section="student" />);
+    expect(await screen.findByText('This was deleted or you no longer have access.')).toBeTruthy();
+    expect(screen.queryByText('Something went wrong.')).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Back' }));
+    expect(mockBack).toHaveBeenCalled();
+  });
+
+  it('teacher page leaves after a delete without reloading the deleted assignment', async () => {
+    mockDetail.mockResolvedValue(detail({ canEdit: true, canGrade: true }));
+    mockQueue.mockResolvedValue([]);
+    await wrap(<TeacherAssignmentScreen />);
+    await fireEvent.press(await screen.findByText('Delete assignment'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Yes, delete' }));
+    await waitFor(() => expect(mockBack).toHaveBeenCalled());
+    expect(mockDelete).toHaveBeenCalledWith('a1');
+    expect(mockDetail).toHaveBeenCalledTimes(1);
   });
 
   it('shows Today what is waiting to be graded, and nothing when all is done', async () => {

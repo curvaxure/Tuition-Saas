@@ -12,6 +12,9 @@ export type AppErrorCode =
   | 'account_inactive'
   | 'same_password'
   | 'weak_password'
+  | 'weak_password_length'
+  | 'weak_password_characters'
+  | 'weak_password_pwned'
   | 'session_expired'
   | 'past_year'
   | 'overlap'
@@ -158,6 +161,9 @@ const MESSAGE_KEYS = {
   account_inactive: 'errors.accountInactive',
   same_password: 'errors.samePassword',
   weak_password: 'errors.weakPassword',
+  weak_password_length: 'errors.weakPasswordLength',
+  weak_password_characters: 'errors.weakPasswordCharacters',
+  weak_password_pwned: 'errors.weakPasswordPwned',
   session_expired: 'errors.sessionExpired',
   past_year: 'errors.pastYear',
   overlap: 'errors.overlap',
@@ -549,6 +555,9 @@ export function toAppError(error: unknown): AppError {
     if (byConstraint) return new AppError(byConstraint, { cause: error });
   }
 
+  // Auth says why a password is weak (R3L-2): name the missing part.
+  if (code === 'weak_password') return weakPasswordError(error);
+
   if (typeof code === 'string') {
     const mapped = lookup(AUTH_CODES, code) ?? lookup(PG_CODES, code);
     if (mapped) return new AppError(mapped, { cause: error });
@@ -562,6 +571,28 @@ export function toAppError(error: unknown): AppError {
     return new AppError('network', { cause: error });
   }
   return new AppError('unknown', { cause: error });
+}
+
+/** Auth's weak_password answer lists reasons: length, characters and/or pwned. */
+function weakPasswordError(error: unknown): AppError {
+  const reasons = field(error, 'reasons');
+  const list = Array.isArray(reasons) ? reasons.map(String) : [];
+  if (list.includes('characters'))
+    return new AppError('weak_password_characters', { cause: error });
+  if (list.includes('length')) return new AppError('weak_password_length', { cause: error });
+  if (list.includes('pwned')) return new AppError('weak_password_pwned', { cause: error });
+  return new AppError('weak_password', { cause: error });
+}
+
+/**
+ * A detail read that failed because the item is gone or out of reach: our
+ * detail functions answer an empty result (not_found) or 42501 for both,
+ * so the screen shows "deleted or you no longer have access" (R3L-3).
+ */
+export function isGone(error: unknown): boolean {
+  if (error === null || error === undefined) return false;
+  const { code } = toAppError(error);
+  return code === 'not_found' || code === 'not_allowed' || code === 'gone';
 }
 
 /**
