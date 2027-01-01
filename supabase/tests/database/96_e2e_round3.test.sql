@@ -1,0 +1,130 @@
+-- End-to-end round 3 fixes (20261231000300_e2e_round3): a student moves
+-- back to a branch they were in earlier in the year.
+begin;
+create extension if not exists pgtap with schema extensions;
+select plan(18);
+
+
+-- fixtures (same block in every test file)
+insert into auth.users (id, aud, role, email) values
+  ('10000000-0000-4000-8000-000000000001', 'authenticated', 'authenticated', 't-sa@login.tuition.test'),
+  ('10000000-0000-4000-8000-000000000002', 'authenticated', 'authenticated', 't-ada@login.tuition.test'),
+  ('10000000-0000-4000-8000-000000000003', 'authenticated', 'authenticated', 't-adb@login.tuition.test'),
+  ('10000000-0000-4000-8000-000000000004', 'authenticated', 'authenticated', 't-tch@login.tuition.test'),
+  ('10000000-0000-4000-8000-000000000005', 'authenticated', 'authenticated', 't-stu@login.tuition.test'),
+  ('10000000-0000-4000-8000-000000000006', 'authenticated', 'authenticated', 't-off@login.tuition.test');
+insert into public.branches (id, code, name) values
+  ('20000000-0000-4000-8000-00000000000a', 'TSTA', 'Test A'),
+  ('20000000-0000-4000-8000-00000000000b', 'TSTB', 'Test B');
+insert into public.profiles (id, role, username, full_name, is_active, must_change_password) values
+  ('10000000-0000-4000-8000-000000000001', 'super_admin', 't-sa', 'Test SuperAdmin', true, false),
+  ('10000000-0000-4000-8000-000000000002', 'admin', 't-ada', 'Test Admin A', true, false),
+  ('10000000-0000-4000-8000-000000000003', 'admin', 't-adb', 'Test Admin B', true, false),
+  ('10000000-0000-4000-8000-000000000004', 'teacher', 't-tch', 'Test Teacher', true, false),
+  ('10000000-0000-4000-8000-000000000005', 'student', 'TSTA26001', 'Test Student', true, false),
+  ('10000000-0000-4000-8000-000000000006', 'admin', 't-off', 'Test Inactive Admin', false, false);
+-- The test student has given in-app consent to the current policy.
+insert into public.consents (student_id, policy_version_id, method, given_by_name, relation)
+  (select '10000000-0000-4000-8000-000000000005', v.id, 'app', 'Test Parent', 'mother'
+   from public.policy_versions v where v.is_current);
+insert into public.staff_branches (user_id, branch_id) values
+  ('10000000-0000-4000-8000-000000000002', '20000000-0000-4000-8000-00000000000a'),
+  ('10000000-0000-4000-8000-000000000003', '20000000-0000-4000-8000-00000000000b'),
+  ('10000000-0000-4000-8000-000000000004', '20000000-0000-4000-8000-00000000000a'),
+  ('10000000-0000-4000-8000-000000000006', '20000000-0000-4000-8000-00000000000a');
+insert into public.admin_permissions (user_id, permission) values
+  ('10000000-0000-4000-8000-000000000002', 'fees'),
+  ('10000000-0000-4000-8000-000000000006', 'fees');
+insert into public.academic_years (label, starts_on, ends_on)
+  values ('2089-90', '2089-06-01', '2090-05-31');
+-- end fixtures
+
+-- Unit 07 fixtures: Admin A also has the Academics switch (Admin B has no
+-- switches); a past year; setup rows in both branches.
+insert into public.admin_permissions (user_id, permission) values
+  ('10000000-0000-4000-8000-000000000002', 'academics');
+insert into public.academic_years (id, label, starts_on, ends_on) values
+  ('40000000-0000-4000-8000-000000000001', '2088-89', '2088-06-01', '2089-05-31'),
+  ('40000000-0000-4000-8000-000000000002', '2000-01', '2000-06-01', '2001-05-31');
+insert into public.boards (id, name) values ('41000000-0000-4000-8000-000000000001', 'Test Board');
+insert into public.mediums (id, name) values ('42000000-0000-4000-8000-000000000001', 'Test Medium');
+insert into public.rooms (id, branch_id, name, capacity) values
+  ('43000000-0000-4000-8000-00000000000a', '20000000-0000-4000-8000-00000000000a', 'Room A1', 30),
+  ('43000000-0000-4000-8000-00000000000b', '20000000-0000-4000-8000-00000000000b', 'Room B1', 30);
+insert into public.classes (id, branch_id, name) values
+  ('44000000-0000-4000-8000-00000000000a', '20000000-0000-4000-8000-00000000000a', 'Class A'),
+  ('44000000-0000-4000-8000-00000000000b', '20000000-0000-4000-8000-00000000000b', 'Class B');
+insert into public.subjects (id, branch_id, name) values
+  ('45000000-0000-4000-8000-00000000000a', '20000000-0000-4000-8000-00000000000a', 'Maths A'),
+  ('45000000-0000-4000-8000-00000000000b', '20000000-0000-4000-8000-00000000000b', 'Maths B');
+insert into public.batches (id, branch_id, academic_year_id, class_id, board_id, medium_id, shift, name) values
+  ('46000000-0000-4000-8000-00000000000a', '20000000-0000-4000-8000-00000000000a',
+   '40000000-0000-4000-8000-000000000001', '44000000-0000-4000-8000-00000000000a',
+   '41000000-0000-4000-8000-000000000001', '42000000-0000-4000-8000-000000000001', 'morning', 'Batch A'),
+  ('46000000-0000-4000-8000-0000000000a0', '20000000-0000-4000-8000-00000000000a',
+   '40000000-0000-4000-8000-000000000002', '44000000-0000-4000-8000-00000000000a',
+   '41000000-0000-4000-8000-000000000001', '42000000-0000-4000-8000-000000000001', 'morning', 'Old Batch A'),
+  ('46000000-0000-4000-8000-00000000000b', '20000000-0000-4000-8000-00000000000b',
+   '40000000-0000-4000-8000-000000000001', '44000000-0000-4000-8000-00000000000b',
+   '41000000-0000-4000-8000-000000000001', '42000000-0000-4000-8000-000000000001', 'evening', 'Batch B');
+-- end Unit 07 fixtures
+
+-- Transfer fixtures (from 55_branch_transfers): batches of the current
+-- year in branches A and B; a student in A with a fee plan (installment 1 overdue, 2 not due yet,
+-- part covered by a discount); Admin A has the Accounts switch.
+insert into public.admin_permissions (user_id, permission) values ('10000000-0000-4000-8000-000000000002', 'accounts');
+insert into public.batches (id, branch_id, academic_year_id, class_id, board_id, medium_id, shift, name) values
+  ('46000000-0000-4000-8000-0000000000c1', '20000000-0000-4000-8000-00000000000a', (select id from public.academic_years where is_current),
+   '44000000-0000-4000-8000-00000000000a', '41000000-0000-4000-8000-000000000001',
+   '42000000-0000-4000-8000-000000000001', 'morning', 'Now A'),
+  ('46000000-0000-4000-8000-0000000000c2', '20000000-0000-4000-8000-00000000000b', (select id from public.academic_years where is_current),
+   '44000000-0000-4000-8000-00000000000b', '41000000-0000-4000-8000-000000000001',
+   '42000000-0000-4000-8000-000000000001', 'evening', 'Now B'),
+  ('46000000-0000-4000-8000-0000000000c3', '20000000-0000-4000-8000-00000000000a', (select id from public.academic_years where is_current),
+   '44000000-0000-4000-8000-00000000000a', '41000000-0000-4000-8000-000000000001',
+   '42000000-0000-4000-8000-000000000001', 'evening', 'Now A2');
+insert into public.batch_fees (batch_id, installment_1_paise, installment_1_due_on,
+                               installment_2_paise, installment_2_due_on)
+  values ('46000000-0000-4000-8000-0000000000c1', 10000, public.today_ist() - 10,
+          20000, public.today_ist() + 30);
+insert into public.students (id, branch_id, admission_no, parent_name) values
+  ('10000000-0000-4000-8000-000000000005', '20000000-0000-4000-8000-00000000000a', 'TSTA88901', 'Test Parent');
+insert into public.enrolments (student_id, batch_id) values
+  ('10000000-0000-4000-8000-000000000005', '46000000-0000-4000-8000-0000000000c1');
+
+-- end transfer fixtures
+
+-- 1. R3STAFF-4: moving back to a branch the student was in this year
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+set local role authenticated;
+select isnt(public.create_fee_plan('10000000-0000-4000-8000-000000000005', 4000), null, 'the student has a fee plan');
+select lives_ok($$ select public.transfer_student('10000000-0000-4000-8000-000000000005', '46000000-0000-4000-8000-0000000000c2') $$, 'the student moves to branch B');
+select lives_ok($$ select public.record_payment((select id from public.fee_plans where student_id = '10000000-0000-4000-8000-000000000005' and branch_id = '20000000-0000-4000-8000-00000000000b'), 100, 'cash') $$, 'a payment at branch B');
+reset role;
+select is((select t.due_now_paise from public.fee_plans fp, public.fee_plan_totals(fp.id) t where fp.student_id = '10000000-0000-4000-8000-000000000005' and fp.branch_id = '20000000-0000-4000-8000-00000000000a'), 0::bigint, 'the plan left behind shows nothing due now (not a negative amount)');
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+set local role authenticated;
+select lives_ok($$ select public.transfer_student('10000000-0000-4000-8000-000000000005', '46000000-0000-4000-8000-0000000000c1', null, 'Moved back') $$, 'the student moves back to branch A, into the batch they left');
+reset role;
+select is((select batch_id from public.enrolments where student_id = '10000000-0000-4000-8000-000000000005' and status = 'active'), '46000000-0000-4000-8000-0000000000c1'::uuid, 'the student is in their old batch again');
+select is((select count(*)::int from public.fee_plans where student_id = '10000000-0000-4000-8000-000000000005'), 2, 'the branch A plan is reused, not made again');
+select is((select t.outstanding_paise || ' ' || t.due_now_paise from public.fee_plans fp, public.fee_plan_totals(fp.id) t where fp.student_id = '10000000-0000-4000-8000-000000000005' and fp.branch_id = '20000000-0000-4000-8000-00000000000b'), '0 0', 'nothing is left to pay at branch B');
+select is((select count(*)::int from public.payments pm join public.fee_plans fp on fp.id = pm.plan_id where fp.student_id = '10000000-0000-4000-8000-000000000005' and fp.branch_id = '20000000-0000-4000-8000-00000000000b'), 1, 'the branch B payment stays on its plan');
+select is((select t.outstanding_paise || ' ' || t.due_now_paise from public.fee_plans fp, public.fee_plan_totals(fp.id) t where fp.student_id = '10000000-0000-4000-8000-000000000005' and fp.branch_id = '20000000-0000-4000-8000-00000000000a'), '25900 5900', 'the unpaid fee is back at branch A: 59 due now, 200 later');
+select is((select opening_due_paise || ' ' || returned_due_paise from public.fee_plans where student_id = '10000000-0000-4000-8000-000000000005' and branch_id = '20000000-0000-4000-8000-00000000000a'), '5900 5900', 'what is due now is added to the opening due, as on the way out');
+select is((select string_agg(st.seq || ':' || st.status || ':' || st.covered_paise, ' ' order by st.seq) from public.fee_plans fp, public.fee_installment_status(fp.id) st where fp.student_id = '10000000-0000-4000-8000-000000000005' and fp.branch_id = '20000000-0000-4000-8000-00000000000a'), '1:paid:10000 2:paid:20000 3:upcoming:0', 'the old installments stay settled; the one not due yet comes back unpaid');
+select is((select fi.amount_paise || ' ' || (fi.due_on = public.today_ist() + 30) || ' ' || fi.is_carried_back from public.fee_installments fi join public.fee_plans fp on fp.id = fi.plan_id where fp.student_id = '10000000-0000-4000-8000-000000000005' and fp.branch_id = '20000000-0000-4000-8000-00000000000a' and fi.seq = 3), '20000 true true', 'and keeps its date');
+select is((select bt.carried_paise || ' ' || (bt.to_plan_id = fp.id) from public.branch_transfers bt, public.fee_plans fp where bt.student_id = '10000000-0000-4000-8000-000000000005' and bt.to_branch_id = '20000000-0000-4000-8000-00000000000a' and fp.student_id = bt.student_id and fp.branch_id = bt.to_branch_id), '25900 true', 'the move back is recorded against the reused plan');
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+set local role authenticated;
+select lives_ok($$ select public.record_payment((select id from public.fee_plans where student_id = '10000000-0000-4000-8000-000000000005' and branch_id = '20000000-0000-4000-8000-00000000000a'), 1000, 'cash') $$, 'a payment at branch A');
+reset role;
+select is((select t.outstanding_paise || ' ' || t.due_now_paise from public.fee_plans fp, public.fee_plan_totals(fp.id) t where fp.student_id = '10000000-0000-4000-8000-000000000005' and fp.branch_id = '20000000-0000-4000-8000-00000000000a'), '24900 4900', 'it pays what was due now first');
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+set local role authenticated;
+select lives_ok($$ select public.transfer_student('10000000-0000-4000-8000-000000000005', '46000000-0000-4000-8000-0000000000c2') $$, 'and the student can move to branch B once more');
+reset role;
+select is((select t.outstanding_paise || ' ' || t.due_now_paise from public.fee_plans fp, public.fee_plan_totals(fp.id) t where fp.student_id = '10000000-0000-4000-8000-000000000005' and fp.branch_id = '20000000-0000-4000-8000-00000000000b'), '24900 4900', 'with the fee following again');
+
+select * from finish();
+rollback;
