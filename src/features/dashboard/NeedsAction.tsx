@@ -3,6 +3,7 @@ import { CalendarOff, ClipboardCheck, Megaphone, PhoneCall, Wallet } from 'lucid
 import { useTranslation } from 'react-i18next';
 
 import { Card, ListItem, StatusLabel, Text, type IconTileTone } from '@/components/ui';
+import { useCanViewStaff } from '@/features/auth/useStaffRights';
 import { useCanHandleEnquiries, useFollowUpsDue } from '@/features/enquiries/queries';
 import { Eyebrow, PanelCard } from '@/features/office';
 import { useWorkingBranch } from '@/features/setup/parts';
@@ -21,6 +22,7 @@ export function NeedsAction({ today }: { today: TodayTotals }) {
   const { branchId } = useWorkingBranch();
   const canEnquiries = useCanHandleEnquiries();
   const followUps = useFollowUpsDue(branchId, canEnquiries).data ?? 0;
+  const canView = useCanViewStaff();
   const items: {
     key: string;
     count: number;
@@ -70,7 +72,20 @@ export function NeedsAction({ today }: { today: TodayTotals }) {
       to: '/staff/enquiries',
     },
   ];
-  const shown = items.filter((item) => item.count > 0);
+  // Only rows whose page this person's level can open (R4-4).
+  const permissionOf: Record<string, Parameters<typeof canView>[0] | null> = {
+    leave: 'leave',
+    fees: 'fees_record',
+    attendance: 'attendance',
+    posts: 'announcements',
+    enquiries: null,
+  };
+  const shown = items.filter((item) => {
+    const permission = permissionOf[item.key];
+    return (
+      item.count > 0 && (permission === null || permission === undefined || canView(permission))
+    );
+  });
 
   const rows =
     shown.length === 0 ? (

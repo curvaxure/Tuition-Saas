@@ -14,6 +14,7 @@ import { View } from 'react-native';
 import { QueryView } from '@/components/editor';
 import { Heading, Segmented, Text } from '@/components/ui';
 import { useSession } from '@/features/auth/SessionProvider';
+import { useCanViewStaff } from '@/features/auth/useStaffRights';
 import { TrialBanner } from '@/features/billing/PlanStates';
 import { OfficePage, TileGrid, type StatTileProps } from '@/features/office';
 import { useWorkingBranch } from '@/features/setup/parts';
@@ -74,6 +75,10 @@ export function DashboardScreen() {
   const previous = series.length > 1 ? series[series.length - 2] : undefined;
   const current = series.length > 0 ? series[series.length - 1] : undefined;
   const allBranches = isSuperAdmin && branchId === null && rows.length > 1;
+  const canView = useCanViewStaff();
+  // Today's lectures lead to attendance; only for levels that can open it.
+  const lecturesPanel =
+    canView('attendance') || canView('timetable') ? <TodayLectures branchId={branchId} /> : null;
 
   return (
     <OfficePage>
@@ -116,17 +121,15 @@ export function DashboardScreen() {
           <BranchTable rows={rows} />
         ) : wide ? (
           <View className="flex-row items-start gap-4.5">
-            <View className="min-w-0 flex-1">
-              <TodayLectures branchId={branchId} />
-            </View>
-            <View className="w-aside">
+            {lecturesPanel ? <View className="min-w-0 flex-1">{lecturesPanel}</View> : null}
+            <View className={lecturesPanel ? 'w-aside' : 'min-w-0 flex-1'}>
               <NeedsAction today={today} />
             </View>
           </View>
         ) : (
           <>
             <NeedsAction today={today} />
-            <TodayLectures branchId={branchId} />
+            {lecturesPanel}
           </>
         )}
       </QueryView>
@@ -166,6 +169,7 @@ function Tiles({
 }) {
   const { t } = useTranslation();
   const wide = useBreakpoint() !== 'phone';
+  const canView = useCanViewStaff();
   const vs = previous ? previous.label : '';
   const hasFees = today.duesPaise !== null;
 
@@ -247,8 +251,7 @@ function Tiles({
             return share === null ? changeRupees(amount) : `${share}%`;
           }),
           sub:
-            refundNote ??
-            versus(collectedBefore === null ? null : formatRupees(collectedBefore)),
+            refundNote ?? versus(collectedBefore === null ? null : formatRupees(collectedBefore)),
           onPress: () => router.push('/staff/fees?tab=payments' as never),
         },
         {
@@ -293,6 +296,11 @@ function Tiles({
             : { ...tile, change: null },
         ),
       ]
-    : [students, attendance, lectures, ...money, leave];
+    : [
+        ...(canView('students') ? [students] : []),
+        ...(canView('attendance') ? [attendance, lectures] : []),
+        ...(canView('fees_record') ? money : []),
+        ...(canView('leave') ? [leave] : []),
+      ];
   return <TileGrid tiles={tiles} columns={wide ? (allBranches ? 4 : 3) : 2} />;
 }

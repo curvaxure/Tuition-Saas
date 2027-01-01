@@ -3898,7 +3898,7 @@
     "importing": "Importing {{done}} of {{total}}…",
     "imported_one": "{{count}} student imported",
     "imported_other": "{{count}} students imported",
-    "importedNote": "Parents get an invite when you turn on the parent app.",
+    "importedNote": "Each student signs in with the username from the file. To give a student their first password, open the student and use Reset password. Parents get their own login when you turn on the parent app.",
     "failed_one": "{{count}} row was not imported",
     "failed_other": "{{count}} rows were not imported",
     "feeNotSaved_one": "Fees due not saved for {{count}} student: set the batch fee first, then add it on their fee card.",
