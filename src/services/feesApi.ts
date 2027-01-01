@@ -30,7 +30,11 @@ export interface FeeTotals {
   dueNowPaise: number;
   /** Left for the whole year. */
   outstandingPaise: number;
-  /** Moved to a later plan at promotion (no longer due here). */
+  /**
+   * Moved to another plan (no longer due here): to next year's at promotion,
+   * or to another branch's on a move. A move undone by the student coming
+   * back is left out.
+   */
   carriedPaise: number;
 }
 
@@ -56,6 +60,15 @@ export interface Adjustment {
   /** Set on a fine that has been waived. */
   waived: boolean;
   createdBy: string | null;
+  /**
+   * On a 'carried_forward' made by a branch move (not a year-end carry):
+   * the branch the student moved to.
+   */
+  movedTo: string | null;
+  /** How much of that move was undone by the student coming back. */
+  undonePaise: number;
+  /** The day the student came back, when they did. */
+  backOn: string | null;
 }
 
 export interface Refund {
@@ -156,6 +169,9 @@ export function toStudentFees(raw: Json): StudentFees {
       waivesId: str(row.waives_id),
       waived: row.waived === true,
       createdBy: str(row.created_by),
+      movedTo: str(row.moved_to),
+      undonePaise: num(row.undone_paise),
+      backOn: str(row.back_on),
     })),
     refunds: ((raw.refunds ?? []) as Json[]).map((row) => ({
       id: String(row.id),

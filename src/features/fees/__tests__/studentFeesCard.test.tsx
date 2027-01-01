@@ -91,6 +91,9 @@ const plan: StudentFees = {
       waivesId: null,
       waived: false,
       createdBy: null,
+      movedTo: null,
+      undonePaise: 0,
+      backOn: null,
     },
   ],
   payments: [],
@@ -169,6 +172,9 @@ describe('StudentFeesCard', () => {
           waivesId: null,
           waived: false,
           createdBy: null,
+          movedTo: null,
+          undonePaise: 0,
+          backOn: null,
         },
       ],
     });
@@ -213,5 +219,45 @@ describe('StudentFeesCard', () => {
     await wrap(<StudentFeesCard studentId="s1" fullName="Diya Shah" />);
     expect(screen.queryByText('Fees 2026-27')).toBeNull();
     expect(mockFees).not.toHaveBeenCalled();
+  });
+  const move = (over: Partial<StudentFees['adjustments'][number]>) => ({
+    id: 'c1',
+    kind: 'carried_forward' as const,
+    amountPaise: 4500000,
+    reason: 'Moved with the student to Kothrud (10 CBSE Evening)',
+    createdAt: '2026-12-31T05:25:00Z',
+    lateFee: false,
+    waivesId: null,
+    waived: false,
+    createdBy: null,
+    movedTo: 'Kothrud',
+    undonePaise: 0,
+    backOn: null,
+    ...over,
+  });
+
+  it('names a branch move, not a carry to next year (R4-6)', async () => {
+    mockFees.mockResolvedValue({
+      ...plan,
+      totals: { ...plan.totals, carriedPaise: 4500000 },
+      adjustments: [move({})],
+    });
+    await wrap(<StudentFeesCard studentId="s1" fullName="Diya Shah" />);
+    expect(await screen.findByText('Moved to Kothrud: − ₹45,000')).toBeTruthy();
+    expect(screen.getByText('Moved to Kothrud')).toBeTruthy();
+    expect(screen.queryByText(/next year/)).toBeNull();
+  });
+
+  it('shows a move away and back as undone, with no carry line (R4-6)', async () => {
+    mockFees.mockResolvedValue({
+      ...plan,
+      adjustments: [move({ undonePaise: 4500000, backOn: '2027-01-01' })],
+    });
+    await wrap(<StudentFeesCard studentId="s1" fullName="Diya Shah" />);
+    expect(await screen.findByText('Moved to Kothrud and back')).toBeTruthy();
+    expect(screen.getByText('Moved to Kothrud and back on 1 Jan 2027')).toBeTruthy();
+    expect(screen.getByText(/₹45,000 came back with the student/)).toBeTruthy();
+    expect(screen.queryByText(/next year/)).toBeNull();
+    expect(screen.queryByText(/− ₹45,000/)).toBeNull();
   });
 });

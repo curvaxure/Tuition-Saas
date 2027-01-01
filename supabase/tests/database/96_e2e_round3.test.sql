@@ -2,7 +2,7 @@
 -- back to a branch they were in earlier in the year.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(65);
+select plan(67);
 
 
 -- fixtures (same block in every test file)
@@ -98,6 +98,16 @@ insert into public.enrolments (student_id, batch_id) values
 select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
 set local role authenticated;
 select isnt(public.create_fee_plan('10000000-0000-4000-8000-000000000005', 4000), null, 'the student has a fee plan');
+-- The plan is made today, so its first installment falls due today (R4-3);
+-- set it back ten days so it is overdue, as the test needs (the ledger
+-- trigger refuses changes, so it is off for this one statement).
+reset role;
+set local session_replication_role = replica;
+update public.fee_installments set due_on = public.today_ist() - 10
+where seq = 1 and plan_id = (select id from public.fee_plans where student_id = '10000000-0000-4000-8000-000000000005');
+set local session_replication_role = origin;
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+set local role authenticated;
 select lives_ok($$ select public.transfer_student('10000000-0000-4000-8000-000000000005', '46000000-0000-4000-8000-0000000000c2') $$, 'the student moves to branch B');
 select lives_ok($$ select public.record_payment((select id from public.fee_plans where student_id = '10000000-0000-4000-8000-000000000005' and branch_id = '20000000-0000-4000-8000-00000000000b'), 100, 'cash') $$, 'a payment at branch B');
 reset role;
@@ -112,7 +122,9 @@ select is((select t.outstanding_paise || ' ' || t.due_now_paise from public.fee_
 select is((select count(*)::int from public.payments pm join public.fee_plans fp on fp.id = pm.plan_id where fp.student_id = '10000000-0000-4000-8000-000000000005' and fp.branch_id = '20000000-0000-4000-8000-00000000000b'), 1, 'the branch B payment stays on its plan');
 select is((select t.outstanding_paise || ' ' || t.due_now_paise from public.fee_plans fp, public.fee_plan_totals(fp.id) t where fp.student_id = '10000000-0000-4000-8000-000000000005' and fp.branch_id = '20000000-0000-4000-8000-00000000000a'), '25900 5900', 'the unpaid fee is back at branch A: 59 due now, 200 later');
 select is((select opening_due_paise || ' ' || returned_due_paise from public.fee_plans where student_id = '10000000-0000-4000-8000-000000000005' and branch_id = '20000000-0000-4000-8000-00000000000a'), '5900 5900', 'what is due now is added to the opening due, as on the way out');
-select is((select string_agg(st.seq || ':' || st.status || ':' || st.covered_paise, ' ' order by st.seq) from public.fee_plans fp, public.fee_installment_status(fp.id) st where fp.student_id = '10000000-0000-4000-8000-000000000005' and fp.branch_id = '20000000-0000-4000-8000-00000000000a'), '1:paid:10000 2:paid:20000 3:upcoming:0', 'the old installments stay settled; the one not due yet comes back unpaid');
+select is((select string_agg(st.seq || ':' || st.status || ':' || st.covered_paise, ' ' order by st.seq) from public.fee_plans fp, public.fee_installment_status(fp.id) st where fp.student_id = '10000000-0000-4000-8000-000000000005' and fp.branch_id = '20000000-0000-4000-8000-00000000000a'), '1:overdue:4100 2:upcoming:0', 'the move away and back cancel out: the old installments show what is really paid (discount and the branch B payment), and the installment that came back is not listed twice (R4-6)');
+select is((select t.opening_paise || ' ' || t.installments_paise || ' ' || t.carried_paise from public.fee_plans fp, public.fee_plan_totals(fp.id) t where fp.student_id = '10000000-0000-4000-8000-000000000005' and fp.branch_id = '20000000-0000-4000-8000-00000000000a'), '0 30000 100', 'no opening due or carry for the undone move; only the payment made at branch B stays as moved');
+select is((select d.installments_due from public.fee_dues('20000000-0000-4000-8000-00000000000a') d where d.student_id = '10000000-0000-4000-8000-000000000005'), 1, 'Dues counts the overdue installment (R4-7)');
 select is((select fi.amount_paise || ' ' || (fi.due_on = public.today_ist() + 30) || ' ' || fi.is_carried_back from public.fee_installments fi join public.fee_plans fp on fp.id = fi.plan_id where fp.student_id = '10000000-0000-4000-8000-000000000005' and fp.branch_id = '20000000-0000-4000-8000-00000000000a' and fi.seq = 3), '20000 true true', 'and keeps its date');
 select is((select bt.carried_paise || ' ' || (bt.to_plan_id = fp.id) from public.branch_transfers bt, public.fee_plans fp where bt.student_id = '10000000-0000-4000-8000-000000000005' and bt.to_branch_id = '20000000-0000-4000-8000-00000000000a' and fp.student_id = bt.student_id and fp.branch_id = bt.to_branch_id), '25900 true', 'the move back is recorded against the reused plan');
 select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
@@ -211,6 +223,12 @@ insert into public.batch_fees (batch_id, installment_1_paise, installment_1_due_
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
 select set_config('test.plan9', public.create_fee_plan('10000000-0000-4000-8000-000000000009')::text, true);
+reset role;
+set local session_replication_role = replica;
+update public.fee_installments set due_on = public.today_ist() - 10
+where seq = 1 and plan_id = current_setting('test.plan9')::uuid;
+set local session_replication_role = origin;
+set local role authenticated;
 select set_config('test.fine9', public.add_fee_adjustment(current_setting('test.plan9')::uuid, 'fine', 150, 'Late')::text, true);
 select lives_ok($$ select public.waive_fine(current_setting('test.fine9')::uuid, 'First time') $$, 'the fine is waived');
 select lives_ok($$ select public.record_payment(current_setting('test.plan9')::uuid, 500, 'cash') $$, 'a payment');
