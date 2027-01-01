@@ -28,7 +28,7 @@ import {
 } from '@/components/ui';
 import { Dialog } from '@/components/Dialog';
 import { useCopyYearSetup } from '@/features/promotion/queries';
-import { useAcademicYears } from '@/features/shell/queries';
+import { useAcademicYears, useBranches } from '@/features/shell/queries';
 import { formatDate, todayIst } from '@/lib/dates';
 import { useBreakpoint } from '@/lib/useBreakpoint';
 import type { AcademicYear } from '@/services/api';
@@ -488,9 +488,60 @@ function CopySetupCard({ years }: { years: AcademicYear[] }) {
   const [toId, setToId] = useState('');
   const to = later.find((y) => y.id === toId) ?? later[0];
   const [result, setResult] = useState<CopyResult[] | null>(null);
+  // It writes batches into every branch that can only be made inactive
+  // afterwards, so it asks first (R3STAFF-5).
+  const [asking, setAsking] = useState(false);
+  const branches = useBranches(asking);
+  const wide = useBreakpoint() !== 'phone';
+  const branchNames = (branches.data ?? []).map((b) => b.name).join(', ');
 
   return (
     <Card className="gap-3">
+      {asking && from && to ? (
+        <Dialog
+          visible
+          alert
+          title={t('setup.years.copyConfirmTitle', { from: from.label, to: to.label })}
+          body={
+            branchNames
+              ? t('setup.years.copyConfirmBody', { to: to.label, branches: branchNames })
+              : t('setup.years.copyConfirmBodyAll', { to: to.label })
+          }
+          onClose={copy.isPending ? () => undefined : () => setAsking(false)}
+          actions={
+            <>
+              <Button
+                label={t('setup.years.confirmKeep')}
+                variant="outline"
+                className={wide ? undefined : 'flex-1'}
+                disabled={copy.isPending}
+                onPress={() => setAsking(false)}
+              />
+              <Button
+                label={t('setup.years.copyConfirmYes')}
+                className={wide ? undefined : 'flex-1'}
+                loading={copy.isPending}
+                onPress={() =>
+                  copy.mutate(
+                    { fromYearId: from.id, toYearId: to.id },
+                    {
+                      onSuccess: (rows) => {
+                        setResult(rows);
+                        setAsking(false);
+                      },
+                      onError: () => setAsking(false),
+                    },
+                  )
+                }
+              />
+            </>
+          }
+        >
+          <Text variant="small" tone="muted">
+            {t('setup.years.copyConfirmNote', { to: to.label })}
+          </Text>
+        </Dialog>
+      ) : null}
       <Text variant="heading">{t('setup.years.copyTitle')}</Text>
       <Text tone="secondary">{t('setup.years.copyHelp')}</Text>
       <View className="gap-4 tablet:flex-row">
@@ -530,11 +581,10 @@ function CopySetupCard({ years }: { years: AcademicYear[] }) {
           label={t('setup.years.copy')}
           disabled={!from || !to}
           loading={copy.isPending}
-          onPress={() =>
-            from && to
-              ? copy.mutate({ fromYearId: from.id, toYearId: to.id }, { onSuccess: setResult })
-              : undefined
-          }
+          onPress={() => {
+            setResult(null);
+            setAsking(true);
+          }}
         />
       </View>
       {result ? (

@@ -312,7 +312,7 @@ function BatchPromotion({
               })}
             </Card>
             <Text>
-              {t('promotion.summary', {
+              {t(targetName ? 'promotion.summary' : 'promotion.summaryNoTarget', {
                 promoted: count('promote'),
                 target: targetName,
                 repeated: count('repeat'),
