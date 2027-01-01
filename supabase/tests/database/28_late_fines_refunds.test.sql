@@ -166,6 +166,13 @@ select lives_ok($$select public.save_fine_settings('20000000-0000-4000-8000-0000
   'the Fees Admin switches late fines on: ₹250 after 7 days');
 select lives_ok($$select public.create_fee_plan('10000000-0000-4000-8000-000000000041')$$, 'Meera gets a fee plan');
 reset role;
+-- A plan made today dates a past installment today (R4-3); set the first
+-- one back 30 days so it is overdue, as the test needs (the ledger trigger
+-- refuses changes, so it is off for this one statement).
+set local session_replication_role = replica;
+update public.fee_installments set due_on = current_date - 30
+where seq = 1 and plan_id = (select id from public.fee_plans where student_id = '10000000-0000-4000-8000-000000000041');
+set local session_replication_role = origin;
 
 -- ---- Nightly fines
 select is(public.apply_late_fines(), 1, 'the overdue installment gets a fine');

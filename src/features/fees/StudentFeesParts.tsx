@@ -1,6 +1,7 @@
 // The pieces of a student's fees (canvas A-StudentFees, W-A-StudentFees):
 // the balance tile, installments, payments with their receipts, the plan's
 // lines, and discounts, fines, refunds and reminders.
+import type { TFunction } from 'i18next';
 import { FileCheck, RotateCcw, Send, Wallet } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -52,11 +53,34 @@ function Line({ label, value, strong }: { label: string; value: string; strong?:
   );
 }
 
+/** The plan's carries made by a branch move (R4-6), oldest first. */
+export function movesOf(fees: StudentFees): (Adjustment & { movedTo: string })[] {
+  return fees.adjustments.filter(
+    (a): a is Adjustment & { movedTo: string } =>
+      a.kind === 'carried_forward' && a.movedTo !== null,
+  );
+}
+
+/** The label and amount of an adjustment as the list shows it. */
+export function adjustmentTitle(a: Adjustment, t: TFunction): string {
+  if (a.kind === 'carried_forward' && a.movedTo !== null) {
+    const left = a.amountPaise - a.undonePaise;
+    if (left <= 0) return t('fees.moved.back', { branch: a.movedTo });
+    return `${t('fees.moved.to', { branch: a.movedTo })}: − ${formatRupees(left)}`;
+  }
+  const label = a.lateFee ? t('fees.lateFee.label') : t(`fees.kind.${a.kind}`);
+  const sign = a.kind === 'fine' ? '' : '− ';
+  return `${label}: ${sign}${formatRupees(a.amountPaise)}`;
+}
+
 /** The plan's lines: year's fee, opening balance, reductions, fines, paid, due, left. */
 export function PlanLines({ fees }: { fees: StudentFees }) {
   const { t } = useTranslation();
   const x = fees.totals;
   const reductions = x.discountsPaise + x.scholarshipsPaise + x.waiversPaise;
+  // Branch moves are named by branch; only the rest was carried to next year.
+  const moves = movesOf(fees);
+  const yearEnd = x.carriedPaise - moves.reduce((sum, a) => sum + a.amountPaise - a.undonePaise, 0);
   return (
     <Card className="gap-1.5">
       <Text accessibilityRole="header" variant="heading">
@@ -75,9 +99,24 @@ export function PlanLines({ fees }: { fees: StudentFees }) {
       {x.finesPaise > 0 ? (
         <Line label={t('fees.card.fines')} value={formatRupees(x.finesPaise)} />
       ) : null}
-      {x.carriedPaise > 0 ? (
-        <Line label={t('fees.card.carried')} value={`− ${formatRupees(x.carriedPaise)}`} />
+      {yearEnd > 0 ? (
+        <Line label={t('fees.card.carried')} value={`− ${formatRupees(yearEnd)}`} />
       ) : null}
+      {moves.map((a) =>
+        a.amountPaise - a.undonePaise > 0 ? (
+          <Line
+            key={a.id}
+            label={t('fees.moved.to', { branch: a.movedTo })}
+            value={`− ${formatRupees(a.amountPaise - a.undonePaise)}`}
+          />
+        ) : (
+          <Text key={a.id} variant="small" tone="muted">
+            {a.backOn
+              ? t('fees.moved.backOn', { branch: a.movedTo, date: formatDate(a.backOn) })
+              : t('fees.moved.back', { branch: a.movedTo })}
+          </Text>
+        ),
+      )}
       <Line label={t('fees.card.paid')} value={formatRupees(x.paidPaise - x.refundedPaise)} />
       <Line label={t('fees.card.dueNow')} value={formatRupees(Math.max(x.dueNowPaise, 0))} strong />
       <Line label={t('fees.card.left')} value={formatRupees(x.outstandingPaise)} />
@@ -242,8 +281,7 @@ function AdjustmentRow({ adjustment: a }: { adjustment: Adjustment }) {
   const error = useSaveError(waive.error);
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('');
-  const label = a.lateFee ? t('fees.lateFee.label') : t(`fees.kind.${a.kind}`);
-  const sign = a.kind === 'fine' ? '' : '− ';
+  const undone = a.kind === 'carried_forward' && a.movedTo !== null && a.undonePaise > 0;
   const canWaive = a.kind === 'fine' && !a.waived;
   const tooShort = reason.trim().length < 3;
 
@@ -251,11 +289,12 @@ function AdjustmentRow({ adjustment: a }: { adjustment: Adjustment }) {
     <View className="gap-2">
       <View className="flex-row flex-wrap items-center justify-between gap-2">
         <View className="min-w-0 flex-1">
-          <Text numeric>{`${label}: ${sign}${formatRupees(a.amountPaise)}`}</Text>
+          <Text numeric>{adjustmentTitle(a, t)}</Text>
           <Text variant="small" tone="secondary">
             {[
-              a.reason,
+              undone ? t('fees.moved.cameBack', { amount: formatRupees(a.undonePaise) }) : a.reason,
               formatDate(a.createdAt.slice(0, 10)),
+              undone && a.backOn ? formatDate(a.backOn) : null,
               a.waived ? t('fees.lateFee.waived') : null,
             ]
               .filter(Boolean)

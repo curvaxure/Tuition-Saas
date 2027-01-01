@@ -1675,6 +1675,12 @@
       "mode": "Mode",
       "receivedBy": "Received by",
       "amount": "Amount"
+    },
+    "moved": {
+      "to": "Moved to {{branch}}",
+      "back": "Moved to {{branch}} and back",
+      "backOn": "Moved to {{branch}} and back on {{date}}",
+      "cameBack": "{{amount}} came back with the student"
     }
   },
   "myFees": {
