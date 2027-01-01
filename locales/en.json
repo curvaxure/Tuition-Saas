@@ -4313,6 +4313,8 @@
       "installments": "Installments",
       "receipts": "Receipts",
       "noReceipts": "No receipts yet.",
+      "refunds": "Refunds",
+      "paidNet": "{{paid}} paid − {{refunded}} refunded",
       "yearFee": "Fee for the year",
       "yearFeeFor": "Fee for {{year}}",
       "paid": "Paid so far",
