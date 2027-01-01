@@ -367,65 +367,17 @@ end;
 $$;
 revoke execute on function internal.reopen_centre_logins(uuid) from public, anon, authenticated;
 
--- platform_cancel_delete: from 20261224120200_platform_console.sql; the
--- logins come back with the centre.
-create or replace function public.platform_cancel_delete(p_id uuid)
-returns void
-language plpgsql
-security definer
-set search_path = ''
-as $$
-begin
-  perform internal.platform_check(array['owner']);
-  update public.centres set status = 'paused', paused_at = now(), paused_reason = 'platform',
-    closed_at = null, delete_after = null
-  where id = p_id and status = 'closed' and delete_after > now();
-  if not found then
-    raise exception 'Nothing to undo' using errcode = 'no_data_found';
-  end if;
-  perform internal.reopen_centre_logins(p_id);
-  perform internal.centre_event(p_id, 'delete_cancelled');
-end;
-$$;
-
--- platform_set_paused: from 20261224120200_platform_console.sql; resuming
--- a centre whose deletion was undone before the fix above brings its
--- logins back too.
-create or replace function public.platform_set_paused(p_id uuid, p_paused boolean)
-returns text
-language plpgsql
-security definer
-set search_path = ''
-as $$
-declare
-  v_c public.centres;
-begin
-  perform internal.platform_check(array['billing']);
-  select * into v_c from public.centres c where c.id = p_id for update;
-  if v_c.id is null or v_c.status = 'closed' then
-    raise exception 'Centre not found' using errcode = 'no_data_found';
-  end if;
-  if p_paused then
-    update public.centres set status = 'paused', paused_at = now(), paused_reason = 'platform'
-    where id = p_id;
-    perform internal.centre_event(p_id, 'paused', jsonb_build_object('reason', 'platform'));
-  else
-    update public.centres c set
-      status = case when c.plan = 'trial' then 'trial' else 'active' end,
-      trial_ends_at = case when c.plan = 'trial' and (c.trial_ends_at is null or c.trial_ends_at <= now())
-                           then now() + interval '7 days' else c.trial_ends_at end,
-      current_period_end = case when c.plan <> 'trial'
-                                 and (c.current_period_end is null or c.current_period_end <= now())
-                                then now() + interval '1 month' else c.current_period_end end,
-      cancel_at = case when c.cancel_at <= now() then null else c.cancel_at end,
-      past_due_since = null, paused_at = null, paused_reason = null
-    where c.id = p_id;
-    perform internal.reopen_centre_logins(p_id);
-    perform internal.centre_event(p_id, 'resumed');
-  end if;
-  return (select internal.centre_state(c) from public.centres c where c.id = p_id);
-end;
-$$;
+-- platform_cancel_delete and platform_set_paused (resume): the logins come
+-- back with the centre. Patched in place, so earlier patches (the
+-- nothing_to_undo hint of 20261229000200_state_answers.sql) stay.
+select internal.patch_function('public.platform_cancel_delete(uuid)'::regprocedure,
+  'perform internal.centre_event(p_id, ''delete_cancelled'');',
+  'perform internal.reopen_centre_logins(p_id);
+  perform internal.centre_event(p_id, ''delete_cancelled'');');
+select internal.patch_function('public.platform_set_paused(uuid, boolean)'::regprocedure,
+  'perform internal.centre_event(p_id, ''resumed'');',
+  'perform internal.reopen_centre_logins(p_id);
+    perform internal.centre_event(p_id, ''resumed'');');
 
 -- 4 -------------------------------------------------------------------
 create or replace function internal.student_fee_alerts_on(p_student uuid)
