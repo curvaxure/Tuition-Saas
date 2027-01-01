@@ -79,6 +79,8 @@ const student = (over: Partial<MyDetails> = {}): MyDetails => ({
   },
   subjects: null,
   permissions: null,
+  parentPhone: null,
+  parentEmail: null,
   ...over,
 });
 

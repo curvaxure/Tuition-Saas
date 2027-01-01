@@ -3060,6 +3060,7 @@
     "photoRemoved": "Photo removed. Your initials show instead.",
     "notGiven": "Not given",
     "changeOthers": "To change any of these details, contact your branch admin.",
+    "changeParent": "To change your phone, email or children, contact your branch office.",
     "changeAdmin": "To change any of these details, contact the SuperAdmin.",
     "roles": {
       "student": "Student",
@@ -3095,6 +3096,7 @@
       "personal": "Personal",
       "parent": "Parent or guardian",
       "contact": "Contact",
+      "children": "Children",
       "work": "Work"
     },
     "editDetails": "Edit my details",
