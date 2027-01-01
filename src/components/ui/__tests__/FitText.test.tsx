@@ -23,7 +23,7 @@ describe('FitText', () => {
     await render(<FitText maxSize={34}>₹24,550.01</FitText>);
     const text = screen.getByText('₹24,550.01');
     expect(text.props.numberOfLines).toBeUndefined();
-    await fireEvent(screen.root, 'layout', {
+    await fireEvent(screen.root!, 'layout', {
       nativeEvent: { layout: { width: 125, height: 40, x: 0, y: 0 } },
     });
     const style = screen.getByText('₹24,550.01').props.style as { fontSize?: number } | undefined;
