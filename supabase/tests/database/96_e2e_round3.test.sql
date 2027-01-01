@@ -2,7 +2,7 @@
 -- back to a branch they were in earlier in the year.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(51);
+select plan(65);
 
 
 -- fixtures (same block in every test file)
@@ -274,6 +274,29 @@ select is((select count(*)::int from public.notifications where kind = 'refund_r
 select is(jsonb_array_length(public.student_fees('10000000-0000-4000-8000-000000000009') -> 'reminders'), 1, 'who now sees the reminder on My fees too');
 select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000062","role":"authenticated"}', true);
 select is((select count(*)::int from public.notifications where kind = 'refund_recorded'), 1, 'and the parents as well');
+reset role;
+
+-- 5. R3STAFF-6 / R3L-12: reasons and names made only of invisible text
+reset role;
+select set_config('request.jwt.claims', '', true);
+select ok(internal.has_visible_text('Paid twice'), 'plain text is visible');
+select ok(internal.has_visible_text(E' \u0915\u094D\u200D\u0937 '), 'Devanagari with a joiner is visible');
+select ok(not internal.has_visible_text(E'\u200B\u200B\u200B\u200B'), 'zero-width spaces are not');
+select ok(not internal.has_visible_text(E'\u00A0\u00A0\u2060\uFEFF\u200D'), 'nor no-break spaces, word joiners, marks and joiners');
+select ok(not coalesce(internal.has_visible_text(null), false), 'nor nothing');
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+select throws_ok($$ select public.record_refund(current_setting('test.plan9')::uuid, 1, 'cash', E'\u200B\u200B\u200B\u200B') $$, '23514', 'Write some visible text', 'a refund reason must show');
+select throws_ok($$ select public.add_fee_adjustment(current_setting('test.plan9')::uuid, 'fine', 100, E'\u00A0\u00A0\u00A0') $$, '23514', 'Write some visible text', 'so must a fine reason');
+select throws_ok($$ select public.waive_fine((select id from public.fee_adjustments where plan_id = current_setting('test.plan9')::uuid and kind = 'fine' and reason = 'Cheque bounced'), E'\u200B\u200B\u200B\u200B') $$, '23514', 'Write some visible text', 'and a waiver reason');
+select throws_ok($$ select public.save_exam(null, '46000000-0000-4000-8000-0000000000c3', E'\u200B\u200B', public.today_ist(), public.today_ist(), '[]'::jsonb) $$, '23514', 'Write some visible text', 'an exam name must show');
+select throws_ok($$ select public.chat_create_group(E'\u200B\u200B', array['10000000-0000-4000-8000-000000000004'::uuid]) $$, '23514', 'Write some visible text', 'so must a chat group name');
+select set_config('test.chat', (select g.id from public.chat_create_group('R3 group', array['10000000-0000-4000-8000-000000000004'::uuid]) g)::text, true);
+select throws_ok($$ select public.chat_rename_group(current_setting('test.chat')::uuid, E'\u2060\u2060') $$, '23514', 'Write some visible text', 'also when renaming');
+select throws_ok($$ select public.save_announcement(null, '20000000-0000-4000-8000-00000000000a', null, null, null, E'\u00A0\u00A0', 'Body', null, 'draft', null) $$, '23514', 'Write some visible text', 'and an announcement title');
+select set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000004","role":"authenticated"}', true);
+select throws_ok($$ select public.request_teacher_leave(public.today_ist() + 5, public.today_ist() + 5, E'\u200B\u200B\u200B\u200B') $$, '23514', 'Write some visible text', 'and a teacher''s leave reason');
+select throws_ok($$ select public.request_teacher_leave(public.today_ist() + 5, public.today_ist() + 5, '') $$, '23514', 'Write a reason', 'an empty reason still gets the old answer');
 reset role;
 
 select * from finish();

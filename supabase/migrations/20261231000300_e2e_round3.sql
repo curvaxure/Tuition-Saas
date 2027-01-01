@@ -46,6 +46,16 @@
 --    (notifications_select) and no push goes to the student's device.
 --    student_fees() also leaves out the office's reminder messages for
 --    the student (parents and staff still see them).
+-- 5. R3STAFF-6 / R3L-12: the invisible-text fix of round 1 was in the app
+--    only; the database still took a reason or name made only of
+--    invisible characters (zero-width spaces, no-break spaces...).
+--    internal.has_visible_text() strips the same characters as cleanText
+--    in src/lib/text.ts, and the RPCs that save refund, fine and waiver
+--    reasons, exam names, chat group names, announcement titles and
+--    teacher leave reasons refuse such text (check_violation, hint
+--    'blank'). Each check is patched in place just before the function's
+--    existing length check, so earlier patches stay; no table constraint
+--    is added, so existing rows are untouched.
 
 -- 1 -------------------------------------------------------------------
 alter table public.fee_plans
@@ -480,6 +490,71 @@ select internal.patch_function('public.student_fees(uuid, uuid)'::regprocedure,
   'where fr.plan_id = v_plan.id
           and (public.current_user_id() is distinct from p_student
                or internal.student_fee_alerts_on(p_student))');
+
+-- 5 -------------------------------------------------------------------
+-- True when the text has a character that shows: the characters that take
+-- no space (INVISIBLE in src/lib/text.ts) are dropped, and what is left
+-- must hold something other than white space or joiners (EDGES there).
+create or replace function internal.has_visible_text(p_text text)
+returns boolean
+language sql
+immutable
+parallel safe
+set search_path = ''
+as $$
+  select coalesce(regexp_replace(p_text, '[\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180E\u200B\u200E\u200F\u202A-\u202E\u2060-\u206F\u2800\u3164\uFEFF\uFFA0]', '', 'g') ~ '[^ \t\n\r\f\v\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF\u200C\u200D]', false);
+$$;
+revoke execute on function internal.has_visible_text(text) from public, anon, authenticated;
+grant execute on function internal.has_visible_text(text) to app_definer;
+
+select internal.patch_function('public.record_refund(uuid, bigint, text, text, text, date)'::regprocedure,
+  '  if length(btrim(coalesce(p_reason, ''''))) < 3 then',
+  '  if btrim(coalesce(p_reason, '''')) <> '''' and not internal.has_visible_text(p_reason) then
+    raise exception ''Write some visible text'' using errcode = ''check_violation'', hint = ''blank'';
+  end if;
+  if length(btrim(coalesce(p_reason, ''''))) < 3 then');
+select internal.patch_function('public.waive_fine(uuid, text)'::regprocedure,
+  '  if length(btrim(coalesce(p_reason, ''''))) < 3 then',
+  '  if btrim(coalesce(p_reason, '''')) <> '''' and not internal.has_visible_text(p_reason) then
+    raise exception ''Write some visible text'' using errcode = ''check_violation'', hint = ''blank'';
+  end if;
+  if length(btrim(coalesce(p_reason, ''''))) < 3 then');
+select internal.patch_function('public.add_fee_adjustment(uuid, text, bigint, text)'::regprocedure,
+  '  if length(btrim(coalesce(p_reason, ''''))) = 0 then',
+  '  if btrim(coalesce(p_reason, '''')) <> '''' and not internal.has_visible_text(p_reason) then
+    raise exception ''Write some visible text'' using errcode = ''check_violation'', hint = ''blank'';
+  end if;
+  if length(btrim(coalesce(p_reason, ''''))) = 0 then');
+select internal.patch_function('public.request_teacher_leave(date, date, text)'::regprocedure,
+  '  if length(v_reason) not between 3 and 300 then',
+  '  if v_reason <> '''' and not internal.has_visible_text(v_reason) then
+    raise exception ''Write some visible text'' using errcode = ''check_violation'', hint = ''blank'';
+  end if;
+  if length(v_reason) not between 3 and 300 then');
+select internal.patch_function('public.save_exam(uuid, uuid, text, date, date, jsonb)'::regprocedure,
+  '  if length(v_name) not between 1 and 80 then',
+  '  if v_name <> '''' and not internal.has_visible_text(v_name) then
+    raise exception ''Write some visible text'' using errcode = ''check_violation'', hint = ''blank'';
+  end if;
+  if length(v_name) not between 1 and 80 then');
+select internal.patch_function('public.chat_create_group(text, uuid[])'::regprocedure,
+  '  if length(v_name) not between 1 and 60 then',
+  '  if v_name <> '''' and not internal.has_visible_text(v_name) then
+    raise exception ''Write some visible text'' using errcode = ''check_violation'', hint = ''blank'';
+  end if;
+  if length(v_name) not between 1 and 60 then');
+select internal.patch_function('public.chat_rename_group(uuid, text)'::regprocedure,
+  '  if length(v_name) not between 1 and 60 then',
+  '  if v_name <> '''' and not internal.has_visible_text(v_name) then
+    raise exception ''Write some visible text'' using errcode = ''check_violation'', hint = ''blank'';
+  end if;
+  if length(v_name) not between 1 and 60 then');
+select internal.patch_function('public.save_announcement(uuid, uuid, uuid, uuid, text, text, text, uuid, text, timestamp with time zone)'::regprocedure,
+  '  if length(v_title) not between 1 and 120 or length(v_body) not between 1 and 4000 then',
+  '  if v_title <> '''' and not internal.has_visible_text(v_title) then
+    raise exception ''Write some visible text'' using errcode = ''check_violation'', hint = ''blank'';
+  end if;
+  if length(v_title) not between 1 and 120 or length(v_body) not between 1 and 4000 then');
 
 -- Definer functions made above run as app_definer (tenancy rule).
 select public.adopt_definer_functions();
