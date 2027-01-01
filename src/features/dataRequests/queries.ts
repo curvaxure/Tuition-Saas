@@ -1,4 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useRef } from 'react';
+
+import { AppError } from '@/lib/errors';
 
 import { useMutation } from '@/lib/useMutation';
 import * as api from '@/services/dataRequestsApi';
@@ -27,9 +30,39 @@ function useRefresh() {
   return () => client.invalidateQueries({ queryKey: dataRequestKeys.all });
 }
 
+/** How long after a sent request a second press counts as the same one. */
+const SAME_PRESS_MS = 15_000;
+
+/**
+ * A second quick press of Send request reaches the server after the first
+ * has filed the request, and the server answers request_open ("already
+ * asked"). That is the same request, so it counts as sent (R3STAFF-3). An
+ * open request from an earlier visit still shows the message.
+ */
 export function useAskDataRequest() {
   const refresh = useRefresh();
-  return useMutation({ mutationFn: api.askDataRequest, onSuccess: refresh });
+  const sending = useRef(new Map<string, number>());
+  const sentAt = useRef(new Map<string, number>());
+  return useMutation({
+    mutationFn: async (input: Parameters<typeof api.askDataRequest>[0]) => {
+      const kind = input.kind;
+      sending.current.set(kind, (sending.current.get(kind) ?? 0) + 1);
+      try {
+        await api.askDataRequest(input);
+        sentAt.current.set(kind, Date.now());
+      } catch (error) {
+        const other = (sending.current.get(kind) ?? 0) > 1;
+        const recent = Date.now() - (sentAt.current.get(kind) ?? 0) < SAME_PRESS_MS;
+        if (error instanceof AppError && error.code === 'request_open' && (other || recent)) {
+          return;
+        }
+        throw error;
+      } finally {
+        sending.current.set(kind, (sending.current.get(kind) ?? 1) - 1);
+      }
+    },
+    onSuccess: refresh,
+  });
 }
 
 export function useLogDataRequest() {

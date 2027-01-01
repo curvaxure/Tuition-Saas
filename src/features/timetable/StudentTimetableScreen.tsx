@@ -114,6 +114,10 @@ export function StudentTimetableScreen() {
   }
 
   const list = byDay(picked);
+  // The day's count leaves out holiday and cancelled lectures; a day that is
+  // all holiday says so (R3L-7).
+  const onCount = list.filter((l) => l.status !== 'cancelled' && !l.onHoliday).length;
+  const holiday = list.find((l) => l.onHoliday);
   return (
     <StudentBody>
       <View className="-my-2 flex-row items-center gap-1">
@@ -141,17 +145,21 @@ export function StudentTimetableScreen() {
                 on ? 'bg-accent' : 'bg-subtle hover:bg-accent-soft active:bg-accent-soft',
               )}
             >
-              <Text variant="caption" className="font-semibold text-primary">
+              <Text variant="caption" tone={on ? 'onAccent' : 'primary'} className="font-semibold">
                 {WEEKDAY.format(fromIsoDate(day))}
               </Text>
-              <Text className="font-extrabold text-title" numeric>
+              <Text
+                tone={on ? 'onAccent' : 'primary'}
+                className="font-extrabold text-title"
+                numeric
+              >
                 {String(Number(day.slice(8)))}
               </Text>
               <View
                 aria-hidden
                 className={cn(
                   'h-1.5 w-1.5 rounded-full',
-                  has ? (on ? 'bg-ink' : 'bg-strong') : 'bg-transparent',
+                  has ? (on ? 'bg-on-accent' : 'bg-strong') : 'bg-transparent',
                 )}
               />
             </Pressable>
@@ -161,7 +169,9 @@ export function StudentTimetableScreen() {
       <View className="flex-row items-center justify-between">
         <Eyebrow flush>{formatDayShort(picked)}</Eyebrow>
         <Text variant="caption" tone="muted">
-          {t('timetable.student.count', { count: list.length })}
+          {onCount === 0 && holiday
+            ? t('timetable.holiday', { reason: holiday.holidayReason ?? '' })
+            : t('timetable.student.count', { count: onCount })}
         </Text>
       </View>
       <QueryView

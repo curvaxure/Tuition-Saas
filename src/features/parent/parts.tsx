@@ -216,7 +216,8 @@ export function InitialsAvatar({
     >
       <Text
         className={cn(
-          'font-bold text-on-accent',
+          'font-bold',
+          soft ? 'text-primary' : 'text-on-accent',
           size === 'lg' ? 'text-hero' : size === 'sm' ? 'text-small' : 'text-body',
         )}
       >
@@ -356,11 +357,13 @@ export function StatTile({
       className="min-w-0 flex-1 gap-1.5"
     >
       <View className="flex-row items-center justify-between">
-        <Text className="font-bold text-small text-on-accent">{label}</Text>
+        <Text className={cn('font-bold text-small', yellow ? 'text-on-accent' : 'text-primary')}>
+          {label}
+        </Text>
         {arrow && onPress ? <ChevronGlyph /> : null}
       </View>
       <FitText
-        className="font-extrabold text-stat text-on-accent"
+        className={cn('font-extrabold text-stat', yellow ? 'text-on-accent' : 'text-primary')}
         maxSize={34}
         numeric
         style={{ letterSpacing: -1 }}

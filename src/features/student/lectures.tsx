@@ -1,6 +1,7 @@
 // A student's lectures as the canvas draws them: S-Home and S-Timetable
 // cards (time column, subject tile, teacher and room, a status line), the
 // web rows of W-S-Home, the status word and the Join button.
+import type { TFunction } from 'i18next';
 import { Check, ChevronRight, Video } from 'lucide-react-native';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -53,21 +54,22 @@ export function useLectureLine(): (lecture: Lecture) => string {
       : `${t('timetable.online')} · ${lecture.teacherName}`;
 }
 
+/**
+ * Why a lecture is off: "Holiday: Christmas" for a holiday, else
+ * "Cancelled" (R3L-7: a holiday read as "Cancelled" to screen readers).
+ */
+export function offLabel(lecture: Lecture, t: TFunction): string {
+  return lecture.onHoliday && lecture.status !== 'cancelled'
+    ? t('timetable.holiday', { reason: lecture.holidayReason ?? '' })
+    : t('timetable.cancelled');
+}
+
 /** The status word in style B (canvas `.st`). */
 export function LectureStatus({ lecture, state }: { lecture: Lecture; state: LectureState }) {
   const { t } = useTranslation();
   switch (state.kind) {
     case 'off':
-      return (
-        <StatusLabel
-          status="cancelled"
-          label={
-            lecture.onHoliday && lecture.status !== 'cancelled'
-              ? t('timetable.holiday', { reason: lecture.holidayReason ?? '' })
-              : t('timetable.cancelled')
-          }
-        />
-      );
+      return <StatusLabel status="cancelled" label={offLabel(lecture, t)} />;
     case 'now':
       return <StatusLabel status="upcoming" label={t('home.inClass')} />;
     case 'soon':
@@ -132,7 +134,7 @@ export const LectureCard = memo(function LectureCard({
     `${formatIstTime(lecture.startsAt)} – ${formatIstTime(lecture.endsAt)}`,
     lecture.subjectName,
     line(lecture),
-    off ? t('timetable.cancelled') : null,
+    off ? offLabel(lecture, t) : null,
   ]
     .filter(Boolean)
     .join(', ');
@@ -156,7 +158,7 @@ export const LectureCard = memo(function LectureCard({
         <Text variant="small" tone="muted" numberOfLines={1}>
           {line(lecture)}
         </Text>
-        {withStatus ? (
+        {withStatus || off ? (
           <View className="mt-1">
             <LectureStatus lecture={lecture} state={state} />
           </View>
@@ -190,13 +192,21 @@ export const LectureRow = memo(function LectureRow({
   now: number;
   onPress: () => void;
 }) {
+  const { t } = useTranslation();
   const line = useLectureLine();
   const state = lectureState(lecture, now);
   const off = state.kind === 'off';
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${formatIstTime(lecture.startsAt)}, ${lecture.subjectName}, ${line(lecture)}`}
+      accessibilityLabel={[
+        formatIstTime(lecture.startsAt),
+        lecture.subjectName,
+        line(lecture),
+        off ? offLabel(lecture, t) : null,
+      ]
+        .filter(Boolean)
+        .join(', ')}
       onPress={onPress}
       className={cn(
         'min-h-14 flex-row items-center gap-3 px-4 py-3 hover:bg-subtle active:bg-subtle',

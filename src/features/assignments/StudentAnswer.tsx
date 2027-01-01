@@ -19,12 +19,11 @@ import {
   Text,
   useToast,
 } from '@/components/ui';
-import { useSubjectTeachers } from '@/features/content/StudentClassroomScreen';
 import { StickyBar, StudentBody } from '@/features/student/parts';
 import { formatBytes, isImageType } from '@/lib/files';
 import type { AnswerFile, AssignmentDetail } from '@/services/assignmentsApi';
 
-import { isClosed } from './AssignmentsTab';
+import { isClosed, isPastDue } from './AssignmentsTab';
 import {
   useAnswerDraft,
   useMySubmission,
@@ -52,8 +51,8 @@ export function StudentAnswer({
 }) {
   const { t } = useTranslation();
   const toast = useToast();
-  const teachers = useSubjectTeachers();
-  const teacher = teachers.get(assignment.subjectId) ?? assignment.authorName;
+  // The teacher who set it grades it, not the subject's other teacher (R3L-4).
+  const teacher = assignment.authorName;
   const mine = useMySubmission(assignment.id, true);
   const data = mine.data;
   const draft = useAnswerDraft(assignment.id, mine.isSuccess && data === null);
@@ -78,6 +77,7 @@ export function StudentAnswer({
             max={assignment.maxMarks}
             reply={data.reply}
             teacher={teacher}
+            duePassed={isPastDue(assignment)}
           />
           {data.note ? <Text tone="secondary">“{data.note}”</Text> : null}
           <AnswerFileList files={data.files} />

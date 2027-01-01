@@ -1,5 +1,5 @@
-import { ProfileScreen } from '@/features/profile/ProfileScreen';
+import { ParentProfileScreen } from '@/features/parent/ParentProfileScreen';
 
 export default function ParentProfileRoute() {
-  return <ProfileScreen />;
+  return <ParentProfileScreen />;
 }

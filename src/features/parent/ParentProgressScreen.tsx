@@ -190,7 +190,7 @@ function Ring({ percent }: { percent: number }) {
           cx={RING / 2}
           cy={RING / 2}
           r={r}
-          stroke={colors['--text-primary']}
+          stroke={colors['--text-on-accent']}
           strokeWidth={STROKE}
           strokeLinecap="round"
           fill="none"
@@ -424,7 +424,10 @@ function Tile({
       <Text variant="caption" className={yellow ? 'text-on-accent' : 'text-muted'}>
         {label}
       </Text>
-      <Text className="font-extrabold text-stat text-on-accent" numeric>
+      <Text
+        className={cn('font-extrabold text-stat', yellow ? 'text-on-accent' : 'text-primary')}
+        numeric
+      >
         {value}
       </Text>
       <Text

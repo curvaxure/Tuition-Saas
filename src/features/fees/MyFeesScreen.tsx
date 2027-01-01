@@ -7,7 +7,7 @@ import { QueryView } from '@/components/editor';
 import { Card, EmptyState, FitText, Icon, ListItem, ProgressBar, Text } from '@/components/ui';
 import { useSession } from '@/features/auth/SessionProvider';
 import { Eyebrow, PageHeader, StudentBody } from '@/features/student/parts';
-import { formatDate, formatDayShort, formatMoment } from '@/lib/dates';
+import { formatDate, formatDayShortYear, formatMoment, todayIst } from '@/lib/dates';
 import { formatRupees } from '@/lib/money';
 import type { StudentFees } from '@/services/feesApi';
 
@@ -101,9 +101,9 @@ export function FeeSummaryCard({ fees }: { fees: StudentFees }) {
       ) : null}
       <Text variant="small" tone="secondary">
         {next
-          ? t('myFees.next', {
+          ? t(next.dueOn < todayIst() ? 'myFees.nextOverdue' : 'myFees.next', {
               amount: formatRupees(next.amountPaise - next.coveredPaise),
-              date: formatDayShort(next.dueOn),
+              date: formatDayShortYear(next.dueOn),
             })
           : t('myFees.allPaid')}
       </Text>

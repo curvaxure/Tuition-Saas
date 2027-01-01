@@ -42,6 +42,12 @@ export interface MyDetails {
   subjects: string[] | null;
   /** Admins only. */
   permissions: AdminPermission[] | null;
+  /**
+   * Parents: the phone and email the centre keeps on their parent link
+   * (the student record), when my_profile returns them; null otherwise.
+   */
+  parentPhone: string | null;
+  parentEmail: string | null;
 }
 
 type Raw = Record<string, unknown>;
@@ -67,6 +73,8 @@ export async function getMyDetails(): Promise<MyDetails> {
     address: str(row.address),
     joinedOn: str(row.joined_on),
     branches: strings(row.branches),
+    parentPhone: str(row.parent_phone),
+    parentEmail: str(row.parent_email),
     student: student
       ? {
           admissionNo: str(student.admission_no) ?? '',

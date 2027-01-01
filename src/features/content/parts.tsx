@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -93,4 +94,24 @@ export function SubjectList({
       })}
     </View>
   );
+}
+
+/**
+ * "3 notes · 1 video · 2 assignments" for a subject card or banner, each
+ * count in its own singular or plural (R3L-1).
+ */
+export function contentCounts(
+  t: TFunction,
+  counts: { notes: number; recordings: number; assignments?: number; readOnly?: boolean },
+): string {
+  return [
+    t('content.teacher.countNotes', { count: counts.notes }),
+    t('content.teacher.countVideos', { count: counts.recordings }),
+    counts.assignments === undefined
+      ? null
+      : t('content.teacher.countAssignments', { count: counts.assignments }),
+    counts.readOnly ? t('content.teacher.readOnlyTag') : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 }

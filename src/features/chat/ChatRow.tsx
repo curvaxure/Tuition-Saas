@@ -88,7 +88,10 @@ export const ChatRow = memo(function ChatRow({
                 row.isMuted ? 'bg-subtle' : 'bg-accent',
               )}
             >
-              <Text variant="caption" className="font-bold text-on-accent">
+              <Text
+                variant="caption"
+                className={cn('font-bold', row.isMuted ? 'text-primary' : 'text-on-accent')}
+              >
                 {row.unread}
               </Text>
             </View>

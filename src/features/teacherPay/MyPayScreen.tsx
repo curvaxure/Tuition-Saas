@@ -148,13 +148,18 @@ function SoFarCard({ lines }: { lines: MyPayLine[] }) {
       accessibilityLabel={`${t('teacherPay.soFar', { month: monthName(first.month) })}: ${formatRupees(total)}`}
       className="gap-1"
     >
-      <Text variant="small" className="font-bold">
+      <Text variant="small" tone="onAccent" className="font-bold">
         {t('teacherPay.soFar', { month: monthName(first.month) })}
       </Text>
-      <Text variant="display" numeric className="font-extrabold text-stat tablet:text-site-panel">
+      <Text
+        variant="display"
+        tone="onAccent"
+        numeric
+        className="font-extrabold text-stat tablet:text-site-panel"
+      >
         {formatRupees(total)}
       </Text>
-      <Text variant="small" className="font-medium">
+      <Text variant="small" tone="onAccent" className="font-medium">
         {basis}
       </Text>
     </Card>

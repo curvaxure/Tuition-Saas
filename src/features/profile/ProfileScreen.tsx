@@ -61,7 +61,7 @@ export function ProfileScreen() {
   );
 }
 
-function IdentityCard({ me }: { me: MyDetails }) {
+export function IdentityCard({ me }: { me: MyDetails }) {
   const { t } = useTranslation();
   const toast = useToast();
   const save = useSetMyAvatar();
@@ -140,7 +140,7 @@ function IdentityCard({ me }: { me: MyDetails }) {
 }
 
 /** A label above its value; two to a row on wide screens unless `stacked`. */
-function Field({
+export function Field({
   label,
   value,
   stacked = false,
@@ -162,7 +162,7 @@ function Field({
   );
 }
 
-function Group({ title, children }: { title: string; children: ReactNode }) {
+export function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Card className="gap-2">
       <Heading variant="heading">{title}</Heading>

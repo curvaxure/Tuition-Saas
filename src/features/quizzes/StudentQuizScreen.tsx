@@ -262,7 +262,9 @@ function Options({
                 on ? 'bg-accent' : 'bg-subtle',
               )}
             >
-              <Text className="font-extrabold">{letter(index)}</Text>
+              <Text tone={on ? 'onAccent' : 'primary'} className="font-extrabold">
+                {letter(index)}
+              </Text>
             </View>
             <Text className="min-w-0 flex-1 font-semibold text-lead">{text}</Text>
           </Pressable>

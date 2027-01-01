@@ -54,7 +54,7 @@ function TrialBannerBody() {
           <Text tone="onAccent" className="font-bold">
             {title}
           </Text>
-          <Text variant="small" tone="secondary">
+          <Text variant="small" tone="onAccent" className="opacity-80">
             {t('billing.states.trialBodyWide')}
           </Text>
         </View>

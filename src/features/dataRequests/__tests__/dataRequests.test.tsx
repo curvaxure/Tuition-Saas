@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import type { ReactElement } from 'react';
 
 import { ToastProvider } from '@/components/ui';
+import { AppError } from '@/lib/errors';
 import type { DataRequest } from '@/services/dataRequestsApi';
 
 import { ConsentRequestsScreen } from '../ConsentRequestsScreen';
@@ -126,5 +127,27 @@ describe('my data (student)', () => {
         note: '',
       }),
     );
+  });
+
+  it('a quick second press that the server answers "already asked" still reads as sent (R3STAFF-3)', async () => {
+    mockList.mockResolvedValue([]);
+    mockAsk.mockResolvedValueOnce(undefined).mockRejectedValueOnce(new AppError('request_open'));
+    await wrap(<MyDataScreen />);
+    expect(await screen.findByText(/Given by Rohan Shah \(father\)/)).toBeTruthy();
+    const send = screen.getByRole('button', { name: 'Send request' });
+    await fireEvent.press(send);
+    await waitFor(() => expect(mockAsk).toHaveBeenCalledTimes(1));
+    await fireEvent.press(send);
+    await waitFor(() => expect(mockAsk).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.queryByText(/already asked for this/)).toBeNull());
+  });
+
+  it('an open request from before still says it was already asked', async () => {
+    mockList.mockResolvedValue([]);
+    mockAsk.mockRejectedValueOnce(new AppError('request_open'));
+    await wrap(<MyDataScreen />);
+    expect(await screen.findByText(/Given by Rohan Shah \(father\)/)).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Send request' }));
+    expect(await screen.findByText(/already asked for this/)).toBeTruthy();
   });
 });
